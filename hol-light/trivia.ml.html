@@ -14,7 +14,7 @@
 </header>
 <div class="layout">
 <nav class="side">
-<details open><summary>Defined here (20)</summary><ul class="outline"><li class="k-definition"><a href="#L18" title="o_DEF">o_DEF</a></li>
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-definition"><a href="#L18" title="o_DEF">o_DEF</a></li>
 <li class="k-constant"><a href="#L19" title="o">o</a></li>
 <li class="k-definition"><a href="#L21" title="I_DEF">I_DEF</a></li>
 <li class="k-constant"><a href="#L22" title="I">I</a></li>
@@ -24,6 +24,7 @@
 <li class="k-theorem"><a href="#L40" title="I_O_ID">I_O_ID</a></li>
 <li class="k-theorem"><a href="#L49" title="EXISTS_ONE_REP">EXISTS_ONE_REP</a></li>
 <li class="k-value"><a href="#L54" title="one_tydef">one_tydef</a></li>
+<li class="k-type"><a href="#L55" title="1">1</a></li>
 <li class="k-definition"><a href="#L57" title="one_DEF">one_DEF</a></li>
 <li class="k-constant"><a href="#L58" title="one">one</a></li>
 <li class="k-theorem"><a href="#L60" title="one">one</a></li>
@@ -86,66 +87,66 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=27>EXISTS_ONE_REP</d> = <a s=9>prove</a>
- (<t>`<a s=28>?</a><v>b</v>:bool. <v>b</v>`</t>,
-  <a s=29>EXISTS_TAC</a> <t>`<a s=30>T</a>`</t> <a s=12>THEN</a>
-  <a s=31>BETA_TAC</a> <a s=12>THEN</a> <a s=32>ACCEPT_TAC</a> <a s=33>TRUTH</a>);;
+ (<t>`<a s=28>?</a><v>b</v>:<a s=29>bool</a>. <v>b</v>`</t>,
+  <a s=30>EXISTS_TAC</a> <t>`<a s=31>T</a>`</t> <a s=12>THEN</a>
+  <a s=32>BETA_TAC</a> <a s=12>THEN</a> <a s=33>ACCEPT_TAC</a> <a s=34>TRUTH</a>);;
 
-<k>let</k> <d s=34>one_tydef</d> =
-  <a s=35>new_type_definition</a> <g>"1"</g> (<g>"one_ABS"</g>,<g>"one_REP"</g>) <a s=27>EXISTS_ONE_REP</a>;;
+<k>let</k> <d s=35>one_tydef</d> =
+  <a s=36>new_type_definition</a> <g>"<d s=37>1</d>"</g> (<g>"one_ABS"</g>,<g>"one_REP"</g>) <a s=27>EXISTS_ONE_REP</a>;;
 
-<k>let</k> <d s=36>one_DEF</d> = <m c=0>new_definition</m>
- <t>`<d s=37>one</d> = @<v>x</v>:1. <a s=30>T</a>`</t>;;
+<k>let</k> <d s=38>one_DEF</d> = <m c=0>new_definition</m>
+ <t>`<d s=39>one</d> = @<v>x</v>:<a s=37>1</a>. <a s=31>T</a>`</t>;;
 
-<k>let</k> <d s=38>one</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>v</v>:1. <v>v</v> = <a s=37>one</a>`</t>,
-  <a s=39>MP_TAC</a>(<a s=40>GEN_ALL</a> (<a s=41>SPEC</a> <t>`one_REP a`</t> (<a s=42>CONJUNCT2</a> <a s=34>one_tydef</a>))) <a s=12>THEN</a>
-  <a s=20>REWRITE_TAC</a>[<a s=43>CONJUNCT1</a> <a s=34>one_tydef</a>] <a s=12>THEN</a> <a s=44>DISCH_TAC</a> <a s=12>THEN</a>
-  <a s=45>ONCE_REWRITE_TAC</a>[<a s=46>GSYM</a> (<a s=43>CONJUNCT1</a> <a s=34>one_tydef</a>)] <a s=12>THEN</a>
-  <a s=47>ASM_REWRITE_TAC</a>[]);;
+<k>let</k> <d s=40>one</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>v</v>:<a s=37>1</a>. <v>v</v> = <a s=39>one</a>`</t>,
+  <a s=41>MP_TAC</a>(<a s=42>GEN_ALL</a> (<a s=43>SPEC</a> <t>`one_REP a`</t> (<a s=44>CONJUNCT2</a> <a s=35>one_tydef</a>))) <a s=12>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=45>CONJUNCT1</a> <a s=35>one_tydef</a>] <a s=12>THEN</a> <a s=46>DISCH_TAC</a> <a s=12>THEN</a>
+  <a s=47>ONCE_REWRITE_TAC</a>[<a s=48>GSYM</a> (<a s=45>CONJUNCT1</a> <a s=35>one_tydef</a>)] <a s=12>THEN</a>
+  <a s=49>ASM_REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=48>one_axiom</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>f</v> <v>g</v>. <v>f</v> = (<v>g</v>:A-&gt;1)`</t>,
-  <a s=16>REPEAT</a> <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=45>ONCE_REWRITE_TAC</a>[<a s=26>FUN_EQ_THM</a>] <a s=12>THEN</a>
-  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=45>ONCE_REWRITE_TAC</a>[<a s=38>one</a>] <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
+<k>let</k> <d s=50>one_axiom</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>f</v> <v>g</v>. <v>f</v> = (<v>g</v>:A-&gt;<a s=37>1</a>)`</t>,
+  <a s=16>REPEAT</a> <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=47>ONCE_REWRITE_TAC</a>[<a s=26>FUN_EQ_THM</a>] <a s=12>THEN</a>
+  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=47>ONCE_REWRITE_TAC</a>[<a s=40>one</a>] <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
 
-<k>let</k> <d s=49>one_INDUCT</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>P</v>. <v>P</v> <a s=37>one</a> <a s=50>==&gt;</a> <a s=10>!</a><v>x</v>. <v>P</v> <v>x</v>`</t>,
-  <a s=45>ONCE_REWRITE_TAC</a>[<a s=38>one</a>] <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[]);;
+<k>let</k> <d s=51>one_INDUCT</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>P</v>. <v>P</v> <a s=39>one</a> <a s=52>==&gt;</a> <a s=10>!</a><v>x</v>. <v>P</v> <v>x</v>`</t>,
+  <a s=47>ONCE_REWRITE_TAC</a>[<a s=40>one</a>] <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=51>one_RECURSION</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>e</v>:A. <a s=28>?</a><v>fn</v>. <v>fn</v> <a s=37>one</a> = <v>e</v>`</t>,
-  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=29>EXISTS_TAC</a> <t>`\<v>x</v>:1. e:A`</t> <a s=12>THEN</a> <a s=31>BETA_TAC</a> <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
+<k>let</k> <d s=53>one_RECURSION</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>e</v>:A. <a s=28>?</a><v>fn</v>. <v>fn</v> <a s=39>one</a> = <v>e</v>`</t>,
+  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=30>EXISTS_TAC</a> <t>`\<v>x</v>:<a s=37>1</a>. e:A`</t> <a s=12>THEN</a> <a s=32>BETA_TAC</a> <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
 
-<k>let</k> <d s=52>one_Axiom</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>e</v>:A. <a s=53>?!</a><v>fn</v>. <v>fn</v> <a s=37>one</a> = <v>e</v>`</t>,
-  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=54>EXISTS_UNIQUE_THM</a>; <a s=51>one_RECURSION</a>] <a s=12>THEN</a>
-  <a s=16>REPEAT</a> <a s=25>STRIP_TAC</a> <a s=12>THEN</a> <a s=45>ONCE_REWRITE_TAC</a>[<a s=26>FUN_EQ_THM</a>] <a s=12>THEN</a>
-  <a s=45>ONCE_REWRITE_TAC</a> [<a s=38>one</a>] <a s=12>THEN</a> <a s=47>ASM_REWRITE_TAC</a>[]);;
+<k>let</k> <d s=54>one_Axiom</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>e</v>:A. <a s=55>?!</a><v>fn</v>. <v>fn</v> <a s=39>one</a> = <v>e</v>`</t>,
+  <a s=17>GEN_TAC</a> <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=56>EXISTS_UNIQUE_THM</a>; <a s=53>one_RECURSION</a>] <a s=12>THEN</a>
+  <a s=16>REPEAT</a> <a s=25>STRIP_TAC</a> <a s=12>THEN</a> <a s=47>ONCE_REWRITE_TAC</a>[<a s=26>FUN_EQ_THM</a>] <a s=12>THEN</a>
+  <a s=47>ONCE_REWRITE_TAC</a> [<a s=40>one</a>] <a s=12>THEN</a> <a s=49>ASM_REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=55>FORALL_ONE_THM</d> = <a s=9>prove</a>
- (<t>`(<a s=10>!</a><v>x</v>. P <v>x</v>) &lt;=&gt; P <a s=37>one</a>`</t>,
-  <a s=56>EQ_TAC</a> <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=49>one_INDUCT</a>] <a s=12>THEN</a> <a s=57>DISCH_THEN</a> <a s=58>MATCH_ACCEPT_TAC</a>);;
+<k>let</k> <d s=57>FORALL_ONE_THM</d> = <a s=9>prove</a>
+ (<t>`(<a s=10>!</a><v>x</v>. P <v>x</v>) &lt;=&gt; P <a s=39>one</a>`</t>,
+  <a s=58>EQ_TAC</a> <a s=12>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=51>one_INDUCT</a>] <a s=12>THEN</a> <a s=59>DISCH_THEN</a> <a s=60>MATCH_ACCEPT_TAC</a>);;
 
-<k>let</k> <d s=59>EXISTS_ONE_THM</d> = <a s=9>prove</a>
- (<t>`(<a s=28>?</a><v>x</v>. P <v>x</v>) &lt;=&gt; P <a s=37>one</a>`</t>,
-  <a s=60>GEN_REWRITE_TAC</a> <a s=61>I</a> [<m c=1>TAUT</m> <t>`(p &lt;=&gt; q) &lt;=&gt; (<a s=64>~</a>p &lt;=&gt; <a s=64>~</a>q)`</t>] <a s=12>THEN</a>
-  <a s=20>REWRITE_TAC</a>[<a s=65>NOT_EXISTS_THM</a>; <a s=55>FORALL_ONE_THM</a>]);;
+<k>let</k> <d s=61>EXISTS_ONE_THM</d> = <a s=9>prove</a>
+ (<t>`(<a s=28>?</a><v>x</v>. P <v>x</v>) &lt;=&gt; P <a s=39>one</a>`</t>,
+  <a s=62>GEN_REWRITE_TAC</a> <a s=63>I</a> [<m c=1>TAUT</m> <t>`(p &lt;=&gt; q) &lt;=&gt; (<a s=66>~</a>p &lt;=&gt; <a s=66>~</a>q)`</t>] <a s=12>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=67>NOT_EXISTS_THM</a>; <a s=57>FORALL_ONE_THM</a>]);;
 
-<k>let</k> <d s=66>ETA_ONE</d> = <a s=9>prove</a>
- (<t>`<a s=10>!</a><v>f</v>:1-&gt;A. (\<v>x</v>. <v>f</v> <a s=37>one</a>) = <v>f</v>`</t>,
+<k>let</k> <d s=68>ETA_ONE</d> = <a s=9>prove</a>
+ (<t>`<a s=10>!</a><v>f</v>:<a s=37>1</a>-&gt;A. (\<v>x</v>. <v>f</v> <a s=39>one</a>) = <v>f</v>`</t>,
   <a s=20>REWRITE_TAC</a>[<a s=26>FUN_EQ_THM</a>] <a s=12>THEN</a> <a s=16>REPEAT</a> <a s=17>GEN_TAC</a> <a s=12>THEN</a>
-  <a s=45>ONCE_REWRITE_TAC</a>[<a s=38>one</a>] <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
+  <a s=47>ONCE_REWRITE_TAC</a>[<a s=40>one</a>] <a s=12>THEN</a> <a s=18>REFL_TAC</a>);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Add the type "1" to the inductive type store.                             *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<a s=67>inductive_type_store</a> :=
-  (<g>"1"</g>,(1,<a s=49>one_INDUCT</a>,<a s=51>one_RECURSION</a>))::(!<a s=67>inductive_type_store</a>);;
+<a s=69>inductive_type_store</a> :=
+  (<g>"1"</g>,(1,<a s=51>one_INDUCT</a>,<a s=53>one_RECURSION</a>))::(!<a s=69>inductive_type_store</a>);;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[506,"printer.ml.html"],[520,""],[474,"drule.ml.html"],[503,"pair.ml.html"],[517,"tactics.ml.html"],[465,"bool.ml.html"],[514,"simp.ml.html"],[475,"equal.ml.html"],[471,"class.ml.html"],[519,"theorems.ml.html"],[493,"lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,85,20],[2,18,0],[3,575,19],[4,150,27],[2,19,17],[2,21,1],[2,22,18],[2,24,2],[5,907,115],[6,244,70],[7,664,54],[5,134,8],[5,350,46],[8,215,32],[8,46,4],[5,183,16],[5,518,65],[5,366,47],[2,30,3],[7,666,55],[8,216,33],[2,36,4],[2,40,5],[6,98,68],[5,688,89],[9,35,3],[2,49,6],[6,326,71],[5,474,64],[6,77,67],[5,410,55],[5,337,45],[6,79,6],[2,54,7],[9,121,14],[2,57,8],[2,58,19],[2,60,9],[5,446,58],[6,316,39],[6,249,31],[6,136,14],[6,124,13],[5,432,57],[7,670,57],[8,373,43],[7,675,59],[2,67,10],[2,72,11],[6,159,69],[2,76,12],[2,80,13],[6,481,75],[10,181,27],[2,86,14],[5,451,59],[5,639,79],[5,574,72],[2,90,15],[7,662,53],[11,20,3],[9,171,19],[9,371,52],[6,429,74],[9,233,27],[2,95,16],[9,489,65]];window.HOLDOC_SETS=[[3,4],[62,63]];</script>
+<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[506,"printer.ml.html"],[520,""],[474,"drule.ml.html"],[503,"pair.ml.html"],[517,"tactics.ml.html"],[465,"bool.ml.html"],[514,"simp.ml.html"],[475,"equal.ml.html"],[471,"class.ml.html"],[477,"fusion.ml.html"],[519,"theorems.ml.html"],[493,"lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,85,20],[2,18,0],[3,575,19],[4,150,27],[2,19,17],[2,21,1],[2,22,18],[2,24,2],[5,907,115],[6,244,70],[7,664,54],[5,134,8],[5,350,46],[8,215,32],[8,46,4],[5,183,16],[5,518,65],[5,366,47],[2,30,3],[7,666,55],[8,216,33],[2,36,4],[2,40,5],[6,98,68],[5,688,89],[9,35,3],[2,49,6],[6,326,71],[10,114,75],[5,474,64],[6,77,67],[5,410,55],[5,337,45],[6,79,6],[2,54,7],[9,121,14],[2,55,20],[2,57,8],[2,58,19],[2,60,9],[5,446,58],[6,316,39],[6,249,31],[6,136,14],[6,124,13],[5,432,57],[7,670,57],[8,373,43],[7,675,59],[2,67,10],[2,72,11],[6,159,69],[2,76,12],[2,80,13],[6,481,75],[11,181,27],[2,86,14],[5,451,59],[5,639,79],[5,574,72],[2,90,15],[7,662,53],[12,20,3],[9,171,19],[9,371,52],[6,429,74],[9,233,27],[2,95,16],[9,489,65]];window.HOLDOC_SETS=[[3,4],[64,65]];</script>
 <script src="../static/app.js"></script>
 </body>
 </html>

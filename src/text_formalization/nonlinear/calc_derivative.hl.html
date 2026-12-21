@@ -287,57 +287,57 @@ assumptions as it goes.
   <k>let</k> <k>rec</k> pre_rationalize tm = 
     <k>try</k> (
       <k>let</k> (x,y) = <a s=66>dest_binop</a> <t>`(<m c=4>pow</m>)`</t> <a href="#L185">tm</a> <k>in</k>
-	<a s=67>MATCH_MP</a> (<a s=68>INST</a> [<a href="#L187">y</a>,<t>`n:num`</t>] <a s=38>ratform_pow</a>) (<a href="#L185">pre_rationalize</a> <a href="#L187">x</a>)
+	<a s=67>MATCH_MP</a> (<a s=68>INST</a> [<a href="#L187">y</a>,<t>`n:<a s=69>num</a>`</t>] <a s=38>ratform_pow</a>) (<a href="#L185">pre_rationalize</a> <a href="#L187">x</a>)
     )
     <k>with</k> _ -&gt; 
     <k>try</k> (
-      <k>let</k> h = fst (<a s=69>strip_comb</a> <a href="#L185">tm</a>) <k>in</k>
-      <k>let</k> bin_th = <a s=70>assoc</a> <a href="#L192">h</a> <a href="#L181">binop_assoc</a> <k>in</k>
+      <k>let</k> h = fst (<a s=70>strip_comb</a> <a href="#L185">tm</a>) <k>in</k>
+      <k>let</k> bin_th = <a s=71>assoc</a> <a href="#L192">h</a> <a href="#L181">binop_assoc</a> <k>in</k>
       <k>let</k> (x,y) = <a s=66>dest_binop</a> <a href="#L192">h</a> <a href="#L185">tm</a> <k>in</k>
-	<a s=67>MATCH_MP</a> <a href="#L193">bin_th</a> (<a s=71>CONJ</a> (<a href="#L185">pre_rationalize</a> <a href="#L194">x</a>) (<a href="#L185">pre_rationalize</a> <a href="#L194">y</a>))
+	<a s=67>MATCH_MP</a> <a href="#L193">bin_th</a> (<a s=72>CONJ</a> (<a href="#L185">pre_rationalize</a> <a href="#L194">x</a>) (<a href="#L185">pre_rationalize</a> <a href="#L194">y</a>))
     )
     <k>with</k> _ -&gt; (
       <k>try</k> (
-	<k>let</k> (h,x) = <a s=72>dest_comb</a> <a href="#L185">tm</a> <k>in</k>
-	<k>let</k> un_th = <a s=70>assoc</a> <a href="#L199">h</a> <a href="#L184">unary_assoc</a> <k>in</k>
+	<k>let</k> (h,x) = <a s=73>dest_comb</a> <a href="#L185">tm</a> <k>in</k>
+	<k>let</k> un_th = <a s=71>assoc</a> <a href="#L199">h</a> <a href="#L184">unary_assoc</a> <k>in</k>
 	  <a s=67>MATCH_MP</a> <a href="#L200">un_th</a> (<a href="#L185">pre_rationalize</a> <a href="#L199">x</a>)
       )
-      <k>with</k> _ -&gt; <a s=73>SPEC</a> <a href="#L185">tm</a> <a s=61>trivial_ratform</a>) <k>in</k>
+      <k>with</k> _ -&gt; <a s=74>SPEC</a> <a href="#L185">tm</a> <a s=61>trivial_ratform</a>) <k>in</k>
     <a href="#L185">pre_rationalize</a>;;
 
-<k>let</k> <d s=74>clean_conv</d> = 
+<k>let</k> <d s=75>clean_conv</d> = 
   <k>let</k> ra = <m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>1 <m c=6>*</m> x = x <a s=10>/\</a> x <m c=6>*</m> <m c=1>&amp;</m>1 = x <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=6>*</m> x = <m c=1>&amp;</m>0 <a s=10>/\</a> 
     x <m c=6>*</m> <m c=1>&amp;</m>0 = <m c=1>&amp;</m>0 <a s=10>/\</a> <m c=1>&amp;</m>0<m c=5>+</m>x = x <a s=10>/\</a> x <m c=5>+</m> <m c=1>&amp;</m>0 = x <a s=10>/\</a> x <m c=7>-</m> <m c=1>&amp;</m>0 = x <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=7>-</m> x = <m c=8>--</m> x `</t> <k>in</k>
-    <a s=80>REWRITE_CONV</a>[<a s=28>REAL_POW_NEQ_0</a>;<a s=39>GSYM</a> <a s=81>CONJ_ASSOC</a>;
+    <a s=81>REWRITE_CONV</a>[<a s=28>REAL_POW_NEQ_0</a>;<a s=39>GSYM</a> <a s=82>CONJ_ASSOC</a>;
 		 <m c=11>TAUT</m> <t>`<a s=7>~</a>(p <a s=35>\/</a> q) &lt;=&gt; <a s=7>~</a>p <a s=10>/\</a> <a s=7>~</a>q`</t>;
-			      <a s=84>REAL_POW_POW</a>;<a s=85>REAL_POW_1</a>;<a s=86>real_pow</a>;<a s=87>REAL_POW_ONE</a>;
+			      <a s=85>REAL_POW_POW</a>;<a s=86>REAL_POW_1</a>;<a s=87>real_pow</a>;<a s=88>REAL_POW_ONE</a>;
 			      <a s=20>REAL_ENTIRE</a>;
 			      <a href="#L207">ra</a>] 
-  <a s=88>THENC</a> <a s=89>NUM_REDUCE_CONV</a>;;
+  <a s=89>THENC</a> <a s=90>NUM_REDUCE_CONV</a>;;
 
-<k>let</k> <d s=90>dest_ratform</d> rf =  snd(<a s=69>strip_comb</a> <a href="#L216">rf</a>);;
+<k>let</k> <d s=91>dest_ratform</d> rf =  snd(<a s=70>strip_comb</a> <a href="#L216">rf</a>);;
 
-<k>let</k> <d s=91>rationalize_ratform</d> = 
-  <k>let</k> rc = <a s=74>clean_conv</a> <k>in</k>
+<k>let</k> <d s=92>rationalize_ratform</d> = 
+  <k>let</k> rc = <a s=75>clean_conv</a> <k>in</k>
   <k>let</k> clean_ratform = <m c=12>MESON</m>[] 
     <t>`<a s=5>ratform</a> p r a b <a s=10>/\</a> (p = p') <a s=10>/\</a> (a = a') <a s=10>/\</a> (b = b') <a s=6>==&gt;</a> <a s=5>ratform</a> p' r a' b'`</t> <k>in</k>
   <k>fun</k> tm -&gt;
     <k>let</k> pr = <a s=65>pre_rationalize</a> <a href="#L222">tm</a> <k>in</k>
-    <k>let</k> [p;_;a;b] = <a s=90>dest_ratform</a> (<a s=95>concl</a> <a href="#L223">pr</a>) <k>in</k>
+    <k>let</k> [p;_;a;b] = <a s=91>dest_ratform</a> (<a s=96>concl</a> <a href="#L223">pr</a>) <k>in</k>
     <k>let</k> p' = <a href="#L219">rc</a> <a href="#L224">p</a> <k>in</k>
     <k>let</k> a' = <a href="#L219">rc</a> <a href="#L224">a</a> <k>in</k>
     <k>let</k> b' = <a href="#L219">rc</a> <a href="#L224">b</a> <k>in</k>
-      <a s=67>MATCH_MP</a> <a href="#L220">clean_ratform</a> (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L223">pr</a>;<a href="#L225">p'</a>;<a href="#L226">a'</a>;<a href="#L227">b'</a>]);;
+      <a s=67>MATCH_MP</a> <a href="#L220">clean_ratform</a> (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L223">pr</a>;<a href="#L225">p'</a>;<a href="#L226">a'</a>;<a href="#L227">b'</a>]);;
 
-<k>let</k> <d s=97>rationalize</d> = 
-  <a s=98>REWRITE_RULE</a>[<a s=1>ratform</a>] <a s=99>o</a> <a s=91>rationalize_ratform</a>;;
+<k>let</k> <d s=98>rationalize</d> = 
+  <a s=99>REWRITE_RULE</a>[<a s=1>ratform</a>] <a s=100>o</a> <a s=92>rationalize_ratform</a>;;
 
 <c>(* example:
 rationalize `-- (v/ u pow 3)/(&amp;1/x  + &amp;3 * (-- (u /( v * inv (w)))))`;;
 *)</c>
 
 
-<k>let</k> <d s=100>lite_imp</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=101>lite_imp</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=5>ratform</a> p (u <m c=7>-</m> v) a b <a s=10>/\</a> (p = p') <a s=10>/\</a> (a = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (p' <a s=6>==&gt;</a> (u = v))`</t>,
   <c>(* {{{ proof *)</c>
   [
@@ -346,7 +346,7 @@ rationalize `-- (v/ u pow 3)/(&amp;1/x  + &amp;3 * (-- (u /( v * inv (w)))))`;;
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=101>lite_imp2</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=102>lite_imp2</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=5>ratform</a> p (u <m c=7>-</m> v) a b <a s=10>/\</a> (p = p') <a s=10>/\</a> (a = a') <a s=6>==&gt;</a> ((p' <a s=10>/\</a> (a' = <m c=1>&amp;</m>0)) <a s=6>==&gt;</a> (u = v))`</t>,
   <c>(* {{{ proof *)</c>
   [
@@ -355,135 +355,135 @@ rationalize `-- (v/ u pow 3)/(&amp;1/x  + &amp;3 * (-- (u /( v * inv (w)))))`;;
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=102>rational_identity</d>  = 
+<k>let</k> <d s=103>rational_identity</d>  = 
   <k>let</k> sub = <t>`( <m c=7>-</m> )`</t> <k>in</k>
     <k>fun</k> tm -&gt;
-      <k>let</k> (lhs,rhs) = <a s=103>dest_eq</a> <a href="#L258">tm</a> <k>in</k>
-      <k>let</k> diff =     <a s=104>mk_binop</a> <a href="#L257">sub</a> <a href="#L259">lhs</a> <a href="#L259">rhs</a> <k>in</k>
+      <k>let</k> (lhs,rhs) = <a s=104>dest_eq</a> <a href="#L258">tm</a> <k>in</k>
+      <k>let</k> diff =     <a s=105>mk_binop</a> <a href="#L257">sub</a> <a href="#L259">lhs</a> <a href="#L259">rhs</a> <k>in</k>
       <k>let</k> rf = <a s=65>pre_rationalize</a> <a href="#L260">diff</a> <k>in</k>
-      <k>let</k> [p;_;a;_]=<a s=90>dest_ratform</a> (<a s=95>concl</a> <a href="#L261">rf</a>) <k>in</k>
-      <k>let</k> p' = <a s=74>clean_conv</a> <a href="#L262">p</a> <k>in</k>
-      <k>let</k> a' = <a s=74>clean_conv</a> <a href="#L262">a</a> <k>in</k>
+      <k>let</k> [p;_;a;_]=<a s=91>dest_ratform</a> (<a s=96>concl</a> <a href="#L261">rf</a>) <k>in</k>
+      <k>let</k> p' = <a s=75>clean_conv</a> <a href="#L262">p</a> <k>in</k>
+      <k>let</k> a' = <a s=75>clean_conv</a> <a href="#L262">a</a> <k>in</k>
 	<k>try</k> (
-	  <k>let</k> zero = <a s=27>REAL_FIELD</a> (<a s=105>mk_eq</a> (<a href="#L262">a</a>,<t>`<m c=1>&amp;</m>0`</t>)) <k>in</k>
-	    <a s=67>MATCH_MP</a> (<a s=100>lite_imp</a>) (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L261">rf</a> ;<a href="#L263">p'</a>;<a href="#L266">zero</a>])
+	  <k>let</k> zero = <a s=27>REAL_FIELD</a> (<a s=106>mk_eq</a> (<a href="#L262">a</a>,<t>`<m c=1>&amp;</m>0`</t>)) <k>in</k>
+	    <a s=67>MATCH_MP</a> (<a s=101>lite_imp</a>) (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L261">rf</a> ;<a href="#L263">p'</a>;<a href="#L266">zero</a>])
 	)
-	<k>with</k> _ -&gt; <a s=67>MATCH_MP</a> (<a s=101>lite_imp2</a>) (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L261">rf</a>;<a href="#L263">p'</a>;<a href="#L264">a'</a>]);;
+	<k>with</k> _ -&gt; <a s=67>MATCH_MP</a> (<a s=102>lite_imp2</a>) (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L261">rf</a>;<a href="#L263">p'</a>;<a href="#L264">a'</a>]);;
 
-<k>let</k> <d s=106>CALC_ID_TAC</d> gl =  (<a s=107>MATCH_MP_TAC</a> (<a s=102>rational_identity</a> (<a s=108>goal_concl</a> <a href="#L271">gl</a>))) <a href="#L271">gl</a>;;
+<k>let</k> <d s=107>CALC_ID_TAC</d> gl =  (<a s=108>MATCH_MP_TAC</a> (<a s=103>rational_identity</a> (<a s=109>goal_concl</a> <a href="#L271">gl</a>))) <a href="#L271">gl</a>;;
 
-<k>let</k> <d s=109>invert_den_lt</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=110>invert_den_lt</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>a</v> <v>b</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>a</v><m c=2>/</m><v>b</v> &lt;=&gt; <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>a</v><m c=6>*</m><v>b</v>`</t>,
   <c>(* {{{ proof *)</c>
 [
-  <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-<a s=14>REWRITE_TAC</a>  [<a s=114>real_div</a>];
-<a s=14>REWRITE_TAC</a>  [<a s=115>REAL_MUL_POS_LT</a>];
+  <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+<a s=14>REWRITE_TAC</a>  [<a s=115>real_div</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=116>REAL_MUL_POS_LT</a>];
 <a s=14>REWRITE_TAC</a>  [<m c=10>REAL_ARITH</m> <t>`<a s=59>inv</a> x <m c=13>&lt;</m> <m c=1>&amp;</m>0 &lt;=&gt; <m c=1>&amp;</m>0 <m c=13>&lt;</m> <m c=8>--</m> <a s=59>inv</a> x`</t>];
-<a s=14>REWRITE_TAC</a>  [<a s=39>GSYM</a> <a s=116>REAL_INV_NEG</a>];
-<a s=14>REWRITE_TAC</a>  [<a s=117>REAL_LT_INV_EQ</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=39>GSYM</a> <a s=117>REAL_INV_NEG</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=118>REAL_LT_INV_EQ</a>];
 <m c=9>REAL_ARITH_TAC</m> 
  ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=118>invert_den_le</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=119>invert_den_le</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>a</v> <v>b</v>. <m c=1>&amp;</m>0 <m c=14>&lt;=</m> <v>a</v><m c=2>/</m><v>b</v> &lt;=&gt; <m c=1>&amp;</m>0 <m c=14>&lt;=</m> <v>a</v><m c=6>*</m><v>b</v>`</t>,
   <c>(* {{{ proof *)</c>
 [
-  <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-<a s=14>REWRITE_TAC</a>  [<a s=114>real_div</a>];
-<a s=14>REWRITE_TAC</a>  [<a s=122>REAL_MUL_POS_LE</a>];
+  <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+<a s=14>REWRITE_TAC</a>  [<a s=115>real_div</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=123>REAL_MUL_POS_LE</a>];
 <a s=14>REWRITE_TAC</a>  [<m c=10>REAL_ARITH</m> <t>`<a s=59>inv</a> x <m c=13>&lt;</m> <m c=1>&amp;</m>0 &lt;=&gt; <m c=1>&amp;</m>0 <m c=13>&lt;</m> <m c=8>--</m> <a s=59>inv</a> x`</t>];
-<a s=14>REWRITE_TAC</a>  [<a s=39>GSYM</a> <a s=116>REAL_INV_NEG</a>];
-<a s=14>REWRITE_TAC</a>  [<a s=117>REAL_LT_INV_EQ</a>;<a s=123>Real_ext</a>.<a s=124>REAL_PROP_ZERO_INV</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=39>GSYM</a> <a s=117>REAL_INV_NEG</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=118>REAL_LT_INV_EQ</a>;<a s=124>Real_ext</a>.<a s=125>REAL_PROP_ZERO_INV</a>];
 <m c=9>REAL_ARITH_TAC</m> 
  ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=125>invert_den_eq</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=126>invert_den_eq</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>a</v> <v>b</v>. (<v>a</v><m c=2>/</m><v>b</v> = <m c=1>&amp;</m>0)  &lt;=&gt; ( <v>a</v><m c=6>*</m><v>b</v> = <m c=1>&amp;</m>0)`</t>,
   <c>(* {{{ proof *)</c>
 [
-  <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-<a s=14>REWRITE_TAC</a>  [<a s=114>real_div</a>];
+  <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+<a s=14>REWRITE_TAC</a>  [<a s=115>real_div</a>];
 <a s=14>REWRITE_TAC</a>  [<a s=20>REAL_ENTIRE</a>];
-<a s=14>REWRITE_TAC</a>  [<a s=117>REAL_LT_INV_EQ</a>;<a s=123>Real_ext</a>.<a s=124>REAL_PROP_ZERO_INV</a>];
+<a s=14>REWRITE_TAC</a>  [<a s=118>REAL_LT_INV_EQ</a>;<a s=124>Real_ext</a>.<a s=125>REAL_PROP_ZERO_INV</a>];
  ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=126>imp_lt</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=127>imp_lt</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>p</v> <v>p'</v> <v>x</v> <v>a</v> <v>a'</v> <v>b</v> <v>b'</v>. (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>x</v>) <a s=10>/\</a> (<a s=5>ratform</a> <v>p</v> <v>x</v> <v>a</v> <v>b</v>) <a s=10>/\</a> (<v>p</v> = <v>p'</v>) <a s=10>/\</a> (<v>a</v> = <v>a'</v>) <a s=10>/\</a> (<v>b</v> = <v>b'</v>) <a s=6>==&gt;</a> (<v>p'</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>a'</v> <m c=6>*</m> <v>b'</v>)`</t>,
   <c>(* {{{ proof *)</c>
 [
 <a s=14>REWRITE_TAC</a> [<a s=1>ratform</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> ;
-<a s=19>ASM_MESON_TAC</a> [<a s=109>invert_den_lt</a>]
+<a s=19>ASM_MESON_TAC</a> [<a s=110>invert_den_lt</a>]
 ]);;
   <c>(* }}} *)</c>
 
 
-<k>let</k> <d s=127>imp_le</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=128>imp_le</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>p</v> <v>p'</v> <v>x</v> <v>a</v> <v>a'</v> <v>b</v> <v>b'</v>. (<m c=1>&amp;</m>0 <m c=14>&lt;=</m> <v>x</v>) <a s=10>/\</a> (<a s=5>ratform</a> <v>p</v> <v>x</v> <v>a</v> <v>b</v>) <a s=10>/\</a> (<v>p</v> = <v>p'</v>) <a s=10>/\</a> (<v>a</v> = <v>a'</v>) <a s=10>/\</a> (<v>b</v> = <v>b'</v>) <a s=6>==&gt;</a> (<v>p'</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=14>&lt;=</m> <v>a'</v> <m c=6>*</m> <v>b'</v>)`</t>,
   <c>(* {{{ proof *)</c>
 [
 <a s=14>REWRITE_TAC</a> [<a s=1>ratform</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> ;
-<a s=19>ASM_MESON_TAC</a> [<a s=118>invert_den_le</a>]
+<a s=19>ASM_MESON_TAC</a> [<a s=119>invert_den_le</a>]
 ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=128>imp_eq</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=129>imp_eq</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>p</v> <v>p'</v> <v>x</v> <v>a</v> <v>a'</v> <v>b</v> <v>b'</v>. (<v>x</v>= <m c=1>&amp;</m>0) <a s=10>/\</a> (<a s=5>ratform</a> <v>p</v> <v>x</v> <v>a</v> <v>b</v>) <a s=10>/\</a> (<v>p</v> = <v>p'</v>) <a s=10>/\</a> (<v>a</v> = <v>a'</v>) <a s=10>/\</a> (<v>b</v> = <v>b'</v>) <a s=6>==&gt;</a> (<v>p'</v> <a s=10>/\</a> <a s=7>~</a>(<v>b'</v> = <m c=1>&amp;</m>0) <a s=6>==&gt;</a>  (<v>a'</v>= <m c=1>&amp;</m>0 ))`</t>,
   <c>(* {{{ proof *)</c>
 [
 <a s=14>REWRITE_TAC</a> [<a s=1>ratform</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> ;
-<a s=19>ASM_MESON_TAC</a> [<a s=125>invert_den_eq</a>;<a s=20>REAL_ENTIRE</a>]
+<a s=19>ASM_MESON_TAC</a> [<a s=126>invert_den_eq</a>;<a s=20>REAL_ENTIRE</a>]
 ]);;
   <c>(* }}} *)</c>
 
 
-<k>let</k> <d s=129>imp_nz</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=130>imp_nz</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>p</v> <v>p'</v> <v>x</v> <v>a</v> <v>a'</v> <v>b</v> <v>b'</v>. <a s=7>~</a>(<v>x</v>= <m c=1>&amp;</m>0) <a s=10>/\</a> (<a s=5>ratform</a> <v>p</v> <v>x</v> <v>a</v> <v>b</v>) <a s=10>/\</a> (<v>p</v> = <v>p'</v>) <a s=10>/\</a> (<v>a</v> = <v>a'</v>) <a s=10>/\</a> (<v>b</v> = <v>b'</v>) <a s=6>==&gt;</a> (<v>p'</v> <a s=6>==&gt;</a>  (<a s=7>~</a>(<v>a'</v> = <m c=1>&amp;</m>0) <a s=10>/\</a> <a s=7>~</a>(<v>b'</v> = <m c=1>&amp;</m>0)))`</t>,
   <c>(* {{{ proof *)</c>
 [
 <a s=14>REWRITE_TAC</a> [<a s=1>ratform</a>];
-<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> <a s=15>THEN</a> <a s=19>ASM_MESON_TAC</a> [<a s=125>invert_den_eq</a>;<a s=20>REAL_ENTIRE</a>]
+<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> <a s=15>THEN</a> <a s=19>ASM_MESON_TAC</a> [<a s=126>invert_den_eq</a>;<a s=20>REAL_ENTIRE</a>]
 ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=130>dest_nz</d>  = 
+<k>let</k> <d s=131>dest_nz</d>  = 
   <k>let</k> neg = <t>`(<a s=7>~</a>)`</t> <k>in</k>
     <k>fun</k> tm -&gt; 
-      <k>let</k> (a,b) = <a s=72>dest_comb</a> <a href="#L355">tm</a> <k>in</k>
+      <k>let</k> (a,b) = <a s=73>dest_comb</a> <a href="#L355">tm</a> <k>in</k>
       <k>let</k> _ = (<a href="#L356">a</a> = <a href="#L354">neg</a>) || failwith <g>"not a negation"</g> <k>in</k>
-	<a s=103>dest_eq</a> <a href="#L356">b</a>;;
+	<a s=104>dest_eq</a> <a href="#L356">b</a>;;
 
 <c>(* clear the denominator of an inequality *)</c>
 
-<k>let</k> <d s=131>rational_ineq_rule</d>  = 
+<k>let</k> <d s=132>rational_ineq_rule</d>  = 
   <k>let</k> lt = <t>`(<m c=13>&lt;</m>)`</t> <k>in</k>
   <k>let</k> le = <t>`(<m c=14>&lt;=</m>)`</t> <k>in</k>
   <k>let</k> ra1 = <m c=10>REAL_ARITH</m> <t>`a <m c=13>&lt;</m> b &lt;=&gt; <m c=1>&amp;</m>0 <m c=13>&lt;</m> b <m c=7>-</m> a`</t> <k>in</k>
   <k>let</k> ra2 = <m c=10>REAL_ARITH</m> <t>`a <m c=14>&lt;=</m> b &lt;=&gt; <m c=1>&amp;</m>0 <m c=14>&lt;=</m> b <m c=7>-</m> a`</t> <k>in</k>
   <k>let</k> ra3 = <m c=10>REAL_ARITH</m> <t>`(x = y) &lt;=&gt; (x <m c=7>-</m> y = <m c=1>&amp;</m>0)`</t> <k>in</k> 
   <k>let</k> ineq_types = 
-    [snd <a s=99>o</a> (<a s=66>dest_binop</a> <a href="#L363">lt</a> ), <a s=126>imp_lt</a>;
-     snd <a s=99>o</a> (<a s=66>dest_binop</a> <a href="#L364">le</a> ), <a s=127>imp_le</a>;
-     fst <a s=99>o</a> (<a s=103>dest_eq</a> ), <a s=128>imp_eq</a>;
-     fst <a s=99>o</a> (<a s=130>dest_nz</a>), <a s=129>imp_nz</a>] <k>in</k>
+    [snd <a s=100>o</a> (<a s=66>dest_binop</a> <a href="#L363">lt</a> ), <a s=127>imp_lt</a>;
+     snd <a s=100>o</a> (<a s=66>dest_binop</a> <a href="#L364">le</a> ), <a s=128>imp_le</a>;
+     fst <a s=100>o</a> (<a s=104>dest_eq</a> ), <a s=129>imp_eq</a>;
+     fst <a s=100>o</a> (<a s=131>dest_nz</a>), <a s=130>imp_nz</a>] <k>in</k>
     <k>fun</k> thm -&gt;
-      <k>let</k> thm' = <a s=98>REWRITE_RULE</a>[<a s=132>real_gt</a>;<a s=133>real_ge</a>] <a href="#L373">thm</a>  <k>in</k>
-      <k>let</k> thm' = <a s=134>ONCE_REWRITE_RULE</a> [<a href="#L365">ra1</a>] <a href="#L374">thm'</a> <k>in</k>
-      <k>let</k> thm' = <a s=134>ONCE_REWRITE_RULE</a> [<a href="#L366">ra2</a>] <a href="#L375">thm'</a> <k>in</k>
-      <k>let</k> thm' = <a s=134>ONCE_REWRITE_RULE</a> [<a href="#L367">ra3</a>] <a href="#L376">thm'</a> <k>in</k>
-      <k>let</k> (diff,imp) = <a s=135>tryfind</a> (<k>fun</k> (d,imp) -&gt; (<a href="#L378">d</a>(<a s=95>concl</a> <a href="#L377">thm'</a>),<a href="#L378">imp</a>)) <a href="#L368">ineq_types</a> <k>in</k>
+      <k>let</k> thm' = <a s=99>REWRITE_RULE</a>[<a s=133>real_gt</a>;<a s=134>real_ge</a>] <a href="#L373">thm</a>  <k>in</k>
+      <k>let</k> thm' = <a s=135>ONCE_REWRITE_RULE</a> [<a href="#L365">ra1</a>] <a href="#L374">thm'</a> <k>in</k>
+      <k>let</k> thm' = <a s=135>ONCE_REWRITE_RULE</a> [<a href="#L366">ra2</a>] <a href="#L375">thm'</a> <k>in</k>
+      <k>let</k> thm' = <a s=135>ONCE_REWRITE_RULE</a> [<a href="#L367">ra3</a>] <a href="#L376">thm'</a> <k>in</k>
+      <k>let</k> (diff,imp) = <a s=136>tryfind</a> (<k>fun</k> (d,imp) -&gt; (<a href="#L378">d</a>(<a s=96>concl</a> <a href="#L377">thm'</a>),<a href="#L378">imp</a>)) <a href="#L368">ineq_types</a> <k>in</k>
       <k>let</k> rf = <a s=65>pre_rationalize</a> <a href="#L378">diff</a> <k>in</k>
-      <k>let</k> [p;_;a;b]=<a s=90>dest_ratform</a> (<a s=95>concl</a> <a href="#L379">rf</a>) <k>in</k>
-      <k>let</k> p' = <a s=74>clean_conv</a> <a href="#L380">p</a> <k>in</k>
-      <k>let</k> a' = <a s=74>clean_conv</a> <a href="#L380">a</a> <k>in</k>
-      <k>let</k> b' = <a s=74>clean_conv</a> <a href="#L380">b</a> <k>in</k>
-      <k>let</k> thm' = <a s=67>MATCH_MP</a> (<a href="#L378">imp</a>) (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L377">thm'</a>;<a href="#L379">rf</a> ;<a href="#L381">p'</a>;<a href="#L382">a'</a>;<a href="#L383">b'</a>]) <k>in</k>
+      <k>let</k> [p;_;a;b]=<a s=91>dest_ratform</a> (<a s=96>concl</a> <a href="#L379">rf</a>) <k>in</k>
+      <k>let</k> p' = <a s=75>clean_conv</a> <a href="#L380">p</a> <k>in</k>
+      <k>let</k> a' = <a s=75>clean_conv</a> <a href="#L380">a</a> <k>in</k>
+      <k>let</k> b' = <a s=75>clean_conv</a> <a href="#L380">b</a> <k>in</k>
+      <k>let</k> thm' = <a s=67>MATCH_MP</a> (<a href="#L378">imp</a>) (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L377">thm'</a>;<a href="#L379">rf</a> ;<a href="#L381">p'</a>;<a href="#L382">a'</a>;<a href="#L383">b'</a>]) <k>in</k>
 	<a href="#L384">thm'</a>;;
 
 <c>(* Example:
@@ -501,25 +501,25 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 <c>(* DERIV FORM                                              *)</c>
 
 
-  <k>let</k> <d s=136>derived_form</d> = <m c=0>new_definition</m>
-    <t>`<d s=137>derived_form</d> p f f' x s = (p <a s=6>==&gt;</a> (f <a s=138>has_real_derivative</a> f') (<a s=139>atreal</a> x <a s=140>within</a> s))`</t>;;
+  <k>let</k> <d s=137>derived_form</d> = <m c=0>new_definition</m>
+    <t>`<d s=138>derived_form</d> p f f' x s = (p <a s=6>==&gt;</a> (f <a s=139>has_real_derivative</a> f') (<a s=140>atreal</a> x <a s=141>within</a> s))`</t>;;
 
-  <k>let</k> <d s=141>deriv_tac</d> =   <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>] <a s=15>THEN</a>
+  <k>let</k> <d s=142>deriv_tac</d> =   <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>] <a s=15>THEN</a>
 <c>(*    REPEAT GEN_TAC THEN
     COND_CASES_TAC THEN 
     REWRITE_TAC[] THEN     *)</c>
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>  <a s=15>THEN</a> 
     <a s=24>ASM_REWRITE_TAC</a>[]  <a s=15>THEN</a> 
-    <a s=142>FIRST</a> (<a s=143>map</a> <a s=107>MATCH_MP_TAC</a> [
-	     <a s=144>HAS_REAL_DERIVATIVE_ADD</a>;
-	     <a s=145>HAS_REAL_DERIVATIVE_SUB</a>;
-	     <a s=146>HAS_REAL_DERIVATIVE_MUL_ATREAL</a>;
-	     <a s=147>HAS_REAL_DERIVATIVE_MUL_WITHIN</a>;
-	     <a s=148>HAS_REAL_DERIVATIVE_DIV_ATREAL</a>; 
-	     <a s=149>HAS_REAL_DERIVATIVE_DIV_WITHIN</a>;
-	     <a s=150>HAS_REAL_DERIVATIVE_NEG</a>;
-	     <a s=151>HAS_REAL_DERIVATIVE_POW_WITHIN</a>; 
-	     <a s=152>HAS_REAL_DERIVATIVE_POW_ATREAL</a>
+    <a s=143>FIRST</a> (<a s=144>map</a> <a s=108>MATCH_MP_TAC</a> [
+	     <a s=145>HAS_REAL_DERIVATIVE_ADD</a>;
+	     <a s=146>HAS_REAL_DERIVATIVE_SUB</a>;
+	     <a s=147>HAS_REAL_DERIVATIVE_MUL_ATREAL</a>;
+	     <a s=148>HAS_REAL_DERIVATIVE_MUL_WITHIN</a>;
+	     <a s=149>HAS_REAL_DERIVATIVE_DIV_ATREAL</a>; 
+	     <a s=150>HAS_REAL_DERIVATIVE_DIV_WITHIN</a>;
+	     <a s=151>HAS_REAL_DERIVATIVE_NEG</a>;
+	     <a s=152>HAS_REAL_DERIVATIVE_POW_WITHIN</a>; 
+	     <a s=153>HAS_REAL_DERIVATIVE_POW_ATREAL</a>
 	   ]) <a s=15>THEN</a>
     <a s=19>ASM_MESON_TAC</a>[];;
 
@@ -684,35 +684,35 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 <c>(* REDO *)</c>
 
 
-  <k>let</k> <d s=153>derived_form_add</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=5>+</m> f2 <v>x</v>)  (f1'<m c=5>+</m>f2') <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=154>derived_form_add</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=5>+</m> f2 <v>x</v>)  (f1'<m c=5>+</m>f2') <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=141>deriv_tac</a>;
+  <a s=142>deriv_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=154>derived_form_sub</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v>  <a s=6>==&gt;</a> <a s=137>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=7>-</m> f2 <v>x</v>) (f1'<m c=7>-</m>f2') <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=155>derived_form_sub</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v>  <a s=6>==&gt;</a> <a s=138>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=7>-</m> f2 <v>x</v>) (f1'<m c=7>-</m>f2') <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=141>deriv_tac</a>;
+    <a s=142>deriv_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=155>derived_form_mul</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v>  <a s=6>==&gt;</a> <a s=137>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=6>*</m> f2 <v>x</v>)  (f1 <v>x</v> <m c=6>*</m> f2' <m c=5>+</m> f1' <m c=6>*</m> f2 <v>x</v>) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=156>derived_form_mul</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v>  <a s=6>==&gt;</a> <a s=138>derived_form</a> (p1 <a s=10>/\</a> p2)  (\<v>x</v>. f1 <v>x</v> <m c=6>*</m> f2 <v>x</v>)  (f1 <v>x</v> <m c=6>*</m> f2' <m c=5>+</m> f1' <m c=6>*</m> f2 <v>x</v>) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=141>deriv_tac</a>;
+    <a s=142>deriv_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=156>derived_form_div</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (p1 <a s=10>/\</a> p2 <a s=10>/\</a> <a s=7>~</a>(f2 <v>x</v> = <m c=1>&amp;</m>0))  (\<v>x</v>. f1 <v>x</v> <m c=2>/</m> f2 <v>x</v>)    ((f1'  <m c=6>*</m> f2 <v>x</v> <m c=7>-</m> f1 <v>x</v> <m c=6>*</m> f2')<m c=2>/</m>(f2 <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=157>derived_form_div</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (p1 <a s=10>/\</a> p2 <a s=10>/\</a> <a s=7>~</a>(f2 <v>x</v> = <m c=1>&amp;</m>0))  (\<v>x</v>. f1 <v>x</v> <m c=2>/</m> f2 <v>x</v>)    ((f1'  <m c=6>*</m> f2 <v>x</v> <m c=7>-</m> f1 <v>x</v> <m c=6>*</m> f2')<m c=2>/</m>(f2 <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=141>deriv_tac</a>;
+    <a s=142>deriv_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
@@ -726,128 +726,128 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
   (* }}} *)
 *)</c>
 
-  <k>let</k> <d s=157>derived_form_pow</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>n</v> <v>x</v> <v>s</v>.  <a s=137>derived_form</a> p f f' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> p (\<v>x</v>.  f <v>x</v> <m c=4>pow</m> <v>n</v>)  (<m c=1>&amp;</m><v>n</v> <m c=6>*</m> f <v>x</v> <m c=4>pow</m> (<v>n</v><m c=7>-</m>1)<m c=6>*</m> f') <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=158>derived_form_pow</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>n</v> <v>x</v> <v>s</v>.  <a s=138>derived_form</a> p f f' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> p (\<v>x</v>.  f <v>x</v> <m c=4>pow</m> <v>n</v>)  (<m c=1>&amp;</m><v>n</v> <m c=6>*</m> f <v>x</v> <m c=4>pow</m> (<v>n</v><m c=7>-</m>1)<m c=6>*</m> f') <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=141>deriv_tac</a>;
+    <a s=142>deriv_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=158>deriv_fn_tac</d> =     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> <a s=15>THEN</a>
-  <a s=24>ASM_REWRITE_TAC</a>[<a s=136>derived_form</a>] <a s=15>THEN</a>
+  <k>let</k> <d s=159>deriv_fn_tac</d> =     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=24>ASM_REWRITE_TAC</a>[<a s=137>derived_form</a>] <a s=15>THEN</a>
   <c>(* COND_CASES_TAC THEN  *)</c>
-  <a s=19>ASM_MESON_TAC</a>[ <a s=159>HAS_REAL_DERIVATIVE_CONST</a>;
-		 <a s=160>HAS_REAL_DERIVATIVE_ATREAL_WITHIN</a>;
-		 <a s=161>HAS_REAL_DERIVATIVE_SIN</a>;
-		 <a s=162>HAS_REAL_DERIVATIVE_COS</a>;
-		 <a s=163>HAS_REAL_DERIVATIVE_SQRT</a>;
-		 <a s=164>HAS_REAL_DERIVATIVE_ATN</a>;
-		 <a s=165>HAS_REAL_DERIVATIVE_ACS</a>;
-		 <a s=166>HAS_REAL_DERIVATIVE_ASN</a>;
-		 <a s=167>HAS_REAL_DERIVATIVE_INV_BASIC</a>;
+  <a s=19>ASM_MESON_TAC</a>[ <a s=160>HAS_REAL_DERIVATIVE_CONST</a>;
+		 <a s=161>HAS_REAL_DERIVATIVE_ATREAL_WITHIN</a>;
+		 <a s=162>HAS_REAL_DERIVATIVE_SIN</a>;
+		 <a s=163>HAS_REAL_DERIVATIVE_COS</a>;
+		 <a s=164>HAS_REAL_DERIVATIVE_SQRT</a>;
+		 <a s=165>HAS_REAL_DERIVATIVE_ATN</a>;
+		 <a s=166>HAS_REAL_DERIVATIVE_ACS</a>;
+		 <a s=167>HAS_REAL_DERIVATIVE_ASN</a>;
+		 <a s=168>HAS_REAL_DERIVATIVE_INV_BASIC</a>;
 	       ];;
 
-  <k>let</k> <d s=168>derived_form_neg</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> <a s=62>T</a> ( <m c=8>--</m> )  (<m c=8>--</m> <m c=1>&amp;</m>1) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=169>derived_form_neg</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> <a s=62>T</a> ( <m c=8>--</m> )  (<m c=8>--</m> <m c=1>&amp;</m>1) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
-    <a s=169>SUBGOAL_THEN</a> <t>`( <m c=8>--</m> ) = (\<v>x</v>. <m c=8>--</m><v>x</v>)`</t>  <a s=170>SUBST1_TAC</a>;
-    <a s=107>MATCH_MP_TAC</a> <a s=171>EQ_EXT</a>;
+    <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
+    <a s=170>SUBGOAL_THEN</a> <t>`( <m c=8>--</m> ) = (\<v>x</v>. <m c=8>--</m><v>x</v>)`</t>  <a s=171>SUBST1_TAC</a>;
+    <a s=108>MATCH_MP_TAC</a> <a s=172>EQ_EXT</a>;
     <a s=36>MESON_TAC</a>[];
-    <a s=172>BETA_TAC</a>;
-    <a s=107>MATCH_MP_TAC</a> <a s=150>HAS_REAL_DERIVATIVE_NEG</a>;
-    <a s=14>REWRITE_TAC</a>[<a s=173>HAS_REAL_DERIVATIVE_ID</a>];
+    <a s=173>BETA_TAC</a>;
+    <a s=108>MATCH_MP_TAC</a> <a s=151>HAS_REAL_DERIVATIVE_NEG</a>;
+    <a s=14>REWRITE_TAC</a>[<a s=174>HAS_REAL_DERIVATIVE_ID</a>];
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=174>derived_form_const</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>c</v> <v>x</v> <v>s</v>. <a s=137>derived_form</a> <a s=62>T</a>  (\<v>x</v>. <v>c</v>)  (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=175>derived_form_const</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>c</v> <v>x</v> <v>s</v>. <a s=138>derived_form</a> <a s=62>T</a>  (\<v>x</v>. <v>c</v>)  (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=175>derived_form_sin</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> <a s=62>T</a> <a s=176>sin</a> (<a s=177>cos</a> <v>x</v>) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=176>derived_form_sin</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> <a s=62>T</a> <a s=177>sin</a> (<a s=178>cos</a> <v>x</v>) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=178>derived_form_cos</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> <a s=62>T</a> <a s=177>cos</a> (<m c=8>--</m> <a s=176>sin</a> <v>x</v>) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=179>derived_form_cos</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> <a s=62>T</a> <a s=178>cos</a> (<m c=8>--</m> <a s=177>sin</a> <v>x</v>) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=179>derived_form_sqrt</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>x</v>) <a s=180>sqrt</a> (<a s=59>inv</a> (<m c=1>&amp;</m>2 <m c=6>*</m> <a s=180>sqrt</a> <v>x</v>)) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=180>derived_form_sqrt</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>x</v>) <a s=181>sqrt</a> (<a s=59>inv</a> (<m c=1>&amp;</m>2 <m c=6>*</m> <a s=181>sqrt</a> <v>x</v>)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
     [
-      <a s=158>deriv_fn_tac</a>;
+      <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=181>derived_form_atn</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> <a s=62>T</a> <a s=182>atn</a> (<a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=182>derived_form_atn</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> <a s=62>T</a> <a s=183>atn</a> (<a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=183>derived_form_acs</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> (<m c=15>abs</m> <v>x</v> <m c=13>&lt;</m> <m c=1>&amp;</m>1) <a s=186>acs</a> (<m c=8>--</m> <a s=59>inv</a> (<a s=180>sqrt</a>(<m c=1>&amp;</m>1 <m c=7>-</m> <v>x</v> <m c=4>pow</m> 2))) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=184>derived_form_acs</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> (<m c=15>abs</m> <v>x</v> <m c=13>&lt;</m> <m c=1>&amp;</m>1) <a s=187>acs</a> (<m c=8>--</m> <a s=59>inv</a> (<a s=181>sqrt</a>(<m c=1>&amp;</m>1 <m c=7>-</m> <v>x</v> <m c=4>pow</m> 2))) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=187>derived_form_asn</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> (<m c=15>abs</m> <v>x</v> <m c=13>&lt;</m> <m c=1>&amp;</m>1) <a s=188>asn</a> ( <a s=59>inv</a> (<a s=180>sqrt</a>(<m c=1>&amp;</m>1 <m c=7>-</m> <v>x</v> <m c=4>pow</m> 2))) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=188>derived_form_asn</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> (<m c=15>abs</m> <v>x</v> <m c=13>&lt;</m> <m c=1>&amp;</m>1) <a s=189>asn</a> ( <a s=59>inv</a> (<a s=181>sqrt</a>(<m c=1>&amp;</m>1 <m c=7>-</m> <v>x</v> <m c=4>pow</m> 2))) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
 
-  <k>let</k> <d s=189>derived_form_inv</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> (<a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0)) <a s=59>inv</a>  (<m c=8>--</m> <a s=59>inv</a> (<v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=190>derived_form_inv</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> (<a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0)) <a s=59>inv</a>  (<m c=8>--</m> <a s=59>inv</a> (<v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=158>deriv_fn_tac</a>;
+    <a s=159>deriv_fn_tac</a>;
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=190>derived_form_id</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> <a s=62>T</a> (\<v>x</v>. <v>x</v>)  (<m c=1>&amp;</m>1) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=191>derived_form_id</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> <a s=62>T</a> (\<v>x</v>. <v>x</v>)  (<m c=1>&amp;</m>1) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-  <a s=24>ASM_REWRITE_TAC</a>[<a s=136>derived_form</a>;<a s=173>HAS_REAL_DERIVATIVE_ID</a>];
+  <a s=24>ASM_REWRITE_TAC</a>[<a s=137>derived_form</a>;<a s=174>HAS_REAL_DERIVATIVE_ID</a>];
   ]);;
   <c>(* }}} *)</c>
 
-  <k>let</k> <d s=191>derived_form_chain</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=137>derived_form</a> p g g' (f1 <v>x</v>) (:<a s=192>real</a>) <a s=10>/\</a> <a s=137>derived_form</a> p' f2 f' <v>x</v> <v>s</v> <a s=10>/\</a> (f1=f2) <a s=6>==&gt;</a> <a s=137>derived_form</a> (p <a s=10>/\</a> p' )  (\<v>x</v>.  g(f1 <v>x</v>))  (f' <m c=6>*</m> g') <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=192>derived_form_chain</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>.  <a s=138>derived_form</a> p g g' (f1 <v>x</v>) (:<a s=193>real</a>) <a s=10>/\</a> <a s=138>derived_form</a> p' f2 f' <v>x</v> <v>s</v> <a s=10>/\</a> (f1=f2) <a s=6>==&gt;</a> <a s=138>derived_form</a> (p <a s=10>/\</a> p' )  (\<v>x</v>.  g(f1 <v>x</v>))  (f' <m c=6>*</m> g') <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+    <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`(\<v>t</v>. ((<v>t</v> = (f1:<a s=192>real</a>-&gt;<a s=192>real</a>) x) <a s=10>/\</a> p))`</t>;<t>`(f1:<a s=192>real</a>-&gt;<a s=192>real</a>)`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>)`</t>] (<a s=68>INST</a> [<t>`(\(<v>t</v>:<a s=192>real</a>). (g':<a s=192>real</a>))`</t>,<t>`g':<a s=192>real</a>-&gt;<a s=192>real</a>`</t>] <a s=194>HAS_REAL_DERIVATIVE_CHAIN</a>));
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`(\<v>t</v>. ((<v>t</v> = (f1:<a s=193>real</a>-&gt;<a s=193>real</a>) x) <a s=10>/\</a> p))`</t>;<t>`(f1:<a s=193>real</a>-&gt;<a s=193>real</a>)`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>)`</t>] (<a s=68>INST</a> [<t>`(\(<v>t</v>:<a s=193>real</a>). (g':<a s=193>real</a>))`</t>,<t>`g':<a s=193>real</a>-&gt;<a s=193>real</a>`</t>] <a s=195>HAS_REAL_DERIVATIVE_CHAIN</a>));
     <a s=23>ANTS_TAC</a>;
-    <a s=113>GEN_TAC</a>;
-    <a s=172>BETA_TAC</a>;
-    <a s=19>ASM_MESON_TAC</a>[<a s=195>WITHINREAL_UNIV</a>];
+    <a s=114>GEN_TAC</a>;
+    <a s=173>BETA_TAC</a>;
+    <a s=19>ASM_MESON_TAC</a>[<a s=196>WITHINREAL_UNIV</a>];
     <a s=16>REPEAT</a> (<a s=25>POP_ASSUM</a> <a s=22>MP_TAC</a>);
     <c>(* *)</c>
     <a s=19>ASM_MESON_TAC</a>[];
@@ -855,28 +855,28 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
   <c>(* }}} *)</c>
 
 
-<k>let</k> <d s=196>derived_form_generic</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>f</v> <v>f'</v> <v>x</v> <v>s</v>. <a s=137>derived_form</a>   (<a s=137>derived_form</a> <a s=62>T</a> <v>f</v> (<v>f'</v>) <v>x</v> <v>s</v>) <v>f</v> (<v>f'</v>) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=197>derived_form_generic</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>f</v> <v>f'</v> <v>x</v> <v>s</v>. <a s=138>derived_form</a>   (<a s=138>derived_form</a> <a s=62>T</a> <v>f</v> (<v>f'</v>) <v>x</v> <v>s</v>) <v>f</v> (<v>f'</v>) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-    <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+    <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
   ]);;
 
 
 <c>(* START OF NICK VOLKER'S CODE *)</c>
 
 
- <k>let</k> <d s=197>x2notless0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=192>real</a>. <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t>,
+ <k>let</k> <d s=198>x2notless0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=193>real</a>. <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t>,
 				       [
 <a s=17>STRIP_TAC</a>;
-<a s=169>SUBGOAL_THEN</a> <t>`x = <m c=1>&amp;</m>0 <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t> <a s=22>MP_TAC</a>;
+<a s=170>SUBGOAL_THEN</a> <t>`x = <m c=1>&amp;</m>0 <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t> <a s=22>MP_TAC</a>;
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>] <a s=198>Trigonometry2</a>.<a s=199>POW2_EQ_0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>] <a s=199>Trigonometry2</a>.<a s=200>POW2_EQ_0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <m c=9>REAL_ARITH_TAC</m>;
-<a s=169>SUBGOAL_THEN</a> <t>`<a s=7>~</a>(x = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t> <a s=22>MP_TAC</a>;
+<a s=170>SUBGOAL_THEN</a> <t>`<a s=7>~</a>(x = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t> <a s=22>MP_TAC</a>;
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>] (<a s=200>GENL</a>[<t>`a:<a s=192>real</a>`</t>] <a s=198>Trigonometry2</a>.<a s=201>NOT_ZERO_EQ_POW2_LT</a>));
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>] (<a s=201>GENL</a>[<t>`a:<a s=193>real</a>`</t>] <a s=199>Trigonometry2</a>.<a s=202>NOT_ZERO_EQ_POW2_LT</a>));
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
 <a s=22>MP_TAC</a> (<a s=27>REAL_FIELD</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> x <m c=4>pow</m> 2 <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0)`</t>);
@@ -884,45 +884,45 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 <a s=19>ASM_MESON_TAC</a>[];
 				       ]);;
 
-  <k>let</k> <d s=202>x2notlesseq0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=192>real</a>. <a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>,
+  <k>let</k> <d s=203>x2notlesseq0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=193>real</a>. <a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>,
 					 [
 <a s=17>STRIP_TAC</a>;
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>] (<a s=200>GENL</a>[<t>`a:<a s=192>real</a>`</t>] <a s=198>Trigonometry2</a>.<a s=201>NOT_ZERO_EQ_POW2_LT</a>));
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>] (<a s=201>GENL</a>[<t>`a:<a s=193>real</a>`</t>] <a s=199>Trigonometry2</a>.<a s=202>NOT_ZERO_EQ_POW2_LT</a>));
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
 <a s=22>MP_TAC</a> (<a s=27>REAL_FIELD</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> x <m c=4>pow</m> 2 <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>);
 <a s=19>ASM_MESON_TAC</a>[];
 					 ]);;
 
-  <k>let</k> <d s=203>sumsquaresnot0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=192>real</a> y:<a s=192>real</a>. <a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> y <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>,
+  <k>let</k> <d s=204>sumsquaresnot0</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v>:<a s=193>real</a> y:<a s=193>real</a>. <a s=7>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(<v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> y <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>,
 					   [
 <a s=17>STRIP_TAC</a>;
 <a s=17>STRIP_TAC</a>;
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>] <a s=202>x2notlesseq0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>] <a s=203>x2notlesseq0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`y:<a s=192>real</a>`</t>] <a s=197>x2notless0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`y:<a s=193>real</a>`</t>] <a s=198>x2notless0</a>);
 <a s=17>STRIP_TAC</a>;
 <a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<a s=7>~</a>(x <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0) <a s=10>/\</a> <a s=7>~</a>(y <m c=4>pow</m> 2 <m c=13>&lt;</m> <m c=1>&amp;</m>0) <a s=6>==&gt;</a> <a s=7>~</a>(x <m c=4>pow</m> 2 <m c=5>+</m> y <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0)`</t>);
 <a s=19>ASM_MESON_TAC</a>[];
 					   ]);;
 
- <k>let</k> <d s=204>notzerodenom</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>a</v>:<a s=192>real</a> b:<a s=192>real</a> c:<a s=192>real</a> d:<a s=192>real</a>. (<a s=7>~</a>(b = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (c<m c=2>/</m>b) <m c=4>pow</m> 2) = (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2))`</t>,
+ <k>let</k> <d s=205>notzerodenom</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>a</v>:<a s=193>real</a> b:<a s=193>real</a> c:<a s=193>real</a> d:<a s=193>real</a>. (<a s=7>~</a>(b = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (c<m c=2>/</m>b) <m c=4>pow</m> 2) = (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2))`</t>,
 					 [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`b:<a s=192>real</a>`</t>;<t>`c:<a s=192>real</a>`</t>] <a s=203>sumsquaresnot0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`b:<a s=193>real</a>`</t>;<t>`c:<a s=193>real</a>`</t>] <a s=204>sumsquaresnot0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
 <a s=22>MP_TAC</a> (<a s=27>REAL_FIELD</a> <t>`<a s=7>~</a>(b = <m c=1>&amp;</m>0) <a s=10>/\</a> <a s=7>~</a>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (a<m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (c<m c=2>/</m>b) <m c=4>pow</m> 2) = (a<m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2)`</t>);
 <a s=19>ASM_MESON_TAC</a>[];
 					 ]);;
 
- <k>let</k> <d s=205>notzerodenom2</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>a</v>:<a s=192>real</a> b:<a s=192>real</a> c:<a s=192>real</a> d:<a s=192>real</a>. (<a s=7>~</a>(c = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(c <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (b<m c=2>/</m>c) <m c=4>pow</m> 2) = (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2))`</t>,
+ <k>let</k> <d s=206>notzerodenom2</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>a</v>:<a s=193>real</a> b:<a s=193>real</a> c:<a s=193>real</a> d:<a s=193>real</a>. (<a s=7>~</a>(c = <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(c <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (b<m c=2>/</m>c) <m c=4>pow</m> 2) = (<v>a</v><m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2))`</t>,
 					 [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`c:<a s=192>real</a>`</t>;<t>`b:<a s=192>real</a>`</t>] <a s=203>sumsquaresnot0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`c:<a s=193>real</a>`</t>;<t>`b:<a s=193>real</a>`</t>] <a s=204>sumsquaresnot0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
 <a s=22>MP_TAC</a> (<a s=27>REAL_FIELD</a> <t>`<a s=7>~</a>(c = <m c=1>&amp;</m>0) <a s=10>/\</a> <a s=7>~</a>(c <m c=4>pow</m> 2 <m c=5>+</m> b <m c=4>pow</m> 2 <m c=14>&lt;=</m> <m c=1>&amp;</m>0) <a s=6>==&gt;</a> (a<m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(c <m c=4>pow</m> 2) <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (b<m c=2>/</m>c) <m c=4>pow</m> 2) = (a<m c=6>*</m>b <m c=7>-</m> c<m c=6>*</m>d)<m c=2>/</m>(b <m c=4>pow</m> 2 <m c=5>+</m> c <m c=4>pow</m> 2)`</t>);
@@ -930,378 +930,378 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 					 ]);;
 
 
-<k>let</k> <d s=206>derived_imp_pos_open</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v> <a s=6>==&gt;</a>
-     (<a s=207>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=208>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x'</v>))`</t>,
+<k>let</k> <d s=207>derived_imp_pos_open</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v> <a s=6>==&gt;</a>
+     (<a s=208>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=209>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x'</v>))`</t>,
   <c>(* {{{ proof *)</c>
   [
-<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 <a s=14>REWRITE_TAC</a>[<m c=11>TAUT</m> <t>`(a <a s=10>/\</a> (a <a s=6>==&gt;</a> b) <a s=10>/\</a> c) &lt;=&gt; (a <a s=10>/\</a> b <a s=10>/\</a> c)`</t>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (  <a s=67>MATCH_MP</a> <a s=209>HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL</a> ));
-<a s=14>REWRITE_TAC</a>[<a s=210>real_continuous_withinreal</a>];
-<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=73>SPEC</a> <t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>));
+<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (  <a s=67>MATCH_MP</a> <a s=210>HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL</a> ));
+<a s=14>REWRITE_TAC</a>[<a s=211>real_continuous_withinreal</a>];
+<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=74>SPEC</a> <t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>));
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<m c=16>EXISTS_TAC</m> <t>`d:<a s=192>real</a>`</t>;
+<m c=16>EXISTS_TAC</m> <t>`d:<a s=193>real</a>`</t>;
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=73>SPEC</a> <t>`x':<a s=192>real</a>`</t>));
+<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=74>SPEC</a> <t>`x':<a s=193>real</a>`</t>));
 <a s=24>ASM_REWRITE_TAC</a>[];
-<a s=214>ASM_REAL_ARITH_TAC</a>;
+<a s=215>ASM_REAL_ARITH_TAC</a>;
   ]);;
 
-<k>let</k> <d s=215>derived_imp_pos_open_3</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v><a s=6>==&gt;</a>
-     (<a s=207>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=208>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x'</v> ))`</t>,
+<k>let</k> <d s=216>derived_imp_pos_open_3</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v><a s=6>==&gt;</a>
+     (<a s=208>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=209>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a> <m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x'</v> ))`</t>,
   <c>(* {{{ proof *)</c>
   [
 <a s=14>REWRITE_TAC</a>[<m c=10>REAL_ARITH</m> <t>` <m c=1>&amp;</m>0 <m c=17>&gt;</m> g x &lt;=&gt; <m c=1>&amp;</m>0 <m c=13>&lt;</m> <m c=8>--</m>(g x)`</t>];
-<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 <a s=14>REWRITE_TAC</a>[<m c=11>TAUT</m> <t>`(a <a s=10>/\</a> (a <a s=6>==&gt;</a> b) <a s=10>/\</a> c) &lt;=&gt; (a <a s=10>/\</a> b <a s=10>/\</a> c)`</t>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (  <a s=67>MATCH_MP</a> <a s=209>HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL</a> ));
-<a s=14>REWRITE_TAC</a>[<a s=210>real_continuous_withinreal</a>];
-<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=73>SPEC</a> <t>`<m c=8>--</m>(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>));
+<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (  <a s=67>MATCH_MP</a> <a s=210>HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL</a> ));
+<a s=14>REWRITE_TAC</a>[<a s=211>real_continuous_withinreal</a>];
+<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=74>SPEC</a> <t>`<m c=8>--</m>(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>));
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<m c=16>EXISTS_TAC</m> <t>`d:<a s=192>real</a>`</t>;
+<m c=16>EXISTS_TAC</m> <t>`d:<a s=193>real</a>`</t>;
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=73>SPEC</a> <t>`x':<a s=192>real</a>`</t>));
+<a s=21>FIRST_X_ASSUM</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=74>SPEC</a> <t>`x':<a s=193>real</a>`</t>));
 <a s=24>ASM_REWRITE_TAC</a>[];
-<a s=214>ASM_REAL_ARITH_TAC</a>;
+<a s=215>ASM_REAL_ARITH_TAC</a>;
   ]);;
 
-<k>let</k> <d s=219>deriv_pi</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a>(<v>x</v>:<a s=192>real</a>) <v>s</v>. <a s=137>derived_form</a> <a s=62>T</a> (\<v>x</v>. (<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)) (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=220>deriv_pi</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a>(<v>x</v>:<a s=193>real</a>) <v>s</v>. <a s=138>derived_form</a> <a s=62>T</a> (\<v>x</v>. (<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)) (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
   [
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)`</t>] <a s=174>derived_form_const</a>);
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)`</t>] <a s=175>derived_form_const</a>);
     <a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=221>deriv_pi_minus</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a>(<v>x</v>:<a s=192>real</a>) <v>pf</v> <v>f</v> <v>f'</v> <v>s</v>. <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a><v>pf</v>) (\<v>x</v>. (<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <v>f</v> <v>x</v>) (<m c=1>&amp;</m>0 <m c=7>-</m> <v>f'</v>) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=222>deriv_pi_minus</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a>(<v>x</v>:<a s=193>real</a>) <v>pf</v> <v>f</v> <v>f'</v> <v>s</v>. <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a><v>pf</v>) (\<v>x</v>. (<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <v>f</v> <v>x</v>) (<m c=1>&amp;</m>0 <m c=7>-</m> <v>f'</v>) <v>x</v> <v>s</v>`</t>,
   [
-    <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=219>deriv_pi</a>);
+    <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=220>deriv_pi</a>);
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=107>MATCH_MP_TAC</a> <a s=154>derived_form_sub</a>;
+    <a s=108>MATCH_MP_TAC</a> <a s=155>derived_form_sub</a>;
     <a s=19>ASM_MESON_TAC</a>[];
 ]);;
 
-<k>let</k> <d s=222>deriv_minus_pi</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a>(<v>x</v>:<a s=192>real</a>) <v>s</v>. <a s=137>derived_form</a> <a s=62>T</a> (\<v>x</v>. <m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)) (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=224>deriv_minus_pi</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a>(<v>x</v>:<a s=193>real</a>) <v>s</v>. <a s=138>derived_form</a> <a s=62>T</a> (\<v>x</v>. <m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)) (<m c=1>&amp;</m>0) <v>x</v> <v>s</v>`</t>,
   [
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`<m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)`</t>] <a s=174>derived_form_const</a>);
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`<m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2)`</t>] <a s=175>derived_form_const</a>);
     <a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=223>deriv_minus_pi_minus</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a>(<v>x</v>:<a s=192>real</a>) <v>pf</v> <v>f</v> <v>f'</v> <v>s</v>. <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a><v>pf</v>) (\<v>x</v>. <m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <v>f</v> <v>x</v>) (<m c=1>&amp;</m>0 <m c=7>-</m> <v>f'</v>) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=225>deriv_minus_pi_minus</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a>(<v>x</v>:<a s=193>real</a>) <v>pf</v> <v>f</v> <v>f'</v> <v>s</v>. <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a><v>pf</v>) (\<v>x</v>. <m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <v>f</v> <v>x</v>) (<m c=1>&amp;</m>0 <m c=7>-</m> <v>f'</v>) <v>x</v> <v>s</v>`</t>,
   [
-    <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=222>deriv_minus_pi</a>);
+    <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=224>deriv_minus_pi</a>);
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=107>MATCH_MP_TAC</a> <a s=154>derived_form_sub</a>;
+    <a s=108>MATCH_MP_TAC</a> <a s=155>derived_form_sub</a>;
     <a s=19>ASM_MESON_TAC</a>[];
 ]);;
 
-<k>let</k> <d s=224>derived_form_chain_simple</d> = <m c=3>prove_by_refinement</m>(
+<k>let</k> <d s=226>derived_form_chain_simple</d> = <m c=3>prove_by_refinement</m>(
   <t>`<a s=31>!</a><v>x</v> <v>s</v> <v>g</v> <v>g'</v> <v>f</v> <v>f'</v> <v>p</v> <v>p'</v>.
-         <a s=137>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> (<v>f</v> <v>x</v>) (:<a s=192>real</a>) <a s=10>/\</a>
-         <a s=137>derived_form</a> <v>p'</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v>
-         <a s=6>==&gt;</a> <a s=137>derived_form</a> (<v>p</v> <a s=10>/\</a> <v>p'</v>) (\<v>x</v>. <v>g</v> (<v>f</v> <v>x</v>)) (<v>f'</v> <m c=6>*</m> <v>g'</v>) <v>x</v> <v>s</v>`</t>,
+         <a s=138>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> (<v>f</v> <v>x</v>) (:<a s=193>real</a>) <a s=10>/\</a>
+         <a s=138>derived_form</a> <v>p'</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v>
+         <a s=6>==&gt;</a> <a s=138>derived_form</a> (<v>p</v> <a s=10>/\</a> <v>p'</v>) (\<v>x</v>. <v>g</v> (<v>f</v> <v>x</v>)) (<v>f'</v> <m c=6>*</m> <v>g'</v>) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=36>MESON_TAC</a>[<a s=191>derived_form_chain</a>]
+  <a s=36>MESON_TAC</a>[<a s=192>derived_form_chain</a>]
   ]);;
 
-<k>let</k> <d s=225>atn_lemma</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=182>atn</a>( <v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=227>atn_lemma</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=183>atn</a>( <v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=224>derived_form_chain_simple</a>;
-<a s=14>REWRITE_TAC</a>[<a s=181>derived_form_atn</a>];
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)`</t>);
-<a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (pg <a s=10>/\</a> pf <a s=10>/\</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)) (\<v>x</v>. g <v>x</v> <m c=2>/</m> f <v>x</v>)      ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f') <m c=2>/</m> f x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=156>derived_form_div</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=226>derived_form_chain_simple</a>;
+<a s=14>REWRITE_TAC</a>[<a s=182>derived_form_atn</a>];
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)`</t>);
+<a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (pg <a s=10>/\</a> pf <a s=10>/\</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)) (\<v>x</v>. g <v>x</v> <m c=2>/</m> f <v>x</v>)      ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f') <m c=2>/</m> f x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=157>derived_form_div</a>;
 <a s=24>ASM_REWRITE_TAC</a>[];
-<a s=24>ASM_REWRITE_TAC</a>[<a s=136>derived_form</a>];
+<a s=24>ASM_REWRITE_TAC</a>[<a s=137>derived_form</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> <a s=107>MATCH_MP_TAC</a>;
+<a s=21>FIRST_X_ASSUM</a> <a s=108>MATCH_MP_TAC</a>;
 <a s=24>ASM_REWRITE_TAC</a>[]
   ]);;
 
-<k>let</k> <d s=226>atn_notpi_lemma</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <a s=182>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>f'</v> <m c=6>*</m> <v>g</v> <v>x</v> <m c=7>-</m> <v>f</v> <v>x</v> <m c=6>*</m> <v>g'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=228>atn_notpi_lemma</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <a s=183>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>f'</v> <m c=6>*</m> <v>g</v> <v>x</v> <m c=7>-</m> <v>f</v> <v>x</v> <m c=6>*</m> <v>g'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=224>derived_form_chain_simple</a>;
-<a s=14>REWRITE_TAC</a>[<a s=181>derived_form_atn</a>];
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
-<a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (pf <a s=10>/\</a> pg <a s=10>/\</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)) (\<v>x</v>. f <v>x</v> <m c=2>/</m> g <v>x</v>)      ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=156>derived_form_div</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=226>derived_form_chain_simple</a>;
+<a s=14>REWRITE_TAC</a>[<a s=182>derived_form_atn</a>];
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
+<a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (pf <a s=10>/\</a> pg <a s=10>/\</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)) (\<v>x</v>. f <v>x</v> <m c=2>/</m> g <v>x</v>)      ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=157>derived_form_div</a>;
 <a s=24>ASM_REWRITE_TAC</a>[];
-<a s=24>ASM_REWRITE_TAC</a>[<a s=136>derived_form</a>];
+<a s=24>ASM_REWRITE_TAC</a>[<a s=137>derived_form</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> <a s=107>MATCH_MP_TAC</a>;
+<a s=21>FIRST_X_ASSUM</a> <a s=108>MATCH_MP_TAC</a>;
 <a s=24>ASM_REWRITE_TAC</a>[]
   ]);;
 
-<k>let</k> <d s=227>atn_notnegpi_lemma</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <a s=182>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>f'</v> <m c=6>*</m> <v>g</v> <v>x</v> <m c=7>-</m> <v>f</v> <v>x</v> <m c=6>*</m> <v>g'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=229>atn_notnegpi_lemma</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <a s=183>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>f'</v> <m c=6>*</m> <v>g</v> <v>x</v> <m c=7>-</m> <v>f</v> <v>x</v> <m c=6>*</m> <v>g'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=224>derived_form_chain_simple</a>;
-<a s=14>REWRITE_TAC</a>[<a s=181>derived_form_atn</a>];
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
-<a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (pf <a s=10>/\</a> pg <a s=10>/\</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)) (\<v>x</v>. f <v>x</v> <m c=2>/</m> g <v>x</v>)      ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
-<a s=107>MATCH_MP_TAC</a> <a s=156>derived_form_div</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=226>derived_form_chain_simple</a>;
+<a s=14>REWRITE_TAC</a>[<a s=182>derived_form_atn</a>];
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
+<a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (pf <a s=10>/\</a> pg <a s=10>/\</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)) (\<v>x</v>. f <v>x</v> <m c=2>/</m> g <v>x</v>)      ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2)      x      s`</t> <a s=22>MP_TAC</a>;
+<a s=108>MATCH_MP_TAC</a> <a s=157>derived_form_div</a>;
 <a s=24>ASM_REWRITE_TAC</a>[];
-<a s=24>ASM_REWRITE_TAC</a>[<a s=136>derived_form</a>];
+<a s=24>ASM_REWRITE_TAC</a>[<a s=137>derived_form</a>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=21>FIRST_X_ASSUM</a> <a s=107>MATCH_MP_TAC</a>;
+<a s=21>FIRST_X_ASSUM</a> <a s=108>MATCH_MP_TAC</a>;
 <a s=24>ASM_REWRITE_TAC</a>[]
   ]);;
       
-<k>let</k> <d s=228>atn_lemma_2</d> = <m c=3>prove_by_refinement</m> (
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. (<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=230>atn_lemma_2</d> = <m c=3>prove_by_refinement</m> (
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. (<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   [
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=226>atn_notpi_lemma</a>);
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=228>atn_notpi_lemma</a>);
     <a s=24>ASM_REWRITE_TAC</a>[];
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=229>UNDISCH_THEN</a> <t>`<a s=137>derived_form</a> (pf <a s=10>/\</a> pg) (\<v>x</v>. <a s=182>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=221>deriv_pi_minus</a>));
+    <a s=231>UNDISCH_THEN</a> <t>`<a s=138>derived_form</a> (pf <a s=10>/\</a> pg) (\<v>x</v>. <a s=183>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=222>deriv_pi_minus</a>));
 <c>(*REWRITE_TAC[REAL_ARITH `(&amp;0 - (a*d -b*c))/u*v = (c*b - d*a)/u*v`]; *)</c>
-    <a s=230>UNDISCH_TAC</a> <t>`<a s=137>derived_form</a> pf f f' x s`</t>;
-    <a s=230>UNDISCH_TAC</a> <t>`<a s=137>derived_form</a> pg g g' x s`</t>;
-    <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+    <a s=232>UNDISCH_TAC</a> <t>`<a s=138>derived_form</a> pf f f' x s`</t>;
+    <a s=232>UNDISCH_TAC</a> <t>`<a s=138>derived_form</a> pg g g' x s`</t>;
+    <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=169>SUBGOAL_THEN</a> <t>`((\<v>x</v>. <a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2 <m c=7>-</m> <a s=182>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) <a s=138>has_real_derivative</a>
+    <a s=170>SUBGOAL_THEN</a> <t>`((\<v>x</v>. <a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2 <m c=7>-</m> <a s=183>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) <a s=139>has_real_derivative</a>
            <m c=1>&amp;</m>0 <m c=7>-</m>
            (f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2))
-          (<a s=139>atreal</a> x <a s=140>within</a> s)`</t> <a s=22>MP_TAC</a>;
+          (<a s=140>atreal</a> x <a s=141>within</a> s)`</t> <a s=22>MP_TAC</a>;
     <a s=19>ASM_MESON_TAC</a>[];
-    <a s=169>SUBGOAL_THEN</a> <t>`<a s=31>!</a>(<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>). (<m c=1>&amp;</m>0 <m c=7>-</m> (f' <m c=6>*</m> <v>g</v> x <m c=7>-</m> <v>f</v> x <m c=6>*</m> g') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2)) = ((g' <m c=6>*</m> <v>f</v> x <m c=7>-</m> <v>g</v> x <m c=6>*</m> f') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2))`</t> <a s=22>MP_TAC</a>;
+    <a s=170>SUBGOAL_THEN</a> <t>`<a s=31>!</a>(<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>). (<m c=1>&amp;</m>0 <m c=7>-</m> (f' <m c=6>*</m> <v>g</v> x <m c=7>-</m> <v>f</v> x <m c=6>*</m> g') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2)) = ((g' <m c=6>*</m> <v>f</v> x <m c=7>-</m> <v>g</v> x <m c=6>*</m> f') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2))`</t> <a s=22>MP_TAC</a>;
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
     <m c=9>REAL_ARITH_TAC</m>;
     <a s=17>STRIP_TAC</a>;
     <a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=231>atn_lemma_3</d> = <m c=3>prove_by_refinement</m> (
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=233>atn_lemma_3</d> = <m c=3>prove_by_refinement</m> (
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> <v>f</v> <v>f'</v> <v>pg</v> <v>g</v> <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (<v>pf</v> <a s=10>/\</a> <v>pg</v>)) (\<v>x</v>. <m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a>( <v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   [
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=227>atn_notnegpi_lemma</a>);
+    <a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=229>atn_notnegpi_lemma</a>);
     <a s=24>ASM_REWRITE_TAC</a>[];
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=229>UNDISCH_THEN</a> <t>`<a s=137>derived_form</a> (pf <a s=10>/\</a> pg) (\<v>x</v>. <a s=182>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=223>deriv_minus_pi_minus</a>));
+    <a s=231>UNDISCH_THEN</a> <t>`<a s=138>derived_form</a> (pf <a s=10>/\</a> pg) (\<v>x</v>. <a s=183>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=225>deriv_minus_pi_minus</a>));
 <c>(*REWRITE_TAC[REAL_ARITH `(&amp;0 - (a*d -b*c))/u*v = (c*b - d*a)/u*v`]; *)</c>
-    <a s=230>UNDISCH_TAC</a> <t>`<a s=137>derived_form</a> pf f f' x s`</t>;
-    <a s=230>UNDISCH_TAC</a> <t>`<a s=137>derived_form</a> pg g g' x s`</t>;
-    <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+    <a s=232>UNDISCH_TAC</a> <t>`<a s=138>derived_form</a> pf f f' x s`</t>;
+    <a s=232>UNDISCH_TAC</a> <t>`<a s=138>derived_form</a> pg g g' x s`</t>;
+    <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-    <a s=169>SUBGOAL_THEN</a> <t>`((\<v>x</v>. <m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) <a s=138>has_real_derivative</a>
+    <a s=170>SUBGOAL_THEN</a> <t>`((\<v>x</v>. <m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a> (f <v>x</v> <m c=2>/</m> g <v>x</v>)) <a s=139>has_real_derivative</a>
            <m c=1>&amp;</m>0 <m c=7>-</m>
            (f' <m c=6>*</m> g x <m c=7>-</m> f x <m c=6>*</m> g') <m c=2>/</m> g x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2))
-          (<a s=139>atreal</a> x <a s=140>within</a> s)`</t> <a s=22>MP_TAC</a>;
+          (<a s=140>atreal</a> x <a s=141>within</a> s)`</t> <a s=22>MP_TAC</a>;
     <a s=19>ASM_MESON_TAC</a>[];
-    <a s=169>SUBGOAL_THEN</a> <t>`<a s=31>!</a>(<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>). (<m c=1>&amp;</m>0 <m c=7>-</m> (f' <m c=6>*</m> <v>g</v> x <m c=7>-</m> <v>f</v> x <m c=6>*</m> g') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2)) = ((g' <m c=6>*</m> <v>f</v> x <m c=7>-</m> <v>g</v> x <m c=6>*</m> f') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2))`</t> <a s=22>MP_TAC</a>;
+    <a s=170>SUBGOAL_THEN</a> <t>`<a s=31>!</a>(<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>). (<m c=1>&amp;</m>0 <m c=7>-</m> (f' <m c=6>*</m> <v>g</v> x <m c=7>-</m> <v>f</v> x <m c=6>*</m> g') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2)) = ((g' <m c=6>*</m> <v>f</v> x <m c=7>-</m> <v>g</v> x <m c=6>*</m> f') <m c=2>/</m> <v>g</v> x <m c=4>pow</m> 2 <m c=6>*</m> <a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> x <m c=2>/</m> <v>g</v> x) <m c=4>pow</m> 2))`</t> <a s=22>MP_TAC</a>;
     <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
     <m c=9>REAL_ARITH_TAC</m>;
     <a s=17>STRIP_TAC</a>;
     <a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=232>atn2_atn_open</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>p</v> <v>f</v> <v>f'</v> <v>g</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>)<a s=6>==&gt;</a>
-    (<a s=207>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=208>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
-        <a s=233>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = <a s=182>atn</a>(<v>g</v> <v>x'</v> <m c=2>/</m> <v>f</v> <v>x'</v>)))`</t>,
+<k>let</k> <d s=234>atn2_atn_open</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>p</v> <v>f</v> <v>f'</v> <v>g</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>p</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>)<a s=6>==&gt;</a>
+    (<a s=208>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=209>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
+        <a s=235>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = <a s=183>atn</a>(<v>g</v> <v>x'</v> <m c=2>/</m> <v>f</v> <v>x'</v>)))`</t>,
   <c>(* {{{ proof *)</c>
   [
-(<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>);
-(<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=206>derived_imp_pos_open</a>)));
+(<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>);
+(<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=207>derived_imp_pos_open</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<m c=16>EXISTS_TAC</m> <t>`d:<a s=192>real</a>`</t>);
+(<m c=16>EXISTS_TAC</m> <t>`d:<a s=193>real</a>`</t>);
 (<a s=24>ASM_REWRITE_TAC</a>[]);
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<a s=169>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> ((f:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t> <a s=22>MP_TAC</a>);
+(<a s=170>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> ((f:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t> <a s=22>MP_TAC</a>);
 (<a s=19>ASM_MESON_TAC</a>[]);
-(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> a`</t>)  (<a s=193>SPECL</a> [<t>`((f:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>;<t>`((g:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>] <a s=234>Trigonometry1</a>.<a s=235>ATN2_BREAKDOWN</a>)));
+(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> a`</t>)  (<a s=194>SPECL</a> [<t>`((f:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>;<t>`((g:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>] <a s=236>Trigonometry1</a>.<a s=237>ATN2_BREAKDOWN</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
   ]);;
 
-<k>let</k> <d s=236>atn2_atn_open_2</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>f</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>)<a s=6>==&gt;</a>
-    (<a s=207>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=208>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
-        <a s=233>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = (<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2 <m c=7>-</m> <a s=182>atn</a>(<v>f</v> <v>x'</v> <m c=2>/</m> <v>g</v> <v>x'</v>))))`</t>,
+<k>let</k> <d s=238>atn2_atn_open_2</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>f</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>)<a s=6>==&gt;</a>
+    (<a s=208>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=209>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
+        <a s=235>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = (<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2 <m c=7>-</m> <a s=183>atn</a>(<v>f</v> <v>x'</v> <m c=2>/</m> <v>g</v> <v>x'</v>))))`</t>,
   <c>(* {{{ proof *)</c>
   [
-(<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>);
-(<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=206>derived_imp_pos_open</a>)));
+(<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>);
+(<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=207>derived_imp_pos_open</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<m c=16>EXISTS_TAC</m> <t>`d:<a s=192>real</a>`</t>);
+(<m c=16>EXISTS_TAC</m> <t>`d:<a s=193>real</a>`</t>);
 (<a s=24>ASM_REWRITE_TAC</a>[]);
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<a s=169>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> ((g:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t> <a s=22>MP_TAC</a>);
+(<a s=170>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> ((g:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t> <a s=22>MP_TAC</a>);
 (<a s=19>ASM_MESON_TAC</a>[]);
-(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> b`</t>)  (<a s=193>SPECL</a> [<t>`((f:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>;<t>`((g:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>] <a s=234>Trigonometry1</a>.<a s=235>ATN2_BREAKDOWN</a>)));
+(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> b`</t>)  (<a s=194>SPECL</a> [<t>`((f:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>;<t>`((g:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>] <a s=236>Trigonometry1</a>.<a s=237>ATN2_BREAKDOWN</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
   ]);;
 
-<k>let</k> <d s=237>atn2_atn_open_3</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>f</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>)<a s=6>==&gt;</a>
-    (<a s=207>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=208>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
-        <a s=233>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = (<m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a>(<v>f</v> <v>x'</v> <m c=2>/</m> <v>g</v> <v>x'</v>))))`</t>,
+<k>let</k> <d s=239>atn2_atn_open_3</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>p</v> <v>g</v> <v>g'</v> <v>f</v> <v>x</v> <v>s</v>.  <v>p</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>p</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>)<a s=6>==&gt;</a>
+    (<a s=208>?</a><v>d</v>. <m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>d</v> <a s=10>/\</a> (<a s=31>!</a><v>x'</v>. <v>x'</v> <a s=209>IN</a> <v>s</v> <a s=10>/\</a> <m c=15>abs</m> (<v>x'</v> <m c=7>-</m> <v>x</v>) <m c=13>&lt;</m> <v>d</v> <a s=6>==&gt;</a>
+        <a s=235>atn2</a> (<v>f</v> <v>x'</v>, <v>g</v> <v>x'</v>) = (<m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a>(<v>f</v> <v>x'</v> <m c=2>/</m> <v>g</v> <v>x'</v>))))`</t>,
   <c>(* {{{ proof *)</c>
   [
-(<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>);
-(<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=215>derived_imp_pos_open_3</a>)));
+(<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>);
+(<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=216>derived_imp_pos_open_3</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<m c=16>EXISTS_TAC</m> <t>`d:<a s=192>real</a>`</t>);
+(<m c=16>EXISTS_TAC</m> <t>`d:<a s=193>real</a>`</t>);
 (<a s=24>ASM_REWRITE_TAC</a>[]);
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
-(<a s=169>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> ((g:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t> <a s=22>MP_TAC</a>);
+(<a s=170>SUBGOAL_THEN</a> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> ((g:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t> <a s=22>MP_TAC</a>);
 (<a s=19>ASM_MESON_TAC</a>[]);
 (<a s=14>REWRITE_TAC</a>[<m c=10>REAL_ARITH</m> <t>`a <m c=17>&gt;</m> b &lt;=&gt; b <m c=13>&lt;</m> a`</t>]);
-(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> c`</t>)  (<a s=193>SPECL</a> [<t>`((f:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>;<t>`((g:<a s=192>real</a>-&gt;<a s=192>real</a>) x')`</t>] <a s=234>Trigonometry1</a>.<a s=235>ATN2_BREAKDOWN</a>)));
+(<a s=22>MP_TAC</a> (<a s=67>MATCH_MP</a> (<m c=11>TAUT</m> <t>`a <a s=10>/\</a> b <a s=10>/\</a> c <a s=10>/\</a> d <a s=6>==&gt;</a> c`</t>)  (<a s=194>SPECL</a> [<t>`((f:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>;<t>`((g:<a s=193>real</a>-&gt;<a s=193>real</a>) x')`</t>] <a s=236>Trigonometry1</a>.<a s=237>ATN2_BREAKDOWN</a>)));
 (<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>);
   ]);;
 
 <c>(*//////////////////////////////////*)</c>
 
-<k>let</k> <d s=238>atn2_final_1</d> =  <m c=3>prove_by_refinement</m>( <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=240>atn2_final_1</d> =  <m c=3>prove_by_refinement</m>( <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>g</v> <v>x</v> <m c=2>/</m> <v>f</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
- <a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
- <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+ <a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+ <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
  <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
- <a s=169>SUBGOAL_THEN</a> <t>`pf <a s=10>/\</a> <a s=137>derived_form</a> pf f f' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=192>real</a>-&gt;<a s=192>real</a>) x)`</t> <a s=22>MP_TAC</a>;
- <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+ <a s=170>SUBGOAL_THEN</a> <t>`pf <a s=10>/\</a> <a s=138>derived_form</a> pf f f' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=193>real</a>-&gt;<a s=193>real</a>) x)`</t> <a s=22>MP_TAC</a>;
+ <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
  <a s=19>ASM_MESON_TAC</a>[];
- <a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=232>atn2_atn_open</a>));
+ <a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=234>atn2_atn_open</a>));
  <a s=17>STRIP_TAC</a>;
- <a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. <a s=182>atn</a>( g <v>x</v> <m c=2>/</m> f <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(f x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (g x <m c=2>/</m> f x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
- <a s=22>MP_TAC</a> <a s=225>atn_lemma</a>;
- <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+ <a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. <a s=183>atn</a>( g <v>x</v> <m c=2>/</m> f <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(f x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (g x <m c=2>/</m> f x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
+ <a s=22>MP_TAC</a> <a s=227>atn_lemma</a>;
+ <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
  <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
  <a s=19>ASM_MESON_TAC</a>[];
- <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>]; 
+ <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>]; 
  <a s=17>STRIP_TAC</a>;
- <a s=107>MATCH_MP_TAC</a> <a s=239>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
+ <a s=108>MATCH_MP_TAC</a> <a s=241>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
  <a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=240>atn2_final_2</d> = <m c=3>prove_by_refinement</m> (
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=242>atn2_final_2</d> = <m c=3>prove_by_refinement</m> (
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   [
-	<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-	<a s=169>SUBGOAL_THEN</a> <t>`pg <a s=10>/\</a> <a s=137>derived_form</a> pg g g' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x)`</t> <a s=22>MP_TAC</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=170>SUBGOAL_THEN</a> <t>`pg <a s=10>/\</a> <a s=138>derived_form</a> pg g g' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x)`</t> <a s=22>MP_TAC</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=19>ASM_MESON_TAC</a>[];
-	<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=236>atn2_atn_open_2</a>));
+	<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=238>atn2_atn_open_2</a>));
 	<a s=17>STRIP_TAC</a>;
-	<a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. (<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a>( f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(g x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
-	<a s=22>MP_TAC</a> <a s=228>atn_lemma_2</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. (<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a>( f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(g x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
+	<a s=22>MP_TAC</a> <a s=230>atn_lemma_2</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
 	<a s=19>ASM_MESON_TAC</a>[];
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=17>STRIP_TAC</a>;
-	<a s=107>MATCH_MP_TAC</a> <a s=239>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
+	<a s=108>MATCH_MP_TAC</a> <a s=241>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
 	<a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=241>atn2_final_3</d> = <m c=3>prove_by_refinement</m> (
-  <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=243>atn2_final_3</d> = <m c=3>prove_by_refinement</m> (
+  <t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>g</v> <v>x</v> <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (<v>f</v> <v>x</v> <m c=2>/</m> <v>g</v> <v>x</v>) <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   [
-	<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-	<a s=169>SUBGOAL_THEN</a> <t>`pg <a s=10>/\</a> <a s=137>derived_form</a> pg g g' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x)`</t> <a s=22>MP_TAC</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=170>SUBGOAL_THEN</a> <t>`pg <a s=10>/\</a> <a s=138>derived_form</a> pg g g' x s <a s=10>/\</a> (<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x)`</t> <a s=22>MP_TAC</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=19>ASM_MESON_TAC</a>[];
-	<a s=211>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=99>o</a> (<a s=67>MATCH_MP</a> <a s=237>atn2_atn_open_3</a>));
+	<a s=212>DISCH_THEN</a> (<a s=22>MP_TAC</a> <a s=100>o</a> (<a s=67>MATCH_MP</a> <a s=239>atn2_atn_open_3</a>));
 	<a s=17>STRIP_TAC</a>;
-	<a s=169>SUBGOAL_THEN</a> <t>`<a s=137>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. <m c=8>--</m>(<a s=220>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=182>atn</a>( f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(g x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
-	<a s=22>MP_TAC</a> <a s=231>atn_lemma_3</a>;
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=170>SUBGOAL_THEN</a> <t>`<a s=138>derived_form</a> (<a s=62>T</a> <a s=10>/\</a> (pg <a s=10>/\</a> pf)) (\<v>x</v>. <m c=8>--</m>(<a s=221>pi</a> <m c=2>/</m> <m c=1>&amp;</m>2) <m c=7>-</m> <a s=183>atn</a>( f <v>x</v> <m c=2>/</m> g <v>x</v>)) ((g' <m c=6>*</m> f x <m c=7>-</m> g x <m c=6>*</m> f')<m c=2>/</m>(g x <m c=4>pow</m> 2) <m c=6>*</m><a s=59>inv</a> (<m c=1>&amp;</m>1 <m c=5>+</m> (f x <m c=2>/</m> g x) <m c=4>pow</m> 2)) x s`</t> <a s=22>MP_TAC</a>;
+	<a s=22>MP_TAC</a> <a s=233>atn_lemma_3</a>;
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
 	<a s=19>ASM_MESON_TAC</a>[];
-	<a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+	<a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
 	<a s=17>STRIP_TAC</a>;
-	<a s=107>MATCH_MP_TAC</a> <a s=239>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
+	<a s=108>MATCH_MP_TAC</a> <a s=241>HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN</a>;
 	<a s=19>ASM_MESON_TAC</a>[];
   ]);;
 
-<k>let</k> <d s=242>atn2_deriv_simple1</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=244>atn2_deriv_simple1</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>f</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
 					     [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=238>atn2_final_1</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=240>atn2_final_1</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)`</t>);
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (f:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(f x = <m c=1>&amp;</m>0)`</t>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;] <a s=203>sumsquaresnot0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;] <a s=204>sumsquaresnot0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`g':<a s=192>real</a>`</t>;<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`f':<a s=192>real</a>`</t>] <a s=204>notzerodenom</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`g':<a s=193>real</a>`</t>;<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`f':<a s=193>real</a>`</t>] <a s=205>notzerodenom</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=19>ASM_MESON_TAC</a>[];
 					     ]);;
 
-<k>let</k> <d s=243>atn2_deriv_simple2</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=245>atn2_deriv_simple2</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=13>&lt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
 					     [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=240>atn2_final_2</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=242>atn2_final_2</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=13>&lt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;] <a s=203>sumsquaresnot0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;] <a s=204>sumsquaresnot0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`g':<a s=192>real</a>`</t>;<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`f':<a s=192>real</a>`</t>] <a s=205>notzerodenom2</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`g':<a s=193>real</a>`</t>;<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`f':<a s=193>real</a>`</t>] <a s=206>notzerodenom2</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=19>ASM_MESON_TAC</a>[];
 					     ]);;
 
-<k>let</k> <d s=244>atn2_deriv_simple3</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=246>atn2_deriv_simple3</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<m c=1>&amp;</m>0 <m c=17>&gt;</m> <v>g</v> <v>x</v>) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
 					     [
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=241>atn2_final_3</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=243>atn2_final_3</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=192>real</a>-&gt;<a s=192>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
+<a s=22>MP_TAC</a> (<m c=10>REAL_ARITH</m> <t>`<m c=1>&amp;</m>0 <m c=17>&gt;</m> (g:<a s=193>real</a>-&gt;<a s=193>real</a>) x <a s=6>==&gt;</a> <a s=7>~</a>(g x = <m c=1>&amp;</m>0)`</t>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;] <a s=203>sumsquaresnot0</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;] <a s=204>sumsquaresnot0</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`g':<a s=192>real</a>`</t>;<t>`(f:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`(g:<a s=192>real</a>-&gt;<a s=192>real</a>) x`</t>;<t>`f':<a s=192>real</a>`</t>] <a s=205>notzerodenom2</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`g':<a s=193>real</a>`</t>;<t>`(f:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`(g:<a s=193>real</a>-&gt;<a s=193>real</a>) x`</t>;<t>`f':<a s=193>real</a>`</t>] <a s=206>notzerodenom2</a>);
 <a s=24>ASM_REWRITE_TAC</a>[];
 <a s=19>ASM_MESON_TAC</a>[];
 					     ]);;
 
-<k>let</k> <d s=245>atn2_derivative</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=192>real</a>-&gt;<a s=192>real</a>) <v>g'</v> <v>s</v>.  (<a s=7>~</a>((<v>g</v> <v>x</v> = <m c=1>&amp;</m>0) <a s=10>/\</a> (<v>f</v> <v>x</v> <m c=14>&lt;=</m> <m c=1>&amp;</m>0))) <a s=10>/\</a> <a s=137>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> ((<v>x</v> <a s=208>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=233>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+<k>let</k> <d s=247>atn2_derivative</d> = <m c=3>prove_by_refinement</m>(<t>`<a s=31>!</a><v>x</v> <v>pf</v> (<v>f</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>f'</v> <v>pg</v> (<v>g</v>:<a s=193>real</a>-&gt;<a s=193>real</a>) <v>g'</v> <v>s</v>.  (<a s=7>~</a>((<v>g</v> <v>x</v> = <m c=1>&amp;</m>0) <a s=10>/\</a> (<v>f</v> <v>x</v> <m c=14>&lt;=</m> <m c=1>&amp;</m>0))) <a s=10>/\</a> <a s=138>derived_form</a> <v>pf</v> <v>f</v> <v>f'</v> <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> <v>pg</v> <v>g</v> <v>g'</v> <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> ((<v>x</v> <a s=209>IN</a> <v>s</v>) <a s=10>/\</a> (<v>pg</v> <a s=10>/\</a> <v>pf</v>)) (\<v>x</v>. <a s=235>atn2</a>( <v>f</v> <v>x</v> , <v>g</v> <v>x</v>)) ((<v>g'</v> <m c=6>*</m> <v>f</v> <v>x</v> <m c=7>-</m> <v>g</v> <v>x</v> <m c=6>*</m> <v>f'</v>)<m c=2>/</m>(<v>f</v> <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> <v>g</v> <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
 					 [
-<a s=16>REPEAT</a> <a s=113>GEN_TAC</a>;
+<a s=16>REPEAT</a> <a s=114>GEN_TAC</a>;
 <a s=14>REWRITE_TAC</a>[<m c=10>REAL_ARITH</m> <t>`(<a s=7>~</a>((y = <m c=1>&amp;</m>0) <a s=10>/\</a> (x <m c=14>&lt;=</m> <m c=1>&amp;</m>0)) &lt;=&gt; (<m c=1>&amp;</m>0 <m c=13>&lt;</m> x) <a s=35>\/</a> (<m c=1>&amp;</m>0 <m c=13>&lt;</m> y) <a s=35>\/</a> (<m c=1>&amp;</m>0 <m c=17>&gt;</m> y))`</t>];
 <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=242>atn2_deriv_simple1</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=244>atn2_deriv_simple1</a>);
 <a s=19>ASM_MESON_TAC</a>[];
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=243>atn2_deriv_simple2</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=245>atn2_deriv_simple2</a>);
 <a s=19>ASM_MESON_TAC</a>[];
-<a s=22>MP_TAC</a> (<a s=193>SPECL</a>[<t>`x:<a s=192>real</a>`</t>;<t>`pf:bool`</t>;<t>`f:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f':<a s=192>real</a>`</t>;<t>`pg:bool`</t>;<t>`g:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`g':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=244>atn2_deriv_simple3</a>);
+<a s=22>MP_TAC</a> (<a s=194>SPECL</a>[<t>`x:<a s=193>real</a>`</t>;<t>`pf:<a s=223>bool</a>`</t>;<t>`f:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f':<a s=193>real</a>`</t>;<t>`pg:<a s=223>bool</a>`</t>;<t>`g:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`g':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=246>atn2_deriv_simple3</a>);
 <a s=19>ASM_MESON_TAC</a>[]; 
 					 ]);;
 
@@ -1310,17 +1310,17 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 
 
 
-  <k>let</k> <d s=246>atn2curry</d> = <m c=0>new_definition</m> <t>`<d s=247>atn2curry</d> x y = <a s=233>atn2</a>(x,y)`</t>;;
+  <k>let</k> <d s=248>atn2curry</d> = <m c=0>new_definition</m> <t>`<d s=249>atn2curry</d> x y = <a s=235>atn2</a>(x,y)`</t>;;
 
-  <k>let</k> <d s=248>derived_form_atn2curry</d> = <m c=3>prove_by_refinement</m>(
-  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=137>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=137>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=137>derived_form</a> (p1 <a s=10>/\</a> p2 <a s=10>/\</a> (<a s=7>~</a>((f2 <v>x</v> = <m c=1>&amp;</m>0) <a s=10>/\</a> (f1 <v>x</v> <m c=14>&lt;=</m> <m c=1>&amp;</m>0))) <a s=10>/\</a> (<v>x</v> <a s=208>IN</a> <v>s</v>))  (\<v>x</v>. <a s=247>atn2curry</a> (f1 <v>x</v>)  (f2 <v>x</v>))   ( (f2' <m c=6>*</m> f1 <v>x</v> <m c=7>-</m> f2 <v>x</v> <m c=6>*</m> f1')<m c=2>/</m> (f1 <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> f2 <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
+  <k>let</k> <d s=250>derived_form_atn2curry</d> = <m c=3>prove_by_refinement</m>(
+  <t>`<a s=31>!</a><v>x</v> <v>s</v>. <a s=138>derived_form</a> p1 f1 f1' <v>x</v> <v>s</v> <a s=10>/\</a> <a s=138>derived_form</a> p2 f2 f2' <v>x</v> <v>s</v> <a s=6>==&gt;</a> <a s=138>derived_form</a> (p1 <a s=10>/\</a> p2 <a s=10>/\</a> (<a s=7>~</a>((f2 <v>x</v> = <m c=1>&amp;</m>0) <a s=10>/\</a> (f1 <v>x</v> <m c=14>&lt;=</m> <m c=1>&amp;</m>0))) <a s=10>/\</a> (<v>x</v> <a s=209>IN</a> <v>s</v>))  (\<v>x</v>. <a s=249>atn2curry</a> (f1 <v>x</v>)  (f2 <v>x</v>))   ( (f2' <m c=6>*</m> f1 <v>x</v> <m c=7>-</m> f2 <v>x</v> <m c=6>*</m> f1')<m c=2>/</m> (f1 <v>x</v> <m c=4>pow</m> 2 <m c=5>+</m> f2 <v>x</v> <m c=4>pow</m> 2)) <v>x</v> <v>s</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=14>REWRITE_TAC</a>[<a s=246>atn2curry</a>];
+  <a s=14>REWRITE_TAC</a>[<a s=248>atn2curry</a>];
   <a s=16>REPEAT</a> <a s=17>STRIP_TAC</a>;
-  <a s=22>MP_TAC</a> (<a s=193>SPECL</a> [<t>`x:<a s=192>real</a>`</t>;<t>`p1:bool`</t>;<t>`f1:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f1':<a s=192>real</a>`</t>;<t>`p2:bool`</t>;<t>`f2:<a s=192>real</a>-&gt;<a s=192>real</a>`</t>;<t>`f2':<a s=192>real</a>`</t>;<t>`s:<a s=192>real</a>-&gt;bool`</t>] <a s=245>atn2_derivative</a>);
+  <a s=22>MP_TAC</a> (<a s=194>SPECL</a> [<t>`x:<a s=193>real</a>`</t>;<t>`p1:<a s=223>bool</a>`</t>;<t>`f1:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f1':<a s=193>real</a>`</t>;<t>`p2:<a s=223>bool</a>`</t>;<t>`f2:<a s=193>real</a>-&gt;<a s=193>real</a>`</t>;<t>`f2':<a s=193>real</a>`</t>;<t>`s:<a s=193>real</a>-&gt;<a s=223>bool</a>`</t>] <a s=247>atn2_derivative</a>);
   <a s=24>ASM_REWRITE_TAC</a>[];
-  <a s=14>REWRITE_TAC</a>[<a s=136>derived_form</a>];
+  <a s=14>REWRITE_TAC</a>[<a s=137>derived_form</a>];
   <a s=19>ASM_MESON_TAC</a>[];
   ]);;
   <c>(* }}} *)</c>
@@ -1328,134 +1328,134 @@ rational_ineq_rule (ASSUME `a / (b * e) &lt;  c / (&amp;2 * b)`);;
 <c>(* apply chain only when head is a named constant, sqrt, cos, sin,... *)</c>
 
 
-  <k>let</k> <d s=249>differentiate</d> =
-    <k>let</k> real_univ = <t>`(:<a s=192>real</a>)`</t> <k>in</k>
-    <k>let</k> real_ty = <t>`:<a s=192>real</a>`</t> <k>in</k>
+  <k>let</k> <d s=251>differentiate</d> =
+    <k>let</k> real_univ = <t>`(:<a s=193>real</a>)`</t> <k>in</k>
+    <k>let</k> real_ty = <t>`:<a s=193>real</a>`</t> <k>in</k>
     <k>let</k> pow  = <t>`(<m c=4>pow</m>)`</t> <k>in</k>
     <k>let</k> c = ref 0 <k>in</k>
     <k>let</k> get_var() =  
       <k>let</k> _ = (<a href="#L1233">c</a>:= !<a href="#L1233">c</a>+1) <k>in</k> 
-	<a s=250>mk_var</a>(<g>"F"</g>^(string_of_int !<a href="#L1233">c</a>),<a href="#L1231">real_ty</a>) <k>in</k>
-    <k>let</k> curryl = [<a s=246>atn2curry</a>] <k>in</k>
-    <k>let</k> uncurry = <a s=80>REWRITE_CONV</a> <a href="#L1237">curryl</a> <k>in</k>
-    <k>let</k> curry = <a s=80>REWRITE_CONV</a> (<a s=143>map</a> <a s=39>GSYM</a> <a href="#L1237">curryl</a>) <k>in</k>
-    <k>let</k> binop = [(<t>`( <m c=2>/</m> )`</t>,<a s=156>derived_form_div</a>);(<t>`( <m c=6>*</m> )`</t>,<a s=155>derived_form_mul</a>);
-		 (<t>`( <m c=5>+</m> )`</t>,<a s=153>derived_form_add</a>); (<t>`( <m c=7>-</m> )`</t>,<a s=154>derived_form_sub</a>);
-		(<t>`<a s=247>atn2curry</a>`</t>,<a s=248>derived_form_atn2curry</a>)] <k>in</k>
+	<a s=252>mk_var</a>(<g>"F"</g>^(string_of_int !<a href="#L1233">c</a>),<a href="#L1231">real_ty</a>) <k>in</k>
+    <k>let</k> curryl = [<a s=248>atn2curry</a>] <k>in</k>
+    <k>let</k> uncurry = <a s=81>REWRITE_CONV</a> <a href="#L1237">curryl</a> <k>in</k>
+    <k>let</k> curry = <a s=81>REWRITE_CONV</a> (<a s=144>map</a> <a s=39>GSYM</a> <a href="#L1237">curryl</a>) <k>in</k>
+    <k>let</k> binop = [(<t>`( <m c=2>/</m> )`</t>,<a s=157>derived_form_div</a>);(<t>`( <m c=6>*</m> )`</t>,<a s=156>derived_form_mul</a>);
+		 (<t>`( <m c=5>+</m> )`</t>,<a s=154>derived_form_add</a>); (<t>`( <m c=7>-</m> )`</t>,<a s=155>derived_form_sub</a>);
+		(<t>`<a s=249>atn2curry</a>`</t>,<a s=250>derived_form_atn2curry</a>)] <k>in</k>
     <k>let</k> unop = [] <k>in</k>
-    <k>let</k> fns = [((<t>` <m c=8>--</m> `</t>), <a s=168>derived_form_neg</a>);
-	       (<t>`<a s=176>sin</a>`</t>,<a s=175>derived_form_sin</a>);
-	       (<t>`<a s=177>cos</a>`</t>,<a s=178>derived_form_cos</a>);
-	       (<t>`<a s=180>sqrt</a>`</t>,<a s=179>derived_form_sqrt</a>);
-	       (<t>`<a s=59>inv</a>`</t>,<a s=189>derived_form_inv</a>);
-	       (<t>`<a s=186>acs</a>`</t>,<a s=183>derived_form_acs</a>);
-	       (<t>`<a s=188>asn</a>`</t>,<a s=187>derived_form_asn</a>);
-	       (<t>`<a s=182>atn</a>`</t>,<a s=181>derived_form_atn</a>);
+    <k>let</k> fns = [((<t>` <m c=8>--</m> `</t>), <a s=169>derived_form_neg</a>);
+	       (<t>`<a s=177>sin</a>`</t>,<a s=176>derived_form_sin</a>);
+	       (<t>`<a s=178>cos</a>`</t>,<a s=179>derived_form_cos</a>);
+	       (<t>`<a s=181>sqrt</a>`</t>,<a s=180>derived_form_sqrt</a>);
+	       (<t>`<a s=59>inv</a>`</t>,<a s=190>derived_form_inv</a>);
+	       (<t>`<a s=187>acs</a>`</t>,<a s=184>derived_form_acs</a>);
+	       (<t>`<a s=189>asn</a>`</t>,<a s=188>derived_form_asn</a>);
+	       (<t>`<a s=183>atn</a>`</t>,<a s=182>derived_form_atn</a>);
 	      ] <k>in</k>
-    <k>let</k> rc = <a s=74>clean_conv</a>   <k>in</k>
+    <k>let</k> rc = <a s=75>clean_conv</a>   <k>in</k>
     <k>let</k> check thm = (<c>(* print_thm thm; *)</c> <a href="#L1254">thm</a>) <k>in</k>
     <k>let</k> mate f g = <k>try</k> (<a s=67>MATCH_MP</a> <a href="#L1255">f</a> <a href="#L1255">g</a>) <k>with</k> e -&gt;
       (
 	print_string <g>"ERROR: derivative MATCH_MP:\n\n"</g> ;
-	<a s=251>print_thm</a> <a href="#L1255">f</a>;
-	<a s=251>print_thm</a> <a href="#L1255">g</a>;
+	<a s=253>print_thm</a> <a href="#L1255">f</a>;
+	<a s=253>print_thm</a> <a href="#L1255">g</a>;
 	print_string <g>"END ERROR\n"</g>;
 	raise <a href="#L1255">e</a>;
       ) <k>in</k>
     <k>let</k> clean_derived_form = <m c=12>MESON</m>[] 
-      <t>`<a s=137>derived_form</a> p f f' x s <a s=10>/\</a> (p = p') <a s=10>/\</a> (f = tm) <a s=10>/\</a> (f' = f'') <a s=10>/\</a> (x = x') <a s=10>/\</a> (s = s') <a s=6>==&gt;</a> 
-      <a s=137>derived_form</a> p' tm f'' x' s'`</t> <k>in</k>
+      <t>`<a s=138>derived_form</a> p f f' x s <a s=10>/\</a> (p = p') <a s=10>/\</a> (f = tm) <a s=10>/\</a> (f' = f'') <a s=10>/\</a> (x = x') <a s=10>/\</a> (s = s') <a s=6>==&gt;</a> 
+      <a s=138>derived_form</a> p' tm f'' x' s'`</t> <k>in</k>
       
     <k>let</k> cleanup_derived_form th tm s = 
-      <k>let</k> (_,[p;f;f';x;s']) = <a s=69>strip_comb</a> (<a s=95>concl</a> <a href="#L1267">th</a>) <k>in</k>
+      <k>let</k> (_,[p;f;f';x;s']) = <a s=70>strip_comb</a> (<a s=96>concl</a> <a href="#L1267">th</a>) <k>in</k>
       <k>let</k> p' = <a href="#L1253">rc</a> <a href="#L1268">p</a> <k>in</k>
-      <k>let</k> f'' = (<a href="#L1253">rc</a> <a s=88>THENC</a> <a href="#L1238">uncurry</a>) <a href="#L1268">f'</a> <k>in</k>
-      <k>let</k> tm1 = ((<a s=252>REDEPTH_CONV</a> <a s=253>BETA_CONV</a>) <a s=88>THENC</a> <a href="#L1239">curry</a>) <a href="#L1267">tm</a> <k>in</k>
-      <k>let</k> f1 = ((<a s=252>REDEPTH_CONV</a> <a s=253>BETA_CONV</a>) <a s=88>THENC</a> <a href="#L1239">curry</a>) <a href="#L1268">f</a> <k>in</k>
-      <k>let</k> u = <k>try</k> (<m c=18>prove</m>(<a s=105>mk_eq</a> (<a href="#L1268">f</a>,<a href="#L1267">tm</a>),<a s=14>REWRITE_TAC</a>[<a href="#L1271">tm1</a>;<a href="#L1272">f1</a>] <a s=15>THEN</a> <a s=36>MESON_TAC</a>[])) 
+      <k>let</k> f'' = (<a href="#L1253">rc</a> <a s=89>THENC</a> <a href="#L1238">uncurry</a>) <a href="#L1268">f'</a> <k>in</k>
+      <k>let</k> tm1 = ((<a s=254>REDEPTH_CONV</a> <a s=255>BETA_CONV</a>) <a s=89>THENC</a> <a href="#L1239">curry</a>) <a href="#L1267">tm</a> <k>in</k>
+      <k>let</k> f1 = ((<a s=254>REDEPTH_CONV</a> <a s=255>BETA_CONV</a>) <a s=89>THENC</a> <a href="#L1239">curry</a>) <a href="#L1268">f</a> <k>in</k>
+      <k>let</k> u = <k>try</k> (<m c=18>prove</m>(<a s=106>mk_eq</a> (<a href="#L1268">f</a>,<a href="#L1267">tm</a>),<a s=14>REWRITE_TAC</a>[<a href="#L1271">tm1</a>;<a href="#L1272">f1</a>] <a s=15>THEN</a> <a s=36>MESON_TAC</a>[])) 
       <k>with</k> _ -&gt; 
-	(<a s=257>print_term</a> <a href="#L1267">tm</a>; print_string<g>" "</g>; <a s=251>print_thm</a> <a href="#L1271">tm1</a>; <a s=251>print_thm</a> <a href="#L1272">f1</a>; failwith <g>"cdfm"</g>)  <k>in</k>
-	<a href="#L1255">mate</a> (<a href="#L1263">clean_derived_form</a>) (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L1267">th</a>;<a href="#L1269">p'</a>;<a href="#L1273">u</a>;<a href="#L1270">f''</a>;<a s=258>REFL</a> <a href="#L1268">x</a>;<a s=258>REFL</a> <a href="#L1267">s</a>]) <k>in</k>
+	(<a s=259>print_term</a> <a href="#L1267">tm</a>; print_string<g>" "</g>; <a s=253>print_thm</a> <a href="#L1271">tm1</a>; <a s=253>print_thm</a> <a href="#L1272">f1</a>; failwith <g>"cdfm"</g>)  <k>in</k>
+	<a href="#L1255">mate</a> (<a href="#L1263">clean_derived_form</a>) (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L1267">th</a>;<a href="#L1269">p'</a>;<a href="#L1273">u</a>;<a href="#L1270">f''</a>;<a s=260>REFL</a> <a href="#L1268">x</a>;<a s=260>REFL</a> <a href="#L1267">s</a>]) <k>in</k>
 
     <k>let</k> <k>rec</k> derivative'  tm x s =
-      <k>let</k> hyp r = <a s=96>end_itlist</a> <a s=71>CONJ</a> ((<a s=143>map</a> (<k>fun</k> t-&gt;<a href="#L1278">derivative'</a> <a href="#L1279">t</a> <a href="#L1278">x</a> <a href="#L1278">s</a>) <a href="#L1279">r</a>)) <k>in</k>
+      <k>let</k> hyp r = <a s=97>end_itlist</a> <a s=72>CONJ</a> ((<a s=144>map</a> (<k>fun</k> t-&gt;<a href="#L1278">derivative'</a> <a href="#L1279">t</a> <a href="#L1278">x</a> <a href="#L1278">s</a>) <a href="#L1279">r</a>)) <k>in</k>
       <k>let</k> SPECM xs (dd,msg) = 
-	<k>try</k> <a s=193>SPECL</a> <a href="#L1280">xs</a> <a href="#L1280">dd</a> 
+	<k>try</k> <a s=194>SPECL</a> <a href="#L1280">xs</a> <a href="#L1280">dd</a> 
 	<k>with</k> e -&gt;
 	  (
 	    print_string(<g>"\n\n unexpected \n"</g>^<a href="#L1280">msg</a>^<g>"\n"</g>);
-	    <a s=143>map</a> <a s=257>print_term</a> <a href="#L1280">xs</a>;
+	    <a s=144>map</a> <a s=259>print_term</a> <a href="#L1280">xs</a>;
 	  raise <a href="#L1282">e</a> ;
 	  ) <k>in</k>
  
       <k>let</k> m r (dd,msg) = 
 	<k>try</k> (
-	  <k>if</k> (<a href="#L1289">r</a>=[]) <k>then</k> <a s=193>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a> <k>else</k> (<a href="#L1255">mate</a> (<a s=193>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a>) (<a href="#L1279">hyp</a> <a href="#L1289">r</a>))
+	  <k>if</k> (<a href="#L1289">r</a>=[]) <k>then</k> <a s=194>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a> <k>else</k> (<a href="#L1255">mate</a> (<a s=194>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a>) (<a href="#L1279">hyp</a> <a href="#L1289">r</a>))
 	)
 	<k>with</k> e -&gt; (
 	  print_string(<g>"\n\n unexpected failure on ops\n"</g>^<a href="#L1289">msg</a>^<g>"\n"</g>);
-	  <a s=143>map</a> (<k>fun</k> u -&gt;<a s=257>print_term</a> <a href="#L1295">u</a>; print_string <g>"\n"</g>) <a href="#L1289">r</a>;
-	  <a s=251>print_thm</a> (<a s=193>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a>);
+	  <a s=144>map</a> (<k>fun</k> u -&gt;<a s=259>print_term</a> <a href="#L1295">u</a>; print_string <g>"\n"</g>) <a href="#L1289">r</a>;
+	  <a s=253>print_thm</a> (<a s=194>SPECL</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] <a href="#L1289">dd</a>);
 	  print_string <g>"-------\n\n"</g>;
 	  raise <a href="#L1293">e</a>
 	) <k>in</k>
       <k>let</k> d_fns tm =
-	<k>let</k> derived_form_fn = <a s=70>assoc</a> <a href="#L1300">tm</a> <a href="#L1244">fns</a> <k>in</k>
+	<k>let</k> derived_form_fn = <a s=71>assoc</a> <a href="#L1300">tm</a> <a href="#L1244">fns</a> <k>in</k>
 	  (<a href="#L1280">SPECM</a>[<a href="#L1278">x</a>;<a href="#L1278">s</a>] (<a href="#L1301">derived_form_fn</a>,<g>"fns"</g>)) <k>in</k>
       <k>let</k> d_const tm = 
-	<k>let</k> (v,bod) = <a s=259>dest_abs</a> <a href="#L1303">tm</a> <k>in</k>
-	<k>let</k> _ = not(<a s=260>mem</a> <a href="#L1304">v</a> (<a s=261>frees</a> <a href="#L1304">bod</a>)) || failwith <g>"constant"</g> <k>in</k>
-	  (<a href="#L1280">SPECM</a>[<a href="#L1304">bod</a>;<a href="#L1278">x</a>;<a href="#L1278">s</a>]  (<a s=174>derived_form_const</a>,<g>"const"</g>))  <k>in</k>
+	<k>let</k> (v,bod) = <a s=261>dest_abs</a> <a href="#L1303">tm</a> <k>in</k>
+	<k>let</k> _ = not(<a s=262>mem</a> <a href="#L1304">v</a> (<a s=263>frees</a> <a href="#L1304">bod</a>)) || failwith <g>"constant"</g> <k>in</k>
+	  (<a href="#L1280">SPECM</a>[<a href="#L1304">bod</a>;<a href="#L1278">x</a>;<a href="#L1278">s</a>]  (<a s=175>derived_form_const</a>,<g>"const"</g>))  <k>in</k>
       <k>let</k> d_id tm =
-	<k>let</k> (v,bod) = <a s=259>dest_abs</a> <a href="#L1307">tm</a> <k>in</k>
+	<k>let</k> (v,bod) = <a s=261>dest_abs</a> <a href="#L1307">tm</a> <k>in</k>
 	<k>let</k> _ = (<a href="#L1308">v</a>=<a href="#L1308">bod</a>) || failwith <g>"id"</g> <k>in</k>	
-	  (<a href="#L1289">m</a> [] (<a s=190>derived_form_id</a>,<g>"id"</g>))  <k>in</k>
+	  (<a href="#L1289">m</a> [] (<a s=191>derived_form_id</a>,<g>"id"</g>))  <k>in</k>
       <k>let</k> d_pow tm =
-	<k>let</k> (v,bod) = <a s=259>dest_abs</a> <a href="#L1311">tm</a> <k>in</k>
+	<k>let</k> (v,bod) = <a s=261>dest_abs</a> <a href="#L1311">tm</a> <k>in</k>
 	<k>let</k> (t,n) = <a s=66>dest_binop</a> <a href="#L1232">pow</a> <a href="#L1312">bod</a> <k>in</k>
-	<k>let</k> r = <a s=262>mk_abs</a> (<a href="#L1312">v</a>,<a href="#L1313">t</a>) <k>in</k>
-	  (<a href="#L1289">m</a> [<a href="#L1314">r</a>] (<a s=73>SPEC</a> <a href="#L1313">n</a> <a s=157>derived_form_pow</a>,<g>"pow"</g>)) <k>in</k>
+	<k>let</k> r = <a s=264>mk_abs</a> (<a href="#L1312">v</a>,<a href="#L1313">t</a>) <k>in</k>
+	  (<a href="#L1289">m</a> [<a href="#L1314">r</a>] (<a s=74>SPEC</a> <a href="#L1313">n</a> <a s=158>derived_form_pow</a>,<g>"pow"</g>)) <k>in</k>
       <k>let</k> d_op tm = 
-	<k>let</k> (v,bod) = <a s=259>dest_abs</a> <a href="#L1316">tm</a> <k>in</k>
-	<k>let</k> (h,b) = <a s=69>strip_comb</a> <a href="#L1317">bod</a> <k>in</k>
+	<k>let</k> (v,bod) = <a s=261>dest_abs</a> <a href="#L1316">tm</a> <k>in</k>
+	<k>let</k> (h,b) = <a s=70>strip_comb</a> <a href="#L1317">bod</a> <k>in</k>
 	  <k>if</k> (List.length <a href="#L1318">b</a> = 1) <k>then</k>
 	    <k>let</k> _ = failwith <g>"no unary ops exist"</g> <k>in</k>
-	    <k>let</k> derived_form_unary = <a s=70>assoc</a> <a href="#L1318">h</a> <a href="#L1243">unop</a> <k>in</k>
-	    <k>let</k> r = <a s=262>mk_abs</a> (<a href="#L1317">v</a>,<a s=263>hd</a> <a href="#L1318">b</a>) <k>in</k>
+	    <k>let</k> derived_form_unary = <a s=71>assoc</a> <a href="#L1318">h</a> <a href="#L1243">unop</a> <k>in</k>
+	    <k>let</k> r = <a s=264>mk_abs</a> (<a href="#L1317">v</a>,<a s=265>hd</a> <a href="#L1318">b</a>) <k>in</k>
 	      (<a href="#L1289">m</a> [<a href="#L1322">r</a>] (<a href="#L1321">derived_form_unary</a>,<g>"unary"</g>))
 	  <k>else</k> 	
 	    <k>let</k> _ = (List.length <a href="#L1318">b</a> = 2) || failwith <g>"not a binary op"</g> <k>in</k>
 	    <k>let</k> [f1;f2] = <a href="#L1318">b</a> <k>in</k>
-	    <k>let</k> derived_form_op = (<a s=70>assoc</a> <a href="#L1318">h</a> <a href="#L1240">binop</a>) <k>in</k>
-	    <k>let</k> r1 = <a s=262>mk_abs</a> (<a href="#L1317">v</a>,<a href="#L1326">f1</a>) <k>in</k>
-	    <k>let</k> r2 = <a s=262>mk_abs</a> (<a href="#L1317">v</a>,<a href="#L1326">f2</a>) <k>in</k>
+	    <k>let</k> derived_form_op = (<a s=71>assoc</a> <a href="#L1318">h</a> <a href="#L1240">binop</a>) <k>in</k>
+	    <k>let</k> r1 = <a s=264>mk_abs</a> (<a href="#L1317">v</a>,<a href="#L1326">f1</a>) <k>in</k>
+	    <k>let</k> r2 = <a s=264>mk_abs</a> (<a href="#L1317">v</a>,<a href="#L1326">f2</a>) <k>in</k>
 	      (<a href="#L1289">m</a> [<a href="#L1328">r1</a>;<a href="#L1329">r2</a>] (<a href="#L1327">derived_form_op</a>,<g>"binary"</g>)) <k>in</k>
       <k>let</k> d_chain tm =
-	<k>let</k> (v,bod) = <a s=259>dest_abs</a> <a href="#L1331">tm</a> <k>in</k>
-	<k>let</k> (h,br) = <a s=69>strip_comb</a> <a href="#L1332">bod</a> <k>in</k>
+	<k>let</k> (v,bod) = <a s=261>dest_abs</a> <a href="#L1331">tm</a> <k>in</k>
+	<k>let</k> (h,br) = <a s=70>strip_comb</a> <a href="#L1332">bod</a> <k>in</k>
 	<k>let</k> _ = List.length <a href="#L1333">br</a> = 1 || failwith <g>"not a chain"</g> <k>in</k>
-	<k>let</k> fs = <a s=262>mk_abs</a>(<a href="#L1332">v</a>,<a s=263>hd</a> <a href="#L1333">br</a>) <k>in</k>
-	<k>let</k> r1 = <a href="#L1278">derivative'</a> <a href="#L1333">h</a> (<a s=264>mk_comb</a> (<a href="#L1335">fs</a>,<a href="#L1278">x</a>)) <a href="#L1230">real_univ</a> <k>in</k>
+	<k>let</k> fs = <a s=264>mk_abs</a>(<a href="#L1332">v</a>,<a s=265>hd</a> <a href="#L1333">br</a>) <k>in</k>
+	<k>let</k> r1 = <a href="#L1278">derivative'</a> <a href="#L1333">h</a> (<a s=266>mk_comb</a> (<a href="#L1335">fs</a>,<a href="#L1278">x</a>)) <a href="#L1230">real_univ</a> <k>in</k>
 	<k>let</k> r2 = <a href="#L1278">derivative'</a> <a href="#L1335">fs</a> <a href="#L1278">x</a> <a href="#L1278">s</a> <k>in</k>
 <c>(*	let b1 = ABS v (AP_TERM h (SYM(BETA (mk_comb (fs,v))))) in *)</c>
 	<k>let</k> f1 = 
-	  <k>let</k>  (_,[_;_;_;f1x;_]) = <a s=69>strip_comb</a> (<a s=95>concl</a> <a href="#L1336">r1</a>) <k>in</k> 
-	  <k>let</k> (f1,_) = <a s=72>dest_comb</a> <a href="#L1340">f1x</a> <k>in</k>
+	  <k>let</k>  (_,[_;_;_;f1x;_]) = <a s=70>strip_comb</a> (<a s=96>concl</a> <a href="#L1336">r1</a>) <k>in</k> 
+	  <k>let</k> (f1,_) = <a s=73>dest_comb</a> <a href="#L1340">f1x</a> <k>in</k>
 	    <a href="#L1341">f1</a> <k>in</k>
 	<k>let</k> f2 = 
-	  <k>let</k> (_,[_;f2;_;_;_]) = <a s=69>strip_comb</a>(<a s=95>concl</a> <a href="#L1337">r2</a>) <k>in</k> <a href="#L1344">f2</a> <k>in</k>
-	<k>let</k> rd = <a s=252>REDEPTH_CONV</a> <a s=253>BETA_CONV</a> <k>in</k>
-	<k>let</k> b1 = <m c=18>prove</m>(<a s=105>mk_eq</a>(<a href="#L1339">f1</a>,<a href="#L1343">f2</a>),<a s=14>REWRITE_TAC</a>[<a href="#L1345">rd</a> <a href="#L1339">f1</a>;<a href="#L1345">rd</a> <a href="#L1343">f2</a>] <a s=15>THEN</a> <a s=36>MESON_TAC</a>[]) <k>in</k>
-	<k>let</k> spec = <a href="#L1280">SPECM</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] (<a s=191>derived_form_chain</a>,<g>"chain"</g>) <k>in</k>
-	  (<a href="#L1255">mate</a> (<a href="#L1347">spec</a>)  (<a s=96>end_itlist</a> <a s=71>CONJ</a> [<a href="#L1336">r1</a>;<a href="#L1337">r2</a>;<a href="#L1346">b1</a>])) <k>in</k>
+	  <k>let</k> (_,[_;f2;_;_;_]) = <a s=70>strip_comb</a>(<a s=96>concl</a> <a href="#L1337">r2</a>) <k>in</k> <a href="#L1344">f2</a> <k>in</k>
+	<k>let</k> rd = <a s=254>REDEPTH_CONV</a> <a s=255>BETA_CONV</a> <k>in</k>
+	<k>let</k> b1 = <m c=18>prove</m>(<a s=106>mk_eq</a>(<a href="#L1339">f1</a>,<a href="#L1343">f2</a>),<a s=14>REWRITE_TAC</a>[<a href="#L1345">rd</a> <a href="#L1339">f1</a>;<a href="#L1345">rd</a> <a href="#L1343">f2</a>] <a s=15>THEN</a> <a s=36>MESON_TAC</a>[]) <k>in</k>
+	<k>let</k> spec = <a href="#L1280">SPECM</a> [<a href="#L1278">x</a>;<a href="#L1278">s</a>] (<a s=192>derived_form_chain</a>,<g>"chain"</g>) <k>in</k>
+	  (<a href="#L1255">mate</a> (<a href="#L1347">spec</a>)  (<a s=97>end_itlist</a> <a s=72>CONJ</a> [<a href="#L1336">r1</a>;<a href="#L1337">r2</a>;<a href="#L1346">b1</a>])) <k>in</k>
  
       <k>let</k> d_hyp tm = 
-	<a href="#L1280">SPECM</a> [<a href="#L1350">tm</a>;<a href="#L1234">get_var</a>();<a href="#L1278">x</a>;<a href="#L1278">s</a>] (<a s=196>derived_form_generic</a>,<g>"generic"</g>) <k>in</k>
+	<a href="#L1280">SPECM</a> [<a href="#L1350">tm</a>;<a href="#L1234">get_var</a>();<a href="#L1278">x</a>;<a href="#L1278">s</a>] (<a s=197>derived_form_generic</a>,<g>"generic"</g>) <k>in</k>
 
-	<a s=135>tryfind</a> (<k>fun</k> t -&gt;  <a href="#L1254">check</a>(<a href="#L1353">t</a> <a href="#L1278">tm</a>))  [<a href="#L1300">d_fns</a>;<a href="#L1303">d_const</a>;<a href="#L1307">d_id</a>;<a href="#L1311">d_pow</a>;<a href="#L1316">d_op</a>;<a href="#L1331">d_chain</a>;<a href="#L1350">d_hyp</a>] <k>in</k>
+	<a s=136>tryfind</a> (<k>fun</k> t -&gt;  <a href="#L1254">check</a>(<a href="#L1353">t</a> <a href="#L1278">tm</a>))  [<a href="#L1300">d_fns</a>;<a href="#L1303">d_const</a>;<a href="#L1307">d_id</a>;<a href="#L1311">d_pow</a>;<a href="#L1316">d_op</a>;<a href="#L1331">d_chain</a>;<a href="#L1350">d_hyp</a>] <k>in</k>
       
       <k>fun</k> tm x s -&gt; 
-	<k>let</k> tm' = <a s=265>rhs</a> (<a s=95>concl</a> (<a href="#L1239">curry</a> <a href="#L1355">tm</a>)) <k>in</k>
+	<k>let</k> tm' = <a s=267>rhs</a> (<a s=96>concl</a> (<a href="#L1239">curry</a> <a href="#L1355">tm</a>)) <k>in</k>
 	  <a href="#L1267">cleanup_derived_form</a>  (<a href="#L1278">derivative'</a> <a href="#L1356">tm'</a> <a href="#L1355">x</a> <a href="#L1355">s</a>) <a href="#L1355">tm</a> <a href="#L1355">s</a>;;
 
 
@@ -1583,7 +1583,7 @@ let real_interval_nonempty = prove_by_refinement(
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[229,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../build/strictbuild.hl.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[498,"../../../hol-light/meson.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[92,"../build/use_serialization.hl.html"],[508,"../../../hol-light/real.ml.html"],[475,"../../../hol-light/equal.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[493,"../../../hol-light/lib.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[471,"../../../hol-light/class.ml.html"],[467,"../../../hol-light/calc_num.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[142,"../jordan/real_ext.hl.html"],[457,"../../../hol-light/Multivariate/realanalysis.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[363,"../trigonometry/trig2.hl.html"],[513,"../../../hol-light/sets.ml.html"],[119,"../general/sphere.hl.html"],[362,"../trigonometry/trig1.hl.html"],[506,"../../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,59,0],[0,89,1],[1,575,19],[2,150,27],[3,254,42],[0,89,80],[4,159,69],[4,429,74],[5,87,568],[6,397,242],[4,98,68],[6,1783,261],[7,62,375],[0,91,2],[8,666,55],[9,134,8],[9,183,16],[9,688,89],[9,134,9],[10,979,70],[11,96,19],[9,698,91],[9,446,58],[9,762,100],[8,675,59],[9,259,34],[9,350,46],[12,645,47],[0,101,3],[3,151,23],[13,5,1],[4,244,70],[5,173,577],[6,1779,260],[7,65,376],[4,373,72],[10,981,71],[14,955,193],[0,109,4],[15,373,43],[14,811,167],[0,118,5],[5,105,570],[16,49,270],[17,2659,1253],[5,130,572],[16,146,271],[7,54,373],[0,126,6],[5,122,571],[6,1764,255],[16,842,281],[17,2662,1254],[0,134,7],[5,95,569],[17,2656,1252],[0,142,8],[0,150,9],[0,158,10],[7,58,374],[14,792,163],[0,171,11],[4,77,67],[12,566,41],[14,101,13],[0,180,12],[18,306,33],[1,501,17],[19,563,61],[18,106,12],[20,298,56],[4,103,12],[19,285,30],[4,249,31],[0,206,13],[12,557,40],[11,536,31],[11,690,33],[3,155,27],[13,9,5],[8,627,41],[21,59,8],[22,171,19],[22,371,52],[14,1145,220],[14,987,197],[6,1778,231],[14,992,198],[15,101,14],[23,1478,40],[0,216,14],[0,218,15],[10,987,72],[3,153,25],[13,7,3],[19,492,52],[20,128,25],[0,230,16],[8,644,46],[20,28,7],[0,238,17],[0,247,18],[0,256,19],[19,423,43],[18,311,34],[19,657,72],[0,271,20],[9,582,73],[3,245,40],[0,273,21],[5,78,565],[6,1767,256],[16,278,274],[9,518,65],[6,1782,232],[14,894,182],[14,712,149],[14,708,148],[0,287,22],[5,75,564],[16,274,273],[24,44795,2797],[14,903,183],[25,11,0],[25,240,69],[0,301,23],[0,312,24],[0,323,25],[0,333,26],[0,344,27],[0,353,28],[0,362,29],[6,1772,229],[6,1769,228],[8,648,48],[20,240,42],[0,402,30],[0,403,81],[26,2810,1420],[26,1391,1416],[24,10781,2710],[0,405,31],[9,189,18],[20,48,12],[26,3606,447],[26,3617,448],[26,3633,450],[26,3623,449],[26,3707,457],[26,3690,456],[26,3598,446],[26,3642,451],[26,3651,452],[0,585,32],[0,593,33],[0,601,34],[0,609,35],[0,627,36],[0,635,37],[26,3593,445],[26,3400,424],[26,3985,495],[26,4017,501],[26,4117,519],[26,4192,531],[26,4271,544],[26,4235,538],[26,3658,453],[0,649,38],[9,705,92],[9,404,53],[22,30,2],[9,410,55],[26,3587,444],[0,664,39],[0,672,40],[27,619,778],[27,621,779],[0,680,41],[0,688,42],[14,1618,335],[0,696,43],[27,4381,790],[0,704,44],[5,142,573],[6,1776,259],[27,5306,794],[0,712,45],[27,5211,793],[0,721,46],[0,729,47],[0,738,48],[7,1556,379],[4,263,32],[26,3494,433],[26,1406,181],[0,756,49],[0,767,50],[28,14,0],[28,1913,163],[4,314,38],[28,731,76],[0,785,51],[0,796,52],[0,810,53],[0,820,54],[0,831,55],[4,326,71],[29,39,680],[26,3294,409],[26,1970,245],[9,639,79],[9,474,64],[3,256,44],[12,617,43],[0,852,56],[5,84,567],[6,1773,258],[16,285,276],[0,874,57],[27,1182,781],[0,881,58],[0,891,59],[0,898,60],[0,908,61],[0,918,62],[0,935,63],[0,952,64],[0,969,65],[9,693,90],[9,458,60],[0,994,66],[0,1019,67],[30,48,259],[31,18,0],[31,341,22],[0,1037,68],[0,1055,69],[0,1076,70],[26,3424,427],[0,1098,71],[0,1120,72],[0,1142,73],[0,1159,74],[0,1176,75],[0,1193,76],[0,1211,77],[0,1211,82],[0,1213,78],[0,1229,79],[19,257,24],[32,728,68],[15,216,33],[15,46,4],[9,907,115],[3,150,22],[13,4,0],[32,726,66],[19,498,53],[19,288,31],[20,274,48],[19,295,32],[19,264,26],[20,38,10],[19,269,27],[15,26,2]];window.HOLDOC_SETS=[[2,3,4],[8,9],[11,12],[29,30],[32,33,34],[42,43,44],[45,46,47],[49,50,51,52],[54,55],[63,64],[75,76,77,78,79],[82,83],[92,93,94],[110,111,112],[119,120,121],[184,185],[212,213],[216,217,218],[254,255,256]];</script>
+<script>window.HOLDOC_FILES=[[229,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../build/strictbuild.hl.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[498,"../../../hol-light/meson.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[92,"../build/use_serialization.hl.html"],[508,"../../../hol-light/real.ml.html"],[475,"../../../hol-light/equal.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[502,"../../../hol-light/nums.ml.html"],[493,"../../../hol-light/lib.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[471,"../../../hol-light/class.ml.html"],[467,"../../../hol-light/calc_num.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[142,"../jordan/real_ext.hl.html"],[457,"../../../hol-light/Multivariate/realanalysis.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[363,"../trigonometry/trig2.hl.html"],[513,"../../../hol-light/sets.ml.html"],[119,"../general/sphere.hl.html"],[362,"../trigonometry/trig1.hl.html"],[506,"../../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,59,0],[0,89,1],[1,575,19],[2,150,27],[3,254,42],[0,89,80],[4,159,69],[4,429,74],[5,87,568],[6,397,242],[4,98,68],[6,1783,261],[7,62,375],[0,91,2],[8,666,55],[9,134,8],[9,183,16],[9,688,89],[9,134,9],[10,979,70],[11,96,19],[9,698,91],[9,446,58],[9,762,100],[8,675,59],[9,259,34],[9,350,46],[12,645,47],[0,101,3],[3,151,23],[13,5,1],[4,244,70],[5,173,577],[6,1779,260],[7,65,376],[4,373,72],[10,981,71],[14,955,193],[0,109,4],[15,373,43],[14,811,167],[0,118,5],[5,105,570],[16,49,270],[17,2659,1253],[5,130,572],[16,146,271],[7,54,373],[0,126,6],[5,122,571],[6,1764,255],[16,842,281],[17,2662,1254],[0,134,7],[5,95,569],[17,2656,1252],[0,142,8],[0,150,9],[0,158,10],[7,58,374],[14,792,163],[0,171,11],[4,77,67],[12,566,41],[14,101,13],[0,180,12],[18,306,33],[1,501,17],[19,563,61],[20,62,38],[18,106,12],[21,298,56],[4,103,12],[19,285,30],[4,249,31],[0,206,13],[12,557,40],[11,536,31],[11,690,33],[3,155,27],[13,9,5],[8,627,41],[22,59,8],[23,171,19],[23,371,52],[14,1145,220],[14,987,197],[6,1778,231],[14,992,198],[15,101,14],[24,1478,40],[0,216,14],[0,218,15],[10,987,72],[3,153,25],[13,7,3],[19,492,52],[21,128,25],[0,230,16],[8,644,46],[21,28,7],[0,238,17],[0,247,18],[0,256,19],[19,423,43],[18,311,34],[19,657,72],[0,271,20],[9,582,73],[3,245,40],[0,273,21],[5,78,565],[6,1767,256],[16,278,274],[9,518,65],[6,1782,232],[14,894,182],[14,712,149],[14,708,148],[0,287,22],[5,75,564],[16,274,273],[25,44795,2797],[14,903,183],[26,11,0],[26,240,69],[0,301,23],[0,312,24],[0,323,25],[0,333,26],[0,344,27],[0,353,28],[0,362,29],[6,1772,229],[6,1769,228],[8,648,48],[21,240,42],[0,402,30],[0,403,81],[27,2810,1420],[27,1391,1416],[25,10781,2710],[0,405,31],[9,189,18],[21,48,12],[27,3606,447],[27,3617,448],[27,3633,450],[27,3623,449],[27,3707,457],[27,3690,456],[27,3598,446],[27,3642,451],[27,3651,452],[0,585,32],[0,593,33],[0,601,34],[0,609,35],[0,627,36],[0,635,37],[27,3593,445],[27,3400,424],[27,3985,495],[27,4017,501],[27,4117,519],[27,4192,531],[27,4271,544],[27,4235,538],[27,3658,453],[0,649,38],[9,705,92],[9,404,53],[23,30,2],[9,410,55],[27,3587,444],[0,664,39],[0,672,40],[28,619,778],[28,621,779],[0,680,41],[0,688,42],[14,1618,335],[0,696,43],[28,4381,790],[0,704,44],[5,142,573],[6,1776,259],[28,5306,794],[0,712,45],[28,5211,793],[0,721,46],[0,729,47],[0,738,48],[6,1694,266],[4,263,32],[27,3494,433],[27,1406,181],[0,756,49],[0,767,50],[29,14,0],[29,1913,163],[4,314,38],[29,731,76],[0,785,51],[0,796,52],[0,810,53],[0,820,54],[0,831,55],[4,326,71],[30,39,680],[27,3294,409],[27,1970,245],[9,639,79],[9,474,64],[3,256,44],[12,617,43],[0,852,56],[5,84,567],[6,1773,258],[16,285,276],[0,874,57],[28,1182,781],[0,881,58],[19,114,75],[0,891,59],[0,898,60],[0,908,61],[0,918,62],[0,935,63],[0,952,64],[0,969,65],[9,693,90],[9,458,60],[0,994,66],[0,1019,67],[31,48,259],[32,18,0],[32,341,22],[0,1037,68],[0,1055,69],[0,1076,70],[27,3424,427],[0,1098,71],[0,1120,72],[0,1142,73],[0,1159,74],[0,1176,75],[0,1193,76],[0,1211,77],[0,1211,82],[0,1213,78],[0,1229,79],[19,257,24],[33,728,68],[15,216,33],[15,46,4],[9,907,115],[3,150,22],[13,4,0],[33,726,66],[19,498,53],[19,288,31],[21,274,48],[19,295,32],[19,264,26],[21,38,10],[19,269,27],[15,26,2]];window.HOLDOC_SETS=[[2,3,4],[8,9],[11,12],[29,30],[32,33,34],[42,43,44],[45,46,47],[49,50,51,52],[54,55],[63,64],[76,77,78,79,80],[83,84],[93,94,95],[111,112,113],[120,121,122],[185,186],[213,214],[217,218,219],[256,257,258]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

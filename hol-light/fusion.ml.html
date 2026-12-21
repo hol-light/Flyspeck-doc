@@ -14,7 +14,9 @@
 </header>
 <div class="layout">
 <nav class="side">
-<details open><summary>Defined here (75)</summary><ul class="outline"><li class="k-module"><a href="#L94" title="Hol">Hol</a></li>
+<details open><summary>Defined here (77)</summary><ul class="outline"><li class="k-module"><a href="#L94" title="Hol">Hol</a></li>
+<li class="k-type"><a href="#L114" title="bool">bool</a></li>
+<li class="k-type"><a href="#L114" title="fun">fun</a></li>
 <li class="k-value"><a href="#L114" title="Hol.the_type_constants">the_type_constants</a></li>
 <li class="k-value"><a href="#L120" title="Hol.types">types</a></li>
 <li class="k-value"><a href="#L126" title="Hol.get_type_arity">get_type_arity</a></li>
@@ -205,26 +207,26 @@
 <c>(* All other new types result from definitional extension.                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=2>the_type_constants</d> = ref [<g>"bool"</g>,0; <g>"fun"</g>,2]
+  <k>let</k> <d s=2>the_type_constants</d> = ref [<g>"<d s=3>bool</d>"</g>,0; <g>"<d s=4>fun</d>"</g>,2]
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Return all the defined types.                                             *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=3>types</d>() = !<a s=2>the_type_constants</a>
+  <k>let</k> <d s=5>types</d>() = !<a s=2>the_type_constants</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Lookup function for type constants. Returns arity if it succeeds.         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=4>get_type_arity</d> s = <a s=5>assoc</a> <a href="#L126">s</a> (!<a s=2>the_type_constants</a>)
+  <k>let</k> <d s=6>get_type_arity</d> s = <a s=7>assoc</a> <a href="#L126">s</a> (!<a s=2>the_type_constants</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Declare a new type.                                                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=6>new_type</d>(name,arity) =
-    <k>if</k> <a s=7>can</a> <a s=4>get_type_arity</a> <a href="#L132">name</a> <k>then</k>
+  <k>let</k> <d s=8>new_type</d>(name,arity) =
+    <k>if</k> <a s=9>can</a> <a s=6>get_type_arity</a> <a href="#L132">name</a> <k>then</k>
       failwith (<g>"new_type: type "</g>^<a href="#L132">name</a>^<g>" has already been declared"</g>)
     <k>else</k> <a s=2>the_type_constants</a> := (<a href="#L132">name</a>,<a href="#L132">arity</a>)::(!<a s=2>the_type_constants</a>)
 
@@ -232,25 +234,25 @@
 <c>(* Basic type constructors.                                                  *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=8>mk_type</d>(tyop,args) =
-    <k>let</k> arity = <k>try</k> <a s=4>get_type_arity</a> <a href="#L141">tyop</a> <k>with</k> Failure _ -&gt;
+  <k>let</k> <d s=10>mk_type</d>(tyop,args) =
+    <k>let</k> arity = <k>try</k> <a s=6>get_type_arity</a> <a href="#L141">tyop</a> <k>with</k> Failure _ -&gt;
       failwith (<g>"mk_type: type "</g>^<a href="#L141">tyop</a>^<g>" has not been defined"</g>) <k>in</k>
-    <k>if</k> <a href="#L142">arity</a> = <a s=9>length</a> <a href="#L141">args</a> <k>then</k>
+    <k>if</k> <a href="#L142">arity</a> = <a s=11>length</a> <a href="#L141">args</a> <k>then</k>
       Tyapp(<a href="#L141">tyop</a>,<a href="#L141">args</a>)
     <k>else</k> failwith (<g>"mk_type: wrong number of arguments to "</g>^<a href="#L141">tyop</a>)
 
-  <k>let</k> <d s=10>mk_vartype</d> v = Tyvar(<a href="#L148">v</a>)
+  <k>let</k> <d s=12>mk_vartype</d> v = Tyvar(<a href="#L148">v</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Basic type destructors.                                                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=11>dest_type</d> =
+  <k>let</k> <d s=13>dest_type</d> =
     <k>function</k>
         (Tyapp (s,ty)) -&gt; <a href="#L156">s</a>,<a href="#L156">ty</a>
       | (Tyvar _) -&gt; failwith <g>"dest_type: type variable not a constructor"</g>
 
-  <k>let</k> <d s=12>dest_vartype</d> =
+  <k>let</k> <d s=14>dest_vartype</d> =
     <k>function</k>
         (Tyapp(_,_)) -&gt; failwith <g>"dest_vartype: type constructor not a variable"</g>
       | (Tyvar s) -&gt; <a href="#L162">s</a>
@@ -259,17 +261,17 @@
 <c>(* Basic type discriminators.                                                *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=13>is_type</d> = <a s=7>can</a> <a s=11>dest_type</a>
+  <k>let</k> <d s=15>is_type</d> = <a s=9>can</a> <a s=13>dest_type</a>
 
-  <k>let</k> <d s=14>is_vartype</d> = <a s=7>can</a> <a s=12>dest_vartype</a>
+  <k>let</k> <d s=16>is_vartype</d> = <a s=9>can</a> <a s=14>dest_vartype</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Return the type variables in a type and in a list of types.               *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=15>tyvars</d> =
+  <k>let</k> <k>rec</k> <d s=17>tyvars</d> =
       <k>function</k>
-          (Tyapp(_,args)) -&gt; <a s=16>itlist</a> (<a s=17>union</a> <a s=18>o</a> <a s=15>tyvars</a>) <a href="#L178">args</a> []
+          (Tyapp(_,args)) -&gt; <a s=18>itlist</a> (<a s=19>union</a> <a s=20>o</a> <a s=17>tyvars</a>) <a href="#L178">args</a> []
         | (Tyvar v <k>as</k> tv) -&gt; [<a href="#L179">tv</a>]
 
 <c>(* ------------------------------------------------------------------------- *)</c>
@@ -279,16 +281,16 @@
 <c>(* repeated many times), as are repetitions (first possibility is taken).    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=19>type_subst</d> i ty =
+  <k>let</k> <k>rec</k> <d s=21>type_subst</d> i ty =
     <k>match</k> <a href="#L188">ty</a> <k>with</k>
       Tyapp(tycon,args) -&gt;
-          <k>let</k> args' = <a s=20>qmap</a> (<a s=19>type_subst</a> <a href="#L188">i</a>) <a href="#L190">args</a> <k>in</k>
+          <k>let</k> args' = <a s=22>qmap</a> (<a s=21>type_subst</a> <a href="#L188">i</a>) <a href="#L190">args</a> <k>in</k>
           <k>if</k> <a href="#L191">args'</a> == <a href="#L190">args</a> <k>then</k> <a href="#L188">ty</a> <k>else</k> <a href="#L190">Tyapp</a>(<a href="#L190">tycon</a>,<a href="#L191">args'</a>)
-      | _ -&gt; <a s=21>rev_assocd</a> <a href="#L188">ty</a> <a href="#L188">i</a> <a href="#L188">ty</a>
+      | _ -&gt; <a s=23>rev_assocd</a> <a href="#L188">ty</a> <a href="#L188">i</a> <a href="#L188">ty</a>
 
-  <k>let</k> <d s=22>bool_ty</d> = Tyapp(<g>"bool"</g>,[])
+  <k>let</k> <d s=24>bool_ty</d> = Tyapp(<g>"bool"</g>,[])
 
-  <k>let</k> <d s=23>aty</d> = Tyvar <g>"A"</g>
+  <k>let</k> <d s=25>aty</d> = Tyvar <g>"A"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* List of term constants and their types.                                   *)</c>
@@ -297,72 +299,72 @@
 <c>(* operator is added. All other new constants are defined.                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=24>the_term_constants</d> =
-     ref [<g>"="</g>,Tyapp(<g>"fun"</g>,[<a s=23>aty</a>;Tyapp(<g>"fun"</g>,[<a s=23>aty</a>;<a s=22>bool_ty</a>])])]
+  <k>let</k> <d s=26>the_term_constants</d> =
+     ref [<g>"="</g>,Tyapp(<g>"fun"</g>,[<a s=25>aty</a>;Tyapp(<g>"fun"</g>,[<a s=25>aty</a>;<a s=24>bool_ty</a>])])]
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Return all the defined constants with generic types.                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=25>constants</d>() = !<a s=24>the_term_constants</a>
+  <k>let</k> <d s=27>constants</d>() = !<a s=26>the_term_constants</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Gets type of constant if it succeeds.                                     *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=26>get_const_type</d> s = <a s=5>assoc</a> <a href="#L219">s</a> (!<a s=24>the_term_constants</a>)
+  <k>let</k> <d s=28>get_const_type</d> s = <a s=7>assoc</a> <a href="#L219">s</a> (!<a s=26>the_term_constants</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Declare a new constant.                                                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=27>new_constant</d>(name,ty) =
-    <k>if</k> <a s=7>can</a> <a s=26>get_const_type</a> <a href="#L225">name</a> <k>then</k>
+  <k>let</k> <d s=29>new_constant</d>(name,ty) =
+    <k>if</k> <a s=9>can</a> <a s=28>get_const_type</a> <a href="#L225">name</a> <k>then</k>
       failwith (<g>"new_constant: constant "</g>^<a href="#L225">name</a>^<g>" has already been declared"</g>)
-    <k>else</k> <a s=24>the_term_constants</a> := (<a href="#L225">name</a>,<a href="#L225">ty</a>)::(!<a s=24>the_term_constants</a>)
+    <k>else</k> <a s=26>the_term_constants</a> := (<a href="#L225">name</a>,<a href="#L225">ty</a>)::(!<a s=26>the_term_constants</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Finds the type of a term (assumes it is well-typed).                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=28>type_of</d> tm =
+  <k>let</k> <k>rec</k> <d s=30>type_of</d> tm =
     <k>match</k> <a href="#L234">tm</a> <k>with</k>
       Var(_,ty) -&gt; <a href="#L236">ty</a>
     | Const(_,ty) -&gt; <a href="#L237">ty</a>
-    | Comb(s,_) -&gt; (<k>match</k> <a s=28>type_of</a> <a href="#L238">s</a> <k>with</k> Tyapp(<g>"fun"</g>,[dty;rty]) -&gt; <a href="#L238">rty</a>)
-    | Abs(Var(_,ty),t) -&gt; Tyapp(<g>"fun"</g>,[<a href="#L239">ty</a>;<a s=28>type_of</a> <a href="#L239">t</a>])
+    | Comb(s,_) -&gt; (<k>match</k> <a s=30>type_of</a> <a href="#L238">s</a> <k>with</k> Tyapp(<g>"fun"</g>,[dty;rty]) -&gt; <a href="#L238">rty</a>)
+    | Abs(Var(_,ty),t) -&gt; Tyapp(<g>"fun"</g>,[<a href="#L239">ty</a>;<a s=30>type_of</a> <a href="#L239">t</a>])
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Primitive discriminators.                                                 *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=29>is_var</d> = <k>function</k> (Var(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
+  <k>let</k> <d s=31>is_var</d> = <k>function</k> (Var(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
 
-  <k>let</k> <d s=30>is_const</d> = <k>function</k> (Const(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
+  <k>let</k> <d s=32>is_const</d> = <k>function</k> (Const(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
 
-  <k>let</k> <d s=31>is_abs</d> = <k>function</k> (Abs(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
+  <k>let</k> <d s=33>is_abs</d> = <k>function</k> (Abs(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
 
-  <k>let</k> <d s=32>is_comb</d> = <k>function</k> (Comb(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
+  <k>let</k> <d s=34>is_comb</d> = <k>function</k> (Comb(_,_)) -&gt; <k>true</k> | _ -&gt; <k>false</k>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Primitive constructors.                                                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=33>mk_var</d>(v,ty) = Var(<a href="#L257">v</a>,<a href="#L257">ty</a>)
+  <k>let</k> <d s=35>mk_var</d>(v,ty) = Var(<a href="#L257">v</a>,<a href="#L257">ty</a>)
 
-  <k>let</k> <d s=34>mk_const</d>(name,theta) =
-    <k>let</k> uty = <k>try</k> <a s=26>get_const_type</a> <a href="#L259">name</a> <k>with</k> Failure _ -&gt;
+  <k>let</k> <d s=36>mk_const</d>(name,theta) =
+    <k>let</k> uty = <k>try</k> <a s=28>get_const_type</a> <a href="#L259">name</a> <k>with</k> Failure _ -&gt;
       failwith <g>"mk_const: not a constant name"</g> <k>in</k>
-    Const(<a href="#L259">name</a>,<a s=19>type_subst</a> <a href="#L259">theta</a> <a href="#L260">uty</a>)
+    Const(<a href="#L259">name</a>,<a s=21>type_subst</a> <a href="#L259">theta</a> <a href="#L260">uty</a>)
 
-  <k>let</k> <d s=35>mk_abs</d>(bvar,bod) =
+  <k>let</k> <d s=37>mk_abs</d>(bvar,bod) =
     <k>match</k> <a href="#L264">bvar</a> <k>with</k>
       Var(_,_) -&gt; Abs(<a href="#L264">bvar</a>,<a href="#L264">bod</a>)
     | _ -&gt; failwith <g>"mk_abs: not a variable"</g>
 
-  <k>let</k> <d s=36>mk_comb</d>(f,a) =
-    <k>match</k> <a s=28>type_of</a> <a href="#L269">f</a> <k>with</k>
-      Tyapp(<g>"fun"</g>,[ty;_]) <k>when</k> compare ty (<a s=28>type_of</a> <a href="#L269">a</a>) = 0
+  <k>let</k> <d s=38>mk_comb</d>(f,a) =
+    <k>match</k> <a s=30>type_of</a> <a href="#L269">f</a> <k>with</k>
+      Tyapp(<g>"fun"</g>,[ty;_]) <k>when</k> compare ty (<a s=30>type_of</a> <a href="#L269">a</a>) = 0
         -&gt; Comb(<a href="#L269">f</a>,<a href="#L269">a</a>)
     | _ -&gt; failwith <g>"mk_comb: types do not agree"</g>
 
@@ -370,95 +372,95 @@
 <c>(* Primitive destructors.                                                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=37>dest_var</d> =
+  <k>let</k> <d s=39>dest_var</d> =
     <k>function</k> (Var(s,ty)) -&gt; <a href="#L280">s</a>,<a href="#L280">ty</a> | _ -&gt; failwith <g>"dest_var: not a variable"</g>
 
-  <k>let</k> <d s=38>dest_const</d> =
+  <k>let</k> <d s=40>dest_const</d> =
     <k>function</k> (Const(s,ty)) -&gt; <a href="#L283">s</a>,<a href="#L283">ty</a> | _ -&gt; failwith <g>"dest_const: not a constant"</g>
 
-  <k>let</k> <d s=39>dest_comb</d> =
+  <k>let</k> <d s=41>dest_comb</d> =
     <k>function</k> (Comb(f,x)) -&gt; <a href="#L286">f</a>,<a href="#L286">x</a> | _ -&gt; failwith <g>"dest_comb: not a combination"</g>
 
-  <k>let</k> <d s=40>dest_abs</d> =
+  <k>let</k> <d s=42>dest_abs</d> =
     <k>function</k> (Abs(v,b)) -&gt; <a href="#L289">v</a>,<a href="#L289">b</a> | _ -&gt; failwith <g>"dest_abs: not an abstraction"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Finds the variables free in a term (list of terms).                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=41>frees</d> tm =
+  <k>let</k> <k>rec</k> <d s=43>frees</d> tm =
     <k>match</k> <a href="#L295">tm</a> <k>with</k>
       Var(_,_) -&gt; [<a href="#L295">tm</a>]
     | Const(_,_) -&gt; []
-    | Abs(bv,bod) -&gt; <a s=42>subtract</a> (<a s=41>frees</a> <a href="#L299">bod</a>) [<a href="#L299">bv</a>]
-    | Comb(s,t) -&gt; <a s=17>union</a> (<a s=41>frees</a> <a href="#L300">s</a>) (<a s=41>frees</a> <a href="#L300">t</a>)
+    | Abs(bv,bod) -&gt; <a s=44>subtract</a> (<a s=43>frees</a> <a href="#L299">bod</a>) [<a href="#L299">bv</a>]
+    | Comb(s,t) -&gt; <a s=19>union</a> (<a s=43>frees</a> <a href="#L300">s</a>) (<a s=43>frees</a> <a href="#L300">t</a>)
 
-  <k>let</k> <d s=43>freesl</d> tml = <a s=16>itlist</a> (<a s=17>union</a> <a s=18>o</a> <a s=41>frees</a>) <a href="#L302">tml</a> []
+  <k>let</k> <d s=45>freesl</d> tml = <a s=18>itlist</a> (<a s=19>union</a> <a s=20>o</a> <a s=43>frees</a>) <a href="#L302">tml</a> []
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Whether all free variables in a term appear in a list.                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=44>freesin</d> acc tm =
+  <k>let</k> <k>rec</k> <d s=46>freesin</d> acc tm =
     <k>match</k> <a href="#L308">tm</a> <k>with</k>
-      Var(_,_) -&gt; <a s=45>mem</a> <a href="#L308">tm</a> <a href="#L308">acc</a>
+      Var(_,_) -&gt; <a s=47>mem</a> <a href="#L308">tm</a> <a href="#L308">acc</a>
     | Const(_,_) -&gt; <k>true</k>
-    | Abs(bv,bod) -&gt; <a s=44>freesin</a> (<a href="#L312">bv</a>::<a href="#L308">acc</a>) <a href="#L312">bod</a>
-    | Comb(s,t) -&gt; <a s=44>freesin</a> <a href="#L308">acc</a> <a href="#L313">s</a> &amp;&amp; <a s=44>freesin</a> <a href="#L308">acc</a> <a href="#L313">t</a>
+    | Abs(bv,bod) -&gt; <a s=46>freesin</a> (<a href="#L312">bv</a>::<a href="#L308">acc</a>) <a href="#L312">bod</a>
+    | Comb(s,t) -&gt; <a s=46>freesin</a> <a href="#L308">acc</a> <a href="#L313">s</a> &amp;&amp; <a s=46>freesin</a> <a href="#L308">acc</a> <a href="#L313">t</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Whether a variable (or constant in fact) is free in a term.               *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=46>vfree_in</d> v tm =
+  <k>let</k> <k>rec</k> <d s=48>vfree_in</d> v tm =
     <k>match</k> <a href="#L319">tm</a> <k>with</k>
-      Abs(bv,bod) -&gt; <a href="#L319">v</a> &lt;&gt; <a href="#L321">bv</a> &amp;&amp; <a s=46>vfree_in</a> <a href="#L319">v</a> <a href="#L321">bod</a>
-    | Comb(s,t) -&gt; <a s=46>vfree_in</a> <a href="#L319">v</a> <a href="#L322">s</a> || <a s=46>vfree_in</a> <a href="#L319">v</a> <a href="#L322">t</a>
+      Abs(bv,bod) -&gt; <a href="#L319">v</a> &lt;&gt; <a href="#L321">bv</a> &amp;&amp; <a s=48>vfree_in</a> <a href="#L319">v</a> <a href="#L321">bod</a>
+    | Comb(s,t) -&gt; <a s=48>vfree_in</a> <a href="#L319">v</a> <a href="#L322">s</a> || <a s=48>vfree_in</a> <a href="#L319">v</a> <a href="#L322">t</a>
     | _ -&gt; compare <a href="#L319">tm</a> <a href="#L319">v</a> = 0
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Finds the type variables (free) in a term.                                *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=47>type_vars_in_term</d> tm =
+  <k>let</k> <k>rec</k> <d s=49>type_vars_in_term</d> tm =
     <k>match</k> <a href="#L329">tm</a> <k>with</k>
-      Var(_,ty)        -&gt; <a s=15>tyvars</a> <a href="#L331">ty</a>
-    | Const(_,ty)      -&gt; <a s=15>tyvars</a> <a href="#L332">ty</a>
-    | Comb(s,t)        -&gt; <a s=17>union</a> (<a s=47>type_vars_in_term</a> <a href="#L333">s</a>) (<a s=47>type_vars_in_term</a> <a href="#L333">t</a>)
-    | Abs(Var(_,ty),t) -&gt; <a s=17>union</a> (<a s=15>tyvars</a> <a href="#L334">ty</a>) (<a s=47>type_vars_in_term</a> <a href="#L334">t</a>)
+      Var(_,ty)        -&gt; <a s=17>tyvars</a> <a href="#L331">ty</a>
+    | Const(_,ty)      -&gt; <a s=17>tyvars</a> <a href="#L332">ty</a>
+    | Comb(s,t)        -&gt; <a s=19>union</a> (<a s=49>type_vars_in_term</a> <a href="#L333">s</a>) (<a s=49>type_vars_in_term</a> <a href="#L333">t</a>)
+    | Abs(Var(_,ty),t) -&gt; <a s=19>union</a> (<a s=17>tyvars</a> <a href="#L334">ty</a>) (<a s=49>type_vars_in_term</a> <a href="#L334">t</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* For name-carrying syntax, we need this early.                             *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=48>variant</d> avoid v =
-    <k>if</k> not(<a s=49>exists</a> (<a s=46>vfree_in</a> <a href="#L340">v</a>) <a href="#L340">avoid</a>) <k>then</k> <a href="#L340">v</a> <k>else</k>
+  <k>let</k> <k>rec</k> <d s=50>variant</d> avoid v =
+    <k>if</k> not(<a s=51>exists</a> (<a s=48>vfree_in</a> <a href="#L340">v</a>) <a href="#L340">avoid</a>) <k>then</k> <a href="#L340">v</a> <k>else</k>
     <k>match</k> <a href="#L340">v</a> <k>with</k>
-      Var(s,ty) -&gt; <a s=48>variant</a> <a href="#L340">avoid</a> (<a href="#L343">Var</a>(<a href="#L343">s</a>^<g>"'"</g>,<a href="#L343">ty</a>))
+      Var(s,ty) -&gt; <a s=50>variant</a> <a href="#L340">avoid</a> (<a href="#L343">Var</a>(<a href="#L343">s</a>^<g>"'"</g>,<a href="#L343">ty</a>))
     | _ -&gt; failwith <g>"variant: not a variable"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Substitution primitive (substitution for variables only!)                 *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=50>vsubst</d> =
+  <k>let</k> <d s=52>vsubst</d> =
     <k>let</k> <k>rec</k> vsubst ilist tm =
       <k>match</k> <a href="#L351">tm</a> <k>with</k>
-        Var(_,_) -&gt; <a s=21>rev_assocd</a> <a href="#L351">tm</a> <a href="#L351">ilist</a> <a href="#L351">tm</a>
+        Var(_,_) -&gt; <a s=23>rev_assocd</a> <a href="#L351">tm</a> <a href="#L351">ilist</a> <a href="#L351">tm</a>
       | Const(_,_) -&gt; <a href="#L351">tm</a>
       | Comb(s,t) -&gt; <k>let</k> s' = <a href="#L351">vsubst</a> <a href="#L351">ilist</a> <a href="#L355">s</a> <k>and</k> t' = <a href="#L351">vsubst</a> <a href="#L351">ilist</a> <a href="#L355">t</a> <k>in</k>
                      <k>if</k> <a href="#L355">s'</a> == <a href="#L355">s</a> &amp;&amp; <a href="#L355">t'</a> == <a href="#L355">t</a> <k>then</k> <a href="#L351">tm</a> <k>else</k> <a href="#L355">Comb</a>(<a href="#L355">s'</a>,<a href="#L355">t'</a>)
-      | Abs(v,s) -&gt; <k>let</k> ilist' = <a s=51>filter</a> (<k>fun</k> (t,x) -&gt; <a href="#L357">x</a> &lt;&gt; <a href="#L357">v</a>) <a href="#L351">ilist</a> <k>in</k>
+      | Abs(v,s) -&gt; <k>let</k> ilist' = <a s=53>filter</a> (<k>fun</k> (t,x) -&gt; <a href="#L357">x</a> &lt;&gt; <a href="#L357">v</a>) <a href="#L351">ilist</a> <k>in</k>
                     <k>if</k> <a href="#L357">ilist'</a> = [] <k>then</k> <a href="#L351">tm</a> <k>else</k>
                     <k>let</k> s' = <a href="#L351">vsubst</a> <a href="#L357">ilist'</a> <a href="#L357">s</a> <k>in</k>
                     <k>if</k> <a href="#L359">s'</a> == <a href="#L357">s</a> <k>then</k> <a href="#L351">tm</a> <k>else</k>
-                    <k>if</k> <a s=49>exists</a> (<k>fun</k> (t,x) -&gt; <a s=46>vfree_in</a> <a href="#L357">v</a> <a href="#L361">t</a> &amp;&amp; <a s=46>vfree_in</a> <a href="#L361">x</a> <a href="#L357">s</a>) <a href="#L357">ilist'</a>
-                    <k>then</k> <k>let</k> v' = <a s=48>variant</a> [<a href="#L359">s'</a>] <a href="#L357">v</a> <k>in</k>
+                    <k>if</k> <a s=51>exists</a> (<k>fun</k> (t,x) -&gt; <a s=48>vfree_in</a> <a href="#L357">v</a> <a href="#L361">t</a> &amp;&amp; <a s=48>vfree_in</a> <a href="#L361">x</a> <a href="#L357">s</a>) <a href="#L357">ilist'</a>
+                    <k>then</k> <k>let</k> v' = <a s=50>variant</a> [<a href="#L359">s'</a>] <a href="#L357">v</a> <k>in</k>
                          <a href="#L357">Abs</a>(<a href="#L362">v'</a>,<a href="#L351">vsubst</a> ((<a href="#L362">v'</a>,<a href="#L357">v</a>)::<a href="#L357">ilist'</a>) <a href="#L357">s</a>)
                     <k>else</k> <a href="#L357">Abs</a>(<a href="#L357">v</a>,<a href="#L359">s'</a>) <k>in</k>
     <k>fun</k> theta -&gt;
       <k>if</k> <a href="#L365">theta</a> = [] <k>then</k> (<k>fun</k> tm -&gt; <a href="#L366">tm</a>) <k>else</k>
-      <k>if</k> <a s=52>forall</a> (<k>function</k> (t,Var(_,y)) -&gt; compare (<a s=28>type_of</a> <a href="#L367">t</a>) <a href="#L367">y</a> = 0
+      <k>if</k> <a s=54>forall</a> (<k>function</k> (t,Var(_,y)) -&gt; compare (<a s=30>type_of</a> <a href="#L367">t</a>) <a href="#L367">y</a> = 0
                         | _ -&gt; <k>false</k>) <a href="#L365">theta</a>
       <k>then</k> <a href="#L351">vsubst</a> <a href="#L365">theta</a> <k>else</k> failwith <g>"vsubst: Bad substitution list"</g>
 
@@ -468,15 +470,15 @@
 
   <k>exception</k> Clash <k>of</k> term
 
-  <k>let</k> <d s=53>inst</d> =
+  <k>let</k> <d s=55>inst</d> =
     <k>let</k> <k>rec</k> inst env tyin tm =
       <k>match</k> <a href="#L378">tm</a> <k>with</k>
-        Var(n,ty)   -&gt; <k>let</k> ty' = <a s=19>type_subst</a> <a href="#L378">tyin</a> <a href="#L380">ty</a> <k>in</k>
+        Var(n,ty)   -&gt; <k>let</k> ty' = <a s=21>type_subst</a> <a href="#L378">tyin</a> <a href="#L380">ty</a> <k>in</k>
                        <k>let</k> tm' = <k>if</k> <a href="#L380">ty'</a> == <a href="#L380">ty</a> <k>then</k> <a href="#L378">tm</a> <k>else</k> <a href="#L380">Var</a>(<a href="#L380">n</a>,<a href="#L380">ty'</a>) <k>in</k>
-                       <k>if</k> compare (<a s=21>rev_assocd</a> <a href="#L381">tm'</a> <a href="#L378">env</a> <a href="#L378">tm</a>) <a href="#L378">tm</a> = 0
+                       <k>if</k> compare (<a s=23>rev_assocd</a> <a href="#L381">tm'</a> <a href="#L378">env</a> <a href="#L378">tm</a>) <a href="#L378">tm</a> = 0
                        <k>then</k> <a href="#L381">tm'</a>
                        <k>else</k> raise (Clash <a href="#L381">tm'</a>)
-      | Const(c,ty) -&gt; <k>let</k> ty' = <a s=19>type_subst</a> <a href="#L378">tyin</a> <a href="#L385">ty</a> <k>in</k>
+      | Const(c,ty) -&gt; <k>let</k> ty' = <a s=21>type_subst</a> <a href="#L378">tyin</a> <a href="#L385">ty</a> <k>in</k>
                        <k>if</k> <a href="#L385">ty'</a> == <a href="#L385">ty</a> <k>then</k> <a href="#L378">tm</a> <k>else</k> <a href="#L385">Const</a>(<a href="#L385">c</a>,<a href="#L385">ty'</a>)
       | Comb(f,x)   -&gt; <k>let</k> f' = <a href="#L378">inst</a> <a href="#L378">env</a> <a href="#L378">tyin</a> <a href="#L387">f</a> <k>and</k> x' = <a href="#L378">inst</a> <a href="#L378">env</a> <a href="#L378">tyin</a> <a href="#L387">x</a> <k>in</k>
                        <k>if</k> <a href="#L387">f'</a> == <a href="#L387">f</a> &amp;&amp; <a href="#L387">x'</a> == <a href="#L387">x</a> <k>then</k> <a href="#L378">tm</a> <k>else</k> <a href="#L387">Comb</a>(<a href="#L387">f'</a>,<a href="#L387">x'</a>)
@@ -486,22 +488,22 @@
                            <k>if</k> <a href="#L389">y'</a> == <a href="#L389">y</a> &amp;&amp; <a href="#L391">t'</a> == <a href="#L389">t</a> <k>then</k> <a href="#L378">tm</a> <k>else</k> <a href="#L389">Abs</a>(<a href="#L389">y'</a>,<a href="#L391">t'</a>)
                        <k>with</k> (Clash(w') <k>as</k> ex) -&gt;
                        <k>if</k> <a href="#L393">w'</a> &lt;&gt; <a href="#L389">y'</a> <k>then</k> raise <a href="#L393">ex</a> <k>else</k>
-                       <k>let</k> ifrees = <a s=54>map</a> (<a href="#L378">inst</a> [] <a href="#L378">tyin</a>) (<a s=41>frees</a> t) <k>in</k>
-                       <k>let</k> y'' = <a s=48>variant</a> <a href="#L395">ifrees</a> <a href="#L389">y'</a> <k>in</k>
-                       <k>let</k> z = Var(fst(<a s=37>dest_var</a> <a href="#L396">y''</a>),snd(<a s=37>dest_var</a> y)) <k>in</k>
-                       <a href="#L378">inst</a> <a href="#L378">env</a> <a href="#L378">tyin</a> (Abs(<a href="#L397">z</a>,<a s=50>vsubst</a>[<a href="#L397">z</a>,y] t)) <k>in</k>
+                       <k>let</k> ifrees = <a s=56>map</a> (<a href="#L378">inst</a> [] <a href="#L378">tyin</a>) (<a s=43>frees</a> t) <k>in</k>
+                       <k>let</k> y'' = <a s=50>variant</a> <a href="#L395">ifrees</a> <a href="#L389">y'</a> <k>in</k>
+                       <k>let</k> z = Var(fst(<a s=39>dest_var</a> <a href="#L396">y''</a>),snd(<a s=39>dest_var</a> y)) <k>in</k>
+                       <a href="#L378">inst</a> <a href="#L378">env</a> <a href="#L378">tyin</a> (Abs(<a href="#L397">z</a>,<a s=52>vsubst</a>[<a href="#L397">z</a>,y] t)) <k>in</k>
     <k>fun</k> tyin -&gt; <k>if</k> <a href="#L399">tyin</a> = [] <k>then</k> <k>fun</k> tm -&gt; <a href="#L399">tm</a> <k>else</k> <a href="#L378">inst</a> [] <a href="#L399">tyin</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* A few bits of general derived syntax.                                     *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=55>rator</d> tm =
+  <k>let</k> <d s=57>rator</d> tm =
     <k>match</k> <a href="#L405">tm</a> <k>with</k>
       Comb(l,r) -&gt; <a href="#L407">l</a>
     | _ -&gt; failwith <g>"rator: Not a combination"</g>
 
-  <k>let</k> <d s=56>rand</d> tm =
+  <k>let</k> <d s=58>rand</d> tm =
     <k>match</k> <a href="#L410">tm</a> <k>with</k>
       Comb(l,r) -&gt; <a href="#L412">r</a>
     | _ -&gt; failwith <g>"rand: Not a combination"</g>
@@ -510,11 +512,11 @@
 <c>(* Syntax operations for equations.                                          *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=57>safe_mk_eq</d> l r =
-    <k>let</k> ty = <a s=28>type_of</a> <a href="#L419">l</a> <k>in</k>
-    Comb(Comb(Const(<g>"="</g>,Tyapp(<g>"fun"</g>,[<a href="#L420">ty</a>;Tyapp(<g>"fun"</g>,[<a href="#L420">ty</a>;<a s=22>bool_ty</a>])])),<a href="#L419">l</a>),<a href="#L419">r</a>)
+  <k>let</k> <d s=59>safe_mk_eq</d> l r =
+    <k>let</k> ty = <a s=30>type_of</a> <a href="#L419">l</a> <k>in</k>
+    Comb(Comb(Const(<g>"="</g>,Tyapp(<g>"fun"</g>,[<a href="#L420">ty</a>;Tyapp(<g>"fun"</g>,[<a href="#L420">ty</a>;<a s=24>bool_ty</a>])])),<a href="#L419">l</a>),<a href="#L419">r</a>)
 
-  <k>let</k> <d s=58>dest_eq</d> tm =
+  <k>let</k> <d s=60>dest_eq</d> tm =
     <k>match</k> <a href="#L423">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"="</g>,_),l),r) -&gt; <a href="#L425">l</a>,<a href="#L425">r</a>
     | _ -&gt; failwith <g>"dest_eq"</g>
@@ -523,25 +525,25 @@
 <c>(* Useful to have term union modulo alpha-conversion for assumption lists.   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <k>rec</k> <d s=59>ordav</d> env x1 x2 =
+  <k>let</k> <k>rec</k> <d s=61>ordav</d> env x1 x2 =
     <k>match</k> <a href="#L432">env</a> <k>with</k>
       [] -&gt; compare <a href="#L432">x1</a> <a href="#L432">x2</a>
     | (t1,t2)::oenv -&gt; <k>if</k> compare <a href="#L432">x1</a> <a href="#L435">t1</a> = 0
                        <k>then</k> <k>if</k> compare <a href="#L432">x2</a> <a href="#L435">t2</a> = 0
                             <k>then</k> 0 <k>else</k> -1
                        <k>else</k> <k>if</k> compare <a href="#L432">x2</a> <a href="#L435">t2</a> = 0 <k>then</k> 1
-                       <k>else</k> <a s=59>ordav</a> <a href="#L435">oenv</a> <a href="#L432">x1</a> <a href="#L432">x2</a>
+                       <k>else</k> <a s=61>ordav</a> <a href="#L435">oenv</a> <a href="#L432">x1</a> <a href="#L432">x2</a>
 
-  <k>let</k> <k>rec</k> <d s=60>orda</d> env tm1 tm2 =
-    <k>if</k> <a href="#L441">tm1</a> == <a href="#L441">tm2</a> &amp;&amp; <a s=52>forall</a> (<k>fun</k> (x,y) -&gt; <a href="#L442">x</a> = <a href="#L442">y</a>) <a href="#L441">env</a> <k>then</k> 0 <k>else</k>
+  <k>let</k> <k>rec</k> <d s=62>orda</d> env tm1 tm2 =
+    <k>if</k> <a href="#L441">tm1</a> == <a href="#L441">tm2</a> &amp;&amp; <a s=54>forall</a> (<k>fun</k> (x,y) -&gt; <a href="#L442">x</a> = <a href="#L442">y</a>) <a href="#L441">env</a> <k>then</k> 0 <k>else</k>
     <k>match</k> (<a href="#L441">tm1</a>,<a href="#L441">tm2</a>) <k>with</k>
-      Var(x1,ty1),Var(x2,ty2) -&gt; <a s=59>ordav</a> <a href="#L441">env</a> <a href="#L441">tm1</a> <a href="#L441">tm2</a>
+      Var(x1,ty1),Var(x2,ty2) -&gt; <a s=61>ordav</a> <a href="#L441">env</a> <a href="#L441">tm1</a> <a href="#L441">tm2</a>
     | Const(x1,ty1),Const(x2,ty2) -&gt; compare <a href="#L441">tm1</a> <a href="#L441">tm2</a>
     | Comb(s1,t1),Comb(s2,t2) -&gt;
-          <k>let</k> c = <a s=60>orda</a> <a href="#L441">env</a> <a href="#L446">s1</a> <a href="#L446">s2</a> <k>in</k> <k>if</k> <a href="#L447">c</a> &lt;&gt; 0 <k>then</k> <a href="#L447">c</a> <k>else</k> <a s=60>orda</a> <a href="#L441">env</a> <a href="#L446">t1</a> <a href="#L446">t2</a>
+          <k>let</k> c = <a s=62>orda</a> <a href="#L441">env</a> <a href="#L446">s1</a> <a href="#L446">s2</a> <k>in</k> <k>if</k> <a href="#L447">c</a> &lt;&gt; 0 <k>then</k> <a href="#L447">c</a> <k>else</k> <a s=62>orda</a> <a href="#L441">env</a> <a href="#L446">t1</a> <a href="#L446">t2</a>
     | Abs(Var(_,ty1) <k>as</k> x1,t1),Abs(Var(_,ty2) <k>as</k> x2,t2) -&gt;
           <k>let</k> c = compare <a href="#L448">ty1</a> <a href="#L448">ty2</a> <k>in</k>
-          <k>if</k> <a href="#L449">c</a> &lt;&gt; 0 <k>then</k> <a href="#L449">c</a> <k>else</k> <a s=60>orda</a> ((<a href="#L448">x1</a>,<a href="#L448">x2</a>)::<a href="#L441">env</a>) <a href="#L448">t1</a> <a href="#L448">t2</a>
+          <k>if</k> <a href="#L449">c</a> &lt;&gt; 0 <k>then</k> <a href="#L449">c</a> <k>else</k> <a s=62>orda</a> ((<a href="#L448">x1</a>,<a href="#L448">x2</a>)::<a href="#L441">env</a>) <a href="#L448">t1</a> <a href="#L448">t2</a>
     | Const(_,_),_ -&gt; -1
     | _,Const(_,_) -&gt; 1
     | Var(_,_),_ -&gt; -1
@@ -549,53 +551,53 @@
     | Comb(_,_),_ -&gt; -1
     | _,Comb(_,_) -&gt; 1
 
-  <k>let</k> <d s=61>alphaorder</d> = <a s=60>orda</a> []
+  <k>let</k> <d s=63>alphaorder</d> = <a s=62>orda</a> []
 
-  <k>let</k> <k>rec</k> <d s=62>term_union</d> l1 l2 =
+  <k>let</k> <k>rec</k> <d s=64>term_union</d> l1 l2 =
     <k>match</k> (<a href="#L460">l1</a>,<a href="#L460">l2</a>) <k>with</k>
       ([],l2) -&gt; <a href="#L462">l2</a>
     | (l1,[]) -&gt; <a href="#L463">l1</a>
-    | (h1::t1,h2::t2) -&gt; <k>let</k> c = <a s=61>alphaorder</a> <a href="#L464">h1</a> <a href="#L464">h2</a> <k>in</k>
-                         <k>if</k> <a href="#L464">c</a> = 0 <k>then</k> <a href="#L464">h1</a>::(<a s=62>term_union</a> <a href="#L464">t1</a> <a href="#L464">t2</a>)
-                         <k>else</k> <k>if</k> <a href="#L464">c</a> &lt; 0 <k>then</k> <a href="#L464">h1</a>::(<a s=62>term_union</a> <a href="#L464">t1</a> <a href="#L460">l2</a>)
-                         <k>else</k> <a href="#L464">h2</a>::(<a s=62>term_union</a> <a href="#L460">l1</a> <a href="#L464">t2</a>)
+    | (h1::t1,h2::t2) -&gt; <k>let</k> c = <a s=63>alphaorder</a> <a href="#L464">h1</a> <a href="#L464">h2</a> <k>in</k>
+                         <k>if</k> <a href="#L464">c</a> = 0 <k>then</k> <a href="#L464">h1</a>::(<a s=64>term_union</a> <a href="#L464">t1</a> <a href="#L464">t2</a>)
+                         <k>else</k> <k>if</k> <a href="#L464">c</a> &lt; 0 <k>then</k> <a href="#L464">h1</a>::(<a s=64>term_union</a> <a href="#L464">t1</a> <a href="#L460">l2</a>)
+                         <k>else</k> <a href="#L464">h2</a>::(<a s=64>term_union</a> <a href="#L460">l1</a> <a href="#L464">t2</a>)
 
-  <k>let</k> <k>rec</k> <d s=63>term_remove</d> t l =
+  <k>let</k> <k>rec</k> <d s=65>term_remove</d> t l =
     <k>match</k> <a href="#L469">l</a> <k>with</k>
-      s::ss -&gt; <k>let</k> c = <a s=61>alphaorder</a> <a href="#L469">t</a> <a href="#L471">s</a> <k>in</k>
+      s::ss -&gt; <k>let</k> c = <a s=63>alphaorder</a> <a href="#L469">t</a> <a href="#L471">s</a> <k>in</k>
                <k>if</k> <a href="#L471">c</a> &gt; 0 <k>then</k>
-                 <k>let</k> ss' = <a s=63>term_remove</a> <a href="#L469">t</a> <a href="#L471">ss</a> <k>in</k>
+                 <k>let</k> ss' = <a s=65>term_remove</a> <a href="#L469">t</a> <a href="#L471">ss</a> <k>in</k>
                  <k>if</k> <a href="#L473">ss'</a> == <a href="#L471">ss</a> <k>then</k> <a href="#L469">l</a> <k>else</k> <a href="#L471">s</a>::<a href="#L473">ss'</a>
                <k>else</k> <k>if</k> <a href="#L471">c</a> = 0 <k>then</k> <a href="#L471">ss</a> <k>else</k> <a href="#L469">l</a>
     | [] -&gt; <a href="#L469">l</a>
 
-  <k>let</k> <k>rec</k> <d s=64>term_image</d> f l =
+  <k>let</k> <k>rec</k> <d s=66>term_image</d> f l =
     <k>match</k> <a href="#L478">l</a> <k>with</k>
-      h::t -&gt; <k>let</k> h' = <a href="#L478">f</a> <a href="#L480">h</a> <k>and</k> t' = <a s=64>term_image</a> <a href="#L478">f</a> <a href="#L480">t</a> <k>in</k>
-              <k>if</k> <a href="#L480">h'</a> == <a href="#L480">h</a> &amp;&amp; <a href="#L480">t'</a> == <a href="#L480">t</a> <k>then</k> <a href="#L478">l</a> <k>else</k> <a s=62>term_union</a> [<a href="#L480">h'</a>] <a href="#L480">t'</a>
+      h::t -&gt; <k>let</k> h' = <a href="#L478">f</a> <a href="#L480">h</a> <k>and</k> t' = <a s=66>term_image</a> <a href="#L478">f</a> <a href="#L480">t</a> <k>in</k>
+              <k>if</k> <a href="#L480">h'</a> == <a href="#L480">h</a> &amp;&amp; <a href="#L480">t'</a> == <a href="#L480">t</a> <k>then</k> <a href="#L478">l</a> <k>else</k> <a s=64>term_union</a> [<a href="#L480">h'</a>] <a href="#L480">t'</a>
     | [] -&gt; <a href="#L478">l</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Basic theorem destructors.                                                *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=65>dest_thm</d> (Sequent(asl,c)) = (<a href="#L488">asl</a>,<a href="#L488">c</a>)
+  <k>let</k> <d s=67>dest_thm</d> (Sequent(asl,c)) = (<a href="#L488">asl</a>,<a href="#L488">c</a>)
 
-  <k>let</k> <d s=66>hyp</d> (Sequent(asl,c)) = <a href="#L490">asl</a>
+  <k>let</k> <d s=68>hyp</d> (Sequent(asl,c)) = <a href="#L490">asl</a>
 
-  <k>let</k> <d s=67>concl</d> (Sequent(asl,c)) = <a href="#L492">c</a>
+  <k>let</k> <d s=69>concl</d> (Sequent(asl,c)) = <a href="#L492">c</a>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Basic equality properties; TRANS is derivable but included for efficiency *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=68>REFL</d> tm =
-    Sequent([],<a s=57>safe_mk_eq</a> <a href="#L498">tm</a> <a href="#L498">tm</a>)
+  <k>let</k> <d s=70>REFL</d> tm =
+    Sequent([],<a s=59>safe_mk_eq</a> <a href="#L498">tm</a> <a href="#L498">tm</a>)
 
-  <k>let</k> <d s=69>TRANS</d> (Sequent(asl1,c1)) (Sequent(asl2,c2)) =
+  <k>let</k> <d s=71>TRANS</d> (Sequent(asl1,c1)) (Sequent(asl2,c2)) =
     <k>match</k> (<a href="#L501">c1</a>,<a href="#L501">c2</a>) <k>with</k>
       Comb((Comb(Const(<g>"="</g>,_),_) <k>as</k> eql),m1),Comb(Comb(Const(<g>"="</g>,_),m2),r)
-        <k>when</k> <a s=61>alphaorder</a> m1 m2 = 0 -&gt; <a href="#L501">Sequent</a>(<a s=62>term_union</a> <a href="#L501">asl1</a> <a href="#L501">asl2</a>,<a href="#L503">Comb</a>(<a href="#L503">eql</a>,<a href="#L503">r</a>))
+        <k>when</k> <a s=63>alphaorder</a> m1 m2 = 0 -&gt; <a href="#L501">Sequent</a>(<a s=64>term_union</a> <a href="#L501">asl1</a> <a href="#L501">asl2</a>,<a href="#L503">Comb</a>(<a href="#L503">eql</a>,<a href="#L503">r</a>))
     | _ -&gt; failwith <g>"TRANS"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
@@ -605,91 +607,91 @@
   <k>let</k> MK_COMB(Sequent(asl1,c1),Sequent(asl2,c2)) =
      <k>match</k> (c1,c2) <k>with</k>
        Comb(Comb(Const(<g>"="</g>,_),l1),r1),Comb(Comb(Const(<g>"="</g>,_),l2),r2) -&gt;
-        (<k>match</k> <a s=28>type_of</a> r1 <k>with</k>
-           Tyapp(<g>"fun"</g>,[ty;_]) <k>when</k> compare ty (<a s=28>type_of</a> r2) = 0
-             -&gt; Sequent(<a s=62>term_union</a> asl1 asl2,
-                        <a s=57>safe_mk_eq</a> (Comb(l1,l2)) (Comb(r1,r2)))
+        (<k>match</k> <a s=30>type_of</a> r1 <k>with</k>
+           Tyapp(<g>"fun"</g>,[ty;_]) <k>when</k> compare ty (<a s=30>type_of</a> r2) = 0
+             -&gt; Sequent(<a s=64>term_union</a> asl1 asl2,
+                        <a s=59>safe_mk_eq</a> (Comb(l1,l2)) (Comb(r1,r2)))
          | _ -&gt; failwith <g>"MK_COMB: types do not agree"</g>)
      | _ -&gt; failwith <g>"MK_COMB: not both equations"</g>
 
-  <k>let</k> <d s=70>ABS</d> v (Sequent(asl,c)) =
+  <k>let</k> <d s=72>ABS</d> v (Sequent(asl,c)) =
     <k>match</k> (<a href="#L521">v</a>,<a href="#L521">c</a>) <k>with</k>
-      Var(_,_),Comb(Comb(Const(<g>"="</g>,_),l),r) <k>when</k> not(<a s=49>exists</a> (<a s=46>vfree_in</a> <a href="#L521">v</a>) <a href="#L521">asl</a>)
-         -&gt; <a href="#L521">Sequent</a>(<a href="#L521">asl</a>,<a s=57>safe_mk_eq</a> (Abs(<a href="#L521">v</a>,<a href="#L523">l</a>)) (Abs(<a href="#L521">v</a>,<a href="#L523">r</a>)))
+      Var(_,_),Comb(Comb(Const(<g>"="</g>,_),l),r) <k>when</k> not(<a s=51>exists</a> (<a s=48>vfree_in</a> <a href="#L521">v</a>) <a href="#L521">asl</a>)
+         -&gt; <a href="#L521">Sequent</a>(<a href="#L521">asl</a>,<a s=59>safe_mk_eq</a> (Abs(<a href="#L521">v</a>,<a href="#L523">l</a>)) (Abs(<a href="#L521">v</a>,<a href="#L523">r</a>)))
     | _ -&gt; failwith <g>"ABS"</g>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Trivial case of lambda calculus beta-conversion.                          *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=71>BETA</d> tm =
+  <k>let</k> <d s=73>BETA</d> tm =
     <k>match</k> <a href="#L531">tm</a> <k>with</k>
       Comb(Abs(v,bod),arg) <k>when</k> compare arg v = 0
-        -&gt; Sequent([],<a s=57>safe_mk_eq</a> <a href="#L531">tm</a> <a href="#L533">bod</a>)
+        -&gt; Sequent([],<a s=59>safe_mk_eq</a> <a href="#L531">tm</a> <a href="#L533">bod</a>)
     | _ -&gt; failwith <g>"BETA: not a trivial beta-redex"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Rules connected with deduction.                                           *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=72>ASSUME</d> tm =
-    <k>if</k> compare (<a s=28>type_of</a> <a href="#L541">tm</a>) <a s=22>bool_ty</a> = 0 <k>then</k> Sequent([<a href="#L541">tm</a>],<a href="#L541">tm</a>)
+  <k>let</k> <d s=74>ASSUME</d> tm =
+    <k>if</k> compare (<a s=30>type_of</a> <a href="#L541">tm</a>) <a s=24>bool_ty</a> = 0 <k>then</k> Sequent([<a href="#L541">tm</a>],<a href="#L541">tm</a>)
     <k>else</k> failwith <g>"ASSUME: not a proposition"</g>
 
-  <k>let</k> <d s=73>EQ_MP</d> (Sequent(asl1,eq)) (Sequent(asl2,c)) =
+  <k>let</k> <d s=75>EQ_MP</d> (Sequent(asl1,eq)) (Sequent(asl2,c)) =
     <k>match</k> <a href="#L545">eq</a> <k>with</k>
-      Comb(Comb(Const(<g>"="</g>,_),l),r) <k>when</k> <a s=61>alphaorder</a> l <a href="#L545">c</a> = 0
-        -&gt; <a href="#L545">Sequent</a>(<a s=62>term_union</a> <a href="#L545">asl1</a> <a href="#L545">asl2</a>,<a href="#L547">r</a>)
+      Comb(Comb(Const(<g>"="</g>,_),l),r) <k>when</k> <a s=63>alphaorder</a> l <a href="#L545">c</a> = 0
+        -&gt; <a href="#L545">Sequent</a>(<a s=64>term_union</a> <a href="#L545">asl1</a> <a href="#L545">asl2</a>,<a href="#L547">r</a>)
     | _ -&gt; failwith <g>"EQ_MP"</g>
 
-  <k>let</k> <d s=74>DEDUCT_ANTISYM_RULE</d> (Sequent(asl1,c1)) (Sequent(asl2,c2)) =
-    <k>let</k> asl1' = <a s=63>term_remove</a> <a href="#L551">c2</a> <a href="#L551">asl1</a> <k>and</k> asl2' = <a s=63>term_remove</a> <a href="#L551">c1</a> <a href="#L551">asl2</a> <k>in</k>
-    <a href="#L551">Sequent</a>(<a s=62>term_union</a> <a href="#L552">asl1'</a> <a href="#L552">asl2'</a>,<a s=57>safe_mk_eq</a> <a href="#L551">c1</a> <a href="#L551">c2</a>)
+  <k>let</k> <d s=76>DEDUCT_ANTISYM_RULE</d> (Sequent(asl1,c1)) (Sequent(asl2,c2)) =
+    <k>let</k> asl1' = <a s=65>term_remove</a> <a href="#L551">c2</a> <a href="#L551">asl1</a> <k>and</k> asl2' = <a s=65>term_remove</a> <a href="#L551">c1</a> <a href="#L551">asl2</a> <k>in</k>
+    <a href="#L551">Sequent</a>(<a s=64>term_union</a> <a href="#L552">asl1'</a> <a href="#L552">asl2'</a>,<a s=59>safe_mk_eq</a> <a href="#L551">c1</a> <a href="#L551">c2</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Type and term instantiation.                                              *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=75>INST_TYPE</d> theta (Sequent(asl,c)) =
-    <k>let</k> inst_fn = <a s=53>inst</a> <a href="#L559">theta</a> <k>in</k>
-    <a href="#L559">Sequent</a>(<a s=64>term_image</a> <a href="#L560">inst_fn</a> <a href="#L559">asl</a>,<a href="#L560">inst_fn</a> <a href="#L559">c</a>)
+  <k>let</k> <d s=77>INST_TYPE</d> theta (Sequent(asl,c)) =
+    <k>let</k> inst_fn = <a s=55>inst</a> <a href="#L559">theta</a> <k>in</k>
+    <a href="#L559">Sequent</a>(<a s=66>term_image</a> <a href="#L560">inst_fn</a> <a href="#L559">asl</a>,<a href="#L560">inst_fn</a> <a href="#L559">c</a>)
 
-  <k>let</k> <d s=76>INST</d> theta (Sequent(asl,c)) =
-    <k>let</k> inst_fun = <a s=50>vsubst</a> <a href="#L563">theta</a> <k>in</k>
-    <a href="#L563">Sequent</a>(<a s=64>term_image</a> <a href="#L564">inst_fun</a> <a href="#L563">asl</a>,<a href="#L564">inst_fun</a> <a href="#L563">c</a>)
+  <k>let</k> <d s=78>INST</d> theta (Sequent(asl,c)) =
+    <k>let</k> inst_fun = <a s=52>vsubst</a> <a href="#L563">theta</a> <k>in</k>
+    <a href="#L563">Sequent</a>(<a s=66>term_image</a> <a href="#L564">inst_fun</a> <a href="#L563">asl</a>,<a href="#L564">inst_fun</a> <a href="#L563">c</a>)
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Handling of axioms.                                                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=77>the_axioms</d> = ref ([]:thm list)
+  <k>let</k> <d s=79>the_axioms</d> = ref ([]:thm list)
 
-  <k>let</k> <d s=78>axioms</d>() = !<a s=77>the_axioms</a>
+  <k>let</k> <d s=80>axioms</d>() = !<a s=79>the_axioms</a>
 
-  <k>let</k> <d s=79>new_axiom</d> tm =
-    <k>if</k> compare (<a s=28>type_of</a> <a href="#L575">tm</a>) <a s=22>bool_ty</a> = 0 <k>then</k>
+  <k>let</k> <d s=81>new_axiom</d> tm =
+    <k>if</k> compare (<a s=30>type_of</a> <a href="#L575">tm</a>) <a s=24>bool_ty</a> = 0 <k>then</k>
       <k>let</k> th = Sequent([],<a href="#L575">tm</a>) <k>in</k>
-       (<a s=77>the_axioms</a> := <a href="#L577">th</a>::(!<a s=77>the_axioms</a>); <a href="#L577">th</a>)
+       (<a s=79>the_axioms</a> := <a href="#L577">th</a>::(!<a s=79>the_axioms</a>); <a href="#L577">th</a>)
     <k>else</k> failwith <g>"new_axiom: Not a proposition"</g>
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Handling of (term) definitions.                                           *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=80>the_definitions</d> = ref ([]:thm list)
+  <k>let</k> <d s=82>the_definitions</d> = ref ([]:thm list)
 
-  <k>let</k> <d s=81>definitions</d>() = !<m c=0>the_definitions</m>
+  <k>let</k> <d s=83>definitions</d>() = !<m c=0>the_definitions</m>
 
-  <k>let</k> <d s=83>new_basic_definition</d> tm =
+  <k>let</k> <d s=85>new_basic_definition</d> tm =
     <k>match</k> <a href="#L589">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"="</g>,_),Var(cname,ty)),r) -&gt;
-        <k>if</k> not(<a s=44>freesin</a> [] <a href="#L591">r</a>) <k>then</k>
+        <k>if</k> not(<a s=46>freesin</a> [] <a href="#L591">r</a>) <k>then</k>
           failwith (<g>"new_definition: term not closed: "</g> ^
-              (String.concat <g>", "</g> (<a s=54>map</a> (<k>fun</k> (Var (name,_)) -&gt; <a href="#L594">name</a>) (<a s=41>frees</a> <a href="#L591">r</a>))))
-        <k>else</k> <k>if</k> not (<a s=84>subset</a> (<a s=47>type_vars_in_term</a> <a href="#L591">r</a>) (<a s=15>tyvars</a> <a href="#L591">ty</a>))
+              (String.concat <g>", "</g> (<a s=56>map</a> (<k>fun</k> (Var (name,_)) -&gt; <a href="#L594">name</a>) (<a s=43>frees</a> <a href="#L591">r</a>))))
+        <k>else</k> <k>if</k> not (<a s=86>subset</a> (<a s=49>type_vars_in_term</a> <a href="#L591">r</a>) (<a s=17>tyvars</a> <a href="#L591">ty</a>))
         <k>then</k> failwith <g>"new_definition: Type variables not reflected in constant"</g>
-        <k>else</k> <k>let</k> c = <a s=27>new_constant</a>(<a href="#L591">cname</a>,<a href="#L591">ty</a>); <a href="#L591">Const</a>(<a href="#L591">cname</a>,<a href="#L591">ty</a>) <k>in</k>
-             <k>let</k> dth = Sequent([],<a s=57>safe_mk_eq</a> <a href="#L597">c</a> <a href="#L591">r</a>) <k>in</k>
+        <k>else</k> <k>let</k> c = <a s=29>new_constant</a>(<a href="#L591">cname</a>,<a href="#L591">ty</a>); <a href="#L591">Const</a>(<a href="#L591">cname</a>,<a href="#L591">ty</a>) <k>in</k>
+             <k>let</k> dth = Sequent([],<a s=59>safe_mk_eq</a> <a href="#L597">c</a> <a href="#L591">r</a>) <k>in</k>
              <m c=0>the_definitions</m> := <a href="#L598">dth</a>::(!<m c=0>the_definitions</m>); <a href="#L598">dth</a>
     | Comb(Comb(Const(<g>"="</g>,_),Const(cname,ty)),r) -&gt;
       failwith (<g>"new_basic_definition: '"</g> ^ <a href="#L600">cname</a> ^ <g>"' is already defined"</g>)
@@ -708,29 +710,29 @@
 <c>(* Where "abs" and "rep" are new constants with the nominated names.         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-  <k>let</k> <d s=85>new_basic_type_definition</d> tyname (absname,repname) (Sequent(asl,c)) =
-    <k>if</k> <a s=49>exists</a> (<a s=7>can</a> <a s=26>get_const_type</a>) [<a href="#L617">absname</a>; <a href="#L617">repname</a>] <k>then</k>
+  <k>let</k> <d s=87>new_basic_type_definition</d> tyname (absname,repname) (Sequent(asl,c)) =
+    <k>if</k> <a s=51>exists</a> (<a s=9>can</a> <a s=28>get_const_type</a>) [<a href="#L617">absname</a>; <a href="#L617">repname</a>] <k>then</k>
       failwith <g>"new_basic_type_definition: Constant(s) already in use"</g> <k>else</k>
     <k>if</k> not (<a href="#L617">asl</a> = []) <k>then</k>
       failwith <g>"new_basic_type_definition: Assumptions in theorem"</g> <k>else</k>
-    <k>let</k> P,x = <k>try</k> <a s=39>dest_comb</a> <a href="#L617">c</a>
+    <k>let</k> P,x = <k>try</k> <a s=41>dest_comb</a> <a href="#L617">c</a>
               <k>with</k> Failure _ -&gt;
                 failwith <g>"new_basic_type_definition: Not a combination"</g> <k>in</k>
-    <k>if</k> not(<a s=44>freesin</a> [] <a href="#L622">P</a>) <k>then</k>
+    <k>if</k> not(<a s=46>freesin</a> [] <a href="#L622">P</a>) <k>then</k>
       failwith <g>"new_basic_type_definition: Predicate is not closed"</g> <k>else</k>
-    <k>let</k> tyvars = <a s=86>sort</a> (&lt;=) (<a s=47>type_vars_in_term</a> <a href="#L622">P</a>) <k>in</k>
-    <k>let</k> _ = <k>try</k> <a s=6>new_type</a>(<a href="#L617">tyname</a>,<a s=9>length</a> <a href="#L627">tyvars</a>)
+    <k>let</k> tyvars = <a s=88>sort</a> (&lt;=) (<a s=49>type_vars_in_term</a> <a href="#L622">P</a>) <k>in</k>
+    <k>let</k> _ = <k>try</k> <a s=8>new_type</a>(<a href="#L617">tyname</a>,<a s=11>length</a> <a href="#L627">tyvars</a>)
             <k>with</k> Failure _ -&gt;
                 failwith <g>"new_basic_type_definition: Type already defined"</g> <k>in</k>
     <k>let</k> aty = Tyapp(<a href="#L617">tyname</a>,<a href="#L627">tyvars</a>)
-    <k>and</k> rty = <a s=28>type_of</a> x <k>in</k>
+    <k>and</k> rty = <a s=30>type_of</a> x <k>in</k>
     <k>let</k> absty = Tyapp(<g>"fun"</g>,[<a href="#L632">rty</a>;<a href="#L631">aty</a>]) <k>and</k> repty = Tyapp(<g>"fun"</g>,[<a href="#L631">aty</a>;<a href="#L632">rty</a>]) <k>in</k>
-    <k>let</k> abs = (<a s=27>new_constant</a>(<a href="#L617">absname</a>,<a href="#L633">absty</a>); Const(<a href="#L617">absname</a>,<a href="#L633">absty</a>))
-    <k>and</k> rep = (<a s=27>new_constant</a>(<a href="#L617">repname</a>,<a href="#L633">repty</a>); Const(<a href="#L617">repname</a>,<a href="#L633">repty</a>)) <k>in</k>
+    <k>let</k> abs = (<a s=29>new_constant</a>(<a href="#L617">absname</a>,<a href="#L633">absty</a>); Const(<a href="#L617">absname</a>,<a href="#L633">absty</a>))
+    <k>and</k> rep = (<a s=29>new_constant</a>(<a href="#L617">repname</a>,<a href="#L633">repty</a>); Const(<a href="#L617">repname</a>,<a href="#L633">repty</a>)) <k>in</k>
     <k>let</k> a = Var(<g>"a"</g>,<a href="#L631">aty</a>) <k>and</k> r = Var(<g>"r"</g>,<a href="#L632">rty</a>) <k>in</k>
-    <a href="#L617">Sequent</a>([],<a s=57>safe_mk_eq</a> (Comb(<a href="#L634">abs</a>,<a s=36>mk_comb</a>(<a href="#L635">rep</a>,<a href="#L636">a</a>))) <a href="#L636">a</a>),
-    <a href="#L617">Sequent</a>([],<a s=57>safe_mk_eq</a> (Comb(<a href="#L622">P</a>,<a href="#L636">r</a>))
-                          (<a s=57>safe_mk_eq</a> (<a s=36>mk_comb</a>(<a href="#L635">rep</a>,<a s=36>mk_comb</a>(<a href="#L634">abs</a>,<a href="#L636">r</a>))) <a href="#L636">r</a>))
+    <a href="#L617">Sequent</a>([],<a s=59>safe_mk_eq</a> (Comb(<a href="#L634">abs</a>,<a s=38>mk_comb</a>(<a href="#L635">rep</a>,<a href="#L636">a</a>))) <a href="#L636">a</a>),
+    <a href="#L617">Sequent</a>([],<a s=59>safe_mk_eq</a> (Comb(<a href="#L622">P</a>,<a href="#L636">r</a>))
+                          (<a s=59>safe_mk_eq</a> (<a s=38>mk_comb</a>(<a href="#L635">rep</a>,<a s=38>mk_comb</a>(<a href="#L634">abs</a>,<a href="#L636">r</a>))) <a href="#L636">r</a>))
 
 <k>end</k>;;
 
@@ -740,27 +742,27 @@
 <c>(* Stuff that didn't seem worth putting in.                                  *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=87>mk_fun_ty</d> ty1 ty2 = <a s=8>mk_type</a>(<g>"fun"</g>,[<a href="#L649">ty1</a>; <a href="#L649">ty2</a>]);;
-<k>let</k> <d s=88>bty</d> = <a s=10>mk_vartype</a> <g>"B"</g>;;
+<k>let</k> <d s=89>mk_fun_ty</d> ty1 ty2 = <a s=10>mk_type</a>(<g>"fun"</g>,[<a href="#L649">ty1</a>; <a href="#L649">ty2</a>]);;
+<k>let</k> <d s=90>bty</d> = <a s=12>mk_vartype</a> <g>"B"</g>;;
 
-<k>let</k> <d s=89>is_eq</d> tm =
+<k>let</k> <d s=91>is_eq</d> tm =
   <k>match</k> <a href="#L652">tm</a> <k>with</k>
     Comb(Comb(Const(<g>"="</g>,_),_),_) -&gt; <k>true</k>
   | _ -&gt; <k>false</k>;;
 
-<k>let</k> <d s=90>mk_eq</d> =
-  <k>let</k> eq = <a s=34>mk_const</a>(<g>"="</g>,[]) <k>in</k>
+<k>let</k> <d s=92>mk_eq</d> =
+  <k>let</k> eq = <a s=36>mk_const</a>(<g>"="</g>,[]) <k>in</k>
   <k>fun</k> (l,r) -&gt;
-    <k>try</k> <k>let</k> ty = <a s=28>type_of</a> <a href="#L659">l</a> <k>in</k>
-        <k>let</k> eq_tm = <a s=53>inst</a> [<a href="#L660">ty</a>,<a s=23>aty</a>] <a href="#L658">eq</a> <k>in</k>
-        <a s=36>mk_comb</a>(<a s=36>mk_comb</a>(<a href="#L661">eq_tm</a>,<a href="#L659">l</a>),<a href="#L659">r</a>)
+    <k>try</k> <k>let</k> ty = <a s=30>type_of</a> <a href="#L659">l</a> <k>in</k>
+        <k>let</k> eq_tm = <a s=55>inst</a> [<a href="#L660">ty</a>,<a s=25>aty</a>] <a href="#L658">eq</a> <k>in</k>
+        <a s=38>mk_comb</a>(<a s=38>mk_comb</a>(<a href="#L661">eq_tm</a>,<a href="#L659">l</a>),<a href="#L659">r</a>)
     <k>with</k> Failure _ -&gt; failwith <g>"mk_eq"</g>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Tests for alpha-convertibility (equality ignoring names in abstractions). *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=91>aconv</d> s t = <a s=61>alphaorder</a> <a href="#L669">s</a> <a href="#L669">t</a> = 0;;
+<k>let</k> <d s=93>aconv</d> s t = <a s=63>alphaorder</a> <a href="#L669">s</a> <a href="#L669">t</a> = 0;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Comparison function on theorems. Currently the same as equality, but      *)</c>
@@ -771,11 +773,11 @@
 <c>(* compare x y = 0 holds exactly when x = y does.                            *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=92>equals_thm</d> th th' = compare (<a s=65>dest_thm</a> <a href="#L680">th</a>) (<a s=65>dest_thm</a> <a href="#L680">th'</a>) = 0;;
+<k>let</k> <d s=94>equals_thm</d> th th' = compare (<a s=67>dest_thm</a> <a href="#L680">th</a>) (<a s=67>dest_thm</a> <a href="#L680">th'</a>) = 0;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[477,""],[493,"lib.ml.html"],[503,"pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,94,0],[1,114,1],[1,120,2],[1,126,3],[2,298,56],[1,132,4],[2,93,19],[1,141,5],[2,210,37],[1,148,6],[1,154,7],[1,159,8],[1,168,9],[1,170,10],[1,176,11],[2,118,23],[2,282,50],[2,28,7],[1,188,12],[2,496,88],[2,487,87],[1,195,13],[1,197,14],[1,206,15],[1,213,16],[1,219,17],[1,225,18],[1,234,19],[1,245,20],[1,247,21],[1,249,22],[1,251,23],[1,257,24],[1,259,25],[1,264,26],[1,269,27],[1,279,28],[1,282,29],[1,285,30],[1,288,31],[1,295,32],[2,288,53],[1,302,33],[1,308,34],[2,274,48],[1,319,35],[1,329,36],[1,340,37],[2,205,36],[1,350,38],[2,215,38],[2,194,34],[1,377,39],[2,48,12],[1,405,40],[1,410,41],[1,419,42],[1,423,43],[1,432,44],[1,441,45],[1,458,46],[1,460,47],[1,469,48],[1,478,49],[1,488,50],[1,490,51],[1,492,52],[1,498,53],[1,501,54],[1,521,55],[1,531,56],[1,541,57],[1,545,58],[1,551,59],[1,559,60],[1,563,61],[1,571,62],[1,573,63],[1,575,64],[1,585,65],[1,587,66],[3,135,26],[1,589,67],[2,290,54],[1,617,68],[2,345,62],[1,649,69],[1,650,70],[1,652,71],[1,657,72],[1,669,73],[1,680,74]];window.HOLDOC_SETS=[[80,82]];</script>
+<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[477,""],[493,"lib.ml.html"],[503,"pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,94,0],[1,114,1],[1,114,75],[1,114,76],[1,120,2],[1,126,3],[2,298,56],[1,132,4],[2,93,19],[1,141,5],[2,210,37],[1,148,6],[1,154,7],[1,159,8],[1,168,9],[1,170,10],[1,176,11],[2,118,23],[2,282,50],[2,28,7],[1,188,12],[2,496,88],[2,487,87],[1,195,13],[1,197,14],[1,206,15],[1,213,16],[1,219,17],[1,225,18],[1,234,19],[1,245,20],[1,247,21],[1,249,22],[1,251,23],[1,257,24],[1,259,25],[1,264,26],[1,269,27],[1,279,28],[1,282,29],[1,285,30],[1,288,31],[1,295,32],[2,288,53],[1,302,33],[1,308,34],[2,274,48],[1,319,35],[1,329,36],[1,340,37],[2,205,36],[1,350,38],[2,215,38],[2,194,34],[1,377,39],[2,48,12],[1,405,40],[1,410,41],[1,419,42],[1,423,43],[1,432,44],[1,441,45],[1,458,46],[1,460,47],[1,469,48],[1,478,49],[1,488,50],[1,490,51],[1,492,52],[1,498,53],[1,501,54],[1,521,55],[1,531,56],[1,541,57],[1,545,58],[1,551,59],[1,559,60],[1,563,61],[1,571,62],[1,573,63],[1,575,64],[1,585,65],[1,587,66],[3,135,26],[1,589,67],[2,290,54],[1,617,68],[2,345,62],[1,649,69],[1,650,70],[1,652,71],[1,657,72],[1,669,73],[1,680,74]];window.HOLDOC_SETS=[[82,84]];</script>
 <script src="../static/app.js"></script>
 </body>
 </html>

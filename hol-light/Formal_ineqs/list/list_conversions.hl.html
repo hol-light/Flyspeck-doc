@@ -205,25 +205,25 @@
 <c>(******************************)</c>
 <c>(* LENGTH conversions *)</c>
 
-<k>let</k> <d s=79>LENGTH_0'</d> = (<m c=0>MY_RULE_NUM</m> <a s=7>o</a> <a s=15>prove</a>) (<t>`<a s=80>LENGTH</a> ([]:(A)list) = 0`</t>, <a s=17>REWRITE_TAC</a>[<a s=81>LENGTH</a>]) <k>and</k>
-    <d s=82>LENGTH_CONS'</d> = <a s=15>prove</a>(<t>`<a s=80>LENGTH</a> (CONS (h:A) t) = <a s=44>SUC</a> (<a s=80>LENGTH</a> t)`</t>, <a s=17>REWRITE_TAC</a>[<a s=81>LENGTH</a>]);;
+<k>let</k> <d s=79>LENGTH_0'</d> = (<m c=0>MY_RULE_NUM</m> <a s=7>o</a> <a s=15>prove</a>) (<t>`<a s=80>LENGTH</a> ([]:(A)<a s=81>list</a>) = 0`</t>, <a s=17>REWRITE_TAC</a>[<a s=82>LENGTH</a>]) <k>and</k>
+    <d s=83>LENGTH_CONS'</d> = <a s=15>prove</a>(<t>`<a s=80>LENGTH</a> (CONS (h:A) t) = <a s=44>SUC</a> (<a s=80>LENGTH</a> t)`</t>, <a s=17>REWRITE_TAC</a>[<a s=82>LENGTH</a>]);;
 
 <c>(* Takes a term `[...]` and returns the theorem |- LENGTH [...] = n *)</c>
-<k>let</k> <d s=83>eval_length</d> list_tm =
+<k>let</k> <d s=84>eval_length</d> list_tm =
   <k>let</k> list_ty = <a s=22>type_of</a> <a href="#L142">list_tm</a> <k>in</k>
   <k>let</k> ty = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L143">list_ty</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L144">ty</a>, <a s=26>aty</a>] <k>in</k>
-  <k>let</k> length_empty, length_cons = <a href="#L145">inst_t</a> <a s=79>LENGTH_0'</a>, <a href="#L145">inst_t</a> <a s=82>LENGTH_CONS'</a> <k>in</k>
+  <k>let</k> length_empty, length_cons = <a href="#L145">inst_t</a> <a s=79>LENGTH_0'</a>, <a href="#L145">inst_t</a> <a s=83>LENGTH_CONS'</a> <k>in</k>
   <k>let</k> h_var, t_var = <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L144">ty</a>), <a s=23>mk_var</a>(<g>"t"</g>, <a href="#L143">list_ty</a>) <k>in</k>
 
   <k>let</k> <k>rec</k> length_conv_raw = <k>fun</k> list_tm -&gt;
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L149">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L149">list_tm</a>) <k>then</k>
       <k>let</k> ltm, t_tm = <a s=20>dest_comb</a> <a href="#L149">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L151">ltm</a> <k>in</k>
       <k>let</k> th0 = <a s=24>INST</a>[<a href="#L152">h_tm</a>, <a href="#L147">h_var</a>; t_tm, t_var] length_cons <k>in</k>
       <k>let</k> th1' = <a href="#L149">length_conv_raw</a> t_tm <k>in</k>
-      <k>let</k> th1 = <a s=85>AP_TERM</a> <a s=86>suc_op_num</a> <a href="#L154">th1'</a> <k>in</k>
-      <k>let</k> th2 = <a s=87>raw_suc_conv_hash</a> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L155">th1</a>)) <k>in</k>
+      <k>let</k> th1 = <a s=86>AP_TERM</a> <a s=87>suc_op_num</a> <a href="#L154">th1'</a> <k>in</k>
+      <k>let</k> th2 = <a s=88>raw_suc_conv_hash</a> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L155">th1</a>)) <k>in</k>
 	<a s=68>TRANS</a> (<a s=68>TRANS</a> <a href="#L153">th0</a> <a href="#L155">th1</a>) <a href="#L156">th2</a>
     <k>else</k>
       <a href="#L146">length_empty</a> <k>in</k>
@@ -231,38 +231,38 @@
 
 
 <c>(* Takes a term `LENGTH [...]` and returns the theorem |- LENGTH [...] = n *)</c>
-<k>let</k> <d s=88>length_conv</d> length_tm =
+<k>let</k> <d s=89>length_conv</d> length_tm =
   <k>if</k> (fst <a s=7>o</a> <a s=28>dest_const</a> <a s=7>o</a> <a s=29>rator</a>) <a href="#L164">length_tm</a> &lt;&gt; <g>"LENGTH"</g> <k>then</k> failwith <g>"length_conv"</g>
-  <k>else</k> <a s=83>eval_length</a> (<a s=21>rand</a> <a href="#L164">length_tm</a>);;
+  <k>else</k> <a s=84>eval_length</a> (<a s=21>rand</a> <a href="#L164">length_tm</a>);;
 
 
 
 <c>(************************)</c>
 <c>(* eval_zip *)</c>
 
-<k>let</k> <d s=89>ZIP_0'</d> = <a s=15>prove</a>(<t>`<a s=90>ZIP</a> ([]:(A)list) ([]:(B)list) = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=91>ZIP</a>]) <k>and</k>
-    <d s=92>ZIP_CONS'</d> = <a s=15>prove</a>(<t>`<a s=90>ZIP</a> (CONS (h1:A) t1) (CONS (h2:B) t2) = CONS (h1, h2) (<a s=90>ZIP</a> t1 t2)`</t>,
-		      <a s=17>REWRITE_TAC</a>[<a s=91>ZIP</a>]);;
+<k>let</k> <d s=90>ZIP_0'</d> = <a s=15>prove</a>(<t>`<a s=91>ZIP</a> ([]:(A)<a s=81>list</a>) ([]:(B)<a s=81>list</a>) = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=92>ZIP</a>]) <k>and</k>
+    <d s=93>ZIP_CONS'</d> = <a s=15>prove</a>(<t>`<a s=91>ZIP</a> (CONS (h1:A) t1) (CONS (h2:B) t2) = CONS (h1, h2) (<a s=91>ZIP</a> t1 t2)`</t>,
+		      <a s=17>REWRITE_TAC</a>[<a s=92>ZIP</a>]);;
 
-<k>let</k> <d s=93>eval_zip</d> list1_tm list2_tm =
+<k>let</k> <d s=94>eval_zip</d> list1_tm list2_tm =
   <k>let</k> list1_ty = <a s=22>type_of</a> <a href="#L177">list1_tm</a> <k>and</k>
       list2_ty = <a s=22>type_of</a> <a href="#L177">list2_tm</a> <k>in</k>
   <k>let</k> ty1 = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L178">list1_ty</a> <k>and</k>
       ty2 = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L179">list2_ty</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L180">ty1</a>, <a s=26>aty</a>; <a href="#L181">ty2</a>, <a s=77>bty</a>] <k>in</k>
-  <k>let</k> zip0, zip_cons = <a href="#L182">inst_t</a> <a s=89>ZIP_0'</a>, <a href="#L182">inst_t</a> <a s=92>ZIP_CONS'</a> <k>in</k>
+  <k>let</k> zip0, zip_cons = <a href="#L182">inst_t</a> <a s=90>ZIP_0'</a>, <a href="#L182">inst_t</a> <a s=93>ZIP_CONS'</a> <k>in</k>
   <k>let</k> h1_var, t1_var = <a s=23>mk_var</a>(<g>"h1"</g>, <a href="#L180">ty1</a>), <a s=23>mk_var</a>(<g>"t1"</g>, <a href="#L178">list1_ty</a>) <k>and</k>
       h2_var, t2_var = <a s=23>mk_var</a>(<g>"h2"</g>, <a href="#L181">ty2</a>), <a s=23>mk_var</a>(<g>"t2"</g>, <a href="#L179">list2_ty</a>) <k>in</k>
 
   <k>let</k> <k>rec</k> zip_conv_rec = <k>fun</k> list1_tm list2_tm -&gt;
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L187">list1_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L187">list1_tm</a>) <k>then</k>
       <k>let</k> ltm1, t1_tm = <a s=20>dest_comb</a> <a href="#L187">list1_tm</a> <k>and</k>
 	  ltm2, t2_tm = <a s=20>dest_comb</a> <a href="#L187">list2_tm</a> <k>in</k>
       <k>let</k> h1_tm, h2_tm = <a s=21>rand</a> <a href="#L189">ltm1</a>, <a s=21>rand</a> <a href="#L190">ltm2</a> <k>in</k>
       <k>let</k> th0 = <a s=24>INST</a>[<a href="#L191">h1_tm</a>, <a href="#L184">h1_var</a>; t1_tm, t1_var; h2_tm, <a href="#L185">h2_var</a>; t2_tm, t2_var] zip_cons <k>in</k>
       <k>let</k> cons_tm = (<a s=29>rator</a> <a s=7>o</a> <a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L192">th0</a> <k>in</k>
       <k>let</k> th1' = <a href="#L187">zip_conv_rec</a> t1_tm t2_tm <k>in</k>
-      <k>let</k> th1 = <a s=85>AP_TERM</a> <a href="#L193">cons_tm</a> <a href="#L194">th1'</a> <k>in</k>
+      <k>let</k> th1 = <a s=86>AP_TERM</a> <a href="#L193">cons_tm</a> <a href="#L194">th1'</a> <k>in</k>
 	<a s=68>TRANS</a> <a href="#L192">th0</a> <a href="#L195">th1</a>
     <k>else</k>
       <a href="#L183">zip0</a> <k>in</k>
@@ -273,17 +273,17 @@
 <c>(* ALL conversion *)</c>
 <c>(******************)</c>
 
-<k>let</k> <d s=94>ALL_0'</d> = <a s=15>prove</a>(<t>`<a s=95>ALL</a> P ([]:(A)list) &lt;=&gt; <a s=96>T</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=97>ALL</a>]) <k>and</k>
-    <d s=98>ALL_CONS_T'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=96>T</a>) <a s=38>/\</a> (<a s=95>ALL</a> P t &lt;=&gt; <a s=96>T</a>) <a s=40>==&gt;</a> (<a s=95>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=96>T</a>)`</t>, 
-				    <a s=17>REWRITE_TAC</a>[<a s=97>ALL</a>]) <k>and</k>
-    <d s=100>ALL_CONS_F2'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(<a s=95>ALL</a> P t &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> (<a s=95>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=101>F</a>)`</t>,
-				     <a s=102>SIMP_TAC</a>[<a s=97>ALL</a>]) <k>and</k>
-    <d s=103>ALL_CONS_F1'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> (<a s=95>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=101>F</a>)`</t>,
-				     <a s=102>SIMP_TAC</a>[<a s=97>ALL</a>]);;
+<k>let</k> <d s=95>ALL_0'</d> = <a s=15>prove</a>(<t>`<a s=96>ALL</a> P ([]:(A)<a s=81>list</a>) &lt;=&gt; <a s=97>T</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=98>ALL</a>]) <k>and</k>
+    <d s=99>ALL_CONS_T'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=97>T</a>) <a s=38>/\</a> (<a s=96>ALL</a> P t &lt;=&gt; <a s=97>T</a>) <a s=40>==&gt;</a> (<a s=96>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=97>T</a>)`</t>, 
+				    <a s=17>REWRITE_TAC</a>[<a s=98>ALL</a>]) <k>and</k>
+    <d s=101>ALL_CONS_F2'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(<a s=96>ALL</a> P t &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> (<a s=96>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=102>F</a>)`</t>,
+				     <a s=103>SIMP_TAC</a>[<a s=98>ALL</a>]) <k>and</k>
+    <d s=104>ALL_CONS_F1'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> (<a s=96>ALL</a> P (CONS (h:A) t) &lt;=&gt; <a s=102>F</a>)`</t>,
+				     <a s=103>SIMP_TAC</a>[<a s=98>ALL</a>]);;
 
 
 <c>(* Note: p_conv should return theorems of the form |- P a &lt;=&gt; T *)</c>
-<k>let</k> <d s=104>all_conv_univ</d> p_conv tm =
+<k>let</k> <d s=105>all_conv_univ</d> p_conv tm =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> <a href="#L216">tm</a> <k>in</k>
   <k>let</k> p_tm = <a s=21>rand</a> <a href="#L217">ltm</a> <k>in</k>
 
@@ -292,20 +292,20 @@
   <k>let</k> ty = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L220">list_ty</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L222">ty</a>, <a s=26>aty</a>] <k>in</k>
 
-  <k>let</k> all_0, all_t, all_f1, all_f2 = <a href="#L223">inst_t</a> <a s=94>ALL_0'</a>, <a href="#L223">inst_t</a> <a s=98>ALL_CONS_T'</a>, 
-    <a href="#L223">inst_t</a> <a s=103>ALL_CONS_F1'</a>, <a href="#L223">inst_t</a> <a s=100>ALL_CONS_F2'</a> <k>in</k>
+  <k>let</k> all_0, all_t, all_f1, all_f2 = <a href="#L223">inst_t</a> <a s=95>ALL_0'</a>, <a href="#L223">inst_t</a> <a s=99>ALL_CONS_T'</a>, 
+    <a href="#L223">inst_t</a> <a s=104>ALL_CONS_F1'</a>, <a href="#L223">inst_t</a> <a s=101>ALL_CONS_F2'</a> <k>in</k>
   <k>let</k> h_var, t_var = <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L222">ty</a>), <a s=23>mk_var</a>(<g>"t"</g>, <a href="#L220">list_ty</a>) <k>and</k>
       p_var = <a s=23>mk_var</a>(<g>"P"</g>, <a href="#L221">p_ty</a>) <k>in</k>
 
   <k>let</k> <k>rec</k> all_conv_rec = <k>fun</k> list_tm -&gt;
-    <k>if</k> <a s=84>is_comb</a> <a href="#L230">list_tm</a> <k>then</k>
+    <k>if</k> <a s=85>is_comb</a> <a href="#L230">list_tm</a> <k>then</k>
       <k>let</k> ltm, t_tm = <a s=20>dest_comb</a> <a href="#L230">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L232">ltm</a> <k>in</k>
       <k>let</k> p_th = <a href="#L216">p_conv</a> (<a s=62>mk_comb</a> (<a href="#L218">p_tm</a>, <a href="#L233">h_tm</a>)) <k>in</k>
       <k>let</k> inst = <a s=24>INST</a>[<a href="#L233">h_tm</a>, <a href="#L227">h_var</a>; t_tm, t_var; <a href="#L218">p_tm</a>, <a href="#L228">p_var</a>] <k>in</k>
-	<k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L234">p_th</a> = <a s=105>t_const</a> <k>then</k>
+	<k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L234">p_th</a> = <a s=106>t_const</a> <k>then</k>
 	  <k>let</k> all_th = <a href="#L230">all_conv_rec</a> t_tm <k>in</k>
-	    <k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L237">all_th</a> = <a s=105>t_const</a> <k>then</k>
+	    <k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L237">all_th</a> = <a s=106>t_const</a> <k>then</k>
 	      (<a s=65>MY_PROVE_HYP</a> <a href="#L237">all_th</a> <a s=7>o</a> <a s=65>MY_PROVE_HYP</a> <a href="#L234">p_th</a> <a s=7>o</a> <a href="#L235">inst</a>) all_t
 	    <k>else</k>
 	      (<a s=65>MY_PROVE_HYP</a> <a href="#L237">all_th</a> <a s=7>o</a> <a href="#L235">inst</a>) all_f2
@@ -321,20 +321,20 @@
 <c>(* ALL2 conversion *)</c>
 <c>(*******************)</c>
 
-<k>let</k> <d s=106>ALL2_0'</d> = <a s=15>prove</a>(<t>`<a s=107>ALL2</a> P ([]:(A)list) ([]:(B)list) &lt;=&gt; <a s=96>T</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=108>ALL2</a>]) <k>and</k>
-    <d s=109>ALL2_CONS_T'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h1 h2 &lt;=&gt; <a s=96>T</a>) <a s=38>/\</a> (<a s=107>ALL2</a> P t1 t2 &lt;=&gt; <a s=96>T</a>) <a s=40>==&gt;</a> 
-				       (<a s=107>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=96>T</a>)`</t>,
-				     <a s=17>REWRITE_TAC</a>[<a s=108>ALL2</a>]) <k>and</k>
-    <d s=110>ALL2_CONS_F2'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(<a s=107>ALL2</a> P t1 t2 &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> 
-					(<a s=107>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=101>F</a>)`</t>,
-				      <a s=102>SIMP_TAC</a>[<a s=108>ALL2</a>]) <k>and</k>
-    <d s=111>ALL2_CONS_F1'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h1 h2 &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> 
-					(<a s=107>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=101>F</a>)`</t>,
-				      <a s=102>SIMP_TAC</a>[<a s=108>ALL2</a>]);;
+<k>let</k> <d s=107>ALL2_0'</d> = <a s=15>prove</a>(<t>`<a s=108>ALL2</a> P ([]:(A)<a s=81>list</a>) ([]:(B)<a s=81>list</a>) &lt;=&gt; <a s=97>T</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=109>ALL2</a>]) <k>and</k>
+    <d s=110>ALL2_CONS_T'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h1 h2 &lt;=&gt; <a s=97>T</a>) <a s=38>/\</a> (<a s=108>ALL2</a> P t1 t2 &lt;=&gt; <a s=97>T</a>) <a s=40>==&gt;</a> 
+				       (<a s=108>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=97>T</a>)`</t>,
+				     <a s=17>REWRITE_TAC</a>[<a s=109>ALL2</a>]) <k>and</k>
+    <d s=111>ALL2_CONS_F2'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(<a s=108>ALL2</a> P t1 t2 &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> 
+					(<a s=108>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=102>F</a>)`</t>,
+				      <a s=103>SIMP_TAC</a>[<a s=109>ALL2</a>]) <k>and</k>
+    <d s=112>ALL2_CONS_F1'</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h1 h2 &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> 
+					(<a s=108>ALL2</a> P (CONS (h1:A) t1) (CONS (h2:B) t2) &lt;=&gt; <a s=102>F</a>)`</t>,
+				      <a s=103>SIMP_TAC</a>[<a s=109>ALL2</a>]);;
 
 
 <c>(* Note: p_conv should return theorems of the form |- P a b &lt;=&gt; T *)</c>
-<k>let</k> <d s=112>all2_conv_univ</d> p_conv tm =
+<k>let</k> <d s=113>all2_conv_univ</d> p_conv tm =
   <k>let</k> ltm, list2_tm = <a s=20>dest_comb</a> <a href="#L267">tm</a> <k>in</k>
   <k>let</k> ltm2, list1_tm = <a s=20>dest_comb</a> <a href="#L268">ltm</a> <k>in</k>
   <k>let</k> p_tm = <a s=21>rand</a> <a href="#L269">ltm2</a> <k>in</k>
@@ -346,29 +346,29 @@
       ty2 = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L273">list2_ty</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L275">ty1</a>, <a s=26>aty</a>; <a href="#L276">ty2</a>, <a s=77>bty</a>] <k>in</k>
 
-  <k>let</k> all2_0, all2_t, all2_f1, all2_f2 = <a href="#L277">inst_t</a> <a s=106>ALL2_0'</a>, <a href="#L277">inst_t</a> <a s=109>ALL2_CONS_T'</a>, 
-    <a href="#L277">inst_t</a> <a s=111>ALL2_CONS_F1'</a>, <a href="#L277">inst_t</a> <a s=110>ALL2_CONS_F2'</a> <k>in</k>
+  <k>let</k> all2_0, all2_t, all2_f1, all2_f2 = <a href="#L277">inst_t</a> <a s=107>ALL2_0'</a>, <a href="#L277">inst_t</a> <a s=110>ALL2_CONS_T'</a>, 
+    <a href="#L277">inst_t</a> <a s=112>ALL2_CONS_F1'</a>, <a href="#L277">inst_t</a> <a s=111>ALL2_CONS_F2'</a> <k>in</k>
   <k>let</k> h1_var, t1_var = <a s=23>mk_var</a>(<g>"h1"</g>, <a href="#L275">ty1</a>), <a s=23>mk_var</a>(<g>"t1"</g>, <a href="#L272">list1_ty</a>) <k>and</k>
       h2_var, t2_var = <a s=23>mk_var</a>(<g>"h2"</g>, <a href="#L276">ty2</a>), <a s=23>mk_var</a>(<g>"t2"</g>, <a href="#L273">list2_ty</a>) <k>and</k>
       p_var = <a s=23>mk_var</a>(<g>"P"</g>, <a href="#L274">p_ty</a>) <k>in</k>
 
   <k>let</k> <k>rec</k> all2_conv_rec = <k>fun</k> list1_tm list2_tm -&gt;
-    <k>if</k> <a s=84>is_comb</a> <a href="#L285">list1_tm</a> <k>then</k>
+    <k>if</k> <a s=85>is_comb</a> <a href="#L285">list1_tm</a> <k>then</k>
       <k>let</k> ltm1, t1_tm = <a s=20>dest_comb</a> <a href="#L285">list1_tm</a> <k>and</k>
 	  ltm2, t2_tm = <a s=20>dest_comb</a> <a href="#L285">list2_tm</a> <k>in</k>
       <k>let</k> h1_tm, h2_tm = <a s=21>rand</a> <a href="#L287">ltm1</a>, <a s=21>rand</a> <a href="#L288">ltm2</a> <k>in</k>
-      <k>let</k> p_th = <a href="#L267">p_conv</a> (<a s=113>mk_binop</a> <a href="#L270">p_tm</a> <a href="#L289">h1_tm</a> h2_tm) <k>in</k>
+      <k>let</k> p_th = <a href="#L267">p_conv</a> (<a s=114>mk_binop</a> <a href="#L270">p_tm</a> <a href="#L289">h1_tm</a> h2_tm) <k>in</k>
       <k>let</k> inst = <a s=24>INST</a>[<a href="#L289">h1_tm</a>, <a href="#L281">h1_var</a>; t1_tm, t1_var; h2_tm, <a href="#L282">h2_var</a>; t2_tm, t2_var; <a href="#L270">p_tm</a>, <a href="#L283">p_var</a>] <k>in</k>
-	<k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L290">p_th</a> = <a s=105>t_const</a> <k>then</k>
+	<k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L290">p_th</a> = <a s=106>t_const</a> <k>then</k>
 	  <k>let</k> all2_th = <a href="#L285">all2_conv_rec</a> t1_tm t2_tm <k>in</k>
-	    <k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L293">all2_th</a> = <a s=105>t_const</a> <k>then</k>
+	    <k>if</k> (<a s=21>rand</a> <a s=7>o</a> <a s=64>concl</a>) <a href="#L293">all2_th</a> = <a s=106>t_const</a> <k>then</k>
 	      (<a s=65>MY_PROVE_HYP</a> <a href="#L293">all2_th</a> <a s=7>o</a> <a s=65>MY_PROVE_HYP</a> <a href="#L290">p_th</a> <a s=7>o</a> <a href="#L291">inst</a>) all2_t
 	    <k>else</k>
 	      (<a s=65>MY_PROVE_HYP</a> <a href="#L293">all2_th</a> <a s=7>o</a> <a href="#L291">inst</a>) all2_f2
 	<k>else</k>
 	  (<a s=65>MY_PROVE_HYP</a> <a href="#L290">p_th</a> <a s=7>o</a> <a href="#L291">inst</a>) all2_f1
     <k>else</k>
-      <k>if</k> <a s=84>is_comb</a> <a href="#L285">list2_tm</a> <k>then</k> failwith (<g>"all2_conv_univ: l1 = []; l2 = "</g>^<a s=114>string_of_term</a> <a href="#L285">list2_tm</a>) <k>else</k>
+      <k>if</k> <a s=85>is_comb</a> <a href="#L285">list2_tm</a> <k>then</k> failwith (<g>"all2_conv_univ: l1 = []; l2 = "</g>^<a s=115>string_of_term</a> <a href="#L285">list2_tm</a>) <k>else</k>
 	<a s=24>INST</a>[<a href="#L270">p_tm</a>, <a href="#L283">p_var</a>] <a href="#L279">all2_0</a> <k>in</k>
     <a href="#L285">all2_conv_rec</a> <a href="#L285">list1_tm</a> <a href="#L285">list2_tm</a>;;
 
@@ -377,24 +377,24 @@
 <c>(******************************)</c>
 <c>(* MEM conversions *)</c>
 
-<k>let</k> <d s=115>MEM_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=116>MEM</a> (x:A) [] &lt;=&gt; <a s=101>F</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=117>MEM</a>]) <k>and</k>
-    <d s=118>MEM_A_HD</d> = <m c=2>MY_RULE</m> (<a s=15>prove</a>(<t>`(x = h &lt;=&gt; <a s=96>T</a>) <a s=40>==&gt;</a> (<a s=116>MEM</a> (x:A) (CONS h t) &lt;=&gt; <a s=96>T</a>)`</t>,<a s=102>SIMP_TAC</a>[<a s=117>MEM</a>])) <k>and</k>
-    <d s=119>MEM_A_TL</d> = <m c=2>MY_RULE</m> (<a s=15>prove</a>(<t>`(x = h &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> (<a s=116>MEM</a> (x:A) (CONS h t) &lt;=&gt; <a s=116>MEM</a> x t)`</t>, <a s=102>SIMP_TAC</a>[<a s=117>MEM</a>]));;
+<k>let</k> <d s=116>MEM_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=117>MEM</a> (x:A) [] &lt;=&gt; <a s=102>F</a>`</t>, <a s=17>REWRITE_TAC</a>[<a s=118>MEM</a>]) <k>and</k>
+    <d s=119>MEM_A_HD</d> = <m c=2>MY_RULE</m> (<a s=15>prove</a>(<t>`(x = h &lt;=&gt; <a s=97>T</a>) <a s=40>==&gt;</a> (<a s=117>MEM</a> (x:A) (CONS h t) &lt;=&gt; <a s=97>T</a>)`</t>,<a s=103>SIMP_TAC</a>[<a s=118>MEM</a>])) <k>and</k>
+    <d s=120>MEM_A_TL</d> = <m c=2>MY_RULE</m> (<a s=15>prove</a>(<t>`(x = h &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> (<a s=117>MEM</a> (x:A) (CONS h t) &lt;=&gt; <a s=117>MEM</a> x t)`</t>, <a s=103>SIMP_TAC</a>[<a s=118>MEM</a>]));;
 
 
-<k>let</k> <k>rec</k> <d s=120>eval_mem_univ</d> eq_conv x_tm list_tm =
+<k>let</k> <k>rec</k> <d s=121>eval_mem_univ</d> eq_conv x_tm list_tm =
   <k>let</k> ty = <a s=22>type_of</a> <a href="#L315">x_tm</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L316">ty</a>, <a s=26>aty</a>] <k>in</k>
-  <k>let</k> mem_empty, mem_hd, mem_tl = <a href="#L317">inst_t</a> <a s=115>MEM_A_EMPTY</a>, <a href="#L317">inst_t</a> <a s=118>MEM_A_HD</a>, <a href="#L317">inst_t</a> <a s=119>MEM_A_TL</a> <k>in</k>
+  <k>let</k> mem_empty, mem_hd, mem_tl = <a href="#L317">inst_t</a> <a s=116>MEM_A_EMPTY</a>, <a href="#L317">inst_t</a> <a s=119>MEM_A_HD</a>, <a href="#L317">inst_t</a> <a s=120>MEM_A_TL</a> <k>in</k>
   <k>let</k> x_var, h_var = <a s=23>mk_var</a>(<g>"x"</g>, <a href="#L316">ty</a>), <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L316">ty</a>) <k>and</k>
-      t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=121>mk_type</a>(<g>"list"</g>, [<a href="#L316">ty</a>])) <k>in</k>
+      t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=122>mk_type</a>(<g>"list"</g>, [<a href="#L316">ty</a>])) <k>in</k>
 
   <k>let</k> <k>rec</k> mem_conv_raw list_tm =
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L322">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L322">list_tm</a>) <k>then</k>
       <k>let</k> h_tm', t_tm = <a s=20>dest_comb</a> <a href="#L322">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L324">h_tm'</a> <k>in</k>
-      <k>let</k> eq_th = <a href="#L315">eq_conv</a> (<a s=122>mk_eq</a>(<a href="#L315">x_tm</a>, <a href="#L325">h_tm</a>)) <k>in</k>
-	<k>if</k> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L326">eq_th</a>) = <a s=105>t_const</a>) <k>then</k>
+      <k>let</k> eq_th = <a href="#L315">eq_conv</a> (<a s=123>mk_eq</a>(<a href="#L315">x_tm</a>, <a href="#L325">h_tm</a>)) <k>in</k>
+	<k>if</k> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L326">eq_th</a>) = <a s=106>t_const</a>) <k>then</k>
 	  <k>let</k> th0' = <a s=24>INST</a>[<a href="#L315">x_tm</a>, <a href="#L319">x_var</a>; <a href="#L325">h_tm</a>, h_var; t_tm, <a href="#L320">t_var</a>] mem_hd <k>in</k>
 	    <a s=65>MY_PROVE_HYP</a> <a href="#L326">eq_th</a> <a href="#L328">th0'</a>
 	<k>else</k>
@@ -408,47 +408,47 @@
     <a href="#L322">mem_conv_raw</a> <a href="#L315">list_tm</a>;;
 
 
-<k>let</k> <d s=123>mem_conv_univ</d> eq_conv mem_tm =
+<k>let</k> <d s=124>mem_conv_univ</d> eq_conv mem_tm =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> <a href="#L341">mem_tm</a> <k>in</k>
   <k>let</k> c_tm, x_tm = <a s=20>dest_comb</a> <a href="#L342">ltm</a> <k>in</k>
     <k>if</k> (fst <a s=7>o</a> <a s=28>dest_const</a>) <a href="#L343">c_tm</a> &lt;&gt; <g>"MEM"</g> <k>then</k> failwith <g>"mem_conv_univ"</g> <k>else</k>
-      <a s=120>eval_mem_univ</a> <a href="#L341">eq_conv</a> x_tm list_tm;;
+      <a s=121>eval_mem_univ</a> <a href="#L341">eq_conv</a> x_tm list_tm;;
 
 
 
 <c>(**********************************)</c>
 <c>(* FILTER conversions *)</c>
 
-<k>let</k> <d s=124>FILTER_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=125>FILTER</a> (P:A-&gt;bool) [] = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=126>FILTER</a>]) <k>and</k>
-    <d s=127>FILTER_A_HD</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=96>T</a>) <a s=40>==&gt;</a> <a s=125>FILTER</a> (P:A-&gt;bool) (CONS h t) = CONS h (<a s=125>FILTER</a> P t)`</t>, 
-				    <a s=102>SIMP_TAC</a>[<a s=126>FILTER</a>]) <k>and</k>
-    <d s=128>FILTER_A_TL</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=101>F</a>) <a s=40>==&gt;</a> <a s=125>FILTER</a> (P:A-&gt;bool) (CONS h t) = <a s=125>FILTER</a> P t`</t>, 
-				    <a s=102>SIMP_TAC</a>[<a s=126>FILTER</a>]);;
+<k>let</k> <d s=125>FILTER_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=126>FILTER</a> (P:A-&gt;<a s=127>bool</a>) [] = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=128>FILTER</a>]) <k>and</k>
+    <d s=129>FILTER_A_HD</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=97>T</a>) <a s=40>==&gt;</a> <a s=126>FILTER</a> (P:A-&gt;<a s=127>bool</a>) (CONS h t) = CONS h (<a s=126>FILTER</a> P t)`</t>, 
+				    <a s=103>SIMP_TAC</a>[<a s=128>FILTER</a>]) <k>and</k>
+    <d s=130>FILTER_A_TL</d> = (<m c=2>MY_RULE</m> <a s=7>o</a> <a s=15>prove</a>)(<t>`(P h &lt;=&gt; <a s=102>F</a>) <a s=40>==&gt;</a> <a s=126>FILTER</a> (P:A-&gt;<a s=127>bool</a>) (CONS h t) = <a s=126>FILTER</a> P t`</t>, 
+				    <a s=103>SIMP_TAC</a>[<a s=128>FILTER</a>]);;
 
 
-<k>let</k> <d s=129>filter_conv_univ</d> p_conv tm =
+<k>let</k> <d s=131>filter_conv_univ</d> p_conv tm =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> <a href="#L359">tm</a> <k>in</k>
   <k>let</k> p_tm = <a s=21>rand</a> <a href="#L360">ltm</a> <k>in</k>
   <k>let</k> p_ty = <a s=22>type_of</a> <a href="#L361">p_tm</a> <k>in</k>
   <k>let</k> ty = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L362">p_ty</a> <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L363">ty</a>, <a s=26>aty</a>] <k>in</k>
   <k>let</k> filter_empty, filter_hd, filter_tl = 
-    <a href="#L364">inst_t</a> <a s=124>FILTER_A_EMPTY</a>, <a href="#L364">inst_t</a> <a s=127>FILTER_A_HD</a>, <a href="#L364">inst_t</a> <a s=128>FILTER_A_TL</a> <k>in</k>
+    <a href="#L364">inst_t</a> <a s=125>FILTER_A_EMPTY</a>, <a href="#L364">inst_t</a> <a s=129>FILTER_A_HD</a>, <a href="#L364">inst_t</a> <a s=130>FILTER_A_TL</a> <k>in</k>
   <k>let</k> p_var = <a s=23>mk_var</a>(<g>"P"</g>, <a href="#L362">p_ty</a>) <k>in</k>
   <k>let</k> h_var = <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L363">ty</a>) <k>in</k>
-  <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=121>mk_type</a>(<g>"list"</g>,[<a href="#L363">ty</a>])) <k>in</k>
+  <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=122>mk_type</a>(<g>"list"</g>,[<a href="#L363">ty</a>])) <k>in</k>
     
   <k>let</k> <k>rec</k> filter_conv_raw = <k>fun</k> list_tm -&gt;
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L371">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L371">list_tm</a>) <k>then</k>
       <k>let</k> ltm, t_tm = <a s=20>dest_comb</a> <a href="#L371">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L373">ltm</a> <k>in</k>
       <k>let</k> p_th = <a href="#L359">p_conv</a> (<a s=62>mk_comb</a>(<a href="#L361">p_tm</a>, <a href="#L374">h_tm</a>)) <k>in</k>
-	<k>if</k> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L375">p_th</a>) = <a s=105>t_const</a>) <k>then</k>
+	<k>if</k> (<a s=21>rand</a>(<a s=64>concl</a> <a href="#L375">p_th</a>) = <a s=106>t_const</a>) <k>then</k>
 	  <k>let</k> th0' = <a s=24>INST</a>[<a href="#L361">p_tm</a>, <a href="#L367">p_var</a>; <a href="#L374">h_tm</a>, <a href="#L368">h_var</a>; t_tm, <a href="#L369">t_var</a>] filter_hd <k>in</k>
 	  <k>let</k> th0 = <a s=65>MY_PROVE_HYP</a> <a href="#L375">p_th</a> <a href="#L377">th0'</a> <k>in</k>
 	  <k>let</k> ltm = <a s=29>rator</a>(<a s=21>rand</a>(<a s=64>concl</a> <a href="#L378">th0</a>)) <k>in</k>
 	  <k>let</k> th1 = <a href="#L371">filter_conv_raw</a> t_tm <k>in</k>
-	    <a s=68>TRANS</a> <a href="#L378">th0</a> (<a s=85>AP_TERM</a> <a href="#L379">ltm</a> <a href="#L380">th1</a>)
+	    <a s=68>TRANS</a> <a href="#L378">th0</a> (<a s=86>AP_TERM</a> <a href="#L379">ltm</a> <a href="#L380">th1</a>)
 	<k>else</k>
 	  <k>let</k> th0' = <a s=24>INST</a>[<a href="#L361">p_tm</a>, <a href="#L367">p_var</a>; <a href="#L374">h_tm</a>, <a href="#L368">h_var</a>; t_tm, <a href="#L369">t_var</a>] filter_tl <k>in</k>
 	  <k>let</k> th0 = <a s=65>MY_PROVE_HYP</a> <a href="#L375">p_th</a> <a href="#L383">th0'</a> <k>in</k>
@@ -463,24 +463,24 @@
 <c>(***************************)</c>
 <c>(* MAP conversions *)</c>
 
-<k>let</k> <d s=130>MAP_AB_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=131>MAP</a> (f:A-&gt;B) [] = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=132>MAP</a>]) <k>and</k>
-    <d s=133>MAP_AB_CONS</d> = <a s=15>prove</a>(<t>`<a s=131>MAP</a> (f:A-&gt;B) (CONS h t) = CONS (f h) (<a s=131>MAP</a> f t)`</t>, <a s=17>REWRITE_TAC</a>[<a s=132>MAP</a>]);;
+<k>let</k> <d s=132>MAP_AB_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=133>MAP</a> (f:A-&gt;B) [] = []`</t>, <a s=17>REWRITE_TAC</a>[<a s=134>MAP</a>]) <k>and</k>
+    <d s=135>MAP_AB_CONS</d> = <a s=15>prove</a>(<t>`<a s=133>MAP</a> (f:A-&gt;B) (CONS h t) = CONS (f h) (<a s=133>MAP</a> f t)`</t>, <a s=17>REWRITE_TAC</a>[<a s=134>MAP</a>]);;
 
 
-<k>let</k> <d s=134>map_conv_univ</d> f_conv tm =
+<k>let</k> <d s=136>map_conv_univ</d> f_conv tm =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> <a href="#L400">tm</a> <k>in</k>
   <k>let</k> ftm = <a s=21>rand</a> <a href="#L401">ltm</a> <k>in</k>
   <k>let</k> ftm_ty = <a s=22>type_of</a> <a href="#L402">ftm</a> <k>in</k>
   <k>let</k> f_var = <a s=23>mk_var</a>(<g>"f"</g>, <a href="#L403">ftm_ty</a>) <k>in</k>
-  <k>let</k> a_type, b_type = <a s=135>pair_of_list</a> (snd (<a s=56>dest_type</a> <a href="#L403">ftm_ty</a>)) <k>in</k>
+  <k>let</k> a_type, b_type = <a s=137>pair_of_list</a> (snd (<a s=56>dest_type</a> <a href="#L403">ftm_ty</a>)) <k>in</k>
   <k>let</k> h_var = <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L405">a_type</a>) <k>in</k>
-  <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=121>mk_type</a>(<g>"list"</g>, [<a href="#L405">a_type</a>])) <k>in</k>
+  <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a s=122>mk_type</a>(<g>"list"</g>, [<a href="#L405">a_type</a>])) <k>in</k>
   <k>let</k> inst_t = <a s=24>INST</a>[<a href="#L402">ftm</a>, <a href="#L404">f_var</a>] <a s=7>o</a> <a s=25>INST_TYPE</a>[<a href="#L405">a_type</a>, <a s=26>aty</a>; b_type, <a s=77>bty</a>] <k>in</k>
   <k>let</k> map_empty, map_cons =
-    <a href="#L408">inst_t</a> <a s=130>MAP_AB_EMPTY</a>, <a href="#L408">inst_t</a> <a s=133>MAP_AB_CONS</a> <k>in</k>
+    <a href="#L408">inst_t</a> <a s=132>MAP_AB_EMPTY</a>, <a href="#L408">inst_t</a> <a s=135>MAP_AB_CONS</a> <k>in</k>
 
   <k>let</k> <k>rec</k> map_conv_raw list_tm =
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L412">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L412">list_tm</a>) <k>then</k>
       <k>let</k> h_tm', t_tm = <a s=20>dest_comb</a> <a href="#L412">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L414">h_tm'</a> <k>in</k>
       <k>let</k> th0 = <a s=24>INST</a>[<a href="#L415">h_tm</a>, <a href="#L406">h_var</a>; t_tm, <a href="#L407">t_var</a>] map_cons <k>in</k>
@@ -488,7 +488,7 @@
       <k>let</k> cons_tm, f_h_tm = <a s=20>dest_comb</a> <a href="#L417">ltm</a> <k>in</k>
       <k>let</k> f_h_th = <a href="#L400">f_conv</a> f_h_tm <k>in</k>
       <k>let</k> map_t_th = <a href="#L412">map_conv_raw</a> t_tm <k>in</k>
-	<a s=68>TRANS</a> <a href="#L416">th0</a> (MK_COMB (<a s=85>AP_TERM</a> <a href="#L418">cons_tm</a> <a href="#L419">f_h_th</a>, <a href="#L420">map_t_th</a>))
+	<a s=68>TRANS</a> <a href="#L416">th0</a> (MK_COMB (<a s=86>AP_TERM</a> <a href="#L418">cons_tm</a> <a href="#L419">f_h_th</a>, <a href="#L420">map_t_th</a>))
     <k>else</k>
       <a href="#L409">map_empty</a> <k>in</k>
 
@@ -498,12 +498,12 @@
 <c>(*****************************************)</c>
 <c>(* ALL rules *)</c>
 
-<k>let</k> <d s=136>ALL_A_HD</d> = <a s=6>UNDISCH_ALL</a>(<a s=15>prove</a>(<t>`<a s=95>ALL</a> (P:A-&gt;bool) (CONS h t) <a s=40>==&gt;</a> P h`</t>, <a s=102>SIMP_TAC</a>[<a s=97>ALL</a>])) <k>and</k>
-    <d s=137>ALL_A_TL</d> = <a s=6>UNDISCH_ALL</a>(<a s=15>prove</a>(<t>`<a s=95>ALL</a> (P:A-&gt;bool) (CONS h t) <a s=40>==&gt;</a> <a s=95>ALL</a> P t`</t>, <a s=102>SIMP_TAC</a>[<a s=97>ALL</a>]));;
+<k>let</k> <d s=138>ALL_A_HD</d> = <a s=6>UNDISCH_ALL</a>(<a s=15>prove</a>(<t>`<a s=96>ALL</a> (P:A-&gt;<a s=127>bool</a>) (CONS h t) <a s=40>==&gt;</a> P h`</t>, <a s=103>SIMP_TAC</a>[<a s=98>ALL</a>])) <k>and</k>
+    <d s=139>ALL_A_TL</d> = <a s=6>UNDISCH_ALL</a>(<a s=15>prove</a>(<t>`<a s=96>ALL</a> (P:A-&gt;<a s=127>bool</a>) (CONS h t) <a s=40>==&gt;</a> <a s=96>ALL</a> P t`</t>, <a s=103>SIMP_TAC</a>[<a s=98>ALL</a>]));;
 
 
 <c>(* Given a theorem `ALL P list` returns the list of theorems (P x1),...,(P xn) *)</c>
-<k>let</k> <d s=138>get_all</d> th =
+<k>let</k> <d s=140>get_all</d> th =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> (<a s=64>concl</a> <a href="#L436">th</a>) <k>in</k>
   <k>let</k> p_tm = <a s=21>rand</a> <a href="#L437">ltm</a> <k>in</k>
   <k>let</k> list_ty = <a s=22>type_of</a> list_tm <k>in</k>
@@ -514,10 +514,10 @@
   <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a href="#L439">list_ty</a>) <k>in</k>
 
   <k>let</k> inst_t = <a s=24>INST</a>[<a href="#L438">p_tm</a>, <a href="#L442">p_var</a>] <a s=7>o</a> <a s=25>INST_TYPE</a>[<a href="#L441">ty</a>, <a s=26>aty</a>] <k>in</k>
-  <k>let</k> all_hd, all_tl = <a href="#L446">inst_t</a> <a s=136>ALL_A_HD</a>, <a href="#L446">inst_t</a> <a s=137>ALL_A_TL</a> <k>in</k>
+  <k>let</k> all_hd, all_tl = <a href="#L446">inst_t</a> <a s=138>ALL_A_HD</a>, <a href="#L446">inst_t</a> <a s=139>ALL_A_TL</a> <k>in</k>
 
   <k>let</k> <k>rec</k> get_all_raw all_th list_tm =
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L449">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L449">list_tm</a>) <k>then</k>
       <k>let</k> h_tm', t_tm = <a s=20>dest_comb</a> <a href="#L449">list_tm</a> <k>in</k>
       <k>let</k> h_tm = <a s=21>rand</a> <a href="#L451">h_tm'</a> <k>in</k>
       <k>let</k> inst_t = <a s=24>INST</a>[<a href="#L452">h_tm</a>, <a href="#L443">h_var</a>; t_tm, <a href="#L444">t_var</a>] <k>in</k>
@@ -533,7 +533,7 @@
 <c>(* Given a theorem `ALL P list`, returns (P x_i1),..., (P x_in)
    where i1,...,in are given indices.
    The list of indices should be sorted *)</c>
-<k>let</k> <d s=139>select_all</d> th indices =
+<k>let</k> <d s=141>select_all</d> th indices =
   <k>let</k> ltm, list_tm = <a s=20>dest_comb</a> (<a s=64>concl</a> <a href="#L466">th</a>) <k>in</k>
   <k>let</k> p_tm = <a s=21>rand</a> <a href="#L467">ltm</a> <k>in</k>
   <k>let</k> list_ty = <a s=22>type_of</a> list_tm <k>in</k>
@@ -544,7 +544,7 @@
   <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a href="#L469">list_ty</a>) <k>in</k>
 
   <k>let</k> inst_t = <a s=24>INST</a>[<a href="#L468">p_tm</a>, <a href="#L472">p_var</a>] <a s=7>o</a> <a s=25>INST_TYPE</a>[<a href="#L471">ty</a>, <a s=26>aty</a>] <k>in</k>
-  <k>let</k> all_hd, all_tl = <a href="#L476">inst_t</a> <a s=136>ALL_A_HD</a>, <a href="#L476">inst_t</a> <a s=137>ALL_A_TL</a> <k>in</k>
+  <k>let</k> all_hd, all_tl = <a href="#L476">inst_t</a> <a s=138>ALL_A_HD</a>, <a href="#L476">inst_t</a> <a s=139>ALL_A_TL</a> <k>in</k>
 
   <k>let</k> <k>rec</k> get_all_raw all_th list_tm indices n =
     <k>match</k> <a href="#L479">indices</a> <k>with</k>
@@ -566,41 +566,41 @@
 <c>(*****************************************)</c>
 <c>(* set_of_list conversions *)</c>
 
-<k>let</k> <d s=140>SET_OF_LIST_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=141>set_of_list</a> ([]:(A)list) = {}`</t>, <a s=17>REWRITE_TAC</a>[<a s=142>set_of_list</a>]) <k>and</k>
-    <d s=143>SET_OF_LIST_A_H</d> = <a s=15>prove</a>(<t>`<a s=141>set_of_list</a> [h:A] = {h}`</t>, <a s=17>REWRITE_TAC</a>[<a s=142>set_of_list</a>]) <k>and</k>
-    <d s=144>SET_OF_LIST_A_CONS</d> = <a s=15>prove</a>(<t>`<a s=141>set_of_list</a> (CONS (h:A) t) = h <a s=145>INSERT</a> <a s=141>set_of_list</a> t`</t>, <a s=17>REWRITE_TAC</a>[<a s=142>set_of_list</a>]);;
+<k>let</k> <d s=142>SET_OF_LIST_A_EMPTY</d> = <a s=15>prove</a>(<t>`<a s=143>set_of_list</a> ([]:(A)<a s=81>list</a>) = {}`</t>, <a s=17>REWRITE_TAC</a>[<a s=144>set_of_list</a>]) <k>and</k>
+    <d s=145>SET_OF_LIST_A_H</d> = <a s=15>prove</a>(<t>`<a s=143>set_of_list</a> [h:A] = {h}`</t>, <a s=17>REWRITE_TAC</a>[<a s=144>set_of_list</a>]) <k>and</k>
+    <d s=146>SET_OF_LIST_A_CONS</d> = <a s=15>prove</a>(<t>`<a s=143>set_of_list</a> (CONS (h:A) t) = h <a s=147>INSERT</a> <a s=143>set_of_list</a> t`</t>, <a s=17>REWRITE_TAC</a>[<a s=144>set_of_list</a>]);;
 
 
-<k>let</k> <d s=146>set_of_list_conv</d> tm =
+<k>let</k> <d s=148>set_of_list_conv</d> tm =
   <k>let</k> list_tm = <a s=21>rand</a> <a href="#L504">tm</a> <k>in</k>
   <k>let</k> list_ty = <a s=22>type_of</a> <a href="#L505">list_tm</a> <k>in</k>
   <k>let</k> ty = (<a s=55>hd</a> <a s=7>o</a> snd <a s=7>o</a> <a s=56>dest_type</a>) <a href="#L506">list_ty</a> <k>in</k>
   <k>let</k> h_var = <a s=23>mk_var</a>(<g>"h"</g>, <a href="#L507">ty</a>) <k>in</k>
   <k>let</k> t_var = <a s=23>mk_var</a>(<g>"t"</g>, <a href="#L506">list_ty</a>) <k>in</k>
   <k>let</k> inst_t = <a s=25>INST_TYPE</a>[<a href="#L507">ty</a>, <a s=26>aty</a>] <k>in</k>
-  <k>let</k> set_of_list_h, set_of_list_cons = <a href="#L510">inst_t</a> <a s=143>SET_OF_LIST_A_H</a>, <a href="#L510">inst_t</a> <a s=144>SET_OF_LIST_A_CONS</a> <k>in</k>
+  <k>let</k> set_of_list_h, set_of_list_cons = <a href="#L510">inst_t</a> <a s=145>SET_OF_LIST_A_H</a>, <a href="#L510">inst_t</a> <a s=146>SET_OF_LIST_A_CONS</a> <k>in</k>
 
   <k>let</k> <k>rec</k> set_of_list_conv_raw = <k>fun</k> h_tm t_tm -&gt;
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L513">t_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L513">t_tm</a>) <k>then</k>
       <k>let</k> h_tm', t_tm' = <a s=20>dest_comb</a> <a href="#L513">t_tm</a> <k>in</k>
       <k>let</k> th0 = <a s=24>INST</a>[<a href="#L513">h_tm</a>, <a href="#L508">h_var</a>; <a href="#L513">t_tm</a>, <a href="#L509">t_var</a>] set_of_list_cons <k>in</k>
       <k>let</k> ltm, rtm = <a s=20>dest_comb</a>(<a s=21>rand</a>(<a s=64>concl</a> <a href="#L516">th0</a>)) <k>in</k>
-	<a s=68>TRANS</a> <a href="#L516">th0</a> (<a s=85>AP_TERM</a> <a href="#L517">ltm</a> (<a href="#L513">set_of_list_conv_raw</a> (<a s=21>rand</a> <a href="#L515">h_tm'</a>) t_tm'))
+	<a s=68>TRANS</a> <a href="#L516">th0</a> (<a s=86>AP_TERM</a> <a href="#L517">ltm</a> (<a href="#L513">set_of_list_conv_raw</a> (<a s=21>rand</a> <a href="#L515">h_tm'</a>) t_tm'))
     <k>else</k>
       <a s=24>INST</a>[<a href="#L513">h_tm</a>, <a href="#L508">h_var</a>] <a href="#L511">set_of_list_h</a> <k>in</k>
 
-    <k>if</k> (<a s=84>is_comb</a> <a href="#L505">list_tm</a>) <k>then</k>
+    <k>if</k> (<a s=85>is_comb</a> <a href="#L505">list_tm</a>) <k>then</k>
       <k>let</k> h_tm, t_tm = <a s=20>dest_comb</a> <a href="#L505">list_tm</a> <k>in</k>
 	<a href="#L513">set_of_list_conv_raw</a> (<a s=21>rand</a> <a href="#L523">h_tm</a>) <a href="#L513">t_tm</a>
     <k>else</k>
-      <a href="#L510">inst_t</a> <a s=140>SET_OF_LIST_A_EMPTY</a>;;
+      <a href="#L510">inst_t</a> <a s=142>SET_OF_LIST_A_EMPTY</a>;;
 
 
 <k>end</k>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[396,""],[368,"../arith/arith_nat.hl.html"],[399,"../misc/misc_functions.hl.html"],[400,"../misc/misc_vars.hl.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[517,"../../tactics.ml.html"],[494,"../../lists.ml.html"],[477,"../../fusion.ml.html"],[402,"../taylor/m_taylor.hl.html"],[490,"../../int.ml.html"],[510,"../../realax.ml.html"],[462,"../../arith.ml.html"],[502,"../../nums.ml.html"],[463,"../../basics.ml.html"],[503,"../../pair.ml.html"],[506,"../../printer.ml.html"],[513,"../../sets.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,39,0],[2,17,0],[3,15,0],[4,13,0],[1,46,1],[5,200,23],[6,28,7],[7,642,45],[8,373,43],[9,95,15],[5,277,34],[1,47,2],[2,108,33],[1,53,3],[10,907,115],[11,29,149],[7,666,55],[11,28,1],[1,56,4],[12,285,30],[12,410,41],[12,234,19],[12,257,24],[12,563,61],[12,559,60],[12,197,14],[1,66,5],[12,282,29],[12,405,40],[1,74,6],[13,44,2],[11,104,165],[11,103,19],[1,75,7],[14,78,565],[15,1767,256],[16,278,274],[5,98,68],[16,41,269],[5,159,69],[10,688,89],[10,134,8],[10,705,92],[17,69,36],[10,249,32],[10,134,9],[10,183,16],[10,259,34],[10,446,58],[14,2190,493],[10,177,14],[7,675,59],[11,31,2],[1,81,8],[6,38,10],[12,154,7],[18,354,55],[4,139,98],[5,81,7],[2,49,12],[2,43,10],[12,269,27],[4,150,107],[12,492,52],[3,28,4],[4,44,9],[4,45,10],[12,501,54],[1,107,9],[1,118,10],[5,294,36],[19,87,18],[1,119,11],[19,91,19],[1,121,12],[19,119,24],[12,650,70],[1,127,13],[1,138,14],[11,43,153],[11,42,5],[1,139,15],[1,142,16],[12,251,23],[8,57,5],[4,151,108],[2,31,6],[1,164,17],[1,173,18],[11,124,169],[11,127,25],[1,174,19],[1,177,20],[1,206,21],[11,66,159],[5,77,67],[11,65,11],[1,207,22],[13,43,1],[1,209,23],[5,426,73],[7,732,73],[1,211,24],[1,216,25],[4,135,96],[1,254,26],[11,82,163],[11,87,16],[1,255,27],[1,258,28],[1,261,29],[1,267,30],[18,311,34],[20,749,71],[1,310,31],[11,78,162],[11,77,14],[1,311,32],[1,312,33],[1,315,34],[12,141,5],[12,657,72],[1,341,35],[1,352,36],[11,108,166],[11,107,20],[1,353,37],[1,355,38],[1,359,39],[1,396,40],[11,47,154],[11,46,6],[1,397,41],[1,400,42],[3,43,6],[1,431,43],[1,432,44],[1,436,45],[1,466,46],[1,499,47],[21,3941,715],[21,3940,500],[1,500,48],[1,501,49],[21,81,684],[1,504,50]];window.HOLDOC_SETS=[[12,31],[35,36,37],[5,99]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[396,""],[368,"../arith/arith_nat.hl.html"],[399,"../misc/misc_functions.hl.html"],[400,"../misc/misc_vars.hl.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[517,"../../tactics.ml.html"],[494,"../../lists.ml.html"],[477,"../../fusion.ml.html"],[402,"../taylor/m_taylor.hl.html"],[490,"../../int.ml.html"],[510,"../../realax.ml.html"],[462,"../../arith.ml.html"],[502,"../../nums.ml.html"],[463,"../../basics.ml.html"],[503,"../../pair.ml.html"],[488,"../../ind_types.ml.html"],[506,"../../printer.ml.html"],[513,"../../sets.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,39,0],[2,17,0],[3,15,0],[4,13,0],[1,46,1],[5,200,23],[6,28,7],[7,642,45],[8,373,43],[9,95,15],[5,277,34],[1,47,2],[2,108,33],[1,53,3],[10,907,115],[11,29,149],[7,666,55],[11,28,1],[1,56,4],[12,285,30],[12,410,41],[12,234,19],[12,257,24],[12,563,61],[12,559,60],[12,197,14],[1,66,5],[12,282,29],[12,405,40],[1,74,6],[13,44,2],[11,104,165],[11,103,19],[1,75,7],[14,78,565],[15,1767,256],[16,278,274],[5,98,68],[16,41,269],[5,159,69],[10,688,89],[10,134,8],[10,705,92],[17,69,36],[10,249,32],[10,134,9],[10,183,16],[10,259,34],[10,446,58],[14,2190,493],[10,177,14],[7,675,59],[11,31,2],[1,81,8],[6,38,10],[12,154,7],[18,354,55],[4,139,98],[5,81,7],[2,49,12],[2,43,10],[12,269,27],[4,150,107],[12,492,52],[3,28,4],[4,44,9],[4,45,10],[12,501,54],[1,107,9],[1,118,10],[5,294,36],[19,87,18],[1,119,11],[19,91,19],[1,121,12],[19,119,24],[12,650,70],[1,127,13],[1,138,14],[11,43,153],[20,976,92],[11,42,5],[1,139,15],[1,142,16],[12,251,23],[8,57,5],[4,151,108],[2,31,6],[1,164,17],[1,173,18],[11,124,169],[11,127,25],[1,174,19],[1,177,20],[1,206,21],[11,66,159],[5,77,67],[11,65,11],[1,207,22],[13,43,1],[1,209,23],[5,426,73],[7,732,73],[1,211,24],[1,216,25],[4,135,96],[1,254,26],[11,82,163],[11,87,16],[1,255,27],[1,258,28],[1,261,29],[1,267,30],[18,311,34],[21,749,71],[1,310,31],[11,78,162],[11,77,14],[1,311,32],[1,312,33],[1,315,34],[12,141,5],[12,657,72],[1,341,35],[1,352,36],[11,108,166],[12,114,75],[11,107,20],[1,353,37],[1,355,38],[1,359,39],[1,396,40],[11,47,154],[11,46,6],[1,397,41],[1,400,42],[3,43,6],[1,431,43],[1,432,44],[1,436,45],[1,466,46],[1,499,47],[22,3941,715],[22,3940,500],[1,500,48],[1,501,49],[22,81,684],[1,504,50]];window.HOLDOC_SETS=[[12,31],[35,36,37],[5,100]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

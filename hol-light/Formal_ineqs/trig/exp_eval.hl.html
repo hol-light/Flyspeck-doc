@@ -389,28 +389,28 @@
 <c>(* Returns the theorem |- ##n = &amp;n where the rhs is a HOL Light numeral *)</c>
 <k>let</k> <d s=197>mk_float_eq</d> =
   <k>let</k> eq_lemma = (<a s=92>SYM</a> <a s=18>o</a> <a s=198>NUMERALS_TO_NUM</a> <a s=18>o</a> <a s=109>REWRITE_RULE</a>[<a s=199>min_exp_def</a>] <a s=18>o</a> <a s=22>SPEC_ALL</a>) <a s=200>FLOAT_OF_NUM</a> <k>in</k>
-  <k>let</k> inj = <t>`(<m c=2>&amp;</m>):num-&gt;<a s=57>real</a>`</t> <k>in</k>
+  <k>let</k> inj = <t>`(<m c=2>&amp;</m>):<a s=201>num</a>-&gt;<a s=57>real</a>`</t> <k>in</k>
     <k>fun</k> n -&gt;
-      <k>let</k> th0 = <a s=128>INST</a>[<a s=135>rand</a> (<a s=201>mk_small_numeral_array</a> <a href="#L344">n</a>), <a s=129>n_var_num</a>] <a href="#L342">eq_lemma</a> <k>in</k>
+      <k>let</k> th0 = <a s=128>INST</a>[<a s=135>rand</a> (<a s=202>mk_small_numeral_array</a> <a href="#L344">n</a>), <a s=129>n_var_num</a>] <a href="#L342">eq_lemma</a> <k>in</k>
       <k>let</k> th1 = <a s=191>raw_num_to_numeral</a> (<a s=135>rand</a> (<a s=135>rand</a> (<a s=131>concl</a> <a href="#L345">th0</a>))) <k>in</k>
-	<a s=196>TRANS</a> <a href="#L345">th0</a> (<a s=202>AP_TERM</a> <a href="#L343">inj</a> <a href="#L346">th1</a>);;
+	<a s=196>TRANS</a> <a href="#L345">th0</a> (<a s=203>AP_TERM</a> <a href="#L343">inj</a> <a href="#L346">th1</a>);;
 
 <c>(* Finds an integer k such that x / k &lt;= exp_max_x *)</c>
-<k>let</k> <d s=203>reduce_float</d> x_tm =
-  <k>let</k> f = abs_float (<a s=204>float_of_float_tm</a> <a href="#L350">x_tm</a>) <k>in</k>
+<k>let</k> <d s=204>reduce_float</d> x_tm =
+  <k>let</k> f = abs_float (<a s=205>float_of_float_tm</a> <a href="#L350">x_tm</a>) <k>in</k>
     <k>if</k> <a href="#L351">f</a> &lt;= <a s=15>exp_max_x</a> <k>then</k>
-      <k>false</k>, 0, <a s=205>TRUTH</a>
+      <k>false</k>, 0, <a s=206>TRUTH</a>
     <k>else</k>
       <k>let</k> k = int_of_float (floor (<a href="#L351">f</a> /. <a s=15>exp_max_x</a>)) + 1 <k>in</k>
 	<k>true</k>, <a href="#L355">k</a>, <a s=197>mk_float_eq</a> <a href="#L355">k</a>;;
 
 <c>(* exp upper bound *)</c>
-<k>let</k> <d s=206>float_exp_hi</d> pp x_tm =
-  <k>let</k> flag, k, k_eq = <a s=203>reduce_float</a> <a href="#L359">x_tm</a> <k>in</k>
+<k>let</k> <d s=207>float_exp_hi</d> pp x_tm =
+  <k>let</k> flag, k, k_eq = <a s=204>reduce_float</a> <a href="#L359">x_tm</a> <k>in</k>
     <k>if</k> not <a href="#L360">flag</a> <k>then</k>
       <a s=187>float_exp_high_raw</a> <a href="#L359">pp</a> <a href="#L359">x_tm</a>
     <k>else</k>
-      <k>let</k> ltm, rtm = <a s=207>dest_comb</a> (<a s=131>concl</a> k_eq) <k>in</k>
+      <k>let</k> ltm, rtm = <a s=208>dest_comb</a> (<a s=131>concl</a> k_eq) <k>in</k>
       <k>let</k> k_tm = <a s=135>rand</a> rtm <k>and</k>
 	  t_tm = <a s=135>rand</a> <a href="#L364">ltm</a> <k>in</k>
       <k>let</k> t_gt0 = <a s=156>EQT_ELIM</a> (<a s=188>float_gt0</a> <a href="#L366">t_tm</a>) <k>in</k>
@@ -418,44 +418,44 @@
       <k>let</k> y_tm = <a s=135>rand</a> (<a s=131>concl</a> <a href="#L368">div_th</a>) <k>in</k>
       <k>let</k> exp_y = <a s=187>float_exp_high_raw</a> (<a href="#L359">pp</a> + 1) <a href="#L369">y_tm</a> <k>in</k>
       <k>let</k> hi_tm = <a s=135>rand</a> (<a s=131>concl</a> <a href="#L370">exp_y</a>) <k>in</k>
-      <k>let</k> hi_pow = <a s=208>float_pow_hi</a> <a href="#L359">pp</a> k <a href="#L371">hi_tm</a> <k>in</k>
+      <k>let</k> hi_pow = <a s=209>float_pow_hi</a> <a href="#L359">pp</a> k <a href="#L371">hi_tm</a> <k>in</k>
       <k>let</k> high_tm = <a s=135>rand</a> (<a s=131>concl</a> <a href="#L372">hi_pow</a>) <k>in</k>
-      <k>let</k> th0 = <a s=128>INST</a>[<a href="#L366">t_tm</a>, <a s=190>t_var_real</a>; <a href="#L365">k_tm</a>, <a s=209>k_var_num</a>; 
-		     <a href="#L369">y_tm</a>, <a s=210>y_var_real</a>; <a href="#L371">hi_tm</a>, <a s=181>hi_var_real</a>; 
-		     <a href="#L373">high_tm</a>, <a s=211>high_var_real</a>; <a href="#L359">x_tm</a>, <a s=159>x_var_real</a>] <a s=106>exp_reduce_high</a> <k>in</k>
+      <k>let</k> th0 = <a s=128>INST</a>[<a href="#L366">t_tm</a>, <a s=190>t_var_real</a>; <a href="#L365">k_tm</a>, <a s=210>k_var_num</a>; 
+		     <a href="#L369">y_tm</a>, <a s=211>y_var_real</a>; <a href="#L371">hi_tm</a>, <a s=181>hi_var_real</a>; 
+		     <a href="#L373">high_tm</a>, <a s=212>high_var_real</a>; <a href="#L359">x_tm</a>, <a s=159>x_var_real</a>] <a s=106>exp_reduce_high</a> <k>in</k>
 	<a s=174>itlist</a> <a s=158>MY_PROVE_HYP</a> [<a href="#L367">t_gt0</a>; k_eq; <a href="#L368">div_th</a>; <a href="#L370">exp_y</a>; <a href="#L372">hi_pow</a>] <a href="#L374">th0</a>;;
 
 <c>(* exp lower bound *)</c>
-<k>let</k> <d s=212>float_exp_lo</d> pp x_tm =
-  <k>let</k> flag, k, k_eq = <a s=203>reduce_float</a> <a href="#L380">x_tm</a> <k>in</k>
+<k>let</k> <d s=213>float_exp_lo</d> pp x_tm =
+  <k>let</k> flag, k, k_eq = <a s=204>reduce_float</a> <a href="#L380">x_tm</a> <k>in</k>
     <k>if</k> not <a href="#L381">flag</a> <k>then</k>
       <a s=182>float_exp_low_raw</a> <a href="#L380">pp</a> <a href="#L380">x_tm</a>
     <k>else</k>
-      <k>let</k> ltm, rtm = <a s=207>dest_comb</a> (<a s=131>concl</a> k_eq) <k>in</k>
+      <k>let</k> ltm, rtm = <a s=208>dest_comb</a> (<a s=131>concl</a> k_eq) <k>in</k>
       <k>let</k> k_tm = <a s=135>rand</a> rtm <k>and</k>
 	  t_tm = <a s=135>rand</a> <a href="#L385">ltm</a> <k>in</k>
       <k>let</k> t_gt0 = <a s=156>EQT_ELIM</a> (<a s=188>float_gt0</a> <a href="#L387">t_tm</a>) <k>in</k>
-      <k>let</k> div_th = <a s=213>float_div_lo</a> (<a href="#L380">pp</a> + 1) <a href="#L380">x_tm</a> <a href="#L387">t_tm</a> <k>in</k>
+      <k>let</k> div_th = <a s=214>float_div_lo</a> (<a href="#L380">pp</a> + 1) <a href="#L380">x_tm</a> <a href="#L387">t_tm</a> <k>in</k>
       <k>let</k> y_tm = <a s=135>rand</a> (<a s=125>rator</a> (<a s=131>concl</a> <a href="#L389">div_th</a>)) <k>in</k>
       <k>let</k> exp_y = <a s=182>float_exp_low_raw</a> (<a href="#L380">pp</a> + 1) <a href="#L390">y_tm</a> <k>in</k>
       <k>let</k> lo_tm = <a s=135>rand</a> (<a s=125>rator</a> (<a s=131>concl</a> <a href="#L391">exp_y</a>)) <k>in</k>
-      <k>let</k> lo_pow = <a s=214>float_pow_lo</a> <a href="#L380">pp</a> k <a href="#L392">lo_tm</a> <k>in</k>
+      <k>let</k> lo_pow = <a s=215>float_pow_lo</a> <a href="#L380">pp</a> k <a href="#L392">lo_tm</a> <k>in</k>
       <k>let</k> low_tm = <a s=135>rand</a> (<a s=125>rator</a> (<a s=131>concl</a> <a href="#L393">lo_pow</a>)) <k>in</k>
       <k>let</k> lo_ge0 = <a s=156>EQT_ELIM</a> (<a s=157>float_ge0</a> <a href="#L392">lo_tm</a>) <k>in</k>
-      <k>let</k> th0 = <a s=128>INST</a>[<a href="#L387">t_tm</a>, <a s=190>t_var_real</a>; <a href="#L386">k_tm</a>, <a s=209>k_var_num</a>; 
-		     <a href="#L390">y_tm</a>, <a s=210>y_var_real</a>; <a href="#L392">lo_tm</a>, <a s=215>lo_var_real</a>; 
-		     <a href="#L394">low_tm</a>, <a s=216>low_var_real</a>; <a href="#L380">x_tm</a>, <a s=159>x_var_real</a>] <a s=83>exp_reduce_low</a> <k>in</k>
+      <k>let</k> th0 = <a s=128>INST</a>[<a href="#L387">t_tm</a>, <a s=190>t_var_real</a>; <a href="#L386">k_tm</a>, <a s=210>k_var_num</a>; 
+		     <a href="#L390">y_tm</a>, <a s=211>y_var_real</a>; <a href="#L392">lo_tm</a>, <a s=216>lo_var_real</a>; 
+		     <a href="#L394">low_tm</a>, <a s=217>low_var_real</a>; <a href="#L380">x_tm</a>, <a s=159>x_var_real</a>] <a s=83>exp_reduce_low</a> <k>in</k>
 	<a s=174>itlist</a> <a s=158>MY_PROVE_HYP</a> [<a href="#L388">t_gt0</a>; k_eq; <a href="#L389">div_th</a>; <a href="#L391">exp_y</a>; <a href="#L393">lo_pow</a>; <a href="#L395">lo_ge0</a>] <a href="#L396">th0</a>;;
 
 <c>(* exp interval *)</c>
-<k>let</k> <d s=217>float_interval_exp</d> pp x_th =
-  <k>let</k> x_tm, a_tm, b_tm = <a s=218>dest_float_interval</a> (<a s=131>concl</a> <a href="#L402">x_th</a>) <k>in</k>
-  <k>let</k> exp_lo = <a s=212>float_exp_lo</a> <a href="#L402">pp</a> a_tm <k>and</k>
-      exp_hi = <a s=206>float_exp_hi</a> <a href="#L402">pp</a> b_tm <k>in</k>
+<k>let</k> <d s=218>float_interval_exp</d> pp x_th =
+  <k>let</k> x_tm, a_tm, b_tm = <a s=219>dest_float_interval</a> (<a s=131>concl</a> <a href="#L402">x_th</a>) <k>in</k>
+  <k>let</k> exp_lo = <a s=213>float_exp_lo</a> <a href="#L402">pp</a> a_tm <k>and</k>
+      exp_hi = <a s=207>float_exp_hi</a> <a href="#L402">pp</a> b_tm <k>in</k>
   <k>let</k> lo_tm = <a s=135>rand</a> (<a s=125>rator</a> (<a s=131>concl</a> <a href="#L404">exp_lo</a>)) <k>and</k>
       hi_tm = <a s=135>rand</a> (<a s=131>concl</a> <a href="#L405">exp_hi</a>) <k>in</k>
   <k>let</k> th0 = <a s=128>INST</a>[<a href="#L403">x_tm</a>, <a s=159>x_var_real</a>; a_tm, <a s=170>a_var_real</a>; b_tm, <a s=171>b_var_real</a>;
-		 <a href="#L406">lo_tm</a>, <a s=215>lo_var_real</a>; <a href="#L407">hi_tm</a>, <a s=181>hi_var_real</a>] <a s=23>exp_interval</a> <k>in</k>
+		 <a href="#L406">lo_tm</a>, <a s=216>lo_var_real</a>; <a href="#L407">hi_tm</a>, <a s=181>hi_var_real</a>] <a s=23>exp_interval</a> <k>in</k>
     <a s=158>MY_PROVE_HYP</a> <a href="#L402">x_th</a> (<a s=158>MY_PROVE_HYP</a> <a href="#L404">exp_lo</a> (<a s=158>MY_PROVE_HYP</a> <a href="#L405">exp_hi</a> <a href="#L408">th0</a>));;
 
 <k>end</k>;;
@@ -470,7 +470,7 @@ float_interval_exp 20 x_th;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[413,""],[399,"../misc/misc_functions.hl.html"],[414,"exp_log.hl.html"],[398,"../list/more_list.hl.html"],[418,"poly.hl.html"],[419,"poly_eval.hl.html"],[373,"../arith/interval_arith.hl.html"],[372,"../arith/float_theory.hl.html"],[368,"../arith/arith_nat.hl.html"],[367,"../arith/arith_float.hl.html"],[374,"../arith/more_float.hl.html"],[371,"../arith/float_pow.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[517,"../../tactics.ml.html"],[490,"../../int.ml.html"],[462,"../../arith.ml.html"],[453,"../../Multivariate/metric.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[468,"../../calc_rat.ml.html"],[508,"../../real.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[466,"../../calc_int.ml.html"],[509,"../../realarith.ml.html"],[467,"../../calc_num.ml.html"],[463,"../../basics.ml.html"],[477,"../../fusion.ml.html"],[502,"../../nums.ml.html"],[494,"../../lists.ml.html"],[369,"../arith/arith_num.hl.html"],[474,"../../drule.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,24,0],[2,15,0],[3,15,0],[4,13,0],[5,16,0],[6,18,0],[7,15,0],[8,18,0],[9,17,0],[10,99,0],[11,16,0],[12,25,0],[13,13,0],[14,1757,225],[1,43,1],[1,45,2],[15,200,23],[16,28,7],[17,642,45],[18,373,43],[19,95,15],[15,277,34],[1,51,3],[12,45,3],[20,907,115],[7,22,17],[15,98,68],[21,75,564],[22,274,273],[23,44795,2797],[24,451,777],[15,159,69],[17,666,55],[7,21,1],[20,134,8],[20,183,16],[20,688,89],[20,134,9],[20,582,73],[14,1723,215],[20,474,64],[17,675,59],[24,573,70],[1,63,4],[21,87,568],[14,397,242],[25,566,41],[26,101,13],[1,69,5],[21,122,571],[14,1764,255],[22,842,281],[27,2662,1254],[21,130,572],[22,146,271],[28,54,373],[28,1556,379],[14,1763,226],[26,207,39],[29,134,19],[26,962,194],[14,1723,213],[1,83,6],[1,99,7],[21,95,569],[27,2656,1252],[15,426,73],[15,77,67],[8,61,11],[1,104,8],[1,109,9],[21,78,565],[14,1767,256],[22,278,274],[28,58,374],[17,662,53],[18,145,23],[18,139,22],[29,94,12],[17,670,57],[24,490,60],[26,1009,200],[1,118,10],[14,1783,261],[28,62,375],[21,173,577],[14,1779,260],[28,65,376],[20,458,60],[20,639,79],[20,249,32],[18,66,7],[20,538,67],[26,1080,212],[24,494,61],[25,557,40],[30,536,31],[30,690,33],[20,705,92],[15,429,74],[21,2192,494],[20,177,14],[17,738,76],[26,747,156],[30,116,22],[1,134,11],[24,506,64],[1,155,12],[17,644,46],[5,31,3],[5,34,4],[30,120,23],[26,1145,220],[5,142,23],[5,167,27],[14,1782,232],[18,344,40],[18,215,32],[18,111,16],[31,219,21],[31,219,22],[31,219,23],[16,70,16],[32,267,28],[33,405,40],[5,28,31],[34,238,27],[33,563,61],[13,44,9],[31,1478,40],[33,492,52],[16,48,12],[18,216,33],[31,1499,44],[33,410,41],[4,57,9],[4,54,8],[35,34,3],[6,94,4],[16,312,58],[1,179,13],[1,184,14],[36,74,0],[36,79,1],[1,197,15],[3,25,1],[16,38,10],[37,501,17],[1,206,16],[3,154,9],[2,43,6],[11,99,7],[1,216,17],[3,121,8],[1,227,18],[15,81,7],[10,2553,258],[2,28,4],[13,66,29],[6,212,7],[13,81,44],[1,244,19],[6,258,8],[6,267,9],[6,165,6],[10,2647,268],[10,2752,273],[10,2593,264],[11,120,16],[13,70,33],[13,71,34],[13,80,43],[10,4034,345],[16,118,23],[1,267,20],[10,2626,267],[10,2773,274],[1,289,21],[14,1721,211],[10,2689,270],[13,101,64],[1,300,22],[10,140,13],[10,150,14],[13,50,15],[2,19,1],[1,315,23],[10,2526,255],[11,326,44],[13,110,73],[1,335,24],[36,101,12],[9,25,4],[33,269,27],[36,97,10],[33,501,54],[1,341,25],[9,108,33],[8,31,4],[8,51,10],[9,22,1],[18,57,5],[1,350,26],[11,42,3],[15,79,6],[1,359,27],[33,285,30],[12,272,28],[13,49,14],[13,67,30],[13,99,62],[1,380,28],[10,2668,269],[12,308,29],[13,100,63],[13,98,61],[1,402,29],[10,2987,290]];window.HOLDOC_SETS=[[16,24],[28,29,30],[45,46],[47,48],[50,51,52,53],[54,55,56],[65,66],[72,73,74],[84,85],[86,87,88],[96,97,98],[172,173],[178,189]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[413,""],[399,"../misc/misc_functions.hl.html"],[414,"exp_log.hl.html"],[398,"../list/more_list.hl.html"],[418,"poly.hl.html"],[419,"poly_eval.hl.html"],[373,"../arith/interval_arith.hl.html"],[372,"../arith/float_theory.hl.html"],[368,"../arith/arith_nat.hl.html"],[367,"../arith/arith_float.hl.html"],[374,"../arith/more_float.hl.html"],[371,"../arith/float_pow.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[517,"../../tactics.ml.html"],[490,"../../int.ml.html"],[462,"../../arith.ml.html"],[453,"../../Multivariate/metric.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[468,"../../calc_rat.ml.html"],[508,"../../real.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[466,"../../calc_int.ml.html"],[509,"../../realarith.ml.html"],[467,"../../calc_num.ml.html"],[463,"../../basics.ml.html"],[477,"../../fusion.ml.html"],[502,"../../nums.ml.html"],[494,"../../lists.ml.html"],[369,"../arith/arith_num.hl.html"],[474,"../../drule.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,24,0],[2,15,0],[3,15,0],[4,13,0],[5,16,0],[6,18,0],[7,15,0],[8,18,0],[9,17,0],[10,99,0],[11,16,0],[12,25,0],[13,13,0],[14,1757,225],[1,43,1],[1,45,2],[15,200,23],[16,28,7],[17,642,45],[18,373,43],[19,95,15],[15,277,34],[1,51,3],[12,45,3],[20,907,115],[7,22,17],[15,98,68],[21,75,564],[22,274,273],[23,44795,2797],[24,451,777],[15,159,69],[17,666,55],[7,21,1],[20,134,8],[20,183,16],[20,688,89],[20,134,9],[20,582,73],[14,1723,215],[20,474,64],[17,675,59],[24,573,70],[1,63,4],[21,87,568],[14,397,242],[25,566,41],[26,101,13],[1,69,5],[21,122,571],[14,1764,255],[22,842,281],[27,2662,1254],[21,130,572],[22,146,271],[28,54,373],[14,1694,266],[14,1763,226],[26,207,39],[29,134,19],[26,962,194],[14,1723,213],[1,83,6],[1,99,7],[21,95,569],[27,2656,1252],[15,426,73],[15,77,67],[8,61,11],[1,104,8],[1,109,9],[21,78,565],[14,1767,256],[22,278,274],[28,58,374],[17,662,53],[18,145,23],[18,139,22],[29,94,12],[17,670,57],[24,490,60],[26,1009,200],[1,118,10],[14,1783,261],[28,62,375],[21,173,577],[14,1779,260],[28,65,376],[20,458,60],[20,639,79],[20,249,32],[18,66,7],[20,538,67],[26,1080,212],[24,494,61],[25,557,40],[30,536,31],[30,690,33],[20,705,92],[15,429,74],[21,2192,494],[20,177,14],[17,738,76],[26,747,156],[30,116,22],[1,134,11],[24,506,64],[1,155,12],[17,644,46],[5,31,3],[5,34,4],[30,120,23],[26,1145,220],[5,142,23],[5,167,27],[14,1782,232],[18,344,40],[18,215,32],[18,111,16],[31,219,21],[31,219,22],[31,219,23],[16,70,16],[32,267,28],[33,405,40],[5,28,31],[34,238,27],[33,563,61],[13,44,9],[31,1478,40],[33,492,52],[16,48,12],[18,216,33],[31,1499,44],[33,410,41],[4,57,9],[4,54,8],[35,34,3],[6,94,4],[16,312,58],[1,179,13],[1,184,14],[36,74,0],[36,79,1],[1,197,15],[3,25,1],[16,38,10],[37,501,17],[1,206,16],[3,154,9],[2,43,6],[11,99,7],[1,216,17],[3,121,8],[1,227,18],[15,81,7],[10,2553,258],[2,28,4],[13,66,29],[6,212,7],[13,81,44],[1,244,19],[6,258,8],[6,267,9],[6,165,6],[10,2647,268],[10,2752,273],[10,2593,264],[11,120,16],[13,70,33],[13,71,34],[13,80,43],[10,4034,345],[16,118,23],[1,267,20],[10,2626,267],[10,2773,274],[1,289,21],[14,1721,211],[10,2689,270],[13,101,64],[1,300,22],[10,140,13],[10,150,14],[13,50,15],[2,19,1],[1,315,23],[10,2526,255],[11,326,44],[13,110,73],[1,335,24],[36,101,12],[9,25,4],[33,269,27],[36,97,10],[33,501,54],[1,341,25],[9,108,33],[8,31,4],[8,51,10],[34,62,38],[9,22,1],[18,57,5],[1,350,26],[11,42,3],[15,79,6],[1,359,27],[33,285,30],[12,272,28],[13,49,14],[13,67,30],[13,99,62],[1,380,28],[10,2668,269],[12,308,29],[13,100,63],[13,98,61],[1,402,29],[10,2987,290]];window.HOLDOC_SETS=[[16,24],[28,29,30],[45,46],[47,48],[50,51,52,53],[54,55,56],[65,66],[72,73,74],[84,85],[86,87,88],[96,97,98],[172,173],[178,189]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

@@ -1550,34 +1550,34 @@ let rec matrix_of_form fv = function
   <k>else</k> <k>if</k> <a s=393>is_neg</a> yc &amp;&amp; not (<a s=393>is_neg</a> <a href="#L1264">xc</a>) <k>then</k> <a s=388>MP</a> (<a s=394>NOT_ELIM</a> <a href="#L1263">y</a>) <a href="#L1263">x</a>
   <k>else</k> failwith <g>"no contradiction found"</g>
 
-<k>assert</k> (<a s=20>concl</a> (<a s=391>CONTRADICTION</a> (<a s=196>ASSUME</a> <t>`<a s=15>~</a>p`</t>) (<a s=196>ASSUME</a> <t>`p:bool`</t>)) = <t>`<a s=16>F</a>`</t>);;
-<k>assert</k> (<a s=20>concl</a> (<a s=391>CONTRADICTION</a> (<a s=196>ASSUME</a> <t>`p:bool`</t>) (<a s=196>ASSUME</a> <t>`<a s=15>~</a>p`</t>)) = <t>`<a s=16>F</a>`</t>);;
+<k>assert</k> (<a s=20>concl</a> (<a s=391>CONTRADICTION</a> (<a s=196>ASSUME</a> <t>`<a s=15>~</a>p`</t>) (<a s=196>ASSUME</a> <t>`p:<a s=395>bool</a>`</t>)) = <t>`<a s=16>F</a>`</t>);;
+<k>assert</k> (<a s=20>concl</a> (<a s=391>CONTRADICTION</a> (<a s=196>ASSUME</a> <t>`p:<a s=395>bool</a>`</t>) (<a s=196>ASSUME</a> <t>`<a s=15>~</a>p`</t>)) = <t>`<a s=16>F</a>`</t>);;
 
 
-<k>let</k> <d s=395>flip_neg</d> tm = <k>if</k> <a s=393>is_neg</a> <a href="#L1274">tm</a> <k>then</k> <a s=184>dest_neg</a> <a href="#L1274">tm</a> <k>else</k> <a s=243>mk_neg</a> <a href="#L1274">tm</a>
+<k>let</k> <d s=396>flip_neg</d> tm = <k>if</k> <a s=393>is_neg</a> <a href="#L1274">tm</a> <k>then</k> <a s=184>dest_neg</a> <a href="#L1274">tm</a> <k>else</k> <a s=243>mk_neg</a> <a href="#L1274">tm</a>
 
 
-<k>let</k> <d s=396>nth_disj</d> j th =
+<k>let</k> <d s=397>nth_disj</d> j th =
   <k>if</k> !<a s=238>copverb</a> <k>then</k> Format.printf <g>"nth_disj %d %s\n%!"</g> <a href="#L1277">j</a> (<a s=392>string_of_term</a> (<a s=20>concl</a> <a href="#L1277">th</a>));
-  <a s=20>concl</a> <a href="#L1277">th</a> <a s=109>|&gt;</a> <a s=387>disjuncts</a> <a s=109>|&gt;</a> <a s=74>List</a>.map <a s=196>ASSUME</a> <a s=109>|&gt;</a> <a s=74>List</a>.<a s=397>nth_rest</a> j
+  <a s=20>concl</a> <a href="#L1277">th</a> <a s=109>|&gt;</a> <a s=387>disjuncts</a> <a s=109>|&gt;</a> <a s=74>List</a>.map <a s=196>ASSUME</a> <a s=109>|&gt;</a> <a s=74>List</a>.<a s=398>nth_rest</a> j
 
-<k>let</k> <d s=398>nth_conj</d> i th =
+<k>let</k> <d s=399>nth_conj</d> i th =
   <k>if</k> !<a s=238>copverb</a> <k>then</k> Format.printf <g>"nth_conj %d %s\n%!"</g> <a href="#L1281">i</a> (<a s=392>string_of_term</a> (<a s=20>concl</a> <a href="#L1281">th</a>));
   <a s=74>List</a>.nth (<a s=42>CONJUNCTS</a> <a href="#L1281">th</a>) <a href="#L1281">i</a>
 
 
-<k>let</k> <d s=399>inst_var</d> hv sub ty v =
+<k>let</k> <d s=400>inst_var</d> hv sub ty v =
   <k>let</k> ftm = <a s=133>Substarray</a>.<a s=149>inst_tm</a> <a href="#L1286">sub</a> (Fvar <a href="#L1286">v</a>) <k>in</k>
-  <k>try</k> <a s=107>Mapping</a>.<a s=400>hol_of_term</a> <a href="#L1286">hv</a> <a href="#L1286">ty</a> <a href="#L1287">ftm</a>
+  <k>try</k> <a s=107>Mapping</a>.<a s=401>hol_of_term</a> <a href="#L1286">hv</a> <a href="#L1286">ty</a> <a href="#L1287">ftm</a>
   <k>with</k> Failure e -&gt; failwith (<g>"inst_var: "</g> ^ <a href="#L1289">e</a>)
 
-<k>let</k> <d s=401>spec_vars</d> hv sub vs th =
+<k>let</k> <d s=402>spec_vars</d> hv sub vs th =
   <k>if</k> !<a s=238>copverb</a> <k>then</k>
     Format.printf <g>"spec_vars: |vars| = %d, th = %s\n%!"</g>
     (<a s=74>List</a>.length <a href="#L1291">vs</a>) (<a s=392>string_of_term</a> (<a s=20>concl</a> <a href="#L1291">th</a>));
-  <k>let</k> tys = <a s=20>concl</a> <a href="#L1291">th</a> <a s=109>|&gt;</a> <a s=402>strip_forall</a> <a s=109>|&gt;</a> fst <a s=109>|&gt;</a> <a s=74>List</a>.map <a s=174>type_of</a> <k>in</k>
+  <k>let</k> tys = <a s=20>concl</a> <a href="#L1291">th</a> <a s=109>|&gt;</a> <a s=403>strip_forall</a> <a s=109>|&gt;</a> fst <a s=109>|&gt;</a> <a s=74>List</a>.map <a s=174>type_of</a> <k>in</k>
   <k>assert</k> (<a s=74>List</a>.length <a href="#L1295">tys</a> = <a s=74>List</a>.length <a href="#L1291">vs</a>);
-  <a s=74>List</a>.fold_left2 (<k>fun</k> th ty v -&gt; <a s=403>SPEC</a> (<a s=399>inst_var</a> <a href="#L1291">hv</a> <a href="#L1291">sub</a> <a href="#L1297">ty</a> <a href="#L1297">v</a>) <a href="#L1297">th</a>)
+  <a s=74>List</a>.fold_left2 (<k>fun</k> th ty v -&gt; <a s=404>SPEC</a> (<a s=400>inst_var</a> <a href="#L1291">hv</a> <a href="#L1291">sub</a> <a href="#L1297">ty</a> <a href="#L1297">v</a>) <a href="#L1297">th</a>)
     <a href="#L1291">th</a> <a href="#L1295">tys</a> <a href="#L1291">vs</a>
 
 
@@ -1588,73 +1588,73 @@ let rec matrix_of_form fv = function
 ; <a href="#L1291">hv</a> : int -&gt; hol_type -&gt; term
 }
 
-<k>let</k> <k>rec</k> <d s=404>clause_index_mapping</d> cl = <a href="#L1308">cl</a> <a s=109>|&gt;</a>
+<k>let</k> <k>rec</k> <d s=405>clause_index_mapping</d> cl = <a href="#L1308">cl</a> <a s=109>|&gt;</a>
   <a s=74>List</a>.mapi (<k>fun</k> idx -&gt; <k>function</k>
       Lit _ -&gt; []
-    | Mat (j, <a s=280>mat</a>) -&gt; (j, idx) :: <a s=405>matrix_index_mapping</a> <a s=280>mat</a>) <a s=109>|&gt;</a>
+    | Mat (j, <a s=280>mat</a>) -&gt; (j, idx) :: <a s=406>matrix_index_mapping</a> <a s=280>mat</a>) <a s=109>|&gt;</a>
   <a s=74>List</a>.concat
-<k>and</k> <d s=405>matrix_index_mapping</d> <a s=280>mat</a> = <a s=280>mat</a> <a s=109>|&gt;</a>
-  <a s=74>List</a>.mapi (<k>fun</k> idx ((i, v), cl) -&gt; (i, idx) :: <a s=404>clause_index_mapping</a> cl) <a s=109>|&gt;</a>
+<k>and</k> <d s=406>matrix_index_mapping</d> <a s=280>mat</a> = <a s=280>mat</a> <a s=109>|&gt;</a>
+  <a s=74>List</a>.mapi (<k>fun</k> idx ((i, v), cl) -&gt; (i, idx) :: <a s=405>clause_index_mapping</a> cl) <a s=109>|&gt;</a>
   <a s=74>List</a>.concat
 
-<k>let</k> <d s=406>mk_recon_data</d> (problem, mat, sub) =
+<k>let</k> <d s=407>mk_recon_data</d> (problem, mat, sub) =
   { <a href="#L1317">problem</a> = <a href="#L1317">problem</a>
-  ; mapping = <a s=405>matrix_index_mapping</a> <a href="#L1317">mat</a>
+  ; mapping = <a s=406>matrix_index_mapping</a> <a href="#L1317">mat</a>
   ; <a href="#L1317">sub</a> = <a href="#L1317">sub</a>
   ; hv = <a s=107>Mapping</a>.<a s=259>mk_hol_of_var</a> [<a href="#L1317">problem</a>]
   }
 
-<k>let</k> <d s=407>prefix_problem</d> data =
+<k>let</k> <d s=408>prefix_problem</d> data =
   <k>let</k> rel i = <a s=74>List</a>.assoc <a href="#L1325">i</a> data.mapping <k>in</k>
   <a s=74>List</a>.fold_left (<k>fun</k> th ((i, v), j) -&gt;
-    <a href="#L1326">th</a> <a s=109>|&gt;</a> <a s=398>nth_conj</a> (rel i) <a s=109>|&gt;</a> <a s=401>spec_vars</a> data.hv data.sub v
-       <a s=109>|&gt;</a> <a s=396>nth_disj</a> (rel j) <a s=109>|&gt;</a> fst)
+    <a href="#L1326">th</a> <a s=109>|&gt;</a> <a s=399>nth_conj</a> (rel i) <a s=109>|&gt;</a> <a s=402>spec_vars</a> data.hv data.sub v
+       <a s=109>|&gt;</a> <a s=397>nth_disj</a> (rel j) <a s=109>|&gt;</a> fst)
     data.problem
 
 
-<k>let</k> <k>rec</k> <d s=408>eat_proofs</d> data =
+<k>let</k> <k>rec</k> <d s=409>eat_proofs</d> data =
   <a s=74>List</a>.<a s=247>fold_map</a> (<k>fun</k> (lem, prfs) th -&gt;
     <k>match</k> <a href="#L1333">prfs</a> <k>with</k>
       prf :: prfs -&gt;
-        <k>let</k> bot = <a s=409>bot_of_proof</a> <a href="#L1332">data</a> <a href="#L1333">lem</a> <a href="#L1333">th</a> <a href="#L1335">prf</a> <k>in</k>
+        <k>let</k> bot = <a s=410>bot_of_proof</a> <a href="#L1332">data</a> <a href="#L1333">lem</a> <a href="#L1333">th</a> <a href="#L1335">prf</a> <k>in</k>
         ((<a s=20>concl</a> <a href="#L1333">th</a>, <a href="#L1336">bot</a>) :: <a href="#L1333">lem</a>, <a href="#L1335">prfs</a>), <a href="#L1336">bot</a>
     | [] -&gt; failwith <g>"eat_proofs"</g>
   )
 
-<k>and</k> <d s=410>bot_of_clause_ext</d> data ((i, v), (matL, matR), lmext) acc th =
+<k>and</k> <d s=411>bot_of_clause_ext</d> data ((i, v), (matL, matR), lmext) acc th =
   <k>let</k> i' = <a s=74>List</a>.assoc <a href="#L1341">i</a> data.mapping <k>in</k>
   <k>assert</k> (<a href="#L1342">i'</a> = <a s=74>List</a>.length <a href="#L1341">matL</a>);
   <k>assert</k> (<a s=74>List</a>.length (<a s=42>CONJUNCTS</a> <a href="#L1341">th</a>) = 1 + <a s=74>List</a>.length (<a href="#L1341">matL</a> @ <a href="#L1341">matR</a>));
-  <a s=411>bot_of_litmat_ext</a> <a href="#L1341">data</a> <a href="#L1341">acc</a>
-    (<a s=398>nth_conj</a> <a href="#L1342">i'</a> <a href="#L1341">th</a> <a s=109>|&gt;</a> <a s=401>spec_vars</a> data.hv data.sub v) <a href="#L1341">lmext</a>
-<k>and</k> <d s=411>bot_of_litmat_ext</d> data acc thi = <k>function</k>
+  <a s=412>bot_of_litmat_ext</a> <a href="#L1341">data</a> <a href="#L1341">acc</a>
+    (<a s=399>nth_conj</a> <a href="#L1342">i'</a> <a href="#L1341">th</a> <a s=109>|&gt;</a> <a s=402>spec_vars</a> data.hv data.sub v) <a href="#L1341">lmext</a>
+<k>and</k> <d s=412>bot_of_litmat_ext</d> data acc thi = <k>function</k>
     Litext ((claL, claR), claC) -&gt;
       <k>let</k> j = <a s=74>List</a>.length <a href="#L1348">claL</a> <k>in</k>
-      <k>let</k> thj, (thL, thR) = <a s=396>nth_disj</a> <a href="#L1349">j</a> <a href="#L1347">thi</a> <k>in</k>
-      <k>let</k> acc1, botsL = <a s=408>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1347">acc</a>  thL <k>in</k>
-      <k>let</k> acc2, botsR = <a s=408>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1351">acc1</a> thR <k>in</k>
+      <k>let</k> thj, (thL, thR) = <a s=397>nth_disj</a> <a href="#L1349">j</a> <a href="#L1347">thi</a> <k>in</k>
+      <k>let</k> acc1, botsL = <a s=409>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1347">acc</a>  thL <k>in</k>
+      <k>let</k> acc2, botsR = <a s=409>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1351">acc1</a> thR <k>in</k>
       <k>if</k> !<a s=238>copverb</a> <k>then</k>
-        Format.printf <g>"bot_of_litmat_ext: thi = %s\n%!"</g> (<a s=412>string_of_thm</a> <a href="#L1347">thi</a>);
-      <k>assert</k> (<k>let</k> tmj = <a s=20>concl</a> <a href="#L1350">thj</a> <k>in</k> not (<a s=413>is_conj</a> <a href="#L1355">tmj</a> || <a s=414>is_disj</a> <a href="#L1355">tmj</a>));
-      <k>let</k> botj = <a s=391>CONTRADICTION</a> <a href="#L1350">thj</a> (<a s=20>concl</a> <a href="#L1350">thj</a> <a s=109>|&gt;</a> <a s=395>flip_neg</a> <a s=109>|&gt;</a> ASSUME) <k>in</k>
+        Format.printf <g>"bot_of_litmat_ext: thi = %s\n%!"</g> (<a s=413>string_of_thm</a> <a href="#L1347">thi</a>);
+      <k>assert</k> (<k>let</k> tmj = <a s=20>concl</a> <a href="#L1350">thj</a> <k>in</k> not (<a s=414>is_conj</a> <a href="#L1355">tmj</a> || <a s=415>is_disj</a> <a href="#L1355">tmj</a>));
+      <k>let</k> botj = <a s=391>CONTRADICTION</a> <a href="#L1350">thj</a> (<a s=20>concl</a> <a href="#L1350">thj</a> <a s=109>|&gt;</a> <a s=396>flip_neg</a> <a s=109>|&gt;</a> ASSUME) <k>in</k>
       <a href="#L1352">acc2</a>, <a s=386>DISJ_CASES_LIST</a> <a href="#L1347">thi</a> (botsL @ <a href="#L1356">botj</a> :: botsR)
   | Matext (j, (claL, claR), clext) -&gt;
       <k>let</k> j' = <a s=74>List</a>.assoc <a href="#L1358">j</a> data.mapping <k>in</k>
       <k>assert</k> (<a href="#L1359">j'</a> = <a s=74>List</a>.length <a href="#L1358">claL</a>);
-      <k>let</k> thj, (thL, thR) = <a s=396>nth_disj</a> <a href="#L1359">j'</a> <a href="#L1347">thi</a> <k>in</k>
-      <k>let</k> acc1, botj  = <a s=410>bot_of_clause_ext</a> <a href="#L1347">data</a> <a href="#L1358">clext</a> <a href="#L1347">acc</a> <a href="#L1361">thj</a> <k>in</k>
-      <k>let</k> acc2, botsL = <a s=408>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1362">acc1</a> thL <k>in</k>
-      <k>let</k> acc3, botsR = <a s=408>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1363">acc2</a> thR <k>in</k>
+      <k>let</k> thj, (thL, thR) = <a s=397>nth_disj</a> <a href="#L1359">j'</a> <a href="#L1347">thi</a> <k>in</k>
+      <k>let</k> acc1, botj  = <a s=411>bot_of_clause_ext</a> <a href="#L1347">data</a> <a href="#L1358">clext</a> <a href="#L1347">acc</a> <a href="#L1361">thj</a> <k>in</k>
+      <k>let</k> acc2, botsL = <a s=409>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1362">acc1</a> thL <k>in</k>
+      <k>let</k> acc3, botsR = <a s=409>eat_proofs</a> <a href="#L1347">data</a> <a href="#L1363">acc2</a> thR <k>in</k>
       <a href="#L1364">acc3</a>, <a s=386>DISJ_CASES_LIST</a> <a href="#L1347">thi</a> (botsL @ <a href="#L1356">botj</a> :: botsR)
 
-<k>and</k> <d s=409>bot_of_proof</d> data lem th = <k>function</k>
+<k>and</k> <d s=410>bot_of_proof</d> data lem th = <k>function</k>
     Mat (j, mat), Decomposition (cla, ((i, k), v), prfs) -&gt;
       <k>let</k> i' = <a s=74>List</a>.assoc <a href="#L1368">i</a> data.mapping <k>in</k>
       <k>assert</k> (<a href="#L1369">i'</a> &lt; <a s=74>List</a>.length <a href="#L1368">mat</a>);
       <k>assert</k> (snd (<a s=74>List</a>.nth <a href="#L1368">mat</a> <a href="#L1369">i'</a>) = <a href="#L1368">cla</a>);
       <k>if</k> !<a s=238>copverb</a> <k>then</k>
         Format.printf <g>"Decomposition %d: %s\n%!"</g> <a href="#L1369">i'</a> (<a s=392>string_of_term</a> (<a s=20>concl</a> <a href="#L1367">th</a>));
-      <k>let</k> thi = <a s=398>nth_conj</a> <a href="#L1369">i'</a> <a href="#L1367">th</a> <a s=109>|&gt;</a> <a s=401>spec_vars</a> data.hv data.sub v <k>in</k>
+      <k>let</k> thi = <a s=399>nth_conj</a> <a href="#L1369">i'</a> <a href="#L1367">th</a> <a s=109>|&gt;</a> <a s=402>spec_vars</a> data.hv data.sub v <k>in</k>
       <k>let</k> djs = <a s=387>disjuncts</a> (<a s=20>concl</a> <a href="#L1374">thi</a>) <k>in</k>
       <k>assert</k> (<a s=74>List</a>.length <a href="#L1375">djs</a> = <a s=74>List</a>.length prfs);
       <a s=74>List</a>.map <a s=196>ASSUME</a> <a href="#L1375">djs</a> <a s=109>|&gt;</a> eat_proofs data (lem, prfs)
@@ -1666,14 +1666,14 @@ let rec matrix_of_form fv = function
         Format.printf <g>"bot_of_proof: lit = %s\n%!"</g> (<a s=392>string_of_term</a> <a href="#L1380">liti</a>);
       <k>assert</k> (<a href="#L1380">liti</a> = <a s=20>concl</a> <a href="#L1367">th</a>);
       <k>begin</k> <k>match</k> <a href="#L1379">prf</a> <k>with</k>
-        Reduction -&gt; <a s=395>flip_neg</a> <a href="#L1380">liti</a> <a s=109>|&gt;</a> ASSUME <a s=109>|&gt;</a> CONTRADICTION th
+        Reduction -&gt; <a s=396>flip_neg</a> <a href="#L1380">liti</a> <a s=109>|&gt;</a> ASSUME <a s=109>|&gt;</a> CONTRADICTION th
       | Lemma -&gt; <k>assert</k> (<a s=74>List</a>.mem_assoc <a href="#L1380">liti</a> <a href="#L1377">lem</a>); <a s=74>List</a>.assoc <a href="#L1380">liti</a> <a href="#L1377">lem</a>
       | Extension (_, (prefix, postfix), prfs) -&gt;
-          <k>let</k> prefix_th = <a s=407>prefix_problem</a> <a href="#L1377">data</a> <a href="#L1388">prefix</a> <k>in</k>
+          <k>let</k> prefix_th = <a s=408>prefix_problem</a> <a href="#L1377">data</a> <a href="#L1388">prefix</a> <k>in</k>
           <k>if</k> !<a s=238>copverb</a> <k>then</k>
-            Format.printf <g>"prefix_th = %s\n%!"</g> (<a s=412>string_of_thm</a> <a href="#L1389">prefix_th</a>);
+            Format.printf <g>"prefix_th = %s\n%!"</g> (<a s=413>string_of_thm</a> <a href="#L1389">prefix_th</a>);
           <k>let</k> (_, prfs'), bot =
-            <a s=410>bot_of_clause_ext</a> <a href="#L1377">data</a> <a href="#L1388">postfix</a> (<a href="#L1377">lem</a>, <a href="#L1388">prfs</a>) <a href="#L1389">prefix_th</a> <k>in</k>
+            <a s=411>bot_of_clause_ext</a> <a href="#L1377">data</a> <a href="#L1388">postfix</a> (<a href="#L1377">lem</a>, <a href="#L1388">prfs</a>) <a href="#L1389">prefix_th</a> <k>in</k>
           <k>assert</k> (<a href="#L1392">prfs'</a> = []);
           <k>assert</k> (<a s=74>List</a>.mem (<a s=20>concl</a> <a href="#L1367">th</a>) (<a s=201>hyp</a> <a href="#L1392">bot</a>));
           <a s=388>MP</a> (<a s=46>DISCH</a> (<a s=20>concl</a> <a href="#L1367">th</a>) <a href="#L1392">bot</a>) <a href="#L1367">th</a>
@@ -1687,13 +1687,13 @@ let rec matrix_of_form fv = function
 <c>(* nanocop.ml                                                                *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>module</k> <d s=415>Nanocop</d> = <k>struct</k>
+<k>module</k> <d s=416>Nanocop</d> = <k>struct</k>
 
 <k>open</k> <a s=158>Cop</a>
 <k>open</k> <a s=277>Ncmatrix</a>
 <k>open</k> <a s=70>Utils</a>
 
-<k>let</k> <d s=416>start</d> mat opt lim =
+<k>let</k> <d s=417>start</d> mat opt lim =
   <k>if</k> !<a s=238>copverb</a> <k>then</k> Format.printf <g>"Start %d\n%!"</g> (<a href="#L1413">lim</a>+1);
   <k>let</k> mati = <a s=311>copy_matrix</a> 0 <a href="#L1413">mat</a> <k>in</k>
   <k>let</k> sub0 = Subst.empty 1000000 <k>in</k>
@@ -1707,63 +1707,63 @@ let rec matrix_of_form fv = function
     )
   <a s=109>|&gt;</a> <a s=47>Strom</a>.<a s=65>next_opt</a> <a s=239>&gt;&gt;=</a> (<k>fun</k> (sub, prf) -&gt; Some (fst sub, (Mat ((-1, 0), mati), prf)))
 
-<k>let</k> <d s=417>fol_of_thm</d> th =
-  <k>let</k> lconsts = <a s=418>freesl</a> (<a s=201>hyp</a> <a href="#L1427">th</a>) <k>in</k>
+<k>let</k> <d s=418>fol_of_thm</d> th =
+  <k>let</k> lconsts = <a s=419>freesl</a> (<a s=201>hyp</a> <a href="#L1427">th</a>) <k>in</k>
   <k>let</k> tm = <a s=20>concl</a> <a href="#L1427">th</a> <k>in</k>
   <k>assert</k> (<a s=74>List</a>.for_all (<k>fun</k> x -&gt; <a s=74>List</a>.mem <a href="#L1430">x</a> <a href="#L1428">lconsts</a>) (<a s=218>frees</a> <a href="#L1429">tm</a>));
-  <a s=107>Mapping</a>.<a s=419>fol_of_form</a> [] <a href="#L1428">lconsts</a> <a href="#L1429">tm</a>
+  <a s=107>Mapping</a>.<a s=420>fol_of_form</a> [] <a href="#L1428">lconsts</a> <a href="#L1429">tm</a>
 
 
 
-<k>let</k> <d s=420>NANOCOP_DEEPEN</d> opt ths =
+<k>let</k> <d s=421>NANOCOP_DEEPEN</d> opt ths =
   <k>if</k> !<a s=238>copverb</a> <k>then</k> <k>begin</k>
     Format.printf <g>"NANOCOP_DEEPEN with ths:\n%!"</g>;
-    <a s=74>List</a>.iter (Format.printf <g>"  th: %s\n%!"</g> <a s=37>o</a> <a s=412>string_of_thm</a>) <a href="#L1435">ths</a>
+    <a s=74>List</a>.iter (Format.printf <g>"  th: %s\n%!"</g> <a s=37>o</a> <a s=413>string_of_thm</a>) <a href="#L1435">ths</a>
   <k>end</k>;
   <a s=107>Mapping</a>.<a s=257>reset_vars</a>(); <a s=107>Mapping</a>.<a s=258>reset_consts</a>();
   <k>let</k> gen_eq = <a s=41>map</a> <a s=214>GEN_ALL</a> <a s=37>o</a> <a s=163>Equality</a>.<a s=208>create_eq_axs</a> opt.add_eq_symmetry <a s=37>o</a> <a s=41>map</a> <a s=20>concl</a> <k>in</k>
   <k>let</k> ths' =
     <k>if</k> <a s=74>List</a>.exists (<k>fun</k> th -&gt; <a s=20>concl</a> <a href="#L1443">th</a> = <a s=1>Hashek</a>.<a s=7>hashek_tm</a>) <a href="#L1435">ths</a>
     <k>then</k> <a href="#L1435">ths</a> <k>else</k> <a s=1>Hashek</a>.<a s=8>hashek_thm</a> :: <a href="#L1435">ths</a> <k>in</k>
-  <k>let</k> ths' = <a s=421>setify</a> (<a href="#L1442">ths'</a> @ <a href="#L1441">gen_eq</a> <a href="#L1442">ths'</a>) <k>in</k>
+  <k>let</k> ths' = <a s=422>setify</a> (<a href="#L1442">ths'</a> @ <a href="#L1441">gen_eq</a> <a href="#L1442">ths'</a>) <k>in</k>
   <k>let</k> th = <a s=32>end_itlist</a> <a s=33>CONJ</a> <a href="#L1445">ths'</a> <k>in</k>
-  <k>let</k> fol = <a s=417>fol_of_thm</a> <a href="#L1446">th</a> <k>in</k>
+  <k>let</k> fol = <a s=418>fol_of_thm</a> <a href="#L1446">th</a> <k>in</k>
   <k>let</k> mat = <a s=277>Ncmatrix</a>.<m c=6>index_matrix</m> (<a s=277>Ncmatrix</a>.<a s=289>matrix_of_form</a> <a href="#L1447">fol</a>) <k>in</k>
   <k>if</k> !<a s=238>copverb</a> <k>then</k> (
     Format.printf <g>"Matrix:\n%!"</g>;
     <a s=328>Ncprint</a>.<a s=344>print_matrix_i</a> <a href="#L1448">mat</a>);
   <a s=367>Ncdatabase</a>.<a s=370>matrix2db</a> <a href="#L1448">mat</a>;
   <k>if</k> !<a s=238>copverb</a> <k>then</k> Format.printf <g>"Matrix loaded.\n%!"</g>;
-  <k>let</k> (sub, prfs) = <a s=158>Cop</a>.<a s=162>strategy</a> <a href="#L1435">opt</a> (<a s=416>start</a> <a href="#L1448">mat</a>) <k>in</k>
+  <k>let</k> (sub, prfs) = <a s=158>Cop</a>.<a s=162>strategy</a> <a href="#L1435">opt</a> (<a s=417>start</a> <a href="#L1448">mat</a>) <k>in</k>
   <k>if</k> !<a s=238>copverb</a> <k>then</k> <k>begin</k>
     Format.printf <g>"Theorem\n%!"</g>;
     <a s=345>Ncproof</a>.<a s=351>print_proof_def</a> <a href="#L1454">sub</a> <a href="#L1454">prfs</a>
   <k>end</k>;
-  <k>let</k> data = <a s=385>Ncrecon</a>.<a s=406>mk_recon_data</a> (<a href="#L1446">th</a>, <a href="#L1448">mat</a>, <a href="#L1454">sub</a>) <k>in</k>
-  <k>let</k> bot  = <a s=385>Ncrecon</a>.<a s=409>bot_of_proof</a> <a href="#L1459">data</a> [] <a href="#L1446">th</a> <a href="#L1454">prfs</a> <k>in</k>
-  <k>if</k> !<a s=238>copverb</a> <k>then</k> (Format.printf <g>"Reconstruction:\n%!"</g>; <a s=422>print_thm</a> <a href="#L1460">bot</a>);
-  <k>assert</k> (<a s=423>set_eq</a> (<a s=201>hyp</a> <a href="#L1460">bot</a>) (<a s=201>hyp</a> <a href="#L1446">th</a>));
+  <k>let</k> data = <a s=385>Ncrecon</a>.<a s=407>mk_recon_data</a> (<a href="#L1446">th</a>, <a href="#L1448">mat</a>, <a href="#L1454">sub</a>) <k>in</k>
+  <k>let</k> bot  = <a s=385>Ncrecon</a>.<a s=410>bot_of_proof</a> <a href="#L1459">data</a> [] <a href="#L1446">th</a> <a href="#L1454">prfs</a> <k>in</k>
+  <k>if</k> !<a s=238>copverb</a> <k>then</k> (Format.printf <g>"Reconstruction:\n%!"</g>; <a s=423>print_thm</a> <a href="#L1460">bot</a>);
+  <k>assert</k> (<a s=424>set_eq</a> (<a s=201>hyp</a> <a href="#L1460">bot</a>) (<a s=201>hyp</a> <a href="#L1446">th</a>));
   <k>assert</k> (<a s=20>concl</a> <a href="#L1460">bot</a> = <t>`<a s=16>F</a>`</t>);
   <a href="#L1460">bot</a>
 
 
 <c>(* Debugging tactic. *)</c>
-<k>let</k> <d s=424>PRINT_TAC</d> g = <k>if</k> !<a s=238>copverb</a> <k>then</k> <a s=425>print_goal</a> <a href="#L1468">g</a>; <a s=24>ALL_TAC</a> <a href="#L1468">g</a>
-<k>let</k> <d s=426>PRINT_ID_TAC</d> s g = <k>if</k> !<a s=238>copverb</a> <k>then</k> print_endline <a href="#L1469">s</a>; <a s=424>PRINT_TAC</a> <a href="#L1469">g</a>
+<k>let</k> <d s=425>PRINT_TAC</d> g = <k>if</k> !<a s=238>copverb</a> <k>then</k> <a s=426>print_goal</a> <a href="#L1468">g</a>; <a s=24>ALL_TAC</a> <a href="#L1468">g</a>
+<k>let</k> <d s=427>PRINT_ID_TAC</d> s g = <k>if</k> !<a s=238>copverb</a> <k>then</k> print_endline <a href="#L1469">s</a>; <a s=425>PRINT_TAC</a> <a href="#L1469">g</a>
 
-<k>let</k> <d s=427>PREPARE_NANOCOP_TAC</d> ths =
+<k>let</k> <d s=428>PREPARE_NANOCOP_TAC</d> ths =
     <a s=210>Prepare</a>.<a s=211>PREPARE_COP_TAC</a> <a href="#L1471">ths</a> <a s=21>THEN</a>
-    <a s=45>RULE_ASSUM_TAC</a>(<a s=200>CONV_RULE</a>(<a s=428>DEPTH_CONV</a>(<a s=429>CHANGED_CONV</a>(<a s=266>ASSOC_CONV</a> <a s=267>DISJ_ASSOC</a>)))) <a s=21>THEN</a>
-    <a s=45>RULE_ASSUM_TAC</a>(<a s=200>CONV_RULE</a>(<a s=428>DEPTH_CONV</a>(<a s=429>CHANGED_CONV</a>(<a s=266>ASSOC_CONV</a> <a s=430>CONJ_ASSOC</a>)))) <a s=21>THEN</a>
+    <a s=45>RULE_ASSUM_TAC</a>(<a s=200>CONV_RULE</a>(<a s=429>DEPTH_CONV</a>(<a s=430>CHANGED_CONV</a>(<a s=266>ASSOC_CONV</a> <a s=267>DISJ_ASSOC</a>)))) <a s=21>THEN</a>
+    <a s=45>RULE_ASSUM_TAC</a>(<a s=200>CONV_RULE</a>(<a s=429>DEPTH_CONV</a>(<a s=430>CHANGED_CONV</a>(<a s=266>ASSOC_CONV</a> <a s=431>CONJ_ASSOC</a>)))) <a s=21>THEN</a>
     <a s=226>REPEAT</a> (<a s=231>FIRST_X_ASSUM</a> <a s=268>SUBST_VAR_TAC</a>)
 
-<k>let</k> <d s=431>PURE_NANOCOP</d> opt gl =
-  (<a s=270>FIRST_ASSUM</a> <a s=271>CONTR_TAC</a> <a s=215>ORELSE</a> <a s=35>W</a>(<a s=272>ACCEPT_TAC</a> <a s=37>o</a> <a s=420>NANOCOP_DEEPEN</a> <a href="#L1477">opt</a> <a s=37>o</a> <a s=41>map</a> snd <a s=37>o</a> fst)) <a href="#L1477">gl</a>
+<k>let</k> <d s=432>PURE_NANOCOP</d> opt gl =
+  (<a s=270>FIRST_ASSUM</a> <a s=271>CONTR_TAC</a> <a s=215>ORELSE</a> <a s=35>W</a>(<a s=272>ACCEPT_TAC</a> <a s=37>o</a> <a s=421>NANOCOP_DEEPEN</a> <a href="#L1477">opt</a> <a s=37>o</a> <a s=41>map</a> snd <a s=37>o</a> fst)) <a href="#L1477">gl</a>
 
-<k>let</k> <d s=432>GEN_NANOCOP_TAC</d> opt ths = <a s=427>PREPARE_NANOCOP_TAC</a> <a href="#L1480">ths</a> <a s=21>THEN</a> <a s=431>PURE_NANOCOP</a> <a href="#L1480">opt</a>
+<k>let</k> <d s=433>GEN_NANOCOP_TAC</d> opt ths = <a s=428>PREPARE_NANOCOP_TAC</a> <a href="#L1480">ths</a> <a s=21>THEN</a> <a s=432>PURE_NANOCOP</a> <a href="#L1480">opt</a>
 
-<k>let</k> <d s=433>NANOCOP_TAC</d> ths = <a s=432>GEN_NANOCOP_TAC</a> <a s=158>Cop</a>.<a s=159>search_opts</a> <a href="#L1482">ths</a>
-<k>let</k> <d s=434>NANOCOP</d> ths tm = <a s=9>prove</a>(<a href="#L1483">tm</a>, <m c=8>NANOCOP_TAC</m> <a href="#L1483">ths</a>)
+<k>let</k> <d s=434>NANOCOP_TAC</d> ths = <a s=433>GEN_NANOCOP_TAC</a> <a s=158>Cop</a>.<a s=159>search_opts</a> <a href="#L1482">ths</a>
+<k>let</k> <d s=435>NANOCOP</d> ths tm = <a s=9>prove</a>(<a href="#L1483">tm</a>, <m c=8>NANOCOP_TAC</m> <a href="#L1483">ths</a>)
 
 <k>end</k>
 
@@ -1773,15 +1773,15 @@ let rec matrix_of_form fv = function
 
 <k>let</k> <d s=276>LEANCOP_TAC</d> = <a s=252>Leancop</a>.<a s=274>LEANCOP_TAC</a>;;
 
-<k>let</k> <d s=436>LEANCOP</d> = <a s=252>Leancop</a>.<a s=275>LEANCOP</a>;;
+<k>let</k> <d s=437>LEANCOP</d> = <a s=252>Leancop</a>.<a s=275>LEANCOP</a>;;
 
-<k>let</k> <d s=435>NANOCOP_TAC</d> = <a s=415>Nanocop</a>.<a s=433>NANOCOP_TAC</a>;;
+<k>let</k> <d s=436>NANOCOP_TAC</d> = <a s=416>Nanocop</a>.<a s=434>NANOCOP_TAC</a>;;
 
-<k>let</k> <d s=437>NANOCOP</d> = <a s=415>Nanocop</a>.<a s=434>NANOCOP</a>;;
+<k>let</k> <d s=438>NANOCOP</d> = <a s=416>Nanocop</a>.<a s=435>NANOCOP</a>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[518,""],[474,"drule.ml.html"],[503,"pair.ml.html"],[465,"bool.ml.html"],[517,"tactics.ml.html"],[514,"simp.ml.html"],[477,"fusion.ml.html"],[463,"basics.ml.html"],[471,"class.ml.html"],[493,"lib.ml.html"],[504,"parser.ml.html"],[476,"firstorder.ml.html"],[506,"printer.ml.html"],[498,"meson.ml.html"],[475,"equal.ml.html"],[469,"canon.ml.html"],[519,"theorems.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,14,0],[1,16,23],[2,575,19],[3,150,27],[1,16,263],[4,77,67],[1,17,24],[1,18,25],[5,907,115],[6,732,73],[1,19,26],[4,98,68],[4,159,69],[1,21,27],[4,429,74],[4,426,73],[1,23,28],[5,285,40],[5,458,60],[7,492,52],[5,134,8],[8,327,40],[8,328,41],[5,177,14],[6,666,55],[9,171,19],[9,371,52],[4,244,70],[5,267,36],[5,249,32],[4,79,6],[10,128,25],[4,103,12],[10,210,37],[10,26,6],[5,192,19],[10,28,7],[5,582,73],[5,639,79],[5,186,17],[10,48,12],[4,152,16],[9,221,26],[1,43,29],[5,276,39],[4,181,20],[1,51,1],[11,76,12],[1,57,30],[1,59,31],[1,63,32],[1,68,33],[1,74,34],[1,76,35],[1,80,36],[5,982,124],[1,82,37],[1,86,38],[1,90,39],[1,94,40],[10,215,38],[1,98,41],[1,103,42],[1,109,43],[1,115,44],[1,117,45],[1,121,46],[1,131,47],[1,141,2],[12,19,0],[1,145,48],[1,147,49],[1,149,50],[12,38,2],[1,152,51],[1,154,52],[1,157,53],[1,159,54],[1,163,55],[12,25,7],[1,164,56],[1,173,3],[1,175,57],[1,180,58],[1,182,59],[1,186,60],[1,189,61],[1,192,62],[1,195,63],[1,198,64],[1,200,65],[1,203,66],[1,207,67],[13,288,58],[14,63,0],[14,173,24],[1,213,68],[1,218,69],[13,734,69],[1,219,70],[1,220,71],[1,228,4],[1,232,72],[1,234,73],[1,238,74],[1,240,75],[12,136,3],[12,247,41],[10,32,9],[0,51,6],[5,988,125],[1,245,76],[1,257,77],[1,261,78],[1,279,5],[1,286,79],[1,290,80],[1,293,81],[1,299,82],[1,301,83],[1,305,84],[1,314,85],[1,316,86],[1,320,87],[1,325,88],[1,327,89],[1,330,90],[1,333,91],[1,335,92],[1,338,93],[1,340,94],[1,342,95],[1,347,6],[1,354,96],[1,361,97],[1,365,98],[1,369,99],[1,376,100],[1,378,101],[1,381,102],[1,386,103],[1,396,104],[1,400,105],[1,404,106],[1,410,107],[1,413,108],[1,419,109],[1,422,110],[1,426,111],[1,429,112],[1,432,113],[1,436,114],[1,441,7],[1,445,115],[1,447,116],[1,449,117],[1,452,118],[1,463,8],[1,477,119],[1,487,120],[1,488,121],[1,492,122],[1,506,9],[1,510,123],[4,373,72],[9,165,18],[6,675,59],[5,350,46],[6,22,0],[2,501,17],[7,405,40],[10,38,10],[8,196,21],[7,234,19],[7,559,60],[8,106,12],[10,118,23],[10,279,49],[8,331,43],[8,335,46],[8,324,38],[5,936,120],[8,339,49],[8,346,52],[7,423,43],[7,195,13],[10,150,28],[7,154,7],[10,43,11],[10,10,0],[10,253,45],[8,473,70],[10,123,24],[10,24,5],[10,16,1],[7,541,57],[7,657,72],[10,312,58],[7,498,53],[15,344,40],[7,490,51],[10,222,39],[7,247,21],[7,282,29],[10,282,50],[10,808,114],[7,680,74],[1,574,124],[14,701,60],[1,584,10],[1,586,125],[5,244,31],[14,851,62],[4,316,39],[5,167,11],[16,502,15],[5,466,61],[7,295,32],[16,16,0],[15,101,14],[15,217,34],[15,46,4],[16,555,16],[16,606,18],[14,919,66],[5,183,16],[5,518,65],[5,432,57],[16,348,6],[16,358,8],[5,698,91],[5,528,66],[16,664,19],[1,615,11],[1,629,12],[1,638,126],[1,640,127],[12,13,4],[12,27,8],[1,681,128],[1,698,13],[1,703,129],[4,431,56],[1,705,130],[12,236,40],[10,235,41],[12,113,25],[14,615,57],[2,447,15],[10,20,3],[14,649,58],[1,734,14],[1,738,131],[12,192,36],[1,750,132],[14,615,56],[12,138,28],[12,174,31],[12,164,30],[7,545,58],[1,761,133],[16,375,9],[16,434,12],[14,937,68],[14,911,64],[16,476,14],[17,75,11],[5,416,56],[1,769,134],[5,273,38],[5,567,71],[5,337,45],[1,772,135],[1,773,136],[1,774,137],[1,1491,259],[1,782,15],[1,797,139],[1,793,138],[1,798,140],[1,800,141],[1,801,142],[12,115,26],[1,803,143],[1,807,144],[1,810,145],[1,813,146],[1,817,147],[1,821,148],[1,823,150],[1,822,149],[1,840,151],[1,841,152],[1,843,154],[1,842,153],[1,844,155],[1,846,156],[1,847,157],[1,849,158],[1,852,159],[1,853,160],[1,859,164],[1,854,161],[1,855,162],[1,856,163],[1,861,165],[1,862,166],[1,863,167],[1,864,168],[12,23,6],[1,866,169],[1,867,170],[1,870,171],[1,874,172],[1,875,173],[1,876,174],[1,878,175],[1,879,176],[1,880,177],[1,882,178],[1,884,179],[1,885,180],[1,886,181],[1,887,182],[1,889,183],[1,890,184],[1,891,185],[1,899,16],[1,905,186],[1,908,187],[1,913,188],[1,915,189],[1,921,190],[1,924,191],[1,928,192],[1,929,193],[1,930,194],[1,931,195],[1,932,196],[1,934,197],[1,936,198],[1,937,199],[1,938,200],[1,939,201],[1,947,17],[1,959,202],[1,964,203],[1,973,204],[1,976,205],[1,978,206],[1,981,207],[1,991,18],[1,1005,208],[1,1007,209],[12,30,1],[12,33,9],[1,1012,210],[1,1018,211],[1,1026,212],[1,1032,213],[1,1035,214],[1,1038,215],[12,45,11],[12,84,17],[1,1044,216],[1,1051,217],[1,1060,19],[1,1069,218],[1,1071,219],[1,1080,220],[1,1085,221],[1,1093,20],[1,1103,222],[1,1107,223],[1,1117,224],[1,1125,225],[1,1126,226],[1,1130,227],[1,1132,228],[1,1157,229],[1,1164,230],[1,1204,231],[1,1212,232],[1,1213,233],[1,1234,21],[1,1245,234],[8,340,50],[4,163,19],[4,402,52],[4,196,22],[1,1263,235],[13,749,71],[8,342,51],[4,436,57],[1,1274,236],[1,1277,237],[12,54,12],[1,1281,238],[1,1286,239],[12,221,38],[1,1291,240],[8,332,44],[4,249,31],[1,1308,241],[1,1313,242],[1,1317,243],[1,1324,244],[1,1332,245],[1,1367,248],[1,1341,246],[1,1347,247],[13,750,72],[8,323,37],[8,338,48],[1,1407,22],[1,1413,249],[1,1427,250],[7,302,33],[12,198,37],[1,1435,251],[10,367,64],[13,728,68],[10,292,55],[1,1468,252],[5,841,106],[1,1469,253],[1,1471,254],[15,215,32],[15,121,19],[17,59,8],[1,1477,255],[1,1480,256],[1,1482,257],[1,1483,258],[1,1495,261],[1,1493,260],[1,1497,262]];window.HOLDOC_SETS=[[3,4],[26,27],[60,61],[110,111],[67,236],[274,276],[301,302],[67,380],[433,435]];</script>
+<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[518,""],[474,"drule.ml.html"],[503,"pair.ml.html"],[465,"bool.ml.html"],[517,"tactics.ml.html"],[514,"simp.ml.html"],[477,"fusion.ml.html"],[463,"basics.ml.html"],[471,"class.ml.html"],[493,"lib.ml.html"],[504,"parser.ml.html"],[476,"firstorder.ml.html"],[506,"printer.ml.html"],[498,"meson.ml.html"],[475,"equal.ml.html"],[469,"canon.ml.html"],[519,"theorems.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,14,0],[1,16,23],[2,575,19],[3,150,27],[1,16,263],[4,77,67],[1,17,24],[1,18,25],[5,907,115],[6,732,73],[1,19,26],[4,98,68],[4,159,69],[1,21,27],[4,429,74],[4,426,73],[1,23,28],[5,285,40],[5,458,60],[7,492,52],[5,134,8],[8,327,40],[8,328,41],[5,177,14],[6,666,55],[9,171,19],[9,371,52],[4,244,70],[5,267,36],[5,249,32],[4,79,6],[10,128,25],[4,103,12],[10,210,37],[10,26,6],[5,192,19],[10,28,7],[5,582,73],[5,639,79],[5,186,17],[10,48,12],[4,152,16],[9,221,26],[1,43,29],[5,276,39],[4,181,20],[1,51,1],[11,76,12],[1,57,30],[1,59,31],[1,63,32],[1,68,33],[1,74,34],[1,76,35],[1,80,36],[5,982,124],[1,82,37],[1,86,38],[1,90,39],[1,94,40],[10,215,38],[1,98,41],[1,103,42],[1,109,43],[1,115,44],[1,117,45],[1,121,46],[1,131,47],[1,141,2],[12,19,0],[1,145,48],[1,147,49],[1,149,50],[12,38,2],[1,152,51],[1,154,52],[1,157,53],[1,159,54],[1,163,55],[12,25,7],[1,164,56],[1,173,3],[1,175,57],[1,180,58],[1,182,59],[1,186,60],[1,189,61],[1,192,62],[1,195,63],[1,198,64],[1,200,65],[1,203,66],[1,207,67],[13,288,58],[14,63,0],[14,173,24],[1,213,68],[1,218,69],[13,734,69],[1,219,70],[1,220,71],[1,228,4],[1,232,72],[1,234,73],[1,238,74],[1,240,75],[12,136,3],[12,247,41],[10,32,9],[0,51,6],[5,988,125],[1,245,76],[1,257,77],[1,261,78],[1,279,5],[1,286,79],[1,290,80],[1,293,81],[1,299,82],[1,301,83],[1,305,84],[1,314,85],[1,316,86],[1,320,87],[1,325,88],[1,327,89],[1,330,90],[1,333,91],[1,335,92],[1,338,93],[1,340,94],[1,342,95],[1,347,6],[1,354,96],[1,361,97],[1,365,98],[1,369,99],[1,376,100],[1,378,101],[1,381,102],[1,386,103],[1,396,104],[1,400,105],[1,404,106],[1,410,107],[1,413,108],[1,419,109],[1,422,110],[1,426,111],[1,429,112],[1,432,113],[1,436,114],[1,441,7],[1,445,115],[1,447,116],[1,449,117],[1,452,118],[1,463,8],[1,477,119],[1,487,120],[1,488,121],[1,492,122],[1,506,9],[1,510,123],[4,373,72],[9,165,18],[6,675,59],[5,350,46],[6,22,0],[2,501,17],[7,405,40],[10,38,10],[8,196,21],[7,234,19],[7,559,60],[8,106,12],[10,118,23],[10,279,49],[8,331,43],[8,335,46],[8,324,38],[5,936,120],[8,339,49],[8,346,52],[7,423,43],[7,195,13],[10,150,28],[7,154,7],[10,43,11],[10,10,0],[10,253,45],[8,473,70],[10,123,24],[10,24,5],[10,16,1],[7,541,57],[7,657,72],[10,312,58],[7,498,53],[15,344,40],[7,490,51],[10,222,39],[7,247,21],[7,282,29],[10,282,50],[10,808,114],[7,680,74],[1,574,124],[14,701,60],[1,584,10],[1,586,125],[5,244,31],[14,851,62],[4,316,39],[5,167,11],[16,502,15],[5,466,61],[7,295,32],[16,16,0],[15,101,14],[15,217,34],[15,46,4],[16,555,16],[16,606,18],[14,919,66],[5,183,16],[5,518,65],[5,432,57],[16,348,6],[16,358,8],[5,698,91],[5,528,66],[16,664,19],[1,615,11],[1,629,12],[1,638,126],[1,640,127],[12,13,4],[12,27,8],[1,681,128],[1,698,13],[1,703,129],[4,431,56],[1,705,130],[12,236,40],[10,235,41],[12,113,25],[14,615,57],[2,447,15],[10,20,3],[14,649,58],[1,734,14],[1,738,131],[12,192,36],[1,750,132],[14,615,56],[12,138,28],[12,174,31],[12,164,30],[7,545,58],[1,761,133],[16,375,9],[16,434,12],[14,937,68],[14,911,64],[16,476,14],[17,75,11],[5,416,56],[1,769,134],[5,273,38],[5,567,71],[5,337,45],[1,772,135],[1,773,136],[1,774,137],[1,1491,259],[1,782,15],[1,797,139],[1,793,138],[1,798,140],[1,800,141],[1,801,142],[12,115,26],[1,803,143],[1,807,144],[1,810,145],[1,813,146],[1,817,147],[1,821,148],[1,823,150],[1,822,149],[1,840,151],[1,841,152],[1,843,154],[1,842,153],[1,844,155],[1,846,156],[1,847,157],[1,849,158],[1,852,159],[1,853,160],[1,859,164],[1,854,161],[1,855,162],[1,856,163],[1,861,165],[1,862,166],[1,863,167],[1,864,168],[12,23,6],[1,866,169],[1,867,170],[1,870,171],[1,874,172],[1,875,173],[1,876,174],[1,878,175],[1,879,176],[1,880,177],[1,882,178],[1,884,179],[1,885,180],[1,886,181],[1,887,182],[1,889,183],[1,890,184],[1,891,185],[1,899,16],[1,905,186],[1,908,187],[1,913,188],[1,915,189],[1,921,190],[1,924,191],[1,928,192],[1,929,193],[1,930,194],[1,931,195],[1,932,196],[1,934,197],[1,936,198],[1,937,199],[1,938,200],[1,939,201],[1,947,17],[1,959,202],[1,964,203],[1,973,204],[1,976,205],[1,978,206],[1,981,207],[1,991,18],[1,1005,208],[1,1007,209],[12,30,1],[12,33,9],[1,1012,210],[1,1018,211],[1,1026,212],[1,1032,213],[1,1035,214],[1,1038,215],[12,45,11],[12,84,17],[1,1044,216],[1,1051,217],[1,1060,19],[1,1069,218],[1,1071,219],[1,1080,220],[1,1085,221],[1,1093,20],[1,1103,222],[1,1107,223],[1,1117,224],[1,1125,225],[1,1126,226],[1,1130,227],[1,1132,228],[1,1157,229],[1,1164,230],[1,1204,231],[1,1212,232],[1,1213,233],[1,1234,21],[1,1245,234],[8,340,50],[4,163,19],[4,402,52],[4,196,22],[1,1263,235],[13,749,71],[8,342,51],[4,436,57],[7,114,75],[1,1274,236],[1,1277,237],[12,54,12],[1,1281,238],[1,1286,239],[12,221,38],[1,1291,240],[8,332,44],[4,249,31],[1,1308,241],[1,1313,242],[1,1317,243],[1,1324,244],[1,1332,245],[1,1367,248],[1,1341,246],[1,1347,247],[13,750,72],[8,323,37],[8,338,48],[1,1407,22],[1,1413,249],[1,1427,250],[7,302,33],[12,198,37],[1,1435,251],[10,367,64],[13,728,68],[10,292,55],[1,1468,252],[5,841,106],[1,1469,253],[1,1471,254],[15,215,32],[15,121,19],[17,59,8],[1,1477,255],[1,1480,256],[1,1482,257],[1,1483,258],[1,1495,261],[1,1493,260],[1,1497,262]];window.HOLDOC_SETS=[[3,4],[26,27],[60,61],[110,111],[67,236],[274,276],[301,302],[67,380],[434,436]];</script>
 <script src="../static/app.js"></script>
 </body>
 </html>

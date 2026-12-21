@@ -61,24 +61,24 @@ with decimal low and high such that
 |low - r| &lt;= 10^(-k) and |high - r| &lt;= 10^(-k)
 *)</c>
 <k>let</k> <d s=14>real_rat_approx</d> =
-  <k>let</k> le_op_real = <t>`(<m c=2>&lt;=</m>):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;bool`</t> <k>in</k>
+  <k>let</k> le_op_real = <t>`(<m c=2>&lt;=</m>):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;<a s=18>bool</a>`</t> <k>in</k>
     <k>fun</k> tm precision -&gt;
-      <k>let</k> n = <a s=18>rat_of_term</a> <a href="#L25">tm</a> <k>in</k>
-      <k>let</k> m = <a s=13>num</a> 10 <a s=19>**/</a> (<a s=13>num</a> <a href="#L25">precision</a>) <k>in</k>
-      <k>let</k> n1 = <a href="#L26">n</a> <a s=20>*/</a> <a href="#L27">m</a> <k>in</k>
-      <k>let</k> low, high = <a s=21>floor_num</a> <a href="#L28">n1</a>, <a s=22>ceiling_num</a> <a href="#L28">n1</a> <k>in</k>
+      <k>let</k> n = <a s=19>rat_of_term</a> <a href="#L25">tm</a> <k>in</k>
+      <k>let</k> m = <a s=13>num</a> 10 <a s=20>**/</a> (<a s=13>num</a> <a href="#L25">precision</a>) <k>in</k>
+      <k>let</k> n1 = <a href="#L26">n</a> <a s=21>*/</a> <a href="#L27">m</a> <k>in</k>
+      <k>let</k> low, high = <a s=22>floor_num</a> <a href="#L28">n1</a>, <a s=23>ceiling_num</a> <a href="#L28">n1</a> <k>in</k>
       <k>let</k> l_tm, h_tm =
 	<k>if</k> <a href="#L25">precision</a> = 0 <k>then</k>
-	  <a s=23>term_of_rat</a> <a href="#L29">low</a>, <a s=23>term_of_rat</a> high
+	  <a s=24>term_of_rat</a> <a href="#L29">low</a>, <a s=24>term_of_rat</a> high
 	<k>else</k>
 	  <m c=3>mk_decimal</m> (<a href="#L29">low</a>, <a href="#L27">m</a>), <m c=3>mk_decimal</m> (high, <a href="#L27">m</a>) <k>in</k>
-      <k>let</k> l_th = <a s=25>EQT_ELIM</a> (<a s=26>REAL_RAT_LE_CONV</a> (<a s=27>mk_binop</a> <a href="#L24">le_op_real</a> <a href="#L30">l_tm</a> <a href="#L25">tm</a>)) <k>in</k>
-      <k>let</k> h_th = <a s=25>EQT_ELIM</a> (<a s=26>REAL_RAT_LE_CONV</a> (<a s=27>mk_binop</a> <a href="#L24">le_op_real</a> <a href="#L25">tm</a> h_tm)) <k>in</k>
+      <k>let</k> l_th = <a s=26>EQT_ELIM</a> (<a s=27>REAL_RAT_LE_CONV</a> (<a s=28>mk_binop</a> <a href="#L24">le_op_real</a> <a href="#L30">l_tm</a> <a href="#L25">tm</a>)) <k>in</k>
+      <k>let</k> h_th = <a s=26>EQT_ELIM</a> (<a s=27>REAL_RAT_LE_CONV</a> (<a s=28>mk_binop</a> <a href="#L24">le_op_real</a> <a href="#L25">tm</a> h_tm)) <k>in</k>
 	<a href="#L35">l_th</a>, <a href="#L36">h_th</a>;;
 
 
 <c>(* Splits a sum into two parts: with and without free variables *)</c>
-<k>let</k> <d s=28>split_sum_conv</d> =
+<k>let</k> <d s=29>split_sum_conv</d> =
   <k>let</k> sum_th0 = <m c=4>REAL_ARITH</m> <t>`x = x <m c=5>+</m> <m c=6>&amp;</m>0 <m c=5>+</m> <m c=6>&amp;</m>0`</t> <k>and</k>
       sum_th1 = <m c=4>REAL_ARITH</m> <t>`(x <m c=5>+</m> y) <m c=5>+</m> b <m c=5>+</m> c = y <m c=5>+</m> (x <m c=5>+</m> b) <m c=5>+</m> c:<a s=8>real</a>`</t> <k>and</k>
       sum_th2 = <m c=4>REAL_ARITH</m> <t>`(x <m c=5>+</m> y) <m c=5>+</m> b <m c=5>+</m> c = y <m c=5>+</m> b <m c=5>+</m> (x <m c=5>+</m> c):<a s=8>real</a>`</t> <k>and</k>
@@ -90,159 +90,159 @@ with decimal low and high such that
       c_var_real = <t>`c:<a s=8>real</a>`</t> <k>and</k>
       add_op_real = <t>`(<m c=5>+</m>):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>`</t> <k>in</k>
   <k>let</k> <k>rec</k> split_sum_raw_conv tm =
-    <k>let</k> xy_tm, bc_tm = <a s=39>dest_binop</a> <a href="#L51">add_op_real</a> <a href="#L52">tm</a> <k>in</k>
-    <k>let</k> b_tm, c_tm = <a s=39>dest_binop</a> <a href="#L51">add_op_real</a> bc_tm <k>in</k>
-      <k>if</k> (<a s=40>is_binop</a> <a href="#L51">add_op_real</a> <a href="#L53">xy_tm</a>) <k>then</k>
-        <k>let</k> x_tm, y_tm = <a s=39>dest_binop</a> <a href="#L51">add_op_real</a> <a href="#L53">xy_tm</a> <k>in</k>
-        <k>let</k> inst_th = <a s=41>INST</a>[<a href="#L56">x_tm</a>, <a href="#L47">x_var_real</a>; y_tm, <a href="#L48">y_var_real</a>; <a href="#L54">b_tm</a>, <a href="#L49">b_var_real</a>; c_tm, <a href="#L50">c_var_real</a>] <k>in</k>
-        <k>let</k> th1 = <k>if</k> (<a s=42>frees</a> <a href="#L56">x_tm</a> &lt;&gt; []) <k>then</k> <a href="#L57">inst_th</a> <a href="#L43">sum_th1</a> <k>else</k> <a href="#L57">inst_th</a> <a href="#L44">sum_th2</a> <k>in</k>
-        <k>let</k> th2 = <a href="#L52">split_sum_raw_conv</a> (<a s=43>rand</a>(<a s=44>concl</a> <a href="#L58">th1</a>)) <k>in</k>
-          <a s=45>TRANS</a> <a href="#L58">th1</a> <a href="#L59">th2</a>
+    <k>let</k> xy_tm, bc_tm = <a s=40>dest_binop</a> <a href="#L51">add_op_real</a> <a href="#L52">tm</a> <k>in</k>
+    <k>let</k> b_tm, c_tm = <a s=40>dest_binop</a> <a href="#L51">add_op_real</a> bc_tm <k>in</k>
+      <k>if</k> (<a s=41>is_binop</a> <a href="#L51">add_op_real</a> <a href="#L53">xy_tm</a>) <k>then</k>
+        <k>let</k> x_tm, y_tm = <a s=40>dest_binop</a> <a href="#L51">add_op_real</a> <a href="#L53">xy_tm</a> <k>in</k>
+        <k>let</k> inst_th = <a s=42>INST</a>[<a href="#L56">x_tm</a>, <a href="#L47">x_var_real</a>; y_tm, <a href="#L48">y_var_real</a>; <a href="#L54">b_tm</a>, <a href="#L49">b_var_real</a>; c_tm, <a href="#L50">c_var_real</a>] <k>in</k>
+        <k>let</k> th1 = <k>if</k> (<a s=43>frees</a> <a href="#L56">x_tm</a> &lt;&gt; []) <k>then</k> <a href="#L57">inst_th</a> <a href="#L43">sum_th1</a> <k>else</k> <a href="#L57">inst_th</a> <a href="#L44">sum_th2</a> <k>in</k>
+        <k>let</k> th2 = <a href="#L52">split_sum_raw_conv</a> (<a s=44>rand</a>(<a s=45>concl</a> <a href="#L58">th1</a>)) <k>in</k>
+          <a s=46>TRANS</a> <a href="#L58">th1</a> <a href="#L59">th2</a>
       <k>else</k>
-        <k>let</k> inst_th = <a s=41>INST</a>[<a href="#L53">xy_tm</a>, <a href="#L47">x_var_real</a>; <a href="#L54">b_tm</a>, <a href="#L49">b_var_real</a>; c_tm, <a href="#L50">c_var_real</a>] <k>in</k>
-          <k>if</k> (<a s=42>frees</a> <a href="#L53">xy_tm</a> &lt;&gt; []) <k>then</k> <a href="#L62">inst_th</a> <a href="#L45">sum_th1'</a> <k>else</k> <a href="#L62">inst_th</a> <a href="#L46">sum_th2'</a> <k>in</k>
+        <k>let</k> inst_th = <a s=42>INST</a>[<a href="#L53">xy_tm</a>, <a href="#L47">x_var_real</a>; <a href="#L54">b_tm</a>, <a href="#L49">b_var_real</a>; c_tm, <a href="#L50">c_var_real</a>] <k>in</k>
+          <k>if</k> (<a s=43>frees</a> <a href="#L53">xy_tm</a> &lt;&gt; []) <k>then</k> <a href="#L62">inst_th</a> <a href="#L45">sum_th1'</a> <k>else</k> <a href="#L62">inst_th</a> <a href="#L46">sum_th2'</a> <k>in</k>
 
     <k>fun</k> tm -&gt;
-      <k>let</k> th0 = <a s=41>INST</a>[<a href="#L65">tm</a>, <a href="#L47">x_var_real</a>] <a href="#L42">sum_th0</a> <k>in</k>
-      <k>let</k> th1 = <a href="#L52">split_sum_raw_conv</a> (<a s=43>rand</a>(<a s=44>concl</a> <a href="#L66">th0</a>)) <k>in</k>
-	<a s=45>TRANS</a> <a href="#L66">th0</a> <a href="#L67">th1</a>;;
+      <k>let</k> th0 = <a s=42>INST</a>[<a href="#L65">tm</a>, <a href="#L47">x_var_real</a>] <a href="#L42">sum_th0</a> <k>in</k>
+      <k>let</k> th1 = <a href="#L52">split_sum_raw_conv</a> (<a s=44>rand</a>(<a s=45>concl</a> <a href="#L66">th0</a>)) <k>in</k>
+	<a s=46>TRANS</a> <a href="#L66">th0</a> <a href="#L67">th1</a>;;
 
 
 
-<k>let</k> <d s=46>rearrange_mul_conv</d> =
+<k>let</k> <d s=47>rearrange_mul_conv</d> =
   <k>let</k> mul_op_real = <t>`( <m c=7>*</m> ):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>`</t> <k>in</k>
   <k>let</k> <k>rec</k> dest_mul tm =
-    <k>if</k> (<a s=40>is_binop</a> <a href="#L73">mul_op_real</a> <a href="#L74">tm</a>) <k>then</k>
-      <k>let</k> lhs, rhs = <a s=39>dest_binop</a> <a href="#L73">mul_op_real</a> <a href="#L74">tm</a> <k>in</k>
-      <k>let</k> cs, vars = <a href="#L74">dest_mul</a> <a s=50>rhs</a> <k>in</k>
-        <k>if</k> (<a s=42>frees</a> <a href="#L76">lhs</a> = []) <k>then</k>
+    <k>if</k> (<a s=41>is_binop</a> <a href="#L73">mul_op_real</a> <a href="#L74">tm</a>) <k>then</k>
+      <k>let</k> lhs, rhs = <a s=40>dest_binop</a> <a href="#L73">mul_op_real</a> <a href="#L74">tm</a> <k>in</k>
+      <k>let</k> cs, vars = <a href="#L74">dest_mul</a> <a s=51>rhs</a> <k>in</k>
+        <k>if</k> (<a s=43>frees</a> <a href="#L76">lhs</a> = []) <k>then</k>
           <a href="#L76">lhs</a>::<a href="#L77">cs</a>, vars
         <k>else</k>
           <a href="#L77">cs</a>, <a href="#L76">lhs</a>::vars
     <k>else</k>
-      <k>if</k> (<a s=42>frees</a> <a href="#L74">tm</a> = []) <k>then</k>
+      <k>if</k> (<a s=43>frees</a> <a href="#L74">tm</a> = []) <k>then</k>
         [<a href="#L74">tm</a>], []
       <k>else</k>
         [], [<a href="#L74">tm</a>] <k>in</k>
   <k>let</k> mk_mul list =
     <k>if</k> (<a href="#L87">list</a> = []) <k>then</k> failwith <g>"rearrange_mul: empty list"</g>
-    <k>else</k> <a s=51>itlist</a> (<k>fun</k> l r -&gt; <a s=27>mk_binop</a> <a href="#L73">mul_op_real</a> <a href="#L89">l</a> <a href="#L89">r</a>) (<a s=52>tl</a> <a href="#L87">list</a>) (<a s=53>hd</a> <a href="#L87">list</a>) <k>in</k>
+    <k>else</k> <a s=52>itlist</a> (<k>fun</k> l r -&gt; <a s=28>mk_binop</a> <a href="#L73">mul_op_real</a> <a href="#L89">l</a> <a href="#L89">r</a>) (<a s=53>tl</a> <a href="#L87">list</a>) (<a s=54>hd</a> <a href="#L87">list</a>) <k>in</k>
 
     <k>fun</k> tm -&gt;
       <k>let</k> cs, vars = <a href="#L74">dest_mul</a> <a href="#L91">tm</a> <k>in</k>
       <k>let</k> cs_mul, vars_mul = <a href="#L87">mk_mul</a> <a href="#L92">cs</a>, <a href="#L87">mk_mul</a> vars <k>in</k>
-      <k>let</k> t = <a s=54>mk_eq</a>(<a href="#L91">tm</a>, <a s=27>mk_binop</a> <a href="#L73">mul_op_real</a> <a href="#L93">cs_mul</a> vars_mul) <k>in</k>
-	<a s=25>EQT_ELIM</a> (<a s=55>REWRITE_CONV</a>[<a s=56>REAL_MUL_AC</a>] <a href="#L94">t</a>);;
+      <k>let</k> t = <a s=55>mk_eq</a>(<a href="#L91">tm</a>, <a s=28>mk_binop</a> <a href="#L73">mul_op_real</a> <a href="#L93">cs_mul</a> vars_mul) <k>in</k>
+	<a s=26>EQT_ELIM</a> (<a s=56>REWRITE_CONV</a>[<a s=57>REAL_MUL_AC</a>] <a href="#L94">t</a>);;
 
 
 
 <c>(* Moves everything with free variables on the left and performs basic reductions *)</c>
-<k>let</k> <d s=57>ineq_rewrite_conv</d> = 
+<k>let</k> <d s=58>ineq_rewrite_conv</d> = 
   <k>let</k> le_add_th = <m c=4>REAL_ARITH</m> <t>`x <m c=5>+</m> y <m c=2>&lt;=</m> b <m c=5>+</m> c &lt;=&gt; x <m c=8>-</m> b <m c=2>&lt;=</m> c <m c=8>-</m> y:<a s=8>real</a>`</t> <k>in</k>
-    <a s=55>REWRITE_CONV</a>[<a s=62>real_ge</a>; <a s=63>real_div</a>; <a s=64>DECIMAL</a>] <a s=65>THENC</a>
-      <a s=66>LAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=65>THENC</a> <a s=69>RAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=65>THENC</a>
-      <a s=66>LAND_CONV</a> <a s=28>split_sum_conv</a> <a s=65>THENC</a> <a s=69>RAND_CONV</a> <a s=28>split_sum_conv</a> <a s=65>THENC</a>
-      <a s=70>ONCE_REWRITE_CONV</a>[<a href="#L101">le_add_th</a>] <a s=65>THENC</a>
-      <a s=66>LAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=65>THENC</a> <a s=69>RAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=65>THENC</a>
-      <a s=55>REWRITE_CONV</a>[<a s=71>GSYM</a> <a s=63>real_div</a>] <a s=65>THENC</a>
-      <a s=72>ONCE_DEPTH_CONV</a> <a s=46>rearrange_mul_conv</a>;;
+    <a s=56>REWRITE_CONV</a>[<a s=63>real_ge</a>; <a s=64>real_div</a>; <a s=65>DECIMAL</a>] <a s=66>THENC</a>
+      <a s=67>LAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=66>THENC</a> <a s=70>RAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=66>THENC</a>
+      <a s=67>LAND_CONV</a> <a s=29>split_sum_conv</a> <a s=66>THENC</a> <a s=70>RAND_CONV</a> <a s=29>split_sum_conv</a> <a s=66>THENC</a>
+      <a s=71>ONCE_REWRITE_CONV</a>[<a href="#L101">le_add_th</a>] <a s=66>THENC</a>
+      <a s=67>LAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=66>THENC</a> <a s=70>RAND_CONV</a> <m c=9>REAL_POLY_CONV</m> <a s=66>THENC</a>
+      <a s=56>REWRITE_CONV</a>[<a s=72>GSYM</a> <a s=64>real_div</a>] <a s=66>THENC</a>
+      <a s=73>ONCE_DEPTH_CONV</a> <a s=47>rearrange_mul_conv</a>;;
 
 
 <c>(* Approximation *)</c>
 
-<k>let</k> <d s=73>le_mul1_th</d> = <m c=4>REAL_ARITH</m> <t>`<a s=74>!</a><v>x</v>. <m c=6>&amp;</m>1 <m c=7>*</m> <v>x</v> <m c=2>&lt;=</m> <v>x</v>`</t>;;
-<k>let</k> <d s=75>ge_mul1_th</d> = <m c=4>REAL_ARITH</m> <t>`<a s=74>!</a><v>x</v>. <v>x</v> <m c=2>&lt;=</m> <m c=6>&amp;</m>1 <m c=7>*</m> <v>x</v>`</t>;;
-<k>let</k> <d s=76>INTERVAL_LO</d> = <m c=10>prove</m>(<t>`<a s=80>interval_arith</a> x (a,b) <a s=81>==&gt;</a> a <m c=2>&lt;=</m> x`</t>, <a s=82>SIMP_TAC</a>[<a s=83>interval_arith</a>]);;
-<k>let</k> <d s=84>INTERVAL_HI</d> = <m c=10>prove</m>(<t>`<a s=80>interval_arith</a> x (a,b) <a s=81>==&gt;</a> x <m c=2>&lt;=</m> b`</t>, <a s=82>SIMP_TAC</a>[<a s=83>interval_arith</a>]);;
+<k>let</k> <d s=74>le_mul1_th</d> = <m c=4>REAL_ARITH</m> <t>`<a s=75>!</a><v>x</v>. <m c=6>&amp;</m>1 <m c=7>*</m> <v>x</v> <m c=2>&lt;=</m> <v>x</v>`</t>;;
+<k>let</k> <d s=76>ge_mul1_th</d> = <m c=4>REAL_ARITH</m> <t>`<a s=75>!</a><v>x</v>. <v>x</v> <m c=2>&lt;=</m> <m c=6>&amp;</m>1 <m c=7>*</m> <v>x</v>`</t>;;
+<k>let</k> <d s=77>INTERVAL_LO</d> = <m c=10>prove</m>(<t>`<a s=81>interval_arith</a> x (a,b) <a s=82>==&gt;</a> a <m c=2>&lt;=</m> x`</t>, <a s=83>SIMP_TAC</a>[<a s=84>interval_arith</a>]);;
+<k>let</k> <d s=85>INTERVAL_HI</d> = <m c=10>prove</m>(<t>`<a s=81>interval_arith</a> x (a,b) <a s=82>==&gt;</a> x <m c=2>&lt;=</m> b`</t>, <a s=83>SIMP_TAC</a>[<a s=84>interval_arith</a>]);;
 
-<k>let</k> <d s=85>add_op_real</d> = <t>`(<m c=5>+</m>):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>`</t>;;
+<k>let</k> <d s=86>add_op_real</d> = <t>`(<m c=5>+</m>):<a s=8>real</a>-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>`</t>;;
 
-<k>let</k> <k>rec</k> <d s=86>low_approx</d> tm precision =
+<k>let</k> <k>rec</k> <d s=87>low_approx</d> tm precision =
   <k>let</k> low_approx1 tm precision =
-    <k>if</k> (<a s=40>is_binop</a> <m c=11>mul_op_real</m> <a href="#L121">tm</a> &amp;&amp; <a s=42>frees</a> <a href="#L121">tm</a> &lt;&gt; []) <k>then</k>
-      <k>let</k> c, var = <a s=39>dest_binop</a> <m c=11>mul_op_real</m> <a href="#L121">tm</a> <k>in</k>
-      <k>let</k> interval_th = <a s=89>approx_interval</a> (<a s=90>create_interval</a> <a href="#L123">c</a>) <a href="#L121">precision</a> <k>in</k>
-      <k>let</k> l_th = <a s=91>MATCH_MP</a> <a s=76>INTERVAL_LO</a> <a href="#L124">interval_th</a> <k>in</k>
-      <k>let</k> a, b = <a s=39>dest_binop</a> <m c=12>le_op_real</m> (<a s=44>concl</a> <a href="#L125">l_th</a>) <k>in</k>
-        (<a s=94>PROVE_HYP</a> <a href="#L125">l_th</a> <a s=95>o</a> <a s=96>UNDISCH_ALL</a> <a s=95>o</a> <a s=97>REWRITE_RULE</a>[<a s=71>GSYM</a> <a s=98>IMP_IMP</a>] <a s=95>o</a> <a s=99>SPECL</a>[<a href="#L126">a</a>; <a s=100>b</a>; var]) <a s=101>REAL_LE_RMUL</a>
+    <k>if</k> (<a s=41>is_binop</a> <m c=11>mul_op_real</m> <a href="#L121">tm</a> &amp;&amp; <a s=43>frees</a> <a href="#L121">tm</a> &lt;&gt; []) <k>then</k>
+      <k>let</k> c, var = <a s=40>dest_binop</a> <m c=11>mul_op_real</m> <a href="#L121">tm</a> <k>in</k>
+      <k>let</k> interval_th = <a s=90>approx_interval</a> (<a s=91>create_interval</a> <a href="#L123">c</a>) <a href="#L121">precision</a> <k>in</k>
+      <k>let</k> l_th = <a s=92>MATCH_MP</a> <a s=77>INTERVAL_LO</a> <a href="#L124">interval_th</a> <k>in</k>
+      <k>let</k> a, b = <a s=40>dest_binop</a> <m c=12>le_op_real</m> (<a s=45>concl</a> <a href="#L125">l_th</a>) <k>in</k>
+        (<a s=95>PROVE_HYP</a> <a href="#L125">l_th</a> <a s=96>o</a> <a s=97>UNDISCH_ALL</a> <a s=96>o</a> <a s=98>REWRITE_RULE</a>[<a s=72>GSYM</a> <a s=99>IMP_IMP</a>] <a s=96>o</a> <a s=100>SPECL</a>[<a href="#L126">a</a>; <a s=101>b</a>; var]) <a s=102>REAL_LE_RMUL</a>
     <k>else</k>
-      <k>if</k> (<a s=42>frees</a> <a href="#L121">tm</a> = []) <k>then</k>
-        <a s=91>MATCH_MP</a> <a s=76>INTERVAL_LO</a> (<a s=89>approx_interval</a> (<a s=90>create_interval</a> <a href="#L121">tm</a>) <a href="#L121">precision</a>)
+      <k>if</k> (<a s=43>frees</a> <a href="#L121">tm</a> = []) <k>then</k>
+        <a s=92>MATCH_MP</a> <a s=77>INTERVAL_LO</a> (<a s=90>approx_interval</a> (<a s=91>create_interval</a> <a href="#L121">tm</a>) <a href="#L121">precision</a>)
       <k>else</k>
-        <a s=102>SPEC</a> <a href="#L121">tm</a> <a s=73>le_mul1_th</a> <k>in</k>
+        <a s=103>SPEC</a> <a href="#L121">tm</a> <a s=74>le_mul1_th</a> <k>in</k>
 
-  <k>if</k> (<a s=40>is_binop</a> <m c=13>add_op_real</m> <a href="#L120">tm</a> &amp;&amp; <a s=42>frees</a> <a href="#L120">tm</a> &lt;&gt; []) <k>then</k>
-    <k>let</k> lhs, rhs = <a s=39>dest_binop</a> <m c=13>add_op_real</m> <a href="#L120">tm</a> <k>in</k>
+  <k>if</k> (<a s=41>is_binop</a> <m c=13>add_op_real</m> <a href="#L120">tm</a> &amp;&amp; <a s=43>frees</a> <a href="#L120">tm</a> &lt;&gt; []) <k>then</k>
+    <k>let</k> lhs, rhs = <a s=40>dest_binop</a> <m c=13>add_op_real</m> <a href="#L120">tm</a> <k>in</k>
     <k>let</k> l_th = <a href="#L121">low_approx1</a> <a href="#L135">lhs</a> <a href="#L120">precision</a> <k>in</k>
-    <k>let</k> r_th = <a s=86>low_approx</a> <a s=50>rhs</a> <a href="#L120">precision</a> <k>in</k>
-      <a s=91>MATCH_MP</a> <a s=104>REAL_LE_ADD2</a> (<a s=105>CONJ</a> <a href="#L136">l_th</a> <a href="#L137">r_th</a>)
+    <k>let</k> r_th = <a s=87>low_approx</a> <a s=51>rhs</a> <a href="#L120">precision</a> <k>in</k>
+      <a s=92>MATCH_MP</a> <a s=105>REAL_LE_ADD2</a> (<a s=106>CONJ</a> <a href="#L136">l_th</a> <a href="#L137">r_th</a>)
   <k>else</k>
     <a href="#L121">low_approx1</a> <a href="#L120">tm</a> <a href="#L120">precision</a>;;
 
 
-<k>let</k> <k>rec</k> <d s=106>hi_approx</d> tm precision =
+<k>let</k> <k>rec</k> <d s=107>hi_approx</d> tm precision =
   <k>let</k> hi_approx1 tm precision =
-    <k>if</k> (<a s=40>is_binop</a> <m c=11>mul_op_real</m> <a href="#L144">tm</a> &amp;&amp; <a s=42>frees</a> <a href="#L144">tm</a> &lt;&gt; []) <k>then</k>
-      <k>let</k> c, var = <a s=39>dest_binop</a> <m c=11>mul_op_real</m> <a href="#L144">tm</a> <k>in</k>
-      <k>let</k> interval_th = <a s=89>approx_interval</a> (<a s=90>create_interval</a> <a href="#L146">c</a>) <a href="#L144">precision</a> <k>in</k>
-      <k>let</k> h_th = <a s=91>MATCH_MP</a> <a s=84>INTERVAL_HI</a> <a href="#L147">interval_th</a> <k>in</k>
-      <k>let</k> a, b = <a s=39>dest_binop</a> <m c=12>le_op_real</m> (<a s=44>concl</a> <a href="#L148">h_th</a>) <k>in</k>
-        (<a s=94>PROVE_HYP</a> <a href="#L148">h_th</a> <a s=95>o</a> <a s=96>UNDISCH_ALL</a> <a s=95>o</a> <a s=97>REWRITE_RULE</a>[<a s=71>GSYM</a> <a s=98>IMP_IMP</a>] <a s=95>o</a> <a s=99>SPECL</a>[<a href="#L149">a</a>; <a s=100>b</a>; var]) <a s=101>REAL_LE_RMUL</a>
+    <k>if</k> (<a s=41>is_binop</a> <m c=11>mul_op_real</m> <a href="#L144">tm</a> &amp;&amp; <a s=43>frees</a> <a href="#L144">tm</a> &lt;&gt; []) <k>then</k>
+      <k>let</k> c, var = <a s=40>dest_binop</a> <m c=11>mul_op_real</m> <a href="#L144">tm</a> <k>in</k>
+      <k>let</k> interval_th = <a s=90>approx_interval</a> (<a s=91>create_interval</a> <a href="#L146">c</a>) <a href="#L144">precision</a> <k>in</k>
+      <k>let</k> h_th = <a s=92>MATCH_MP</a> <a s=85>INTERVAL_HI</a> <a href="#L147">interval_th</a> <k>in</k>
+      <k>let</k> a, b = <a s=40>dest_binop</a> <m c=12>le_op_real</m> (<a s=45>concl</a> <a href="#L148">h_th</a>) <k>in</k>
+        (<a s=95>PROVE_HYP</a> <a href="#L148">h_th</a> <a s=96>o</a> <a s=97>UNDISCH_ALL</a> <a s=96>o</a> <a s=98>REWRITE_RULE</a>[<a s=72>GSYM</a> <a s=99>IMP_IMP</a>] <a s=96>o</a> <a s=100>SPECL</a>[<a href="#L149">a</a>; <a s=101>b</a>; var]) <a s=102>REAL_LE_RMUL</a>
     <k>else</k>
-      <k>if</k> (<a s=42>frees</a> <a href="#L144">tm</a> = []) <k>then</k>
-        <a s=91>MATCH_MP</a> <a s=84>INTERVAL_HI</a> (<a s=89>approx_interval</a> (<a s=90>create_interval</a> <a href="#L144">tm</a>) <a href="#L144">precision</a>)
+      <k>if</k> (<a s=43>frees</a> <a href="#L144">tm</a> = []) <k>then</k>
+        <a s=92>MATCH_MP</a> <a s=85>INTERVAL_HI</a> (<a s=90>approx_interval</a> (<a s=91>create_interval</a> <a href="#L144">tm</a>) <a href="#L144">precision</a>)
       <k>else</k>
-        <a s=102>SPEC</a> <a href="#L144">tm</a> <a s=75>ge_mul1_th</a> <k>in</k>
+        <a s=103>SPEC</a> <a href="#L144">tm</a> <a s=76>ge_mul1_th</a> <k>in</k>
 
-  <k>if</k> (<a s=40>is_binop</a> <m c=13>add_op_real</m> <a href="#L143">tm</a> &amp;&amp; <a s=42>frees</a> <a href="#L143">tm</a> &lt;&gt; []) <k>then</k>
-    <k>let</k> lhs, rhs = <a s=39>dest_binop</a> <m c=13>add_op_real</m> <a href="#L143">tm</a> <k>in</k>
+  <k>if</k> (<a s=41>is_binop</a> <m c=13>add_op_real</m> <a href="#L143">tm</a> &amp;&amp; <a s=43>frees</a> <a href="#L143">tm</a> &lt;&gt; []) <k>then</k>
+    <k>let</k> lhs, rhs = <a s=40>dest_binop</a> <m c=13>add_op_real</m> <a href="#L143">tm</a> <k>in</k>
     <k>let</k> l_th = <a href="#L144">hi_approx1</a> <a href="#L158">lhs</a> <a href="#L143">precision</a> <k>in</k>
-    <k>let</k> r_th = <a s=106>hi_approx</a> <a s=50>rhs</a> <a href="#L143">precision</a> <k>in</k>
-      <a s=91>MATCH_MP</a> <a s=104>REAL_LE_ADD2</a> (<a s=105>CONJ</a> <a href="#L159">l_th</a> <a href="#L160">r_th</a>)
+    <k>let</k> r_th = <a s=107>hi_approx</a> <a s=51>rhs</a> <a href="#L143">precision</a> <k>in</k>
+      <a s=92>MATCH_MP</a> <a s=105>REAL_LE_ADD2</a> (<a s=106>CONJ</a> <a href="#L159">l_th</a> <a href="#L160">r_th</a>)
   <k>else</k>
     <a href="#L144">hi_approx1</a> <a href="#L143">tm</a> <a href="#L143">precision</a>;;
 
 
 
-<k>let</k> <d s=107>approx_le_ineq</d> precision tm =
-  <k>let</k> lhs, rhs = <a s=39>dest_binop</a> <m c=12>le_op_real</m> <a href="#L167">tm</a> <k>in</k>
-  <k>let</k> lhs_th = <a s=86>low_approx</a> <a href="#L168">lhs</a> <a href="#L167">precision</a> <k>in</k>
-  <k>let</k> rhs_th = <a s=106>hi_approx</a> <a s=50>rhs</a> <a href="#L167">precision</a> <k>in</k>
-  <k>let</k> ll, lr = <a s=39>dest_binop</a> <m c=12>le_op_real</m> (<a s=44>concl</a> <a href="#L169">lhs_th</a>) <k>in</k>
-  <k>let</k> rl, rr = <a s=39>dest_binop</a> <m c=12>le_op_real</m> (<a s=44>concl</a> <a href="#L170">rhs_th</a>) <k>in</k>
+<k>let</k> <d s=108>approx_le_ineq</d> precision tm =
+  <k>let</k> lhs, rhs = <a s=40>dest_binop</a> <m c=12>le_op_real</m> <a href="#L167">tm</a> <k>in</k>
+  <k>let</k> lhs_th = <a s=87>low_approx</a> <a href="#L168">lhs</a> <a href="#L167">precision</a> <k>in</k>
+  <k>let</k> rhs_th = <a s=107>hi_approx</a> <a s=51>rhs</a> <a href="#L167">precision</a> <k>in</k>
+  <k>let</k> ll, lr = <a s=40>dest_binop</a> <m c=12>le_op_real</m> (<a s=45>concl</a> <a href="#L169">lhs_th</a>) <k>in</k>
+  <k>let</k> rl, rr = <a s=40>dest_binop</a> <m c=12>le_op_real</m> (<a s=45>concl</a> <a href="#L170">rhs_th</a>) <k>in</k>
 
-  <k>let</k> th0 = <a s=108>ASSUME</a> <a href="#L167">tm</a> <k>in</k>
-  <k>let</k> th1 = <a s=99>SPECL</a>[<a href="#L171">ll</a>; lr; <a s=50>rhs</a>] <a s=109>REAL_LE_TRANS</a> <k>in</k>
-  <k>let</k> th2 = <a s=99>SPECL</a>[<a href="#L171">ll</a>; <a s=50>rhs</a>; <m c=14>rr</m>] <a s=109>REAL_LE_TRANS</a> <k>in</k>
-  <k>let</k> s1 = <a s=91>MATCH_MP</a> <a href="#L175">th1</a> (<a s=105>CONJ</a> <a href="#L169">lhs_th</a> <a href="#L174">th0</a>) <k>in</k>
-    <a s=91>MATCH_MP</a> <a href="#L176">th2</a> (<a s=105>CONJ</a> <a href="#L177">s1</a> <a href="#L170">rhs_th</a>);;
-
-
-<k>let</k> <d s=112>integer_approx_le_ineq</d> precision ineq =
-  <k>let</k> lhs, rhs = <a s=39>dest_binop</a> <m c=12>le_op_real</m> <a href="#L181">ineq</a> <k>in</k>
-  <k>let</k> m = (<a s=13>num</a> 10 <a s=19>**/</a> <a s=13>num</a> <a href="#L181">precision</a>) <k>in</k>
-  <k>let</k> m_num, m_real = <a s=10>mk_numeral</a> <a href="#L183">m</a>, <a s=23>term_of_rat</a> <a href="#L183">m</a> <k>in</k>
-  <k>let</k> m_pos = <a s=102>SPEC</a> <a href="#L184">m_num</a> <a s=113>REAL_POS</a> <k>in</k>
-  <k>let</k> mul_th = <a s=99>SPECL</a>[m_real; <a href="#L182">lhs</a>; <a s=50>rhs</a>] <a s=114>REAL_LE_LMUL</a> <k>in</k>
-  <k>let</k> th0 = <a s=91>MATCH_MP</a> <a href="#L186">mul_th</a> (<a s=105>CONJ</a> <a href="#L185">m_pos</a> (<a s=108>ASSUME</a> <a href="#L181">ineq</a>)) <k>in</k>
-  <k>let</k> th1 = (<a s=115>CONV_RULE</a> <a s=57>ineq_rewrite_conv</a>) <a href="#L187">th0</a> <k>in</k>
-  <k>let</k> approx = <a s=107>approx_le_ineq</a> 0 (<a s=44>concl</a> <a href="#L188">th1</a>) <k>in</k>
-    <a s=94>PROVE_HYP</a> <a href="#L188">th1</a> <a href="#L189">approx</a>;;
+  <k>let</k> th0 = <a s=109>ASSUME</a> <a href="#L167">tm</a> <k>in</k>
+  <k>let</k> th1 = <a s=100>SPECL</a>[<a href="#L171">ll</a>; lr; <a s=51>rhs</a>] <a s=110>REAL_LE_TRANS</a> <k>in</k>
+  <k>let</k> th2 = <a s=100>SPECL</a>[<a href="#L171">ll</a>; <a s=51>rhs</a>; <m c=14>rr</m>] <a s=110>REAL_LE_TRANS</a> <k>in</k>
+  <k>let</k> s1 = <a s=92>MATCH_MP</a> <a href="#L175">th1</a> (<a s=106>CONJ</a> <a href="#L169">lhs_th</a> <a href="#L174">th0</a>) <k>in</k>
+    <a s=92>MATCH_MP</a> <a href="#L176">th2</a> (<a s=106>CONJ</a> <a href="#L177">s1</a> <a href="#L170">rhs_th</a>);;
 
 
-<k>let</k> <d s=116>create_approximations</d> precision_list ineq =
-  <k>let</k> ineq_th = <a s=57>ineq_rewrite_conv</a> <a href="#L193">ineq</a> <k>in</k>
-  <k>let</k> rhs = <a s=43>rand</a>(<a s=44>concl</a> <a href="#L194">ineq_th</a>) <k>in</k>
-  <k>let</k> th0 = <a s=115>CONV_RULE</a> (<a s=66>LAND_CONV</a> (<a s=55>REWRITE_CONV</a>[<a s=64>DECIMAL</a>] <a s=65>THENC</a> <m c=9>REAL_POLY_CONV</m>))
-    (<a s=107>approx_le_ineq</a> 8 <a href="#L195">rhs</a>) <k>in</k>
+<k>let</k> <d s=113>integer_approx_le_ineq</d> precision ineq =
+  <k>let</k> lhs, rhs = <a s=40>dest_binop</a> <m c=12>le_op_real</m> <a href="#L181">ineq</a> <k>in</k>
+  <k>let</k> m = (<a s=13>num</a> 10 <a s=20>**/</a> <a s=13>num</a> <a href="#L181">precision</a>) <k>in</k>
+  <k>let</k> m_num, m_real = <a s=10>mk_numeral</a> <a href="#L183">m</a>, <a s=24>term_of_rat</a> <a href="#L183">m</a> <k>in</k>
+  <k>let</k> m_pos = <a s=103>SPEC</a> <a href="#L184">m_num</a> <a s=114>REAL_POS</a> <k>in</k>
+  <k>let</k> mul_th = <a s=100>SPECL</a>[m_real; <a href="#L182">lhs</a>; <a s=51>rhs</a>] <a s=115>REAL_LE_LMUL</a> <k>in</k>
+  <k>let</k> th0 = <a s=92>MATCH_MP</a> <a href="#L186">mul_th</a> (<a s=106>CONJ</a> <a href="#L185">m_pos</a> (<a s=109>ASSUME</a> <a href="#L181">ineq</a>)) <k>in</k>
+  <k>let</k> th1 = (<a s=116>CONV_RULE</a> <a s=58>ineq_rewrite_conv</a>) <a href="#L187">th0</a> <k>in</k>
+  <k>let</k> approx = <a s=108>approx_le_ineq</a> 0 (<a s=45>concl</a> <a href="#L188">th1</a>) <k>in</k>
+    <a s=95>PROVE_HYP</a> <a href="#L188">th1</a> <a href="#L189">approx</a>;;
+
+
+<k>let</k> <d s=117>create_approximations</d> precision_list ineq =
+  <k>let</k> ineq_th = <a s=58>ineq_rewrite_conv</a> <a href="#L193">ineq</a> <k>in</k>
+  <k>let</k> rhs = <a s=44>rand</a>(<a s=45>concl</a> <a href="#L194">ineq_th</a>) <k>in</k>
+  <k>let</k> th0 = <a s=116>CONV_RULE</a> (<a s=67>LAND_CONV</a> (<a s=56>REWRITE_CONV</a>[<a s=65>DECIMAL</a>] <a s=66>THENC</a> <m c=9>REAL_POLY_CONV</m>))
+    (<a s=108>approx_le_ineq</a> 8 <a href="#L195">rhs</a>) <k>in</k>
 
   <k>let</k> int_approx p =
-    <k>let</k> th1 = <a s=112>integer_approx_le_ineq</a> <a href="#L199">p</a> (<a s=44>concl</a> <a href="#L196">th0</a>) <k>in</k>
-    <k>let</k> th2 = <a s=94>PROVE_HYP</a> <a href="#L196">th0</a> <a href="#L200">th1</a> <k>in</k>
-    <k>let</k> th3 = <a s=117>DISCH</a> <a href="#L195">rhs</a> <a href="#L201">th2</a> <k>in</k>
-      <a s=97>REWRITE_RULE</a>[<a s=71>GSYM</a> <a href="#L194">ineq_th</a>] <a href="#L202">th3</a> <k>in</k>
+    <k>let</k> th1 = <a s=113>integer_approx_le_ineq</a> <a href="#L199">p</a> (<a s=45>concl</a> <a href="#L196">th0</a>) <k>in</k>
+    <k>let</k> th2 = <a s=95>PROVE_HYP</a> <a href="#L196">th0</a> <a href="#L200">th1</a> <k>in</k>
+    <k>let</k> th3 = <a s=118>DISCH</a> <a href="#L195">rhs</a> <a href="#L201">th2</a> <k>in</k>
+      <a s=98>REWRITE_RULE</a>[<a s=72>GSYM</a> <a href="#L194">ineq_th</a>] <a href="#L202">th3</a> <k>in</k>
 
-    <a s=118>map</a> <a href="#L199">int_approx</a> <a href="#L193">precision_list</a>;;
+    <a s=119>map</a> <a href="#L199">int_approx</a> <a href="#L193">precision_list</a>;;
 
 <c>(**********************************)</c>
 
@@ -257,24 +257,24 @@ create_approximations [3;4;5] tm;;
 
 <c>(* Additional step for generalizing hypotheses *)</c>
 
-<k>let</k> <d s=119>LIST_SUM_LMUL</d> = <m c=10>prove</m>(<t>`<a s=74>!</a>(<v>f</v>:A-&gt;<a s=8>real</a>) <v>c</v> <v>n</v>. <a s=120>list_sum</a> <v>n</v> (\<v>x</v>. <v>c</v> <m c=7>*</m> <v>f</v> <v>x</v>) = <v>c</v> <m c=7>*</m> <a s=120>list_sum</a> <v>n</v> <v>f</v>`</t>,
-			  <a s=121>REWRITE_TAC</a>[<a s=122>Seq2</a>.<m c=15>list_sum_lmul</m>]);;
-<k>let</k> <d s=125>le_hyp_gen</d> = <m c=10>prove</m>(<t>`<a s=74>!</a><v>f</v> <v>y</v>. (<a s=74>!</a><v>x</v>. <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>x</v>) <a s=81>==&gt;</a> <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>y</v>`</t>, <a s=82>SIMP_TAC</a>[]);;
-<k>let</k> <d s=126>le_list_sum_hyp_gen</d> = <m c=10>prove</m>(<t>`<a s=74>!</a>(<v>f</v>:A-&gt;<a s=8>real</a>) <v>n</v>. (<a s=74>!</a><v>x</v>. <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>x</v>) <a s=81>==&gt;</a> <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <a s=120>list_sum</a> <v>n</v> <v>f</v>`</t>,
-				<a s=127>REPEAT</a> <a s=128>STRIP_TAC</a> <a s=129>THEN</a> <a s=130>MATCH_MP_TAC</a> <a s=122>Seq2</a>.<m c=16>list_sum_ge0</m> <a s=129>THEN</a> <a s=133>ASM_REWRITE_TAC</a>[]);;
+<k>let</k> <d s=120>LIST_SUM_LMUL</d> = <m c=10>prove</m>(<t>`<a s=75>!</a>(<v>f</v>:A-&gt;<a s=8>real</a>) <v>c</v> <v>n</v>. <a s=121>list_sum</a> <v>n</v> (\<v>x</v>. <v>c</v> <m c=7>*</m> <v>f</v> <v>x</v>) = <v>c</v> <m c=7>*</m> <a s=121>list_sum</a> <v>n</v> <v>f</v>`</t>,
+			  <a s=122>REWRITE_TAC</a>[<a s=123>Seq2</a>.<m c=15>list_sum_lmul</m>]);;
+<k>let</k> <d s=126>le_hyp_gen</d> = <m c=10>prove</m>(<t>`<a s=75>!</a><v>f</v> <v>y</v>. (<a s=75>!</a><v>x</v>. <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>x</v>) <a s=82>==&gt;</a> <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>y</v>`</t>, <a s=83>SIMP_TAC</a>[]);;
+<k>let</k> <d s=127>le_list_sum_hyp_gen</d> = <m c=10>prove</m>(<t>`<a s=75>!</a>(<v>f</v>:A-&gt;<a s=8>real</a>) <v>n</v>. (<a s=75>!</a><v>x</v>. <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <v>f</v> <v>x</v>) <a s=82>==&gt;</a> <m c=6>&amp;</m>0 <m c=2>&lt;=</m> <a s=121>list_sum</a> <v>n</v> <v>f</v>`</t>,
+				<a s=128>REPEAT</a> <a s=129>STRIP_TAC</a> <a s=130>THEN</a> <a s=131>MATCH_MP_TAC</a> <a s=123>Seq2</a>.<m c=16>list_sum_ge0</m> <a s=130>THEN</a> <a s=134>ASM_REWRITE_TAC</a>[]);;
 
 
-<k>let</k> <d s=134>generalize_hyp</d> th =
+<k>let</k> <d s=135>generalize_hyp</d> th =
   <k>let</k> gen_hyp tm =
-    <k>let</k> fn, arg = <a s=135>dest_comb</a> (<a s=43>rand</a> <a href="#L228">tm</a>) <k>in</k>
-      <k>if</k> (<a s=136>is_comb</a> <a href="#L229">fn</a> &amp;&amp; <a s=137>is_const</a> (<a s=138>rator</a> <a href="#L229">fn</a>) &amp;&amp; (fst <a s=95>o</a> <a s=139>dest_const</a> <a s=95>o</a> <a s=138>rator</a>) <a href="#L229">fn</a> = <g>"list_sum"</g>) <k>then</k>
-        <k>let</k> f, n = <a s=140>arg</a>, <a s=43>rand</a> <a href="#L229">fn</a> <k>in</k>
-          <a s=96>UNDISCH_ALL</a> (<a s=141>ISPECL</a>[<a href="#L231">f</a>; <a s=142>n</a>] <a s=126>le_list_sum_hyp_gen</a>)
+    <k>let</k> fn, arg = <a s=136>dest_comb</a> (<a s=44>rand</a> <a href="#L228">tm</a>) <k>in</k>
+      <k>if</k> (<a s=137>is_comb</a> <a href="#L229">fn</a> &amp;&amp; <a s=138>is_const</a> (<a s=139>rator</a> <a href="#L229">fn</a>) &amp;&amp; (fst <a s=96>o</a> <a s=140>dest_const</a> <a s=96>o</a> <a s=139>rator</a>) <a href="#L229">fn</a> = <g>"list_sum"</g>) <k>then</k>
+        <k>let</k> f, n = <a s=141>arg</a>, <a s=44>rand</a> <a href="#L229">fn</a> <k>in</k>
+          <a s=97>UNDISCH_ALL</a> (<a s=142>ISPECL</a>[<a href="#L231">f</a>; <a s=143>n</a>] <a s=127>le_list_sum_hyp_gen</a>)
       <k>else</k>
-        <a s=96>UNDISCH_ALL</a> (<a s=141>ISPECL</a>[<a href="#L229">fn</a>; <a s=140>arg</a>] <a s=125>le_hyp_gen</a>) <k>in</k>
+        <a s=97>UNDISCH_ALL</a> (<a s=142>ISPECL</a>[<a href="#L229">fn</a>; <a s=141>arg</a>] <a s=126>le_hyp_gen</a>) <k>in</k>
 
-  <k>let</k> hyp_ths = <a s=118>map</a> <a href="#L228">gen_hyp</a> (<a s=143>hyp</a> <a href="#L227">th</a>) <k>in</k>
-    <a s=51>itlist</a> <a s=94>PROVE_HYP</a> <a href="#L236">hyp_ths</a> <a href="#L227">th</a>;;
+  <k>let</k> hyp_ths = <a s=119>map</a> <a href="#L228">gen_hyp</a> (<a s=144>hyp</a> <a href="#L227">th</a>) <k>in</k>
+    <a s=52>itlist</a> <a s=95>PROVE_HYP</a> <a href="#L236">hyp_ths</a> <a href="#L227">th</a>;;
 
 
 <c>(*
@@ -287,36 +287,36 @@ map generalize_hyp ths;;
 <c>(*******************************)</c>
 
 
-<k>let</k> <d s=144>generate_ineqs</d> =
-  <k>let</k> imp_th = <m c=17>TAUT</m> <t>`(A <a s=81>==&gt;</a> B) <a s=81>==&gt;</a> ((P <a s=81>==&gt;</a> A) <a s=81>==&gt;</a> (P <a s=81>==&gt;</a> B))`</t> <k>in</k>
-  <k>let</k> and_imp_th = <m c=17>TAUT</m> <t>`(A <a s=81>==&gt;</a> B <a s=147>/\</a> C) &lt;=&gt; ((A <a s=81>==&gt;</a> B) <a s=147>/\</a> (A <a s=81>==&gt;</a> C))`</t> <k>in</k>
-  <k>let</k> p_bool = <t>`P:bool`</t> <k>in</k>
-  <k>let</k> strip_imp = <a s=148>splitlist</a> <a s=149>dest_imp</a> <k>in</k>
-  <k>let</k> list_mk_imp = <a s=51>itlist</a> (<a s=150>curry</a> <a s=151>mk_imp</a>) <k>in</k>
+<k>let</k> <d s=145>generate_ineqs</d> =
+  <k>let</k> imp_th = <m c=17>TAUT</m> <t>`(A <a s=82>==&gt;</a> B) <a s=82>==&gt;</a> ((P <a s=82>==&gt;</a> A) <a s=82>==&gt;</a> (P <a s=82>==&gt;</a> B))`</t> <k>in</k>
+  <k>let</k> and_imp_th = <m c=17>TAUT</m> <t>`(A <a s=82>==&gt;</a> B <a s=148>/\</a> C) &lt;=&gt; ((A <a s=82>==&gt;</a> B) <a s=148>/\</a> (A <a s=82>==&gt;</a> C))`</t> <k>in</k>
+  <k>let</k> p_bool = <t>`P:<a s=18>bool</a>`</t> <k>in</k>
+  <k>let</k> strip_imp = <a s=149>splitlist</a> <a s=150>dest_imp</a> <k>in</k>
+  <k>let</k> list_mk_imp = <a s=52>itlist</a> (<a s=151>curry</a> <a s=152>mk_imp</a>) <k>in</k>
 
   <k>let</k> create_approxs pos_ths original_th precision_list =
-    <k>let</k> var, ineq' = (<a s=152>dest_abs</a> <a s=95>o</a> <a s=43>rand</a> <a s=95>o</a> <a s=138>rator</a> <a s=95>o</a> <a s=44>concl</a>) <a href="#L257">original_th</a> <k>in</k>
+    <k>let</k> var, ineq' = (<a s=153>dest_abs</a> <a s=96>o</a> <a s=44>rand</a> <a s=96>o</a> <a s=139>rator</a> <a s=96>o</a> <a s=45>concl</a>) <a href="#L257">original_th</a> <k>in</k>
     <k>let</k> cond_tms, ineq = <a href="#L254">strip_imp</a> ineq' <k>in</k>
     <k>let</k> final_step = <k>fun</k> approx_th -&gt;
-      <k>let</k> p_tm', q_tm' = <a s=149>dest_imp</a> (<a s=44>concl</a> <a href="#L260">approx_th</a>) <k>in</k>
-      <k>let</k> p_tm, q_tm = <a s=153>mk_abs</a>(<a href="#L258">var</a>, <a href="#L255">list_mk_imp</a> <a href="#L259">cond_tms</a> <a href="#L261">p_tm'</a>), <a s=153>mk_abs</a>(<a href="#L258">var</a>, <a href="#L255">list_mk_imp</a> <a href="#L259">cond_tms</a> q_tm') <k>in</k>
-      <k>let</k> list_tm = (<a s=43>rand</a> <a s=95>o</a> <a s=44>concl</a>) <a href="#L257">original_th</a> <k>in</k>
-      <k>let</k> mono_th = <a s=154>BETA_RULE</a> (<a s=141>ISPECL</a>[<a href="#L262">p_tm</a>; q_tm; <a href="#L263">list_tm</a>] (<a s=155>GEN_ALL</a> <a s=156>MONO_ALL</a>)) <k>in</k>
-      <k>let</k> approx_th2 = <a s=51>itlist</a> (<k>fun</k> p_tm th -&gt; <a s=91>MATCH_MP</a> (<a s=41>INST</a> [<a href="#L265">p_tm</a>, <a href="#L253">p_bool</a>] <a href="#L251">imp_th</a>) <a href="#L265">th</a>) <a href="#L259">cond_tms</a> <a href="#L260">approx_th</a> <k>in</k>
-      <k>let</k> s1 = <a s=91>MATCH_MP</a> <a href="#L264">mono_th</a> (<a s=157>GEN</a> <a href="#L258">var</a> <a href="#L265">approx_th2</a>) <k>in</k>
-	<a s=91>MATCH_MP</a> <a href="#L266">s1</a> <a href="#L257">original_th</a> <k>in</k>
+      <k>let</k> p_tm', q_tm' = <a s=150>dest_imp</a> (<a s=45>concl</a> <a href="#L260">approx_th</a>) <k>in</k>
+      <k>let</k> p_tm, q_tm = <a s=154>mk_abs</a>(<a href="#L258">var</a>, <a href="#L255">list_mk_imp</a> <a href="#L259">cond_tms</a> <a href="#L261">p_tm'</a>), <a s=154>mk_abs</a>(<a href="#L258">var</a>, <a href="#L255">list_mk_imp</a> <a href="#L259">cond_tms</a> q_tm') <k>in</k>
+      <k>let</k> list_tm = (<a s=44>rand</a> <a s=96>o</a> <a s=45>concl</a>) <a href="#L257">original_th</a> <k>in</k>
+      <k>let</k> mono_th = <a s=155>BETA_RULE</a> (<a s=142>ISPECL</a>[<a href="#L262">p_tm</a>; q_tm; <a href="#L263">list_tm</a>] (<a s=156>GEN_ALL</a> <a s=157>MONO_ALL</a>)) <k>in</k>
+      <k>let</k> approx_th2 = <a s=52>itlist</a> (<k>fun</k> p_tm th -&gt; <a s=92>MATCH_MP</a> (<a s=42>INST</a> [<a href="#L265">p_tm</a>, <a href="#L253">p_bool</a>] <a href="#L251">imp_th</a>) <a href="#L265">th</a>) <a href="#L259">cond_tms</a> <a href="#L260">approx_th</a> <k>in</k>
+      <k>let</k> s1 = <a s=92>MATCH_MP</a> <a href="#L264">mono_th</a> (<a s=158>GEN</a> <a href="#L258">var</a> <a href="#L265">approx_th2</a>) <k>in</k>
+	<a s=92>MATCH_MP</a> <a href="#L266">s1</a> <a href="#L257">original_th</a> <k>in</k>
     
-    <k>let</k> approx_ths0 = <a s=118>map</a> <a s=134>generalize_hyp</a> (<a s=116>create_approximations</a> <a href="#L257">precision_list</a> ineq) <k>in</k>
-    <k>let</k> approx_ths1 = <a s=118>map</a> (<a s=51>itlist</a> <a s=94>PROVE_HYP</a> <a href="#L257">pos_ths</a>) <a href="#L269">approx_ths0</a> <k>in</k>
-    <k>let</k> approx_ths = <a s=118>map</a> (<a s=97>REWRITE_RULE</a>[<a s=71>GSYM</a> <a s=119>LIST_SUM_LMUL</a>]) <a href="#L270">approx_ths1</a> <k>in</k>
-      <a s=118>map</a> <a href="#L260">final_step</a> <a href="#L271">approx_ths</a> <k>in</k>
+    <k>let</k> approx_ths0 = <a s=119>map</a> <a s=135>generalize_hyp</a> (<a s=117>create_approximations</a> <a href="#L257">precision_list</a> ineq) <k>in</k>
+    <k>let</k> approx_ths1 = <a s=119>map</a> (<a s=52>itlist</a> <a s=95>PROVE_HYP</a> <a href="#L257">pos_ths</a>) <a href="#L269">approx_ths0</a> <k>in</k>
+    <k>let</k> approx_ths = <a s=119>map</a> (<a s=98>REWRITE_RULE</a>[<a s=72>GSYM</a> <a s=120>LIST_SUM_LMUL</a>]) <a href="#L270">approx_ths1</a> <k>in</k>
+      <a s=119>map</a> <a href="#L260">final_step</a> <a href="#L271">approx_ths</a> <k>in</k>
 
     <k>fun</k> pos_ths precision_list ineq_th -&gt;
-      <k>let</k> _, ineq = (<a href="#L254">strip_imp</a> <a s=95>o</a> snd <a s=95>o</a> <a s=152>dest_abs</a> <a s=95>o</a> <a s=43>rand</a> <a s=95>o</a> <a s=138>rator</a> <a s=95>o</a> <a s=44>concl</a>) <a href="#L274">ineq_th</a> <k>in</k>
-	<k>if</k> (<a s=158>is_eq</a> ineq) <k>then</k>
-	  <k>let</k> eq_th = <a s=159>PURE_REWRITE_RULE</a>[<a s=71>GSYM</a> <a s=160>REAL_LE_ANTISYM</a>; <a href="#L252">and_imp_th</a>; <a s=71>GSYM</a> <a s=161>AND_ALL</a>] <a href="#L274">ineq_th</a> <k>in</k>
-	  <k>let</k> ths1 = <a href="#L257">create_approxs</a> <a href="#L274">pos_ths</a> (<a s=162>CONJUNCT1</a> <a href="#L277">eq_th</a>) <a href="#L274">precision_list</a> <k>in</k>
-	  <k>let</k> ths2 = <a href="#L257">create_approxs</a> <a href="#L274">pos_ths</a> (<a s=163>CONJUNCT2</a> <a href="#L277">eq_th</a>) <a href="#L274">precision_list</a> <k>in</k>
+      <k>let</k> _, ineq = (<a href="#L254">strip_imp</a> <a s=96>o</a> snd <a s=96>o</a> <a s=153>dest_abs</a> <a s=96>o</a> <a s=44>rand</a> <a s=96>o</a> <a s=139>rator</a> <a s=96>o</a> <a s=45>concl</a>) <a href="#L274">ineq_th</a> <k>in</k>
+	<k>if</k> (<a s=159>is_eq</a> ineq) <k>then</k>
+	  <k>let</k> eq_th = <a s=160>PURE_REWRITE_RULE</a>[<a s=72>GSYM</a> <a s=161>REAL_LE_ANTISYM</a>; <a href="#L252">and_imp_th</a>; <a s=72>GSYM</a> <a s=162>AND_ALL</a>] <a href="#L274">ineq_th</a> <k>in</k>
+	  <k>let</k> ths1 = <a href="#L257">create_approxs</a> <a href="#L274">pos_ths</a> (<a s=163>CONJUNCT1</a> <a href="#L277">eq_th</a>) <a href="#L274">precision_list</a> <k>in</k>
+	  <k>let</k> ths2 = <a href="#L257">create_approxs</a> <a href="#L274">pos_ths</a> (<a s=164>CONJUNCT2</a> <a href="#L277">eq_th</a>) <a href="#L274">precision_list</a> <k>in</k>
             <a href="#L278">ths1</a>, <a href="#L279">ths2</a>
 	<k>else</k>
 	  <a href="#L257">create_approxs</a> <a href="#L274">pos_ths</a> <a href="#L274">ineq_th</a> <a href="#L274">precision_list</a>, [];;
@@ -333,7 +333,7 @@ generate_ineqs [] [3;4] (ASSUME `ALL (\n. list_sum n (\x. f x) - &amp;1 &lt;= pi
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[91,"../../../text_formalization/build/strictbuild.hl.html"],[27,""],[48,"../../ineqs/constants_approx.hl.html"],[468,"../../../../hol-light/calc_rat.ml.html"],[490,"../../../../hol-light/int.ml.html"],[460,"../../../../hol-light/Multivariate/vectors.ml.html"],[441,"../../../../hol-light/Multivariate/complex_algebra.ml.html"],[477,"../../../../hol-light/fusion.ml.html"],[502,"../../../../hol-light/nums.ml.html"],[464,"../../../../hol-light/bignum_zarith.ml.html"],[462,"../../../../hol-light/arith.ml.html"],[453,"../../../../hol-light/Multivariate/metric.ml.html"],[466,"../../../../hol-light/calc_int.ml.html"],[465,"../../../../hol-light/bool.ml.html"],[463,"../../../../hol-light/basics.ml.html"],[509,"../../../../hol-light/realarith.ml.html"],[92,"../../../text_formalization/build/use_serialization.hl.html"],[510,"../../../../hol-light/realax.ml.html"],[475,"../../../../hol-light/equal.ml.html"],[493,"../../../../hol-light/lib.ml.html"],[514,"../../../../hol-light/simp.ml.html"],[508,"../../../../hol-light/real.ml.html"],[517,"../../../../hol-light/tactics.ml.html"],[400,"../../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"],[474,"../../../../hol-light/drule.ml.html"],[519,"../../../../hol-light/theorems.ml.html"],[42,"../main/test_hard.hl.html"],[348,"../../../text_formalization/tame/ssreflect/seq2-compiled.hl.html"],[471,"../../../../hol-light/class.ml.html"],[494,"../../../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,3,0],[3,5,0],[2,8,1],[4,17,62],[5,95,569],[6,2656,1252],[7,1556,379],[8,269,27],[9,211,26],[10,23,7],[10,134,40],[10,154,47],[2,23,2],[5,75,564],[11,274,273],[12,44795,2797],[13,46,4],[10,142,44],[10,132,39],[10,35,12],[10,25,8],[13,54,5],[3,177,21],[14,81,7],[4,105,8],[15,311,34],[2,41,3],[4,557,40],[16,536,31],[16,690,33],[1,155,27],[17,9,5],[5,105,570],[11,49,270],[6,2659,1253],[5,87,568],[18,397,242],[15,306,33],[15,301,32],[8,563,61],[8,295,32],[8,410,41],[8,492,52],[8,501,54],[2,72,4],[5,130,572],[11,146,271],[7,54,373],[19,26,2],[20,118,23],[20,43,11],[20,38,10],[8,657,72],[21,627,41],[22,74,9],[2,100,5],[5,122,571],[18,1764,255],[11,842,281],[6,2662,1254],[18,1769,228],[18,1782,232],[4,16,0],[19,101,14],[19,145,23],[4,445,34],[4,456,35],[19,139,22],[21,633,43],[19,373,43],[19,214,31],[2,113,6],[14,244,70],[2,114,7],[2,115,8],[23,907,115],[1,150,22],[17,4,0],[3,7,50],[14,159,69],[21,732,73],[3,7,1],[2,116,9],[2,118,10],[2,120,11],[24,159,111],[3,172,17],[3,186,22],[3,503,46],[25,501,17],[24,166,118],[3,169,14],[14,67,4],[20,28,7],[14,200,23],[21,644,46],[26,95,15],[14,263,32],[23,982,124],[22,644,137],[14,249,31],[24,158,110],[22,207,39],[14,103,12],[2,143,12],[2,167,13],[8,541,57],[18,1723,215],[27,376,31],[27,382,33],[2,181,14],[16,145,26],[22,639,136],[19,344,40],[2,193,15],[14,181,20],[20,48,12],[2,220,16],[28,22,367],[21,666,55],[28,5,0],[28,1043,205],[28,1253,230],[2,222,17],[2,223,18],[23,183,16],[23,688,89],[23,134,8],[23,582,73],[28,1125,214],[28,1262,239],[21,675,59],[2,227,19],[8,285,30],[8,251,23],[8,247,21],[8,405,40],[8,282,29],[27,397,35],[14,294,36],[27,355,24],[8,490,51],[2,250,20],[29,171,19],[29,371,52],[14,98,68],[20,150,28],[15,328,41],[20,16,1],[14,161,18],[8,288,31],[8,264,26],[19,371,42],[14,316,39],[30,723,134],[14,302,37],[8,652,71],[21,642,45],[18,1723,214],[30,304,60],[14,124,13],[14,136,14]];window.HOLDOC_SETS=[[0,1],[6,7],[15,16,17],[4,24],[29,30,31,32,33],[34,35,36],[37,38],[47,48,49],[58,59,60,61],[67,68],[77,78,79],[87,88],[92,93],[85,103],[110,111],[123,124],[131,132],[145,146]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[91,"../../../text_formalization/build/strictbuild.hl.html"],[27,""],[48,"../../ineqs/constants_approx.hl.html"],[468,"../../../../hol-light/calc_rat.ml.html"],[490,"../../../../hol-light/int.ml.html"],[460,"../../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../../hol-light/realax.ml.html"],[477,"../../../../hol-light/fusion.ml.html"],[502,"../../../../hol-light/nums.ml.html"],[464,"../../../../hol-light/bignum_zarith.ml.html"],[462,"../../../../hol-light/arith.ml.html"],[453,"../../../../hol-light/Multivariate/metric.ml.html"],[466,"../../../../hol-light/calc_int.ml.html"],[465,"../../../../hol-light/bool.ml.html"],[463,"../../../../hol-light/basics.ml.html"],[509,"../../../../hol-light/realarith.ml.html"],[92,"../../../text_formalization/build/use_serialization.hl.html"],[441,"../../../../hol-light/Multivariate/complex_algebra.ml.html"],[475,"../../../../hol-light/equal.ml.html"],[493,"../../../../hol-light/lib.ml.html"],[514,"../../../../hol-light/simp.ml.html"],[508,"../../../../hol-light/real.ml.html"],[517,"../../../../hol-light/tactics.ml.html"],[400,"../../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"],[474,"../../../../hol-light/drule.ml.html"],[519,"../../../../hol-light/theorems.ml.html"],[42,"../main/test_hard.hl.html"],[348,"../../../text_formalization/tame/ssreflect/seq2-compiled.hl.html"],[471,"../../../../hol-light/class.ml.html"],[494,"../../../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,3,0],[3,5,0],[2,8,1],[4,17,62],[5,95,569],[6,2656,1252],[7,1694,266],[8,269,27],[9,211,26],[10,23,7],[10,134,40],[10,154,47],[2,23,2],[5,75,564],[11,274,273],[12,44795,2797],[8,114,75],[13,46,4],[10,142,44],[10,132,39],[10,35,12],[10,25,8],[13,54,5],[3,177,21],[14,81,7],[4,105,8],[15,311,34],[2,41,3],[4,557,40],[16,536,31],[16,690,33],[1,155,27],[17,9,5],[5,105,570],[11,49,270],[6,2659,1253],[5,87,568],[7,397,242],[15,306,33],[15,301,32],[8,563,61],[8,295,32],[8,410,41],[8,492,52],[8,501,54],[2,72,4],[5,130,572],[11,146,271],[18,54,373],[19,26,2],[20,118,23],[20,43,11],[20,38,10],[8,657,72],[21,627,41],[22,74,9],[2,100,5],[5,122,571],[7,1764,255],[11,842,281],[6,2662,1254],[7,1769,228],[7,1782,232],[4,16,0],[19,101,14],[19,145,23],[4,445,34],[4,456,35],[19,139,22],[21,633,43],[19,373,43],[19,214,31],[2,113,6],[14,244,70],[2,114,7],[2,115,8],[23,907,115],[1,150,22],[17,4,0],[3,7,50],[14,159,69],[21,732,73],[3,7,1],[2,116,9],[2,118,10],[2,120,11],[24,159,111],[3,172,17],[3,186,22],[3,503,46],[25,501,17],[24,166,118],[3,169,14],[14,67,4],[20,28,7],[14,200,23],[21,644,46],[26,95,15],[14,263,32],[23,982,124],[22,644,137],[14,249,31],[24,158,110],[22,207,39],[14,103,12],[2,143,12],[2,167,13],[8,541,57],[7,1723,215],[27,376,31],[27,382,33],[2,181,14],[16,145,26],[22,639,136],[19,344,40],[2,193,15],[14,181,20],[20,48,12],[2,220,16],[28,22,367],[21,666,55],[28,5,0],[28,1043,205],[28,1253,230],[2,222,17],[2,223,18],[23,183,16],[23,688,89],[23,134,8],[23,582,73],[28,1125,214],[28,1262,239],[21,675,59],[2,227,19],[8,285,30],[8,251,23],[8,247,21],[8,405,40],[8,282,29],[27,397,35],[14,294,36],[27,355,24],[8,490,51],[2,250,20],[29,171,19],[29,371,52],[14,98,68],[20,150,28],[15,328,41],[20,16,1],[14,161,18],[8,288,31],[8,264,26],[19,371,42],[14,316,39],[30,723,134],[14,302,37],[8,652,71],[21,642,45],[7,1723,214],[30,304,60],[14,124,13],[14,136,14]];window.HOLDOC_SETS=[[0,1],[6,7],[15,16,17],[4,25],[30,31,32,33,34],[35,36,37],[38,39],[48,49,50],[59,60,61,62],[68,69],[78,79,80],[88,89],[93,94],[86,104],[111,112],[124,125],[132,133],[146,147]];</script>
 <script src="../../../../static/app.js"></script>
 </body>
 </html>

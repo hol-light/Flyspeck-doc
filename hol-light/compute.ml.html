@@ -865,60 +865,60 @@
 
 <k>let</k> <d s=147>bool_compset</d> () =
   <k>let</k> base = <a s=98>from_list</a> <a s=138>bool_redns</a> <k>in</k>
-  <k>let</k> () = <a s=137>set_skip</a> <a href="#L761">base</a> <t>`<a s=148>COND</a>: bool -&gt; A -&gt; A -&gt; A`</t> None <k>in</k>
+  <k>let</k> () = <a s=137>set_skip</a> <a href="#L761">base</a> <t>`<a s=148>COND</a>: <a s=149>bool</a> -&gt; A -&gt; A -&gt; A`</t> None <k>in</k>
   <c>(* Invoke set_skip again with last parameter set to Some 1 to stop CBV_CONV
      looking at conditionals' branches before the guard is fully true or false
   *)</c>
   <a href="#L761">base</a>;;
 
-<k>let</k> <d s=149>basic_compset</d> () =
-  <k>let</k> basic_rws0 = <a s=150>basic_rewrites</a>() <k>in</k>
+<k>let</k> <d s=150>basic_compset</d> () =
+  <k>let</k> basic_rws0 = <a s=151>basic_rewrites</a>() <k>in</k>
   <c>(* Remove rewrite rules that cause the "lambda abstraction not allowed in
      lhs" error. *)</c>
-  <k>let</k> lhs_lambda_rules = <a s=70>map</a> <a s=21>SPEC_ALL</a> [<a s=151>SELECT_REFL</a>;<a s=152>FORALL_SIMP</a>;<a s=153>EXISTS_SIMP</a>] <k>in</k>
+  <k>let</k> lhs_lambda_rules = <a s=70>map</a> <a s=21>SPEC_ALL</a> [<a s=152>SELECT_REFL</a>;<a s=153>FORALL_SIMP</a>;<a s=154>EXISTS_SIMP</a>] <k>in</k>
   <k>let</k> basic_rws = List.filter (<k>fun</k> th -&gt;
-    not (<a s=154>mem</a> <a href="#L773">th</a> <a href="#L772">lhs_lambda_rules</a>)) <a href="#L769">basic_rws0</a> <k>in</k>
+    not (<a s=155>mem</a> <a href="#L773">th</a> <a href="#L772">lhs_lambda_rules</a>)) <a href="#L769">basic_rws0</a> <k>in</k>
   <k>let</k> cs = <a s=123>new_compset</a> (List.map <a s=53>lazyfy_thm</a> <a href="#L773">basic_rws</a>) <k>in</k>
   List.iter (<k>fun</k> _,(pat,the_conv) -&gt;
     <k>let</k> cst,args = <a s=101>strip_comb</a> <a href="#L776">pat</a> <k>in</k>
-    <a s=136>add_conv</a> (<a href="#L777">cst</a>,<a s=75>length</a> args,<a href="#L776">the_conv</a>) <a href="#L775">cs</a>) (<a s=155>basic_convs</a>());
-  <a s=136>add_conv</a> (<t>`<a s=156>LET</a>:(A-&gt;B)-&gt;A-&gt;B`</t>,2,<a s=157>let_CONV</a>) <a href="#L775">cs</a>;
-  <a s=137>set_skip</a> <a href="#L775">cs</a> <t>`<a s=148>COND</a>: bool -&gt; A -&gt; A -&gt; A`</t> None;
+    <a s=136>add_conv</a> (<a href="#L777">cst</a>,<a s=75>length</a> args,<a href="#L776">the_conv</a>) <a href="#L775">cs</a>) (<a s=156>basic_convs</a>());
+  <a s=136>add_conv</a> (<t>`<a s=157>LET</a>:(A-&gt;B)-&gt;A-&gt;B`</t>,2,<a s=158>let_CONV</a>) <a href="#L775">cs</a>;
+  <a s=137>set_skip</a> <a href="#L775">cs</a> <t>`<a s=148>COND</a>: <a s=149>bool</a> -&gt; A -&gt; A -&gt; A`</t> None;
   <c>(* Invoke set_skip again with last parameter set to Some 1 to stop CBV_CONV
      looking at conditionals' branches before the guard is fully true or false
   *)</c>
   <a href="#L775">cs</a>;;
 
-<k>let</k> <d s=158>the_compset</d> = <a s=147>bool_compset</a>();;
+<k>let</k> <d s=159>the_compset</d> = <a s=147>bool_compset</a>();;
 
-<k>let</k> <d s=159>add_funs</d> = <a s=35>C</a> <a s=94>add_thms</a> <a s=158>the_compset</a>;;
-<k>let</k> <d s=160>add_convs</d> = List.iter (<a s=35>C</a> <a s=136>add_conv</a> <a s=158>the_compset</a>);;
+<k>let</k> <d s=160>add_funs</d> = <a s=35>C</a> <a s=94>add_thms</a> <a s=159>the_compset</a>;;
+<k>let</k> <d s=161>add_convs</d> = List.iter (<a s=35>C</a> <a s=136>add_conv</a> <a s=159>the_compset</a>);;
 
-<k>let</k> <d s=161>del_consts</d> = List.iter (<a s=83>scrub_const</a> <a s=158>the_compset</a>);;
-<k>let</k> <d s=162>del_funs</d> = <a s=35>C</a> <a s=99>scrub_thms</a> <a s=158>the_compset</a>;;
+<k>let</k> <d s=162>del_consts</d> = List.iter (<a s=83>scrub_const</a> <a s=159>the_compset</a>);;
+<k>let</k> <d s=163>del_funs</d> = <a s=35>C</a> <a s=99>scrub_thms</a> <a s=159>the_compset</a>;;
 
-<k>let</k> <d s=163>EVAL_CONV</d> = <a s=133>CBV_CONV</a> <a s=158>the_compset</a>;;
-<k>let</k> <d s=164>EVAL_RULE</d> = <a s=39>CONV_RULE</a> <a s=163>EVAL_CONV</a>;;
-<k>let</k> <d s=165>EVAL_TAC</d> = <a s=166>CONV_TAC</a> <a s=163>EVAL_CONV</a>;;
+<k>let</k> <d s=164>EVAL_CONV</d> = <a s=133>CBV_CONV</a> <a s=159>the_compset</a>;;
+<k>let</k> <d s=165>EVAL_RULE</d> = <a s=39>CONV_RULE</a> <a s=164>EVAL_CONV</a>;;
+<k>let</k> <d s=166>EVAL_TAC</d> = <a s=167>CONV_TAC</a> <a s=164>EVAL_CONV</a>;;
 
-<k>let</k> <d s=167>same_const</d> c1 c2 = fst (<a s=74>dest_const</a> <a href="#L798">c1</a>) = fst (<a s=74>dest_const</a> <a href="#L798">c2</a>);;
+<k>let</k> <d s=168>same_const</d> c1 c2 = fst (<a s=74>dest_const</a> <a href="#L798">c1</a>) = fst (<a s=74>dest_const</a> <a href="#L798">c2</a>);;
 
-<k>let</k> <k>rec</k> <d s=168>OR</d> = <k>function</k>
-  | [] -&gt; <a s=169>K</a> <k>false</k>
-  | [x] -&gt; <a s=167>same_const</a> <a href="#L802">x</a>
-  | h :: t -&gt; <k>fun</k> x -&gt; <a s=167>same_const</a> <a href="#L803">h</a> <a href="#L803">x</a> || <a s=168>OR</a> <a href="#L803">t</a> <a href="#L803">x</a>;;
+<k>let</k> <k>rec</k> <d s=169>OR</d> = <k>function</k>
+  | [] -&gt; <a s=170>K</a> <k>false</k>
+  | [x] -&gt; <a s=168>same_const</a> <a href="#L802">x</a>
+  | h :: t -&gt; <k>fun</k> x -&gt; <a s=168>same_const</a> <a href="#L803">h</a> <a href="#L803">x</a> || <a s=169>OR</a> <a href="#L803">t</a> <a href="#L803">x</a>;;
 
-<k>let</k> <d s=170>RESTR_EVAL_CONV</d> clist =
-  <a s=3>with_flag</a> (<a s=120>stoppers</a>, Some (<a s=168>OR</a> <a href="#L805">clist</a>)) <a s=163>EVAL_CONV</a>;;
+<k>let</k> <d s=171>RESTR_EVAL_CONV</d> clist =
+  <a s=3>with_flag</a> (<a s=120>stoppers</a>, Some (<a s=169>OR</a> <a href="#L805">clist</a>)) <a s=164>EVAL_CONV</a>;;
 
-<k>let</k> <d s=171>RESTR_EVAL_TAC</d> = <a s=166>CONV_TAC</a> <a s=27>o</a> <a s=170>RESTR_EVAL_CONV</a>;;
-<k>let</k> <d s=172>RESTR_EVAL_RULE</d> = <a s=39>CONV_RULE</a> <a s=27>o</a> <a s=170>RESTR_EVAL_CONV</a>;;
+<k>let</k> <d s=172>RESTR_EVAL_TAC</d> = <a s=167>CONV_TAC</a> <a s=27>o</a> <a s=171>RESTR_EVAL_CONV</a>;;
+<k>let</k> <d s=173>RESTR_EVAL_RULE</d> = <a s=39>CONV_RULE</a> <a s=27>o</a> <a s=171>RESTR_EVAL_CONV</a>;;
 
 <k>end</k>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[504,"parser.ml.html"],[472,""],[477,"fusion.ml.html"],[475,"equal.ml.html"],[471,"class.ml.html"],[463,"basics.ml.html"],[465,"bool.ml.html"],[517,"tactics.ml.html"],[493,"lib.ml.html"],[514,"simp.ml.html"],[506,"printer.ml.html"],[474,"drule.ml.html"],[519,"theorems.ml.html"],[503,"pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,76,12],[2,60,0],[2,62,1],[2,68,2],[3,501,54],[4,46,4],[4,26,2],[3,492,52],[2,72,3],[5,19,1],[2,76,4],[3,285,30],[3,498,53],[3,410,41],[2,81,5],[3,288,31],[6,98,9],[3,521,55],[2,85,6],[6,330,42],[7,277,34],[6,323,37],[7,124,13],[7,136,14],[8,982,124],[2,102,7],[9,28,7],[2,103,8],[2,104,9],[2,105,10],[2,106,11],[2,108,12],[2,117,13],[2,121,14],[9,24,5],[2,125,15],[2,138,16],[4,24,1],[4,344,40],[4,133,21],[4,139,22],[4,121,19],[10,624,40],[5,16,0],[2,144,17],[3,423,43],[3,340,37],[3,295,32],[4,62,6],[2,151,18],[9,128,25],[7,103,12],[2,155,19],[2,156,20],[2,159,21],[3,652,71],[6,342,51],[7,450,59],[7,85,8],[2,176,22],[3,251,23],[3,245,20],[9,265,47],[3,279,28],[3,247,21],[11,749,71],[2,246,23],[2,254,24],[3,377,39],[9,48,12],[2,291,25],[9,101,21],[2,304,26],[3,282,29],[9,210,37],[2,308,27],[2,312,28],[9,253,45],[2,332,29],[2,334,30],[2,341,31],[2,345,32],[2,349,33],[2,353,34],[2,375,35],[9,118,23],[7,302,37],[9,70,16],[2,388,36],[9,93,19],[12,165,10],[8,936,120],[2,392,37],[2,399,38],[2,402,39],[2,406,40],[13,21,1],[2,411,41],[2,416,42],[9,38,10],[6,106,12],[6,332,44],[2,426,43],[2,454,44],[2,482,45],[6,196,21],[2,495,46],[3,669,73],[2,509,47],[2,516,48],[2,535,49],[2,549,50],[2,558,51],[2,569,52],[7,249,31],[2,573,53],[3,559,60],[11,726,66],[2,580,54],[2,581,55],[2,587,56],[2,609,57],[2,613,58],[2,614,59],[2,621,60],[2,627,61],[2,649,62],[9,123,24],[9,16,1],[2,671,63],[2,687,64],[2,700,65],[2,718,66],[2,726,67],[2,736,68],[2,740,69],[2,743,70],[2,754,71],[14,17,0],[5,319,42],[5,347,47],[5,188,21],[13,144,24],[13,149,25],[13,154,26],[13,135,22],[2,760,72],[5,316,66],[2,768,73],[10,575,30],[5,102,11],[13,117,19],[13,121,20],[9,274,48],[10,576,33],[14,18,60],[14,486,57],[2,786,74],[2,788,75],[2,789,76],[2,791,77],[2,792,78],[2,794,79],[2,795,80],[2,796,81],[8,350,46],[2,798,82],[2,800,83],[9,22,4],[2,805,84],[2,808,85],[2,809,86]];window.HOLDOC_SETS=[];</script>
+<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[504,"parser.ml.html"],[472,""],[477,"fusion.ml.html"],[475,"equal.ml.html"],[471,"class.ml.html"],[463,"basics.ml.html"],[465,"bool.ml.html"],[517,"tactics.ml.html"],[493,"lib.ml.html"],[514,"simp.ml.html"],[506,"printer.ml.html"],[474,"drule.ml.html"],[519,"theorems.ml.html"],[503,"pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,76,12],[2,60,0],[2,62,1],[2,68,2],[3,501,54],[4,46,4],[4,26,2],[3,492,52],[2,72,3],[5,19,1],[2,76,4],[3,285,30],[3,498,53],[3,410,41],[2,81,5],[3,288,31],[6,98,9],[3,521,55],[2,85,6],[6,330,42],[7,277,34],[6,323,37],[7,124,13],[7,136,14],[8,982,124],[2,102,7],[9,28,7],[2,103,8],[2,104,9],[2,105,10],[2,106,11],[2,108,12],[2,117,13],[2,121,14],[9,24,5],[2,125,15],[2,138,16],[4,24,1],[4,344,40],[4,133,21],[4,139,22],[4,121,19],[10,624,40],[5,16,0],[2,144,17],[3,423,43],[3,340,37],[3,295,32],[4,62,6],[2,151,18],[9,128,25],[7,103,12],[2,155,19],[2,156,20],[2,159,21],[3,652,71],[6,342,51],[7,450,59],[7,85,8],[2,176,22],[3,251,23],[3,245,20],[9,265,47],[3,279,28],[3,247,21],[11,749,71],[2,246,23],[2,254,24],[3,377,39],[9,48,12],[2,291,25],[9,101,21],[2,304,26],[3,282,29],[9,210,37],[2,308,27],[2,312,28],[9,253,45],[2,332,29],[2,334,30],[2,341,31],[2,345,32],[2,349,33],[2,353,34],[2,375,35],[9,118,23],[7,302,37],[9,70,16],[2,388,36],[9,93,19],[12,165,10],[8,936,120],[2,392,37],[2,399,38],[2,402,39],[2,406,40],[13,21,1],[2,411,41],[2,416,42],[9,38,10],[6,106,12],[6,332,44],[2,426,43],[2,454,44],[2,482,45],[6,196,21],[2,495,46],[3,669,73],[2,509,47],[2,516,48],[2,535,49],[2,549,50],[2,558,51],[2,569,52],[7,249,31],[2,573,53],[3,559,60],[11,726,66],[2,580,54],[2,581,55],[2,587,56],[2,609,57],[2,613,58],[2,614,59],[2,621,60],[2,627,61],[2,649,62],[9,123,24],[9,16,1],[2,671,63],[2,687,64],[2,700,65],[2,718,66],[2,726,67],[2,736,68],[2,740,69],[2,743,70],[2,754,71],[14,17,0],[5,319,42],[5,347,47],[5,188,21],[13,144,24],[13,149,25],[13,154,26],[13,135,22],[2,760,72],[5,316,66],[3,114,75],[2,768,73],[10,575,30],[5,102,11],[13,117,19],[13,121,20],[9,274,48],[10,576,33],[14,18,60],[14,486,57],[2,786,74],[2,788,75],[2,789,76],[2,791,77],[2,792,78],[2,794,79],[2,795,80],[2,796,81],[8,350,46],[2,798,82],[2,800,83],[9,22,4],[2,805,84],[2,808,85],[2,809,86]];window.HOLDOC_SETS=[];</script>
 <script src="../static/app.js"></script>
 </body>
 </html>

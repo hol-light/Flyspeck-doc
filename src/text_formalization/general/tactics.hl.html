@@ -73,30 +73,30 @@
 
 <c>(* example *)</c>
 <a s=16>select_thm</a>
-    <t>`\<v>m</v>. (X:num-&gt;bool) <v>m</v> <a s=20>/\</a> (<a s=21>!</a><v>n</v>. X <v>n</v> <a s=22>==&gt;</a> <v>m</v> <m c=0>&lt;=</m> <v>n</v>)`</t> <t>`n:num`</t>;;
+    <t>`\<v>m</v>. (X:<a s=20>num</a>-&gt;<a s=21>bool</a>) <v>m</v> <a s=22>/\</a> (<a s=23>!</a><v>n</v>. X <v>n</v> <a s=24>==&gt;</a> <v>m</v> <m c=0>&lt;=</m> <v>n</v>)`</t> <t>`n:<a s=20>num</a>`</t>;;
 
-<k>let</k> <d s=26>SELECT_EXIST</d> = <m c=1>prove_by_refinement</m>(
-  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) <v>Q</v>. (<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=20>/\</a> (<a s=21>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=22>==&gt;</a> <v>Q</v> <v>t</v>)) <a s=22>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>,
+<k>let</k> <d s=28>SELECT_EXIST</d> = <m c=1>prove_by_refinement</m>(
+  <t>`<a s=23>!</a>(<v>P</v>:A-&gt;<a s=21>bool</a>) <v>Q</v>. (<a s=31>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=22>/\</a> (<a s=23>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=24>==&gt;</a> <v>Q</v> <v>t</v>)) <a s=24>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>,
   <c>(* {{{ proof *)</c>
 
   [
-  <a s=30>REPEAT</a> <a s=31>STRIP_TAC</a>;
-  <a s=6>ASSUME_TAC</a> (<a s=18>ISPECL</a>[<t>`P:(A-&gt;bool)`</t>;<t>`y:A`</t>] <a s=19>SELECT_AX</a>);
-  <a s=32>ASM_MESON_TAC</a>[];
+  <a s=32>REPEAT</a> <a s=33>STRIP_TAC</a>;
+  <a s=6>ASSUME_TAC</a> (<a s=18>ISPECL</a>[<t>`P:(A-&gt;<a s=21>bool</a>)`</t>;<t>`y:A`</t>] <a s=19>SELECT_AX</a>);
+  <a s=34>ASM_MESON_TAC</a>[];
   ]);;
 
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=33>SELECT_THM</d> = <m c=2>MESON</m>[<a s=26>SELECT_EXIST</a>]
-  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) <v>Q</v>. (((<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=22>==&gt;</a> (<a s=21>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=22>==&gt;</a> <v>Q</v> <v>t</v>))) <a s=20>/\</a> ((<a s=37>~</a>(<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>)) <a s=22>==&gt;</a>
-     (<a s=21>!</a><v>t</v>. <v>Q</v> <v>t</v>))) <a s=22>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>;;
+<k>let</k> <d s=35>SELECT_THM</d> = <m c=2>MESON</m>[<a s=28>SELECT_EXIST</a>]
+  <t>`<a s=23>!</a>(<v>P</v>:A-&gt;<a s=21>bool</a>) <v>Q</v>. (((<a s=31>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=24>==&gt;</a> (<a s=23>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=24>==&gt;</a> <v>Q</v> <v>t</v>))) <a s=22>/\</a> ((<a s=39>~</a>(<a s=31>?</a><v>y</v>. <v>P</v> <v>y</v>)) <a s=24>==&gt;</a>
+     (<a s=23>!</a><v>t</v>. <v>Q</v> <v>t</v>))) <a s=24>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>;;
 
-<k>let</k> <d s=38>SELECT_TAC</d>  =
+<k>let</k> <d s=40>SELECT_TAC</d>  =
   <k>let</k> unbeta = <m c=3>prove</m>(
-  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) (<v>Q</v>:A-&gt;bool). (<v>Q</v> ((@) <v>P</v>)) &lt;=&gt; (\<v>t</v>. <v>Q</v> <v>t</v>) ((@) <v>P</v>)`</t>,<a s=42>MESON_TAC</a>[]) <k>in</k>
-  <k>let</k> unbeta_tac = <a s=43>CONV_TAC</a> (<a s=44>HIGHER_REWRITE_CONV</a>[<a href="#L64">unbeta</a>] <k>true</k>) <k>in</k>
-  <a href="#L66">unbeta_tac</a> <a s=14>THEN</a> (<a s=45>MATCH_MP_TAC</a> <a s=33>SELECT_THM</a>) <a s=14>THEN</a> <a s=46>BETA_TAC</a> <a s=14>THEN</a> 
-  <a s=30>REPEAT</a> <a s=31>STRIP_TAC</a>;;
+  <t>`<a s=23>!</a>(<v>P</v>:A-&gt;<a s=21>bool</a>) (<v>Q</v>:A-&gt;<a s=21>bool</a>). (<v>Q</v> ((@) <v>P</v>)) &lt;=&gt; (\<v>t</v>. <v>Q</v> <v>t</v>) ((@) <v>P</v>)`</t>,<a s=44>MESON_TAC</a>[]) <k>in</k>
+  <k>let</k> unbeta_tac = <a s=45>CONV_TAC</a> (<a s=46>HIGHER_REWRITE_CONV</a>[<a href="#L64">unbeta</a>] <k>true</k>) <k>in</k>
+  <a href="#L66">unbeta_tac</a> <a s=14>THEN</a> (<a s=47>MATCH_MP_TAC</a> <a s=35>SELECT_THM</a>) <a s=14>THEN</a> <a s=48>BETA_TAC</a> <a s=14>THEN</a> 
+  <a s=32>REPEAT</a> <a s=33>STRIP_TAC</a>;;
 
 <c>(* PATTERNS *)</c>
 
@@ -124,36 +124,36 @@ let (EVERY_PAT_ASSUM:term list -&gt; thm_tactic -&gt; tactic) =
 <c>(* Well defined functions *)</c>
 
 <c>(* Harrison's lemma *)</c>
-<k>let</k> <d s=47>WELLDEFINED_FUNCTION_1</d> = <m c=3>prove</m>
- (<t>`(<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>x</v>:A. <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=21>!</a><v>x</v> <v>x'</v>. s <v>x</v> = s <v>x'</v> <a s=22>==&gt;</a> t <v>x</v> = t <v>x'</v>)`</t>,
-  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a> <a s=14>THEN</a>
-  <m c=4>EXISTS_TAC</m> <t>`<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>y</v>. <a s=21>!</a><v>x</v>:A. s <v>x</v> = <v>y</v> <a s=22>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t> <a s=14>THEN</a> 
-  <a s=51>CONJ_TAC</a> <a s=52>THENL</a>
-   [<a s=42>MESON_TAC</a>[]; <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>] <a s=14>THEN</a> 
-  <a s=42>MESON_TAC</a>[]]);;
+<k>let</k> <d s=49>WELLDEFINED_FUNCTION_1</d> = <m c=3>prove</m>
+ (<t>`(<a s=31>?</a><v>f</v>:B-&gt;C. <a s=23>!</a><v>x</v>:A. <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=23>!</a><v>x</v> <v>x'</v>. s <v>x</v> = s <v>x'</v> <a s=24>==&gt;</a> t <v>x</v> = t <v>x'</v>)`</t>,
+  <a s=47>MATCH_MP_TAC</a> <a s=50>EQ_TRANS</a> <a s=14>THEN</a>
+  <m c=4>EXISTS_TAC</m> <t>`<a s=31>?</a><v>f</v>:B-&gt;C. <a s=23>!</a><v>y</v>. <a s=23>!</a><v>x</v>:A. s <v>x</v> = <v>y</v> <a s=24>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t> <a s=14>THEN</a> 
+  <a s=53>CONJ_TAC</a> <a s=54>THENL</a>
+   [<a s=44>MESON_TAC</a>[]; <a s=55>REWRITE_TAC</a>[<a s=56>GSYM</a> <a s=57>SKOLEM_THM</a>] <a s=14>THEN</a> 
+  <a s=44>MESON_TAC</a>[]]);;
 
-<k>let</k> <d s=56>WELLDEFINED_FUNCTION_1P</d> = <m c=1>prove_by_refinement</m>
- (<t>`<a s=21>!</a><v>P</v>. ((<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>x</v>:A. <v>P</v> <v>x</v> <a s=22>==&gt;</a> <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=21>!</a><v>x</v> <v>x'</v>. <v>P</v> <v>x</v> <a s=20>/\</a> <v>P</v> <v>x'</v> <a s=20>/\</a> s <v>x</v> = s <v>x'</v> <a s=22>==&gt;</a> t <v>x</v> = t <v>x'</v>))`</t>,
+<k>let</k> <d s=58>WELLDEFINED_FUNCTION_1P</d> = <m c=1>prove_by_refinement</m>
+ (<t>`<a s=23>!</a><v>P</v>. ((<a s=31>?</a><v>f</v>:B-&gt;C. <a s=23>!</a><v>x</v>:A. <v>P</v> <v>x</v> <a s=24>==&gt;</a> <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=23>!</a><v>x</v> <v>x'</v>. <v>P</v> <v>x</v> <a s=22>/\</a> <v>P</v> <v>x'</v> <a s=22>/\</a> s <v>x</v> = s <v>x'</v> <a s=24>==&gt;</a> t <v>x</v> = t <v>x'</v>))`</t>,
 [
-  <a s=57>GEN_TAC</a>;
-  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a>;
-  <m c=4>EXISTS_TAC</m> <t>`<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>y</v>. <a s=21>!</a><v>x</v>:A. P <v>x</v> <a s=20>/\</a> s <v>x</v> = <v>y</v> <a s=22>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t>;
-  <a s=51>CONJ_TAC</a>;
-    (<a s=42>MESON_TAC</a>[]);
-  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>];
-  (<a s=42>MESON_TAC</a>[])
+  <a s=59>GEN_TAC</a>;
+  <a s=47>MATCH_MP_TAC</a> <a s=50>EQ_TRANS</a>;
+  <m c=4>EXISTS_TAC</m> <t>`<a s=31>?</a><v>f</v>:B-&gt;C. <a s=23>!</a><v>y</v>. <a s=23>!</a><v>x</v>:A. P <v>x</v> <a s=22>/\</a> s <v>x</v> = <v>y</v> <a s=24>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t>;
+  <a s=53>CONJ_TAC</a>;
+    (<a s=44>MESON_TAC</a>[]);
+  <a s=55>REWRITE_TAC</a>[<a s=56>GSYM</a> <a s=57>SKOLEM_THM</a>];
+  (<a s=44>MESON_TAC</a>[])
 ]);;
 
-<k>let</k> <d s=58>WELLDEFINED_FUNCTION_2b</d> = <m c=1>prove_by_refinement</m>(
-<t>`(<a s=29>?</a><v>f</v>:C-&gt;D. (<a s=21>!</a><v>x</v>:A y:B. P <v>x</v> y <a s=22>==&gt;</a> <v>f</v>(s <v>x</v> y) = t <v>x</v> y)) &lt;=&gt; 
-   (<a s=21>!</a><v>x</v> <v>x'</v> <v>y</v> <v>y'</v>. (P <v>x</v> <v>y</v> <a s=20>/\</a> P <v>x'</v> <v>y'</v> <a s=20>/\</a> (s <v>x</v> <v>y</v> = s <v>x'</v> <v>y'</v>)) <a s=22>==&gt;</a> t <v>x</v> <v>y</v> = t <v>x'</v> <v>y'</v>)`</t>,
+<k>let</k> <d s=60>WELLDEFINED_FUNCTION_2b</d> = <m c=1>prove_by_refinement</m>(
+<t>`(<a s=31>?</a><v>f</v>:C-&gt;D. (<a s=23>!</a><v>x</v>:A y:B. P <v>x</v> y <a s=24>==&gt;</a> <v>f</v>(s <v>x</v> y) = t <v>x</v> y)) &lt;=&gt; 
+   (<a s=23>!</a><v>x</v> <v>x'</v> <v>y</v> <v>y'</v>. (P <v>x</v> <v>y</v> <a s=22>/\</a> P <v>x'</v> <v>y'</v> <a s=22>/\</a> (s <v>x</v> <v>y</v> = s <v>x'</v> <v>y'</v>)) <a s=24>==&gt;</a> t <v>x</v> <v>y</v> = t <v>x'</v> <v>y'</v>)`</t>,
 [
-  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a> ;
-  <m c=4>EXISTS_TAC</m>  <t>`<a s=29>?</a><v>f</v>:C-&gt;D. <a s=21>!</a><v>z</v>. <a s=21>!</a><v>x</v>:A y:B. ((P <v>x</v> y) <a s=20>/\</a> (s <v>x</v> y = <v>z</v>)) <a s=22>==&gt;</a> <v>f</v> <v>z</v> = t <v>x</v> y`</t>;
-  <a s=51>CONJ_TAC</a>;
-  <a s=42>MESON_TAC</a>[];
-  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>];
-  <a s=42>MESON_TAC</a>[];
+  <a s=47>MATCH_MP_TAC</a> <a s=50>EQ_TRANS</a> ;
+  <m c=4>EXISTS_TAC</m>  <t>`<a s=31>?</a><v>f</v>:C-&gt;D. <a s=23>!</a><v>z</v>. <a s=23>!</a><v>x</v>:A y:B. ((P <v>x</v> y) <a s=22>/\</a> (s <v>x</v> y = <v>z</v>)) <a s=24>==&gt;</a> <v>f</v> <v>z</v> = t <v>x</v> y`</t>;
+  <a s=53>CONJ_TAC</a>;
+  <a s=44>MESON_TAC</a>[];
+  <a s=55>REWRITE_TAC</a>[<a s=56>GSYM</a> <a s=57>SKOLEM_THM</a>];
+  <a s=44>MESON_TAC</a>[];
 ]);;
 
 
@@ -161,7 +161,7 @@ let (EVERY_PAT_ASSUM:term list -&gt; thm_tactic -&gt; tactic) =
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[121,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[502,"../../../hol-light/nums.ml.html"],[475,"../../../hol-light/equal.ml.html"],[465,"../../../hol-light/bool.ml.html"],[471,"../../../hol-light/class.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[498,"../../../hol-light/meson.ml.html"],[474,"../../../hol-light/drule.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[514,"../../../hol-light/simp.ml.html"]];window.HOLDOC_SYMBOLS=[[0,9,0],[0,13,1],[1,189,18],[1,698,91],[1,528,66],[1,629,76],[1,249,32],[0,18,2],[1,273,38],[2,28,7],[0,20,3],[0,24,4],[3,257,24],[1,466,61],[1,134,8],[4,165,21],[0,39,5],[5,371,42],[6,294,36],[7,53,7],[6,98,68],[6,244,70],[6,159,69],[8,75,564],[9,274,273],[10,44795,2797],[0,47,6],[11,151,23],[12,5,1],[6,326,71],[1,183,16],[1,688,89],[13,979,70],[0,59,7],[13,987,72],[11,153,25],[12,7,3],[6,429,74],[0,63,8],[1,907,115],[11,150,22],[12,4,0],[13,981,71],[1,350,46],[14,520,18],[1,582,73],[1,410,55],[0,96,9],[15,33,4],[1,474,64],[11,256,44],[1,538,67],[1,134,9],[16,666,55],[5,373,43],[7,418,57],[0,104,10],[1,518,65],[0,116,11]];window.HOLDOC_SETS=[[23,24,25],[27,28],[34,35,36],[39,40,41],[49,50]];</script>
+<script>window.HOLDOC_FILES=[[121,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[502,"../../../hol-light/nums.ml.html"],[475,"../../../hol-light/equal.ml.html"],[465,"../../../hol-light/bool.ml.html"],[471,"../../../hol-light/class.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[498,"../../../hol-light/meson.ml.html"],[474,"../../../hol-light/drule.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[514,"../../../hol-light/simp.ml.html"]];window.HOLDOC_SYMBOLS=[[0,9,0],[0,13,1],[1,189,18],[1,698,91],[1,528,66],[1,629,76],[1,249,32],[0,18,2],[1,273,38],[2,28,7],[0,20,3],[0,24,4],[3,257,24],[1,466,61],[1,134,8],[4,165,21],[0,39,5],[5,371,42],[6,294,36],[7,53,7],[4,62,38],[3,114,75],[6,98,68],[6,244,70],[6,159,69],[8,75,564],[9,274,273],[10,44795,2797],[0,47,6],[11,151,23],[12,5,1],[6,326,71],[1,183,16],[1,688,89],[13,979,70],[0,59,7],[13,987,72],[11,153,25],[12,7,3],[6,429,74],[0,63,8],[1,907,115],[11,150,22],[12,4,0],[13,981,71],[1,350,46],[14,520,18],[1,582,73],[1,410,55],[0,96,9],[15,33,4],[1,474,64],[11,256,44],[1,538,67],[1,134,9],[16,666,55],[5,373,43],[7,418,57],[0,104,10],[1,518,65],[0,116,11]];window.HOLDOC_SETS=[[25,26,27],[29,30],[36,37,38],[41,42,43],[51,52]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

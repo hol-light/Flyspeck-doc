@@ -105,472 +105,472 @@
   <a s=25>NUM_SUC_CONV</a> (<a s=26>mk_comb</a> (<a s=27>suc_op_num</a>, <a href="#L47">i_tm</a>));;
 
 <k>let</k> <d s=28>eval_eq0</d> =
-  <k>let</k> eq_const = <t>`(=):num-&gt;num-&gt;bool`</t> <k>and</k>
+  <k>let</k> eq_const = <t>`(=):<a s=29>num</a>-&gt;<a s=29>num</a>-&gt;<a s=30>bool</a>`</t> <k>and</k>
       zero_const = <t>`0`</t> <k>in</k>
     <k>fun</k> i_tm -&gt;
-      <a s=29>NUM_EQ_CONV</a> (<a s=26>mk_comb</a> (<a s=26>mk_comb</a> (<a href="#L51">eq_const</a>, <a href="#L53">i_tm</a>), <a href="#L52">zero_const</a>));;
+      <a s=31>NUM_EQ_CONV</a> (<a s=26>mk_comb</a> (<a s=26>mk_comb</a> (<a href="#L51">eq_const</a>, <a href="#L53">i_tm</a>), <a href="#L52">zero_const</a>));;
 
-<k>let</k> <d s=30>eval_even</d> =
-  <k>let</k> b0_th = <a s=31>prove</a>(<t>`<a s=32>EVEN</a> (NUMERAL (BIT0 n)) &lt;=&gt; <a s=33>T</a>`</t>, <a s=34>REWRITE_TAC</a>[<a s=35>ARITH_EVEN</a>]) <k>and</k>
-      b1_th = <a s=31>prove</a>(<t>`<a s=32>EVEN</a> (NUMERAL (BIT1 n)) &lt;=&gt; <a s=36>F</a>`</t>, <a s=34>REWRITE_TAC</a>[<a s=35>ARITH_EVEN</a>]) <k>and</k>
-      z_th = <a s=31>prove</a>(<t>`<a s=32>EVEN</a> (NUMERAL <a s=37>_0</a>) &lt;=&gt; <a s=33>T</a>`</t>, <a s=34>REWRITE_TAC</a>[<a s=35>ARITH_EVEN</a>]) <k>in</k>
+<k>let</k> <d s=32>eval_even</d> =
+  <k>let</k> b0_th = <a s=33>prove</a>(<t>`<a s=34>EVEN</a> (NUMERAL (BIT0 n)) &lt;=&gt; <a s=35>T</a>`</t>, <a s=36>REWRITE_TAC</a>[<a s=37>ARITH_EVEN</a>]) <k>and</k>
+      b1_th = <a s=33>prove</a>(<t>`<a s=34>EVEN</a> (NUMERAL (BIT1 n)) &lt;=&gt; <a s=38>F</a>`</t>, <a s=36>REWRITE_TAC</a>[<a s=37>ARITH_EVEN</a>]) <k>and</k>
+      z_th = <a s=33>prove</a>(<t>`<a s=34>EVEN</a> (NUMERAL <a s=39>_0</a>) &lt;=&gt; <a s=35>T</a>`</t>, <a s=36>REWRITE_TAC</a>[<a s=37>ARITH_EVEN</a>]) <k>in</k>
     <k>fun</k> i_tm -&gt;
-      <k>let</k> m_tm = <a s=38>rand</a> <a href="#L60">i_tm</a> <k>in</k>
-	<k>if</k> <a href="#L61">m_tm</a> = <a s=39>zero_const</a> <k>then</k>
+      <k>let</k> m_tm = <a s=40>rand</a> <a href="#L60">i_tm</a> <k>in</k>
+	<k>if</k> <a href="#L61">m_tm</a> = <a s=41>zero_const</a> <k>then</k>
 	  <a href="#L59">z_th</a>
 	<k>else</k>
-	  <k>let</k> b_tm, n_tm = <a s=40>dest_comb</a> <a href="#L61">m_tm</a> <k>in</k>
-	    <k>if</k> fst (<a s=41>dest_const</a> <a href="#L65">b_tm</a>) = <g>"BIT0"</g> <k>then</k>
-	      <a s=42>INST</a>[n_tm, <a s=43>n_var_num</a>] <a href="#L57">b0_th</a>
+	  <k>let</k> b_tm, n_tm = <a s=42>dest_comb</a> <a href="#L61">m_tm</a> <k>in</k>
+	    <k>if</k> fst (<a s=43>dest_const</a> <a href="#L65">b_tm</a>) = <g>"BIT0"</g> <k>then</k>
+	      <a s=44>INST</a>[n_tm, <a s=45>n_var_num</a>] <a href="#L57">b0_th</a>
 	    <k>else</k>
-	      <a s=42>INST</a>[n_tm, <a s=43>n_var_num</a>] <a href="#L58">b1_th</a>;;
+	      <a s=44>INST</a>[n_tm, <a s=45>n_var_num</a>] <a href="#L58">b1_th</a>;;
 
-<k>let</k> <d s=44>eval_mul2</d> =
-  <k>let</k> mul2_th = <a s=31>prove</a>(<t>`2 <m c=0>*</m> NUMERAL n = NUMERAL (BIT0 n)`</t>,
-		      <a s=34>REWRITE_TAC</a>[<a s=48>ARITH_RULE</a> <t>`2 <m c=0>*</m> a = a <m c=1>+</m> a`</t>; <a s=52>BIT0</a>; <a s=53>NUMERAL</a>]) <k>in</k>
+<k>let</k> <d s=46>eval_mul2</d> =
+  <k>let</k> mul2_th = <a s=33>prove</a>(<t>`2 <m c=0>*</m> NUMERAL n = NUMERAL (BIT0 n)`</t>,
+		      <a s=36>REWRITE_TAC</a>[<a s=50>ARITH_RULE</a> <t>`2 <m c=0>*</m> a = a <m c=1>+</m> a`</t>; <a s=54>BIT0</a>; <a s=55>NUMERAL</a>]) <k>in</k>
     <k>fun</k> i_tm -&gt;
-      <k>let</k> n_tm = <a s=38>rand</a> <a href="#L74">i_tm</a> <k>in</k>
-	<a s=42>INST</a>[<a href="#L75">n_tm</a>, <a s=43>n_var_num</a>] <a href="#L72">mul2_th</a>;;
+      <k>let</k> n_tm = <a s=40>rand</a> <a href="#L74">i_tm</a> <k>in</k>
+	<a s=44>INST</a>[<a href="#L75">n_tm</a>, <a s=45>n_var_num</a>] <a href="#L72">mul2_th</a>;;
 
-<k>let</k> <d s=54>float_pow_pos_suc_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`float_num <a s=36>F</a> n e <m c=2>pow</m> j <m c=3>&lt;=</m> t <a s=61>/\</a> float_num <a s=36>F</a> n e <m c=0>*</m> t <m c=3>&lt;=</m> hi <a s=61>/\</a>  <a s=62>SUC</a> j = i
-     <a s=63>==&gt;</a> float_num <a s=36>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a> (<a s=66>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=34>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L81">th</a>])) <a s=65>THEN</a>
-     <a s=34>REWRITE_TAC</a>[<a s=67>real_pow</a>] <a s=65>THEN</a> <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-     <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n e <m c=0>*</m> t`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=72>REAL_LE_MUL2</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <a s=74>REAL_LE_REFL</a>] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=75>REAL_POW_LE</a> <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>]);;
+<k>let</k> <d s=56>float_pow_pos_suc_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`float_num <a s=38>F</a> n e <m c=2>pow</m> j <m c=3>&lt;=</m> t <a s=63>/\</a> float_num <a s=38>F</a> n e <m c=0>*</m> t <m c=3>&lt;=</m> hi <a s=63>/\</a>  <a s=64>SUC</a> j = i
+     <a s=65>==&gt;</a> float_num <a s=38>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a> (<a s=68>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=36>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L81">th</a>])) <a s=67>THEN</a>
+     <a s=36>REWRITE_TAC</a>[<a s=69>real_pow</a>] <a s=67>THEN</a> <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+     <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n e <m c=0>*</m> t`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=74>REAL_LE_MUL2</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <a s=76>REAL_LE_REFL</a>] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=77>REAL_POW_LE</a> <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>]);;
 
-<k>let</k> <d s=76>float_pow_pos_double_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`float_num <a s=36>F</a> n e <m c=2>pow</m> j <m c=3>&lt;=</m> t <a s=61>/\</a> t <m c=0>*</m> t <m c=3>&lt;=</m> hi <a s=61>/\</a> 2 <m c=0>*</m> j = i
-       <a s=63>==&gt;</a> float_num <a s=36>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a> (<a s=66>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=34>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L90">th</a>])) <a s=65>THEN</a>
-     <a s=77>ONCE_REWRITE_TAC</a>[<a s=78>MULT_SYM</a>] <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=79>REAL_POW_POW</a>; <a s=80>REAL_POW_2</a>] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a> <a s=70>EXISTS_TAC</a> <t>`t <m c=0>*</m> t:<a s=81>real</a>`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=72>REAL_LE_MUL2</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <a s=74>REAL_LE_REFL</a>] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=75>REAL_POW_LE</a> <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>]);;
+<k>let</k> <d s=78>float_pow_pos_double_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`float_num <a s=38>F</a> n e <m c=2>pow</m> j <m c=3>&lt;=</m> t <a s=63>/\</a> t <m c=0>*</m> t <m c=3>&lt;=</m> hi <a s=63>/\</a> 2 <m c=0>*</m> j = i
+       <a s=65>==&gt;</a> float_num <a s=38>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a> (<a s=68>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=36>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L90">th</a>])) <a s=67>THEN</a>
+     <a s=79>ONCE_REWRITE_TAC</a>[<a s=80>MULT_SYM</a>] <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=81>REAL_POW_POW</a>; <a s=82>REAL_POW_2</a>] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a> <a s=72>EXISTS_TAC</a> <t>`t <m c=0>*</m> t:<a s=83>real</a>`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=74>REAL_LE_MUL2</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <a s=76>REAL_LE_REFL</a>] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=77>REAL_POW_LE</a> <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>]);;
 
-<k>let</k> <d s=82>float_pow0_hi</d> = (<a s=83>REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=31>prove</a>)
+<k>let</k> <d s=84>float_pow0_hi</d> = (<a s=85>REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=33>prove</a>)
   (<t>`x <m c=2>pow</m> 0 <m c=3>&lt;=</m> <m c=4>&amp;</m>1`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=67>real_pow</a>; <a s=74>REAL_LE_REFL</a>]);;
+   <a s=36>REWRITE_TAC</a>[<a s=69>real_pow</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=86>float_pow1_hi</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
+<k>let</k> <d s=88>float_pow1_hi</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
   (<t>`x <m c=2>pow</m> 1 <m c=3>&lt;=</m> x`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=87>REAL_POW_1</a>; <a s=74>REAL_LE_REFL</a>]);;
+   <a s=36>REWRITE_TAC</a>[<a s=89>REAL_POW_1</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=88>float_pow2_hi</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`x <m c=0>*</m> x <m c=3>&lt;=</m> hi <a s=63>==&gt;</a> x <m c=2>pow</m> 2 <m c=3>&lt;=</m> hi`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=80>REAL_POW_2</a>]);;
+<k>let</k> <d s=90>float_pow2_hi</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`x <m c=0>*</m> x <m c=3>&lt;=</m> hi <a s=65>==&gt;</a> x <m c=2>pow</m> 2 <m c=3>&lt;=</m> hi`</t>, 
+   <a s=36>REWRITE_TAC</a>[<a s=82>REAL_POW_2</a>]);;
 
-<k>let</k> <d s=89>float_pow_pos_suc_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`float_num <a s=36>F</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=36>F</a> n e <m c=2>pow</m> j <a s=61>/\</a> 
-     lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n e <m c=0>*</m> float_num <a s=36>F</a> n1 e1 <a s=61>/\</a>  <a s=62>SUC</a> j = i
-     <a s=63>==&gt;</a> lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n e <m c=2>pow</m> i`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a> (<a s=66>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=34>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L112">th</a>])) <a s=65>THEN</a>
-     <a s=34>REWRITE_TAC</a>[<a s=67>real_pow</a>] <a s=65>THEN</a> <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-     <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n e <m c=0>*</m> float_num <a s=36>F</a> n1 e1`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=72>REAL_LE_MUL2</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <a s=74>REAL_LE_REFL</a>]);;
+<k>let</k> <d s=91>float_pow_pos_suc_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`float_num <a s=38>F</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=38>F</a> n e <m c=2>pow</m> j <a s=63>/\</a> 
+     lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n e <m c=0>*</m> float_num <a s=38>F</a> n1 e1 <a s=63>/\</a>  <a s=64>SUC</a> j = i
+     <a s=65>==&gt;</a> lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n e <m c=2>pow</m> i`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a> (<a s=68>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=36>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L112">th</a>])) <a s=67>THEN</a>
+     <a s=36>REWRITE_TAC</a>[<a s=69>real_pow</a>] <a s=67>THEN</a> <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+     <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n e <m c=0>*</m> float_num <a s=38>F</a> n1 e1`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=74>REAL_LE_MUL2</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=90>float_pow_pos_double_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`float_num <a s=36>F</a> n1 e1 <m c=3>&lt;=</m> x <m c=2>pow</m> j <a s=61>/\</a> lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n1 e1 <m c=0>*</m> float_num <a s=36>F</a> n1 e1 <a s=61>/\</a> 2 <m c=0>*</m> j = i
-       <a s=63>==&gt;</a> lo <m c=3>&lt;=</m> x <m c=2>pow</m> i`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a> (<a s=66>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=34>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L120">th</a>])) <a s=65>THEN</a>
-     <a s=77>ONCE_REWRITE_TAC</a>[<a s=78>MULT_SYM</a>] <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=79>REAL_POW_POW</a>] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a> <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n1 e1 <m c=2>pow</m> 2`</t> <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[<a s=80>REAL_POW_2</a>] <a s=65>THEN</a>
-     <a s=68>MATCH_MP_TAC</a> <a s=72>REAL_LE_MUL2</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <a s=74>REAL_LE_REFL</a>]);;
+<k>let</k> <d s=92>float_pow_pos_double_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`float_num <a s=38>F</a> n1 e1 <m c=3>&lt;=</m> x <m c=2>pow</m> j <a s=63>/\</a> lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n1 e1 <m c=0>*</m> float_num <a s=38>F</a> n1 e1 <a s=63>/\</a> 2 <m c=0>*</m> j = i
+       <a s=65>==&gt;</a> lo <m c=3>&lt;=</m> x <m c=2>pow</m> i`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a> (<a s=68>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=36>REWRITE_TAC</a>[<a s=20>SYM</a> <a href="#L120">th</a>])) <a s=67>THEN</a>
+     <a s=79>ONCE_REWRITE_TAC</a>[<a s=80>MULT_SYM</a>] <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=81>REAL_POW_POW</a>] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a> <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n1 e1 <m c=2>pow</m> 2`</t> <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[<a s=82>REAL_POW_2</a>] <a s=67>THEN</a>
+     <a s=70>MATCH_MP_TAC</a> <a s=74>REAL_LE_MUL2</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=91>float_pow0_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=83>REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=31>prove</a>)
+<k>let</k> <d s=93>float_pow0_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=85>REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=33>prove</a>)
   (<t>`<m c=4>&amp;</m>1 <m c=3>&lt;=</m> x <m c=2>pow</m> 0`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=67>real_pow</a>; <a s=74>REAL_LE_REFL</a>]);;
+   <a s=36>REWRITE_TAC</a>[<a s=69>real_pow</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=92>float_pow1_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
+<k>let</k> <d s=94>float_pow1_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
   (<t>`x <m c=3>&lt;=</m> x <m c=2>pow</m> 1`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=87>REAL_POW_1</a>; <a s=74>REAL_LE_REFL</a>]);;
+   <a s=36>REWRITE_TAC</a>[<a s=89>REAL_POW_1</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=93>float_pow2_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`lo <m c=3>&lt;=</m> x <m c=0>*</m> x <a s=63>==&gt;</a> lo <m c=3>&lt;=</m> x <m c=2>pow</m> 2`</t>, 
-   <a s=34>REWRITE_TAC</a>[<a s=80>REAL_POW_2</a>]);;
+<k>let</k> <d s=95>float_pow2_lo</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`lo <m c=3>&lt;=</m> x <m c=0>*</m> x <a s=65>==&gt;</a> lo <m c=3>&lt;=</m> x <m c=2>pow</m> 2`</t>, 
+   <a s=36>REWRITE_TAC</a>[<a s=82>REAL_POW_2</a>]);;
 
-<k>let</k> <d s=94>float_pow_neg_even_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`(<a s=32>EVEN</a> i &lt;=&gt; <a s=33>T</a>) <a s=61>/\</a> float_num <a s=36>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi
-     <a s=63>==&gt;</a> float_num <a s=33>T</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=95>SUBGOAL_THEN</a> <t>`float_num <a s=33>T</a> n e <m c=2>pow</m> i = float_num <a s=36>F</a> n e <m c=2>pow</m> i`</t> <a s=96>ASSUME_TAC</a> <a s=97>THENL</a> [
-       <a s=71>ASM_REWRITE_TAC</a>[<a s=98>REAL_POW_EQ_EQ</a>; <a s=99>FLOAT_ABS</a>];
-       <a s=100>ALL_TAC</a>
-     ] <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[]);;
+<k>let</k> <d s=96>float_pow_neg_even_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`(<a s=34>EVEN</a> i &lt;=&gt; <a s=35>T</a>) <a s=63>/\</a> float_num <a s=38>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi
+     <a s=65>==&gt;</a> float_num <a s=35>T</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> hi`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=97>SUBGOAL_THEN</a> <t>`float_num <a s=35>T</a> n e <m c=2>pow</m> i = float_num <a s=38>F</a> n e <m c=2>pow</m> i`</t> <a s=98>ASSUME_TAC</a> <a s=99>THENL</a> [
+       <a s=73>ASM_REWRITE_TAC</a>[<a s=100>REAL_POW_EQ_EQ</a>; <a s=101>FLOAT_ABS</a>];
+       <a s=102>ALL_TAC</a>
+     ] <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=101>float_pow_neg_even_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`(<a s=32>EVEN</a> i &lt;=&gt; <a s=33>T</a>) <a s=61>/\</a> lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n e <m c=2>pow</m> i
-     <a s=63>==&gt;</a> lo <m c=3>&lt;=</m> float_num <a s=33>T</a> n e <m c=2>pow</m> i`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=95>SUBGOAL_THEN</a> <t>`float_num <a s=33>T</a> n e <m c=2>pow</m> i = float_num <a s=36>F</a> n e <m c=2>pow</m> i`</t> <a s=96>ASSUME_TAC</a> <a s=97>THENL</a> [
-       <a s=71>ASM_REWRITE_TAC</a>[<a s=98>REAL_POW_EQ_EQ</a>; <a s=99>FLOAT_ABS</a>];
-       <a s=100>ALL_TAC</a>
-     ] <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[]);;
+<k>let</k> <d s=103>float_pow_neg_even_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`(<a s=34>EVEN</a> i &lt;=&gt; <a s=35>T</a>) <a s=63>/\</a> lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n e <m c=2>pow</m> i
+     <a s=65>==&gt;</a> lo <m c=3>&lt;=</m> float_num <a s=35>T</a> n e <m c=2>pow</m> i`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=97>SUBGOAL_THEN</a> <t>`float_num <a s=35>T</a> n e <m c=2>pow</m> i = float_num <a s=38>F</a> n e <m c=2>pow</m> i`</t> <a s=98>ASSUME_TAC</a> <a s=99>THENL</a> [
+       <a s=73>ASM_REWRITE_TAC</a>[<a s=100>REAL_POW_EQ_EQ</a>; <a s=101>FLOAT_ABS</a>];
+       <a s=102>ALL_TAC</a>
+     ] <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=102>float_pow_neg_odd_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`(<a s=32>EVEN</a> i &lt;=&gt; <a s=36>F</a>) <a s=61>/\</a> float_num <a s=36>F</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=36>F</a> n e <m c=2>pow</m> i
-     <a s=63>==&gt;</a> float_num <a s=33>T</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> float_num <a s=33>T</a> n1 e1`</t>,
-   <a s=103>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=104>SPEC</a> <t>`<a s=36>F</a>`</t>) <a s=105>FLOAT_NEG</a>) <a s=65>THEN</a> <a s=106>SIMP_TAC</a>[] <a s=65>THEN</a> <a s=107>REPEAT</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[<a s=108>REAL_POW_NEG</a>; <a s=109>REAL_LE_NEG2</a>]);;
+<k>let</k> <d s=104>float_pow_neg_odd_hi_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`(<a s=34>EVEN</a> i &lt;=&gt; <a s=38>F</a>) <a s=63>/\</a> float_num <a s=38>F</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=38>F</a> n e <m c=2>pow</m> i
+     <a s=65>==&gt;</a> float_num <a s=35>T</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> float_num <a s=35>T</a> n1 e1`</t>,
+   <a s=105>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=106>SPEC</a> <t>`<a s=38>F</a>`</t>) <a s=107>FLOAT_NEG</a>) <a s=67>THEN</a> <a s=108>SIMP_TAC</a>[] <a s=67>THEN</a> <a s=109>REPEAT</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[<a s=110>REAL_POW_NEG</a>; <a s=111>REAL_LE_NEG2</a>]);;
 
-<k>let</k> <d s=110>float_pow_neg_odd_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`(<a s=32>EVEN</a> i &lt;=&gt; <a s=36>F</a>) <a s=61>/\</a> float_num <a s=36>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> float_num <a s=36>F</a> n1 e1
-     <a s=63>==&gt;</a> float_num <a s=33>T</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=33>T</a> n e <m c=2>pow</m> i`</t>,
-   <a s=103>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=104>SPEC</a> <t>`<a s=36>F</a>`</t>) <a s=105>FLOAT_NEG</a>) <a s=65>THEN</a> <a s=106>SIMP_TAC</a>[] <a s=65>THEN</a> <a s=107>REPEAT</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[<a s=108>REAL_POW_NEG</a>; <a s=109>REAL_LE_NEG2</a>]);;
+<k>let</k> <d s=112>float_pow_neg_odd_lo_th</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`(<a s=34>EVEN</a> i &lt;=&gt; <a s=38>F</a>) <a s=63>/\</a> float_num <a s=38>F</a> n e <m c=2>pow</m> i <m c=3>&lt;=</m> float_num <a s=38>F</a> n1 e1
+     <a s=65>==&gt;</a> float_num <a s=35>T</a> n1 e1 <m c=3>&lt;=</m> float_num <a s=35>T</a> n e <m c=2>pow</m> i`</t>,
+   <a s=105>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=106>SPEC</a> <t>`<a s=38>F</a>`</t>) <a s=107>FLOAT_NEG</a>) <a s=67>THEN</a> <a s=108>SIMP_TAC</a>[] <a s=67>THEN</a> <a s=109>REPEAT</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[<a s=110>REAL_POW_NEG</a>; <a s=111>REAL_LE_NEG2</a>]);;
 
 
-<k>let</k> <d s=111>float_pow_pos_suc_hi</d> pp x_tm t_th =
-  <k>let</k> _, n_tm, e_tm = <a s=112>dest_float</a> <a href="#L171">x_tm</a> <k>in</k>
-  <k>let</k> ltm, t_tm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L171">t_th</a>) <k>in</k>
-  <k>let</k> j_tm = <a s=38>rand</a> (<a s=38>rand</a> <a href="#L173">ltm</a>) <k>in</k>
+<k>let</k> <d s=113>float_pow_pos_suc_hi</d> pp x_tm t_th =
+  <k>let</k> _, n_tm, e_tm = <a s=114>dest_float</a> <a href="#L171">x_tm</a> <k>in</k>
+  <k>let</k> ltm, t_tm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L171">t_th</a>) <k>in</k>
+  <k>let</k> j_tm = <a s=40>rand</a> (<a s=40>rand</a> <a href="#L173">ltm</a>) <k>in</k>
   <k>let</k> suc_j = <a s=24>eval_suc</a> <a href="#L174">j_tm</a> <k>in</k>
-  <k>let</k> i_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L175">suc_j</a>) <k>in</k>
-  <k>let</k> mul_hi = <a s=114>float_mul_hi</a> <a href="#L171">pp</a> <a href="#L171">x_tm</a> t_tm <k>in</k>
-  <k>let</k> hi_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L177">mul_hi</a>) <k>in</k>
-  <k>let</k> th0 = <a s=42>INST</a>[n_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L174">j_tm</a>, <a s=116>j_var_num</a>;
-		 t_tm, <a s=117>t_var_real</a>; <a href="#L178">hi_tm</a>, <a s=118>hi_var_real</a>;
-		 <a href="#L176">i_tm</a>, <a s=119>i_var_num</a>] <a s=54>float_pow_pos_suc_hi_th</a> <k>in</k>
-    <a s=120>MY_PROVE_HYP</a> <a href="#L171">t_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L177">mul_hi</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L175">suc_j</a> <a href="#L179">th0</a>));;
+  <k>let</k> i_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L175">suc_j</a>) <k>in</k>
+  <k>let</k> mul_hi = <a s=116>float_mul_hi</a> <a href="#L171">pp</a> <a href="#L171">x_tm</a> t_tm <k>in</k>
+  <k>let</k> hi_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L177">mul_hi</a>) <k>in</k>
+  <k>let</k> th0 = <a s=44>INST</a>[n_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L174">j_tm</a>, <a s=118>j_var_num</a>;
+		 t_tm, <a s=119>t_var_real</a>; <a href="#L178">hi_tm</a>, <a s=120>hi_var_real</a>;
+		 <a href="#L176">i_tm</a>, <a s=121>i_var_num</a>] <a s=56>float_pow_pos_suc_hi_th</a> <k>in</k>
+    <a s=122>MY_PROVE_HYP</a> <a href="#L171">t_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L177">mul_hi</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L175">suc_j</a> <a href="#L179">th0</a>));;
 
-<k>let</k> <d s=121>float_pow_pos_suc_lo</d> pp x_tm t_th =
-  <k>let</k> _, n_tm, e_tm = <a s=112>dest_float</a> <a href="#L184">x_tm</a> <k>in</k>
-  <k>let</k> ltm, rtm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L184">t_th</a>) <k>in</k>
-  <k>let</k> t_tm = <a s=38>rand</a> <a href="#L186">ltm</a> <k>in</k>
-  <k>let</k> j_tm = <a s=38>rand</a> rtm <k>in</k>
-  <k>let</k> _, n1_tm, e1_tm = <a s=112>dest_float</a> <a href="#L187">t_tm</a> <k>in</k>
+<k>let</k> <d s=123>float_pow_pos_suc_lo</d> pp x_tm t_th =
+  <k>let</k> _, n_tm, e_tm = <a s=114>dest_float</a> <a href="#L184">x_tm</a> <k>in</k>
+  <k>let</k> ltm, rtm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L184">t_th</a>) <k>in</k>
+  <k>let</k> t_tm = <a s=40>rand</a> <a href="#L186">ltm</a> <k>in</k>
+  <k>let</k> j_tm = <a s=40>rand</a> rtm <k>in</k>
+  <k>let</k> _, n1_tm, e1_tm = <a s=114>dest_float</a> <a href="#L187">t_tm</a> <k>in</k>
   <k>let</k> suc_j = <a s=24>eval_suc</a> <a href="#L188">j_tm</a> <k>in</k>
-  <k>let</k> i_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L190">suc_j</a>) <k>in</k>
-  <k>let</k> mul_lo = <a s=122>float_mul_lo</a> <a href="#L184">pp</a> <a href="#L184">x_tm</a> <a href="#L187">t_tm</a> <k>in</k>
-  <k>let</k> lo_tm = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L192">mul_lo</a>) <k>in</k>
-  <k>let</k> th0 = <a s=42>INST</a>[n_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L188">j_tm</a>, <a s=116>j_var_num</a>;
-		 n1_tm, <a s=124>n1_var_num</a>; e1_tm, <a s=125>e1_var_num</a>; <a href="#L193">lo_tm</a>, <a s=126>lo_var_real</a>;
-		 <a href="#L191">i_tm</a>, <a s=119>i_var_num</a>] <a s=89>float_pow_pos_suc_lo_th</a> <k>in</k>
-    <a s=120>MY_PROVE_HYP</a> <a href="#L184">t_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L192">mul_lo</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L190">suc_j</a> <a href="#L194">th0</a>));;
+  <k>let</k> i_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L190">suc_j</a>) <k>in</k>
+  <k>let</k> mul_lo = <a s=124>float_mul_lo</a> <a href="#L184">pp</a> <a href="#L184">x_tm</a> <a href="#L187">t_tm</a> <k>in</k>
+  <k>let</k> lo_tm = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L192">mul_lo</a>) <k>in</k>
+  <k>let</k> th0 = <a s=44>INST</a>[n_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L188">j_tm</a>, <a s=118>j_var_num</a>;
+		 n1_tm, <a s=126>n1_var_num</a>; e1_tm, <a s=127>e1_var_num</a>; <a href="#L193">lo_tm</a>, <a s=128>lo_var_real</a>;
+		 <a href="#L191">i_tm</a>, <a s=121>i_var_num</a>] <a s=91>float_pow_pos_suc_lo_th</a> <k>in</k>
+    <a s=122>MY_PROVE_HYP</a> <a href="#L184">t_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L192">mul_lo</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L190">suc_j</a> <a href="#L194">th0</a>));;
 
-<k>let</k> <d s=127>float_pow_pos_double_hi</d> pp x_tm t_th =
-      <k>let</k> _, n_tm, e_tm = <a s=112>dest_float</a> <a href="#L199">x_tm</a> <k>in</k>
-      <k>let</k> ltm, t_tm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L199">t_th</a>) <k>in</k>
-      <k>let</k> j_tm = <a s=38>rand</a> (<a s=38>rand</a> <a href="#L201">ltm</a>) <k>in</k>
-      <k>let</k> double_j = <a s=44>eval_mul2</a> <a href="#L202">j_tm</a> <k>in</k>
-      <k>let</k> i_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L203">double_j</a>) <k>in</k>
-      <k>let</k> mul_hi = <a s=114>float_mul_hi</a> <a href="#L199">pp</a> t_tm t_tm <k>in</k>
-      <k>let</k> hi_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L205">mul_hi</a>) <k>in</k>
-      <k>let</k> th0 = <a s=42>INST</a>[n_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L202">j_tm</a>, <a s=116>j_var_num</a>;
-		     t_tm, <a s=117>t_var_real</a>; <a href="#L206">hi_tm</a>, <a s=118>hi_var_real</a>;
-		     <a href="#L204">i_tm</a>, <a s=119>i_var_num</a>] <a s=76>float_pow_pos_double_hi_th</a> <k>in</k>
-	<a s=120>MY_PROVE_HYP</a> <a href="#L199">t_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L205">mul_hi</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L203">double_j</a> <a href="#L207">th0</a>));;
+<k>let</k> <d s=129>float_pow_pos_double_hi</d> pp x_tm t_th =
+      <k>let</k> _, n_tm, e_tm = <a s=114>dest_float</a> <a href="#L199">x_tm</a> <k>in</k>
+      <k>let</k> ltm, t_tm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L199">t_th</a>) <k>in</k>
+      <k>let</k> j_tm = <a s=40>rand</a> (<a s=40>rand</a> <a href="#L201">ltm</a>) <k>in</k>
+      <k>let</k> double_j = <a s=46>eval_mul2</a> <a href="#L202">j_tm</a> <k>in</k>
+      <k>let</k> i_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L203">double_j</a>) <k>in</k>
+      <k>let</k> mul_hi = <a s=116>float_mul_hi</a> <a href="#L199">pp</a> t_tm t_tm <k>in</k>
+      <k>let</k> hi_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L205">mul_hi</a>) <k>in</k>
+      <k>let</k> th0 = <a s=44>INST</a>[n_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L202">j_tm</a>, <a s=118>j_var_num</a>;
+		     t_tm, <a s=119>t_var_real</a>; <a href="#L206">hi_tm</a>, <a s=120>hi_var_real</a>;
+		     <a href="#L204">i_tm</a>, <a s=121>i_var_num</a>] <a s=78>float_pow_pos_double_hi_th</a> <k>in</k>
+	<a s=122>MY_PROVE_HYP</a> <a href="#L199">t_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L205">mul_hi</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L203">double_j</a> <a href="#L207">th0</a>));;
 
-<k>let</k> <d s=128>float_pow_pos_double_lo</d> pp x_tm t_th =
-      <k>let</k> ltm, rtm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L212">t_th</a>) <k>in</k>
-      <k>let</k> t_tm = <a s=38>rand</a> <a href="#L213">ltm</a> <k>in</k>
-      <k>let</k> j_tm = <a s=38>rand</a> rtm <k>in</k>
-      <k>let</k> _, n1_tm, e1_tm = <a s=112>dest_float</a> <a href="#L214">t_tm</a> <k>in</k>
-      <k>let</k> double_j = <a s=44>eval_mul2</a> <a href="#L215">j_tm</a> <k>in</k>
-      <k>let</k> i_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L217">double_j</a>) <k>in</k>
-      <k>let</k> mul_lo = <a s=122>float_mul_lo</a> <a href="#L212">pp</a> <a href="#L214">t_tm</a> <a href="#L214">t_tm</a> <k>in</k>
-      <k>let</k> lo_tm = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L219">mul_lo</a>) <k>in</k>
-      <k>let</k> th0 = <a s=42>INST</a>[<a href="#L212">x_tm</a>, <a s=129>x_var_real</a>; n1_tm, <a s=124>n1_var_num</a>; e1_tm, <a s=125>e1_var_num</a>; 
-		     <a href="#L215">j_tm</a>, <a s=116>j_var_num</a>; <a href="#L220">lo_tm</a>, <a s=126>lo_var_real</a>;
-		     <a href="#L218">i_tm</a>, <a s=119>i_var_num</a>] <a s=90>float_pow_pos_double_lo_th</a> <k>in</k>
-	<a s=120>MY_PROVE_HYP</a> <a href="#L212">t_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L219">mul_lo</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L217">double_j</a> <a href="#L221">th0</a>));;
+<k>let</k> <d s=130>float_pow_pos_double_lo</d> pp x_tm t_th =
+      <k>let</k> ltm, rtm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L212">t_th</a>) <k>in</k>
+      <k>let</k> t_tm = <a s=40>rand</a> <a href="#L213">ltm</a> <k>in</k>
+      <k>let</k> j_tm = <a s=40>rand</a> rtm <k>in</k>
+      <k>let</k> _, n1_tm, e1_tm = <a s=114>dest_float</a> <a href="#L214">t_tm</a> <k>in</k>
+      <k>let</k> double_j = <a s=46>eval_mul2</a> <a href="#L215">j_tm</a> <k>in</k>
+      <k>let</k> i_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L217">double_j</a>) <k>in</k>
+      <k>let</k> mul_lo = <a s=124>float_mul_lo</a> <a href="#L212">pp</a> <a href="#L214">t_tm</a> <a href="#L214">t_tm</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L219">mul_lo</a>) <k>in</k>
+      <k>let</k> th0 = <a s=44>INST</a>[<a href="#L212">x_tm</a>, <a s=131>x_var_real</a>; n1_tm, <a s=126>n1_var_num</a>; e1_tm, <a s=127>e1_var_num</a>; 
+		     <a href="#L215">j_tm</a>, <a s=118>j_var_num</a>; <a href="#L220">lo_tm</a>, <a s=128>lo_var_real</a>;
+		     <a href="#L218">i_tm</a>, <a s=121>i_var_num</a>] <a s=92>float_pow_pos_double_lo_th</a> <k>in</k>
+	<a s=122>MY_PROVE_HYP</a> <a href="#L212">t_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L219">mul_lo</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L217">double_j</a> <a href="#L221">th0</a>));;
 
-<k>let</k> <d s=130>float_pow_pos_hi</d> pp x_tm n =
+<k>let</k> <d s=132>float_pow_pos_hi</d> pp x_tm n =
   <k>let</k> <k>rec</k> pow n =
     <k>match</k> <a href="#L227">n</a> <k>with</k>
-      | 0 -&gt; <a s=42>INST</a>[<a href="#L226">x_tm</a>, <a s=129>x_var_real</a>] <a s=82>float_pow0_hi</a>
-      | 1 -&gt; <a s=42>INST</a>[<a href="#L226">x_tm</a>, <a s=129>x_var_real</a>] <a s=86>float_pow1_hi</a>
+      | 0 -&gt; <a s=44>INST</a>[<a href="#L226">x_tm</a>, <a s=131>x_var_real</a>] <a s=84>float_pow0_hi</a>
+      | 1 -&gt; <a s=44>INST</a>[<a href="#L226">x_tm</a>, <a s=131>x_var_real</a>] <a s=88>float_pow1_hi</a>
       | 2 -&gt;
-	  <k>let</k> mul_hi = <a s=114>float_mul_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L226">x_tm</a> <k>in</k>
-	  <k>let</k> hi_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L232">mul_hi</a>) <k>in</k>
-	  <k>let</k> th0 = <a s=42>INST</a>[<a href="#L226">x_tm</a>, <a s=129>x_var_real</a>; <a href="#L233">hi_tm</a>, <a s=118>hi_var_real</a>] <a s=88>float_pow2_hi</a> <k>in</k>
-	    <a s=120>MY_PROVE_HYP</a> <a href="#L232">mul_hi</a> <a href="#L234">th0</a>
+	  <k>let</k> mul_hi = <a s=116>float_mul_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L226">x_tm</a> <k>in</k>
+	  <k>let</k> hi_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L232">mul_hi</a>) <k>in</k>
+	  <k>let</k> th0 = <a s=44>INST</a>[<a href="#L226">x_tm</a>, <a s=131>x_var_real</a>; <a href="#L233">hi_tm</a>, <a s=120>hi_var_real</a>] <a s=90>float_pow2_hi</a> <k>in</k>
+	    <a s=122>MY_PROVE_HYP</a> <a href="#L232">mul_hi</a> <a href="#L234">th0</a>
      | _ -&gt;
 	  <k>let</k> _ = <k>assert</k> (<a href="#L227">n</a> &gt; 2) <k>in</k>
 	  <k>if</k> (<a href="#L227">n</a> <k>land</k> 1) = 0 <k>then</k>
 	    <c>(* even *)</c>
 	    <k>let</k> t_th = <a href="#L227">pow</a> (<a href="#L227">n</a> <k>lsr</k> 1) <k>in</k>
-	      <a s=127>float_pow_pos_double_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L240">t_th</a>
+	      <a s=129>float_pow_pos_double_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L240">t_th</a>
 	  <k>else</k>
 	    <c>(* odd *)</c>
 	    <k>let</k> t_th = <a href="#L227">pow</a> (<a href="#L227">n</a> - 1) <k>in</k>
-	      <a s=111>float_pow_pos_suc_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L244">t_th</a>
+	      <a s=113>float_pow_pos_suc_hi</a> <a href="#L226">pp</a> <a href="#L226">x_tm</a> <a href="#L244">t_th</a>
   <k>in</k>
     <a href="#L227">pow</a> <a href="#L226">n</a>;;
 
-<k>let</k> <d s=131>float_pow_pos_lo</d> pp x_tm n =
+<k>let</k> <d s=133>float_pow_pos_lo</d> pp x_tm n =
   <k>let</k> <k>rec</k> pow n =
     <k>match</k> <a href="#L250">n</a> <k>with</k>
-      | 0 -&gt; <a s=42>INST</a>[<a href="#L249">x_tm</a>, <a s=129>x_var_real</a>] <a s=91>float_pow0_lo</a>
-      | 1 -&gt; <a s=42>INST</a>[<a href="#L249">x_tm</a>, <a s=129>x_var_real</a>] <a s=92>float_pow1_lo</a>
+      | 0 -&gt; <a s=44>INST</a>[<a href="#L249">x_tm</a>, <a s=131>x_var_real</a>] <a s=93>float_pow0_lo</a>
+      | 1 -&gt; <a s=44>INST</a>[<a href="#L249">x_tm</a>, <a s=131>x_var_real</a>] <a s=94>float_pow1_lo</a>
       | 2 -&gt;
-	  <k>let</k> mul_lo = <a s=122>float_mul_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L249">x_tm</a> <k>in</k>
-	  <k>let</k> lo_tm = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L255">mul_lo</a>) <k>in</k>
-	  <k>let</k> th0 = <a s=42>INST</a>[<a href="#L249">x_tm</a>, <a s=129>x_var_real</a>; <a href="#L256">lo_tm</a>, <a s=126>lo_var_real</a>] <a s=93>float_pow2_lo</a> <k>in</k>
-	    <a s=120>MY_PROVE_HYP</a> <a href="#L255">mul_lo</a> <a href="#L257">th0</a>
+	  <k>let</k> mul_lo = <a s=124>float_mul_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L249">x_tm</a> <k>in</k>
+	  <k>let</k> lo_tm = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L255">mul_lo</a>) <k>in</k>
+	  <k>let</k> th0 = <a s=44>INST</a>[<a href="#L249">x_tm</a>, <a s=131>x_var_real</a>; <a href="#L256">lo_tm</a>, <a s=128>lo_var_real</a>] <a s=95>float_pow2_lo</a> <k>in</k>
+	    <a s=122>MY_PROVE_HYP</a> <a href="#L255">mul_lo</a> <a href="#L257">th0</a>
      | _ -&gt;
 	  <k>let</k> _ = <k>assert</k> (<a href="#L250">n</a> &gt; 2) <k>in</k>
 	  <k>if</k> (<a href="#L250">n</a> <k>land</k> 1) = 0 <k>then</k>
 	    <c>(* even *)</c>
 	    <k>let</k> t_th = <a href="#L250">pow</a> (<a href="#L250">n</a> <k>lsr</k> 1) <k>in</k>
-	      <a s=128>float_pow_pos_double_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L263">t_th</a>
+	      <a s=130>float_pow_pos_double_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L263">t_th</a>
 	  <k>else</k>
 	    <c>(* odd *)</c>
 	    <k>let</k> t_th = <a href="#L250">pow</a> (<a href="#L250">n</a> - 1) <k>in</k>
-	      <a s=121>float_pow_pos_suc_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L267">t_th</a>
+	      <a s=123>float_pow_pos_suc_lo</a> <a href="#L249">pp</a> <a href="#L249">x_tm</a> <a href="#L267">t_th</a>
   <k>in</k>
     <a href="#L250">pow</a> <a href="#L249">n</a>;;
 
-<k>let</k> <d s=132>float_pow_hi</d> pp n x_tm =
+<k>let</k> <d s=134>float_pow_hi</d> pp n x_tm =
   <k>match</k> <a href="#L272">n</a> <k>with</k>
-    | 0 -&gt; <a s=42>INST</a>[<a href="#L272">x_tm</a>, <a s=129>x_var_real</a>] <a s=82>float_pow0_hi</a>
-    | 1 -&gt; <a s=42>INST</a>[<a href="#L272">x_tm</a>, <a s=129>x_var_real</a>] <a s=86>float_pow1_hi</a>
+    | 0 -&gt; <a s=44>INST</a>[<a href="#L272">x_tm</a>, <a s=131>x_var_real</a>] <a s=84>float_pow0_hi</a>
+    | 1 -&gt; <a s=44>INST</a>[<a href="#L272">x_tm</a>, <a s=131>x_var_real</a>] <a s=88>float_pow1_hi</a>
     | 2 -&gt;
-	<k>let</k> mul_hi = <a s=114>float_mul_hi</a> <a href="#L272">pp</a> <a href="#L272">x_tm</a> <a href="#L272">x_tm</a> <k>in</k>
-	<k>let</k> hi_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L277">mul_hi</a>) <k>in</k>
-	<k>let</k> th0 = <a s=42>INST</a>[<a href="#L272">x_tm</a>, <a s=129>x_var_real</a>; <a href="#L278">hi_tm</a>, <a s=118>hi_var_real</a>] <a s=88>float_pow2_hi</a> <k>in</k>
-	  <a s=120>MY_PROVE_HYP</a> <a href="#L277">mul_hi</a> <a href="#L279">th0</a>
+	<k>let</k> mul_hi = <a s=116>float_mul_hi</a> <a href="#L272">pp</a> <a href="#L272">x_tm</a> <a href="#L272">x_tm</a> <k>in</k>
+	<k>let</k> hi_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L277">mul_hi</a>) <k>in</k>
+	<k>let</k> th0 = <a s=44>INST</a>[<a href="#L272">x_tm</a>, <a s=131>x_var_real</a>; <a href="#L278">hi_tm</a>, <a s=120>hi_var_real</a>] <a s=90>float_pow2_hi</a> <k>in</k>
+	  <a s=122>MY_PROVE_HYP</a> <a href="#L277">mul_hi</a> <a href="#L279">th0</a>
     | _ -&gt;
-	<k>let</k> s, xn_tm, e_tm = <a s=112>dest_float</a> <a href="#L272">x_tm</a> <k>in</k>
+	<k>let</k> s, xn_tm, e_tm = <a s=114>dest_float</a> <a href="#L272">x_tm</a> <k>in</k>
 	  <k>if</k> <a href="#L282">s</a> = <g>"F"</g> <k>then</k>
-	    <a s=130>float_pow_pos_hi</a> <a href="#L272">pp</a> <a href="#L272">x_tm</a> <a href="#L272">n</a>
+	    <a s=132>float_pow_pos_hi</a> <a href="#L272">pp</a> <a href="#L272">x_tm</a> <a href="#L272">n</a>
 	  <k>else</k>
-	    <k>let</k> x_pos = <a s=133>make_float</a> <g>"F"</g> xn_tm e_tm <k>in</k>
+	    <k>let</k> x_pos = <a s=135>make_float</a> <g>"F"</g> xn_tm e_tm <k>in</k>
 	      <k>if</k> (<a href="#L272">n</a> <k>land</k> 1) = 0 <k>then</k>
 		<c>(* EVEN *)</c>
-		<k>let</k> hi_th = <a s=130>float_pow_pos_hi</a> <a href="#L272">pp</a> <a href="#L286">x_pos</a> <a href="#L272">n</a> <k>in</k>
-		<k>let</k> ltm, hi_tm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L289">hi_th</a>) <k>in</k>
-		<k>let</k> n_tm = <a s=38>rand</a> (<a s=38>rand</a> <a href="#L290">ltm</a>) <k>in</k>
-		<k>let</k> n_even = <a s=30>eval_even</a> <a href="#L291">n_tm</a> <k>in</k>
-		<k>let</k> th0 = <a s=42>INST</a>[xn_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L291">n_tm</a>, <a s=119>i_var_num</a>;
-			       <a href="#L278">hi_tm</a>, <a s=118>hi_var_real</a>] <a s=94>float_pow_neg_even_hi_th</a> <k>in</k>
-		  <a s=120>MY_PROVE_HYP</a> <a href="#L292">n_even</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L289">hi_th</a> <a href="#L293">th0</a>)
+		<k>let</k> hi_th = <a s=132>float_pow_pos_hi</a> <a href="#L272">pp</a> <a href="#L286">x_pos</a> <a href="#L272">n</a> <k>in</k>
+		<k>let</k> ltm, hi_tm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L289">hi_th</a>) <k>in</k>
+		<k>let</k> n_tm = <a s=40>rand</a> (<a s=40>rand</a> <a href="#L290">ltm</a>) <k>in</k>
+		<k>let</k> n_even = <a s=32>eval_even</a> <a href="#L291">n_tm</a> <k>in</k>
+		<k>let</k> th0 = <a s=44>INST</a>[xn_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L291">n_tm</a>, <a s=121>i_var_num</a>;
+			       <a href="#L278">hi_tm</a>, <a s=120>hi_var_real</a>] <a s=96>float_pow_neg_even_hi_th</a> <k>in</k>
+		  <a s=122>MY_PROVE_HYP</a> <a href="#L292">n_even</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L289">hi_th</a> <a href="#L293">th0</a>)
 	      <k>else</k>
 		<c>(* ODD *)</c>
-		<k>let</k> lo_th = <a s=131>float_pow_pos_lo</a> <a href="#L272">pp</a> <a href="#L286">x_pos</a> <a href="#L272">n</a> <k>in</k>
-		<k>let</k> ltm, rtm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L298">lo_th</a>) <k>in</k>
-		<k>let</k> lo_tm = <a s=38>rand</a> <a href="#L299">ltm</a> <k>in</k>
-		<k>let</k> n_tm = <a s=38>rand</a> rtm <k>in</k>
-		<k>let</k> _, n1_tm, e1_tm = <a s=112>dest_float</a> <a href="#L300">lo_tm</a> <k>in</k>
-		<k>let</k> n_even = <a s=30>eval_even</a> <a href="#L301">n_tm</a> <k>in</k>
-		<k>let</k> th0 = <a s=42>INST</a>[xn_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L301">n_tm</a>, <a s=119>i_var_num</a>;
-			       n1_tm, <a s=124>n1_var_num</a>; e1_tm, <a s=125>e1_var_num</a>] <a s=102>float_pow_neg_odd_hi_th</a> <k>in</k>
-		  <a s=120>MY_PROVE_HYP</a> <a href="#L303">n_even</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L298">lo_th</a> <a href="#L304">th0</a>);;
+		<k>let</k> lo_th = <a s=133>float_pow_pos_lo</a> <a href="#L272">pp</a> <a href="#L286">x_pos</a> <a href="#L272">n</a> <k>in</k>
+		<k>let</k> ltm, rtm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L298">lo_th</a>) <k>in</k>
+		<k>let</k> lo_tm = <a s=40>rand</a> <a href="#L299">ltm</a> <k>in</k>
+		<k>let</k> n_tm = <a s=40>rand</a> rtm <k>in</k>
+		<k>let</k> _, n1_tm, e1_tm = <a s=114>dest_float</a> <a href="#L300">lo_tm</a> <k>in</k>
+		<k>let</k> n_even = <a s=32>eval_even</a> <a href="#L301">n_tm</a> <k>in</k>
+		<k>let</k> th0 = <a s=44>INST</a>[xn_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L301">n_tm</a>, <a s=121>i_var_num</a>;
+			       n1_tm, <a s=126>n1_var_num</a>; e1_tm, <a s=127>e1_var_num</a>] <a s=104>float_pow_neg_odd_hi_th</a> <k>in</k>
+		  <a s=122>MY_PROVE_HYP</a> <a href="#L303">n_even</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L298">lo_th</a> <a href="#L304">th0</a>);;
 
-<k>let</k> <d s=134>float_pow_lo</d> pp n x_tm =
+<k>let</k> <d s=136>float_pow_lo</d> pp n x_tm =
   <k>match</k> <a href="#L308">n</a> <k>with</k>
-    | 0 -&gt; <a s=42>INST</a>[<a href="#L308">x_tm</a>, <a s=129>x_var_real</a>] <a s=91>float_pow0_lo</a>
-    | 1 -&gt; <a s=42>INST</a>[<a href="#L308">x_tm</a>, <a s=129>x_var_real</a>] <a s=92>float_pow1_lo</a>
+    | 0 -&gt; <a s=44>INST</a>[<a href="#L308">x_tm</a>, <a s=131>x_var_real</a>] <a s=93>float_pow0_lo</a>
+    | 1 -&gt; <a s=44>INST</a>[<a href="#L308">x_tm</a>, <a s=131>x_var_real</a>] <a s=94>float_pow1_lo</a>
     | 2 -&gt;
-	<k>let</k> mul_lo = <a s=122>float_mul_lo</a> <a href="#L308">pp</a> <a href="#L308">x_tm</a> <a href="#L308">x_tm</a> <k>in</k>
-	<k>let</k> lo_tm = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L313">mul_lo</a>) <k>in</k>
-	<k>let</k> th0 = <a s=42>INST</a>[<a href="#L308">x_tm</a>, <a s=129>x_var_real</a>; <a href="#L314">lo_tm</a>, <a s=126>lo_var_real</a>] <a s=93>float_pow2_lo</a> <k>in</k>
-	  <a s=120>MY_PROVE_HYP</a> <a href="#L313">mul_lo</a> <a href="#L315">th0</a>
+	<k>let</k> mul_lo = <a s=124>float_mul_lo</a> <a href="#L308">pp</a> <a href="#L308">x_tm</a> <a href="#L308">x_tm</a> <k>in</k>
+	<k>let</k> lo_tm = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L313">mul_lo</a>) <k>in</k>
+	<k>let</k> th0 = <a s=44>INST</a>[<a href="#L308">x_tm</a>, <a s=131>x_var_real</a>; <a href="#L314">lo_tm</a>, <a s=128>lo_var_real</a>] <a s=95>float_pow2_lo</a> <k>in</k>
+	  <a s=122>MY_PROVE_HYP</a> <a href="#L313">mul_lo</a> <a href="#L315">th0</a>
     | _ -&gt;
-	<k>let</k> s, xn_tm, e_tm = <a s=112>dest_float</a> <a href="#L308">x_tm</a> <k>in</k>
+	<k>let</k> s, xn_tm, e_tm = <a s=114>dest_float</a> <a href="#L308">x_tm</a> <k>in</k>
 	  <k>if</k> <a href="#L318">s</a> = <g>"F"</g> <k>then</k>
-	    <a s=131>float_pow_pos_lo</a> <a href="#L308">pp</a> <a href="#L308">x_tm</a> <a href="#L308">n</a>
+	    <a s=133>float_pow_pos_lo</a> <a href="#L308">pp</a> <a href="#L308">x_tm</a> <a href="#L308">n</a>
 	  <k>else</k>
-	    <k>let</k> x_pos = <a s=133>make_float</a> <g>"F"</g> xn_tm e_tm <k>in</k>
+	    <k>let</k> x_pos = <a s=135>make_float</a> <g>"F"</g> xn_tm e_tm <k>in</k>
 	      <k>if</k> (<a href="#L308">n</a> <k>land</k> 1) = 0 <k>then</k>
 		<c>(* EVEN *)</c>
-		<k>let</k> lo_th = <a s=131>float_pow_pos_lo</a> <a href="#L308">pp</a> <a href="#L322">x_pos</a> <a href="#L308">n</a> <k>in</k>
-		<k>let</k> ltm, rtm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L325">lo_th</a>) <k>in</k>
-		<k>let</k> lo_tm = <a s=38>rand</a> <a href="#L326">ltm</a> <k>in</k>
-		<k>let</k> n_tm = <a s=38>rand</a> rtm <k>in</k>
-		<k>let</k> n_even = <a s=30>eval_even</a> <a href="#L328">n_tm</a> <k>in</k>
-		<k>let</k> th0 = <a s=42>INST</a>[xn_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L328">n_tm</a>, <a s=119>i_var_num</a>;
-			       <a href="#L327">lo_tm</a>, <a s=126>lo_var_real</a>] <a s=101>float_pow_neg_even_lo_th</a> <k>in</k>
-		  <a s=120>MY_PROVE_HYP</a> <a href="#L329">n_even</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L325">lo_th</a> <a href="#L330">th0</a>)
+		<k>let</k> lo_th = <a s=133>float_pow_pos_lo</a> <a href="#L308">pp</a> <a href="#L322">x_pos</a> <a href="#L308">n</a> <k>in</k>
+		<k>let</k> ltm, rtm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L325">lo_th</a>) <k>in</k>
+		<k>let</k> lo_tm = <a s=40>rand</a> <a href="#L326">ltm</a> <k>in</k>
+		<k>let</k> n_tm = <a s=40>rand</a> rtm <k>in</k>
+		<k>let</k> n_even = <a s=32>eval_even</a> <a href="#L328">n_tm</a> <k>in</k>
+		<k>let</k> th0 = <a s=44>INST</a>[xn_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L328">n_tm</a>, <a s=121>i_var_num</a>;
+			       <a href="#L327">lo_tm</a>, <a s=128>lo_var_real</a>] <a s=103>float_pow_neg_even_lo_th</a> <k>in</k>
+		  <a s=122>MY_PROVE_HYP</a> <a href="#L329">n_even</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L325">lo_th</a> <a href="#L330">th0</a>)
 	      <k>else</k>
-		<k>let</k> hi_th = <a s=130>float_pow_pos_hi</a> <a href="#L308">pp</a> <a href="#L322">x_pos</a> <a href="#L308">n</a> <k>in</k>
-		<k>let</k> ltm, hi_tm = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L334">hi_th</a>) <k>in</k>
-		<k>let</k> n_tm = <a s=38>rand</a> (<a s=38>rand</a> <a href="#L335">ltm</a>) <k>in</k>
-		<k>let</k> _, n1_tm, e1_tm = <a s=112>dest_float</a> hi_tm <k>in</k>
-		<k>let</k> n_even = <a s=30>eval_even</a> <a href="#L336">n_tm</a> <k>in</k>
-		<k>let</k> th0 = <a s=42>INST</a>[xn_tm, <a s=43>n_var_num</a>; e_tm, <a s=115>e_var_num</a>; <a href="#L336">n_tm</a>, <a s=119>i_var_num</a>;
-			       n1_tm, <a s=124>n1_var_num</a>; e1_tm, <a s=125>e1_var_num</a>] <a s=110>float_pow_neg_odd_lo_th</a> <k>in</k>
-		  <a s=120>MY_PROVE_HYP</a> <a href="#L338">n_even</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L334">hi_th</a> <a href="#L339">th0</a>);;
+		<k>let</k> hi_th = <a s=132>float_pow_pos_hi</a> <a href="#L308">pp</a> <a href="#L322">x_pos</a> <a href="#L308">n</a> <k>in</k>
+		<k>let</k> ltm, hi_tm = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L334">hi_th</a>) <k>in</k>
+		<k>let</k> n_tm = <a s=40>rand</a> (<a s=40>rand</a> <a href="#L335">ltm</a>) <k>in</k>
+		<k>let</k> _, n1_tm, e1_tm = <a s=114>dest_float</a> hi_tm <k>in</k>
+		<k>let</k> n_even = <a s=32>eval_even</a> <a href="#L336">n_tm</a> <k>in</k>
+		<k>let</k> th0 = <a s=44>INST</a>[xn_tm, <a s=45>n_var_num</a>; e_tm, <a s=117>e_var_num</a>; <a href="#L336">n_tm</a>, <a s=121>i_var_num</a>;
+			       n1_tm, <a s=126>n1_var_num</a>; e1_tm, <a s=127>e1_var_num</a>] <a s=112>float_pow_neg_odd_lo_th</a> <k>in</k>
+		  <a s=122>MY_PROVE_HYP</a> <a href="#L338">n_even</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L334">hi_th</a> <a href="#L339">th0</a>);;
 
 <c>(* ------------------------------------------------ *)</c>
 <c>(* Power of an interval                             *)</c>
 <c>(* ------------------------------------------------ *)</c>
 
-<k>let</k> <d s=135>float_interval_pow0</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> (x <m c=2>pow</m> 0) (<m c=4>&amp;</m>1, <m c=4>&amp;</m>1)`</t>,
-   <a s=34>REWRITE_TAC</a>[<a s=67>real_pow</a>; <a s=137>interval_arith</a>; <a s=74>REAL_LE_REFL</a>]);;
+<k>let</k> <d s=137>float_interval_pow0</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 1] <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> (x <m c=2>pow</m> 0) (<m c=4>&amp;</m>1, <m c=4>&amp;</m>1)`</t>,
+   <a s=36>REWRITE_TAC</a>[<a s=69>real_pow</a>; <a s=139>interval_arith</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=138>float_interval_pow1</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> x (lo, hi) <a s=63>==&gt;</a>
-     <a s=136>interval_arith</a> (x <m c=2>pow</m> 1) (lo, hi)`</t>,
-   <a s=34>REWRITE_TAC</a>[<a s=87>REAL_POW_1</a>; <a s=137>interval_arith</a>]);;
+<k>let</k> <d s=140>float_interval_pow1</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> x (lo, hi) <a s=65>==&gt;</a>
+     <a s=138>interval_arith</a> (x <m c=2>pow</m> 1) (lo, hi)`</t>,
+   <a s=36>REWRITE_TAC</a>[<a s=89>REAL_POW_1</a>; <a s=139>interval_arith</a>]);;
 
-<k>let</k> <d s=139>float_interval_pow_ft</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 0] <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`(n = 0 &lt;=&gt; <a s=36>F</a>) <a s=61>/\</a> <a s=136>interval_arith</a> x (float_num <a s=36>F</a> n1 e1, float_num <a s=33>T</a> n2 e2)
-     <a s=63>==&gt;</a> <a s=136>interval_arith</a> (x <m c=2>pow</m> n) (<m c=4>&amp;</m>0, <m c=4>&amp;</m>0)`</t>,
-   <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=66>POP_ASSUM</a> (<a s=96>ASSUME_TAC</a> <a s=11>o</a> <a s=140>MATCH_MP</a> <a s=141>FLOAT_INTERVAL_FT_IMP_0</a>) <a s=65>THEN</a>
-     <a s=71>ASM_REWRITE_TAC</a>[<a s=142>REAL_POW_ZERO</a>; <a s=137>interval_arith</a>; <a s=74>REAL_LE_REFL</a>]);;
+<k>let</k> <d s=141>float_interval_pow_ft</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 0] <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`(n = 0 &lt;=&gt; <a s=38>F</a>) <a s=63>/\</a> <a s=138>interval_arith</a> x (float_num <a s=38>F</a> n1 e1, float_num <a s=35>T</a> n2 e2)
+     <a s=65>==&gt;</a> <a s=138>interval_arith</a> (x <m c=2>pow</m> n) (<m c=4>&amp;</m>0, <m c=4>&amp;</m>0)`</t>,
+   <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=68>POP_ASSUM</a> (<a s=98>ASSUME_TAC</a> <a s=11>o</a> <a s=142>MATCH_MP</a> <a s=143>FLOAT_INTERVAL_FT_IMP_0</a>) <a s=67>THEN</a>
+     <a s=73>ASM_REWRITE_TAC</a>[<a s=144>REAL_POW_ZERO</a>; <a s=139>interval_arith</a>; <a s=76>REAL_LE_REFL</a>]);;
 
-<k>let</k> <d s=143>float_interval_pow_odd</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> x (low, high) <a s=61>/\</a>
-     (<a s=32>EVEN</a> n &lt;=&gt; <a s=36>F</a>) <a s=61>/\</a>
-     high <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=61>/\</a>
+<k>let</k> <d s=145>float_interval_pow_odd</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> x (low, high) <a s=63>/\</a>
+     (<a s=34>EVEN</a> n &lt;=&gt; <a s=38>F</a>) <a s=63>/\</a>
+     high <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=63>/\</a>
      lo <m c=3>&lt;=</m> low <m c=2>pow</m> n
-     <a s=63>==&gt;</a> <a s=136>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
-   <a s=34>REWRITE_TAC</a>[<a s=144>NOT_EVEN</a>; <a s=137>interval_arith</a>] <a s=65>THEN</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=145>CONJ_TAC</a> <a s=97>THENL</a> [
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`low <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=146>REAL_POW_LE2_ODD</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[];
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`high <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=146>REAL_POW_LE2_ODD</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[]
+     <a s=65>==&gt;</a> <a s=138>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
+   <a s=36>REWRITE_TAC</a>[<a s=146>NOT_EVEN</a>; <a s=139>interval_arith</a>] <a s=67>THEN</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=147>CONJ_TAC</a> <a s=99>THENL</a> [
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`low <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2_ODD</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[];
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`high <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2_ODD</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[]
      ]);;
 
-<k>let</k> <d s=147>float_interval_pow_ff</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> x (float_num <a s=36>F</a> n1 e1, float_num <a s=36>F</a> n2 e2) <a s=61>/\</a>
-     float_num <a s=36>F</a> n2 e2 <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=61>/\</a>
-     lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n1 e1 <m c=2>pow</m> n
-     <a s=63>==&gt;</a> <a s=136>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
-   <a s=34>REWRITE_TAC</a>[<a s=137>interval_arith</a>] <a s=65>THEN</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=145>CONJ_TAC</a> <a s=97>THENL</a> [
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n1 e1 <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2</a> <a s=65>THEN</a>
-	 <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>];
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n2 e2 <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2</a> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n1 e1`</t> <a s=65>THEN</a>
-	 <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>]
+<k>let</k> <d s=149>float_interval_pow_ff</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> x (float_num <a s=38>F</a> n1 e1, float_num <a s=38>F</a> n2 e2) <a s=63>/\</a>
+     float_num <a s=38>F</a> n2 e2 <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=63>/\</a>
+     lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n1 e1 <m c=2>pow</m> n
+     <a s=65>==&gt;</a> <a s=138>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
+   <a s=36>REWRITE_TAC</a>[<a s=139>interval_arith</a>] <a s=67>THEN</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=147>CONJ_TAC</a> <a s=99>THENL</a> [
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n1 e1 <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=150>REAL_POW_LE2</a> <a s=67>THEN</a>
+	 <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>];
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n2 e2 <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=150>REAL_POW_LE2</a> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n1 e1`</t> <a s=67>THEN</a>
+	 <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>]
      ]);;
 
-<k>let</k> <d s=149>float_interval_pow_even_tt</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> x (float_num <a s=33>T</a> n1 e1, float_num <a s=33>T</a> n2 e2) <a s=61>/\</a>
-     (<a s=32>EVEN</a> n &lt;=&gt; <a s=33>T</a>) <a s=61>/\</a>
-     float_num <a s=36>F</a> n1 e1 <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=61>/\</a>
-     lo <m c=3>&lt;=</m> float_num <a s=36>F</a> n2 e2 <m c=2>pow</m> n
-     <a s=63>==&gt;</a> <a s=136>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
-   <a s=103>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=104>SPEC</a> <t>`<a s=36>F</a>`</t>) <a s=105>FLOAT_NEG</a>) <a s=65>THEN</a> <a s=106>SIMP_TAC</a>[] <a s=65>THEN</a> <a s=150>DISCH_TAC</a> <a s=65>THEN</a>
-     <a s=34>REWRITE_TAC</a>[<a s=137>interval_arith</a>] <a s=65>THEN</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=95>SUBGOAL_THEN</a> <t>`x <m c=2>pow</m> n = (<m c=5>--</m>x) <m c=2>pow</m> n`</t> (<k>fun</k> th -&gt; <a s=34>REWRITE_TAC</a>[<a href="#L406">th</a>]) <a s=97>THENL</a> [
-       <a s=71>ASM_REWRITE_TAC</a>[<a s=108>REAL_POW_NEG</a>];
-       <a s=100>ALL_TAC</a>
-     ] <a s=65>THEN</a>
-     <a s=145>CONJ_TAC</a> <a s=97>THENL</a> [
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n2 e2 <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2</a> <a s=65>THEN</a>
-	 <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <m c=6>REAL_ARITH</m> <t>`a <m c=3>&lt;=</m> <m c=5>--</m>b &lt;=&gt; b <m c=3>&lt;=</m> <m c=5>--</m>a`</t>];
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n1 e1 <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2</a> <a s=65>THEN</a>
-	 <a s=77>ONCE_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`<m c=5>--</m>x <m c=3>&lt;=</m> a &lt;=&gt; <m c=5>--</m>a <m c=3>&lt;=</m> x`</t>] <a s=65>THEN</a>
-	 <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`float_num <a s=36>F</a> n2 e2`</t> <a s=65>THEN</a>
-	 <a s=71>ASM_REWRITE_TAC</a>[<a s=73>FLOAT_F_POS</a>; <m c=6>REAL_ARITH</m> <t>`a <m c=3>&lt;=</m> <m c=5>--</m>b &lt;=&gt; b <m c=3>&lt;=</m> <m c=5>--</m>a`</t>]
+<k>let</k> <d s=151>float_interval_pow_even_tt</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> x (float_num <a s=35>T</a> n1 e1, float_num <a s=35>T</a> n2 e2) <a s=63>/\</a>
+     (<a s=34>EVEN</a> n &lt;=&gt; <a s=35>T</a>) <a s=63>/\</a>
+     float_num <a s=38>F</a> n1 e1 <m c=2>pow</m> n <m c=3>&lt;=</m> hi <a s=63>/\</a>
+     lo <m c=3>&lt;=</m> float_num <a s=38>F</a> n2 e2 <m c=2>pow</m> n
+     <a s=65>==&gt;</a> <a s=138>interval_arith</a> (x <m c=2>pow</m> n) (lo, hi)`</t>,
+   <a s=105>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=106>SPEC</a> <t>`<a s=38>F</a>`</t>) <a s=107>FLOAT_NEG</a>) <a s=67>THEN</a> <a s=108>SIMP_TAC</a>[] <a s=67>THEN</a> <a s=152>DISCH_TAC</a> <a s=67>THEN</a>
+     <a s=36>REWRITE_TAC</a>[<a s=139>interval_arith</a>] <a s=67>THEN</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=97>SUBGOAL_THEN</a> <t>`x <m c=2>pow</m> n = (<m c=5>--</m>x) <m c=2>pow</m> n`</t> (<k>fun</k> th -&gt; <a s=36>REWRITE_TAC</a>[<a href="#L406">th</a>]) <a s=99>THENL</a> [
+       <a s=73>ASM_REWRITE_TAC</a>[<a s=110>REAL_POW_NEG</a>];
+       <a s=102>ALL_TAC</a>
+     ] <a s=67>THEN</a>
+     <a s=147>CONJ_TAC</a> <a s=99>THENL</a> [
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n2 e2 <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=150>REAL_POW_LE2</a> <a s=67>THEN</a>
+	 <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <m c=6>REAL_ARITH</m> <t>`a <m c=3>&lt;=</m> <m c=5>--</m>b &lt;=&gt; b <m c=3>&lt;=</m> <m c=5>--</m>a`</t>];
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n1 e1 <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=150>REAL_POW_LE2</a> <a s=67>THEN</a>
+	 <a s=79>ONCE_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`<m c=5>--</m>x <m c=3>&lt;=</m> a &lt;=&gt; <m c=5>--</m>a <m c=3>&lt;=</m> x`</t>] <a s=67>THEN</a>
+	 <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`float_num <a s=38>F</a> n2 e2`</t> <a s=67>THEN</a>
+	 <a s=73>ASM_REWRITE_TAC</a>[<a s=75>FLOAT_F_POS</a>; <m c=6>REAL_ARITH</m> <t>`a <m c=3>&lt;=</m> <m c=5>--</m>b &lt;=&gt; b <m c=3>&lt;=</m> <m c=5>--</m>a`</t>]
      ]);;
 
-<k>let</k> <d s=156>float_interval_pow_even_tf</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 0] <a s=11>o</a> <a s=31>prove</a>)
-  (<t>`<a s=136>interval_arith</a> x (float_num <a s=33>T</a> n1 e1, float_num <a s=36>F</a> n2 e2) <a s=61>/\</a>
-     (<a s=32>EVEN</a> n &lt;=&gt; <a s=33>T</a>) <a s=61>/\</a>
-     max (float_num <a s=36>F</a> n1 e1) (float_num <a s=36>F</a> n2 e2) = t <a s=61>/\</a>
+<k>let</k> <d s=158>float_interval_pow_even_tf</d> = (<a s=23>th_rule</a> <a s=11>o</a> <a s=13>PURE_REWRITE_RULE</a>[<a s=19>float_eq</a> 0] <a s=11>o</a> <a s=33>prove</a>)
+  (<t>`<a s=138>interval_arith</a> x (float_num <a s=35>T</a> n1 e1, float_num <a s=38>F</a> n2 e2) <a s=63>/\</a>
+     (<a s=34>EVEN</a> n &lt;=&gt; <a s=35>T</a>) <a s=63>/\</a>
+     max (float_num <a s=38>F</a> n1 e1) (float_num <a s=38>F</a> n2 e2) = t <a s=63>/\</a>
       t <m c=2>pow</m> n <m c=3>&lt;=</m> hi
-      <a s=63>==&gt;</a> <a s=136>interval_arith</a> (x <m c=2>pow</m> n) (<m c=4>&amp;</m>0, hi)`</t>,
-   <a s=103>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=104>SPEC</a> <t>`<a s=36>F</a>`</t>) <a s=105>FLOAT_NEG</a>) <a s=65>THEN</a> <a s=106>SIMP_TAC</a>[] <a s=65>THEN</a> <a s=150>DISCH_TAC</a> <a s=65>THEN</a>
-     <a s=34>REWRITE_TAC</a>[<a s=137>interval_arith</a>; <a s=157>EVEN_EXISTS</a>] <a s=65>THEN</a> <a s=64>STRIP_TAC</a> <a s=65>THEN</a>
-     <a s=145>CONJ_TAC</a> <a s=97>THENL</a> [
-       <a s=71>ASM_REWRITE_TAC</a>[<a s=158>FLOAT_0</a>] <a s=65>THEN</a>
-	 <a s=77>ONCE_REWRITE_TAC</a>[<a s=78>MULT_SYM</a>] <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=79>REAL_POW_POW</a>] <a s=65>THEN</a>
-	 <a s=34>REWRITE_TAC</a>[<a s=159>REAL_LE_POW_2</a>];
-       <a s=68>MATCH_MP_TAC</a> <a s=69>REAL_LE_TRANS</a> <a s=65>THEN</a>
-	 <a s=70>EXISTS_TAC</a> <t>`t <m c=2>pow</m> n`</t> <a s=65>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=65>THEN</a>
-	 <a s=77>ONCE_REWRITE_TAC</a>[<a s=78>MULT_SYM</a>] <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=79>REAL_POW_POW</a>] <a s=65>THEN</a>
-	 <a s=34>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=160>REAL_LE_SQUARE_ABS</a>; <a s=161>REAL_ABS_POW</a>] <a s=65>THEN</a>
-	 <a s=68>MATCH_MP_TAC</a> <a s=148>REAL_POW_LE2</a> <a s=65>THEN</a> <a s=34>REWRITE_TAC</a>[<a s=162>REAL_ABS_POS</a>] <a s=65>THEN</a>
-	 <a s=163>ASM_ARITH_TAC</a>
+      <a s=65>==&gt;</a> <a s=138>interval_arith</a> (x <m c=2>pow</m> n) (<m c=4>&amp;</m>0, hi)`</t>,
+   <a s=105>MP_TAC</a> ((<a s=16>GSYM</a> <a s=11>o</a> <a s=106>SPEC</a> <t>`<a s=38>F</a>`</t>) <a s=107>FLOAT_NEG</a>) <a s=67>THEN</a> <a s=108>SIMP_TAC</a>[] <a s=67>THEN</a> <a s=152>DISCH_TAC</a> <a s=67>THEN</a>
+     <a s=36>REWRITE_TAC</a>[<a s=139>interval_arith</a>; <a s=159>EVEN_EXISTS</a>] <a s=67>THEN</a> <a s=66>STRIP_TAC</a> <a s=67>THEN</a>
+     <a s=147>CONJ_TAC</a> <a s=99>THENL</a> [
+       <a s=73>ASM_REWRITE_TAC</a>[<a s=160>FLOAT_0</a>] <a s=67>THEN</a>
+	 <a s=79>ONCE_REWRITE_TAC</a>[<a s=80>MULT_SYM</a>] <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=81>REAL_POW_POW</a>] <a s=67>THEN</a>
+	 <a s=36>REWRITE_TAC</a>[<a s=161>REAL_LE_POW_2</a>];
+       <a s=70>MATCH_MP_TAC</a> <a s=71>REAL_LE_TRANS</a> <a s=67>THEN</a>
+	 <a s=72>EXISTS_TAC</a> <t>`t <m c=2>pow</m> n`</t> <a s=67>THEN</a> <a s=73>ASM_REWRITE_TAC</a>[] <a s=67>THEN</a>
+	 <a s=79>ONCE_REWRITE_TAC</a>[<a s=80>MULT_SYM</a>] <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=81>REAL_POW_POW</a>] <a s=67>THEN</a>
+	 <a s=36>REWRITE_TAC</a>[<a s=16>GSYM</a> <a s=162>REAL_LE_SQUARE_ABS</a>; <a s=163>REAL_ABS_POW</a>] <a s=67>THEN</a>
+	 <a s=70>MATCH_MP_TAC</a> <a s=150>REAL_POW_LE2</a> <a s=67>THEN</a> <a s=36>REWRITE_TAC</a>[<a s=164>REAL_ABS_POS</a>] <a s=67>THEN</a>
+	 <a s=165>ASM_ARITH_TAC</a>
      ]);;
 
 
-<k>let</k> <d s=164>float_interval_pow</d> pp n x_th =
-  <k>let</k> x, low, high = <a s=165>dest_float_interval</a> (<a s=113>concl</a> <a href="#L446">x_th</a>) <k>in</k>
+<k>let</k> <d s=166>float_interval_pow</d> pp n x_th =
+  <k>let</k> x, low, high = <a s=167>dest_float_interval</a> (<a s=115>concl</a> <a href="#L446">x_th</a>) <k>in</k>
     <k>match</k> <a href="#L446">n</a> <k>with</k>
-      | 0 -&gt; <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>] <a s=135>float_interval_pow0</a>
+      | 0 -&gt; <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>] <a s=137>float_interval_pow0</a>
       | 1 -&gt; 
-	  <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; low, <a s=126>lo_var_real</a>; high, <a s=118>hi_var_real</a>] <a s=138>float_interval_pow1</a> <k>in</k>
-	    <a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L451">th0</a>
+	  <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; low, <a s=128>lo_var_real</a>; high, <a s=120>hi_var_real</a>] <a s=140>float_interval_pow1</a> <k>in</k>
+	    <a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L451">th0</a>
       | _ -&gt;
 	  <k>let</k> _ = <k>assert</k> (<a href="#L446">n</a> &gt; 1) <k>in</k>
 	    <k>if</k> (<a href="#L446">n</a> <k>land</k> 1) = 1 <k>then</k>
 	      <c>(* odd *)</c>
-	      <k>let</k> hi_th = <a s=132>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> high <k>and</k>
-		  lo_th = <a s=134>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> low <k>in</k>
-	      <k>let</k> hi = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L457">hi_th</a>) <k>and</k>
-		  lo = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L458">lo_th</a>) <k>and</k>
-		  n_tm = <a s=38>rand</a> (<a s=38>rand</a> (<a s=113>concl</a> <a href="#L458">lo_th</a>)) <k>in</k>
-	      <k>let</k> even_n = <a s=30>eval_even</a> <a href="#L461">n_tm</a> <k>in</k>	      
-	      <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; low, <a s=166>low_var_real</a>; high, <a s=167>high_var_real</a>;
-			     <a href="#L459">hi</a>, <a s=118>hi_var_real</a>; <a href="#L460">lo</a>, <a s=126>lo_var_real</a>; <a href="#L461">n_tm</a>, <a s=43>n_var_num</a>] <a s=143>float_interval_pow_odd</a> <k>in</k>
-		<a s=120>MY_PROVE_HYP</a> <a href="#L462">even_n</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L458">lo_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L457">hi_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L463">th0</a>)))
+	      <k>let</k> hi_th = <a s=134>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> high <k>and</k>
+		  lo_th = <a s=136>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> low <k>in</k>
+	      <k>let</k> hi = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L457">hi_th</a>) <k>and</k>
+		  lo = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L458">lo_th</a>) <k>and</k>
+		  n_tm = <a s=40>rand</a> (<a s=40>rand</a> (<a s=115>concl</a> <a href="#L458">lo_th</a>)) <k>in</k>
+	      <k>let</k> even_n = <a s=32>eval_even</a> <a href="#L461">n_tm</a> <k>in</k>	      
+	      <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; low, <a s=168>low_var_real</a>; high, <a s=169>high_var_real</a>;
+			     <a href="#L459">hi</a>, <a s=120>hi_var_real</a>; <a href="#L460">lo</a>, <a s=128>lo_var_real</a>; <a href="#L461">n_tm</a>, <a s=45>n_var_num</a>] <a s=145>float_interval_pow_odd</a> <k>in</k>
+		<a s=122>MY_PROVE_HYP</a> <a href="#L462">even_n</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L458">lo_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L457">hi_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L463">th0</a>)))
 	    <k>else</k>
 	      <c>(* even *)</c>
-	      <k>let</k> s1, n1, e1 = <a s=112>dest_float</a> low <k>and</k>
-		  s2, n2, e2 = <a s=112>dest_float</a> high <k>in</k>
+	      <k>let</k> s1, n1, e1 = <a s=114>dest_float</a> low <k>and</k>
+		  s2, n2, e2 = <a s=114>dest_float</a> high <k>in</k>
 		<k>if</k> <a href="#L468">s1</a> = <a href="#L469">s2</a> <k>then</k>
 		  <k>if</k> <a href="#L468">s1</a> = <g>"F"</g> <k>then</k>
 		    <c>(* FF *)</c>
-		    <k>let</k> hi_th = <a s=132>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> high <k>and</k>
-			lo_th = <a s=134>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> low <k>in</k>
-		    <k>let</k> hi = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L473">hi_th</a>) <k>and</k>
-			lo = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L474">lo_th</a>) <k>and</k>
-			n_tm = <a s=38>rand</a> (<a s=38>rand</a> (<a s=113>concl</a> <a href="#L474">lo_th</a>)) <k>in</k>
-		    <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; n1, <a s=124>n1_var_num</a>; e1, <a s=125>e1_var_num</a>;
-				   n2, <a s=168>n2_var_num</a>; e2, <a s=169>e2_var_num</a>; <a href="#L477">n_tm</a>, <a s=43>n_var_num</a>;
-				   <a href="#L476">lo</a>, <a s=126>lo_var_real</a>; <a href="#L475">hi</a>, <a s=118>hi_var_real</a>] <a s=147>float_interval_pow_ff</a> <k>in</k>
-		      <a s=120>MY_PROVE_HYP</a> <a href="#L474">lo_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L473">hi_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L478">th0</a>))
+		    <k>let</k> hi_th = <a s=134>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> high <k>and</k>
+			lo_th = <a s=136>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> low <k>in</k>
+		    <k>let</k> hi = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L473">hi_th</a>) <k>and</k>
+			lo = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L474">lo_th</a>) <k>and</k>
+			n_tm = <a s=40>rand</a> (<a s=40>rand</a> (<a s=115>concl</a> <a href="#L474">lo_th</a>)) <k>in</k>
+		    <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; n1, <a s=126>n1_var_num</a>; e1, <a s=127>e1_var_num</a>;
+				   n2, <a s=170>n2_var_num</a>; e2, <a s=171>e2_var_num</a>; <a href="#L477">n_tm</a>, <a s=45>n_var_num</a>;
+				   <a href="#L476">lo</a>, <a s=128>lo_var_real</a>; <a href="#L475">hi</a>, <a s=120>hi_var_real</a>] <a s=149>float_interval_pow_ff</a> <k>in</k>
+		      <a s=122>MY_PROVE_HYP</a> <a href="#L474">lo_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L473">hi_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L478">th0</a>))
 		  <k>else</k>
 		    <c>(* TT *)</c>
-		    <k>let</k> hi_th = <a s=132>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> (<a s=133>make_float</a> <g>"F"</g> n1 e1) <k>and</k>
-			lo_th = <a s=134>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> (<a s=133>make_float</a> <g>"F"</g> n2 e2) <k>in</k>
-		    <k>let</k> hi = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L484">hi_th</a>) <k>and</k>
-			lo = <a s=123>lhand</a> (<a s=113>concl</a> <a href="#L485">lo_th</a>) <k>and</k>
-			n_tm = <a s=38>rand</a> (<a s=38>rand</a> (<a s=113>concl</a> <a href="#L485">lo_th</a>)) <k>in</k>
-		    <k>let</k> even_n = <a s=30>eval_even</a> <a href="#L488">n_tm</a> <k>in</k>
-		    <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; n1, <a s=124>n1_var_num</a>; e1, <a s=125>e1_var_num</a>;
-				   n2, <a s=168>n2_var_num</a>; e2, <a s=169>e2_var_num</a>; <a href="#L488">n_tm</a>, <a s=43>n_var_num</a>;
-				   <a href="#L487">lo</a>, <a s=126>lo_var_real</a>; <a href="#L486">hi</a>, <a s=118>hi_var_real</a>] <a s=149>float_interval_pow_even_tt</a> <k>in</k>
-		      <a s=120>MY_PROVE_HYP</a> <a href="#L485">lo_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L484">hi_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L489">even_n</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L490">th0</a>)))
+		    <k>let</k> hi_th = <a s=134>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> (<a s=135>make_float</a> <g>"F"</g> n1 e1) <k>and</k>
+			lo_th = <a s=136>float_pow_lo</a> <a href="#L446">pp</a> <a href="#L446">n</a> (<a s=135>make_float</a> <g>"F"</g> n2 e2) <k>in</k>
+		    <k>let</k> hi = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L484">hi_th</a>) <k>and</k>
+			lo = <a s=125>lhand</a> (<a s=115>concl</a> <a href="#L485">lo_th</a>) <k>and</k>
+			n_tm = <a s=40>rand</a> (<a s=40>rand</a> (<a s=115>concl</a> <a href="#L485">lo_th</a>)) <k>in</k>
+		    <k>let</k> even_n = <a s=32>eval_even</a> <a href="#L488">n_tm</a> <k>in</k>
+		    <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; n1, <a s=126>n1_var_num</a>; e1, <a s=127>e1_var_num</a>;
+				   n2, <a s=170>n2_var_num</a>; e2, <a s=171>e2_var_num</a>; <a href="#L488">n_tm</a>, <a s=45>n_var_num</a>;
+				   <a href="#L487">lo</a>, <a s=128>lo_var_real</a>; <a href="#L486">hi</a>, <a s=120>hi_var_real</a>] <a s=151>float_interval_pow_even_tt</a> <k>in</k>
+		      <a s=122>MY_PROVE_HYP</a> <a href="#L485">lo_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L484">hi_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L489">even_n</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L490">th0</a>)))
 		<k>else</k>
 		  <k>if</k> <a href="#L468">s1</a> = <g>"F"</g> <k>then</k>
 		    <c>(* FT *)</c>
-		    <k>let</k> n_tm = <a s=170>mk_small_numeral</a> <a href="#L446">n</a> <k>in</k>
+		    <k>let</k> n_tm = <a s=172>mk_small_numeral</a> <a href="#L446">n</a> <k>in</k>
 		    <k>let</k> n0 = <a s=28>eval_eq0</a> <a href="#L497">n_tm</a> <k>in</k>
 		      <c>(* Should be n &lt;&gt; 0 *)</c>
-		    <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; <a href="#L497">n_tm</a>, <a s=43>n_var_num</a>;
-				   n1, <a s=124>n1_var_num</a>; e1, <a s=125>e1_var_num</a>;
-				   n2, <a s=168>n2_var_num</a>; e2, <a s=169>e2_var_num</a>] <a s=139>float_interval_pow_ft</a> <k>in</k>
-		      <a s=120>MY_PROVE_HYP</a> <a href="#L498">n0</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L500">th0</a>)
+		    <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; <a href="#L497">n_tm</a>, <a s=45>n_var_num</a>;
+				   n1, <a s=126>n1_var_num</a>; e1, <a s=127>e1_var_num</a>;
+				   n2, <a s=170>n2_var_num</a>; e2, <a s=171>e2_var_num</a>] <a s=141>float_interval_pow_ft</a> <k>in</k>
+		      <a s=122>MY_PROVE_HYP</a> <a href="#L498">n0</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L500">th0</a>)
 		  <k>else</k>
 		    <c>(* TF *)</c>
-		    <k>let</k> max_eq = <a s=171>float_max</a> (<a s=133>make_float</a> <g>"F"</g> n1 e1) high <k>in</k>
-		    <k>let</k> t_tm = <a s=38>rand</a> (<a s=113>concl</a> <a href="#L506">max_eq</a>) <k>in</k>
-		    <k>let</k> hi_th = <a s=132>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> <a href="#L507">t_tm</a> <k>in</k>
-		    <k>let</k> ltm, hi = <a s=40>dest_comb</a> (<a s=113>concl</a> <a href="#L508">hi_th</a>) <k>in</k>
-		    <k>let</k> n_tm = <a s=38>rand</a> (<a s=38>rand</a> <a href="#L509">ltm</a>) <k>in</k>
-		    <k>let</k> even_n = <a s=30>eval_even</a> <a href="#L510">n_tm</a> <k>in</k>
-		    <k>let</k> th0 = <a s=42>INST</a>[<a href="#L447">x</a>, <a s=129>x_var_real</a>; <a href="#L510">n_tm</a>, <a s=43>n_var_num</a>;
-				   n1, <a s=124>n1_var_num</a>; e1, <a s=125>e1_var_num</a>;
-				   n2, <a s=168>n2_var_num</a>; e2, <a s=169>e2_var_num</a>;
-				   <a href="#L507">t_tm</a>, <a s=117>t_var_real</a>; <a href="#L486">hi</a>, <a s=118>hi_var_real</a>] <a s=156>float_interval_pow_even_tf</a> <k>in</k>
-		      <a s=120>MY_PROVE_HYP</a> <a href="#L508">hi_th</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L506">max_eq</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L511">even_n</a> (<a s=120>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L512">th0</a>)));;
+		    <k>let</k> max_eq = <a s=173>float_max</a> (<a s=135>make_float</a> <g>"F"</g> n1 e1) high <k>in</k>
+		    <k>let</k> t_tm = <a s=40>rand</a> (<a s=115>concl</a> <a href="#L506">max_eq</a>) <k>in</k>
+		    <k>let</k> hi_th = <a s=134>float_pow_hi</a> <a href="#L446">pp</a> <a href="#L446">n</a> <a href="#L507">t_tm</a> <k>in</k>
+		    <k>let</k> ltm, hi = <a s=42>dest_comb</a> (<a s=115>concl</a> <a href="#L508">hi_th</a>) <k>in</k>
+		    <k>let</k> n_tm = <a s=40>rand</a> (<a s=40>rand</a> <a href="#L509">ltm</a>) <k>in</k>
+		    <k>let</k> even_n = <a s=32>eval_even</a> <a href="#L510">n_tm</a> <k>in</k>
+		    <k>let</k> th0 = <a s=44>INST</a>[<a href="#L447">x</a>, <a s=131>x_var_real</a>; <a href="#L510">n_tm</a>, <a s=45>n_var_num</a>;
+				   n1, <a s=126>n1_var_num</a>; e1, <a s=127>e1_var_num</a>;
+				   n2, <a s=170>n2_var_num</a>; e2, <a s=171>e2_var_num</a>;
+				   <a href="#L507">t_tm</a>, <a s=119>t_var_real</a>; <a href="#L486">hi</a>, <a s=120>hi_var_real</a>] <a s=158>float_interval_pow_even_tf</a> <k>in</k>
+		      <a s=122>MY_PROVE_HYP</a> <a href="#L508">hi_th</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L506">max_eq</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L511">even_n</a> (<a s=122>MY_PROVE_HYP</a> <a href="#L446">x_th</a> <a href="#L512">th0</a>)));;
 
 <k>end</k>;;
 
@@ -596,7 +596,7 @@ float_interval_pow 4 n i5;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[371,""],[368,"arith_nat.hl.html"],[373,"interval_arith.hl.html"],[372,"float_theory.hl.html"],[367,"arith_float.hl.html"],[399,"../misc/misc_functions.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[467,"../../calc_num.ml.html"],[477,"../../fusion.ml.html"],[517,"../../tactics.ml.html"],[462,"../../arith.ml.html"],[502,"../../nums.ml.html"],[490,"../../int.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[453,"../../Multivariate/metric.ml.html"],[508,"../../real.ml.html"],[509,"../../realarith.ml.html"],[466,"../../calc_int.ml.html"],[474,"../../drule.ml.html"],[468,"../../calc_rat.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,25,0],[2,17,0],[3,15,0],[4,18,0],[5,99,0],[6,15,0],[7,13,0],[8,1757,225],[1,40,1],[9,200,23],[10,28,7],[2,108,33],[11,642,45],[4,51,10],[4,31,4],[12,373,43],[13,95,15],[9,277,34],[1,43,2],[12,66,7],[5,4155,356],[5,157,15],[1,45,3],[1,47,4],[14,219,21],[15,269,27],[7,151,108],[1,50,5],[14,220,27],[1,56,6],[16,907,115],[17,717,279],[9,77,67],[11,666,55],[14,101,9],[9,426,73],[18,66,35],[15,410,41],[7,139,98],[15,285,30],[15,282,29],[15,563,61],[7,44,9],[1,71,7],[19,130,572],[17,146,271],[20,54,373],[19,2159,492],[19,105,570],[17,49,270],[21,2659,1253],[17,105,13],[18,149,17],[1,78,8],[19,173,577],[8,1779,260],[20,65,376],[19,75,564],[17,274,273],[22,44795,2797],[9,98,68],[18,69,36],[9,159,69],[16,688,89],[16,134,8],[16,259,34],[8,1778,231],[16,582,73],[8,1723,215],[16,474,64],[11,675,59],[23,962,194],[4,67,14],[8,1723,213],[23,622,133],[1,87,9],[11,670,57],[17,166,24],[23,1145,220],[24,120,23],[20,1556,379],[1,96,10],[11,644,46],[19,87,568],[8,397,242],[1,100,11],[23,987,197],[1,104,12],[1,108,13],[1,117,14],[1,126,15],[1,130,16],[1,134,17],[1,138,18],[16,705,92],[16,249,32],[16,134,9],[23,1315,250],[4,119,21],[16,177,14],[1,148,19],[1,158,20],[16,446,58],[9,249,31],[4,61,11],[11,732,73],[16,183,16],[25,157,22],[25,134,19],[1,164,21],[1,171,22],[5,140,13],[15,492,52],[5,2647,268],[7,50,15],[7,63,28],[7,110,73],[7,101,64],[7,62,27],[6,28,4],[1,184,23],[5,2626,267],[12,22,0],[7,56,21],[7,51,16],[7,100,63],[1,199,24],[1,212,25],[7,66,29],[1,226,26],[1,249,27],[1,272,28],[5,150,14],[1,308,29],[1,347,30],[3,22,17],[3,21,1],[1,351,31],[1,356,32],[26,501,17],[4,108,19],[23,1226,236],[1,363,33],[17,724,114],[16,538,67],[23,1294,245],[1,379,34],[23,1080,212],[1,398,35],[16,432,57],[19,95,569],[21,2656,1252],[27,557,40],[24,536,31],[24,690,33],[1,425,36],[17,801,127],[4,117,20],[23,1209,233],[23,1195,230],[23,634,135],[23,423,92],[19,2192,494],[1,446,37],[5,2987,290],[7,98,61],[7,99,62],[7,57,22],[7,52,17],[18,238,27],[5,2608,265]];window.HOLDOC_SETS=[[45,46,47],[49,50,51],[55,56,57],[58,59,60],[84,85],[151,152],[153,154,155]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[371,""],[368,"arith_nat.hl.html"],[373,"interval_arith.hl.html"],[372,"float_theory.hl.html"],[367,"arith_float.hl.html"],[399,"../misc/misc_functions.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[467,"../../calc_num.ml.html"],[477,"../../fusion.ml.html"],[502,"../../nums.ml.html"],[517,"../../tactics.ml.html"],[462,"../../arith.ml.html"],[490,"../../int.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[453,"../../Multivariate/metric.ml.html"],[508,"../../real.ml.html"],[509,"../../realarith.ml.html"],[466,"../../calc_int.ml.html"],[474,"../../drule.ml.html"],[468,"../../calc_rat.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,25,0],[2,17,0],[3,15,0],[4,18,0],[5,99,0],[6,15,0],[7,13,0],[8,1757,225],[1,40,1],[9,200,23],[10,28,7],[2,108,33],[11,642,45],[4,51,10],[4,31,4],[12,373,43],[13,95,15],[9,277,34],[1,43,2],[12,66,7],[5,4155,356],[5,157,15],[1,45,3],[1,47,4],[14,219,21],[15,269,27],[7,151,108],[1,50,5],[16,62,38],[15,114,75],[14,220,27],[1,56,6],[17,907,115],[18,717,279],[9,77,67],[11,666,55],[14,101,9],[9,426,73],[16,66,35],[15,410,41],[7,139,98],[15,285,30],[15,282,29],[15,563,61],[7,44,9],[1,71,7],[19,130,572],[18,146,271],[20,54,373],[19,2159,492],[19,105,570],[18,49,270],[21,2659,1253],[18,105,13],[16,149,17],[1,78,8],[19,173,577],[8,1779,260],[20,65,376],[19,75,564],[18,274,273],[22,44795,2797],[9,98,68],[16,69,36],[9,159,69],[17,688,89],[17,134,8],[17,259,34],[8,1778,231],[17,582,73],[8,1723,215],[17,474,64],[11,675,59],[23,962,194],[4,67,14],[8,1723,213],[23,622,133],[1,87,9],[11,670,57],[18,166,24],[23,1145,220],[24,120,23],[8,1694,266],[1,96,10],[11,644,46],[19,87,568],[8,397,242],[1,100,11],[23,987,197],[1,104,12],[1,108,13],[1,117,14],[1,126,15],[1,130,16],[1,134,17],[1,138,18],[17,705,92],[17,249,32],[17,134,9],[23,1315,250],[4,119,21],[17,177,14],[1,148,19],[1,158,20],[17,446,58],[9,249,31],[4,61,11],[11,732,73],[17,183,16],[25,157,22],[25,134,19],[1,164,21],[1,171,22],[5,140,13],[15,492,52],[5,2647,268],[7,50,15],[7,63,28],[7,110,73],[7,101,64],[7,62,27],[6,28,4],[1,184,23],[5,2626,267],[12,22,0],[7,56,21],[7,51,16],[7,100,63],[1,199,24],[1,212,25],[7,66,29],[1,226,26],[1,249,27],[1,272,28],[5,150,14],[1,308,29],[1,347,30],[3,22,17],[3,21,1],[1,351,31],[1,356,32],[26,501,17],[4,108,19],[23,1226,236],[1,363,33],[18,724,114],[17,538,67],[23,1294,245],[1,379,34],[23,1080,212],[1,398,35],[17,432,57],[19,95,569],[21,2656,1252],[27,557,40],[24,536,31],[24,690,33],[1,425,36],[18,801,127],[4,117,20],[23,1209,233],[23,1195,230],[23,634,135],[23,423,92],[19,2192,494],[1,446,37],[5,2987,290],[7,98,61],[7,99,62],[7,57,22],[7,52,17],[16,238,27],[5,2608,265]];window.HOLDOC_SETS=[[47,48,49],[51,52,53],[57,58,59],[60,61,62],[86,87],[153,154],[155,156,157]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

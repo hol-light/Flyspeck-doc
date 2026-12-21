@@ -85,11 +85,11 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=2>SAT_RESOLVE</d> =
-  <k>let</k> p = <t>`p:bool`</t> <k>and</k> f = <t>`<a s=3>F</a>`</t> <k>in</k>
-  <k>let</k> pth = <a s=4>UNDISCH</a>(<m c=0>TAUT</m> <t>`<a s=3>F</a> <a s=7>==&gt;</a> p`</t>) <k>in</k>
+  <k>let</k> p = <t>`p:<a s=3>bool</a>`</t> <k>and</k> f = <t>`<a s=4>F</a>`</t> <k>in</k>
+  <k>let</k> pth = <a s=5>UNDISCH</a>(<m c=0>TAUT</m> <t>`<a s=4>F</a> <a s=8>==&gt;</a> p`</t>) <k>in</k>
   <k>fun</k> v th_pos th_neg -&gt;
-    <a s=8>EQ_MP</a> (<a s=9>DEDUCT_ANTISYM_RULE</a> (<a s=10>INST</a> [<a s=11>mk_iff</a>(<a href="#L44">v</a>,<a href="#L42">f</a>),<a href="#L42">p</a>] <a href="#L43">pth</a>) <a href="#L44">th_pos</a>)
-          (<a s=9>DEDUCT_ANTISYM_RULE</a> (<a s=10>INST</a> [<a href="#L44">v</a>,<a href="#L42">p</a>] <a href="#L43">pth</a>) <a href="#L44">th_neg</a>);;
+    <a s=9>EQ_MP</a> (<a s=10>DEDUCT_ANTISYM_RULE</a> (<a s=11>INST</a> [<a s=12>mk_iff</a>(<a href="#L44">v</a>,<a href="#L42">f</a>),<a href="#L42">p</a>] <a href="#L43">pth</a>) <a href="#L44">th_pos</a>)
+          (<a s=10>DEDUCT_ANTISYM_RULE</a> (<a s=11>INST</a> [<a href="#L44">v</a>,<a href="#L42">p</a>] <a href="#L43">pth</a>) <a href="#L44">th_neg</a>);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Put literal hypotheses into that form: `~p` becomes `p &lt;=&gt; F`, and        *)</c>
@@ -97,19 +97,19 @@
 <c>(* hypotheses are literals of a clause.                                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=12>SAT_LITFIX</d> =
-  <k>let</k> p = <t>`p:bool`</t> <k>in</k>
-  <k>let</k> pth_neg = <a s=4>UNDISCH</a>(<m c=0>TAUT</m> <t>`(p &lt;=&gt; <a s=3>F</a>) <a s=7>==&gt;</a> <a s=13>~</a>p`</t>)
-  <k>and</k> pth_pos = <a s=4>UNDISCH</a>(<m c=0>TAUT</m> <t>`p <a s=7>==&gt;</a> (<a s=13>~</a>p &lt;=&gt; <a s=3>F</a>)`</t>) <k>in</k>
+<k>let</k> <d s=13>SAT_LITFIX</d> =
+  <k>let</k> p = <t>`p:<a s=3>bool</a>`</t> <k>in</k>
+  <k>let</k> pth_neg = <a s=5>UNDISCH</a>(<m c=0>TAUT</m> <t>`(p &lt;=&gt; <a s=4>F</a>) <a s=8>==&gt;</a> <a s=14>~</a>p`</t>)
+  <k>and</k> pth_pos = <a s=5>UNDISCH</a>(<m c=0>TAUT</m> <t>`p <a s=8>==&gt;</a> (<a s=14>~</a>p &lt;=&gt; <a s=4>F</a>)`</t>) <k>in</k>
   <k>let</k> <k>rec</k> fix th hs =
     <k>match</k> <a href="#L58">hs</a> <k>with</k>
       [] -&gt; <a href="#L58">th</a>
     | Comb(Const(<g>"~"</g>,_),r)::_ -&gt;
-        <k>let</k> th' = <a s=14>PROVE_HYP</a> (<a s=10>INST</a> [<a href="#L61">r</a>,<a href="#L55">p</a>] <a href="#L56">pth_neg</a>) <a href="#L58">th</a> <k>in</k> <a href="#L58">fix</a> <a href="#L62">th'</a> (<a s=15>hyp</a> <a href="#L62">th'</a>)
+        <k>let</k> th' = <a s=15>PROVE_HYP</a> (<a s=11>INST</a> [<a href="#L61">r</a>,<a href="#L55">p</a>] <a href="#L56">pth_neg</a>) <a href="#L58">th</a> <k>in</k> <a href="#L58">fix</a> <a href="#L62">th'</a> (<a s=16>hyp</a> <a href="#L62">th'</a>)
     | Comb(Comb(Const(<g>"="</g>,_),Comb(Const(<g>"~"</g>,_),r)),Const(<g>"F"</g>,_))::_ -&gt;
-        <k>let</k> th' = <a s=14>PROVE_HYP</a> (<a s=10>INST</a> [<a href="#L63">r</a>,<a href="#L55">p</a>] <a href="#L57">pth_pos</a>) <a href="#L58">th</a> <k>in</k> <a href="#L58">fix</a> <a href="#L64">th'</a> (<a s=15>hyp</a> <a href="#L64">th'</a>)
+        <k>let</k> th' = <a s=15>PROVE_HYP</a> (<a s=11>INST</a> [<a href="#L63">r</a>,<a href="#L55">p</a>] <a href="#L57">pth_pos</a>) <a href="#L58">th</a> <k>in</k> <a href="#L58">fix</a> <a href="#L64">th'</a> (<a s=16>hyp</a> <a href="#L64">th'</a>)
     | _::hs' -&gt; <a href="#L58">fix</a> <a href="#L58">th</a> <a href="#L65">hs'</a> <k>in</k>
-  <k>fun</k> th -&gt; <a href="#L58">fix</a> <a href="#L66">th</a> (<a s=15>hyp</a> <a href="#L66">th</a>);;
+  <k>fun</k> th -&gt; <a href="#L58">fix</a> <a href="#L66">th</a> (<a s=16>hyp</a> <a href="#L66">th</a>);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* View a formula as a clause: sat_disjuncts gives its literals, breaking up *)</c>
@@ -118,7 +118,7 @@
 <c>(* the assumptions in the dual form above: A |- tm &lt;=&gt; F.                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=16>sat_disjuncts</d> =
+<k>let</k> <d s=17>sat_disjuncts</d> =
   <k>let</k> <k>rec</k> fl tm acc =
     <k>match</k> <a href="#L76">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"\\/"</g>,_),l),r) -&gt; <a href="#L76">fl</a> <a href="#L78">l</a> (<a href="#L76">fl</a> <a href="#L78">r</a> <a href="#L76">acc</a>)
@@ -129,45 +129,45 @@
     <k>match</k> <a href="#L82">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"/\\"</g>,_),l),r) -&gt; vl <a href="#L84">l</a> (vl <a href="#L84">r</a> <a href="#L82">acc</a>)
     | Comb(Const(<g>"~"</g>,_),l) -&gt; <a href="#L76">fl</a> <a href="#L85">l</a> <a href="#L82">acc</a>
-    | _ -&gt; <a s=17>mk_neg</a> <a href="#L82">tm</a>::<a href="#L82">acc</a> <k>in</k>
+    | _ -&gt; <a s=18>mk_neg</a> <a href="#L82">tm</a>::<a href="#L82">acc</a> <k>in</k>
   <k>fun</k> tm -&gt; <a href="#L76">fl</a> <a href="#L87">tm</a> [];;
 
-<k>let</k> <d s=18>SAT_FALSIFY</d> =
-  <k>let</k> f = <t>`<a s=3>F</a>`</t> <k>in</k>
-  <k>let</k> pth_or = <m c=0>TAUT</m> <t>`<a s=3>F</a> <a s=19>\/</a> <a s=3>F</a> &lt;=&gt; <a s=3>F</a>`</t> <k>and</k> pth_imp = <m c=0>TAUT</m> <t>`<a s=20>T</a> <a s=7>==&gt;</a> <a s=3>F</a> &lt;=&gt; <a s=3>F</a>`</t>
-  <k>and</k> pth_and = <m c=0>TAUT</m> <t>`<a s=20>T</a> <a s=21>/\</a> <a s=20>T</a> &lt;=&gt; <a s=20>T</a>`</t>
-  <k>and</k> pth_nt = <m c=0>TAUT</m> <t>`<a s=13>~</a><a s=20>T</a> &lt;=&gt; <a s=3>F</a>`</t> <k>and</k> pth_nf = <m c=0>TAUT</m> <t>`<a s=13>~</a><a s=3>F</a> &lt;=&gt; <a s=20>T</a>`</t> <k>in</k>
+<k>let</k> <d s=19>SAT_FALSIFY</d> =
+  <k>let</k> f = <t>`<a s=4>F</a>`</t> <k>in</k>
+  <k>let</k> pth_or = <m c=0>TAUT</m> <t>`<a s=4>F</a> <a s=20>\/</a> <a s=4>F</a> &lt;=&gt; <a s=4>F</a>`</t> <k>and</k> pth_imp = <m c=0>TAUT</m> <t>`<a s=21>T</a> <a s=8>==&gt;</a> <a s=4>F</a> &lt;=&gt; <a s=4>F</a>`</t>
+  <k>and</k> pth_and = <m c=0>TAUT</m> <t>`<a s=21>T</a> <a s=22>/\</a> <a s=21>T</a> &lt;=&gt; <a s=21>T</a>`</t>
+  <k>and</k> pth_nt = <m c=0>TAUT</m> <t>`<a s=14>~</a><a s=21>T</a> &lt;=&gt; <a s=4>F</a>`</t> <k>and</k> pth_nf = <m c=0>TAUT</m> <t>`<a s=14>~</a><a s=4>F</a> &lt;=&gt; <a s=21>T</a>`</t> <k>in</k>
   <k>let</k> <k>rec</k> fl tm =
     <k>match</k> <a href="#L94">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"\\/"</g>,_) <k>as</k> op,l),r) -&gt;
-        <a s=22>TRANS</a> (MK_COMB(<a s=23>AP_TERM</a> <a href="#L96">op</a> (<a href="#L94">fl</a> <a href="#L96">l</a>),<a href="#L94">fl</a> <a href="#L96">r</a>)) <a href="#L91">pth_or</a>
+        <a s=23>TRANS</a> (MK_COMB(<a s=24>AP_TERM</a> <a href="#L96">op</a> (<a href="#L94">fl</a> <a href="#L96">l</a>),<a href="#L94">fl</a> <a href="#L96">r</a>)) <a href="#L91">pth_or</a>
     | Comb(Comb(Const(<g>"==&gt;"</g>,_) <k>as</k> op,l),r) -&gt;
-        <a s=22>TRANS</a> (MK_COMB(<a s=23>AP_TERM</a> <a href="#L98">op</a> (vl <a href="#L98">l</a>),<a href="#L94">fl</a> <a href="#L98">r</a>)) <a href="#L91">pth_imp</a>
-    | Comb(Const(<g>"~"</g>,_) <k>as</k> op,l) -&gt; <a s=22>TRANS</a> (<a s=23>AP_TERM</a> <a href="#L100">op</a> (vl <a href="#L100">l</a>)) <a href="#L93">pth_nt</a>
-    | _ -&gt; <a s=24>ASSUME</a>(<a s=11>mk_iff</a>(<a href="#L94">tm</a>,<a href="#L90">f</a>))
+        <a s=23>TRANS</a> (MK_COMB(<a s=24>AP_TERM</a> <a href="#L98">op</a> (vl <a href="#L98">l</a>),<a href="#L94">fl</a> <a href="#L98">r</a>)) <a href="#L91">pth_imp</a>
+    | Comb(Const(<g>"~"</g>,_) <k>as</k> op,l) -&gt; <a s=23>TRANS</a> (<a s=24>AP_TERM</a> <a href="#L100">op</a> (vl <a href="#L100">l</a>)) <a href="#L93">pth_nt</a>
+    | _ -&gt; <a s=25>ASSUME</a>(<a s=12>mk_iff</a>(<a href="#L94">tm</a>,<a href="#L90">f</a>))
   <k>and</k> vl tm =
     <k>match</k> <a href="#L102">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"/\\"</g>,_) <k>as</k> op,l),r) -&gt;
-        <a s=22>TRANS</a> (MK_COMB(<a s=23>AP_TERM</a> <a href="#L104">op</a> (vl <a href="#L104">l</a>),vl <a href="#L104">r</a>)) <a href="#L92">pth_and</a>
-    | Comb(Const(<g>"~"</g>,_) <k>as</k> op,l) -&gt; <a s=22>TRANS</a> (<a s=23>AP_TERM</a> <a href="#L106">op</a> (<a href="#L94">fl</a> <a href="#L106">l</a>)) <a href="#L93">pth_nf</a>
-    | _ -&gt; <a s=25>EQT_INTRO</a>(<a s=24>ASSUME</a> <a href="#L102">tm</a>) <k>in</k>
+        <a s=23>TRANS</a> (MK_COMB(<a s=24>AP_TERM</a> <a href="#L104">op</a> (vl <a href="#L104">l</a>),vl <a href="#L104">r</a>)) <a href="#L92">pth_and</a>
+    | Comb(Const(<g>"~"</g>,_) <k>as</k> op,l) -&gt; <a s=23>TRANS</a> (<a s=24>AP_TERM</a> <a href="#L106">op</a> (<a href="#L94">fl</a> <a href="#L106">l</a>)) <a href="#L93">pth_nf</a>
+    | _ -&gt; <a s=26>EQT_INTRO</a>(<a s=25>ASSUME</a> <a href="#L102">tm</a>) <k>in</k>
   <a href="#L94">fl</a>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Split a theorem into "conjuncts" in a general sense.                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=26>SAT_CONJUNCTS</d> =
-  <k>let</k> p = <t>`p:bool`</t> <k>and</k> q = <t>`q:bool`</t> <k>in</k>
+<k>let</k> <d s=27>SAT_CONJUNCTS</d> =
+  <k>let</k> p = <t>`p:<a s=3>bool</a>`</t> <k>and</k> q = <t>`q:<a s=3>bool</a>`</t> <k>in</k>
   <k>let</k> rule tm =
-    <k>let</k> pth = <a s=4>UNDISCH</a>(<m c=0>TAUT</m> <a href="#L116">tm</a>) <k>in</k>
-    <k>fun</k> a b th -&gt; <a s=14>PROVE_HYP</a> <a href="#L118">th</a> (<a s=10>INST</a> [<a href="#L118">a</a>,<a href="#L115">p</a>; <a href="#L118">b</a>,<a href="#L115">q</a>] <a href="#L117">pth</a>) <k>in</k>
-  <k>let</k> and1 = <a href="#L116">rule</a> <t>`p <a s=21>/\</a> q <a s=7>==&gt;</a> p`</t> <k>and</k> and2 = <a href="#L116">rule</a> <t>`p <a s=21>/\</a> q <a s=7>==&gt;</a> q`</t>
-  <k>and</k> or1 = <a href="#L116">rule</a> <t>`<a s=13>~</a>(p <a s=19>\/</a> q) <a s=7>==&gt;</a> <a s=13>~</a>p`</t> <k>and</k> or2 = <a href="#L116">rule</a> <t>`<a s=13>~</a>(p <a s=19>\/</a> q) <a s=7>==&gt;</a> <a s=13>~</a>q`</t>
-  <k>and</k> imp1 = <a href="#L116">rule</a> <t>`<a s=13>~</a>(p <a s=7>==&gt;</a> q) <a s=7>==&gt;</a> p`</t> <k>and</k> imp2 = <a href="#L116">rule</a> <t>`<a s=13>~</a>(p <a s=7>==&gt;</a> q) <a s=7>==&gt;</a> <a s=13>~</a>q`</t>
-  <k>and</k> nn = <a href="#L116">rule</a> <t>`<a s=13>~</a> <a s=13>~</a>p <a s=7>==&gt;</a> p`</t> <k>in</k>
+    <k>let</k> pth = <a s=5>UNDISCH</a>(<m c=0>TAUT</m> <a href="#L116">tm</a>) <k>in</k>
+    <k>fun</k> a b th -&gt; <a s=15>PROVE_HYP</a> <a href="#L118">th</a> (<a s=11>INST</a> [<a href="#L118">a</a>,<a href="#L115">p</a>; <a href="#L118">b</a>,<a href="#L115">q</a>] <a href="#L117">pth</a>) <k>in</k>
+  <k>let</k> and1 = <a href="#L116">rule</a> <t>`p <a s=22>/\</a> q <a s=8>==&gt;</a> p`</t> <k>and</k> and2 = <a href="#L116">rule</a> <t>`p <a s=22>/\</a> q <a s=8>==&gt;</a> q`</t>
+  <k>and</k> or1 = <a href="#L116">rule</a> <t>`<a s=14>~</a>(p <a s=20>\/</a> q) <a s=8>==&gt;</a> <a s=14>~</a>p`</t> <k>and</k> or2 = <a href="#L116">rule</a> <t>`<a s=14>~</a>(p <a s=20>\/</a> q) <a s=8>==&gt;</a> <a s=14>~</a>q`</t>
+  <k>and</k> imp1 = <a href="#L116">rule</a> <t>`<a s=14>~</a>(p <a s=8>==&gt;</a> q) <a s=8>==&gt;</a> p`</t> <k>and</k> imp2 = <a href="#L116">rule</a> <t>`<a s=14>~</a>(p <a s=8>==&gt;</a> q) <a s=8>==&gt;</a> <a s=14>~</a>q`</t>
+  <k>and</k> nn = <a href="#L116">rule</a> <t>`<a s=14>~</a> <a s=14>~</a>p <a s=8>==&gt;</a> p`</t> <k>in</k>
   <k>let</k> <k>rec</k> split th acc =
-    <k>match</k> <a s=27>concl</a> <a href="#L123">th</a> <k>with</k>
+    <k>match</k> <a s=28>concl</a> <a href="#L123">th</a> <k>with</k>
       Comb(Comb(Const(<g>"/\\"</g>,_),a),b) -&gt;
         <a href="#L123">split</a> (<a href="#L119">and1</a> <a href="#L125">a</a> <a href="#L125">b</a> <a href="#L123">th</a>) (<a href="#L123">split</a> (<a href="#L119">and2</a> <a href="#L125">a</a> <a href="#L125">b</a> <a href="#L123">th</a>) <a href="#L123">acc</a>)
     | Comb(Const(<g>"~"</g>,_),Comb(Comb(Const(<g>"\\/"</g>,_),a),b)) -&gt;
@@ -227,12 +227,12 @@
   <k>mutable</k> ndecisions : int;
   <k>mutable</k> restart : int};;              <c>(* conflicts until next restart     *)</c>
 
-<k>let</k> <d s=28>sat_grow</d> a n d =
+<k>let</k> <d s=29>sat_grow</d> a n d =
   <k>if</k> <a href="#L184">n</a> &lt; Array.length <a href="#L184">a</a> <k>then</k> <a href="#L184">a</a> <k>else</k>
   <k>let</k> b = Array.make (2 * <a href="#L184">n</a> + 16) <a href="#L184">d</a> <k>in</k>
   Array.blit <a href="#L184">a</a> 0 <a href="#L186">b</a> 0 (Array.length <a href="#L184">a</a>); <a href="#L186">b</a>;;
 
-<k>let</k> <d s=29>sat_create</d>() =
+<k>let</k> <d s=30>sat_create</d>() =
  {nvars = 0; vterm = [||]; value = [||]; level = [||]; reason = [||];
   phase = [||]; tpos = [||]; seen = [||]; trail = [||]; ntrail = 0;
   qhead = 0; tlim = [||]; dlevel = 0; clauses = [||]; proofs = [||];
@@ -241,33 +241,33 @@
   vsearch = -1; nstamp = 0; empty = -1; nconflicts = 0; ndecisions = 0;
   restart = 100};;
 
-<k>let</k> <d s=30>sat_newvar</d> s tm =
+<k>let</k> <d s=31>sat_newvar</d> s tm =
   <k>let</k> v = s.nvars <k>in</k>
   s.nvars &lt;- <a href="#L199">v</a> + 1;
-  s.vterm &lt;- <a s=28>sat_grow</a> s.vterm <a href="#L199">v</a> <a href="#L198">tm</a>;
-  s.value &lt;- <a s=28>sat_grow</a> s.value (2 * <a href="#L199">v</a> + 1) 0;
-  s.watches &lt;- <a s=28>sat_grow</a> s.watches (2 * <a href="#L199">v</a> + 1) [];
-  s.level &lt;- <a s=28>sat_grow</a> s.level <a href="#L199">v</a> 0;
-  s.reason &lt;- <a s=28>sat_grow</a> s.reason <a href="#L199">v</a> (-1);
-  s.phase &lt;- <a s=28>sat_grow</a> s.phase <a href="#L199">v</a> 0;
-  s.tpos &lt;- <a s=28>sat_grow</a> s.tpos <a href="#L199">v</a> 0;
-  s.seen &lt;- <a s=28>sat_grow</a> s.seen <a href="#L199">v</a> <k>false</k>;
-  s.trail &lt;- <a s=28>sat_grow</a> s.trail <a href="#L199">v</a> 0;
-  s.tlim &lt;- <a s=28>sat_grow</a> s.tlim (<a href="#L199">v</a> + 1) 0;
-  s.vprev &lt;- <a s=28>sat_grow</a> s.vprev <a href="#L199">v</a> (-1);
-  s.vnext &lt;- <a s=28>sat_grow</a> s.vnext <a href="#L199">v</a> (-1);
-  s.vstamp &lt;- <a s=28>sat_grow</a> s.vstamp <a href="#L199">v</a> 0;
+  s.vterm &lt;- <a s=29>sat_grow</a> s.vterm <a href="#L199">v</a> <a href="#L198">tm</a>;
+  s.value &lt;- <a s=29>sat_grow</a> s.value (2 * <a href="#L199">v</a> + 1) 0;
+  s.watches &lt;- <a s=29>sat_grow</a> s.watches (2 * <a href="#L199">v</a> + 1) [];
+  s.level &lt;- <a s=29>sat_grow</a> s.level <a href="#L199">v</a> 0;
+  s.reason &lt;- <a s=29>sat_grow</a> s.reason <a href="#L199">v</a> (-1);
+  s.phase &lt;- <a s=29>sat_grow</a> s.phase <a href="#L199">v</a> 0;
+  s.tpos &lt;- <a s=29>sat_grow</a> s.tpos <a href="#L199">v</a> 0;
+  s.seen &lt;- <a s=29>sat_grow</a> s.seen <a href="#L199">v</a> <k>false</k>;
+  s.trail &lt;- <a s=29>sat_grow</a> s.trail <a href="#L199">v</a> 0;
+  s.tlim &lt;- <a s=29>sat_grow</a> s.tlim (<a href="#L199">v</a> + 1) 0;
+  s.vprev &lt;- <a s=29>sat_grow</a> s.vprev <a href="#L199">v</a> (-1);
+  s.vnext &lt;- <a s=29>sat_grow</a> s.vnext <a href="#L199">v</a> (-1);
+  s.vstamp &lt;- <a s=29>sat_grow</a> s.vstamp <a href="#L199">v</a> 0;
   s.vterm.(<a href="#L199">v</a>) &lt;- <a href="#L198">tm</a>; s.phase.(<a href="#L199">v</a>) &lt;- 2 * <a href="#L199">v</a> + 1;
   s.vprev.(<a href="#L199">v</a>) &lt;- -1; s.vnext.(<a href="#L199">v</a>) &lt;- s.vhead;
   <k>if</k> s.vhead &gt;= 0 <k>then</k> s.vprev.(s.vhead) &lt;- <a href="#L199">v</a>;
   s.vhead &lt;- <a href="#L199">v</a>; s.nstamp &lt;- s.nstamp + 1; s.vstamp.(<a href="#L199">v</a>) &lt;- s.nstamp;
   s.vsearch &lt;- <a href="#L199">v</a>; <a href="#L199">v</a>;;
 
-<k>let</k> <d s=31>sat_newclause</d> s c prf =
+<k>let</k> <d s=32>sat_newclause</d> s c prf =
   <k>let</k> i = s.nclauses <k>in</k>
   s.nclauses &lt;- <a href="#L221">i</a> + 1;
-  s.clauses &lt;- <a s=28>sat_grow</a> s.clauses <a href="#L221">i</a> [||];
-  s.proofs &lt;- <a s=28>sat_grow</a> s.proofs <a href="#L221">i</a> <a href="#L220">prf</a>;
+  s.clauses &lt;- <a s=29>sat_grow</a> s.clauses <a href="#L221">i</a> [||];
+  s.proofs &lt;- <a s=29>sat_grow</a> s.proofs <a href="#L221">i</a> <a href="#L220">prf</a>;
   s.clauses.(<a href="#L221">i</a>) &lt;- <a href="#L220">c</a>; s.proofs.(<a href="#L221">i</a>) &lt;- <a href="#L220">prf</a>; <a href="#L221">i</a>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
@@ -275,22 +275,22 @@
 <c>(* at level 0, with the unit clauses for those literals.                     *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=32>sat_units</d> s i keep =
+<k>let</k> <d s=33>sat_units</d> s i keep =
   <k>let</k> c = s.clauses.(<a href="#L232">i</a>) <k>in</k>
-  Sat_chain(<a href="#L232">i</a>,<a s=33>itlist</a> (<k>fun</k> q acc -&gt;
+  Sat_chain(<a href="#L232">i</a>,<a s=34>itlist</a> (<k>fun</k> q acc -&gt;
     <k>if</k> <a href="#L234">q</a> = <a href="#L232">keep</a> <k>then</k> <a href="#L234">acc</a> <k>else</k> (<a href="#L234">q</a> <k>lxor</k> 1,s.reason.(<a href="#L234">q</a> <k>lsr</k> 1))::<a href="#L234">acc</a>)
    (Array.to_list <a href="#L233">c</a>) []);;
 
-<k>let</k> <d s=34>sat_enqueue</d> s l r =
+<k>let</k> <d s=35>sat_enqueue</d> s l r =
   <k>let</k> v = <a href="#L238">l</a> <k>lsr</k> 1 <k>in</k>
   <k>let</k> r' = <k>if</k> s.dlevel = 0 &amp;&amp; Array.length s.clauses.(<a href="#L238">r</a>) &gt; 1
-           <k>then</k> <a s=31>sat_newclause</a> <a href="#L238">s</a> [|l|] (<a s=32>sat_units</a> <a href="#L238">s</a> <a href="#L238">r</a> <a href="#L238">l</a>) <k>else</k> <a href="#L238">r</a> <k>in</k>
+           <k>then</k> <a s=32>sat_newclause</a> <a href="#L238">s</a> [|l|] (<a s=33>sat_units</a> <a href="#L238">s</a> <a href="#L238">r</a> <a href="#L238">l</a>) <k>else</k> <a href="#L238">r</a> <k>in</k>
   s.value.(<a href="#L238">l</a>) &lt;- 1; s.value.(<a href="#L238">l</a> <k>lxor</k> 1) &lt;- -1;
   s.level.(<a href="#L239">v</a>) &lt;- s.dlevel; s.reason.(<a href="#L239">v</a>) &lt;- <a href="#L240">r'</a>; s.phase.(<a href="#L239">v</a>) &lt;- <a href="#L238">l</a>;
   s.tpos.(<a href="#L239">v</a>) &lt;- s.ntrail;
   s.trail.(s.ntrail) &lt;- <a href="#L238">l</a>; s.ntrail &lt;- s.ntrail + 1;;
 
-<k>let</k> <d s=35>sat_backtrack</d> s lev =
+<k>let</k> <d s=36>sat_backtrack</d> s lev =
   <k>if</k> s.dlevel &gt; <a href="#L247">lev</a> <k>then</k>
    (<k>let</k> n = s.tlim.(<a href="#L247">lev</a>) <k>in</k>
     <k>for</k> i = s.ntrail - 1 <k>downto</k> <a href="#L249">n</a> <k>do</k>
@@ -308,18 +308,18 @@
 <c>(* to be used only at decision level 0.                                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=36>sat_addclause</d> s lits prf =
-  <k>let</k> lits = <a s=37>setify</a> <a href="#L265">lits</a> <k>in</k>
-  <k>if</k> <a s=38>exists</a> (<k>fun</k> l -&gt; <a href="#L267">l</a> <k>land</k> 1 = 0 &amp;&amp; <a s=39>mem</a> (<a href="#L267">l</a> + 1) <a href="#L266">lits</a>) <a href="#L266">lits</a> <k>then</k> () <k>else</k>
+<k>let</k> <d s=37>sat_addclause</d> s lits prf =
+  <k>let</k> lits = <a s=38>setify</a> <a href="#L265">lits</a> <k>in</k>
+  <k>if</k> <a s=39>exists</a> (<k>fun</k> l -&gt; <a href="#L267">l</a> <k>land</k> 1 = 0 &amp;&amp; <a s=40>mem</a> (<a href="#L267">l</a> + 1) <a href="#L266">lits</a>) <a href="#L266">lits</a> <k>then</k> () <k>else</k>
   <k>let</k> c = Array.of_list
-   (<a s=40>sort</a> (<k>fun</k> l l' -&gt; s.value.(<a href="#L269">l</a>) &gt;= s.value.(<a href="#L269">l'</a>)) <a href="#L266">lits</a>) <k>in</k>
-  <k>let</k> i = <a s=31>sat_newclause</a> <a href="#L265">s</a> <a href="#L268">c</a> <a href="#L265">prf</a> <k>in</k>
+   (<a s=41>sort</a> (<k>fun</k> l l' -&gt; s.value.(<a href="#L269">l</a>) &gt;= s.value.(<a href="#L269">l'</a>)) <a href="#L266">lits</a>) <k>in</k>
+  <k>let</k> i = <a s=32>sat_newclause</a> <a href="#L265">s</a> <a href="#L268">c</a> <a href="#L265">prf</a> <k>in</k>
   <k>let</k> n = Array.length <a href="#L268">c</a> <k>in</k>
   <k>if</k> <a href="#L271">n</a> = 0 <k>then</k> s.empty &lt;- <a href="#L270">i</a>
   <k>else</k> <k>if</k> s.value.(c.(0)) = -1 <k>then</k>
-    s.empty &lt;- <a s=31>sat_newclause</a> <a href="#L265">s</a> [||] (<a s=32>sat_units</a> <a href="#L265">s</a> <a href="#L270">i</a> (-1))
+    s.empty &lt;- <a s=32>sat_newclause</a> <a href="#L265">s</a> [||] (<a s=33>sat_units</a> <a href="#L265">s</a> <a href="#L270">i</a> (-1))
   <k>else</k> <k>if</k> s.value.(c.(0)) = 1 <k>then</k> ()
-  <k>else</k> <k>if</k> <a href="#L271">n</a> = 1 || s.value.(c.(1)) = -1 <k>then</k> <a s=34>sat_enqueue</a> <a href="#L265">s</a> c.(0) <a href="#L270">i</a>
+  <k>else</k> <k>if</k> <a href="#L271">n</a> = 1 || s.value.(c.(1)) = -1 <k>then</k> <a s=35>sat_enqueue</a> <a href="#L265">s</a> c.(0) <a href="#L270">i</a>
   <k>else</k>
    (s.watches.(c.(0)) &lt;- <a href="#L270">i</a>::s.watches.(c.(0));
     s.watches.(c.(1)) &lt;- <a href="#L270">i</a>::s.watches.(c.(1)));;
@@ -328,7 +328,7 @@
 <c>(* Unit propagation; returns a clause that has become false, or -1.          *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=41>sat_propagate</d> s =
+<k>let</k> <d s=42>sat_propagate</d> s =
   <k>let</k> confl = ref (-1) <k>in</k>
   <k>while</k> !<a href="#L286">confl</a> &lt; 0 &amp;&amp; s.qhead &lt; s.ntrail <k>do</k>
     <k>let</k> fl = s.trail.(s.qhead) <k>lxor</k> 1 <k>in</k>
@@ -353,7 +353,7 @@
               s.watches.(<a href="#L288">fl</a>) &lt;- List.rev_append <a href="#L290">ws</a> s.watches.(<a href="#L288">fl</a>))
             <k>else</k>
              (s.watches.(<a href="#L288">fl</a>) &lt;- <a href="#L293">i</a>::s.watches.(<a href="#L288">fl</a>);
-              <a s=34>sat_enqueue</a> <a href="#L285">s</a> c.(0) <a href="#L293">i</a>; <a href="#L290">scan</a> <a href="#L293">rest</a>) <k>in</k>
+              <a s=35>sat_enqueue</a> <a href="#L285">s</a> c.(0) <a href="#L293">i</a>; <a href="#L290">scan</a> <a href="#L293">rest</a>) <k>in</k>
     <k>let</k> ws = s.watches.(<a href="#L288">fl</a>) <k>in</k>
     s.watches.(<a href="#L288">fl</a>) &lt;- []; <a href="#L290">scan</a> <a href="#L311">ws</a>
   <k>done</k>;
@@ -363,7 +363,7 @@
 <c>(* Move a variable to the front of the decision queue.                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=42>sat_bump</d> s v =
+<k>let</k> <d s=43>sat_bump</d> s v =
   <k>if</k> s.vhead &lt;&gt; <a href="#L320">v</a> <k>then</k>
    (<k>let</k> p = s.vprev.(<a href="#L320">v</a>) <k>and</k> n = s.vnext.(<a href="#L320">v</a>) <k>in</k>
     s.vnext.(<a href="#L322">p</a>) &lt;- <a href="#L322">n</a>;
@@ -384,7 +384,7 @@
 <c>(* useful it tends to be later.                                              *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=43>sat_analyze</d> s confl =
+<k>let</k> <d s=44>sat_analyze</d> s confl =
   <k>let</k> learnt = ref [] <k>and</k> chain = ref [] <k>and</k> units = ref []
   <k>and</k> marked = ref [] <k>and</k> count = ref 0 <k>in</k>
   <k>let</k> visit i p =
@@ -412,24 +412,24 @@
     Array.for_all (<k>fun</k> u -&gt; s.seen.(<a href="#L366">u</a> <k>lsr</k> 1) || s.level.(<a href="#L366">u</a> <k>lsr</k> 1) = 0)
                   s.clauses.(<a href="#L364">r</a>) &amp;&amp;
     (<a href="#L342">chain</a> := (<a href="#L363">q</a> <k>lxor</k> 1,<a href="#L364">r</a>) :: !<a href="#L342">chain</a>; <a href="#L344">visit</a> <a href="#L364">r</a> (<a href="#L363">q</a> <k>lxor</k> 1); <k>true</k>) <k>in</k>
-  <k>let</k> rest = <a s=44>rev_itlist</a> (<k>fun</k> q acc -&gt; <k>if</k> <a href="#L363">redundant</a> <a href="#L369">q</a> <k>then</k> <a href="#L369">acc</a> <k>else</k> <a href="#L369">q</a>::<a href="#L369">acc</a>)
-    (<a s=40>sort</a> (<k>fun</k> l l' -&gt; s.tpos.(<a href="#L370">l</a> <k>lsr</k> 1) &gt;= s.tpos.(<a href="#L370">l'</a> <k>lsr</k> 1)) !<a href="#L342">learnt</a>) [] <k>in</k>
-  <k>let</k> rest = <a s=45>rev</a> <a href="#L369">rest</a> <k>in</k>
-  List.iter (<a s=42>sat_bump</a> <a href="#L341">s</a>)
-   (<a s=40>sort</a> (<k>fun</k> v v' -&gt; s.vstamp.(<a href="#L373">v</a>) &lt;= s.vstamp.(<a href="#L373">v'</a>))
-         (<a s=46>filter</a> (<k>fun</k> v -&gt; s.level.(<a href="#L374">v</a>) &gt; 0) !<a href="#L343">marked</a>));
+  <k>let</k> rest = <a s=45>rev_itlist</a> (<k>fun</k> q acc -&gt; <k>if</k> <a href="#L363">redundant</a> <a href="#L369">q</a> <k>then</k> <a href="#L369">acc</a> <k>else</k> <a href="#L369">q</a>::<a href="#L369">acc</a>)
+    (<a s=41>sort</a> (<k>fun</k> l l' -&gt; s.tpos.(<a href="#L370">l</a> <k>lsr</k> 1) &gt;= s.tpos.(<a href="#L370">l'</a> <k>lsr</k> 1)) !<a href="#L342">learnt</a>) [] <k>in</k>
+  <k>let</k> rest = <a s=46>rev</a> <a href="#L369">rest</a> <k>in</k>
+  List.iter (<a s=43>sat_bump</a> <a href="#L341">s</a>)
+   (<a s=41>sort</a> (<k>fun</k> v v' -&gt; s.vstamp.(<a href="#L373">v</a>) &lt;= s.vstamp.(<a href="#L373">v'</a>))
+         (<a s=47>filter</a> (<k>fun</k> v -&gt; s.level.(<a href="#L374">v</a>) &gt; 0) !<a href="#L343">marked</a>));
   List.iter (<k>fun</k> v -&gt; s.seen.(<a href="#L375">v</a>) &lt;- <k>false</k>) !<a href="#L343">marked</a>;
   <k>let</k> c = Array.of_list((!<a href="#L354">uip</a> <k>lxor</k> 1)::<a href="#L371">rest</a>) <k>in</k>
-  <k>let</k> k = <a s=31>sat_newclause</a> <a href="#L341">s</a> <a href="#L376">c</a> (Sat_chain(<a href="#L341">confl</a>,List.rev_append !<a href="#L342">chain</a> !<a href="#L342">units</a>)) <k>in</k>
+  <k>let</k> k = <a s=32>sat_newclause</a> <a href="#L341">s</a> <a href="#L376">c</a> (Sat_chain(<a href="#L341">confl</a>,List.rev_append !<a href="#L342">chain</a> !<a href="#L342">units</a>)) <k>in</k>
   <k>if</k> Array.length <a href="#L376">c</a> &gt; 2 <k>then</k>
-   (<k>let</k> levels = <a s=37>setify</a>(<a s=47>map</a> (<k>fun</k> q -&gt; s.level.(<a href="#L379">q</a> <k>lsr</k> 1)) (Array.to_list <a href="#L376">c</a>)) <k>in</k>
-    s.learnts &lt;- (<a s=48>length</a> <a href="#L379">levels</a>,<a href="#L377">k</a>)::s.learnts;
+   (<k>let</k> levels = <a s=38>setify</a>(<a s=48>map</a> (<k>fun</k> q -&gt; s.level.(<a href="#L379">q</a> <k>lsr</k> 1)) (Array.to_list <a href="#L376">c</a>)) <k>in</k>
+    s.learnts &lt;- (<a s=49>length</a> <a href="#L379">levels</a>,<a href="#L377">k</a>)::s.learnts;
     s.nlearnts &lt;- s.nlearnts + 1);
-  <a s=35>sat_backtrack</a> <a href="#L341">s</a> (<k>if</k> <a href="#L371">rest</a> = [] <k>then</k> 0 <k>else</k> s.level.(<a s=49>hd</a> <a href="#L371">rest</a> <k>lsr</k> 1));
+  <a s=36>sat_backtrack</a> <a href="#L341">s</a> (<k>if</k> <a href="#L371">rest</a> = [] <k>then</k> 0 <k>else</k> s.level.(<a s=50>hd</a> <a href="#L371">rest</a> <k>lsr</k> 1));
   <k>if</k> <a href="#L371">rest</a> &lt;&gt; [] <k>then</k>
    (s.watches.(c.(0)) &lt;- <a href="#L377">k</a>::s.watches.(c.(0));
     s.watches.(c.(1)) &lt;- <a href="#L377">k</a>::s.watches.(c.(1)));
-  <a s=34>sat_enqueue</a> <a href="#L341">s</a> c.(0) <a href="#L377">k</a>;;
+  <a s=35>sat_enqueue</a> <a href="#L341">s</a> c.(0) <a href="#L377">k</a>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Forget the less useful half of the recorded learned clauses. This is to   *)</c>
@@ -438,16 +438,16 @@
 <c>(* clauses may depend on them, but are no longer watched.                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=50>sat_reduce</d> s =
-  <k>let</k> l = <a s=40>sort</a> (<k>fun</k> (m,_) (m',_) -&gt; <a href="#L396">m</a> &lt;= <a href="#L396">m'</a>) s.learnts <k>in</k>
-  <k>let</k> keep,drop = <a s=51>chop_list</a> (<a s=48>length</a> <a href="#L396">l</a> / 2) <a href="#L396">l</a> <k>in</k>
+<k>let</k> <d s=51>sat_reduce</d> s =
+  <k>let</k> l = <a s=41>sort</a> (<k>fun</k> (m,_) (m',_) -&gt; <a href="#L396">m</a> &lt;= <a href="#L396">m'</a>) s.learnts <k>in</k>
+  <k>let</k> keep,drop = <a s=52>chop_list</a> (<a s=49>length</a> <a href="#L396">l</a> / 2) <a href="#L396">l</a> <k>in</k>
   <k>let</k> dropped = Hashtbl.create 1000 <k>in</k>
   List.iter (<k>fun</k> (_,k) -&gt; Hashtbl.add <a href="#L398">dropped</a> <a href="#L399">k</a> ()) drop;
   <k>for</k> l = 0 <k>to</k> 2 * s.nvars - 1 <k>do</k>
     s.watches.(<a href="#L400">l</a>) &lt;-
-      <a s=46>filter</a> (<k>fun</k> k -&gt; not (Hashtbl.mem <a href="#L398">dropped</a> <a href="#L402">k</a>)) s.watches.(<a href="#L400">l</a>)
+      <a s=47>filter</a> (<k>fun</k> k -&gt; not (Hashtbl.mem <a href="#L398">dropped</a> <a href="#L402">k</a>)) s.watches.(<a href="#L400">l</a>)
   <k>done</k>;
-  s.learnts &lt;- <a href="#L397">keep</a>; s.nlearnts &lt;- <a s=48>length</a> <a href="#L397">keep</a>;;
+  s.learnts &lt;- <a href="#L397">keep</a>; s.nlearnts &lt;- <a s=49>length</a> <a href="#L397">keep</a>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The main loop. When all variables are assigned, "final" is called; it     *)</c>
@@ -458,22 +458,22 @@
 <c>(* raised a little each time.                                                *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=52>sat_solve</d> s final =
+<k>let</k> <d s=53>sat_solve</d> s final =
   <k>let</k> limit = ref (1000 + s.nclauses / 3) <k>in</k>
   <k>let</k> <k>rec</k> solve() =
     <k>if</k> s.empty &gt;= 0 <k>then</k> s.empty <k>else</k>
-    <k>let</k> confl = <a s=41>sat_propagate</a> <a href="#L415">s</a> <k>in</k>
+    <k>let</k> confl = <a s=42>sat_propagate</a> <a href="#L415">s</a> <k>in</k>
     <k>if</k> <a href="#L419">confl</a> &gt;= 0 <k>then</k>
-      <k>if</k> s.dlevel = 0 <k>then</k> <a s=31>sat_newclause</a> <a href="#L415">s</a> [||] (<a s=32>sat_units</a> <a href="#L415">s</a> <a href="#L419">confl</a> (-1)) <k>else</k>
-       (<a s=43>sat_analyze</a> <a href="#L415">s</a> <a href="#L419">confl</a>;
+      <k>if</k> s.dlevel = 0 <k>then</k> <a s=32>sat_newclause</a> <a href="#L415">s</a> [||] (<a s=33>sat_units</a> <a href="#L415">s</a> <a href="#L419">confl</a> (-1)) <k>else</k>
+       (<a s=44>sat_analyze</a> <a href="#L415">s</a> <a href="#L419">confl</a>;
         s.nconflicts &lt;- s.nconflicts + 1;
         <k>if</k> s.nconflicts &gt; !<a s=1>sat_max_conflicts</a>
         <k>then</k> failwith <g>"too many conflicts"</g> <k>else</k>
         <k>if</k> s.nconflicts &gt;= s.restart <k>then</k>
          (s.restart &lt;- s.nconflicts + 100 + s.nconflicts / 2;
-          <a s=35>sat_backtrack</a> <a href="#L415">s</a> 0);
+          <a s=36>sat_backtrack</a> <a href="#L415">s</a> 0);
         <k>if</k> s.nlearnts &gt; !<a href="#L416">limit</a> <k>then</k>
-         (<a s=35>sat_backtrack</a> <a href="#L415">s</a> 0; <a s=50>sat_reduce</a> <a href="#L415">s</a>; <a href="#L416">limit</a> := !<a href="#L416">limit</a> + 500);
+         (<a s=36>sat_backtrack</a> <a href="#L415">s</a> 0; <a s=51>sat_reduce</a> <a href="#L415">s</a>; <a href="#L416">limit</a> := !<a href="#L416">limit</a> + 500);
         <a href="#L417">solve</a>())
     <k>else</k>
      (<k>while</k> s.vsearch &gt;= 0 &amp;&amp; s.value.(2 * s.vsearch) &lt;&gt; 0 <k>do</k>
@@ -498,7 +498,7 @@
 <c>(* that it depends on.                                                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=53>sat_prove</d> s k =
+<k>let</k> <d s=54>sat_prove</d> s k =
   <k>let</k> need = Array.make (<a href="#L455">k</a> + 1) <k>false</k> <k>in</k>
   <k>let</k> <k>rec</k> mark l =
     <k>match</k> <a href="#L457">l</a> <k>with</k>
@@ -507,17 +507,17 @@
         <k>if</k> need.(<a href="#L460">i</a>) <k>then</k> <a href="#L457">mark</a> <a href="#L460">rest</a> <k>else</k>
          (need.(<a href="#L460">i</a>) &lt;- <k>true</k>;
           <k>match</k> s.proofs.(<a href="#L460">i</a>) <k>with</k>
-            Sat_chain(j,steps) -&gt; <a href="#L457">mark</a> (<a href="#L464">j</a>::<a s=47>map</a> snd <a href="#L464">steps</a> @ <a href="#L460">rest</a>)
+            Sat_chain(j,steps) -&gt; <a href="#L457">mark</a> (<a href="#L464">j</a>::<a s=48>map</a> snd <a href="#L464">steps</a> @ <a href="#L460">rest</a>)
           | _ -&gt; <a href="#L457">mark</a> <a href="#L460">rest</a>) <k>in</k>
   <a href="#L457">mark</a> [<a href="#L455">k</a>];
-  <k>let</k> ths = Array.make (<a href="#L455">k</a> + 1) <a s=54>TRUTH</a> <k>in</k>
+  <k>let</k> ths = Array.make (<a href="#L455">k</a> + 1) <a s=55>TRUTH</a> <k>in</k>
   <k>for</k> i = 0 <k>to</k> <a href="#L455">k</a> <k>do</k>
     <k>if</k> need.(<a href="#L468">i</a>) <k>then</k>
       ths.(<a href="#L468">i</a>) &lt;-
        (<k>match</k> s.proofs.(<a href="#L468">i</a>) <k>with</k>
           Sat_thm l -&gt; Lazy.force <a href="#L472">l</a>
         | Sat_chain(j,steps) -&gt;
-            <a s=44>rev_itlist</a> (<k>fun</k> (p,d) th -&gt;
+            <a s=45>rev_itlist</a> (<k>fun</k> (p,d) th -&gt;
               <k>let</k> v = s.vterm.(<a href="#L474">p</a> <k>lsr</k> 1) <k>in</k>
               <k>if</k> <a href="#L474">p</a> <k>land</k> 1 = 0 <k>then</k> <a s=2>SAT_RESOLVE</a> <a href="#L475">v</a> ths.(<a href="#L474">d</a>) <a href="#L474">th</a>
               <k>else</k> <a s=2>SAT_RESOLVE</a> <a href="#L475">v</a> <a href="#L474">th</a> ths.(<a href="#L474">d</a>)) <a href="#L473">steps</a> ths.(<a href="#L473">j</a>))
@@ -538,46 +538,46 @@
 <c>(* parts.                                                                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=55>sat_definitions</d> =
-  <k>let</k> f = <t>`<a s=3>F</a>`</t> <k>in</k>
-  <k>let</k> dual l = <k>if</k> <a s=56>is_neg</a> <a href="#L497">l</a> <k>then</k> <a s=57>rand</a> <a href="#L497">l</a> <k>else</k> <a s=11>mk_iff</a>(<a href="#L497">l</a>,<a href="#L496">f</a>) <k>in</k>
-  <k>let</k> clause c = <a href="#L498">c</a>,<a s=58>UNDISCH_ALL</a>(<m c=0>TAUT</m>(<a s=33>itlist</a> (<a s=59>curry</a> <a s=60>mk_imp</a> <a s=61>o</a> <a href="#L497">dual</a>) <a href="#L498">c</a> <a href="#L496">f</a>)) <k>in</k>
+<k>let</k> <d s=56>sat_definitions</d> =
+  <k>let</k> f = <t>`<a s=4>F</a>`</t> <k>in</k>
+  <k>let</k> dual l = <k>if</k> <a s=57>is_neg</a> <a href="#L497">l</a> <k>then</k> <a s=58>rand</a> <a href="#L497">l</a> <k>else</k> <a s=12>mk_iff</a>(<a href="#L497">l</a>,<a href="#L496">f</a>) <k>in</k>
+  <k>let</k> clause c = <a href="#L498">c</a>,<a s=59>UNDISCH_ALL</a>(<m c=0>TAUT</m>(<a s=34>itlist</a> (<a s=60>curry</a> <a s=61>mk_imp</a> <a s=62>o</a> <a href="#L497">dual</a>) <a href="#L498">c</a> <a href="#L496">f</a>)) <k>in</k>
   <k>let</k> definition k tm cls =
-    fst(<a s=62>dest_const</a>(fst(<a s=63>strip_comb</a> <a href="#L499">tm</a>))),(<a href="#L499">k</a>,<a href="#L499">tm</a>,<a s=47>map</a> <a href="#L498">clause</a> <a href="#L499">cls</a>) <k>in</k>
-  [<a href="#L499">definition</a> 1 <t>`p <a s=21>/\</a> q`</t>
-    [[<t>`<a s=13>~</a>(p <a s=21>/\</a> q)`</t>; <t>`p:bool`</t>]; [<t>`<a s=13>~</a>(p <a s=21>/\</a> q)`</t>; <t>`q:bool`</t>];
-     [<t>`p <a s=21>/\</a> q`</t>; <t>`<a s=13>~</a>p`</t>; <t>`<a s=13>~</a>q`</t>]];
-   <a href="#L499">definition</a> 2 <t>`p <a s=19>\/</a> q`</t>
-    [[<t>`p <a s=19>\/</a> q`</t>; <t>`<a s=13>~</a>p`</t>]; [<t>`p <a s=19>\/</a> q`</t>; <t>`<a s=13>~</a>q`</t>]; [<t>`<a s=13>~</a>(p <a s=19>\/</a> q)`</t>; <t>`p:bool`</t>; <t>`q:bool`</t>]];
-   <a href="#L499">definition</a> 3 <t>`p <a s=7>==&gt;</a> q`</t>
-    [[<t>`p <a s=7>==&gt;</a> q`</t>; <t>`p:bool`</t>]; [<t>`p <a s=7>==&gt;</a> q`</t>; <t>`<a s=13>~</a>q`</t>];
-     [<t>`<a s=13>~</a>(p <a s=7>==&gt;</a> q)`</t>; <t>`<a s=13>~</a>p`</t>; <t>`q:bool`</t>]];
-   <a href="#L499">definition</a> 4 <t>`(p:bool) = q`</t>
-    [[<t>`<a s=13>~</a>(p &lt;=&gt; q)`</t>; <t>`<a s=13>~</a>p`</t>; <t>`q:bool`</t>]; [<t>`<a s=13>~</a>(p &lt;=&gt; q)`</t>; <t>`p:bool`</t>; <t>`<a s=13>~</a>q`</t>];
-     [<t>`p &lt;=&gt; q`</t>; <t>`p:bool`</t>; <t>`q:bool`</t>]; [<t>`p &lt;=&gt; q`</t>; <t>`<a s=13>~</a>p`</t>; <t>`<a s=13>~</a>q`</t>]];
-   <a href="#L499">definition</a> 5 <t>`if r then p:bool else q`</t>
-    [[<t>`<a s=13>~</a>(if r then p:bool else q)`</t>; <t>`<a s=13>~</a>r`</t>; <t>`p:bool`</t>];
-     [<t>`<a s=13>~</a>(if r then p:bool else q)`</t>; <t>`r:bool`</t>; <t>`q:bool`</t>];
-     [<t>`if r then p:bool else q`</t>; <t>`<a s=13>~</a>r`</t>; <t>`<a s=13>~</a>p`</t>];
-     [<t>`if r then p:bool else q`</t>; <t>`r:bool`</t>; <t>`<a s=13>~</a>q`</t>];
-     [<t>`<a s=13>~</a>(if r then p:bool else q)`</t>; <t>`p:bool`</t>; <t>`q:bool`</t>];
-     [<t>`if r then p:bool else q`</t>; <t>`<a s=13>~</a>p`</t>; <t>`<a s=13>~</a>q`</t>]]];;
+    fst(<a s=63>dest_const</a>(fst(<a s=64>strip_comb</a> <a href="#L499">tm</a>))),(<a href="#L499">k</a>,<a href="#L499">tm</a>,<a s=48>map</a> <a href="#L498">clause</a> <a href="#L499">cls</a>) <k>in</k>
+  [<a href="#L499">definition</a> 1 <t>`p <a s=22>/\</a> q`</t>
+    [[<t>`<a s=14>~</a>(p <a s=22>/\</a> q)`</t>; <t>`p:<a s=3>bool</a>`</t>]; [<t>`<a s=14>~</a>(p <a s=22>/\</a> q)`</t>; <t>`q:<a s=3>bool</a>`</t>];
+     [<t>`p <a s=22>/\</a> q`</t>; <t>`<a s=14>~</a>p`</t>; <t>`<a s=14>~</a>q`</t>]];
+   <a href="#L499">definition</a> 2 <t>`p <a s=20>\/</a> q`</t>
+    [[<t>`p <a s=20>\/</a> q`</t>; <t>`<a s=14>~</a>p`</t>]; [<t>`p <a s=20>\/</a> q`</t>; <t>`<a s=14>~</a>q`</t>]; [<t>`<a s=14>~</a>(p <a s=20>\/</a> q)`</t>; <t>`p:<a s=3>bool</a>`</t>; <t>`q:<a s=3>bool</a>`</t>]];
+   <a href="#L499">definition</a> 3 <t>`p <a s=8>==&gt;</a> q`</t>
+    [[<t>`p <a s=8>==&gt;</a> q`</t>; <t>`p:<a s=3>bool</a>`</t>]; [<t>`p <a s=8>==&gt;</a> q`</t>; <t>`<a s=14>~</a>q`</t>];
+     [<t>`<a s=14>~</a>(p <a s=8>==&gt;</a> q)`</t>; <t>`<a s=14>~</a>p`</t>; <t>`q:<a s=3>bool</a>`</t>]];
+   <a href="#L499">definition</a> 4 <t>`(p:<a s=3>bool</a>) = q`</t>
+    [[<t>`<a s=14>~</a>(p &lt;=&gt; q)`</t>; <t>`<a s=14>~</a>p`</t>; <t>`q:<a s=3>bool</a>`</t>]; [<t>`<a s=14>~</a>(p &lt;=&gt; q)`</t>; <t>`p:<a s=3>bool</a>`</t>; <t>`<a s=14>~</a>q`</t>];
+     [<t>`p &lt;=&gt; q`</t>; <t>`p:<a s=3>bool</a>`</t>; <t>`q:<a s=3>bool</a>`</t>]; [<t>`p &lt;=&gt; q`</t>; <t>`<a s=14>~</a>p`</t>; <t>`<a s=14>~</a>q`</t>]];
+   <a href="#L499">definition</a> 5 <t>`if r then p:<a s=3>bool</a> else q`</t>
+    [[<t>`<a s=14>~</a>(if r then p:<a s=3>bool</a> else q)`</t>; <t>`<a s=14>~</a>r`</t>; <t>`p:<a s=3>bool</a>`</t>];
+     [<t>`<a s=14>~</a>(if r then p:<a s=3>bool</a> else q)`</t>; <t>`r:<a s=3>bool</a>`</t>; <t>`q:<a s=3>bool</a>`</t>];
+     [<t>`if r then p:<a s=3>bool</a> else q`</t>; <t>`<a s=14>~</a>r`</t>; <t>`<a s=14>~</a>p`</t>];
+     [<t>`if r then p:<a s=3>bool</a> else q`</t>; <t>`r:<a s=3>bool</a>`</t>; <t>`<a s=14>~</a>q`</t>];
+     [<t>`<a s=14>~</a>(if r then p:<a s=3>bool</a> else q)`</t>; <t>`p:<a s=3>bool</a>`</t>; <t>`q:<a s=3>bool</a>`</t>];
+     [<t>`if r then p:<a s=3>bool</a> else q`</t>; <t>`<a s=14>~</a>p`</t>; <t>`<a s=14>~</a>q`</t>]]];;
 
-<k>let</k> <d s=64>sat_define</d> =
-  <k>let</k> p = <t>`p:bool`</t> <k>and</k> q = <t>`q:bool`</t> <k>and</k> r = <t>`r:bool`</t>
-  <k>and</k> tth = Sat_thm(<k>lazy</k>(<a s=4>UNDISCH</a>(<m c=0>TAUT</m> <t>`(<a s=20>T</a> &lt;=&gt; <a s=3>F</a>) <a s=7>==&gt;</a> <a s=3>F</a>`</t>)))
-  <k>and</k> fth = Sat_thm(<k>lazy</k>(<a s=24>ASSUME</a> <t>`<a s=3>F</a>`</t>)) <k>in</k>
+<k>let</k> <d s=65>sat_define</d> =
+  <k>let</k> p = <t>`p:<a s=3>bool</a>`</t> <k>and</k> q = <t>`q:<a s=3>bool</a>`</t> <k>and</k> r = <t>`r:<a s=3>bool</a>`</t>
+  <k>and</k> tth = Sat_thm(<k>lazy</k>(<a s=5>UNDISCH</a>(<m c=0>TAUT</m> <t>`(<a s=21>T</a> &lt;=&gt; <a s=4>F</a>) <a s=8>==&gt;</a> <a s=4>F</a>`</t>)))
+  <k>and</k> fth = Sat_thm(<k>lazy</k>(<a s=25>ASSUME</a> <t>`<a s=4>F</a>`</t>)) <k>in</k>
   <k>fun</k> s (lit:term-&gt;int) v tm -&gt;
     <k>let</k> define name args =
-      <k>let</k> k,ptm,cls = <a s=65>assoc</a> <a href="#L525">name</a> <a s=55>sat_definitions</a> <k>in</k>
-      <k>let</k> ilist = <a s=66>zip</a> <a href="#L525">args</a> (fst(<a s=51>chop_list</a> (<a s=48>length</a> <a href="#L525">args</a>) [<a href="#L521">p</a>; <a href="#L521">q</a>; <a href="#L521">r</a>])) <k>in</k>
-      <k>let</k> ls = <a s=47>map</a> (<k>fun</k> (t,x) -&gt; <a href="#L528">x</a>,<a href="#L524">lit</a> <a href="#L528">t</a>) <a href="#L527">ilist</a> <k>in</k>
-      <k>let</k> lit' tm = <k>if</k> <a href="#L529">tm</a> = ptm <k>then</k> 2 * <a href="#L524">v</a> <k>else</k> <a s=65>assoc</a> <a href="#L529">tm</a> <a href="#L528">ls</a> <k>in</k>
-      <k>let</k> lit tm = <k>if</k> <a s=56>is_neg</a> <a href="#L530">tm</a> <k>then</k> <a href="#L529">lit'</a> (<a s=57>rand</a> <a href="#L530">tm</a>) <k>lxor</k> 1 <k>else</k> <a href="#L529">lit'</a> <a href="#L530">tm</a> <k>in</k>
+      <k>let</k> k,ptm,cls = <a s=66>assoc</a> <a href="#L525">name</a> <a s=56>sat_definitions</a> <k>in</k>
+      <k>let</k> ilist = <a s=67>zip</a> <a href="#L525">args</a> (fst(<a s=52>chop_list</a> (<a s=49>length</a> <a href="#L525">args</a>) [<a href="#L521">p</a>; <a href="#L521">q</a>; <a href="#L521">r</a>])) <k>in</k>
+      <k>let</k> ls = <a s=48>map</a> (<k>fun</k> (t,x) -&gt; <a href="#L528">x</a>,<a href="#L524">lit</a> <a href="#L528">t</a>) <a href="#L527">ilist</a> <k>in</k>
+      <k>let</k> lit' tm = <k>if</k> <a href="#L529">tm</a> = ptm <k>then</k> 2 * <a href="#L524">v</a> <k>else</k> <a s=66>assoc</a> <a href="#L529">tm</a> <a href="#L528">ls</a> <k>in</k>
+      <k>let</k> lit tm = <k>if</k> <a s=57>is_neg</a> <a href="#L530">tm</a> <k>then</k> <a href="#L529">lit'</a> (<a s=58>rand</a> <a href="#L530">tm</a>) <k>lxor</k> 1 <k>else</k> <a href="#L529">lit'</a> <a href="#L530">tm</a> <k>in</k>
       List.iter (<k>fun</k> (c,th) -&gt;
-        <a s=36>sat_addclause</a> <a href="#L524">s</a> (<a s=47>map</a> <a href="#L530">lit</a> <a href="#L531">c</a>)
-         (Sat_thm(<k>lazy</k>(<a s=12>SAT_LITFIX</a>(<a s=10>INST</a> <a href="#L527">ilist</a> <a href="#L531">th</a>))))) cls;
-      <a href="#L526">k</a>,<a s=47>map</a> snd <a href="#L528">ls</a> <k>in</k>
+        <a s=37>sat_addclause</a> <a href="#L524">s</a> (<a s=48>map</a> <a href="#L530">lit</a> <a href="#L531">c</a>)
+         (Sat_thm(<k>lazy</k>(<a s=13>SAT_LITFIX</a>(<a s=11>INST</a> <a href="#L527">ilist</a> <a href="#L531">th</a>))))) cls;
+      <a href="#L526">k</a>,<a s=48>map</a> snd <a href="#L528">ls</a> <k>in</k>
     <k>match</k> <a href="#L524">tm</a> <k>with</k>
       Comb(Comb(Const(<g>"/\\"</g>,_),a),b) -&gt; <a href="#L525">define</a> <g>"/\\"</g> [<a href="#L536">a</a>;<a href="#L536">b</a>]
     | Comb(Comb(Const(<g>"\\/"</g>,_),a),b) -&gt; <a href="#L525">define</a> <g>"\\/"</g> [<a href="#L537">a</a>;<a href="#L537">b</a>]
@@ -587,8 +587,8 @@
     | Comb(Comb(Comb(Const(<g>"COND"</g>,
          Tyapp(<g>"fun"</g>,[_;Tyapp(<g>"fun"</g>,[Tyapp(<g>"bool"</g>,[]);_])])),c),a),b) -&gt;
         <a href="#L525">define</a> <g>"COND"</g> [<a href="#L542">a</a>;<a href="#L542">b</a>;<a href="#L542">c</a>]
-    | Const(<g>"T"</g>,_) -&gt; <a s=36>sat_addclause</a> <a href="#L524">s</a> [2 * <a href="#L524">v</a>] <a href="#L522">tth</a>; 6,[]
-    | Const(<g>"F"</g>,_) -&gt; <a s=36>sat_addclause</a> <a href="#L524">s</a> [2 * <a href="#L524">v</a> + 1] <a href="#L523">fth</a>; 6,[]
+    | Const(<g>"T"</g>,_) -&gt; <a s=37>sat_addclause</a> <a href="#L524">s</a> [2 * <a href="#L524">v</a>] <a href="#L522">tth</a>; 6,[]
+    | Const(<g>"F"</g>,_) -&gt; <a s=37>sat_addclause</a> <a href="#L524">s</a> [2 * <a href="#L524">v</a> + 1] <a href="#L523">fth</a>; 6,[]
     | _ -&gt; 0,[];;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
@@ -599,7 +599,7 @@
 <c>(* same type), so that none is captured.                                     *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=67>sat_alpha</d> =
+<k>let</k> <d s=68>sat_alpha</d> =
   <k>let</k> <k>rec</k> has_abs tm =
     <k>match</k> <a href="#L557">tm</a> <k>with</k>
       Abs(_,_) -&gt; <k>true</k>
@@ -607,14 +607,14 @@
     | _ -&gt; <k>false</k> <k>in</k>
   <k>let</k> <k>rec</k> canon fvs n env tm =
     <k>match</k> <a href="#L562">tm</a> <k>with</k>
-      Var(_,_) -&gt; (<k>try</k> <a s=65>assoc</a> <a href="#L562">tm</a> <a href="#L562">env</a> <k>with</k> Failure _ -&gt; <a href="#L562">tm</a>)
-    | Comb(f,x) -&gt; <a s=68>mk_comb</a>(<a href="#L562">canon</a> <a href="#L562">fvs</a> <a href="#L562">n</a> <a href="#L562">env</a> <a href="#L565">f</a>,<a href="#L562">canon</a> <a href="#L562">fvs</a> <a href="#L562">n</a> <a href="#L562">env</a> <a href="#L565">x</a>)
+      Var(_,_) -&gt; (<k>try</k> <a s=66>assoc</a> <a href="#L562">tm</a> <a href="#L562">env</a> <k>with</k> Failure _ -&gt; <a href="#L562">tm</a>)
+    | Comb(f,x) -&gt; <a s=69>mk_comb</a>(<a href="#L562">canon</a> <a href="#L562">fvs</a> <a href="#L562">n</a> <a href="#L562">env</a> <a href="#L565">f</a>,<a href="#L562">canon</a> <a href="#L562">fvs</a> <a href="#L562">n</a> <a href="#L562">env</a> <a href="#L565">x</a>)
     | Abs(v,b) -&gt;
-        <k>let</k> v' = <a s=69>mk_var</a>(<g>"%"</g> ^ string_of_int <a href="#L562">n</a>,<a s=70>type_of</a> <a href="#L566">v</a>) <k>in</k>
-        <k>if</k> <a s=39>mem</a> <a href="#L567">v'</a> <a href="#L562">fvs</a> <k>then</k> <a href="#L562">canon</a> <a href="#L562">fvs</a> (<a href="#L562">n</a> + 1) <a href="#L562">env</a> <a href="#L562">tm</a>
-        <k>else</k> <a s=71>mk_abs</a>(<a href="#L567">v'</a>,<a href="#L562">canon</a> <a href="#L562">fvs</a> (<a href="#L562">n</a> + 1) ((<a href="#L566">v</a>,<a href="#L567">v'</a>)::<a href="#L562">env</a>) <a href="#L566">b</a>)
+        <k>let</k> v' = <a s=70>mk_var</a>(<g>"%"</g> ^ string_of_int <a href="#L562">n</a>,<a s=71>type_of</a> <a href="#L566">v</a>) <k>in</k>
+        <k>if</k> <a s=40>mem</a> <a href="#L567">v'</a> <a href="#L562">fvs</a> <k>then</k> <a href="#L562">canon</a> <a href="#L562">fvs</a> (<a href="#L562">n</a> + 1) <a href="#L562">env</a> <a href="#L562">tm</a>
+        <k>else</k> <a s=72>mk_abs</a>(<a href="#L567">v'</a>,<a href="#L562">canon</a> <a href="#L562">fvs</a> (<a href="#L562">n</a> + 1) ((<a href="#L566">v</a>,<a href="#L567">v'</a>)::<a href="#L562">env</a>) <a href="#L566">b</a>)
     | _ -&gt; <a href="#L562">tm</a> <k>in</k>
-  <k>fun</k> tm -&gt; <k>if</k> <a href="#L557">has_abs</a> <a href="#L571">tm</a> <k>then</k> <a href="#L562">canon</a> (<a s=72>frees</a> <a href="#L571">tm</a>) 0 [] <a href="#L571">tm</a> <k>else</k> <a href="#L571">tm</a>;;
+  <k>fun</k> tm -&gt; <k>if</k> <a href="#L557">has_abs</a> <a href="#L571">tm</a> <k>then</k> <a href="#L562">canon</a> (<a s=73>frees</a> <a href="#L571">tm</a>) 0 [] <a href="#L571">tm</a> <k>else</k> <a href="#L571">tm</a>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The rule. The truth values T and F are first simplified away, together    *)</c>
@@ -626,58 +626,58 @@
 <c>(* each of its conjuncts, and the refutation found gives the formula itself. *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=73>SAT_TRUTH_CLAUSES</d> = <m c=0>TAUT</m>
- <t>`((p &lt;=&gt; <a s=3>F</a>) &lt;=&gt; <a s=13>~</a>p) <a s=21>/\</a> ((<a s=3>F</a> &lt;=&gt; p) &lt;=&gt; <a s=13>~</a>p) <a s=21>/\</a>
-  ((p &lt;=&gt; <a s=20>T</a>) &lt;=&gt; p) <a s=21>/\</a> ((<a s=20>T</a> &lt;=&gt; p) &lt;=&gt; p) <a s=21>/\</a>
-  (<a s=20>T</a> <a s=21>/\</a> p &lt;=&gt; p) <a s=21>/\</a> (p <a s=21>/\</a> <a s=20>T</a> &lt;=&gt; p) <a s=21>/\</a>
-  (<a s=3>F</a> <a s=21>/\</a> p &lt;=&gt; <a s=3>F</a>) <a s=21>/\</a> (p <a s=21>/\</a> <a s=3>F</a> &lt;=&gt; <a s=3>F</a>) <a s=21>/\</a>
-  (<a s=20>T</a> <a s=19>\/</a> p &lt;=&gt; <a s=20>T</a>) <a s=21>/\</a> (p <a s=19>\/</a> <a s=20>T</a> &lt;=&gt; <a s=20>T</a>) <a s=21>/\</a>
-  (<a s=3>F</a> <a s=19>\/</a> p &lt;=&gt; p) <a s=21>/\</a> (p <a s=19>\/</a> <a s=3>F</a> &lt;=&gt; p) <a s=21>/\</a>
-  (<a s=20>T</a> <a s=7>==&gt;</a> p &lt;=&gt; p) <a s=21>/\</a> (p <a s=7>==&gt;</a> <a s=20>T</a> &lt;=&gt; <a s=20>T</a>) <a s=21>/\</a>
-  (<a s=3>F</a> <a s=7>==&gt;</a> p &lt;=&gt; <a s=20>T</a>) <a s=21>/\</a> (p <a s=7>==&gt;</a> <a s=3>F</a> &lt;=&gt; <a s=13>~</a>p) <a s=21>/\</a>
-  (<a s=13>~</a><a s=20>T</a> &lt;=&gt; <a s=3>F</a>) <a s=21>/\</a> (<a s=13>~</a><a s=3>F</a> &lt;=&gt; <a s=20>T</a>) <a s=21>/\</a> (<a s=13>~</a> <a s=13>~</a>p &lt;=&gt; p)`</t>;;
+<k>let</k> <d s=74>SAT_TRUTH_CLAUSES</d> = <m c=0>TAUT</m>
+ <t>`((p &lt;=&gt; <a s=4>F</a>) &lt;=&gt; <a s=14>~</a>p) <a s=22>/\</a> ((<a s=4>F</a> &lt;=&gt; p) &lt;=&gt; <a s=14>~</a>p) <a s=22>/\</a>
+  ((p &lt;=&gt; <a s=21>T</a>) &lt;=&gt; p) <a s=22>/\</a> ((<a s=21>T</a> &lt;=&gt; p) &lt;=&gt; p) <a s=22>/\</a>
+  (<a s=21>T</a> <a s=22>/\</a> p &lt;=&gt; p) <a s=22>/\</a> (p <a s=22>/\</a> <a s=21>T</a> &lt;=&gt; p) <a s=22>/\</a>
+  (<a s=4>F</a> <a s=22>/\</a> p &lt;=&gt; <a s=4>F</a>) <a s=22>/\</a> (p <a s=22>/\</a> <a s=4>F</a> &lt;=&gt; <a s=4>F</a>) <a s=22>/\</a>
+  (<a s=21>T</a> <a s=20>\/</a> p &lt;=&gt; <a s=21>T</a>) <a s=22>/\</a> (p <a s=20>\/</a> <a s=21>T</a> &lt;=&gt; <a s=21>T</a>) <a s=22>/\</a>
+  (<a s=4>F</a> <a s=20>\/</a> p &lt;=&gt; p) <a s=22>/\</a> (p <a s=20>\/</a> <a s=4>F</a> &lt;=&gt; p) <a s=22>/\</a>
+  (<a s=21>T</a> <a s=8>==&gt;</a> p &lt;=&gt; p) <a s=22>/\</a> (p <a s=8>==&gt;</a> <a s=21>T</a> &lt;=&gt; <a s=21>T</a>) <a s=22>/\</a>
+  (<a s=4>F</a> <a s=8>==&gt;</a> p &lt;=&gt; <a s=21>T</a>) <a s=22>/\</a> (p <a s=8>==&gt;</a> <a s=4>F</a> &lt;=&gt; <a s=14>~</a>p) <a s=22>/\</a>
+  (<a s=14>~</a><a s=21>T</a> &lt;=&gt; <a s=4>F</a>) <a s=22>/\</a> (<a s=14>~</a><a s=4>F</a> &lt;=&gt; <a s=21>T</a>) <a s=22>/\</a> (<a s=14>~</a> <a s=14>~</a>p &lt;=&gt; p)`</t>;;
 
-<k>let</k> <d s=74>SAT_RULE</d> =
-  <k>let</k> t = <t>`<a s=20>T</a>`</t> <k>and</k> f = <t>`<a s=3>F</a>`</t>
+<k>let</k> <d s=75>SAT_RULE</d> =
+  <k>let</k> t = <t>`<a s=21>T</a>`</t> <k>and</k> f = <t>`<a s=4>F</a>`</t>
   <k>and</k> conv =
-    <a s=75>GEN_REWRITE_CONV</a> <a s=76>TOP_DEPTH_CONV</a> [<a s=73>SAT_TRUTH_CLAUSES</a>; <a s=77>COND_CLAUSES</a>] <k>in</k>
+    <a s=76>GEN_REWRITE_CONV</a> <a s=77>TOP_DEPTH_CONV</a> [<a s=74>SAT_TRUTH_CLAUSES</a>; <a s=78>COND_CLAUSES</a>] <k>in</k>
   <k>let</k> prove tm =
-    <k>let</k> s = <a s=29>sat_create</a>() <k>and</k> vars = Hashtbl.create 1000 <k>in</k>
+    <k>let</k> s = <a s=30>sat_create</a>() <k>and</k> vars = Hashtbl.create 1000 <k>in</k>
     <k>let</k> <k>rec</k> lit tm =
       <k>match</k> <a href="#L600">tm</a> <k>with</k>
         Comb(Const(<g>"~"</g>,_),t) -&gt; <a href="#L600">lit</a> <a href="#L602">t</a> <k>lxor</k> 1
       | _ -&gt; <k>try</k> 2 * Hashtbl.find <a href="#L599">vars</a> <a href="#L600">tm</a> <k>with</k> Not_found -&gt;
-             <k>let</k> v = <a s=30>sat_newvar</a> <a href="#L599">s</a> <a href="#L600">tm</a> <k>in</k>
+             <k>let</k> v = <a s=31>sat_newvar</a> <a href="#L599">s</a> <a href="#L600">tm</a> <k>in</k>
              Hashtbl.add <a href="#L599">vars</a> <a href="#L600">tm</a> <a href="#L604">v</a>;
-             ignore(<a s=64>sat_define</a> <a href="#L599">s</a> <a href="#L600">lit</a> <a href="#L604">v</a> <a href="#L600">tm</a>);
+             ignore(<a s=65>sat_define</a> <a href="#L599">s</a> <a href="#L600">lit</a> <a href="#L604">v</a> <a href="#L600">tm</a>);
              2 * <a href="#L604">v</a> <k>in</k>
     List.iter (<k>fun</k> th -&gt;
-      <k>let</k> c = <a s=27>concl</a> <a href="#L608">th</a> <k>in</k>
-      <a s=36>sat_addclause</a> <a href="#L599">s</a> (<k>if</k> <a href="#L609">c</a> = <a href="#L595">f</a> <k>then</k> [] <k>else</k> <a s=47>map</a> <a href="#L600">lit</a> (<a s=16>sat_disjuncts</a> <a href="#L609">c</a>))
-       (Sat_thm(<k>lazy</k>(<k>if</k> <a href="#L609">c</a> = <a href="#L595">f</a> <k>then</k> <a href="#L608">th</a> <k>else</k> <a s=8>EQ_MP</a> (<a s=18>SAT_FALSIFY</a> <a href="#L609">c</a>) <a href="#L608">th</a>))))
-     (<a s=26>SAT_CONJUNCTS</a>(<a s=24>ASSUME</a>(<a s=17>mk_neg</a> <a href="#L598">tm</a>)));
-    <k>let</k> k = <k>try</k> <a s=52>sat_solve</a> <a href="#L599">s</a> (<k>fun</k> () -&gt; <k>false</k>)
+      <k>let</k> c = <a s=28>concl</a> <a href="#L608">th</a> <k>in</k>
+      <a s=37>sat_addclause</a> <a href="#L599">s</a> (<k>if</k> <a href="#L609">c</a> = <a href="#L595">f</a> <k>then</k> [] <k>else</k> <a s=48>map</a> <a href="#L600">lit</a> (<a s=17>sat_disjuncts</a> <a href="#L609">c</a>))
+       (Sat_thm(<k>lazy</k>(<k>if</k> <a href="#L609">c</a> = <a href="#L595">f</a> <k>then</k> <a href="#L608">th</a> <k>else</k> <a s=9>EQ_MP</a> (<a s=19>SAT_FALSIFY</a> <a href="#L609">c</a>) <a href="#L608">th</a>))))
+     (<a s=27>SAT_CONJUNCTS</a>(<a s=25>ASSUME</a>(<a s=18>mk_neg</a> <a href="#L598">tm</a>)));
+    <k>let</k> k = <k>try</k> <a s=53>sat_solve</a> <a href="#L599">s</a> (<k>fun</k> () -&gt; <k>false</k>)
             <k>with</k> Failure msg -&gt;
               failwith(<k>if</k> <a href="#L614">msg</a> = <g>"satisfiable"</g> <k>then</k> <g>"SAT_RULE: not a tautology"</g>
                        <k>else</k> <g>"SAT_RULE: "</g> ^ <a href="#L614">msg</a>) <k>in</k>
-    <a s=78>CCONTR</a> <a href="#L598">tm</a> (<a s=53>sat_prove</a> <a href="#L599">s</a> <a href="#L613">k</a>) <k>in</k>
+    <a s=79>CCONTR</a> <a href="#L598">tm</a> (<a s=54>sat_prove</a> <a href="#L599">s</a> <a href="#L613">k</a>) <k>in</k>
   <k>fun</k> tm -&gt;
     <k>let</k> eth = <a href="#L596">conv</a> <a href="#L618">tm</a> <k>in</k>
-    <k>let</k> tm' = <a s=57>rand</a>(<a s=27>concl</a> <a href="#L619">eth</a>) <k>in</k>
-    <a s=8>EQ_MP</a> (<a s=79>SYM</a> <a href="#L619">eth</a>) (<k>if</k> <a href="#L620">tm'</a> = <a href="#L595">t</a> <k>then</k> <a s=54>TRUTH</a> <k>else</k> <a href="#L598">prove</a> (<a s=67>sat_alpha</a> <a href="#L620">tm'</a>));;
+    <k>let</k> tm' = <a s=58>rand</a>(<a s=28>concl</a> <a href="#L619">eth</a>) <k>in</k>
+    <a s=9>EQ_MP</a> (<a s=80>SYM</a> <a href="#L619">eth</a>) (<k>if</k> <a href="#L620">tm'</a> = <a href="#L595">t</a> <k>then</k> <a s=55>TRUTH</a> <k>else</k> <a href="#L598">prove</a> (<a s=68>sat_alpha</a> <a href="#L620">tm'</a>));;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Tactics: for a goal that is a tautology in itself, or given the           *)</c>
 <c>(* assumptions.                                                              *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> (<d s=80>SAT_TAC</d>:tactic) = <k>fun</k> (asl,w) -&gt; <a s=81>ACCEPT_TAC</a> (<a s=74>SAT_RULE</a> <a href="#L628">w</a>) (<a href="#L628">asl</a>,<a href="#L628">w</a>);;
+<k>let</k> (<d s=81>SAT_TAC</d>:tactic) = <k>fun</k> (asl,w) -&gt; <a s=82>ACCEPT_TAC</a> (<a s=75>SAT_RULE</a> <a href="#L628">w</a>) (<a href="#L628">asl</a>,<a href="#L628">w</a>);;
 
-<k>let</k> (<d s=82>ASM_SAT_TAC</d>:tactic) = <a s=83>REPEAT</a>(<a s=84>POP_ASSUM</a> <a s=85>MP_TAC</a>) <a s=86>THEN</a> <a s=80>SAT_TAC</a>;;
+<k>let</k> (<d s=83>ASM_SAT_TAC</d>:tactic) = <a s=84>REPEAT</a>(<a s=85>POP_ASSUM</a> <a s=86>MP_TAC</a>) <a s=87>THEN</a> <a s=81>SAT_TAC</a>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[512,""],[465,"bool.ml.html"],[471,"class.ml.html"],[477,"fusion.ml.html"],[475,"equal.ml.html"],[493,"lib.ml.html"],[463,"basics.ml.html"],[514,"simp.ml.html"],[517,"tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,30,0],[1,41,1],[2,426,73],[2,196,22],[3,171,19],[3,371,52],[2,159,69],[4,545,58],[4,551,59],[4,563,61],[2,49,2],[1,54,2],[2,429,74],[2,67,4],[4,490,51],[1,75,3],[2,431,56],[1,89,4],[2,373,72],[2,77,67],[2,98,68],[4,501,54],[5,57,5],[4,541,57],[2,85,8],[1,114,5],[4,492,52],[1,184,6],[1,189,7],[1,198,8],[1,220,9],[1,232,10],[6,118,23],[1,238,11],[1,247,12],[1,265,13],[6,367,64],[6,205,36],[6,274,48],[6,345,62],[1,285,14],[1,320,15],[1,341,16],[6,123,24],[6,70,16],[6,215,38],[6,48,12],[6,210,37],[6,38,10],[1,395,17],[6,253,45],[1,415,18],[1,455,19],[2,79,6],[1,495,20],[7,342,51],[4,410,41],[2,200,23],[6,16,1],[2,161,18],[6,28,7],[4,282,29],[7,106,12],[1,520,21],[6,298,56],[6,312,58],[1,556,22],[4,269,27],[4,257,24],[4,234,19],[4,264,26],[4,295,32],[1,583,23],[1,594,24],[8,621,39],[5,217,34],[3,319,42],[3,201,24],[5,66,7],[1,628,25],[9,337,45],[1,630,26],[9,183,16],[9,259,34],[9,446,58],[9,134,8]];window.HOLDOC_SETS=[[5,6]];</script>
+<script>window.HOLDOC_FILES=[[485,"hol_loader.ml.html"],[512,""],[477,"fusion.ml.html"],[465,"bool.ml.html"],[471,"class.ml.html"],[475,"equal.ml.html"],[493,"lib.ml.html"],[463,"basics.ml.html"],[514,"simp.ml.html"],[517,"tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,30,0],[1,41,1],[2,114,75],[3,426,73],[3,196,22],[4,171,19],[4,371,52],[3,159,69],[2,545,58],[2,551,59],[2,563,61],[3,49,2],[1,54,2],[3,429,74],[3,67,4],[2,490,51],[1,75,3],[3,431,56],[1,89,4],[3,373,72],[3,77,67],[3,98,68],[2,501,54],[5,57,5],[2,541,57],[3,85,8],[1,114,5],[2,492,52],[1,184,6],[1,189,7],[1,198,8],[1,220,9],[1,232,10],[6,118,23],[1,238,11],[1,247,12],[1,265,13],[6,367,64],[6,205,36],[6,274,48],[6,345,62],[1,285,14],[1,320,15],[1,341,16],[6,123,24],[6,70,16],[6,215,38],[6,48,12],[6,210,37],[6,38,10],[1,395,17],[6,253,45],[1,415,18],[1,455,19],[3,79,6],[1,495,20],[7,342,51],[2,410,41],[3,200,23],[6,16,1],[3,161,18],[6,28,7],[2,282,29],[7,106,12],[1,520,21],[6,298,56],[6,312,58],[1,556,22],[2,269,27],[2,257,24],[2,234,19],[2,264,26],[2,295,32],[1,583,23],[1,594,24],[8,621,39],[5,217,34],[4,319,42],[4,201,24],[5,66,7],[1,628,25],[9,337,45],[1,630,26],[9,183,16],[9,259,34],[9,446,58],[9,134,8]];window.HOLDOC_SETS=[[6,7]];</script>
 <script src="../static/app.js"></script>
 </body>
 </html>

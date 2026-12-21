@@ -75,120 +75,120 @@
 
   <k>let</k> <d s=5>parse_as_infix'</d> = <a s=6>parse_as_infix</a>;;
 
-<a s=7>make_overloadable</a> <g>"vertices"</g> <t>`:B -&gt; (num list)`</t>;;
+<a s=7>make_overloadable</a> <g>"vertices"</g> <t>`:B -&gt; (<a s=8>num</a> <a s=9>list</a>)`</t>;;
 
-<a s=8>overload_interface</a> (<g>"vertices"</g>,<t>`<a s=9>FST</a>:num list # bool -&gt; num list`</t>);;
+<a s=10>overload_interface</a> (<g>"vertices"</g>,<t>`<a s=11>FST</a>:<a s=8>num</a> <a s=9>list</a> # <a s=12>bool</a> -&gt; <a s=8>num</a> <a s=9>list</a>`</t>);;
 
 
-<k>let</k> <d s=10>degree</d> = <m c=0>new_definition'</m> <t>`degree g v = <a s=14>LENGTH</a>(facesAt g v)`</t>;;
+<k>let</k> <d s=13>degree</d> = <m c=0>new_definition'</m> <t>`degree g v = <a s=17>LENGTH</a>(facesAt g v)`</t>;;
 
-<k>let</k> <d s=15>tri</d> = <m c=0>new_definition'</m>  <t>`tri g v =
-    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)=3) (facesAt g v))`</t>;;
+<k>let</k> <d s=18>tri</d> = <m c=0>new_definition'</m>  <t>`tri g v =
+    <a s=17>LENGTH</a>(<a s=19>FILTER</a> (\<v>f</v>. <a s=20>SND</a> <v>f</v> <a s=21>/\</a> <a s=17>LENGTH</a>(<a s=22>vertices</a> <v>f</v>)=3) (facesAt g v))`</t>;;
 
-<k>let</k> <d s=20>quad</d> = <m c=0>new_definition'</m>  <t>`quad g v =
-    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)=4) (facesAt g v))`</t>;;
+<k>let</k> <d s=23>quad</d> = <m c=0>new_definition'</m>  <t>`quad g v =
+    <a s=17>LENGTH</a>(<a s=19>FILTER</a> (\<v>f</v>. <a s=20>SND</a> <v>f</v> <a s=21>/\</a> <a s=17>LENGTH</a>(<a s=22>vertices</a> <v>f</v>)=4) (facesAt g v))`</t>;;
 
-<k>let</k> <d s=21>except</d> = <m c=0>new_definition'</m>  <t>`except g v =
-    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> 5 <m c=1>&lt;=</m> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)) (facesAt g v))`</t>;;
+<k>let</k> <d s=24>except</d> = <m c=0>new_definition'</m>  <t>`except g v =
+    <a s=17>LENGTH</a>(<a s=19>FILTER</a> (\<v>f</v>. <a s=20>SND</a> <v>f</v> <a s=21>/\</a> 5 <m c=1>&lt;=</m> <a s=17>LENGTH</a>(<a s=22>vertices</a> <v>f</v>)) (facesAt g v))`</t>;;
 
-<k>let</k> <d s=25>vertextype</d> = <m c=0>new_definition'</m> <t>`vertextype g v = 
+<k>let</k> <d s=28>vertextype</d> = <m c=0>new_definition'</m> <t>`vertextype g v = 
     (tri g v, quad g v, except g v)`</t>;;
 
-<k>let</k> <d s=26>exceptionalVertex</d> = <m c=0>new_definition'</m> <t>`exceptionalVertex g v = 
+<k>let</k> <d s=29>exceptionalVertex</d> = <m c=0>new_definition'</m> <t>`exceptionalVertex g v = 
   ((~=) (except g v) 0)`</t>;;
 
-<k>let</k> <d s=27>squanderTarget</d> = <m c=0>new_definition'</m> <t>`squanderTarget = 15410`</t>;;
+<k>let</k> <d s=30>squanderTarget</d> = <m c=0>new_definition'</m> <t>`squanderTarget = 15410`</t>;;
 
-<k>let</k> <d s=28>excessTCount</d> = <m c=0>new_definition'</m> <t>`excessTCount = 6295`</t>;; <c>(* was 6300 *)</c>
+<k>let</k> <d s=31>excessTCount</d> = <m c=0>new_definition'</m> <t>`excessTCount = 6295`</t>;; <c>(* was 6300 *)</c>
 
-<k>let</k> <d s=29>squanderVertex</d> = <m c=0>new_definition'</m> <t>`squanderVertex p q = 
-  if (p=0 <a s=18>/\</a> q=3) then 6177 else
-    if (p=0 <a s=18>/\</a> q=4) then 9696 else
-      if (p=1 <a s=18>/\</a> q=2) then 6557 else
-	if (p=1 <a s=18>/\</a> q=3) then 6176 else
-	  if (p=2 <a s=18>/\</a> q=1) then 7967 else
-	    if (p=2 <a s=18>/\</a> q=2) then 4116 else
-	      if (p=2 <a s=18>/\</a> q=3) then 12846 else
-		if (p=3 <a s=18>/\</a> q=1) then 3106 else
-		  if (p=3 <a s=18>/\</a> q=2) then 8165 else
-		    if (p=4 <a s=18>/\</a> q=0) then 3466 else
-		      if (p=4 <a s=18>/\</a> q=1) then 3655 else
-			if (p=5 <a s=18>/\</a> q=0) then 395 else
-			  if (p=5 <a s=18>/\</a> q=1) then 11354 else
-			    if (p=6 <a s=18>/\</a> q=0) then 6854 else
-			      if (p=7 <a s=18>/\</a> q=0) then 14493 else squanderTarget`</t>;;
+<k>let</k> <d s=32>squanderVertex</d> = <m c=0>new_definition'</m> <t>`squanderVertex p q = 
+  if (p=0 <a s=21>/\</a> q=3) then 6177 else
+    if (p=0 <a s=21>/\</a> q=4) then 9696 else
+      if (p=1 <a s=21>/\</a> q=2) then 6557 else
+	if (p=1 <a s=21>/\</a> q=3) then 6176 else
+	  if (p=2 <a s=21>/\</a> q=1) then 7967 else
+	    if (p=2 <a s=21>/\</a> q=2) then 4116 else
+	      if (p=2 <a s=21>/\</a> q=3) then 12846 else
+		if (p=3 <a s=21>/\</a> q=1) then 3106 else
+		  if (p=3 <a s=21>/\</a> q=2) then 8165 else
+		    if (p=4 <a s=21>/\</a> q=0) then 3466 else
+		      if (p=4 <a s=21>/\</a> q=1) then 3655 else
+			if (p=5 <a s=21>/\</a> q=0) then 395 else
+			  if (p=5 <a s=21>/\</a> q=1) then 11354 else
+			    if (p=6 <a s=21>/\</a> q=0) then 6854 else
+			      if (p=7 <a s=21>/\</a> q=0) then 14493 else squanderTarget`</t>;;
 
-<k>let</k> <d s=30>squanderFace</d> = <m c=0>new_definition'</m> <t>`squanderFace n = 
+<k>let</k> <d s=33>squanderFace</d> = <m c=0>new_definition'</m> <t>`squanderFace n = 
   if (n=3) then 0 else
     if (n=4) then 2058 else
       if (n=5) then 4819 else
 	if (n=6) then 7120 else squanderTarget`</t>;;
 
-<k>let</k> <d s=31>admissible1</d> = <m c=0>new_definition'</m> <t>`admissible1 w g =
-  (<a s=32>!</a><v>f</v>. <v>f</v> <a s=33>IN</a> Faces g <a s=34>==&gt;</a> squanderFace (<a s=14>LENGTH</a> (<a s=19>vertices</a> (<v>f</v>:num list # bool))) <m c=1>&lt;=</m> w <v>f</v>)`</t>;;
+<k>let</k> <d s=34>admissible1</d> = <m c=0>new_definition'</m> <t>`admissible1 w g =
+  (<a s=35>!</a><v>f</v>. <v>f</v> <a s=36>IN</a> Faces g <a s=37>==&gt;</a> squanderFace (<a s=17>LENGTH</a> (<a s=22>vertices</a> (<v>f</v>:<a s=8>num</a> <a s=9>list</a> # <a s=12>bool</a>))) <m c=1>&lt;=</m> w <v>f</v>)`</t>;;
 
-<k>let</k> <d s=35>admissible2</d> = <m c=0>new_definition'</m>  <t>`admissible2 w g = 
-  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a> (except g <v>v</v> = 0) <a s=34>==&gt;</a> 
-     squanderVertex (tri g <v>v</v>) (quad g <v>v</v>) <m c=1>&lt;=</m> <a s=36>sumn</a> (<a s=37>MAP</a> (\ <v>f</v>. w <v>f</v>) (facesAt g <v>v</v>)))`</t>;;
+<k>let</k> <d s=38>admissible2</d> = <m c=0>new_definition'</m>  <t>`admissible2 w g = 
+  (<a s=35>!</a><v>v</v>. <v>v</v> <a s=36>IN</a> vertices_set2 g <a s=37>==&gt;</a> (except g <v>v</v> = 0) <a s=37>==&gt;</a> 
+     squanderVertex (tri g <v>v</v>) (quad g <v>v</v>) <m c=1>&lt;=</m> <a s=39>sumn</a> (<a s=40>MAP</a> (\ <v>f</v>. w <v>f</v>) (facesAt g <v>v</v>)))`</t>;;
 
-<k>let</k> <d s=38>triangle</d> = <m c=0>new_definition'</m> <t>`triangle (f:num list # bool) = (<a s=14>LENGTH</a> (<a s=19>vertices</a> f) = 3)`</t>;;
+<k>let</k> <d s=41>triangle</d> = <m c=0>new_definition'</m> <t>`triangle (f:<a s=8>num</a> <a s=9>list</a> # <a s=12>bool</a>) = (<a s=17>LENGTH</a> (<a s=22>vertices</a> f) = 3)`</t>;;
 
-<k>let</k> <d s=39>admissible3</d> = <m c=0>new_definition'</m> <t>`admissible3 w g = 
-  (<a s=32>!</a><v>v</v>. (<v>v</v> <a s=33>IN</a> vertices_set2 g) <a s=34>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)) <a s=34>==&gt;</a>
-     (<a s=36>sumn</a> (<a s=40>map</a> (\ <v>f</v>. w <v>f</v>) (<a s=16>FILTER</a> triangle (facesAt g <v>v</v>))) <m c=2>&gt;=</m> excessTCount))`</t>;;
+<k>let</k> <d s=42>admissible3</d> = <m c=0>new_definition'</m> <t>`admissible3 w g = 
+  (<a s=35>!</a><v>v</v>. (<v>v</v> <a s=36>IN</a> vertices_set2 g) <a s=37>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)) <a s=37>==&gt;</a>
+     (<a s=39>sumn</a> (<a s=43>map</a> (\ <v>f</v>. w <v>f</v>) (<a s=19>FILTER</a> triangle (facesAt g <v>v</v>))) <m c=2>&gt;=</m> excessTCount))`</t>;;
 
-<k>let</k> <d s=44>admissible'</d> = <m c=0>new_definition'</m> <t>`admissible' w g = 
-  (admissible1 w g <a s=18>/\</a> 
-  admissible2 w g <a s=18>/\</a> admissible3 w g) `</t>;;
+<k>let</k> <d s=47>admissible'</d> = <m c=0>new_definition'</m> <t>`admissible' w g = 
+  (admissible1 w g <a s=21>/\</a> 
+  admissible2 w g <a s=21>/\</a> admissible3 w g) `</t>;;
 
-<k>let</k> <d s=45>tame9a</d> = <m c=0>new_definition'</m> <t>`tame9a g = 
-  (<a s=32>!</a><v>f</v>. (<v>f</v> <a s=33>IN</a> Faces g) <a s=34>==&gt;</a> 
-     3 <m c=1>&lt;=</m> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>) <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> (<v>f</v>:num list # bool)) <m c=1>&lt;=</m> 6)`</t>;;
+<k>let</k> <d s=48>tame9a</d> = <m c=0>new_definition'</m> <t>`tame9a g = 
+  (<a s=35>!</a><v>f</v>. (<v>f</v> <a s=36>IN</a> Faces g) <a s=37>==&gt;</a> 
+     3 <m c=1>&lt;=</m> <a s=17>LENGTH</a>(<a s=22>vertices</a> <v>f</v>) <a s=21>/\</a> <a s=17>LENGTH</a>(<a s=22>vertices</a> (<v>f</v>:<a s=8>num</a> <a s=9>list</a> # <a s=12>bool</a>)) <m c=1>&lt;=</m> 6)`</t>;;
 
-<k>let</k> <d s=46>tame10</d> = <m c=0>new_definition'</m> <t>`tame10 g = 
+<k>let</k> <d s=49>tame10</d> = <m c=0>new_definition'</m> <t>`tame10 g = 
   (let n = countVertices g in
-     13 <m c=1>&lt;=</m> n <a s=18>/\</a> n <m c=1>&lt;=</m> 15)`</t>;;
+     13 <m c=1>&lt;=</m> n <a s=21>/\</a> n <m c=1>&lt;=</m> 15)`</t>;;
 
-<k>let</k> <d s=47>tame11a</d> = <m c=0>new_definition'</m>  <t>`tame11a g = 
-  (<a s=32>!</a><v>v</v>. (<v>v</v> <a s=33>IN</a> vertices_set2 g) <a s=34>==&gt;</a>  3 <m c=1>&lt;=</m> degree g <v>v</v>)`</t>;;
+<k>let</k> <d s=50>tame11a</d> = <m c=0>new_definition'</m>  <t>`tame11a g = 
+  (<a s=35>!</a><v>v</v>. (<v>v</v> <a s=36>IN</a> vertices_set2 g) <a s=37>==&gt;</a>  3 <m c=1>&lt;=</m> degree g <v>v</v>)`</t>;;
 
-<k>let</k> <d s=48>tame11b</d> = <m c=0>new_definition'</m>  <t>`tame11b g = 
-  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a> 
+<k>let</k> <d s=51>tame11b</d> = <m c=0>new_definition'</m>  <t>`tame11b g = 
+  (<a s=35>!</a><v>v</v>. <v>v</v> <a s=36>IN</a> vertices_set2 g <a s=37>==&gt;</a> 
      degree g <v>v</v> <m c=1>&lt;=</m> (if (except g <v>v</v> = 0) then 7 else 6))`</t>;;
 
-<k>let</k> <d s=49>tame12o</d> = <m c=0>new_definition'</m> <t>`tame12o g = 
-  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a>
-     ((~=) (except g <v>v</v>) 0 <a s=18>/\</a> degree g <v>v</v> = 6) <a s=34>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)))`</t>;;
+<k>let</k> <d s=52>tame12o</d> = <m c=0>new_definition'</m> <t>`tame12o g = 
+  (<a s=35>!</a><v>v</v>. <v>v</v> <a s=36>IN</a> vertices_set2 g <a s=37>==&gt;</a>
+     ((~=) (except g <v>v</v>) 0 <a s=21>/\</a> degree g <v>v</v> = 6) <a s=37>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)))`</t>;;
 
-<k>let</k> <d s=50>tame13a</d> = <m c=0>new_definition'</m> <t>`tame13a g = 
-  (<a s=51>?</a><v>w</v>. admissible' <v>w</v> g <a s=18>/\</a> <a s=36>sumn</a> (<a s=37>MAP</a> (\ <v>f</v>. <v>w</v> <v>f</v>) (faces g)) <m c=3>&lt;</m> squanderTarget)`</t>;;
+<k>let</k> <d s=53>tame13a</d> = <m c=0>new_definition'</m> <t>`tame13a g = 
+  (<a s=54>?</a><v>w</v>. admissible' <v>w</v> g <a s=21>/\</a> <a s=39>sumn</a> (<a s=40>MAP</a> (\ <v>f</v>. <v>w</v> <v>f</v>) (faces g)) <m c=3>&lt;</m> squanderTarget)`</t>;;
 
-<k>let</k> <d s=55>tame</d> = <m c=0>new_definition'</m> <t>`tame g = 
-  (tame9a g <a s=18>/\</a> tame10 g<a s=18>/\</a> tame11a g<a s=18>/\</a> 
-    tame11b g<a s=18>/\</a> tame12o g<a s=18>/\</a> tame13a g)`</t>;;
+<k>let</k> <d s=58>tame</d> = <m c=0>new_definition'</m> <t>`tame g = 
+  (tame9a g <a s=21>/\</a> tame10 g<a s=21>/\</a> tame11a g<a s=21>/\</a> 
+    tame11b g<a s=21>/\</a> tame12o g<a s=21>/\</a> tame13a g)`</t>;;
 
-<k>let</k> <d s=56>EQ_CLASS</d> = <m c=0>new_definition'</m> <t>` ( //// ) A f = <a s=57>IMAGE</a> (f:A-&gt;B) A`</t>;;
+<k>let</k> <d s=59>EQ_CLASS</d> = <m c=0>new_definition'</m> <t>` ( //// ) A f = <a s=60>IMAGE</a> (f:A-&gt;B) A`</t>;;
 
 <a s=5>parse_as_infix'</a> (<g>"////"</g>, (14, <g>"right"</g>));;
 
-<k>let</k> <d s=58>IMAGE_INFIX</d> = <m c=0>new_definition'</m> <t>`(  #?# ) f X = <a s=57>IMAGE</a> (f:A-&gt;B) X`</t>;;
+<k>let</k> <d s=61>IMAGE_INFIX</d> = <m c=0>new_definition'</m> <t>`(  #?# ) f X = <a s=60>IMAGE</a> (f:A-&gt;B) X`</t>;;
 
 <a s=5>parse_as_infix'</a> (<g>"#?#"</g>,(16,<g>"right"</g>));;
 
-<k>let</k> <d s=59>is_pr_Hom</d> = <m c=0>new_definition'</m> <t>`is_pr_Hom (phi:A-&gt;B) Fs1 Fs2 =
-  ((( (<a s=37>MAP</a> phi) #?# Fs1) //// (__cong)) = (Fs2 //// (__cong)))`</t>;;
+<k>let</k> <d s=62>is_pr_Hom</d> = <m c=0>new_definition'</m> <t>`is_pr_Hom (phi:A-&gt;B) Fs1 Fs2 =
+  ((( (<a s=40>MAP</a> phi) #?# Fs1) //// (__cong)) = (Fs2 //// (__cong)))`</t>;;
 
-<k>let</k> <d s=60>is_pr_Iso</d> = <m c=0>new_definition'</m> <t>`is_pr_Iso (phi:A-&gt;B) Fs1 Fs2 = 
- (is_pr_Hom phi Fs1 Fs2 <a s=18>/\</a> inj_on phi (<a s=61>UNIONS</a> (<a s=57>IMAGE</a> (\ <v>f</v>. <a s=62>set_of_list</a> <v>f</v>) Fs1  )))`</t>;;
+<k>let</k> <d s=63>is_pr_Iso</d> = <m c=0>new_definition'</m> <t>`is_pr_Iso (phi:A-&gt;B) Fs1 Fs2 = 
+ (is_pr_Hom phi Fs1 Fs2 <a s=21>/\</a> inj_on phi (<a s=64>UNIONS</a> (<a s=60>IMAGE</a> (\ <v>f</v>. <a s=65>set_of_list</a> <v>f</v>) Fs1  )))`</t>;;
 
-<k>let</k> <d s=63>is_Iso</d> = <m c=0>new_definition'</m> <t>`is_Iso (phi:A-&gt;B) Fs1 Fs2 = 
- (is_pr_Iso phi Fs1 Fs2 <a s=64>\/</a> is_pr_Iso phi Fs1 (<a s=65>REVERSE</a> #?# Fs2))`</t>;;
+<k>let</k> <d s=66>is_Iso</d> = <m c=0>new_definition'</m> <t>`is_Iso (phi:A-&gt;B) Fs1 Fs2 = 
+ (is_pr_Iso phi Fs1 Fs2 <a s=67>\/</a> is_pr_Iso phi Fs1 (<a s=68>REVERSE</a> #?# Fs2))`</t>;;
 
-<k>let</k> <d s=66>is_iso</d> = <m c=0>new_definition'</m> <t>`is_iso (phi:A-&gt;B) Fs1 Fs2 = 
-  is_Iso phi (<a s=62>set_of_list</a> Fs1) (<a s=62>set_of_list</a> Fs2)`</t>;;
+<k>let</k> <d s=69>is_iso</d> = <m c=0>new_definition'</m> <t>`is_iso (phi:A-&gt;B) Fs1 Fs2 = 
+  is_Iso phi (<a s=65>set_of_list</a> Fs1) (<a s=65>set_of_list</a> Fs2)`</t>;;
 
-<k>let</k> <d s=67>iso_fgraph</d> = <m c=0>new_definition'</m> <t>`iso_fgraph g1 g2 = 
-  (<a s=51>?</a> (<v>phi</v>:A-&gt;B). is_iso <v>phi</v> g1 g2)`</t>;;
+<k>let</k> <d s=70>iso_fgraph</d> = <m c=0>new_definition'</m> <t>`iso_fgraph g1 g2 = 
+  (<a s=54>?</a> (<v>phi</v>:A-&gt;B). is_iso <v>phi</v> g1 g2)`</t>;;
 
 
 
@@ -197,7 +197,7 @@
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[335,""],[109,"../general/hales_tactic.hl.html"],[352,"tame_defs.hl.html"],[355,"tame_list.hl.html"],[353,"tame_defs2.hl.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[503,"../../../hol-light/pair.ml.html"],[494,"../../../hol-light/lists.ml.html"],[465,"../../../hol-light/bool.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[513,"../../../hol-light/sets.ml.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[510,"../../../hol-light/realax.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[1,10,0],[2,18,0],[3,12,0],[4,15,0],[0,26,1],[5,85,20],[6,39,4],[6,58,8],[7,68,70],[0,33,2],[1,106,33],[2,20,1],[4,20,1],[8,43,153],[0,35,3],[8,108,166],[7,71,71],[9,98,68],[10,6861,384],[0,38,4],[0,41,5],[11,75,564],[12,274,273],[13,44795,2797],[0,44,6],[0,47,7],[0,50,8],[0,52,9],[0,54,10],[0,71,11],[0,77,12],[9,244,70],[14,39,680],[9,159,69],[0,80,13],[15,3408,865],[8,47,154],[0,84,14],[0,86,15],[15,2854,860],[11,81,566],[16,1770,257],[12,282,275],[0,90,16],[0,94,17],[0,98,18],[0,102,19],[0,105,20],[0,109,21],[0,113,22],[9,326,71],[11,78,565],[16,1767,256],[12,278,274],[0,116,23],[0,120,24],[14,145,698],[0,124,25],[0,128,26],[0,131,27],[14,94,687],[14,3941,715],[0,134,28],[9,373,72],[8,39,152],[0,137,29],[0,140,30]];window.HOLDOC_SETS=[[11,12,13],[22,23,24],[41,42,43],[52,53,54]];</script>
+<script>window.HOLDOC_FILES=[[335,""],[109,"../general/hales_tactic.hl.html"],[352,"tame_defs.hl.html"],[355,"tame_list.hl.html"],[353,"tame_defs2.hl.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[502,"../../../hol-light/nums.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[503,"../../../hol-light/pair.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[494,"../../../hol-light/lists.ml.html"],[465,"../../../hol-light/bool.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[513,"../../../hol-light/sets.ml.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[510,"../../../hol-light/realax.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[1,10,0],[2,18,0],[3,12,0],[4,15,0],[0,26,1],[5,85,20],[6,39,4],[7,62,38],[8,976,92],[6,58,8],[9,68,70],[10,114,75],[0,33,2],[1,106,33],[2,20,1],[4,20,1],[11,43,153],[0,35,3],[11,108,166],[9,71,71],[12,98,68],[13,6861,384],[0,38,4],[0,41,5],[14,75,564],[15,274,273],[16,44795,2797],[0,44,6],[0,47,7],[0,50,8],[0,52,9],[0,54,10],[0,71,11],[0,77,12],[12,244,70],[17,39,680],[12,159,69],[0,80,13],[18,3408,865],[11,47,154],[0,84,14],[0,86,15],[18,2854,860],[14,81,566],[19,1770,257],[15,282,275],[0,90,16],[0,94,17],[0,98,18],[0,102,19],[0,105,20],[0,109,21],[0,113,22],[12,326,71],[14,78,565],[19,1767,256],[15,278,274],[0,116,23],[0,120,24],[17,145,698],[0,124,25],[0,128,26],[0,131,27],[17,94,687],[17,3941,715],[0,134,28],[12,373,72],[11,39,152],[0,137,29],[0,140,30]];window.HOLDOC_SETS=[[14,15,16],[25,26,27],[44,45,46],[55,56,57]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

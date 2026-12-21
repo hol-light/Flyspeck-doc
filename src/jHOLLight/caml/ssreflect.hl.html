@@ -106,54 +106,54 @@
 <details><summary>Loaded by (1)</summary><ul><li><a href="sections.hl.html">jHOLLight/caml/sections.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
 </nav>
 <main><div class="code"><pre class="gutter" data-lines="1059"></pre><pre class="src"><c>(* A special definition for introducing equalities with the construction move eq: a =&gt; b *)</c>
-<k>let</k> <d s=0>ssreflect_eq_def</d> = <m c=0>new_definition</m> <t>`<a s=4>!</a><v>v</v> <v>P</v>. <d s=5>ssreflect_eq</d> (<v>v</v>:A) (<v>P</v>:bool) = <v>P</v>`</t>;;
+<k>let</k> <d s=0>ssreflect_eq_def</d> = <m c=0>new_definition</m> <t>`<a s=4>!</a><v>v</v> <v>P</v>. <d s=5>ssreflect_eq</d> (<v>v</v>:A) (<v>P</v>:<a s=6>bool</a>) = <v>P</v>`</t>;;
 
 
 <c>(* Generalizes given variables in a term *)</c>
-<k>let</k> <d s=6>gen_variables</d> binders tm =
-  <k>if</k> <a s=7>type_of</a> <a href="#L6">tm</a> &lt;&gt; <a s=8>bool_ty</a> <k>then</k>
-    <k>if</k> <a s=9>length</a> <a href="#L6">binders</a> = 0 <k>then</k> <a href="#L6">tm</a>
+<k>let</k> <d s=7>gen_variables</d> binders tm =
+  <k>if</k> <a s=8>type_of</a> <a href="#L6">tm</a> &lt;&gt; <a s=9>bool_ty</a> <k>then</k>
+    <k>if</k> <a s=10>length</a> <a href="#L6">binders</a> = 0 <k>then</k> <a href="#L6">tm</a>
     <k>else</k>
       failwith <g>"gen_variables: bool term is required"</g>
   <k>else</k>
-    <k>let</k> f_vars = <a s=10>map</a> <a s=11>dest_var</a> (<a s=12>frees</a> <a href="#L6">tm</a>) <k>in</k>
-    <k>let</k> find_type name = <a s=13>assoc</a> <a href="#L13">name</a> <a href="#L12">f_vars</a> <k>in</k>
+    <k>let</k> f_vars = <a s=11>map</a> <a s=12>dest_var</a> (<a s=13>frees</a> <a href="#L6">tm</a>) <k>in</k>
+    <k>let</k> find_type name = <a s=14>assoc</a> <a href="#L13">name</a> <a href="#L12">f_vars</a> <k>in</k>
     <k>let</k> gen_variable var_name tm =
       <k>let</k> var =
-	<k>try</k> <a s=14>mk_var</a> (<a href="#L14">var_name</a>, <a href="#L13">find_type</a> <a href="#L14">var_name</a>)
+	<k>try</k> <a s=15>mk_var</a> (<a href="#L14">var_name</a>, <a href="#L13">find_type</a> <a href="#L14">var_name</a>)
 	<k>with</k> Failure _ -&gt;
 	  failwith (<g>"gen_variables: variable "</g>^<a href="#L14">var_name</a>
-		    ^<g>" is not free in the term "</g>^(<a s=15>string_of_term</a> <a href="#L14">tm</a>)) <k>in</k>
-	<a s=16>mk_forall</a> (<a href="#L15">var</a>, <a href="#L14">tm</a>) <k>in</k>
-      <a s=17>itlist</a> <a href="#L14">gen_variable</a> <a href="#L6">binders</a> <a href="#L6">tm</a>;;
+		    ^<g>" is not free in the term "</g>^(<a s=16>string_of_term</a> <a href="#L14">tm</a>)) <k>in</k>
+	<a s=17>mk_forall</a> (<a href="#L15">var</a>, <a href="#L14">tm</a>) <k>in</k>
+      <a s=18>itlist</a> <a href="#L14">gen_variable</a> <a href="#L6">binders</a> <a href="#L6">tm</a>;;
 
 
 <c>(* Combined type of theorems and terms *)</c>
 <k>type</k> arg_type = Arg_theorem <k>of</k> thm | Arg_term <k>of</k> term | Arg_type <k>of</k> hol_type;;
 
-<k>let</k> <d s=18>get_arg_thm</d> arg =
+<k>let</k> <d s=19>get_arg_thm</d> arg =
   <k>match</k> <a href="#L27">arg</a> <k>with</k>
     | Arg_theorem th -&gt; <a href="#L29">th</a>
     | _ -&gt; failwith <g>"A theorem expected"</g>;;
 
-<k>let</k> <d s=19>get_arg_term</d> arg =
+<k>let</k> <d s=20>get_arg_term</d> arg =
   <k>match</k> <a href="#L32">arg</a> <k>with</k>
     | Arg_term tm -&gt; <a href="#L34">tm</a>
     | _ -&gt; failwith <g>"A term expected"</g>;;
 
-<k>let</k> <d s=20>get_arg_type</d> arg =
+<k>let</k> <d s=21>get_arg_type</d> arg =
   <k>match</k> <a href="#L37">arg</a> <k>with</k>
     | Arg_type ty -&gt; <a href="#L39">ty</a>
     | _ -&gt; failwith <g>"A type expected"</g>;;
 
 
 <c>(* Converts a theorem tactic into a tactic which accepts thm_term arguments *)</c>
-<k>let</k> <d s=21>thm_tac</d> (ttac : thm_tactic) = <a href="#L44">ttac</a> <a s=22>o</a> <a s=18>get_arg_thm</a>;;
-<k>let</k> <d s=23>term_tac</d> (ttac : term -&gt; tactic) = <a href="#L45">ttac</a> <a s=22>o</a> <a s=19>get_arg_term</a>;;
-<k>let</k> <d s=24>type_tac</d> (ttac : hol_type -&gt; tactic) arg = <a href="#L46">ttac</a> <a s=22>o</a> <a s=20>get_arg_type</a>;;
+<k>let</k> <d s=22>thm_tac</d> (ttac : thm_tactic) = <a href="#L44">ttac</a> <a s=23>o</a> <a s=19>get_arg_thm</a>;;
+<k>let</k> <d s=24>term_tac</d> (ttac : term -&gt; tactic) = <a href="#L45">ttac</a> <a s=23>o</a> <a s=20>get_arg_term</a>;;
+<k>let</k> <d s=25>type_tac</d> (ttac : hol_type -&gt; tactic) arg = <a href="#L46">ttac</a> <a s=23>o</a> <a s=21>get_arg_type</a>;;
 
 
-<k>let</k> <d s=25>conv_thm_tac</d> (ttac : thm_tactic-&gt;tactic) (arg_tac : arg_type-&gt;tactic) =
+<k>let</k> <d s=26>conv_thm_tac</d> (ttac : thm_tactic-&gt;tactic) (arg_tac : arg_type-&gt;tactic) =
   <a href="#L49">ttac</a> (<k>fun</k> th -&gt; <a href="#L49">arg_tac</a> (Arg_theorem <a href="#L50">th</a>));;
 
 
@@ -161,133 +161,133 @@
 <c>(* Based on the code from tactics.ml *)</c>
 <c>(* Applies the second tactic to either the first subgoal or
    the last subgoal *)</c>
-<k>let</k> (<d s=26>THENL_FIRST</d>),(<d s=27>THENL_LAST</d>) =
+<k>let</k> (<d s=27>THENL_FIRST</d>),(<d s=28>THENL_LAST</d>) =
   <k>let</k> propagate_empty i [] = []
-  <k>and</k> propagate_thm th i [] = <a s=28>INSTANTIATE_ALL</a> <a href="#L59">i</a> <a href="#L59">th</a> <k>in</k>
+  <k>and</k> propagate_thm th i [] = <a s=29>INSTANTIATE_ALL</a> <a href="#L59">i</a> <a href="#L59">th</a> <k>in</k>
   <k>let</k> compose_justs n just1 just2 i ths =
-    <k>let</k> ths1,ths2 = <a s=29>chop_list</a> <a href="#L60">n</a> <a href="#L60">ths</a> <k>in</k>
+    <k>let</k> ths1,ths2 = <a s=30>chop_list</a> <a href="#L60">n</a> <a href="#L60">ths</a> <k>in</k>
     (<a href="#L60">just1</a> <a href="#L60">i</a> <a href="#L61">ths1</a>)::(<a href="#L60">just2</a> <a href="#L60">i</a> ths2) <k>in</k>
   <k>let</k> <k>rec</k> seqapply l1 l2 = <k>match</k> (<a href="#L63">l1</a>,<a href="#L63">l2</a>) <k>with</k>
-     ([],[]) -&gt; <a s=30>null_meta</a>,[],<a href="#L58">propagate_empty</a>
+     ([],[]) -&gt; <a s=31>null_meta</a>,[],<a href="#L58">propagate_empty</a>
    | ((tac:tactic)::tacs),((goal:goal)::goals) -&gt;
             <k>let</k> ((mvs1,insts1),gls1,just1) = <a href="#L65">tac</a> <a href="#L65">goal</a> <k>in</k>
-            <k>let</k> goals' = <a s=10>map</a> (<a s=31>inst_goal</a> <a href="#L66">insts1</a>) <a href="#L65">goals</a> <k>in</k>
+            <k>let</k> goals' = <a s=11>map</a> (<a s=32>inst_goal</a> <a href="#L66">insts1</a>) <a href="#L65">goals</a> <k>in</k>
             <k>let</k> ((mvs2,insts2),gls2,just2) = <a href="#L63">seqapply</a> <a href="#L65">tacs</a> <a href="#L67">goals'</a> <k>in</k>
-            ((<a s=32>union</a> <a href="#L66">mvs1</a> <a href="#L68">mvs2</a>,<a s=33>compose_insts</a> <a href="#L66">insts1</a> <a href="#L68">insts2</a>),
-             <a href="#L66">gls1</a>@<a href="#L68">gls2</a>,<a href="#L60">compose_justs</a> (<a s=9>length</a> <a href="#L66">gls1</a>) <a href="#L66">just1</a> <a href="#L68">just2</a>)
+            ((<a s=33>union</a> <a href="#L66">mvs1</a> <a href="#L68">mvs2</a>,<a s=34>compose_insts</a> <a href="#L66">insts1</a> <a href="#L68">insts2</a>),
+             <a href="#L66">gls1</a>@<a href="#L68">gls2</a>,<a href="#L60">compose_justs</a> (<a s=10>length</a> <a href="#L66">gls1</a>) <a href="#L66">just1</a> <a href="#L68">just2</a>)
    | _,_ -&gt; failwith <g>"seqapply: Length mismatch"</g> <k>in</k>
   <k>let</k> justsequence just1 just2 insts2 i ths =
-    <a href="#L72">just1</a> (<a s=33>compose_insts</a> <a href="#L72">insts2</a> <a href="#L72">i</a>) (<a href="#L72">just2</a> <a href="#L72">i</a> <a href="#L72">ths</a>) <k>in</k>
+    <a href="#L72">just1</a> (<a s=34>compose_insts</a> <a href="#L72">insts2</a> <a href="#L72">i</a>) (<a href="#L72">just2</a> <a href="#L72">i</a> <a href="#L72">ths</a>) <k>in</k>
   <k>let</k> tacsequence ((mvs1,insts1),gls1,just1) tacl =
     <k>let</k> ((mvs2,insts2),gls2,just2) = <a href="#L63">seqapply</a> <a href="#L74">tacl</a> <a href="#L74">gls1</a> <k>in</k>
     <k>let</k> jst = <a href="#L72">justsequence</a> <a href="#L74">just1</a> <a href="#L75">just2</a> <a href="#L75">insts2</a> <k>in</k>
-    <k>let</k> just = <k>if</k> <a href="#L75">gls2</a> = [] <k>then</k> <a href="#L59">propagate_thm</a> (<a href="#L76">jst</a> <a s=34>null_inst</a> []) <k>else</k> <a href="#L76">jst</a> <k>in</k>
-    ((<a s=32>union</a> <a href="#L74">mvs1</a> <a href="#L75">mvs2</a>,<a s=33>compose_insts</a> <a href="#L74">insts1</a> <a href="#L75">insts2</a>),<a href="#L75">gls2</a>,<a href="#L77">just</a>) <k>in</k>
+    <k>let</k> just = <k>if</k> <a href="#L75">gls2</a> = [] <k>then</k> <a href="#L59">propagate_thm</a> (<a href="#L76">jst</a> <a s=35>null_inst</a> []) <k>else</k> <a href="#L76">jst</a> <k>in</k>
+    ((<a s=33>union</a> <a href="#L74">mvs1</a> <a href="#L75">mvs2</a>,<a s=34>compose_insts</a> <a href="#L74">insts1</a> <a href="#L75">insts2</a>),<a href="#L75">gls2</a>,<a href="#L77">just</a>) <k>in</k>
   <k>let</k> (thenl_first: tactic -&gt; tactic -&gt; tactic) =
     <k>fun</k> tac1 tac2 g -&gt;
       <k>let</k> _,gls,_ <k>as</k> gstate = <a href="#L80">tac1</a> <a href="#L80">g</a> <k>in</k>
 	<k>if</k> gls = [] <k>then</k> failwith <g>"No subgoals"</g>
 	<k>else</k> 
-	  <k>let</k> tac_list = <a href="#L80">tac2</a> :: (<a s=35>replicate</a> <a s=36>ALL_TAC</a> (<a s=9>length</a> gls - 1)) <k>in</k>
+	  <k>let</k> tac_list = <a href="#L80">tac2</a> :: (<a s=36>replicate</a> <a s=37>ALL_TAC</a> (<a s=10>length</a> gls - 1)) <k>in</k>
 	    <a href="#L74">tacsequence</a> gstate <a href="#L84">tac_list</a>
   <k>and</k> (thenl_last: tactic -&gt; tactic -&gt; tactic) =
     <k>fun</k> tac1 tac2 g -&gt;
       <k>let</k> _,gls,_ <k>as</k> gstate = <a href="#L87">tac1</a> <a href="#L87">g</a> <k>in</k>
 	<k>if</k> gls = [] <k>then</k> failwith <g>"No subgoals"</g>
 	<k>else</k> 
-	  <k>let</k> tac_list = (<a s=35>replicate</a> <a s=36>ALL_TAC</a> (<a s=9>length</a> gls - 1)) @ [<a href="#L87">tac2</a>] <k>in</k>
+	  <k>let</k> tac_list = (<a s=36>replicate</a> <a s=37>ALL_TAC</a> (<a s=10>length</a> gls - 1)) @ [<a href="#L87">tac2</a>] <k>in</k>
 	    <a href="#L74">tacsequence</a> gstate <a href="#L91">tac_list</a> <k>in</k>
     <a href="#L79">thenl_first</a>, <a href="#L86">thenl_last</a>;;
 
 
 <c>(* Rotates the goalstack *)</c>
-<k>let</k> (<d s=37>THENL_ROT</d>: int -&gt; tactic -&gt; tactic) =
+<k>let</k> (<d s=38>THENL_ROT</d>: int -&gt; tactic -&gt; tactic) =
   <k>fun</k> n tac g -&gt;
     <k>let</k> gstate = <a href="#L98">tac</a> <a href="#L98">g</a> <k>in</k>
-      <a s=38>rotate</a> <a href="#L98">n</a> <a href="#L99">gstate</a>;;
+      <a s=39>rotate</a> <a href="#L98">n</a> <a href="#L99">gstate</a>;;
 
 
 <c>(* Repeats the given tactic exactly n times and then repeats the same tactic at most m times *)</c>
-<k>let</k> <d s=39>repeat_tactic</d> n m tac =
+<k>let</k> <d s=40>repeat_tactic</d> n m tac =
   <k>let</k> <k>rec</k> replicate_at_most m tac =
-    <k>if</k> <a href="#L105">m</a> &lt;= 0 <k>then</k> <a s=36>ALL_TAC</a> <k>else</k> (<a href="#L105">tac</a> <a s=40>THEN</a> <a href="#L105">replicate_at_most</a> (<a href="#L105">m</a> - 1) <a href="#L105">tac</a>) <a s=41>ORELSE</a> <a s=36>ALL_TAC</a> <k>in</k>
-  <a s=42>REPLICATE_TAC</a> <a href="#L104">n</a> <a href="#L104">tac</a> <a s=40>THEN</a> <a href="#L105">replicate_at_most</a> <a href="#L104">m</a> <a href="#L104">tac</a>;;
+    <k>if</k> <a href="#L105">m</a> &lt;= 0 <k>then</k> <a s=37>ALL_TAC</a> <k>else</k> (<a href="#L105">tac</a> <a s=41>THEN</a> <a href="#L105">replicate_at_most</a> (<a href="#L105">m</a> - 1) <a href="#L105">tac</a>) <a s=42>ORELSE</a> <a s=37>ALL_TAC</a> <k>in</k>
+  <a s=43>REPLICATE_TAC</a> <a href="#L104">n</a> <a href="#L104">tac</a> <a s=41>THEN</a> <a href="#L105">replicate_at_most</a> <a href="#L104">m</a> <a href="#L104">tac</a>;;
 
 
 
 <c>(* Returns all free variables in the goal *)</c>
-<k>let</k> <d s=43>get_context_vars</d> (g : goal) =
+<k>let</k> <d s=44>get_context_vars</d> (g : goal) =
   <k>let</k> list, g_tm = <a href="#L112">g</a> <k>in</k>
-  <k>let</k> tms = g_tm :: <a s=10>map</a> (<a s=44>concl</a> <a s=22>o</a> snd) <a href="#L113">list</a> <k>in</k>
-  <k>let</k> f_vars = <a s=45>setify</a> (<a s=46>flat</a> (<a s=10>map</a> <a s=12>frees</a> <a href="#L114">tms</a>)) <k>in</k>
-    <a s=10>map</a> (<k>fun</k> v -&gt; ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L116">v</a>, <a href="#L116">v</a>)) <a href="#L115">f_vars</a>;;
+  <k>let</k> tms = g_tm :: <a s=11>map</a> (<a s=45>concl</a> <a s=23>o</a> snd) <a href="#L113">list</a> <k>in</k>
+  <k>let</k> f_vars = <a s=46>setify</a> (<a s=47>flat</a> (<a s=11>map</a> <a s=13>frees</a> <a href="#L114">tms</a>)) <k>in</k>
+    <a s=11>map</a> (<k>fun</k> v -&gt; ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L116">v</a>, <a href="#L116">v</a>)) <a href="#L115">f_vars</a>;;
 
 
 <c>(* Clears the given assumption *)</c>
-<k>let</k> <d s=47>clear_assumption</d> name =
-  <a s=48>TRY</a> (<a s=49>REMOVE_THEN</a> <a href="#L120">name</a> (<k>fun</k> th -&gt; <a s=36>ALL_TAC</a>));;
+<k>let</k> <d s=48>clear_assumption</d> name =
+  <a s=49>TRY</a> (<a s=50>REMOVE_THEN</a> <a href="#L120">name</a> (<k>fun</k> th -&gt; <a s=37>ALL_TAC</a>));;
 
 
 <c>(* DISCH_THEN (LABEL_TAC name) for assumptions and X_GEN_TAC name for variables *)</c>
-<k>let</k> <d s=50>move</d> labels =
+<k>let</k> <d s=51>move</d> labels =
   <c>(* Automatically introduces an assumption for a top-level ssreflect_eq *)</c>
   <k>let</k> move_eq (g:goal) =
     <k>let</k> g_tm = snd <a href="#L127">g</a> <k>in</k>
     <k>let</k> tac =
       <k>try</k>
-	<k>let</k> eq_tm = (<a s=51>rator</a> <a s=22>o</a> fst <a s=22>o</a> <a s=52>dest_imp</a>) <a href="#L128">g_tm</a> <k>in</k>
-	  <k>if</k> (fst <a s=22>o</a> <a s=53>dest_const</a> <a s=22>o</a> <a s=51>rator</a>) <a href="#L131">eq_tm</a> = <g>"ssreflect_eq"</g> <k>then</k>
-	    <k>let</k> label = (fst <a s=22>o</a> <a s=11>dest_var</a> <a s=22>o</a> <a s=54>rand</a>) <a href="#L131">eq_tm</a> <k>in</k>
-	      <a s=55>DISCH_THEN</a> (<a s=56>LABEL_TAC</a> <a href="#L133">label</a> <a s=22>o</a> <a s=57>PURE_ONCE_REWRITE_RULE</a>[<a s=0>ssreflect_eq_def</a>])
+	<k>let</k> eq_tm = (<a s=52>rator</a> <a s=23>o</a> fst <a s=23>o</a> <a s=53>dest_imp</a>) <a href="#L128">g_tm</a> <k>in</k>
+	  <k>if</k> (fst <a s=23>o</a> <a s=54>dest_const</a> <a s=23>o</a> <a s=52>rator</a>) <a href="#L131">eq_tm</a> = <g>"ssreflect_eq"</g> <k>then</k>
+	    <k>let</k> label = (fst <a s=23>o</a> <a s=12>dest_var</a> <a s=23>o</a> <a s=55>rand</a>) <a href="#L131">eq_tm</a> <k>in</k>
+	      <a s=56>DISCH_THEN</a> (<a s=57>LABEL_TAC</a> <a href="#L133">label</a> <a s=23>o</a> <a s=58>PURE_ONCE_REWRITE_RULE</a>[<a s=0>ssreflect_eq_def</a>])
 	  <k>else</k>
-	    <a s=36>ALL_TAC</a>
-      <k>with</k> Failure _ -&gt; <a s=36>ALL_TAC</a> <k>in</k>
+	    <a s=37>ALL_TAC</a>
+      <k>with</k> Failure _ -&gt; <a s=37>ALL_TAC</a> <k>in</k>
       <a href="#L129">tac</a> <a href="#L127">g</a> <k>in</k>
     
   <k>let</k> move1 name (g:goal) =
     <k>let</k> g_tm = snd <a href="#L140">g</a> <k>in</k>
     <k>let</k> tac =
-      <k>if</k> <a s=58>is_forall</a> <a href="#L141">g_tm</a> <k>then</k>
-	<k>let</k> tm0, g_tm1 = <a s=59>dest_forall</a> <a href="#L141">g_tm</a> <k>in</k>
-	<k>let</k> tm = <a s=14>mk_var</a> (<a href="#L140">name</a>, <a s=7>type_of</a> <a href="#L144">tm0</a>) <k>in</k>
+      <k>if</k> <a s=59>is_forall</a> <a href="#L141">g_tm</a> <k>then</k>
+	<k>let</k> tm0, g_tm1 = <a s=60>dest_forall</a> <a href="#L141">g_tm</a> <k>in</k>
+	<k>let</k> tm = <a s=15>mk_var</a> (<a href="#L140">name</a>, <a s=8>type_of</a> <a href="#L144">tm0</a>) <k>in</k>
 	  <k>if</k> <a href="#L140">name</a> = <g>"_"</g> <k>then</k>
-	    <a s=60>GEN_TAC</a>
+	    <a s=61>GEN_TAC</a>
 	  <k>else</k>
-	    <a s=61>X_GEN_TAC</a> <a href="#L145">tm</a>
+	    <a s=62>X_GEN_TAC</a> <a href="#L145">tm</a>
       <k>else</k>
-	<k>if</k> <a s=62>is_imp</a> <a href="#L141">g_tm</a> <k>then</k>
+	<k>if</k> <a s=63>is_imp</a> <a href="#L141">g_tm</a> <k>then</k>
 	  <k>if</k> <a href="#L140">name</a> = <g>"_"</g> <k>then</k>
-	    <a s=55>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=36>ALL_TAC</a>)
+	    <a s=56>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=37>ALL_TAC</a>)
 	  <k>else</k>
-	    <a s=55>DISCH_THEN</a> (<a s=56>LABEL_TAC</a> <a href="#L140">name</a>)
+	    <a s=56>DISCH_THEN</a> (<a s=57>LABEL_TAC</a> <a href="#L140">name</a>)
 	<k>else</k>
 	  failwith <g>"move: not (!) or (==&gt;)"</g> <k>in</k>
       <a href="#L142">tac</a> <a href="#L140">g</a> <k>in</k>
     <k>fun</k> g -&gt;
-      <k>let</k> tac = <a s=17>itlist</a> 
-	(<k>fun</k> name tac -&gt; <a href="#L127">move_eq</a> <a s=40>THEN</a> <a href="#L140">move1</a> <a href="#L161">name</a> <a s=40>THEN</a> <a href="#L161">tac</a>) <a href="#L125">labels</a> <a s=36>ALL_TAC</a> <k>in</k>
+      <k>let</k> tac = <a s=18>itlist</a> 
+	(<k>fun</k> name tac -&gt; <a href="#L127">move_eq</a> <a s=41>THEN</a> <a href="#L140">move1</a> <a href="#L161">name</a> <a s=41>THEN</a> <a href="#L161">tac</a>) <a href="#L125">labels</a> <a s=37>ALL_TAC</a> <k>in</k>
 	<a href="#L160">tac</a> <a href="#L159">g</a>;;
 
 
 <c>(* Localization tactical *)</c>
-<k>let</k> <d s=63>in_tac</d> a_list in_goal tac (g:goal) =
+<k>let</k> <d s=64>in_tac</d> a_list in_goal tac (g:goal) =
   <k>let</k> goal_tm = snd <a href="#L166">g</a> <k>in</k>
   <k>let</k> tmp_goal_name = <g>"$_goal_$"</g> <k>in</k>
-  <k>let</k> tmp_goal_var = <a s=14>mk_var</a> (<a href="#L168">tmp_goal_name</a>, <a s=8>bool_ty</a>) <k>in</k>
-  <k>let</k> tmp_goal = <a s=64>mk_eq</a> (<a href="#L169">tmp_goal_var</a>, <a href="#L167">goal_tm</a>) <k>in</k>
-  <k>let</k> tmp_goal_sym = <a s=64>mk_eq</a> (<a href="#L167">goal_tm</a>, <a href="#L169">tmp_goal_var</a>) <k>in</k>
+  <k>let</k> tmp_goal_var = <a s=15>mk_var</a> (<a href="#L168">tmp_goal_name</a>, <a s=9>bool_ty</a>) <k>in</k>
+  <k>let</k> tmp_goal = <a s=65>mk_eq</a> (<a href="#L169">tmp_goal_var</a>, <a href="#L167">goal_tm</a>) <k>in</k>
+  <k>let</k> tmp_goal_sym = <a s=65>mk_eq</a> (<a href="#L167">goal_tm</a>, <a href="#L169">tmp_goal_var</a>) <k>in</k>
   <k>let</k> disch_tac = 
-    <a s=65>rev_itlist</a> (<k>fun</k> name tac -&gt; <a s=49>REMOVE_THEN</a> <a href="#L173">name</a> <a s=66>MP_TAC</a> <a s=40>THEN</a> <a href="#L173">tac</a>) <a href="#L166">a_list</a> <a s=36>ALL_TAC</a> <k>in</k>
-  <k>let</k> intro_tac = <a s=50>move</a> <a href="#L166">a_list</a> <k>in</k>
+    <a s=66>rev_itlist</a> (<k>fun</k> name tac -&gt; <a s=50>REMOVE_THEN</a> <a href="#L173">name</a> <a s=67>MP_TAC</a> <a s=41>THEN</a> <a href="#L173">tac</a>) <a href="#L166">a_list</a> <a s=37>ALL_TAC</a> <k>in</k>
+  <k>let</k> intro_tac = <a s=51>move</a> <a href="#L166">a_list</a> <k>in</k>
   <k>let</k> hide_goal, unfold_goal = 
     <k>if</k> <a href="#L166">in_goal</a> <k>then</k> 
-      <a s=36>ALL_TAC</a>, <a s=36>ALL_TAC</a>
+      <a s=37>ALL_TAC</a>, <a s=37>ALL_TAC</a>
     <k>else</k>
       <m c=1>ABBREV_TAC</m> <a href="#L170">tmp_goal</a>, 
-    <a s=69>EXPAND_TAC</a> <a href="#L168">tmp_goal_name</a> <a s=40>THEN</a> 
-      <a s=70>UNDISCH_TAC</a> <a href="#L171">tmp_goal_sym</a> <a s=40>THEN</a> <a s=55>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=36>ALL_TAC</a>)
+    <a s=70>EXPAND_TAC</a> <a href="#L168">tmp_goal_name</a> <a s=41>THEN</a> 
+      <a s=71>UNDISCH_TAC</a> <a href="#L171">tmp_goal_sym</a> <a s=41>THEN</a> <a s=56>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=37>ALL_TAC</a>)
   <k>in</k>
-    (<a href="#L175">hide_goal</a> <a s=40>THEN</a> <a href="#L172">disch_tac</a> <a s=40>THEN</a> <a href="#L166">tac</a> <a s=40>THEN</a> <a s=48>TRY</a> <a href="#L174">intro_tac</a> <a s=40>THEN</a> unfold_goal) <a href="#L166">g</a>;;
+    (<a href="#L175">hide_goal</a> <a s=41>THEN</a> <a href="#L172">disch_tac</a> <a s=41>THEN</a> <a href="#L166">tac</a> <a s=41>THEN</a> <a s=49>TRY</a> <a href="#L174">intro_tac</a> <a s=41>THEN</a> unfold_goal) <a href="#L166">g</a>;;
 
 
 
@@ -295,11 +295,11 @@
    pattern; local_consts is a list of variable which must be fixed in 
    the pattern.
    This function returns the path to the first matched subterm *)</c>
-<k>let</k> <d s=71>match_subterm</d> local_consts pat tm =
+<k>let</k> <d s=72>match_subterm</d> local_consts pat tm =
   <k>let</k> <k>rec</k> find tm path =
     <k>try</k>
-      <k>let</k> inst = <a s=72>term_match</a> <a href="#L191">local_consts</a> <a href="#L191">pat</a> <a href="#L192">tm</a> <k>in</k>
-	<k>if</k> <a s=73>instantiate</a> <a href="#L194">inst</a> <a href="#L191">pat</a> = <a href="#L192">tm</a> <k>then</k> <a href="#L192">path</a> <k>else</k> failwith <g>"Bad instantiation"</g>
+      <k>let</k> inst = <a s=73>term_match</a> <a href="#L191">local_consts</a> <a href="#L191">pat</a> <a href="#L192">tm</a> <k>in</k>
+	<k>if</k> <a s=74>instantiate</a> <a href="#L194">inst</a> <a href="#L191">pat</a> = <a href="#L192">tm</a> <k>then</k> <a href="#L192">path</a> <k>else</k> failwith <g>"Bad instantiation"</g>
     <k>with</k> x -&gt;
       <k>try</k> 
 	<k>match</k> <a href="#L192">tm</a> <k>with</k>
@@ -309,13 +309,13 @@
 	      <k>with</k> Failure _ -&gt; <a href="#L192">find</a> r_tm (<a href="#L192">path</a>^<g>"r"</g>)
   	  | _ -&gt; failwith <g>"match_subterm: no match"</g>
       <k>with</k> x -&gt;
-	failwith (<g>"match_subterm: no match: "</g>^<a s=15>string_of_term</a> <a href="#L191">pat</a>) <k>in</k>
+	failwith (<g>"match_subterm: no match: "</g>^<a s=16>string_of_term</a> <a href="#L191">pat</a>) <k>in</k>
     <a href="#L192">find</a> <a href="#L191">tm</a> <g>""</g>;;
 
 
 
 <c>(* Returns paths to all subterms satisfying p *)</c>
-<k>let</k> <d s=74>find_all_paths</d> p tm =
+<k>let</k> <d s=75>find_all_paths</d> p tm =
   <k>let</k> <k>rec</k> find_path p tm path =
     <k>let</k> paths =
       <k>match</k> <a href="#L212">tm</a> <k>with</k>
@@ -329,33 +329,33 @@
 
 
 <c>(* Instantiates types of the given context variables in the given term.*)</c>
-<k>let</k> <d s=75>inst_context_vars</d> vars tm_vars tm = 
+<k>let</k> <d s=76>inst_context_vars</d> vars tm_vars tm = 
   <k>let</k> find_type var =
-    <k>let</k> name, ty = <a s=11>dest_var</a> <a href="#L226">var</a> <k>in</k>
+    <k>let</k> name, ty = <a s=12>dest_var</a> <a href="#L226">var</a> <k>in</k>
       <k>try</k>
-	(ty, <a s=7>type_of</a> (<a s=13>assoc</a> <a href="#L227">name</a> <a href="#L225">vars</a>))
+	(ty, <a s=8>type_of</a> (<a s=14>assoc</a> <a href="#L227">name</a> <a href="#L225">vars</a>))
       <k>with</k> Failure _ -&gt; 
-	failwith (<a href="#L227">name</a>^<g>" is free in the term `"</g>^(<a s=15>string_of_term</a> <a href="#L225">tm</a>)^<g>"` and in the context"</g>) <k>in</k>
-  <k>let</k> ty_src, ty_dst = <a s=76>unzip</a> (<a s=10>map</a> <a href="#L226">find_type</a> <a href="#L225">tm_vars</a>) <k>in</k>
-  <k>let</k> ty_inst = <a s=77>itlist2</a> <a s=78>type_match</a> <a href="#L232">ty_src</a> ty_dst [] <k>in</k>
-    <a s=79>inst</a> <a href="#L233">ty_inst</a> <a href="#L225">tm</a>;;
+	failwith (<a href="#L227">name</a>^<g>" is free in the term `"</g>^(<a s=16>string_of_term</a> <a href="#L225">tm</a>)^<g>"` and in the context"</g>) <k>in</k>
+  <k>let</k> ty_src, ty_dst = <a s=77>unzip</a> (<a s=11>map</a> <a href="#L226">find_type</a> <a href="#L225">tm_vars</a>) <k>in</k>
+  <k>let</k> ty_inst = <a s=78>itlist2</a> <a s=79>type_match</a> <a href="#L232">ty_src</a> ty_dst [] <k>in</k>
+    <a s=80>inst</a> <a href="#L233">ty_inst</a> <a href="#L225">tm</a>;;
 
 
 <c>(* Instantiates types of all free variables in the term using the context *)</c>
-<k>let</k> <d s=80>inst_all_free_vars</d> tm (g : goal) =
-  <k>let</k> context_vars = <a s=43>get_context_vars</a> <a href="#L238">g</a> <k>in</k>
-  <k>let</k> f_vars = <a s=12>frees</a> <a href="#L238">tm</a> <k>in</k>
-    <a s=75>inst_context_vars</a> <a href="#L239">context_vars</a> <a href="#L240">f_vars</a> <a href="#L238">tm</a>;;
+<k>let</k> <d s=81>inst_all_free_vars</d> tm (g : goal) =
+  <k>let</k> context_vars = <a s=44>get_context_vars</a> <a href="#L238">g</a> <k>in</k>
+  <k>let</k> f_vars = <a s=13>frees</a> <a href="#L238">tm</a> <k>in</k>
+    <a s=76>inst_context_vars</a> <a href="#L239">context_vars</a> <a href="#L240">f_vars</a> <a href="#L238">tm</a>;;
 
 
 <c>(* Finds a subterm corresponding to the given pattern.
    Before matching, the term types are instantiated in the given context. *)</c>
-<k>let</k> <d s=81>match_subterm_in_context</d> pat tm (g : goal) =
-  <k>let</k> context_vars = <a s=43>get_context_vars</a> <a href="#L246">g</a> <k>in</k>
-  <k>let</k> f0_vars = <a s=82>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L248">tm</a>).[0] &lt;&gt; '_') (<a s=12>frees</a> <a href="#L246">pat</a>) <k>in</k>
-  <k>let</k> pattern = <a s=75>inst_context_vars</a> <a href="#L247">context_vars</a> <a href="#L248">f0_vars</a> <a href="#L246">pat</a> <k>in</k>
-  <k>let</k> f1_vars = <a s=82>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L250">tm</a>).[0] &lt;&gt; '_') (<a s=12>frees</a> <a href="#L249">pattern</a>) <k>in</k>
-    <a s=71>match_subterm</a> <a href="#L250">f1_vars</a> <a href="#L249">pattern</a> <a href="#L246">tm</a>;;
+<k>let</k> <d s=82>match_subterm_in_context</d> pat tm (g : goal) =
+  <k>let</k> context_vars = <a s=44>get_context_vars</a> <a href="#L246">g</a> <k>in</k>
+  <k>let</k> f0_vars = <a s=83>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L248">tm</a>).[0] &lt;&gt; '_') (<a s=13>frees</a> <a href="#L246">pat</a>) <k>in</k>
+  <k>let</k> pattern = <a s=76>inst_context_vars</a> <a href="#L247">context_vars</a> <a href="#L248">f0_vars</a> <a href="#L246">pat</a> <k>in</k>
+  <k>let</k> f1_vars = <a s=83>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L250">tm</a>).[0] &lt;&gt; '_') (<a s=13>frees</a> <a href="#L249">pattern</a>) <k>in</k>
+    <a s=72>match_subterm</a> <a href="#L250">f1_vars</a> <a href="#L249">pattern</a> <a href="#L246">tm</a>;;
 
 
 <c>(*************************)</c>
@@ -363,48 +363,48 @@
 <c>(*************************)</c>
 
 <c>(* Breaks conjunctions and does other misc stuff *)</c>
-<k>let</k> <k>rec</k> <d s=83>break_conjuncts</d> th : thm list =
+<k>let</k> <k>rec</k> <d s=84>break_conjuncts</d> th : thm list =
   <c>(* Convert P ==&gt; (!x. Q x) to !x. P ==&gt; Q x and P ==&gt; Q ==&gt; R to P /\ Q ==&gt; R *)</c>
-  <k>let</k> th0 = <a s=84>PURE_REWRITE_RULE</a>[<a s=85>GSYM</a> <a s=86>RIGHT_FORALL_IMP_THM</a>; <a s=87>IMP_IMP</a>] <a href="#L259">th</a> <k>in</k>
-  <k>let</k> th1 = <a s=88>SPEC_ALL</a> <a href="#L261">th0</a> <k>in</k>  
+  <k>let</k> th0 = <a s=85>PURE_REWRITE_RULE</a>[<a s=86>GSYM</a> <a s=87>RIGHT_FORALL_IMP_THM</a>; <a s=88>IMP_IMP</a>] <a href="#L259">th</a> <k>in</k>
+  <k>let</k> th1 = <a s=89>SPEC_ALL</a> <a href="#L261">th0</a> <k>in</k>  
   <c>(* Break top level conjunctions *)</c>
-  <k>let</k> th_list = <a s=89>CONJUNCTS</a> <a href="#L262">th1</a> <k>in</k>
-    <k>if</k> <a s=9>length</a> <a href="#L264">th_list</a> &gt; 1 <k>then</k>
-      List.concat (<a s=10>map</a> <a s=83>break_conjuncts</a> <a href="#L264">th_list</a>)
+  <k>let</k> th_list = <a s=90>CONJUNCTS</a> <a href="#L262">th1</a> <k>in</k>
+    <k>if</k> <a s=10>length</a> <a href="#L264">th_list</a> &gt; 1 <k>then</k>
+      List.concat (<a s=11>map</a> <a s=84>break_conjuncts</a> <a href="#L264">th_list</a>)
     <k>else</k>
-      <k>let</k> th_tm = <a s=44>concl</a> <a href="#L262">th1</a> <k>in</k>
+      <k>let</k> th_tm = <a s=45>concl</a> <a href="#L262">th1</a> <k>in</k>
 	<c>(* Deal with assumptions *)</c>
-	<k>if</k> <a s=62>is_imp</a> <a href="#L268">th_tm</a> <k>then</k>
-	  <k>let</k> a_tm = <a s=90>lhand</a> <a href="#L268">th_tm</a> <k>in</k>
-	  <k>let</k> th_list = <a s=83>break_conjuncts</a> (<a s=91>UNDISCH</a> <a href="#L262">th1</a>) <k>in</k>
-	    <a s=10>map</a> (<a s=92>DISCH</a> <a href="#L271">a_tm</a>) <a href="#L272">th_list</a>
+	<k>if</k> <a s=63>is_imp</a> <a href="#L268">th_tm</a> <k>then</k>
+	  <k>let</k> a_tm = <a s=91>lhand</a> <a href="#L268">th_tm</a> <k>in</k>
+	  <k>let</k> th_list = <a s=84>break_conjuncts</a> (<a s=92>UNDISCH</a> <a href="#L262">th1</a>) <k>in</k>
+	    <a s=11>map</a> (<a s=93>DISCH</a> <a href="#L271">a_tm</a>) <a href="#L272">th_list</a>
 	<k>else</k>
-	  <k>if</k> <a s=93>is_eq</a> <a href="#L268">th_tm</a> <k>then</k> [<a href="#L262">th1</a>]
+	  <k>if</k> <a s=94>is_eq</a> <a href="#L268">th_tm</a> <k>then</k> [<a href="#L262">th1</a>]
 	  <k>else</k>
-	    <k>if</k> <a s=94>is_neg</a> <a href="#L268">th_tm</a> <k>then</k>
-	      [<a s=57>PURE_ONCE_REWRITE_RULE</a>[<m c=2>TAUT</m> <t>`<a s=97>~</a>P &lt;=&gt; (P &lt;=&gt; <a s=98>F</a>)`</t>] <a href="#L262">th1</a>]
+	    <k>if</k> <a s=95>is_neg</a> <a href="#L268">th_tm</a> <k>then</k>
+	      [<a s=58>PURE_ONCE_REWRITE_RULE</a>[<m c=2>TAUT</m> <t>`<a s=98>~</a>P &lt;=&gt; (P &lt;=&gt; <a s=99>F</a>)`</t>] <a href="#L262">th1</a>]
 	    <k>else</k>
-	      [<a s=99>EQT_INTRO</a> <a href="#L262">th1</a>];;
+	      [<a s=100>EQT_INTRO</a> <a href="#L262">th1</a>];;
 	    
 
 <c>(* Finds an instantination for the given term inside another term *)</c>
-<k>let</k> <k>rec</k> <d s=100>find_term_inst</d> local_consts tm src_tm path =
-  <k>try</k> (<a s=72>term_match</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L284">src_tm</a>, <k>true</k>, <a href="#L284">path</a>)
+<k>let</k> <k>rec</k> <d s=101>find_term_inst</d> local_consts tm src_tm path =
+  <k>try</k> (<a s=73>term_match</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L284">src_tm</a>, <k>true</k>, <a href="#L284">path</a>)
   <k>with</k> Failure _ -&gt;
     <k>match</k> <a href="#L284">src_tm</a> <k>with</k>
       | Comb(l_tm, r_tm) -&gt;
-	  <k>let</k> r_inst, flag, s = <a s=100>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L288">l_tm</a> (<a href="#L284">path</a> ^ <g>"l"</g>) <k>in</k>
+	  <k>let</k> r_inst, flag, s = <a s=101>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L288">l_tm</a> (<a href="#L284">path</a> ^ <g>"l"</g>) <k>in</k>
 	    <k>if</k> flag <k>then</k> (<a href="#L289">r_inst</a>, flag, s)
 	    <k>else</k>
-	      <a s=100>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L288">r_tm</a> (<a href="#L284">path</a> ^ <g>"r"</g>)
+	      <a s=101>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L288">r_tm</a> (<a href="#L284">path</a> ^ <g>"r"</g>)
       | Abs(_, b_tm) -&gt;
-	  <a s=100>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L293">b_tm</a> (<a href="#L284">path</a> ^ <g>"b"</g>)
+	  <a s=101>find_term_inst</a> <a href="#L284">local_consts</a> <a href="#L284">tm</a> <a href="#L293">b_tm</a> (<a href="#L284">path</a> ^ <g>"b"</g>)
       | _ -&gt; (([],[],[]), <k>false</k>, <a href="#L284">path</a>);;
 
 
 
 <c>(* Rewrites the subterm at the given path using the given equation theorem *)</c>
-<k>let</k> <d s=101>path_rewrite</d> path th tm =
+<k>let</k> <d s=102>path_rewrite</d> path th tm =
   <k>let</k> <k>rec</k> build path tm =
     <k>let</k> n = String.length <a href="#L301">path</a> <k>in</k>
       <k>if</k> <a href="#L302">n</a> = 0 <k>then</k>
@@ -413,86 +413,86 @@
 	<k>let</k> ch = path.[0] <k>in</k>
 	<k>let</k> path' = String.sub <a href="#L301">path</a> 1 (<a href="#L302">n</a> - 1) <k>in</k>
 	  <k>if</k> <a href="#L306">ch</a> = 'l' <k>then</k>
-	    <k>let</k> lhs, rhs = <a s=102>dest_comb</a> <a href="#L301">tm</a> <k>in</k>
+	    <k>let</k> lhs, rhs = <a s=103>dest_comb</a> <a href="#L301">tm</a> <k>in</k>
 	    <k>let</k> th0 = <a href="#L301">build</a> <a href="#L307">path'</a> <a href="#L309">lhs</a> <k>in</k>
-	      <a s=103>AP_THM</a> <a href="#L310">th0</a> <a s=104>rhs</a>
+	      <a s=104>AP_THM</a> <a href="#L310">th0</a> <a s=105>rhs</a>
 	  <k>else</k> <k>if</k> <a href="#L306">ch</a> = 'r' <k>then</k>
-	    <k>let</k> lhs, rhs = <a s=102>dest_comb</a> <a href="#L301">tm</a> <k>in</k>
-	    <k>let</k> th0 = <a href="#L301">build</a> <a href="#L307">path'</a> <a s=104>rhs</a> <k>in</k>
-	      <a s=105>AP_TERM</a> <a href="#L313">lhs</a> <a href="#L314">th0</a>
+	    <k>let</k> lhs, rhs = <a s=103>dest_comb</a> <a href="#L301">tm</a> <k>in</k>
+	    <k>let</k> th0 = <a href="#L301">build</a> <a href="#L307">path'</a> <a s=105>rhs</a> <k>in</k>
+	      <a s=106>AP_TERM</a> <a href="#L313">lhs</a> <a href="#L314">th0</a>
 	  <k>else</k> <k>if</k> <a href="#L306">ch</a> = 'b' <k>then</k>
-	    <k>let</k> var, body = <a s=106>dest_abs</a> <a href="#L301">tm</a> <k>in</k>
-	    <k>let</k> th0 = <a href="#L301">build</a> <a href="#L307">path'</a> <a s=107>body</a> <k>in</k>
-	      <k>try</k> <a s=108>ABS</a> <a href="#L317">var</a> <a href="#L318">th0</a>
-	      <k>with</k> Failure _ -&gt; failwith (<g>"ABS failed: ("</g> ^ <a s=15>string_of_term</a> <a href="#L317">var</a> ^ <g>", "</g> ^ <a s=109>string_of_thm</a> <a href="#L318">th0</a>)
+	    <k>let</k> var, body = <a s=107>dest_abs</a> <a href="#L301">tm</a> <k>in</k>
+	    <k>let</k> th0 = <a href="#L301">build</a> <a href="#L307">path'</a> <a s=108>body</a> <k>in</k>
+	      <k>try</k> <a s=109>ABS</a> <a href="#L317">var</a> <a href="#L318">th0</a>
+	      <k>with</k> Failure _ -&gt; failwith (<g>"ABS failed: ("</g> ^ <a s=16>string_of_term</a> <a href="#L317">var</a> ^ <g>", "</g> ^ <a s=110>string_of_thm</a> <a href="#L318">th0</a>)
 	  <k>else</k>
 	    failwith (<g>"Bad path symbol: "</g>^<a href="#L301">path</a>) <k>in</k>
   <k>let</k> res = <a href="#L301">build</a> <a href="#L300">path</a> <a href="#L300">tm</a> <k>in</k>
-  <k>let</k> lhs = (<a s=90>lhand</a> <a s=22>o</a> <a s=44>concl</a>) <a href="#L323">res</a> <k>in</k>
-    <k>if</k> not (<a s=110>aconv</a> <a href="#L324">lhs</a> <a href="#L300">tm</a>) <k>then</k> failwith (<g>"path_rewrite: incorrect result [required: "</g>^
-				  (<a s=15>string_of_term</a> <a href="#L300">tm</a>)^<g>"; obtained: "</g>^
-				  (<a s=15>string_of_term</a> <a href="#L324">lhs</a>))
+  <k>let</k> lhs = (<a s=91>lhand</a> <a s=23>o</a> <a s=45>concl</a>) <a href="#L323">res</a> <k>in</k>
+    <k>if</k> not (<a s=111>aconv</a> <a href="#L324">lhs</a> <a href="#L300">tm</a>) <k>then</k> failwith (<g>"path_rewrite: incorrect result [required: "</g>^
+				  (<a s=16>string_of_term</a> <a href="#L300">tm</a>)^<g>"; obtained: "</g>^
+				  (<a s=16>string_of_term</a> <a href="#L324">lhs</a>))
     <k>else</k>
       <a href="#L323">res</a>;;
 
 
-<k>let</k> <d s=111>new_rewrite</d> occ pat th g =
+<k>let</k> <d s=112>new_rewrite</d> occ pat th g =
   <k>let</k> goal_tm = snd <a href="#L332">g</a> <k>in</k>
   <c>(* Free variables in the given theorem will not be matched *)</c>
-  <k>let</k> local_consts = <a s=12>frees</a> (<a s=44>concl</a> <a href="#L332">th</a>) <k>in</k>
+  <k>let</k> local_consts = <a s=13>frees</a> (<a s=45>concl</a> <a href="#L332">th</a>) <k>in</k>
   <c>(* Apply the pattern *)</c>
   <k>let</k> goal_subterm_path = 
-    <k>if</k> <a href="#L332">pat</a> = [] <k>then</k> <g>""</g> <k>else</k> <a s=81>match_subterm_in_context</a> (<a s=112>hd</a> <a href="#L332">pat</a>) <a href="#L333">goal_tm</a> <a href="#L332">g</a> <k>in</k>
-  <k>let</k> goal_subterm = <a s=113>follow_path</a> <a href="#L337">goal_subterm_path</a> <a href="#L333">goal_tm</a> <k>in</k>
+    <k>if</k> <a href="#L332">pat</a> = [] <k>then</k> <g>""</g> <k>else</k> <a s=82>match_subterm_in_context</a> (<a s=113>hd</a> <a href="#L332">pat</a>) <a href="#L333">goal_tm</a> <a href="#L332">g</a> <k>in</k>
+  <k>let</k> goal_subterm = <a s=114>follow_path</a> <a href="#L337">goal_subterm_path</a> <a href="#L333">goal_tm</a> <k>in</k>
 
   <c>(* Local rewrite function *)</c>
   <k>let</k> rewrite th =
-    <k>let</k> concl_th = <a s=44>concl</a> <a href="#L342">th</a> <k>in</k>
-    <k>let</k> cond_flag = <a s=62>is_imp</a> <a href="#L343">concl_th</a> <k>in</k>
-    <k>let</k> match_fun = <a s=114>lhs</a> <a s=22>o</a> (<k>if</k> <a href="#L344">cond_flag</a> <k>then</k> <a s=54>rand</a> <k>else</k> <a s=115>I</a>) <k>in</k>
+    <k>let</k> concl_th = <a s=45>concl</a> <a href="#L342">th</a> <k>in</k>
+    <k>let</k> cond_flag = <a s=63>is_imp</a> <a href="#L343">concl_th</a> <k>in</k>
+    <k>let</k> match_fun = <a s=115>lhs</a> <a s=23>o</a> (<k>if</k> <a href="#L344">cond_flag</a> <k>then</k> <a s=55>rand</a> <k>else</k> <a s=116>I</a>) <k>in</k>
 
     <c>(* Match the theorem *)</c>
     <k>let</k> lhs_tm = <a href="#L345">match_fun</a> <a href="#L343">concl_th</a> <k>in</k>
-    <k>let</k> ii, flag, path = <a s=100>find_term_inst</a> <a href="#L335">local_consts</a> <a href="#L348">lhs_tm</a> <a href="#L339">goal_subterm</a> <a href="#L337">goal_subterm_path</a> <k>in</k>
+    <k>let</k> ii, flag, path = <a s=101>find_term_inst</a> <a href="#L335">local_consts</a> <a href="#L348">lhs_tm</a> <a href="#L339">goal_subterm</a> <a href="#L337">goal_subterm_path</a> <k>in</k>
       <k>if</k> not flag <k>then</k>
-	failwith (<a s=15>string_of_term</a> <a href="#L348">lhs_tm</a> ^ <g>" does not match any subterm in the goal"</g>)
+	failwith (<a s=16>string_of_term</a> <a href="#L348">lhs_tm</a> ^ <g>" does not match any subterm in the goal"</g>)
       <k>else</k>
-	<k>let</k> matched_th = <a s=116>INSTANTIATE</a> <a href="#L349">ii</a> <a href="#L342">th</a> <k>in</k>
-	<k>let</k> matched_tm = (<a href="#L345">match_fun</a> <a s=22>o</a> <a s=44>concl</a>) <a href="#L353">matched_th</a> <k>in</k>
+	<k>let</k> matched_th = <a s=117>INSTANTIATE</a> <a href="#L349">ii</a> <a href="#L342">th</a> <k>in</k>
+	<k>let</k> matched_tm = (<a href="#L345">match_fun</a> <a s=23>o</a> <a s=45>concl</a>) <a href="#L353">matched_th</a> <k>in</k>
 	
 	<c>(* Find all matched subterms *)</c>
-	<k>let</k> paths = <a s=74>find_all_paths</a> (<k>fun</k> x -&gt; <a s=110>aconv</a> <a href="#L357">x</a> <a href="#L354">matched_tm</a>) <a href="#L333">goal_tm</a> <k>in</k>
+	<k>let</k> paths = <a s=75>find_all_paths</a> (<k>fun</k> x -&gt; <a s=111>aconv</a> <a href="#L357">x</a> <a href="#L354">matched_tm</a>) <a href="#L333">goal_tm</a> <k>in</k>
 	<k>let</k> paths = <k>if</k> <a href="#L332">occ</a> = [] <k>then</k> <a href="#L357">paths</a> <k>else</k>
-	  <a s=10>map</a> (<k>fun</k> i -&gt; List.nth <a href="#L357">paths</a> (<a href="#L359">i</a> - 1)) <a href="#L332">occ</a> <k>in</k>
+	  <a s=11>map</a> (<k>fun</k> i -&gt; List.nth <a href="#L357">paths</a> (<a href="#L359">i</a> - 1)) <a href="#L332">occ</a> <k>in</k>
 
 	<c>(* Find all free variables in the matched theorem which do not correspond to free variables in
 	   the matched subterm *)</c>
-	<k>let</k> tm_frees = <a s=12>frees</a> <a href="#L354">matched_tm</a> <k>in</k>
-	<k>let</k> mth_frees = <a s=12>frees</a> (<a s=44>concl</a> <a href="#L353">matched_th</a>) <k>in</k>
-	<k>let</k> vars = <a s=117>subtract</a> <a href="#L364">mth_frees</a> (<a s=32>union</a> <a href="#L335">local_consts</a> <a href="#L363">tm_frees</a>) <k>in</k>
+	<k>let</k> tm_frees = <a s=13>frees</a> <a href="#L354">matched_tm</a> <k>in</k>
+	<k>let</k> mth_frees = <a s=13>frees</a> (<a s=45>concl</a> <a href="#L353">matched_th</a>) <k>in</k>
+	<k>let</k> vars = <a s=118>subtract</a> <a href="#L364">mth_frees</a> (<a s=33>union</a> <a href="#L335">local_consts</a> <a href="#L363">tm_frees</a>) <k>in</k>
 	  <k>if</k> <a href="#L365">vars</a> = [] <k>then</k>
 	    <c>(* Construct the tactic for rewriting *)</c>
-	    <k>let</k> r_tac = <k>fun</k> th -&gt; <a s=118>MAP_EVERY</a> (<k>fun</k> path -&gt; <a s=119>CONV_TAC</a> (<a s=101>path_rewrite</a> <a href="#L368">path</a> <a href="#L368">th</a>)) <a href="#L358">paths</a> <k>in</k>
+	    <k>let</k> r_tac = <k>fun</k> th -&gt; <a s=119>MAP_EVERY</a> (<k>fun</k> path -&gt; <a s=120>CONV_TAC</a> (<a s=102>path_rewrite</a> <a href="#L368">path</a> <a href="#L368">th</a>)) <a href="#L358">paths</a> <k>in</k>
 	      <k>if</k> <a href="#L344">cond_flag</a> <k>then</k>
-		<a s=66>MP_TAC</a> <a href="#L353">matched_th</a> <a s=40>THEN</a> <a s=120>ANTS_TAC</a> <a s=121>THENL</a> [<a s=36>ALL_TAC</a>; <a s=55>DISCH_THEN</a> <a href="#L368">r_tac</a>]
+		<a s=67>MP_TAC</a> <a href="#L353">matched_th</a> <a s=41>THEN</a> <a s=121>ANTS_TAC</a> <a s=122>THENL</a> [<a s=37>ALL_TAC</a>; <a s=56>DISCH_THEN</a> <a href="#L368">r_tac</a>]
 	      <k>else</k>
 		<a href="#L368">r_tac</a> <a href="#L353">matched_th</a>
 	  <k>else</k>
 	    <k>let</k> <k>rec</k> gen_vars vars th =
 	      <k>match</k> <a href="#L374">vars</a> <k>with</k>
-		| v :: vs -&gt; <a href="#L374">gen_vars</a> <a href="#L376">vs</a> (<a s=122>GEN</a> <a href="#L376">v</a> <a href="#L374">th</a>)
+		| v :: vs -&gt; <a href="#L374">gen_vars</a> <a href="#L376">vs</a> (<a s=123>GEN</a> <a href="#L376">v</a> <a href="#L374">th</a>)
 		| [] -&gt; <a href="#L374">th</a> <k>in</k>
 	    <k>let</k> th2 = <a href="#L374">gen_vars</a> <a href="#L365">vars</a> <a href="#L353">matched_th</a> <k>in</k>
-	      <a s=66>MP_TAC</a> <a href="#L378">th2</a> <a s=40>THEN</a> <a s=123>PURE_REWRITE_TAC</a>[<a s=124>LEFT_IMP_FORALL_THM</a>] <k>in</k>
+	      <a s=67>MP_TAC</a> <a href="#L378">th2</a> <a s=41>THEN</a> <a s=124>PURE_REWRITE_TAC</a>[<a s=125>LEFT_IMP_FORALL_THM</a>] <k>in</k>
 
   <c>(* Try to rewrite with all given theorems *)</c>
-  <k>let</k> th_list = <a s=83>break_conjuncts</a> <a href="#L368">th</a> <k>in</k>
+  <k>let</k> th_list = <a s=84>break_conjuncts</a> <a href="#L368">th</a> <k>in</k>
   <k>let</k> <k>rec</k> my_first th_list = 
-    <k>if</k> <a s=9>length</a> <a href="#L383">th_list</a> = 1 <k>then</k>
-      <a href="#L342">rewrite</a> (<a s=112>hd</a> <a href="#L383">th_list</a>) <a href="#L332">g</a>
+    <k>if</k> <a s=10>length</a> <a href="#L383">th_list</a> = 1 <k>then</k>
+      <a href="#L342">rewrite</a> (<a s=113>hd</a> <a href="#L383">th_list</a>) <a href="#L332">g</a>
     <k>else</k>
-      <k>try</k> <a href="#L342">rewrite</a> (<a s=112>hd</a> <a href="#L383">th_list</a>) <a href="#L332">g</a>
-      <k>with</k> Failure _ -&gt; <a href="#L383">my_first</a> (<a s=125>tl</a> <a href="#L383">th_list</a>) <k>in</k>
+      <k>try</k> <a href="#L342">rewrite</a> (<a s=113>hd</a> <a href="#L383">th_list</a>) <a href="#L332">g</a>
+      <k>with</k> Failure _ -&gt; <a href="#L383">my_first</a> (<a s=126>tl</a> <a href="#L383">th_list</a>) <k>in</k>
     <a href="#L383">my_first</a> <a href="#L382">th_list</a>;;
 
 
@@ -519,9 +519,9 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 
 
 <c>(* Rewrite tactic for usual and conditional theorems *)</c>
-<k>let</k> <d s=126>rewrite</d> occ pat th g =
+<k>let</k> <d s=127>rewrite</d> occ pat th g =
   <k>let</k> <k>rec</k> match_theorem ffun th tm str =
-    <k>try</k> (<a s=127>PART_MATCH</a> <a href="#L416">ffun</a> <a href="#L416">th</a> <a href="#L416">tm</a>, <k>true</k>, <a href="#L416">str</a>)
+    <k>try</k> (<a s=128>PART_MATCH</a> <a href="#L416">ffun</a> <a href="#L416">th</a> <a href="#L416">tm</a>, <k>true</k>, <a href="#L416">str</a>)
     <k>with</k> Failure _ -&gt;
       <k>match</k> <a href="#L416">tm</a> <k>with</k>
 	| Comb(l_tm, r_tm) -&gt;
@@ -534,155 +534,155 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 	| _ -&gt; (<a href="#L416">th</a>, <k>false</k>, <a href="#L416">str</a>) <k>in</k>
   <c>(* Initialize auxiliary variables *)</c>
   <k>let</k> goal_tm = snd <a href="#L415">g</a> <k>in</k>
-  <k>let</k> th0 = <a s=84>PURE_REWRITE_RULE</a>[<a s=87>IMP_IMP</a>] <a href="#L415">th</a> <k>in</k>
-  <k>let</k> concl_th = <a s=44>concl</a> (<a s=88>SPEC_ALL</a> <a href="#L430">th0</a>) <k>in</k>
-  <k>let</k> cond_flag = <a s=62>is_imp</a> <a href="#L431">concl_th</a> <k>in</k>
-  <k>let</k> eq_tm = <k>if</k> <a href="#L432">cond_flag</a> <k>then</k> <a s=54>rand</a> <a href="#L431">concl_th</a> <k>else</k> <a href="#L431">concl_th</a> <k>in</k>
-  <k>let</k> match_fun = (<k>if</k> <a s=93>is_eq</a> <a href="#L433">eq_tm</a> <k>then</k> <a s=90>lhand</a> <k>else</k> <a s=115>I</a>) <a s=22>o</a> (<k>if</k> <a href="#L432">cond_flag</a> <k>then</k> <a s=54>rand</a> <k>else</k> <a s=115>I</a>) <k>in</k>
+  <k>let</k> th0 = <a s=85>PURE_REWRITE_RULE</a>[<a s=88>IMP_IMP</a>] <a href="#L415">th</a> <k>in</k>
+  <k>let</k> concl_th = <a s=45>concl</a> (<a s=89>SPEC_ALL</a> <a href="#L430">th0</a>) <k>in</k>
+  <k>let</k> cond_flag = <a s=63>is_imp</a> <a href="#L431">concl_th</a> <k>in</k>
+  <k>let</k> eq_tm = <k>if</k> <a href="#L432">cond_flag</a> <k>then</k> <a s=55>rand</a> <a href="#L431">concl_th</a> <k>else</k> <a href="#L431">concl_th</a> <k>in</k>
+  <k>let</k> match_fun = (<k>if</k> <a s=94>is_eq</a> <a href="#L433">eq_tm</a> <k>then</k> <a s=91>lhand</a> <k>else</k> <a s=116>I</a>) <a s=23>o</a> (<k>if</k> <a href="#L432">cond_flag</a> <k>then</k> <a s=55>rand</a> <k>else</k> <a s=116>I</a>) <k>in</k>
 
   <c>(* Apply the pattern *)</c>
   <k>let</k> goal_subterm_path = 
-    <k>if</k> <a href="#L415">pat</a> = [] <k>then</k> <g>""</g> <k>else</k> <a s=81>match_subterm_in_context</a> (<a s=112>hd</a> <a href="#L415">pat</a>) <a href="#L429">goal_tm</a> <a href="#L415">g</a> <k>in</k>
-  <k>let</k> goal_subterm = <a s=113>follow_path</a> <a href="#L437">goal_subterm_path</a> <a href="#L429">goal_tm</a> <k>in</k>
+    <k>if</k> <a href="#L415">pat</a> = [] <k>then</k> <g>""</g> <k>else</k> <a s=82>match_subterm_in_context</a> (<a s=113>hd</a> <a href="#L415">pat</a>) <a href="#L429">goal_tm</a> <a href="#L415">g</a> <k>in</k>
+  <k>let</k> goal_subterm = <a s=114>follow_path</a> <a href="#L437">goal_subterm_path</a> <a href="#L429">goal_tm</a> <k>in</k>
 
   <c>(* Match the theorem *)</c>
   <k>let</k> matched_th, flag, path = <a href="#L416">match_theorem</a> <a href="#L434">match_fun</a> <a href="#L430">th0</a> <a href="#L439">goal_subterm</a> <a href="#L437">goal_subterm_path</a> <k>in</k>
   <k>if</k> not flag <k>then</k>
     failwith <g>"lhs does not match any term in the goal"</g>
   <k>else</k>
-    <k>let</k> matched_tm = (<a href="#L434">match_fun</a> <a s=22>o</a> <a s=44>concl</a>) <a href="#L442">matched_th</a> <k>in</k>
+    <k>let</k> matched_tm = (<a href="#L434">match_fun</a> <a s=23>o</a> <a s=45>concl</a>) <a href="#L442">matched_th</a> <k>in</k>
     <c>(* Find all matched subterms *)</c>
-    <k>let</k> paths = <a s=74>find_all_paths</a> (<k>fun</k> x -&gt; <a href="#L448">x</a> = <a href="#L446">matched_tm</a>) <a href="#L429">goal_tm</a> <k>in</k>
+    <k>let</k> paths = <a s=75>find_all_paths</a> (<k>fun</k> x -&gt; <a href="#L448">x</a> = <a href="#L446">matched_tm</a>) <a href="#L429">goal_tm</a> <k>in</k>
     <k>let</k> paths = <k>if</k> <a href="#L415">occ</a> = [] <k>then</k> <a href="#L448">paths</a> <k>else</k>
-      <a s=10>map</a> (<k>fun</k> i -&gt; List.nth <a href="#L448">paths</a> (<a href="#L450">i</a> - 1)) <a href="#L415">occ</a> <k>in</k>
+      <a s=11>map</a> (<k>fun</k> i -&gt; List.nth <a href="#L448">paths</a> (<a href="#L450">i</a> - 1)) <a href="#L415">occ</a> <k>in</k>
     <c>(* Find all free variables in the matched theorem which do not correspond to free variables in
        the matched subterm *)</c>
-    <k>let</k> tm_frees = <a s=12>frees</a> <a href="#L446">matched_tm</a> <k>in</k>
-    <k>let</k> th_frees = <a s=12>frees</a> (<a s=44>concl</a> <a href="#L430">th0</a>) <k>in</k>
-    <k>let</k> mth_frees = <a s=12>frees</a> (<a s=44>concl</a> <a href="#L442">matched_th</a>) <k>in</k>
-    <k>let</k> vars = <a s=117>subtract</a> <a href="#L455">mth_frees</a> (<a s=32>union</a> <a href="#L454">th_frees</a> <a href="#L453">tm_frees</a>) <k>in</k>
+    <k>let</k> tm_frees = <a s=13>frees</a> <a href="#L446">matched_tm</a> <k>in</k>
+    <k>let</k> th_frees = <a s=13>frees</a> (<a s=45>concl</a> <a href="#L430">th0</a>) <k>in</k>
+    <k>let</k> mth_frees = <a s=13>frees</a> (<a s=45>concl</a> <a href="#L442">matched_th</a>) <k>in</k>
+    <k>let</k> vars = <a s=118>subtract</a> <a href="#L455">mth_frees</a> (<a s=33>union</a> <a href="#L454">th_frees</a> <a href="#L453">tm_frees</a>) <k>in</k>
       <k>if</k> <a href="#L456">vars</a> = [] <k>then</k>
-	<k>let</k> r_tac = <k>fun</k> th -&gt; <a s=118>MAP_EVERY</a> (<k>fun</k> path -&gt; <a s=128>GEN_REWRITE_TAC</a> (<a s=129>PATH_CONV</a> <a href="#L458">path</a>) [<a href="#L458">th</a>]) <a href="#L449">paths</a> <k>in</k>
+	<k>let</k> r_tac = <k>fun</k> th -&gt; <a s=119>MAP_EVERY</a> (<k>fun</k> path -&gt; <a s=129>GEN_REWRITE_TAC</a> (<a s=130>PATH_CONV</a> <a href="#L458">path</a>) [<a href="#L458">th</a>]) <a href="#L449">paths</a> <k>in</k>
 	  <k>if</k> <a href="#L432">cond_flag</a> <k>then</k>
-	    (<a s=66>MP_TAC</a> <a href="#L442">matched_th</a> <a s=40>THEN</a> <a s=120>ANTS_TAC</a> <a s=121>THENL</a> [<a s=36>ALL_TAC</a>; <a s=55>DISCH_THEN</a> <a href="#L458">r_tac</a>]) <a href="#L415">g</a>
+	    (<a s=67>MP_TAC</a> <a href="#L442">matched_th</a> <a s=41>THEN</a> <a s=121>ANTS_TAC</a> <a s=122>THENL</a> [<a s=37>ALL_TAC</a>; <a s=56>DISCH_THEN</a> <a href="#L458">r_tac</a>]) <a href="#L415">g</a>
 	  <k>else</k>
 	    (<a href="#L458">r_tac</a> <a href="#L442">matched_th</a>) <a href="#L415">g</a>
       <k>else</k>
 	<k>let</k> <k>rec</k> gen_vars vars th =
 	  <k>match</k> <a href="#L464">vars</a> <k>with</k>
-	    | v :: vs -&gt; <a href="#L464">gen_vars</a> <a href="#L466">vs</a> (<a s=122>GEN</a> <a href="#L466">v</a> <a href="#L464">th</a>)
+	    | v :: vs -&gt; <a href="#L464">gen_vars</a> <a href="#L466">vs</a> (<a s=123>GEN</a> <a href="#L466">v</a> <a href="#L464">th</a>)
 	    | [] -&gt; <a href="#L464">th</a> <k>in</k>
 	<k>let</k> th2 = <a href="#L464">gen_vars</a> <a href="#L456">vars</a> <a href="#L442">matched_th</a> <k>in</k>
-	  (<a s=66>MP_TAC</a> <a href="#L468">th2</a> <a s=40>THEN</a> <a s=130>REWRITE_TAC</a>[<a s=124>LEFT_IMP_FORALL_THM</a>]) <a href="#L415">g</a>;;
+	  (<a s=67>MP_TAC</a> <a href="#L468">th2</a> <a s=41>THEN</a> <a s=131>REWRITE_TAC</a>[<a s=125>LEFT_IMP_FORALL_THM</a>]) <a href="#L415">g</a>;;
 
 
 
 
 <c>(* Analogue of the "done" tactic in SSReflect *)</c>
-<k>let</k> <d s=131>done_tac</d> = <a s=132>ASM_REWRITE_TAC</a>[] <a s=40>THEN</a> <a s=133>FAIL_TAC</a> <g>"done: not all subgoals are proved"</g>;;
+<k>let</k> <d s=132>done_tac</d> = <a s=133>ASM_REWRITE_TAC</a>[] <a s=41>THEN</a> <a s=134>FAIL_TAC</a> <g>"done: not all subgoals are proved"</g>;;
 
 <c>(* Simplification: /= *)</c>
-<k>let</k> <d s=134>simp_tac</d> = <a s=135>SIMP_TAC</a>[];;
+<k>let</k> <d s=135>simp_tac</d> = <a s=136>SIMP_TAC</a>[];;
 
 
 <c>(* Linear arithmetic simplification *)</c>
-<k>let</k> <d s=136>arith_tac</d> = <a s=137>FIRST</a> [<a s=138>ARITH_TAC</a>; <m c=3>REAL_ARITH_TAC</m>; <m c=4>INT_ARITH_TAC</m>];;
+<k>let</k> <d s=137>arith_tac</d> = <a s=138>FIRST</a> [<a s=139>ARITH_TAC</a>; <m c=3>REAL_ARITH_TAC</m>; <m c=4>INT_ARITH_TAC</m>];;
 
 
 <c>(* split *)</c>
-<k>let</k> <d s=143>split_tac</d> = <a s=137>FIRST</a> [<a s=144>CONJ_TAC</a>; <a s=145>EQ_TAC</a>];;
+<k>let</k> <d s=144>split_tac</d> = <a s=138>FIRST</a> [<a s=145>CONJ_TAC</a>; <a s=146>EQ_TAC</a>];;
 
 
 
 <c>(* Creates an abbreviation for the given term with the given name *)</c>
-<k>let</k> <d s=146>set_tac</d> name tm (g : goal) =
+<k>let</k> <d s=147>set_tac</d> name tm (g : goal) =
   <k>let</k> goal_tm = snd <a href="#L491">g</a> <k>in</k>
   <k>let</k> tm0 = 
     <k>try</k> 
-      <a s=113>follow_path</a> (<a s=81>match_subterm_in_context</a> <a href="#L491">tm</a> <a href="#L492">goal_tm</a> <a href="#L491">g</a>) <a href="#L492">goal_tm</a>
+      <a s=114>follow_path</a> (<a s=82>match_subterm_in_context</a> <a href="#L491">tm</a> <a href="#L492">goal_tm</a> <a href="#L491">g</a>) <a href="#L492">goal_tm</a>
     <k>with</k> Failure _ -&gt; <a href="#L491">tm</a> <k>in</k>
-  <k>let</k> tm1 = <a s=80>inst_all_free_vars</a> <a href="#L493">tm0</a> <a href="#L491">g</a> <k>in</k>
-  <k>let</k> abbrev_tm = <a s=64>mk_eq</a> (<a s=14>mk_var</a> (<a href="#L491">name</a>, <a s=7>type_of</a> <a href="#L497">tm1</a>), <a href="#L497">tm1</a>) <k>in</k>
-    (<m c=1>ABBREV_TAC</m> <a href="#L498">abbrev_tm</a> <a s=40>THEN</a> <a s=147>POP_ASSUM</a> (<a s=56>LABEL_TAC</a> (<a href="#L491">name</a> ^ <g>"_def"</g>))) <a href="#L491">g</a>;;
+  <k>let</k> tm1 = <a s=81>inst_all_free_vars</a> <a href="#L493">tm0</a> <a href="#L491">g</a> <k>in</k>
+  <k>let</k> abbrev_tm = <a s=65>mk_eq</a> (<a s=15>mk_var</a> (<a href="#L491">name</a>, <a s=8>type_of</a> <a href="#L497">tm1</a>), <a href="#L497">tm1</a>) <k>in</k>
+    (<m c=1>ABBREV_TAC</m> <a href="#L498">abbrev_tm</a> <a s=41>THEN</a> <a s=148>POP_ASSUM</a> (<a s=57>LABEL_TAC</a> (<a href="#L491">name</a> ^ <g>"_def"</g>))) <a href="#L491">g</a>;;
 
 <c>(* Generates a fresh name for the given term *)</c>
 <c>(* taking into account names of the provided variables *)</c>
-<k>let</k> <d s=148>generate_fresh_name</d> names tm =
+<k>let</k> <d s=149>generate_fresh_name</d> names tm =
   <k>let</k> <k>rec</k> find_name prefix n =  
     <k>let</k> name = <a href="#L504">prefix</a> ^ (<k>if</k> <a href="#L504">n</a> = 0 <k>then</k> <g>""</g> <k>else</k> string_of_int <a href="#L504">n</a>) <k>in</k>
-    <k>if</k> <a s=149>can</a> (<a s=150>find</a> (<k>fun</k> str -&gt; <a href="#L506">str</a> = <a href="#L505">name</a>)) <a href="#L503">names</a> <k>then</k>
+    <k>if</k> <a s=150>can</a> (<a s=151>find</a> (<k>fun</k> str -&gt; <a href="#L506">str</a> = <a href="#L505">name</a>)) <a href="#L503">names</a> <k>then</k>
       <a href="#L504">find_name</a> <a href="#L504">prefix</a> (<a href="#L504">n</a> + 1)
     <k>else</k>
       <a href="#L505">name</a> <k>in</k>
-  <k>let</k> prefix = <k>if</k> <a s=151>is_var</a> <a href="#L503">tm</a> <k>then</k> (fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L503">tm</a> <k>else</k> <g>"x"</g> <k>in</k>
+  <k>let</k> prefix = <k>if</k> <a s=152>is_var</a> <a href="#L503">tm</a> <k>then</k> (fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L503">tm</a> <k>else</k> <g>"x"</g> <k>in</k>
     <a href="#L504">find_name</a> <a href="#L510">prefix</a> 0;;
 
 
 <c>(* Returns a variable which name does not conflict with names of given vars *)</c>
-<k>let</k> <d s=152>get_fresh_var</d> var vars =
-  <k>let</k> names = <a s=10>map</a> (fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L515">vars</a> <k>in</k>
-    <a s=14>mk_var</a> (<a s=148>generate_fresh_name</a> <a href="#L516">names</a> <a href="#L515">var</a>, <a s=7>type_of</a> <a href="#L515">var</a>);;
+<k>let</k> <d s=153>get_fresh_var</d> var vars =
+  <k>let</k> names = <a s=11>map</a> (fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L515">vars</a> <k>in</k>
+    <a s=15>mk_var</a> (<a s=149>generate_fresh_name</a> <a href="#L516">names</a> <a href="#L515">var</a>, <a s=8>type_of</a> <a href="#L515">var</a>);;
 
 
 <c>(* Matches all wild cards in the term and *)</c>
 <c>(* instantinates all type variables in the given context *)</c>
-<k>let</k> <d s=153>prepare_term</d> tm (g : goal) =
+<k>let</k> <d s=154>prepare_term</d> tm (g : goal) =
   <k>let</k> goal_tm = snd <a href="#L522">g</a> <k>in</k>
   <k>let</k> tm0 =
-    <k>try</k> <a s=113>follow_path</a> (<a s=81>match_subterm_in_context</a> <a href="#L522">tm</a> <a href="#L523">goal_tm</a> <a href="#L522">g</a>) <a href="#L523">goal_tm</a>
+    <k>try</k> <a s=114>follow_path</a> (<a s=82>match_subterm_in_context</a> <a href="#L522">tm</a> <a href="#L523">goal_tm</a> <a href="#L522">g</a>) <a href="#L523">goal_tm</a>
     <k>with</k> Failure _ -&gt; <a href="#L522">tm</a> <k>in</k>
-    <a s=80>inst_all_free_vars</a> <a href="#L524">tm0</a> <a href="#L522">g</a>;;
+    <a s=81>inst_all_free_vars</a> <a href="#L524">tm0</a> <a href="#L522">g</a>;;
 
 <c>(* Discharges a term by generalizing all occurences of this term first *)</c>
-<k>let</k> <d s=154>disch_tm_tac</d> occs tm (g : goal) =
-  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L530">tm</a> <a href="#L530">g</a> <k>in</k>
-  <k>let</k> name = <a s=148>generate_fresh_name</a> ((fst <a s=22>o</a> <a s=76>unzip</a>) (<a s=43>get_context_vars</a> <a href="#L530">g</a>)) <a href="#L530">tm</a> <k>in</k>
-  <k>let</k> new_tm = <a s=14>mk_var</a> (<a href="#L532">name</a>, <a s=7>type_of</a> <a href="#L531">tm0</a>) <k>in</k>
+<k>let</k> <d s=155>disch_tm_tac</d> occs tm (g : goal) =
+  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L530">tm</a> <a href="#L530">g</a> <k>in</k>
+  <k>let</k> name = <a s=149>generate_fresh_name</a> ((fst <a s=23>o</a> <a s=77>unzip</a>) (<a s=44>get_context_vars</a> <a href="#L530">g</a>)) <a href="#L530">tm</a> <k>in</k>
+  <k>let</k> new_tm = <a s=15>mk_var</a> (<a href="#L532">name</a>, <a s=8>type_of</a> <a href="#L531">tm0</a>) <k>in</k>
   <k>let</k> new_tm1 = 
-    <k>if</k> <a href="#L530">occs</a> = [] &amp;&amp; <a s=151>is_var</a> <a href="#L530">tm</a> <k>then</k> 
-      <a s=14>mk_var</a> ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L530">tm</a>, <a s=7>type_of</a> <a href="#L531">tm0</a>)
+    <k>if</k> <a href="#L530">occs</a> = [] &amp;&amp; <a s=152>is_var</a> <a href="#L530">tm</a> <k>then</k> 
+      <a s=15>mk_var</a> ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L530">tm</a>, <a s=8>type_of</a> <a href="#L531">tm0</a>)
     <k>else</k> <a href="#L533">new_tm</a> <k>in</k> 
-  <k>let</k> abbrev_tm = <a s=64>mk_eq</a> (<a href="#L533">new_tm</a>, <a href="#L531">tm0</a>) <k>in</k>
-    (<m c=1>ABBREV_TAC</m> <a href="#L538">abbrev_tm</a> <a s=40>THEN</a> 
-       <a s=69>EXPAND_TAC</a> <a href="#L532">name</a> <a s=40>THEN</a>
-       <a s=147>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=48>TRY</a> (<a s=111>new_rewrite</a> <a href="#L530">occs</a> [] <a href="#L541">th</a>)) <a s=40>THEN</a>
-       <a s=155>SPEC_TAC</a> (<a href="#L533">new_tm</a>, <a href="#L534">new_tm1</a>)) <a href="#L530">g</a>;;
+  <k>let</k> abbrev_tm = <a s=65>mk_eq</a> (<a href="#L533">new_tm</a>, <a href="#L531">tm0</a>) <k>in</k>
+    (<m c=1>ABBREV_TAC</m> <a href="#L538">abbrev_tm</a> <a s=41>THEN</a> 
+       <a s=70>EXPAND_TAC</a> <a href="#L532">name</a> <a s=41>THEN</a>
+       <a s=148>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=49>TRY</a> (<a s=112>new_rewrite</a> <a href="#L530">occs</a> [] <a href="#L541">th</a>)) <a s=41>THEN</a>
+       <a s=156>SPEC_TAC</a> (<a href="#L533">new_tm</a>, <a href="#L534">new_tm1</a>)) <a href="#L530">g</a>;;
 
 
 <c>(* Discharges a theorem or a term *)</c>
-<k>let</k> <d s=156>disch_tac</d> occs arg =
+<k>let</k> <d s=157>disch_tac</d> occs arg =
   <k>match</k> <a href="#L546">arg</a> <k>with</k>
-    | Arg_theorem th -&gt; <a s=66>MP_TAC</a> <a href="#L548">th</a>
-    | Arg_term tm -&gt; <a s=154>disch_tm_tac</a> <a href="#L546">occs</a> <a href="#L549">tm</a>
+    | Arg_theorem th -&gt; <a s=67>MP_TAC</a> <a href="#L548">th</a>
+    | Arg_term tm -&gt; <a s=155>disch_tm_tac</a> <a href="#L546">occs</a> <a href="#L549">tm</a>
     | _ -&gt; failwith <g>"disch_tac: a type cannot be discharged"</g>;;
 
 
 
 <c>(* process_thm *)</c>
-<k>let</k> <d s=157>process_thm</d> =
-  <k>let</k> conj_imp = <m c=2>TAUT</m> <t>`(A <a s=158>/\</a> B <a s=159>==&gt;</a> C) <a s=159>==&gt;</a> (A <a s=159>==&gt;</a> B <a s=159>==&gt;</a> C)`</t> <k>in</k>
-  <k>let</k> dummy_tm = <t>`<a s=98>F</a>`</t> <k>in</k>
+<k>let</k> <d s=158>process_thm</d> =
+  <k>let</k> conj_imp = <m c=2>TAUT</m> <t>`(A <a s=159>/\</a> B <a s=160>==&gt;</a> C) <a s=160>==&gt;</a> (A <a s=160>==&gt;</a> B <a s=160>==&gt;</a> C)`</t> <k>in</k>
+  <k>let</k> dummy_tm = <t>`<a s=99>F</a>`</t> <k>in</k>
     <k>fun</k> local_consts -&gt;
       <k>let</k> <k>rec</k> process th =
-	<k>let</k> ctm = <a s=44>concl</a> <a href="#L559">th</a> <k>in</k>
+	<k>let</k> ctm = <a s=45>concl</a> <a href="#L559">th</a> <k>in</k>
 	  <c>(* forall *)</c>
-	  <k>if</k> <a s=58>is_forall</a> <a href="#L560">ctm</a> <k>then</k>
-	    <k>let</k> (var_tm, _) = <a s=59>dest_forall</a> <a href="#L560">ctm</a> <k>in</k>
-	    <k>let</k> var = <a s=152>get_fresh_var</a> <a href="#L563">var_tm</a> (<a s=160>thm_frees</a> <a href="#L559">th</a> @ <a href="#L558">local_consts</a>) <k>in</k>
-	    <k>let</k> th1 = <a s=161>SPEC</a> <a href="#L564">var</a> <a href="#L559">th</a> <k>in</k>
+	  <k>if</k> <a s=59>is_forall</a> <a href="#L560">ctm</a> <k>then</k>
+	    <k>let</k> (var_tm, _) = <a s=60>dest_forall</a> <a href="#L560">ctm</a> <k>in</k>
+	    <k>let</k> var = <a s=153>get_fresh_var</a> <a href="#L563">var_tm</a> (<a s=161>thm_frees</a> <a href="#L559">th</a> @ <a href="#L558">local_consts</a>) <k>in</k>
+	    <k>let</k> th1 = <a s=162>SPEC</a> <a href="#L564">var</a> <a href="#L559">th</a> <k>in</k>
 	    <k>let</k> list, th0 = <a href="#L559">process</a> <a href="#L565">th1</a> <k>in</k>
 	      (<g>"spec"</g>, <a href="#L564">var</a>) :: <a href="#L566">list</a>, th0
 		<c>(* P ==&gt; Q *)</c>
-	  <k>else</k> <k>if</k> <a s=62>is_imp</a> <a href="#L560">ctm</a> <k>then</k>
-	    <k>let</k> ant_tm, _ = <a s=52>dest_imp</a> <a href="#L560">ctm</a> <k>in</k>
+	  <k>else</k> <k>if</k> <a s=63>is_imp</a> <a href="#L560">ctm</a> <k>then</k>
+	    <k>let</k> ant_tm, _ = <a s=53>dest_imp</a> <a href="#L560">ctm</a> <k>in</k>
 	      <c>(* P /\ R ==&gt; Q *)</c>
-	      <k>if</k> <a s=162>is_conj</a> <a href="#L570">ant_tm</a> <k>then</k>
-		<k>let</k> th1 = <a s=163>MATCH_MP</a> <a href="#L556">conj_imp</a> <a href="#L559">th</a> <k>in</k>
+	      <k>if</k> <a s=163>is_conj</a> <a href="#L570">ant_tm</a> <k>then</k>
+		<k>let</k> th1 = <a s=164>MATCH_MP</a> <a href="#L556">conj_imp</a> <a href="#L559">th</a> <k>in</k>
 		<k>let</k> list, th0 = <a href="#L559">process</a> <a href="#L573">th1</a> <k>in</k>
 		  (<g>"conj"</g>, <a href="#L557">dummy_tm</a>) :: <a href="#L574">list</a>, th0
 		    <c>(* P ==&gt; Q *)</c>
 	      <k>else</k>
-		<k>let</k> th1 = <a s=91>UNDISCH</a> <a href="#L559">th</a> <k>in</k>
+		<k>let</k> th1 = <a s=92>UNDISCH</a> <a href="#L559">th</a> <k>in</k>
 		<k>let</k> list, th0 = <a href="#L559">process</a> <a href="#L578">th1</a> <k>in</k>
 		  (<g>"undisch"</g>, <a href="#L570">ant_tm</a>) :: <a href="#L579">list</a>, th0
 	  <k>else</k>
@@ -692,140 +692,140 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 
 
 <c>(* reconstruct_thm *)</c>
-<k>let</k> <d s=164>reconstruct_thm</d> =
-  <k>let</k> imp_conj = <m c=2>TAUT</m> <t>`(A <a s=159>==&gt;</a> B <a s=159>==&gt;</a> C) <a s=159>==&gt;</a> (A <a s=158>/\</a> B <a s=159>==&gt;</a> C)`</t> <k>in</k>
-  <k>let</k> triv_ths = <m c=2>TAUT</m> <t>`((<a s=165>T</a> <a s=159>==&gt;</a> A) &lt;=&gt; A) <a s=158>/\</a> ((<a s=165>T</a> <a s=158>/\</a> A) = A) <a s=158>/\</a> ((A <a s=158>/\</a> <a s=165>T</a>) = A)`</t> <k>in</k>
+<k>let</k> <d s=165>reconstruct_thm</d> =
+  <k>let</k> imp_conj = <m c=2>TAUT</m> <t>`(A <a s=160>==&gt;</a> B <a s=160>==&gt;</a> C) <a s=160>==&gt;</a> (A <a s=159>/\</a> B <a s=160>==&gt;</a> C)`</t> <k>in</k>
+  <k>let</k> triv_ths = <m c=2>TAUT</m> <t>`((<a s=166>T</a> <a s=160>==&gt;</a> A) &lt;=&gt; A) <a s=159>/\</a> ((<a s=166>T</a> <a s=159>/\</a> A) = A) <a s=159>/\</a> ((A <a s=159>/\</a> <a s=166>T</a>) = A)`</t> <k>in</k>
   <k>let</k> <k>rec</k> reconstruct list th =
     <k>match</k> <a href="#L591">list</a> <k>with</k>
       | [] -&gt; <a href="#L591">th</a>
       | cmd :: t -&gt;
 	  <k>let</k> th1 =
 	    <k>match</k> <a href="#L594">cmd</a> <k>with</k>
-	      | (<g>"spec"</g>, (_ <k>as</k> tm)) -&gt; <a s=122>GEN</a> <a href="#L597">tm</a> <a href="#L591">th</a>
-	      | (<g>"conj"</g>, _) -&gt; <a s=163>MATCH_MP</a> <a href="#L589">imp_conj</a> <a href="#L591">th</a>
-	      | (<g>"undisch"</g>, (_ <k>as</k> tm)) -&gt; <a s=92>DISCH</a> <a href="#L599">tm</a> <a href="#L591">th</a>
+	      | (<g>"spec"</g>, (_ <k>as</k> tm)) -&gt; <a s=123>GEN</a> <a href="#L597">tm</a> <a href="#L591">th</a>
+	      | (<g>"conj"</g>, _) -&gt; <a s=164>MATCH_MP</a> <a href="#L589">imp_conj</a> <a href="#L591">th</a>
+	      | (<g>"undisch"</g>, (_ <k>as</k> tm)) -&gt; <a s=93>DISCH</a> <a href="#L599">tm</a> <a href="#L591">th</a>
 	      | _ -&gt; failwith (<g>"Unknown command: "</g> ^ fst cmd) <k>in</k>
-	    <a href="#L591">reconstruct</a> <a s=166>t</a> <a href="#L595">th1</a> <k>in</k>
+	    <a href="#L591">reconstruct</a> <a s=167>t</a> <a href="#L595">th1</a> <k>in</k>
 
     <k>fun</k> (cmd_list, th) -&gt;
-      <k>let</k> th1 = <a href="#L591">reconstruct</a> (<a s=167>rev</a> <a href="#L603">cmd_list</a>) <a href="#L603">th</a> <k>in</k>
-	<a s=84>PURE_REWRITE_RULE</a>[<a href="#L590">triv_ths</a>] <a href="#L604">th1</a>;;
+      <k>let</k> th1 = <a href="#L591">reconstruct</a> (<a s=168>rev</a> <a href="#L603">cmd_list</a>) <a href="#L603">th</a> <k>in</k>
+	<a s=85>PURE_REWRITE_RULE</a>[<a href="#L590">triv_ths</a>] <a href="#L604">th1</a>;;
 
 
 <c>(* spec_var_th *)</c>
-<k>let</k> <d s=168>spec_var_th</d> th n tm =
-  <k>let</k> cmd, th0 = <a s=157>process_thm</a> (<a s=12>frees</a> <a href="#L609">tm</a>) <a href="#L609">th</a> <k>in</k>
-  <k>let</k> ty = <a s=7>type_of</a> <a href="#L609">tm</a> <k>in</k>
+<k>let</k> <d s=169>spec_var_th</d> th n tm =
+  <k>let</k> cmd, th0 = <a s=158>process_thm</a> (<a s=13>frees</a> <a href="#L609">tm</a>) <a href="#L609">th</a> <k>in</k>
+  <k>let</k> ty = <a s=8>type_of</a> <a href="#L609">tm</a> <k>in</k>
   <k>let</k> <k>rec</k> spec n list head =
     <k>match</k> <a href="#L612">list</a> <k>with</k>
       | (<g>"spec"</g>, (_ <k>as</k> var_tm)) :: t -&gt;
 	  (<k>try</k>
-	     <k>let</k> ty_ii = <a s=78>type_match</a> (<a s=7>type_of</a> <a href="#L614">var_tm</a>) <a href="#L611">ty</a> [] <k>in</k>
+	     <k>let</k> ty_ii = <a s=79>type_match</a> (<a s=8>type_of</a> <a href="#L614">var_tm</a>) <a href="#L611">ty</a> [] <k>in</k>
 	       <k>if</k> <a href="#L612">n</a> &lt;= 1 <k>then</k>
-		 <k>let</k> th1 = <a s=164>reconstruct_thm</a> (<a href="#L612">list</a>, th0) <k>in</k>
-		 <k>let</k> th2 = <a s=169>ISPEC</a> <a href="#L609">tm</a> <a href="#L618">th1</a> <k>in</k>
-		 <k>let</k> tail, th0 = <a s=157>process_thm</a> [] <a href="#L619">th2</a> <k>in</k>
-		 <k>let</k> head1 = <a s=10>map</a> (<k>fun</k> s, tm -&gt; <a href="#L621">s</a>, <a s=79>inst</a> <a href="#L616">ty_ii</a> <a href="#L621">tm</a>) <a href="#L612">head</a> <k>in</k>
+		 <k>let</k> th1 = <a s=165>reconstruct_thm</a> (<a href="#L612">list</a>, th0) <k>in</k>
+		 <k>let</k> th2 = <a s=170>ISPEC</a> <a href="#L609">tm</a> <a href="#L618">th1</a> <k>in</k>
+		 <k>let</k> tail, th0 = <a s=158>process_thm</a> [] <a href="#L619">th2</a> <k>in</k>
+		 <k>let</k> head1 = <a s=11>map</a> (<k>fun</k> s, tm -&gt; <a href="#L621">s</a>, <a s=80>inst</a> <a href="#L616">ty_ii</a> <a href="#L621">tm</a>) <a href="#L612">head</a> <k>in</k>
 		   <a href="#L621">head1</a> @ <a href="#L620">tail</a>, th0
 	       <k>else</k>
-		 <a href="#L612">spec</a> (<a href="#L612">n</a> - 1) <a href="#L614">t</a> (<a href="#L612">head</a> @ [<a s=112>hd</a> <a href="#L612">list</a>])
+		 <a href="#L612">spec</a> (<a href="#L612">n</a> - 1) <a href="#L614">t</a> (<a href="#L612">head</a> @ [<a s=113>hd</a> <a href="#L612">list</a>])
 	   <k>with</k> Failure _ -&gt;
-	     <a href="#L612">spec</a> <a href="#L612">n</a> <a href="#L614">t</a> (<a href="#L612">head</a> @ [<a s=112>hd</a> <a href="#L612">list</a>]))
+	     <a href="#L612">spec</a> <a href="#L612">n</a> <a href="#L614">t</a> (<a href="#L612">head</a> @ [<a s=113>hd</a> <a href="#L612">list</a>]))
       | h :: t -&gt; <a href="#L612">spec</a> <a href="#L612">n</a> <a href="#L627">t</a> (<a href="#L612">head</a> @ [<a href="#L627">h</a>])
       | [] -&gt; failwith (<g>"spec_var_th"</g>) <k>in</k>
-    <a s=164>reconstruct_thm</a> (<a href="#L612">spec</a> <a href="#L609">n</a> <a href="#L610">cmd</a> []);;
+    <a s=165>reconstruct_thm</a> (<a href="#L612">spec</a> <a href="#L609">n</a> <a href="#L610">cmd</a> []);;
 
 
 <c>(* match_mp_th *)</c>
-<k>let</k> <d s=170>match_mp_th</d> ith n th =
-  <k>let</k> lconsts = <a s=160>thm_frees</a> <a href="#L633">ith</a> <k>in</k>
-  <k>let</k> cmd, th0 = <a s=157>process_thm</a> (<a s=160>thm_frees</a> <a href="#L633">th</a>) <a href="#L633">ith</a> <k>in</k>
-  <k>let</k> tm = <a s=44>concl</a> <a href="#L633">th</a> <k>in</k>
+<k>let</k> <d s=171>match_mp_th</d> ith n th =
+  <k>let</k> lconsts = <a s=161>thm_frees</a> <a href="#L633">ith</a> <k>in</k>
+  <k>let</k> cmd, th0 = <a s=158>process_thm</a> (<a s=161>thm_frees</a> <a href="#L633">th</a>) <a href="#L633">ith</a> <k>in</k>
+  <k>let</k> tm = <a s=45>concl</a> <a href="#L633">th</a> <k>in</k>
   <k>let</k> <k>rec</k> rec_match n list head =
     <k>match</k> <a href="#L637">list</a> <k>with</k>
       | (<g>"undisch"</g>, (_ <k>as</k> tm0)) :: t -&gt;
 	  (<k>try</k> 
-	     <k>let</k> ii = <a s=72>term_match</a> <a href="#L634">lconsts</a> <a href="#L639">tm0</a> <a href="#L636">tm</a> <k>in</k>
+	     <k>let</k> ii = <a s=73>term_match</a> <a href="#L634">lconsts</a> <a href="#L639">tm0</a> <a href="#L636">tm</a> <k>in</k>
 	       <k>if</k> <a href="#L637">n</a> &lt;= 1 <k>then</k>
-		 <k>let</k> th1 = <a s=28>INSTANTIATE_ALL</a> <a href="#L641">ii</a> th0 <k>in</k>
-		 <k>let</k> th2 = <a s=171>PROVE_HYP</a> <a href="#L633">th</a> <a href="#L643">th1</a> <k>in</k>
-		 <k>let</k> list0 = <a href="#L637">head</a> @ ((<g>"undisch"</g>, <t>`<a s=165>T</a>`</t>) :: <a href="#L639">t</a>) <k>in</k>
-		 <k>let</k> f_vars = <a s=12>frees</a> <a href="#L639">tm0</a> <k>in</k>
-		 <k>let</k> list1 = <a s=82>filter</a> 
-		   (<k>fun</k> s, tm -&gt; not (<a href="#L648">s</a> = <g>"spec"</g> &amp;&amp; <a s=172>mem</a> <a href="#L648">tm</a> <a href="#L646">f_vars</a>)) <a href="#L645">list0</a> <k>in</k>
-		 <k>let</k> list = <a s=10>map</a> (<k>fun</k> s, tm -&gt; <a href="#L649">s</a>, <a s=73>instantiate</a> <a href="#L641">ii</a> <a href="#L649">tm</a>) <a href="#L647">list1</a> <k>in</k>
+		 <k>let</k> th1 = <a s=29>INSTANTIATE_ALL</a> <a href="#L641">ii</a> th0 <k>in</k>
+		 <k>let</k> th2 = <a s=172>PROVE_HYP</a> <a href="#L633">th</a> <a href="#L643">th1</a> <k>in</k>
+		 <k>let</k> list0 = <a href="#L637">head</a> @ ((<g>"undisch"</g>, <t>`<a s=166>T</a>`</t>) :: <a href="#L639">t</a>) <k>in</k>
+		 <k>let</k> f_vars = <a s=13>frees</a> <a href="#L639">tm0</a> <k>in</k>
+		 <k>let</k> list1 = <a s=83>filter</a> 
+		   (<k>fun</k> s, tm -&gt; not (<a href="#L648">s</a> = <g>"spec"</g> &amp;&amp; <a s=173>mem</a> <a href="#L648">tm</a> <a href="#L646">f_vars</a>)) <a href="#L645">list0</a> <k>in</k>
+		 <k>let</k> list = <a s=11>map</a> (<k>fun</k> s, tm -&gt; <a href="#L649">s</a>, <a s=74>instantiate</a> <a href="#L641">ii</a> <a href="#L649">tm</a>) <a href="#L647">list1</a> <k>in</k>
 		   <a href="#L649">list</a>, <a href="#L644">th2</a>
 	       <k>else</k>
-		 <a href="#L637">rec_match</a> (<a href="#L637">n</a> - 1) <a href="#L639">t</a> (<a href="#L637">head</a> @ [<a s=112>hd</a> <a href="#L649">list</a>])
+		 <a href="#L637">rec_match</a> (<a href="#L637">n</a> - 1) <a href="#L639">t</a> (<a href="#L637">head</a> @ [<a s=113>hd</a> <a href="#L649">list</a>])
 	   <k>with</k> Failure _ -&gt;
-	     <a href="#L637">rec_match</a> <a href="#L637">n</a> <a href="#L639">t</a> (<a href="#L637">head</a> @ [<a s=112>hd</a> <a href="#L649">list</a>]))
+	     <a href="#L637">rec_match</a> <a href="#L637">n</a> <a href="#L639">t</a> (<a href="#L637">head</a> @ [<a s=113>hd</a> <a href="#L649">list</a>]))
       | h :: t -&gt; <a href="#L637">rec_match</a> <a href="#L637">n</a> <a href="#L655">t</a> (<a href="#L637">head</a> @ [<a href="#L655">h</a>])
       | [] -&gt; failwith <g>"match_mp_th: no match"</g> <k>in</k>
   <k>let</k> r = <a href="#L637">rec_match</a> <a href="#L633">n</a> <a href="#L635">cmd</a> [] <k>in</k>
-    <a s=164>reconstruct_thm</a> <a href="#L657">r</a>;;
+    <a s=165>reconstruct_thm</a> <a href="#L657">r</a>;;
 
 <c>(* Introduces a subgoal *)</c>
-<k>let</k> <d s=173>have_gen_tac</d> binders then_tac tm (g : goal) =
+<k>let</k> <d s=174>have_gen_tac</d> binders then_tac tm (g : goal) =
 <c>(*  let tm0 = inst_all_free_vars tm g in *)</c>
-  <k>let</k> tm1 = <a s=6>gen_variables</a> <a href="#L661">binders</a> <a href="#L661">tm</a> <k>in</k>
-  <k>let</k> tm2 = <a s=153>prepare_term</a> <a href="#L663">tm1</a> <a href="#L661">g</a> <k>in</k>
-    (<a s=26>THENL_FIRST</a> (<a s=174>SUBGOAL_THEN</a> <a href="#L664">tm2</a> (<k>fun</k> th -&gt; <a s=66>MP_TAC</a> <a href="#L665">th</a> <a s=40>THEN</a> <a href="#L661">then_tac</a>))
-       (<a s=50>move</a> <a href="#L661">binders</a>)) <a href="#L661">g</a>;;
+  <k>let</k> tm1 = <a s=7>gen_variables</a> <a href="#L661">binders</a> <a href="#L661">tm</a> <k>in</k>
+  <k>let</k> tm2 = <a s=154>prepare_term</a> <a href="#L663">tm1</a> <a href="#L661">g</a> <k>in</k>
+    (<a s=27>THENL_FIRST</a> (<a s=175>SUBGOAL_THEN</a> <a href="#L664">tm2</a> (<k>fun</k> th -&gt; <a s=67>MP_TAC</a> <a href="#L665">th</a> <a s=41>THEN</a> <a href="#L661">then_tac</a>))
+       (<a s=51>move</a> <a href="#L661">binders</a>)) <a href="#L661">g</a>;;
 
 
-<k>let</k> <d s=175>have_tac</d> then_tac tm (g : goal) =
+<k>let</k> <d s=176>have_tac</d> then_tac tm (g : goal) =
 <c>(*  let tm0 = inst_all_free_vars tm g in *)</c>
-  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L669">tm</a> <a href="#L669">g</a> <k>in</k>
-    (<a s=174>SUBGOAL_THEN</a> <a href="#L671">tm0</a> (<k>fun</k> th -&gt; <a s=66>MP_TAC</a> <a href="#L672">th</a> <a s=40>THEN</a> <a href="#L669">then_tac</a>)) <a href="#L669">g</a>;;
+  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L669">tm</a> <a href="#L669">g</a> <k>in</k>
+    (<a s=175>SUBGOAL_THEN</a> <a href="#L671">tm0</a> (<k>fun</k> th -&gt; <a s=67>MP_TAC</a> <a href="#L672">th</a> <a s=41>THEN</a> <a href="#L669">then_tac</a>)) <a href="#L669">g</a>;;
 
 
 
 <c>(* 'wlog' tactic *)</c>
-<k>let</k> <d s=176>wlog_tac</d> then_tac vars tm (g : goal) =
+<k>let</k> <d s=177>wlog_tac</d> then_tac vars tm (g : goal) =
 <c>(*  let tm0 = inst_all_free_vars tm g in *)</c>
-  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L677">tm</a> <a href="#L677">g</a> <k>in</k>
-  <k>let</k> vars0 = <a s=10>map</a> (<k>fun</k> tm -&gt; <a s=80>inst_all_free_vars</a> <a href="#L680">tm</a> <a href="#L677">g</a>) <a href="#L677">vars</a> <k>in</k>
+  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L677">tm</a> <a href="#L677">g</a> <k>in</k>
+  <k>let</k> vars0 = <a s=11>map</a> (<k>fun</k> tm -&gt; <a s=81>inst_all_free_vars</a> <a href="#L680">tm</a> <a href="#L677">g</a>) <a href="#L677">vars</a> <k>in</k>
   <k>let</k> g_tm = snd <a href="#L677">g</a> <k>in</k>
-  <k>let</k> imp = <a s=177>list_mk_forall</a> (<a href="#L680">vars0</a>, <a s=178>mk_imp</a> (<a href="#L679">tm0</a>, <a href="#L681">g_tm</a>)) <k>in</k>
-    (<a s=37>THENL_ROT</a> 1 (<a s=174>SUBGOAL_THEN</a> <a href="#L682">imp</a> (<k>fun</k> th -&gt; <a s=66>MP_TAC</a> <a href="#L683">th</a> <a s=40>THEN</a> <a href="#L677">then_tac</a>) <a s=121>THENL</a>
-       [<a s=42>REPLICATE_TAC</a> (<a s=9>length</a> <a href="#L677">vars</a>) <a s=60>GEN_TAC</a>; <a s=36>ALL_TAC</a>])) <a href="#L677">g</a>;;
+  <k>let</k> imp = <a s=178>list_mk_forall</a> (<a href="#L680">vars0</a>, <a s=179>mk_imp</a> (<a href="#L679">tm0</a>, <a href="#L681">g_tm</a>)) <k>in</k>
+    (<a s=38>THENL_ROT</a> 1 (<a s=175>SUBGOAL_THEN</a> <a href="#L682">imp</a> (<k>fun</k> th -&gt; <a s=67>MP_TAC</a> <a href="#L683">th</a> <a s=41>THEN</a> <a href="#L677">then_tac</a>) <a s=122>THENL</a>
+       [<a s=43>REPLICATE_TAC</a> (<a s=10>length</a> <a href="#L677">vars</a>) <a s=61>GEN_TAC</a>; <a s=37>ALL_TAC</a>])) <a href="#L677">g</a>;;
 
 
 <c>(* Provides a witness for an existential goal *)</c>
-<k>let</k> <d s=179>exists_tac</d> tm (g : goal) =
-  <k>let</k> tm0 = <a s=80>inst_all_free_vars</a> <a href="#L688">tm</a> <a href="#L688">g</a> <k>in</k>
-  <k>let</k> target_ty = (<a s=7>type_of</a> <a s=22>o</a> fst <a s=22>o</a> <a s=180>dest_exists</a> <a s=22>o</a> snd) <a href="#L688">g</a> <k>in</k>
-  <k>let</k> inst_ty = <a s=78>type_match</a> (<a s=7>type_of</a> <a href="#L689">tm0</a>) <a href="#L690">target_ty</a> [] <k>in</k>
-  <k>let</k> tm1 = <a s=79>inst</a> <a href="#L691">inst_ty</a> <a href="#L689">tm0</a> <k>in</k>
+<k>let</k> <d s=180>exists_tac</d> tm (g : goal) =
+  <k>let</k> tm0 = <a s=81>inst_all_free_vars</a> <a href="#L688">tm</a> <a href="#L688">g</a> <k>in</k>
+  <k>let</k> target_ty = (<a s=8>type_of</a> <a s=23>o</a> fst <a s=23>o</a> <a s=181>dest_exists</a> <a s=23>o</a> snd) <a href="#L688">g</a> <k>in</k>
+  <k>let</k> inst_ty = <a s=79>type_match</a> (<a s=8>type_of</a> <a href="#L689">tm0</a>) <a href="#L690">target_ty</a> [] <k>in</k>
+  <k>let</k> tm1 = <a s=80>inst</a> <a href="#L691">inst_ty</a> <a href="#L689">tm0</a> <k>in</k>
     (<m c=5>EXISTS_TAC</m> <a href="#L692">tm1</a>) <a href="#L688">g</a>;;
 
 <c>(* Instantiates the first type variable in the given theorem *)</c>
-<k>let</k> <d s=183>inst_first_type</d> th ty =
-  <k>let</k> ty_vars = <a s=184>type_vars_in_term</a> (<a s=44>concl</a> <a href="#L696">th</a>) <k>in</k>
+<k>let</k> <d s=184>inst_first_type</d> th ty =
+  <k>let</k> ty_vars = <a s=185>type_vars_in_term</a> (<a s=45>concl</a> <a href="#L696">th</a>) <k>in</k>
   <k>if</k> <a href="#L697">ty_vars</a> = [] <k>then</k>
     failwith <g>"inst_first_type: no type variables in the theorem"</g>
   <k>else</k>
-    <a s=185>INST_TYPE</a> [(<a href="#L696">ty</a>, <a s=112>hd</a> <a href="#L697">ty_vars</a>)] <a href="#L696">th</a>;;
+    <a s=186>INST_TYPE</a> [(<a href="#L696">ty</a>, <a s=113>hd</a> <a href="#L697">ty_vars</a>)] <a href="#L696">th</a>;;
 
 
 <c>(* The first argument must be a theorem, the second argument is arbitrary *)</c>
-<k>let</k> <d s=186>combine_args</d> arg1 arg2 =
-  <k>let</k> th1 = <a s=18>get_arg_thm</a> <a href="#L705">arg1</a> <k>in</k>
+<k>let</k> <d s=187>combine_args</d> arg1 arg2 =
+  <k>let</k> th1 = <a s=19>get_arg_thm</a> <a href="#L705">arg1</a> <k>in</k>
   <k>let</k> th0 =
     <k>match</k> <a href="#L705">arg2</a> <k>with</k>
       | Arg_theorem th2 -&gt; 
-	  (<k>try</k> <a s=163>MATCH_MP</a> <a href="#L706">th1</a> <a href="#L709">th2</a> <k>with</k> Failure _ -&gt; <a s=170>match_mp_th</a> <a href="#L706">th1</a> 1 <a href="#L709">th2</a>)
+	  (<k>try</k> <a s=164>MATCH_MP</a> <a href="#L706">th1</a> <a href="#L709">th2</a> <k>with</k> Failure _ -&gt; <a s=171>match_mp_th</a> <a href="#L706">th1</a> 1 <a href="#L709">th2</a>)
       | Arg_term tm2 -&gt;
-	  (<k>try</k> <a s=169>ISPEC</a> <a href="#L711">tm2</a> <a href="#L706">th1</a> <k>with</k> Failure _ -&gt; <a s=168>spec_var_th</a> <a href="#L706">th1</a> 1 <a href="#L711">tm2</a>)
-      | Arg_type ty2 -&gt; <a s=183>inst_first_type</a> <a href="#L706">th1</a> <a href="#L713">ty2</a> <k>in</k>
+	  (<k>try</k> <a s=170>ISPEC</a> <a href="#L711">tm2</a> <a href="#L706">th1</a> <k>with</k> Failure _ -&gt; <a s=169>spec_var_th</a> <a href="#L706">th1</a> 1 <a href="#L711">tm2</a>)
+      | Arg_type ty2 -&gt; <a s=184>inst_first_type</a> <a href="#L706">th1</a> <a href="#L713">ty2</a> <k>in</k>
     Arg_theorem <a href="#L707">th0</a>;;
 
 
 <c>(* A temporary variable *)</c>
-<k>let</k> <d s=187>use_arg_then_result</d> = ref <a s=188>TRUTH</a>;;
+<k>let</k> <d s=188>use_arg_then_result</d> = ref <a s=189>TRUTH</a>;;
 
 <c>(* Tests if the given id defines a theorem *)</c>
-<k>let</k> <d s=189>test_id_thm</d> id =
+<k>let</k> <d s=190>test_id_thm</d> id =
   <k>let</k> lexbuf = 
     Lexing.from_string (<g>"use_arg_then_result := "</g> ^ <a href="#L721">id</a> ^ <g>";;"</g>) <k>in</k>
   <k>let</k> ast = (!Toploop.parse_toplevel_phrase) <a href="#L722">lexbuf</a> <k>in</k>
@@ -837,16 +837,16 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 
 <c>(* For a given id (string) finds an assumption or an existing theorem with the same name
    and then applies the given tactic *)</c>
-<k>let</k> <d s=190>use_arg_then</d> id (arg_tac:arg_type-&gt;tactic) (g:goal) =
+<k>let</k> <d s=191>use_arg_then</d> id (arg_tac:arg_type-&gt;tactic) (g:goal) =
   <k>let</k> list = fst <a href="#L733">g</a> <k>in</k>
   <k>let</k> arg =
     <k>try</k>
-      <k>let</k> assumption = <a s=13>assoc</a> <a href="#L733">id</a> <a href="#L734">list</a> <k>in</k>
+      <k>let</k> assumption = <a s=14>assoc</a> <a href="#L733">id</a> <a href="#L734">list</a> <k>in</k>
 	Arg_theorem <a href="#L737">assumption</a>
     <k>with</k> Failure _ -&gt;
       <k>try</k>
-	<k>let</k> vars = <a s=43>get_context_vars</a> <a href="#L733">g</a> <k>in</k>
-	<k>let</k> var = <a s=13>assoc</a> <a href="#L733">id</a> <a href="#L741">vars</a> <k>in</k>
+	<k>let</k> vars = <a s=44>get_context_vars</a> <a href="#L733">g</a> <k>in</k>
+	<k>let</k> var = <a s=14>assoc</a> <a href="#L733">id</a> <a href="#L741">vars</a> <k>in</k>
 	  Arg_term <a href="#L742">var</a>
       <k>with</k> Failure _ -&gt;
 	<k>let</k> lexbuf = 
@@ -856,88 +856,88 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 	  <k>try</k>
 	    Toploop.execute_phrase <k>false</k> Format.std_formatter <a href="#L747">ast</a>
 	  <k>with</k> _ -&gt; failwith (<g>"Bad identifier: "</g> ^ <a href="#L733">id</a>) <k>in</k>
-	  Arg_theorem !<a s=187>use_arg_then_result</a> <k>in</k>
+	  Arg_theorem !<a s=188>use_arg_then_result</a> <k>in</k>
     <a href="#L733">arg_tac</a> <a href="#L735">arg</a> <a href="#L733">g</a>;;
 
 
 <c>(* The same effect as use_arg_then but the theorem is given explicitly*)</c>
-<k>let</k> <d s=191>use_arg_then2</d> (id, opt_thm) (arg_tac:arg_type-&gt;tactic) (g:goal) =
+<k>let</k> <d s=192>use_arg_then2</d> (id, opt_thm) (arg_tac:arg_type-&gt;tactic) (g:goal) =
   <k>let</k> list = fst <a href="#L757">g</a> <k>in</k>
   <k>let</k> arg =
     <k>try</k>
-      <k>let</k> assumption = <a s=13>assoc</a> <a href="#L757">id</a> <a href="#L758">list</a> <k>in</k>
+      <k>let</k> assumption = <a s=14>assoc</a> <a href="#L757">id</a> <a href="#L758">list</a> <k>in</k>
 	Arg_theorem <a href="#L761">assumption</a>
     <k>with</k> Failure _ -&gt;
       <k>try</k>
-	<k>let</k> vars = <a s=43>get_context_vars</a> <a href="#L757">g</a> <k>in</k>
-	<k>let</k> var = <a s=13>assoc</a> <a href="#L757">id</a> <a href="#L765">vars</a> <k>in</k>
+	<k>let</k> vars = <a s=44>get_context_vars</a> <a href="#L757">g</a> <k>in</k>
+	<k>let</k> var = <a s=14>assoc</a> <a href="#L757">id</a> <a href="#L765">vars</a> <k>in</k>
 	  Arg_term <a href="#L766">var</a>
       <k>with</k> Failure _ -&gt;
 	<k>if</k> <a href="#L757">opt_thm</a> &lt;&gt; [] <k>then</k>
-	  Arg_theorem (<a s=112>hd</a> <a href="#L757">opt_thm</a>)
+	  Arg_theorem (<a s=113>hd</a> <a href="#L757">opt_thm</a>)
 	<k>else</k>
 	  failwith (<g>"Assumption is not found: "</g> ^ <a href="#L757">id</a>) <k>in</k>
     <a href="#L757">arg_tac</a> <a href="#L759">arg</a> <a href="#L757">g</a>;;
 
 
-<k>let</k> <d s=192>combine_args_then</d> (tac:arg_type-&gt;tactic) arg1 arg2 (g:goal) =
-  <k>let</k> th1 = <a s=18>get_arg_thm</a> <a href="#L776">arg1</a> <k>in</k>
+<k>let</k> <d s=193>combine_args_then</d> (tac:arg_type-&gt;tactic) arg1 arg2 (g:goal) =
+  <k>let</k> th1 = <a s=19>get_arg_thm</a> <a href="#L776">arg1</a> <k>in</k>
   <k>let</k> th0 =
     <k>match</k> <a href="#L776">arg2</a> <k>with</k>
       | Arg_theorem th2 -&gt; 
-	  (<k>try</k> <a s=163>MATCH_MP</a> <a href="#L777">th1</a> <a href="#L780">th2</a> <k>with</k> Failure _ -&gt; <a s=170>match_mp_th</a> <a href="#L777">th1</a> 1 <a href="#L780">th2</a>)
+	  (<k>try</k> <a s=164>MATCH_MP</a> <a href="#L777">th1</a> <a href="#L780">th2</a> <k>with</k> Failure _ -&gt; <a s=171>match_mp_th</a> <a href="#L777">th1</a> 1 <a href="#L780">th2</a>)
       | Arg_term tm2 -&gt;
-	  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L782">tm2</a> <a href="#L776">g</a> <k>in</k>
-	    (<k>try</k> <a s=169>ISPEC</a> <a href="#L783">tm0</a> <a href="#L777">th1</a> <k>with</k> Failure _ -&gt; <a s=168>spec_var_th</a> <a href="#L777">th1</a> 1 <a href="#L783">tm0</a>)
-      | Arg_type ty2 -&gt; <a s=183>inst_first_type</a> <a href="#L777">th1</a> <a href="#L785">ty2</a> <k>in</k>
+	  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L782">tm2</a> <a href="#L776">g</a> <k>in</k>
+	    (<k>try</k> <a s=170>ISPEC</a> <a href="#L783">tm0</a> <a href="#L777">th1</a> <k>with</k> Failure _ -&gt; <a s=169>spec_var_th</a> <a href="#L777">th1</a> 1 <a href="#L783">tm0</a>)
+      | Arg_type ty2 -&gt; <a s=184>inst_first_type</a> <a href="#L777">th1</a> <a href="#L785">ty2</a> <k>in</k>
     <a href="#L776">tac</a> (Arg_theorem <a href="#L778">th0</a>) <a href="#L776">g</a>;;
   
 	  
 
 
 <c>(* Specializes a variable and applies the next tactic *)</c>
-<k>let</k> <d s=193>ispec_then</d> tm (tac : thm_tactic) th (g : goal) =
-  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L792">tm</a> <a href="#L792">g</a> <k>in</k>
-  <k>let</k> th0 = <k>try</k> <a s=169>ISPEC</a> <a href="#L793">tm0</a> <a href="#L792">th</a> <k>with</k> Failure _ -&gt; <a s=168>spec_var_th</a> <a href="#L792">th</a> 1 <a href="#L793">tm0</a> <k>in</k>
+<k>let</k> <d s=194>ispec_then</d> tm (tac : thm_tactic) th (g : goal) =
+  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L792">tm</a> <a href="#L792">g</a> <k>in</k>
+  <k>let</k> th0 = <k>try</k> <a s=170>ISPEC</a> <a href="#L793">tm0</a> <a href="#L792">th</a> <k>with</k> Failure _ -&gt; <a s=169>spec_var_th</a> <a href="#L792">th</a> 1 <a href="#L793">tm0</a> <k>in</k>
     <a href="#L792">tac</a> <a href="#L794">th0</a> <a href="#L792">g</a>;;
 
 
-<k>let</k> <d s=194>ISPEC_THEN</d> tm (tac : thm_tactic) th (g : goal) =
-  <k>let</k> tm0 = <a s=80>inst_all_free_vars</a> <a href="#L798">tm</a> <a href="#L798">g</a> <k>in</k>
-    <a href="#L798">tac</a> (<a s=169>ISPEC</a> <a href="#L799">tm0</a> <a href="#L798">th</a>) <a href="#L798">g</a>;;
+<k>let</k> <d s=195>ISPEC_THEN</d> tm (tac : thm_tactic) th (g : goal) =
+  <k>let</k> tm0 = <a s=81>inst_all_free_vars</a> <a href="#L798">tm</a> <a href="#L798">g</a> <k>in</k>
+    <a href="#L798">tac</a> (<a s=170>ISPEC</a> <a href="#L799">tm0</a> <a href="#L798">th</a>) <a href="#L798">g</a>;;
 
 
 
-<k>let</k> <d s=195>USE_THM_THEN</d> th (tac : thm_tactic) =
+<k>let</k> <d s=196>USE_THM_THEN</d> th (tac : thm_tactic) =
   <a href="#L804">tac</a> <a href="#L804">th</a>;;
 
 
-<k>let</k> <d s=196>MATCH_MP_THEN</d> th2 (tac : thm_tactic) th1 =
-  <a href="#L808">tac</a> (<a s=163>MATCH_MP</a> <a href="#L808">th1</a> <a href="#L808">th2</a>);;
+<k>let</k> <d s=197>MATCH_MP_THEN</d> th2 (tac : thm_tactic) th1 =
+  <a href="#L808">tac</a> (<a s=164>MATCH_MP</a> <a href="#L808">th1</a> <a href="#L808">th2</a>);;
 
-<k>let</k> <d s=197>match_mp_then</d> th2 (tac : thm_tactic) th1 =
-  <k>let</k> th0 = <k>try</k> <a s=163>MATCH_MP</a> <a href="#L811">th1</a> <a href="#L811">th2</a> <k>with</k> Failure _ -&gt; <a s=170>match_mp_th</a> <a href="#L811">th1</a> 1 <a href="#L811">th2</a> <k>in</k>
+<k>let</k> <d s=198>match_mp_then</d> th2 (tac : thm_tactic) th1 =
+  <k>let</k> th0 = <k>try</k> <a s=164>MATCH_MP</a> <a href="#L811">th1</a> <a href="#L811">th2</a> <k>with</k> Failure _ -&gt; <a s=171>match_mp_th</a> <a href="#L811">th1</a> 1 <a href="#L811">th2</a> <k>in</k>
     <a href="#L811">tac</a> <a href="#L812">th0</a>;;
 
 
-<k>let</k> <d s=198>GSYM_THEN</d> (tac : thm -&gt; tactic) th =
-  <a href="#L816">tac</a> (<a s=85>GSYM</a> <a href="#L816">th</a>);;
+<k>let</k> <d s=199>GSYM_THEN</d> (tac : thm -&gt; tactic) th =
+  <a href="#L816">tac</a> (<a s=86>GSYM</a> <a href="#L816">th</a>);;
 
 
-<k>let</k> <d s=199>gsym_then</d> (tac:arg_type-&gt;tactic) arg =
-  <a href="#L820">tac</a> (Arg_theorem (<a s=85>GSYM</a> (<a s=18>get_arg_thm</a> <a href="#L820">arg</a>)));;
+<k>let</k> <d s=200>gsym_then</d> (tac:arg_type-&gt;tactic) arg =
+  <a href="#L820">tac</a> (Arg_theorem (<a s=86>GSYM</a> (<a s=19>get_arg_thm</a> <a href="#L820">arg</a>)));;
 
 
 <c>(* The 'apply' tactic *)</c>
-<k>let</k> <d s=200>apply_tac</d> th g =
+<k>let</k> <d s=201>apply_tac</d> th g =
   <k>let</k> <k>rec</k> try_match th =
-    <k>try</k> <a s=201>MATCH_MP_TAC</a> <a href="#L826">th</a> <a href="#L825">g</a> <k>with</k> Failure _ -&gt;
-      <k>let</k> th0 = <a s=57>PURE_ONCE_REWRITE_RULE</a>[<a s=87>IMP_IMP</a>] <a href="#L826">th</a> <k>in</k>
+    <k>try</k> <a s=202>MATCH_MP_TAC</a> <a href="#L826">th</a> <a href="#L825">g</a> <k>with</k> Failure _ -&gt;
+      <k>let</k> th0 = <a s=58>PURE_ONCE_REWRITE_RULE</a>[<a s=88>IMP_IMP</a>] <a href="#L826">th</a> <k>in</k>
       <k>if</k> <a href="#L826">th</a> = <a href="#L828">th0</a> <k>then</k> failwith <g>"apply_tac: no match"</g>
       <k>else</k>
 	<a href="#L826">try_match</a> <a href="#L828">th0</a> <k>in</k>
       
-      <k>try</k> <a s=202>MATCH_ACCEPT_TAC</a> <a href="#L825">th</a> <a href="#L825">g</a> <k>with</k> Failure _ -&gt;
+      <k>try</k> <a s=203>MATCH_ACCEPT_TAC</a> <a href="#L825">th</a> <a href="#L825">g</a> <k>with</k> Failure _ -&gt;
 	<a href="#L826">try_match</a> <a href="#L825">th</a>;;
 
 <c>(*let apply_tac th = 
@@ -947,227 +947,227 @@ e(new_rewrite [] [] (ARITH_RULE `!x. x &gt; 2 ==&gt; (!n. n = 2 ==&gt; ~(x &lt; 
 <c>(* The 'exact' tactic *)</c>
 <c>(* TODO: do [done | by move =&gt; top; apply top], here apply top 
    works as ACCEPT_TAC with matching (rewriting) in some cases *)</c>
-<k>let</k> <d s=203>exact_tac</d> = <a s=137>FIRST</a> [<a s=131>done_tac</a>; <a s=55>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=200>apply_tac</a> <a href="#L843">th</a>) <a s=40>THEN</a> <a s=131>done_tac</a>];;
+<k>let</k> <d s=204>exact_tac</d> = <a s=138>FIRST</a> [<a s=132>done_tac</a>; <a s=56>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=201>apply_tac</a> <a href="#L843">th</a>) <a s=41>THEN</a> <a s=132>done_tac</a>];;
 
 
 
 <c>(* Specializes the theorem using the given set of variables *)</c>
-<k>let</k> <d s=204>spec0</d> names vars = 
+<k>let</k> <d s=205>spec0</d> names vars = 
   <k>let</k> find name =
-    <k>try</k> (<a s=13>assoc</a> <a href="#L849">name</a> <a href="#L848">vars</a>, <k>true</k>)
-    <k>with</k> Failure _ -&gt; (<a s=205>parse_term</a> <a href="#L849">name</a>, <k>false</k>) <k>in</k>
+    <k>try</k> (<a s=14>assoc</a> <a href="#L849">name</a> <a href="#L848">vars</a>, <k>true</k>)
+    <k>with</k> Failure _ -&gt; (<a s=206>parse_term</a> <a href="#L849">name</a>, <k>false</k>) <k>in</k>
   <k>let</k> find_type var =
-    <k>let</k> name, ty = <a s=11>dest_var</a> <a href="#L852">var</a> <k>in</k>
+    <k>let</k> name, ty = <a s=12>dest_var</a> <a href="#L852">var</a> <k>in</k>
     <k>let</k> t, flag = <a href="#L849">find</a> <a href="#L853">name</a> <k>in</k>
       <k>if</k> flag <k>then</k>
-	(ty, <a s=7>type_of</a> <a href="#L854">t</a>)
+	(ty, <a s=8>type_of</a> <a href="#L854">t</a>)
       <k>else</k> 
-	(<t>`:bool`</t>, <t>`:bool`</t>) <k>in</k>
+	(<t>`:<a s=6>bool</a>`</t>, <t>`:<a s=6>bool</a>`</t>) <k>in</k>
   <k>let</k> inst_term tm =
-    <k>let</k> ty_src, ty_dst = <a s=76>unzip</a> (<a s=10>map</a> <a href="#L852">find_type</a> (<a s=12>frees</a> <a href="#L859">tm</a>)) <k>in</k>
-    <k>let</k> ty_inst = <a s=77>itlist2</a> <a s=78>type_match</a> <a href="#L860">ty_src</a> ty_dst [] <k>in</k>
-      <a s=79>inst</a> <a href="#L861">ty_inst</a> <a href="#L859">tm</a> <k>in</k>
-  <k>let</k> list = <a s=10>map</a> <a href="#L849">find</a> <a href="#L848">names</a> <k>in</k>
-  <k>let</k> tm_list = <a s=10>map</a> (<k>fun</k> tm, flag -&gt; <k>if</k> <a href="#L864">flag</a> <k>then</k> <a href="#L864">tm</a> <k>else</k> <a href="#L859">inst_term</a> <a href="#L864">tm</a>) <a href="#L863">list</a> <k>in</k>
-    <a s=206>ISPECL</a> <a href="#L864">tm_list</a>;;
+    <k>let</k> ty_src, ty_dst = <a s=77>unzip</a> (<a s=11>map</a> <a href="#L852">find_type</a> (<a s=13>frees</a> <a href="#L859">tm</a>)) <k>in</k>
+    <k>let</k> ty_inst = <a s=78>itlist2</a> <a s=79>type_match</a> <a href="#L860">ty_src</a> ty_dst [] <k>in</k>
+      <a s=80>inst</a> <a href="#L861">ty_inst</a> <a href="#L859">tm</a> <k>in</k>
+  <k>let</k> list = <a s=11>map</a> <a href="#L849">find</a> <a href="#L848">names</a> <k>in</k>
+  <k>let</k> tm_list = <a s=11>map</a> (<k>fun</k> tm, flag -&gt; <k>if</k> <a href="#L864">flag</a> <k>then</k> <a href="#L864">tm</a> <k>else</k> <a href="#L859">inst_term</a> <a href="#L864">tm</a>) <a href="#L863">list</a> <k>in</k>
+    <a s=207>ISPECL</a> <a href="#L864">tm_list</a>;;
 
 
-<k>let</k> <d s=207>spec</d> names = <a s=204>spec0</a> <a href="#L868">names</a> (<a s=43>get_context_vars</a> (<a s=208>top_realgoal</a>()));;
+<k>let</k> <d s=208>spec</d> names = <a s=205>spec0</a> <a href="#L868">names</a> (<a s=44>get_context_vars</a> (<a s=209>top_realgoal</a>()));;
 
 
-<k>let</k> <d s=209>spec_mp</d> names th g = <a s=66>MP_TAC</a> (<a s=204>spec0</a> <a href="#L871">names</a> (<a s=43>get_context_vars</a> <a href="#L871">g</a>) <a href="#L871">th</a>) <a href="#L871">g</a>;;
+<k>let</k> <d s=210>spec_mp</d> names th g = <a s=67>MP_TAC</a> (<a s=205>spec0</a> <a href="#L871">names</a> (<a s=44>get_context_vars</a> <a href="#L871">g</a>) <a href="#L871">th</a>) <a href="#L871">g</a>;;
 
 
 <c>(* Case theorems *)</c>
-<k>let</k> <d s=210>bool_cases</d> = <a s=211>ONCE_REWRITE_RULE</a>[<a s=212>CONJ_ACI</a>] <a s=213>bool_INDUCT</a>;;
-<k>let</k> <d s=214>list_cases</d> = <m c=6>prove</m>(<t>`<a s=4>!</a><v>P</v>. <v>P</v> [] <a s=158>/\</a> (<a s=4>!</a>(<v>h</v>:A) <v>t</v>. <v>P</v> (CONS <v>h</v> <v>t</v>)) <a s=159>==&gt;</a> (<a s=4>!</a><v>l</v>. <v>P</v> <v>l</v>)`</t>,
-  <a s=218>REPEAT</a> <a s=219>STRIP_TAC</a> <a s=40>THEN</a> 
-    <a s=66>MP_TAC</a> (<a s=161>SPEC</a> <t>`l:(A)list`</t> <a s=220>list_CASES</a>) <a s=40>THEN</a> <a s=55>DISCH_THEN</a> <a s=221>DISJ_CASES_TAC</a> <a s=40>THEN</a> <a s=132>ASM_REWRITE_TAC</a>[] <a s=40>THEN</a>
-    <a s=222>FIRST_X_ASSUM</a> (<a s=223>CHOOSE_THEN</a> <a s=66>MP_TAC</a>) <a s=40>THEN</a> <a s=55>DISCH_THEN</a> (<a s=223>CHOOSE_THEN</a> <a s=66>MP_TAC</a>) <a s=40>THEN</a>
-    <a s=55>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=132>ASM_REWRITE_TAC</a>[<a href="#L880">th</a>]));;
-<k>let</k> <d s=224>pair_cases</d> = <a s=225>pair_INDUCT</a>;;
-<k>let</k> <d s=226>num_cases</d> = <m c=6>prove</m>(<t>`<a s=4>!</a><v>P</v>. <v>P</v> 0 <a s=158>/\</a> (<a s=4>!</a><v>n</v>. <v>P</v> (<a s=227>SUC</a> <v>n</v>)) <a s=159>==&gt;</a> (<a s=4>!</a><v>m</v>. <v>P</v> <v>m</v>)`</t>,
-  <a s=218>REPEAT</a> <a s=219>STRIP_TAC</a> <a s=40>THEN</a>  
-    <a s=66>MP_TAC</a> (<a s=161>SPEC</a> <t>`m:num`</t> <a s=228>num_CASES</a>) <a s=40>THEN</a> <a s=55>DISCH_THEN</a> <a s=221>DISJ_CASES_TAC</a> <a s=40>THEN</a> <a s=132>ASM_REWRITE_TAC</a>[] <a s=40>THEN</a>
-    <a s=222>FIRST_X_ASSUM</a> (<a s=223>CHOOSE_THEN</a> (<k>fun</k> th -&gt; <a s=132>ASM_REWRITE_TAC</a>[<a href="#L885">th</a>])));;
-<k>let</k> <d s=229>option_cases</d> = <a s=230>option_INDUCT</a>;;
+<k>let</k> <d s=211>bool_cases</d> = <a s=212>ONCE_REWRITE_RULE</a>[<a s=213>CONJ_ACI</a>] <a s=214>bool_INDUCT</a>;;
+<k>let</k> <d s=215>list_cases</d> = <m c=6>prove</m>(<t>`<a s=4>!</a><v>P</v>. <v>P</v> [] <a s=159>/\</a> (<a s=4>!</a>(<v>h</v>:A) <v>t</v>. <v>P</v> (CONS <v>h</v> <v>t</v>)) <a s=160>==&gt;</a> (<a s=4>!</a><v>l</v>. <v>P</v> <v>l</v>)`</t>,
+  <a s=219>REPEAT</a> <a s=220>STRIP_TAC</a> <a s=41>THEN</a> 
+    <a s=67>MP_TAC</a> (<a s=162>SPEC</a> <t>`l:(A)<a s=221>list</a>`</t> <a s=222>list_CASES</a>) <a s=41>THEN</a> <a s=56>DISCH_THEN</a> <a s=223>DISJ_CASES_TAC</a> <a s=41>THEN</a> <a s=133>ASM_REWRITE_TAC</a>[] <a s=41>THEN</a>
+    <a s=224>FIRST_X_ASSUM</a> (<a s=225>CHOOSE_THEN</a> <a s=67>MP_TAC</a>) <a s=41>THEN</a> <a s=56>DISCH_THEN</a> (<a s=225>CHOOSE_THEN</a> <a s=67>MP_TAC</a>) <a s=41>THEN</a>
+    <a s=56>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=133>ASM_REWRITE_TAC</a>[<a href="#L880">th</a>]));;
+<k>let</k> <d s=226>pair_cases</d> = <a s=227>pair_INDUCT</a>;;
+<k>let</k> <d s=228>num_cases</d> = <m c=6>prove</m>(<t>`<a s=4>!</a><v>P</v>. <v>P</v> 0 <a s=159>/\</a> (<a s=4>!</a><v>n</v>. <v>P</v> (<a s=229>SUC</a> <v>n</v>)) <a s=160>==&gt;</a> (<a s=4>!</a><v>m</v>. <v>P</v> <v>m</v>)`</t>,
+  <a s=219>REPEAT</a> <a s=220>STRIP_TAC</a> <a s=41>THEN</a>  
+    <a s=67>MP_TAC</a> (<a s=162>SPEC</a> <t>`m:<a s=230>num</a>`</t> <a s=231>num_CASES</a>) <a s=41>THEN</a> <a s=56>DISCH_THEN</a> <a s=223>DISJ_CASES_TAC</a> <a s=41>THEN</a> <a s=133>ASM_REWRITE_TAC</a>[] <a s=41>THEN</a>
+    <a s=224>FIRST_X_ASSUM</a> (<a s=225>CHOOSE_THEN</a> (<k>fun</k> th -&gt; <a s=133>ASM_REWRITE_TAC</a>[<a href="#L885">th</a>])));;
+<k>let</k> <d s=232>option_cases</d> = <a s=233>option_INDUCT</a>;;
 
 
-<k>let</k> <d s=231>cases_table</d> = Hashtbl.create 10;;
-Hashtbl.add <a s=231>cases_table</a> <g>"bool"</g> <a s=210>bool_cases</a>;;
-Hashtbl.add <a s=231>cases_table</a> <g>"list"</g> <a s=214>list_cases</a>;;
-Hashtbl.add <a s=231>cases_table</a> <g>"prod"</g> <a s=224>pair_cases</a>;;
-Hashtbl.add <a s=231>cases_table</a> <g>"num"</g> <a s=226>num_cases</a>;;
-Hashtbl.add <a s=231>cases_table</a> <g>"option"</g> <a s=229>option_cases</a>;;
+<k>let</k> <d s=234>cases_table</d> = Hashtbl.create 10;;
+Hashtbl.add <a s=234>cases_table</a> <g>"bool"</g> <a s=211>bool_cases</a>;;
+Hashtbl.add <a s=234>cases_table</a> <g>"list"</g> <a s=215>list_cases</a>;;
+Hashtbl.add <a s=234>cases_table</a> <g>"prod"</g> <a s=226>pair_cases</a>;;
+Hashtbl.add <a s=234>cases_table</a> <g>"num"</g> <a s=228>num_cases</a>;;
+Hashtbl.add <a s=234>cases_table</a> <g>"option"</g> <a s=232>option_cases</a>;;
 
 
 <c>(* Induction theorems *)</c>
-<k>let</k> <d s=232>bool_elim</d> = <a s=210>bool_cases</a>;;
-<k>let</k> <d s=233>list_elim</d> = <a s=234>list_INDUCT</a>;;
-<k>let</k> <d s=235>pair_elim</d> = <a s=225>pair_INDUCT</a>;;
-<k>let</k> <d s=236>num_elim</d> = <m c=7>num_INDUCTION</m>;;
-<k>let</k> <d s=239>option_elim</d> = <a s=230>option_INDUCT</a>;;
+<k>let</k> <d s=235>bool_elim</d> = <a s=211>bool_cases</a>;;
+<k>let</k> <d s=236>list_elim</d> = <a s=237>list_INDUCT</a>;;
+<k>let</k> <d s=238>pair_elim</d> = <a s=227>pair_INDUCT</a>;;
+<k>let</k> <d s=239>num_elim</d> = <m c=7>num_INDUCTION</m>;;
+<k>let</k> <d s=242>option_elim</d> = <a s=233>option_INDUCT</a>;;
 
-<k>let</k> <d s=240>elim_table</d> = Hashtbl.create 10;;
-Hashtbl.add <a s=240>elim_table</a> <g>"bool"</g> <a s=232>bool_elim</a>;;
-Hashtbl.add <a s=240>elim_table</a> <g>"list"</g> <a s=233>list_elim</a>;;
-Hashtbl.add <a s=240>elim_table</a> <g>"prod"</g> <a s=235>pair_elim</a>;;
-Hashtbl.add <a s=240>elim_table</a> <g>"num"</g> <a s=236>num_elim</a>;;
-Hashtbl.add <a s=240>elim_table</a> <g>"option"</g> <a s=239>option_elim</a>;;
+<k>let</k> <d s=243>elim_table</d> = Hashtbl.create 10;;
+Hashtbl.add <a s=243>elim_table</a> <g>"bool"</g> <a s=235>bool_elim</a>;;
+Hashtbl.add <a s=243>elim_table</a> <g>"list"</g> <a s=236>list_elim</a>;;
+Hashtbl.add <a s=243>elim_table</a> <g>"prod"</g> <a s=238>pair_elim</a>;;
+Hashtbl.add <a s=243>elim_table</a> <g>"num"</g> <a s=239>num_elim</a>;;
+Hashtbl.add <a s=243>elim_table</a> <g>"option"</g> <a s=242>option_elim</a>;;
 
 
 
 <c>(* case: works only for (A /\ B) -&gt; C; (A \/ B) -&gt; C; (?x. P) -&gt; Q; !(n:num). P; !(l:list(A)). P *)</c>
-<k>let</k> <d s=241>case</d> (g:goal) = 
+<k>let</k> <d s=244>case</d> (g:goal) = 
   <k>let</k> goal_tm = snd <a href="#L914">g</a> <k>in</k>
-    <k>if</k> not (<a s=62>is_imp</a> <a href="#L915">goal_tm</a>) <k>then</k>
+    <k>if</k> not (<a s=63>is_imp</a> <a href="#L915">goal_tm</a>) <k>then</k>
       <c>(* !a. P *)</c>
-      <k>if</k> <a s=58>is_forall</a> <a href="#L915">goal_tm</a> <k>then</k>
-	<k>let</k> var, _ = <a s=59>dest_forall</a> <a href="#L915">goal_tm</a> <k>in</k>
-	<k>let</k> ty_name = (fst <a s=22>o</a> <a s=242>dest_type</a> <a s=22>o</a> <a s=7>type_of</a>) <a href="#L919">var</a> <k>in</k>
-	<k>let</k> case_th = Hashtbl.find <a s=231>cases_table</a> <a href="#L920">ty_name</a> <k>in</k>
-	  (<a s=201>MATCH_MP_TAC</a> <a href="#L921">case_th</a> <a s=40>THEN</a> <a s=218>REPEAT</a> <a s=144>CONJ_TAC</a>) <a href="#L914">g</a>
+      <k>if</k> <a s=59>is_forall</a> <a href="#L915">goal_tm</a> <k>then</k>
+	<k>let</k> var, _ = <a s=60>dest_forall</a> <a href="#L915">goal_tm</a> <k>in</k>
+	<k>let</k> ty_name = (fst <a s=23>o</a> <a s=245>dest_type</a> <a s=23>o</a> <a s=8>type_of</a>) <a href="#L919">var</a> <k>in</k>
+	<k>let</k> case_th = Hashtbl.find <a s=234>cases_table</a> <a href="#L920">ty_name</a> <k>in</k>
+	  (<a s=202>MATCH_MP_TAC</a> <a href="#L921">case_th</a> <a s=41>THEN</a> <a s=219>REPEAT</a> <a s=145>CONJ_TAC</a>) <a href="#L914">g</a>
       <k>else</k>
 	failwith <g>"case: not imp or forall"</g>
     <k>else</k>
-      <k>let</k> tm = <a s=90>lhand</a> <a href="#L915">goal_tm</a> <k>in</k>
+      <k>let</k> tm = <a s=91>lhand</a> <a href="#L915">goal_tm</a> <k>in</k>
 	<c>(* A /\ B *)</c>
-	<k>if</k> <a s=162>is_conj</a> <a href="#L926">tm</a> <k>then</k>
-	  (<a s=55>DISCH_THEN</a> (<a s=243>CONJUNCTS_THEN2</a> <a s=244>ASSUME_TAC</a> <a s=66>MP_TAC</a>) <a s=40>THEN</a> <a s=147>POP_ASSUM</a> <a s=66>MP_TAC</a>) <a href="#L914">g</a>
+	<k>if</k> <a s=163>is_conj</a> <a href="#L926">tm</a> <k>then</k>
+	  (<a s=56>DISCH_THEN</a> (<a s=246>CONJUNCTS_THEN2</a> <a s=247>ASSUME_TAC</a> <a s=67>MP_TAC</a>) <a s=41>THEN</a> <a s=148>POP_ASSUM</a> <a s=67>MP_TAC</a>) <a href="#L914">g</a>
 	<c>(* A \/ B *)</c>
-	<k>else</k> <k>if</k> <a s=245>is_disj</a> <a href="#L926">tm</a> <k>then</k>
-	  (<a s=55>DISCH_THEN</a> <a s=221>DISJ_CASES_TAC</a> <a s=40>THEN</a> <a s=147>POP_ASSUM</a> <a s=66>MP_TAC</a>) <a href="#L914">g</a>
+	<k>else</k> <k>if</k> <a s=248>is_disj</a> <a href="#L926">tm</a> <k>then</k>
+	  (<a s=56>DISCH_THEN</a> <a s=223>DISJ_CASES_TAC</a> <a s=41>THEN</a> <a s=148>POP_ASSUM</a> <a s=67>MP_TAC</a>) <a href="#L914">g</a>
         <c>(* ?x. P *)</c>
-	<k>else</k> <k>if</k> <a s=246>is_exists</a> <a href="#L926">tm</a> <k>then</k>
-	  (<a s=247>ONCE_REWRITE_TAC</a>[<a s=85>GSYM</a> <a s=248>LEFT_FORALL_IMP_THM</a>]) <a href="#L914">g</a>
+	<k>else</k> <k>if</k> <a s=249>is_exists</a> <a href="#L926">tm</a> <k>then</k>
+	  (<a s=250>ONCE_REWRITE_TAC</a>[<a s=86>GSYM</a> <a s=251>LEFT_FORALL_IMP_THM</a>]) <a href="#L914">g</a>
 	<k>else</k>
 	  failwith <g>"case: not implemented"</g>;;
 
 
 
 <c>(* elim: works only for num and list *)</c>
-<k>let</k> <d s=249>elim</d> (g:goal) = 
+<k>let</k> <d s=252>elim</d> (g:goal) = 
   <k>let</k> goal_tm = snd <a href="#L942">g</a> <k>in</k>
     <c>(* !a. P *)</c>
-    <k>if</k> <a s=58>is_forall</a> <a href="#L943">goal_tm</a> <k>then</k>
-      <k>let</k> var, _ = <a s=59>dest_forall</a> <a href="#L943">goal_tm</a> <k>in</k>
-      <k>let</k> ty_name = (fst <a s=22>o</a> <a s=242>dest_type</a> <a s=22>o</a> <a s=7>type_of</a>) <a href="#L946">var</a> <k>in</k>
-      <k>let</k> induct_th = Hashtbl.find <a s=240>elim_table</a> <a href="#L947">ty_name</a> <k>in</k>
-	(<a s=201>MATCH_MP_TAC</a> <a href="#L948">induct_th</a> <a s=40>THEN</a> <a s=218>REPEAT</a> <a s=144>CONJ_TAC</a>) <a href="#L942">g</a>
+    <k>if</k> <a s=59>is_forall</a> <a href="#L943">goal_tm</a> <k>then</k>
+      <k>let</k> var, _ = <a s=60>dest_forall</a> <a href="#L943">goal_tm</a> <k>in</k>
+      <k>let</k> ty_name = (fst <a s=23>o</a> <a s=245>dest_type</a> <a s=23>o</a> <a s=8>type_of</a>) <a href="#L946">var</a> <k>in</k>
+      <k>let</k> induct_th = Hashtbl.find <a s=243>elim_table</a> <a href="#L947">ty_name</a> <k>in</k>
+	(<a s=202>MATCH_MP_TAC</a> <a href="#L948">induct_th</a> <a s=41>THEN</a> <a s=219>REPEAT</a> <a s=145>CONJ_TAC</a>) <a href="#L942">g</a>
     <k>else</k>
       failwith <g>"elim: not forall"</g>;;
 
 
 	  
 <c>(* Instantiates the first type variable in the given theorem *)</c>
-<k>let</k> <d s=250>INST_FIRST_TYPE_THEN</d> ty (then_tac:thm_tactic) th =
-  <k>let</k> ty_vars = <a s=184>type_vars_in_term</a> (<a s=44>concl</a> <a href="#L956">th</a>) <k>in</k>
+<k>let</k> <d s=253>INST_FIRST_TYPE_THEN</d> ty (then_tac:thm_tactic) th =
+  <k>let</k> ty_vars = <a s=185>type_vars_in_term</a> (<a s=45>concl</a> <a href="#L956">th</a>) <k>in</k>
   <k>if</k> <a href="#L957">ty_vars</a> = [] <k>then</k>
     failwith <g>"inst_first_type: no type variables in the theorem"</g>
   <k>else</k>
-    <a href="#L956">then_tac</a> (<a s=185>INST_TYPE</a> [(<a href="#L956">ty</a>, <a s=112>hd</a> <a href="#L957">ty_vars</a>)] <a href="#L956">th</a>);;
+    <a href="#L956">then_tac</a> (<a s=186>INST_TYPE</a> [(<a href="#L956">ty</a>, <a s=113>hd</a> <a href="#L957">ty_vars</a>)] <a href="#L956">th</a>);;
 
 
 <c>(* Replaces all occurrences of distinct '_' with unique variables *)</c>
-<k>let</k> <d s=251>transform_pattern</d> pat_tm =
-  <k>let</k> names = ref (<a s=10>map</a> (fst <a s=22>o</a> <a s=11>dest_var</a>) (<a s=12>frees</a> <a href="#L965">pat_tm</a>)) <k>in</k>
+<k>let</k> <d s=254>transform_pattern</d> pat_tm =
+  <k>let</k> names = ref (<a s=11>map</a> (fst <a s=23>o</a> <a s=12>dest_var</a>) (<a s=13>frees</a> <a href="#L965">pat_tm</a>)) <k>in</k>
   <k>let</k> <k>rec</k> transform tm =
     <k>match</k> <a href="#L967">tm</a> <k>with</k>
       | Abs(x_tm, b_tm) -&gt; 
-	  <k>let</k> _ = <a href="#L966">names</a> := (fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L969">x_tm</a> :: !<a href="#L966">names</a> <k>in</k>
-	    <a s=252>mk_abs</a> (<a href="#L969">x_tm</a>, <a href="#L967">transform</a> <a href="#L969">b_tm</a>)
+	  <k>let</k> _ = <a href="#L966">names</a> := (fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L969">x_tm</a> :: !<a href="#L966">names</a> <k>in</k>
+	    <a s=255>mk_abs</a> (<a href="#L969">x_tm</a>, <a href="#L967">transform</a> <a href="#L969">b_tm</a>)
       | Comb(l_tm, r_tm) -&gt; 
-	  <a s=253>mk_comb</a> (<a href="#L967">transform</a> <a href="#L972">l_tm</a>, <a href="#L967">transform</a> <a href="#L972">r_tm</a>)
+	  <a s=256>mk_comb</a> (<a href="#L967">transform</a> <a href="#L972">l_tm</a>, <a href="#L967">transform</a> <a href="#L972">r_tm</a>)
       | Var (<g>"_"</g>, ty) -&gt;
-	  <k>let</k> name = <a s=148>generate_fresh_name</a> !<a href="#L966">names</a> <a href="#L967">tm</a> <k>in</k>
+	  <k>let</k> name = <a s=149>generate_fresh_name</a> !<a href="#L966">names</a> <a href="#L967">tm</a> <k>in</k>
 	  <k>let</k> _ = <a href="#L966">names</a> := <a href="#L975">name</a> :: !<a href="#L966">names</a> <k>in</k>
-	    <a s=14>mk_var</a> (<a href="#L975">name</a>, <a href="#L974">ty</a>)
+	    <a s=15>mk_var</a> (<a href="#L975">name</a>, <a href="#L974">ty</a>)
       | _ -&gt; <a href="#L967">tm</a> <k>in</k>
     <a href="#L967">transform</a> <a href="#L965">pat_tm</a>;;
 
 
-<k>let</k> <d s=254>wild_frees</d> tm =
-  <a s=82>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L983">tm</a>).[0] = '_') (<a s=12>frees</a> <a href="#L982">tm</a>);;
+<k>let</k> <d s=257>wild_frees</d> tm =
+  <a s=83>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L983">tm</a>).[0] = '_') (<a s=13>frees</a> <a href="#L982">tm</a>);;
 
-<k>let</k> <d s=255>nwild_frees</d> tm =
-  <a s=82>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=22>o</a> <a s=11>dest_var</a>) <a href="#L986">tm</a>).[0] &lt;&gt; '_') (<a s=12>frees</a> <a href="#L985">tm</a>);;
+<k>let</k> <d s=258>nwild_frees</d> tm =
+  <a s=83>filter</a> (<k>fun</k> tm -&gt; ((fst <a s=23>o</a> <a s=12>dest_var</a>) <a href="#L986">tm</a>).[0] &lt;&gt; '_') (<a s=13>frees</a> <a href="#L985">tm</a>);;
 
 
 <c>(* congr_tac *)</c>
-<k>let</k> <d s=256>congr_tac</d> pat_tm goal =
+<k>let</k> <d s=259>congr_tac</d> pat_tm goal =
   <k>let</k> goal_tm = snd <a href="#L990">goal</a> <k>in</k>
-  <k>let</k> context_vars = <a s=43>get_context_vars</a> <a href="#L990">goal</a> <k>in</k>
-  <k>let</k> pat = <a s=251>transform_pattern</a> <a href="#L990">pat_tm</a> <k>in</k>
-  <k>let</k> f0_vars = <a s=255>nwild_frees</a> <a href="#L993">pat</a> <k>in</k>
-  <k>let</k> pattern = <a s=75>inst_context_vars</a> <a href="#L992">context_vars</a> <a href="#L994">f0_vars</a> <a href="#L993">pat</a> <k>in</k>
-  <k>let</k> const_pat = <a s=255>nwild_frees</a> <a href="#L995">pattern</a> <k>in</k>
-  <k>let</k> wild_pat = <a s=254>wild_frees</a> <a href="#L995">pattern</a> <k>in</k>
+  <k>let</k> context_vars = <a s=44>get_context_vars</a> <a href="#L990">goal</a> <k>in</k>
+  <k>let</k> pat = <a s=254>transform_pattern</a> <a href="#L990">pat_tm</a> <k>in</k>
+  <k>let</k> f0_vars = <a s=258>nwild_frees</a> <a href="#L993">pat</a> <k>in</k>
+  <k>let</k> pattern = <a s=76>inst_context_vars</a> <a href="#L992">context_vars</a> <a href="#L994">f0_vars</a> <a href="#L993">pat</a> <k>in</k>
+  <k>let</k> const_pat = <a s=258>nwild_frees</a> <a href="#L995">pattern</a> <k>in</k>
+  <k>let</k> wild_pat = <a s=257>wild_frees</a> <a href="#L995">pattern</a> <k>in</k>
 
-  <k>let</k> lhs, rhs = <a s=257>dest_eq</a> <a href="#L991">goal_tm</a> <k>in</k>
+  <k>let</k> lhs, rhs = <a s=260>dest_eq</a> <a href="#L991">goal_tm</a> <k>in</k>
   <k>let</k> lm, rm =
-    <a s=72>term_match</a> <a href="#L996">const_pat</a> <a href="#L995">pattern</a> <a href="#L999">lhs</a>, <a s=72>term_match</a> <a href="#L996">const_pat</a> <a href="#L995">pattern</a> <a s=104>rhs</a> <k>in</k>
-  <k>let</k> eq_tms = <a s=10>map</a> 
-    (<k>fun</k> tm -&gt; <a s=64>mk_eq</a> (<a s=73>instantiate</a> <a href="#L1000">lm</a> <a href="#L1003">tm</a>, <a s=73>instantiate</a> rm <a href="#L1003">tm</a>)) <a href="#L997">wild_pat</a> <k>in</k>
-  <k>let</k> eq_tm = <a s=17>itlist</a> (<a s=258>curry</a> <a s=178>mk_imp</a>) <a href="#L1002">eq_tms</a> <a href="#L991">goal_tm</a> <k>in</k>
-  <k>let</k> eq_thm = <a s=259>EQT_ELIM</a> (<a s=260>SIMP_CONV</a>[] <a href="#L1004">eq_tm</a>) <k>in</k>
-    (<a s=200>apply_tac</a> <a href="#L1005">eq_thm</a> <a s=40>THEN</a> <a s=218>REPEAT</a> <a s=144>CONJ_TAC</a>) <a href="#L990">goal</a>;;
+    <a s=73>term_match</a> <a href="#L996">const_pat</a> <a href="#L995">pattern</a> <a href="#L999">lhs</a>, <a s=73>term_match</a> <a href="#L996">const_pat</a> <a href="#L995">pattern</a> <a s=105>rhs</a> <k>in</k>
+  <k>let</k> eq_tms = <a s=11>map</a> 
+    (<k>fun</k> tm -&gt; <a s=65>mk_eq</a> (<a s=74>instantiate</a> <a href="#L1000">lm</a> <a href="#L1003">tm</a>, <a s=74>instantiate</a> rm <a href="#L1003">tm</a>)) <a href="#L997">wild_pat</a> <k>in</k>
+  <k>let</k> eq_tm = <a s=18>itlist</a> (<a s=261>curry</a> <a s=179>mk_imp</a>) <a href="#L1002">eq_tms</a> <a href="#L991">goal_tm</a> <k>in</k>
+  <k>let</k> eq_thm = <a s=262>EQT_ELIM</a> (<a s=263>SIMP_CONV</a>[] <a href="#L1004">eq_tm</a>) <k>in</k>
+    (<a s=201>apply_tac</a> <a href="#L1005">eq_thm</a> <a s=41>THEN</a> <a s=219>REPEAT</a> <a s=145>CONJ_TAC</a>) <a href="#L990">goal</a>;;
 
 
 <c>(* Eliminates the first antecedent of a goal *)</c>
-<k>let</k> <d s=261>elim_fst_ants_tac</d> =
+<k>let</k> <d s=264>elim_fst_ants_tac</d> =
   <k>let</k> gen_elim_thm tm =
-    <k>let</k> vars, tm1 = <a s=262>strip_forall</a> <a href="#L1011">tm</a> <k>in</k>
-    <k>let</k> ants_tm, concl_tm = <a s=52>dest_imp</a> tm1 <k>in</k>
-    <k>let</k> th1 = <a s=263>ASSUME</a> (<a s=17>itlist</a> (<a s=258>curry</a> <a s=16>mk_forall</a>) <a href="#L1012">vars</a> concl_tm) <k>in</k>
-    <k>let</k> th2 = <a s=92>DISCH</a> <a href="#L1013">ants_tm</a> (<a s=264>SPECL</a> <a href="#L1012">vars</a> <a href="#L1014">th1</a>) <k>in</k>
-      <a s=265>DISCH_ALL</a> (<a s=17>itlist</a> <a s=122>GEN</a> <a href="#L1012">vars</a> <a href="#L1015">th2</a>) <k>in</k>
+    <k>let</k> vars, tm1 = <a s=265>strip_forall</a> <a href="#L1011">tm</a> <k>in</k>
+    <k>let</k> ants_tm, concl_tm = <a s=53>dest_imp</a> tm1 <k>in</k>
+    <k>let</k> th1 = <a s=266>ASSUME</a> (<a s=18>itlist</a> (<a s=261>curry</a> <a s=17>mk_forall</a>) <a href="#L1012">vars</a> concl_tm) <k>in</k>
+    <k>let</k> th2 = <a s=93>DISCH</a> <a href="#L1013">ants_tm</a> (<a s=267>SPECL</a> <a href="#L1012">vars</a> <a href="#L1014">th1</a>) <k>in</k>
+      <a s=268>DISCH_ALL</a> (<a s=18>itlist</a> <a s=123>GEN</a> <a href="#L1012">vars</a> <a href="#L1015">th2</a>) <k>in</k>
     <k>fun</k> (g:goal) -&gt;
       <k>let</k> goal_tm = snd <a href="#L1017">g</a> <k>in</k>
       <k>let</k> elim_th = <a href="#L1011">gen_elim_thm</a> <a href="#L1018">goal_tm</a> <k>in</k>
-	<a s=201>MATCH_MP_TAC</a> <a href="#L1019">elim_th</a> <a href="#L1017">g</a>;;
+	<a s=202>MATCH_MP_TAC</a> <a href="#L1019">elim_th</a> <a href="#L1017">g</a>;;
 
 
 <c>(* If a goal has the form ssreflect_eq ==&gt; P then the equality is introduced as
    an assumption.
    If a goal has the form !x. ssreflect_eq ==&gt; P then the equality is eliminated *)</c>
-<k>let</k> <d s=266>process_fst_eq_tac</d> (g:goal) =
-  <k>let</k> vars, g_tm = <a s=262>strip_forall</a> (snd <a href="#L1026">g</a>) <k>in</k>
+<k>let</k> <d s=269>process_fst_eq_tac</d> (g:goal) =
+  <k>let</k> vars, g_tm = <a s=265>strip_forall</a> (snd <a href="#L1026">g</a>) <k>in</k>
   <k>let</k> tac =
     <k>try</k>
-      <k>let</k> eq_tm = (<a s=51>rator</a> <a s=22>o</a> fst <a s=22>o</a> <a s=52>dest_imp</a>) g_tm <k>in</k>
-      <k>let</k> label = (fst <a s=22>o</a> <a s=11>dest_var</a> <a s=22>o</a> <a s=54>rand</a>) <a href="#L1030">eq_tm</a> <k>in</k>
-	<k>if</k> (fst <a s=22>o</a> <a s=53>dest_const</a> <a s=22>o</a> <a s=51>rator</a>) <a href="#L1030">eq_tm</a> = <g>"ssreflect_eq"</g> <k>then</k>
-	  <k>if</k> <a s=9>length</a> <a href="#L1027">vars</a> = 0 <k>then</k>
-	    <a s=55>DISCH_THEN</a> (<a s=56>LABEL_TAC</a> <a href="#L1031">label</a> <a s=22>o</a> <a s=57>PURE_ONCE_REWRITE_RULE</a>[<a s=0>ssreflect_eq_def</a>])
+      <k>let</k> eq_tm = (<a s=52>rator</a> <a s=23>o</a> fst <a s=23>o</a> <a s=53>dest_imp</a>) g_tm <k>in</k>
+      <k>let</k> label = (fst <a s=23>o</a> <a s=12>dest_var</a> <a s=23>o</a> <a s=55>rand</a>) <a href="#L1030">eq_tm</a> <k>in</k>
+	<k>if</k> (fst <a s=23>o</a> <a s=54>dest_const</a> <a s=23>o</a> <a s=52>rator</a>) <a href="#L1030">eq_tm</a> = <g>"ssreflect_eq"</g> <k>then</k>
+	  <k>if</k> <a s=10>length</a> <a href="#L1027">vars</a> = 0 <k>then</k>
+	    <a s=56>DISCH_THEN</a> (<a s=57>LABEL_TAC</a> <a href="#L1031">label</a> <a s=23>o</a> <a s=58>PURE_ONCE_REWRITE_RULE</a>[<a s=0>ssreflect_eq_def</a>])
 	  <k>else</k>
-	    <a s=261>elim_fst_ants_tac</a>
+	    <a s=264>elim_fst_ants_tac</a>
       <k>else</k>
-	<a s=36>ALL_TAC</a>
-    <k>with</k> Failure _ -&gt; <a s=36>ALL_TAC</a> <k>in</k>
+	<a s=37>ALL_TAC</a>
+    <k>with</k> Failure _ -&gt; <a s=37>ALL_TAC</a> <k>in</k>
     <a href="#L1028">tac</a> <a href="#L1026">g</a>;;
 
 
 <c>(* Discharges a term by generalizing all occurences of this term first *)</c>
-<k>let</k> <d s=267>disch_tm_eq_tac</d> eq_name occs tm (g : goal) =
-  <k>let</k> tm0 = <a s=153>prepare_term</a> <a href="#L1044">tm</a> <a href="#L1044">g</a> <k>in</k>
-  <k>let</k> name = <a s=148>generate_fresh_name</a> ((fst <a s=22>o</a> <a s=76>unzip</a>) (<a s=43>get_context_vars</a> <a href="#L1044">g</a>)) <a href="#L1044">tm</a> <k>in</k>
-  <k>let</k> eq_var = <a s=14>mk_var</a> (<a href="#L1044">eq_name</a>, <a s=268>aty</a>) <k>in</k>
-  <k>let</k> new_tm = <a s=14>mk_var</a> (<a href="#L1046">name</a>, <a s=7>type_of</a> <a href="#L1045">tm0</a>) <k>in</k>
-  <k>let</k> abbrev_tm = <a s=64>mk_eq</a> (<a href="#L1048">new_tm</a>, <a href="#L1045">tm0</a>) <k>in</k>
-    (<m c=1>ABBREV_TAC</m> <a href="#L1049">abbrev_tm</a> <a s=40>THEN</a> 
-       <a s=69>EXPAND_TAC</a> <a href="#L1046">name</a> <a s=40>THEN</a>
-       <a s=269>FIRST_ASSUM</a> (<k>fun</k> th -&gt; <a s=48>TRY</a> (<a s=111>new_rewrite</a> <a href="#L1044">occs</a> [] <a href="#L1052">th</a>)) <a s=40>THEN</a>
-       <a s=147>POP_ASSUM</a> (<a s=66>MP_TAC</a> <a s=22>o</a> <a s=57>PURE_ONCE_REWRITE_RULE</a>[<a s=85>GSYM</a> (<a s=161>SPEC</a> <a href="#L1047">eq_var</a> <a s=0>ssreflect_eq_def</a>)]) <a s=40>THEN</a>
-       <a s=155>SPEC_TAC</a> (<a href="#L1048">new_tm</a>, <a href="#L1048">new_tm</a>)) <a href="#L1044">g</a>;;
+<k>let</k> <d s=270>disch_tm_eq_tac</d> eq_name occs tm (g : goal) =
+  <k>let</k> tm0 = <a s=154>prepare_term</a> <a href="#L1044">tm</a> <a href="#L1044">g</a> <k>in</k>
+  <k>let</k> name = <a s=149>generate_fresh_name</a> ((fst <a s=23>o</a> <a s=77>unzip</a>) (<a s=44>get_context_vars</a> <a href="#L1044">g</a>)) <a href="#L1044">tm</a> <k>in</k>
+  <k>let</k> eq_var = <a s=15>mk_var</a> (<a href="#L1044">eq_name</a>, <a s=271>aty</a>) <k>in</k>
+  <k>let</k> new_tm = <a s=15>mk_var</a> (<a href="#L1046">name</a>, <a s=8>type_of</a> <a href="#L1045">tm0</a>) <k>in</k>
+  <k>let</k> abbrev_tm = <a s=65>mk_eq</a> (<a href="#L1048">new_tm</a>, <a href="#L1045">tm0</a>) <k>in</k>
+    (<m c=1>ABBREV_TAC</m> <a href="#L1049">abbrev_tm</a> <a s=41>THEN</a> 
+       <a s=70>EXPAND_TAC</a> <a href="#L1046">name</a> <a s=41>THEN</a>
+       <a s=272>FIRST_ASSUM</a> (<k>fun</k> th -&gt; <a s=49>TRY</a> (<a s=112>new_rewrite</a> <a href="#L1044">occs</a> [] <a href="#L1052">th</a>)) <a s=41>THEN</a>
+       <a s=148>POP_ASSUM</a> (<a s=67>MP_TAC</a> <a s=23>o</a> <a s=58>PURE_ONCE_REWRITE_RULE</a>[<a s=86>GSYM</a> (<a s=162>SPEC</a> <a href="#L1047">eq_var</a> <a s=0>ssreflect_eq_def</a>)]) <a s=41>THEN</a>
+       <a s=156>SPEC_TAC</a> (<a href="#L1048">new_tm</a>, <a href="#L1048">new_tm</a>)) <a href="#L1044">g</a>;;
 
 
 <c>(* Discharges a term and generates an equality *)</c>
-<k>let</k> <d s=270>disch_eq_tac</d> eq_name occs arg =
-  <a s=267>disch_tm_eq_tac</a> <a href="#L1058">eq_name</a> <a href="#L1058">occs</a> (<a s=19>get_arg_term</a> <a href="#L1058">arg</a>);;
+<k>let</k> <d s=273>disch_eq_tac</d> eq_name occs arg =
+  <a s=270>disch_tm_eq_tac</a> <a href="#L1058">eq_name</a> <a href="#L1058">occs</a> (<a s=20>get_arg_term</a> <a href="#L1058">arg</a>);;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[88,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[465,"../../../hol-light/bool.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[463,"../../../hol-light/basics.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[471,"../../../hol-light/class.ml.html"],[490,"../../../hol-light/int.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[42,"../../formal_lp/hypermap/main/test_hard.hl.html"],[504,"../../../hol-light/parser.ml.html"],[92,"../../text_formalization/build/use_serialization.hl.html"],[494,"../../../hol-light/lists.ml.html"],[502,"../../../hol-light/nums.ml.html"],[488,"../../../hol-light/ind_types.ml.html"]];window.HOLDOC_SYMBOLS=[[0,2,0],[1,575,19],[2,150,27],[3,254,42],[4,244,70],[0,2,87],[0,6,1],[5,234,19],[5,195,13],[6,210,37],[6,48,12],[5,279,28],[5,295,32],[6,298,56],[5,257,24],[7,749,71],[4,246,29],[6,118,23],[0,27,2],[0,32,3],[0,37,4],[0,44,5],[6,28,7],[0,45,6],[0,46,7],[0,49,8],[0,57,9],[0,57,10],[1,136,9],[6,253,45],[8,19,1],[8,82,3],[6,282,50],[8,90,4],[8,17,0],[6,184,32],[8,177,14],[0,97,11],[8,873,112],[0,104,12],[8,134,8],[8,167,11],[8,204,22],[0,112,13],[5,492,52],[6,367,64],[6,245,43],[0,120,14],[8,180,15],[8,291,41],[0,125,15],[5,405,40],[9,328,41],[5,282,29],[5,410,41],[8,639,79],[8,244,31],[10,646,47],[9,330,42],[9,331,43],[8,518,65],[8,472,62],[9,327,40],[0,166,16],[5,657,72],[6,123,24],[8,446,58],[10,748,79],[3,255,43],[10,766,80],[8,458,60],[0,191,17],[1,165,10],[1,71,7],[0,211,18],[0,225,19],[6,318,59],[6,134,26],[9,196,21],[5,377,39],[0,238,20],[0,246,21],[6,215,38],[0,259,22],[10,642,45],[11,373,43],[12,329,53],[12,95,15],[4,277,34],[4,152,16],[11,22,0],[4,196,22],[4,181,20],[5,652,71],[9,342,51],[13,171,19],[13,371,52],[4,429,74],[4,426,73],[4,85,8],[0,284,23],[0,300,24],[5,285,30],[11,62,6],[11,26,2],[11,57,5],[5,288,31],[9,98,9],[5,521,55],[7,750,72],[5,669,73],[0,332,25],[6,38,10],[9,496,72],[11,24,1],[6,20,3],[1,101,8],[6,288,53],[8,192,19],[8,350,46],[8,762,100],[8,134,9],[4,302,37],[10,664,54],[13,293,37],[6,43,11],[0,415,26],[1,447,15],[10,662,53],[11,306,37],[10,666,55],[0,475,27],[10,675,59],[8,171,12],[0,478,28],[10,732,73],[0,482,29],[8,189,18],[14,2190,493],[15,566,41],[16,101,13],[14,701,332],[14,2327,496],[0,486,30],[8,538,67],[8,451,59],[0,491,31],[8,259,34],[0,503,32],[6,93,19],[6,235,41],[5,245,20],[0,515,33],[0,522,34],[0,530,35],[8,466,61],[0,546,36],[0,555,37],[4,98,68],[4,159,69],[9,238,25],[4,249,31],[9,323,37],[1,501,17],[0,588,38],[4,77,67],[17,378,32],[6,70,16],[0,609,39],[4,286,35],[0,633,40],[4,67,4],[6,274,48],[0,661,41],[8,705,92],[0,669,42],[0,677,43],[4,247,30],[4,161,18],[0,688,44],[9,335,46],[8,474,64],[3,256,44],[0,696,45],[5,329,36],[5,559,60],[0,705,46],[0,718,47],[4,79,6],[0,721,48],[0,733,49],[0,757,50],[0,776,51],[0,792,52],[0,798,53],[0,804,54],[0,808,55],[0,811,56],[0,816,57],[0,820,58],[0,825,59],[8,582,73],[8,574,72],[0,843,60],[0,848,61],[18,564,24],[4,294,36],[0,868,62],[8,991,126],[0,871,63],[0,875,64],[10,648,48],[12,67,10],[13,479,63],[0,876,65],[8,907,115],[3,150,22],[19,4,0],[8,183,16],[8,688,89],[20,182,37],[8,556,70],[8,698,91],[8,645,81],[0,881,66],[2,102,21],[0,882,67],[21,69,36],[21,177,23],[0,886,68],[22,970,41],[0,889,69],[0,898,70],[0,899,71],[22,974,43],[0,900,72],[0,901,73],[21,96,15],[21,156,19],[0,902,74],[0,904,75],[0,914,76],[5,154,7],[8,620,75],[8,249,32],[9,338,48],[9,334,45],[10,670,57],[12,337,55],[0,942,77],[0,956,78],[0,965,79],[5,264,26],[5,269,27],[0,982,80],[0,985,81],[0,990,82],[5,423,43],[6,16,1],[4,81,7],[10,720,67],[0,1010,83],[9,332,44],[5,541,57],[4,263,32],[4,192,21],[0,1026,84],[0,1044,85],[5,197,14],[8,273,38],[0,1058,86]];window.HOLDOC_SETS=[[1,2,3],[67,68],[95,96],[139,140],[141,142],[181,182],[215,216,217],[237,238]];</script>
+<script>window.HOLDOC_FILES=[[88,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[465,"../../../hol-light/bool.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[463,"../../../hol-light/basics.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[471,"../../../hol-light/class.ml.html"],[490,"../../../hol-light/int.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[42,"../../formal_lp/hypermap/main/test_hard.hl.html"],[504,"../../../hol-light/parser.ml.html"],[92,"../../text_formalization/build/use_serialization.hl.html"],[488,"../../../hol-light/ind_types.ml.html"],[494,"../../../hol-light/lists.ml.html"],[502,"../../../hol-light/nums.ml.html"]];window.HOLDOC_SYMBOLS=[[0,2,0],[1,575,19],[2,150,27],[3,254,42],[4,244,70],[0,2,87],[5,114,75],[0,6,1],[5,234,19],[5,195,13],[6,210,37],[6,48,12],[5,279,28],[5,295,32],[6,298,56],[5,257,24],[7,749,71],[4,246,29],[6,118,23],[0,27,2],[0,32,3],[0,37,4],[0,44,5],[6,28,7],[0,45,6],[0,46,7],[0,49,8],[0,57,9],[0,57,10],[1,136,9],[6,253,45],[8,19,1],[8,82,3],[6,282,50],[8,90,4],[8,17,0],[6,184,32],[8,177,14],[0,97,11],[8,873,112],[0,104,12],[8,134,8],[8,167,11],[8,204,22],[0,112,13],[5,492,52],[6,367,64],[6,245,43],[0,120,14],[8,180,15],[8,291,41],[0,125,15],[5,405,40],[9,328,41],[5,282,29],[5,410,41],[8,639,79],[8,244,31],[10,646,47],[9,330,42],[9,331,43],[8,518,65],[8,472,62],[9,327,40],[0,166,16],[5,657,72],[6,123,24],[8,446,58],[10,748,79],[3,255,43],[10,766,80],[8,458,60],[0,191,17],[1,165,10],[1,71,7],[0,211,18],[0,225,19],[6,318,59],[6,134,26],[9,196,21],[5,377,39],[0,238,20],[0,246,21],[6,215,38],[0,259,22],[10,642,45],[11,373,43],[12,329,53],[12,95,15],[4,277,34],[4,152,16],[11,22,0],[4,196,22],[4,181,20],[5,652,71],[9,342,51],[13,171,19],[13,371,52],[4,429,74],[4,426,73],[4,85,8],[0,284,23],[0,300,24],[5,285,30],[11,62,6],[11,26,2],[11,57,5],[5,288,31],[9,98,9],[5,521,55],[7,750,72],[5,669,73],[0,332,25],[6,38,10],[9,496,72],[11,24,1],[6,20,3],[1,101,8],[6,288,53],[8,192,19],[8,350,46],[8,762,100],[8,134,9],[4,302,37],[10,664,54],[13,293,37],[6,43,11],[0,415,26],[1,447,15],[10,662,53],[11,306,37],[10,666,55],[0,475,27],[10,675,59],[8,171,12],[0,478,28],[10,732,73],[0,482,29],[8,189,18],[14,2190,493],[15,566,41],[16,101,13],[14,701,332],[14,2327,496],[0,486,30],[8,538,67],[8,451,59],[0,491,31],[8,259,34],[0,503,32],[6,93,19],[6,235,41],[5,245,20],[0,515,33],[0,522,34],[0,530,35],[8,466,61],[0,546,36],[0,555,37],[4,98,68],[4,159,69],[9,238,25],[4,249,31],[9,323,37],[1,501,17],[0,588,38],[4,77,67],[17,378,32],[6,70,16],[0,609,39],[4,286,35],[0,633,40],[4,67,4],[6,274,48],[0,661,41],[8,705,92],[0,669,42],[0,677,43],[4,247,30],[4,161,18],[0,688,44],[9,335,46],[8,474,64],[3,256,44],[0,696,45],[5,329,36],[5,559,60],[0,705,46],[0,718,47],[4,79,6],[0,721,48],[0,733,49],[0,757,50],[0,776,51],[0,792,52],[0,798,53],[0,804,54],[0,808,55],[0,811,56],[0,816,57],[0,820,58],[0,825,59],[8,582,73],[8,574,72],[0,843,60],[0,848,61],[18,564,24],[4,294,36],[0,868,62],[8,991,126],[0,871,63],[0,875,64],[10,648,48],[12,67,10],[13,479,63],[0,876,65],[8,907,115],[3,150,22],[19,4,0],[8,183,16],[8,688,89],[20,976,92],[21,182,37],[8,556,70],[8,698,91],[8,645,81],[0,881,66],[2,102,21],[0,882,67],[22,69,36],[22,62,38],[22,177,23],[0,886,68],[20,970,41],[0,889,69],[0,898,70],[0,899,71],[20,974,43],[0,900,72],[0,901,73],[22,96,15],[22,156,19],[0,902,74],[0,904,75],[0,914,76],[5,154,7],[8,620,75],[8,249,32],[9,338,48],[9,334,45],[10,670,57],[12,337,55],[0,942,77],[0,956,78],[0,965,79],[5,264,26],[5,269,27],[0,982,80],[0,985,81],[0,990,82],[5,423,43],[6,16,1],[4,81,7],[10,720,67],[0,1010,83],[9,332,44],[5,541,57],[4,263,32],[4,192,21],[0,1026,84],[0,1044,85],[5,197,14],[8,273,38],[0,1058,86]];window.HOLDOC_SETS=[[1,2,3],[68,69],[96,97],[140,141],[142,143],[182,183],[216,217,218],[240,241]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

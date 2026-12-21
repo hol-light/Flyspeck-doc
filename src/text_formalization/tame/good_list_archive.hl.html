@@ -93,59 +93,59 @@
 <k>open</k> <a s=12>List_conversions</a>;;
 
 <k>let</k> <d s=13>create_num_list</d> =
-  <k>let</k> num_type = <t>`:num`</t> <k>in</k>
-  <k>let</k> num_list_type = <t>`:(num)list`</t> <k>in</k>
+  <k>let</k> num_type = <t>`:<a s=14>num</a>`</t> <k>in</k>
+  <k>let</k> num_list_type = <t>`:(<a s=14>num</a>)<a s=15>list</a>`</t> <k>in</k>
   <k>fun</k> ll -&gt;
-    <k>let</k> mk_num n = <a s=14>rand</a> (<a s=15>Arith_num</a>.<a s=16>mk_small_numeral_array</a> <a href="#L67">n</a>) <k>in</k>
-    <k>let</k> s1 = <a s=17>map</a> (<a s=17>map</a> <a href="#L67">mk_num</a>) <a href="#L66">ll</a> <k>in</k>
-    <k>let</k> s2 = <a s=17>map</a> (<k>fun</k> l -&gt; <a s=18>mk_list</a> (<a href="#L69">l</a>, <a href="#L64">num_type</a>)) <a href="#L68">s1</a> <k>in</k>
-    <a s=18>mk_list</a> (<a href="#L69">s2</a>, <a href="#L65">num_list_type</a>);;
+    <k>let</k> mk_num n = <a s=16>rand</a> (<a s=17>Arith_num</a>.<a s=18>mk_small_numeral_array</a> <a href="#L67">n</a>) <k>in</k>
+    <k>let</k> s1 = <a s=19>map</a> (<a s=19>map</a> <a href="#L67">mk_num</a>) <a href="#L66">ll</a> <k>in</k>
+    <k>let</k> s2 = <a s=19>map</a> (<k>fun</k> l -&gt; <a s=20>mk_list</a> (<a href="#L69">l</a>, <a href="#L64">num_type</a>)) <a href="#L68">s1</a> <k>in</k>
+    <a s=20>mk_list</a> (<a href="#L69">s2</a>, <a href="#L65">num_list_type</a>);;
 
-<k>let</k> <d s=19>archive_const_ids</d>, <d s=20>archive_list</d>, <d s=21>archive_const_def</d> =
-  <k>let</k> lhs = <a s=22>mk_var</a> (<a s=3>archive_const_name</a>, <t>`:(((num)list)list)list`</t>) <k>in</k>
-  <k>let</k> list1 = <a s=23>Archive_all</a>.<a s=24>tame_list</a> <k>in</k>
+<k>let</k> <d s=21>archive_const_ids</d>, <d s=22>archive_list</d>, <d s=23>archive_const_def</d> =
+  <k>let</k> lhs = <a s=24>mk_var</a> (<a s=3>archive_const_name</a>, <t>`:(((<a s=14>num</a>)<a s=15>list</a>)<a s=15>list</a>)<a s=15>list</a>`</t>) <k>in</k>
+  <k>let</k> list1 = <a s=25>Archive_all</a>.<a s=26>tame_list</a> <k>in</k>
 <c>(*  let list0 = Glpk_link.strip_archive (!Lpproc.archiveraw) in *)</c>
 <c>(*  let list1 = map Glpk_link.convert_to_list list0 in *)</c>
   <k>let</k> list = 
     <k>if</k> <a s=4>test_archive_ids</a> = [] <k>then</k>
       <a href="#L74">list1</a>
     <k>else</k>
-      <a s=25>filter</a> (<k>fun</k> (id, _,_) -&gt; <a s=26>mem</a> <a href="#L81">id</a> <a s=4>test_archive_ids</a>) <a href="#L74">list1</a> <k>in</k>
-  <k>let</k> list_ids, list_tms = <a s=27>unzip</a> (<a s=17>map</a> (<k>fun</k> (id, _, l) -&gt; <a href="#L82">id</a>, <a s=13>create_num_list</a> <a href="#L82">l</a>) <a href="#L77">list</a>) <k>in</k>
-  <k>let</k> rhs = <a s=18>mk_list</a> (list_tms, <t>`:((num)list)list`</t>) <k>in</k>
-  <k>let</k> eq_tm = <a s=28>mk_eq</a> (<a href="#L73">lhs</a>, <a href="#L83">rhs</a>) <k>in</k>
+      <a s=27>filter</a> (<k>fun</k> (id, _,_) -&gt; <a s=28>mem</a> <a href="#L81">id</a> <a s=4>test_archive_ids</a>) <a href="#L74">list1</a> <k>in</k>
+  <k>let</k> list_ids, list_tms = <a s=29>unzip</a> (<a s=19>map</a> (<k>fun</k> (id, _, l) -&gt; <a href="#L82">id</a>, <a s=13>create_num_list</a> <a href="#L82">l</a>) <a href="#L77">list</a>) <k>in</k>
+  <k>let</k> rhs = <a s=20>mk_list</a> (list_tms, <t>`:((<a s=14>num</a>)<a s=15>list</a>)<a s=15>list</a>`</t>) <k>in</k>
+  <k>let</k> eq_tm = <a s=30>mk_eq</a> (<a href="#L73">lhs</a>, <a href="#L83">rhs</a>) <k>in</k>
     <a href="#L82">list_ids</a>, <a href="#L77">list</a>, <m c=1>new_definition</m> <a href="#L84">eq_tm</a>;;
 
-<k>let</k> <d s=32>archive_const</d> = <a s=33>lhand</a> (<a s=34>concl</a> <a s=21>archive_const_def</a>);;
+<k>let</k> <d s=34>archive_const</d> = <a s=35>lhand</a> (<a s=36>concl</a> <a s=23>archive_const_def</a>);;
 
-<k>let</k> <d s=35>good_list_archive</d>, <d s=36>good_list_archive_table</d> =
-  <k>let</k> n = <a s=37>length</a> <a s=19>archive_const_ids</a> <k>in</k>
+<k>let</k> <d s=37>good_list_archive</d>, <d s=38>good_list_archive_table</d> =
+  <k>let</k> n = <a s=39>length</a> <a s=21>archive_const_ids</a> <k>in</k>
   <k>let</k> i = ref 0 <k>in</k>
-  <k>let</k> table = Hashtbl.create (<a s=37>length</a> <a s=19>archive_const_ids</a>) <k>in</k>
-  <k>let</k> ids = ref <a s=19>archive_const_ids</a> <k>in</k>
+  <k>let</k> table = Hashtbl.create (<a s=39>length</a> <a s=21>archive_const_ids</a>) <k>in</k>
+  <k>let</k> ids = ref <a s=21>archive_const_ids</a> <k>in</k>
   <k>let</k> good_conv tm = 
-    <k>let</k> id = <a s=38>hd</a> !<a href="#L93">ids</a> <k>in</k>
-    <k>let</k> _ = <a href="#L93">ids</a> := <a s=39>tl</a> !<a href="#L93">ids</a> <k>in</k>
+    <k>let</k> id = <a s=40>hd</a> !<a href="#L93">ids</a> <k>in</k>
+    <k>let</k> _ = <a href="#L93">ids</a> := <a s=41>tl</a> !<a href="#L93">ids</a> <k>in</k>
     <k>let</k> _ = incr <a href="#L91">i</a> <k>in</k>
     <k>let</k> _ = <k>if</k> ((!<a href="#L91">i</a> - 1) <k>mod</k> 100 = 0 || !<a href="#L91">i</a> &gt;= <a href="#L90">n</a>) <k>then</k> <m c=2>report</m> (sprintf <g>"%d / %d"</g> !<a href="#L91">i</a> <a href="#L90">n</a>) <k>in</k>
-    <k>let</k> raw_tm = <a s=14>rand</a> <a href="#L94">tm</a> <k>in</k>
-    <k>let</k> th0 = <a s=42>eval_good_list0</a> <a href="#L99">raw_tm</a> (<a s=43>eval_list_of_darts</a> <a href="#L99">raw_tm</a>) <k>in</k>
+    <k>let</k> raw_tm = <a s=16>rand</a> <a href="#L94">tm</a> <k>in</k>
+    <k>let</k> th0 = <a s=44>eval_good_list0</a> <a href="#L99">raw_tm</a> (<a s=45>eval_list_of_darts</a> <a href="#L99">raw_tm</a>) <k>in</k>
     <k>let</k> _ = Hashtbl.add <a href="#L92">table</a> <a href="#L95">id</a> <a href="#L100">th0</a> <k>in</k>
-      <a s=44>EQT_INTRO</a> <a href="#L100">th0</a> <k>in</k>
-  <k>let</k> eq_th = <a s=45>AP_TERM</a> <t>`<a s=46>ALL</a> (<a s=47>good_list</a>:((num)list)list-&gt;bool)`</t> <a s=21>archive_const_def</a> <k>in</k>
+      <a s=46>EQT_INTRO</a> <a href="#L100">th0</a> <k>in</k>
+  <k>let</k> eq_th = <a s=47>AP_TERM</a> <t>`<a s=48>ALL</a> (<a s=49>good_list</a>:((<a s=14>num</a>)<a s=15>list</a>)<a s=15>list</a>-&gt;<a s=50>bool</a>)`</t> <a s=23>archive_const_def</a> <k>in</k>
   <k>let</k> _ = <m c=2>report</m> <g>"\nVerifying: |- ALL good_list tame_archive_list\n"</g> <k>in</k>
-  <k>let</k> th1 = <a s=48>EQT_ELIM</a> (<a s=49>all_conv_univ</a> <a href="#L94">good_conv</a> (<a s=14>rand</a> (<a s=34>concl</a> <a href="#L103">eq_th</a>))) <k>in</k>
+  <k>let</k> th1 = <a s=51>EQT_ELIM</a> (<a s=52>all_conv_univ</a> <a href="#L94">good_conv</a> (<a s=16>rand</a> (<a s=36>concl</a> <a href="#L103">eq_th</a>))) <k>in</k>
   <k>let</k> _ = Gc.compact() <k>in</k>
   <k>let</k> _ = <m c=2>report</m> <g>"\nDone: |- ALL good_list tame_archive_list\n"</g> <k>in</k>
-    <a s=50>EQ_MP</a> (<a s=51>SYM</a> <a href="#L103">eq_th</a>) <a href="#L105">th1</a>, <a href="#L92">table</a>;;
+    <a s=53>EQ_MP</a> (<a s=54>SYM</a> <a href="#L103">eq_th</a>) <a href="#L105">th1</a>, <a href="#L92">table</a>;;
 
-<a s=52>delete_user_printer</a> <g>"long_list"</g>;;
+<a s=55>delete_user_printer</a> <g>"long_list"</g>;;
 
 <k>end</k>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../build/strictbuild.hl.html"],[334,""],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[25,"../../formal_lp/hypermap/computations/list_hypermap_computations.hl.html"],[24,"../../formal_lp/hypermap/computations/list_conversions2.hl.html"],[477,"../../../hol-light/fusion.ml.html"],[369,"../../../hol-light/Formal_ineqs/arith/arith_num.hl.html"],[494,"../../../hol-light/lists.ml.html"],[10,"../../formal_graph/archive/archive_all.ml.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[475,"../../../hol-light/equal.ml.html"],[40,"../../formal_lp/hypermap/main/prove_flyspeck_lp.hl.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,8,0],[2,10,1],[2,14,2],[2,25,3],[2,27,4],[3,70,16],[2,42,5],[4,726,66],[4,269,52],[5,9,0],[6,77,0],[2,63,6],[7,410,41],[8,74,0],[8,204,34],[3,48,12],[9,708,132],[2,72,7],[2,72,8],[2,72,9],[7,257,24],[10,1,0],[10,3,1],[3,215,38],[3,274,48],[3,318,59],[7,657,72],[11,575,19],[12,150,27],[1,254,42],[2,87,10],[13,22,0],[7,492,52],[2,89,11],[2,89,12],[3,210,37],[3,38,10],[3,43,11],[3,436,80],[14,425,21],[5,449,88],[5,379,81],[15,85,8],[13,57,5],[9,66,159],[16,63,162],[15,81,7],[6,327,34],[7,545,58],[13,66,7],[4,270,54]];window.HOLDOC_SETS=[[0,1],[29,30,31],[40,41]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../build/strictbuild.hl.html"],[334,""],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[25,"../../formal_lp/hypermap/computations/list_hypermap_computations.hl.html"],[24,"../../formal_lp/hypermap/computations/list_conversions2.hl.html"],[502,"../../../hol-light/nums.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[369,"../../../hol-light/Formal_ineqs/arith/arith_num.hl.html"],[494,"../../../hol-light/lists.ml.html"],[10,"../../formal_graph/archive/archive_all.ml.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[475,"../../../hol-light/equal.ml.html"],[40,"../../formal_lp/hypermap/main/prove_flyspeck_lp.hl.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,8,0],[2,10,1],[2,14,2],[2,25,3],[2,27,4],[3,70,16],[2,42,5],[4,726,66],[4,269,52],[5,9,0],[6,77,0],[2,63,6],[7,62,38],[8,976,92],[9,410,41],[10,74,0],[10,204,34],[3,48,12],[11,708,132],[2,72,7],[2,72,8],[2,72,9],[9,257,24],[12,1,0],[12,3,1],[3,215,38],[3,274,48],[3,318,59],[9,657,72],[13,575,19],[14,150,27],[1,254,42],[2,87,10],[15,22,0],[9,492,52],[2,89,11],[2,89,12],[3,210,37],[3,38,10],[3,43,11],[3,436,80],[16,425,21],[5,449,88],[5,379,81],[17,85,8],[15,57,5],[11,66,159],[18,63,162],[9,114,75],[17,81,7],[6,327,34],[9,545,58],[15,66,7],[4,270,54]];window.HOLDOC_SETS=[[0,1],[31,32,33],[42,43]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

@@ -95,12 +95,12 @@ let CONG_NIL = prove_by_refinement(
   <a s=30>GMATCH_SIMP_TAC</a> (<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=3>rot_addn</m>);
   <a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=36>LENGTH</a>`</t> <a s=37>MP_TAC</a> <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<a s=39>size</a>];
   <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=4>size_rot</m>];
-  <a s=42>SIMP_TAC</a> [<a s=43>arith</a> <t>`n <m c=5>&lt;=</m> (s:num) <a s=10>==&gt;</a> (s <m c=1>-</m> n <m c=6>+</m> n = s <a s=9>/\</a> s <m c=1>-</m> n <m c=5>&lt;=</m> s)`</t>];
-  <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=7>rot_size</m>;<a s=43>arith</a> <t>`n:num <m c=5>&lt;=</m> n`</t>])
+  <a s=42>SIMP_TAC</a> [<a s=43>arith</a> <t>`n <m c=5>&lt;=</m> (s:<a s=47>num</a>) <a s=10>==&gt;</a> (s <m c=1>-</m> n <m c=6>+</m> n = s <a s=9>/\</a> s <m c=1>-</m> n <m c=5>&lt;=</m> s)`</t>];
+  <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=7>rot_size</m>;<a s=43>arith</a> <t>`n:<a s=47>num</a> <m c=5>&lt;=</m> n`</t>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=53>cong_refl</d> = <m c=0>prove_by_refinement</m>(
+<k>let</k> <d s=54>cong_refl</d> = <m c=0>prove_by_refinement</m>(
   <t>`<a s=7>!</a><v>a</v>. __cong <v>a</v> <v>a</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
@@ -108,18 +108,18 @@ let CONG_NIL = prove_by_refinement(
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
   <a s=22>TYPIFY</a> <t>`0`</t> <m c=2>EXISTS_TAC</m>;
   <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=8>rot0</m>];
-  <a s=50>BY</a>(<a s=56>ARITH_TAC</a>)
+  <a s=51>BY</a>(<a s=57>ARITH_TAC</a>)
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=57>cong_trans</d> = <m c=0>prove_by_refinement</m>(
+<k>let</k> <d s=58>cong_trans</d> = <m c=0>prove_by_refinement</m>(
   <t>`<a s=7>!</a><v>a</v> <v>b</v> <v>c</v>. __cong <v>a</v> <v>b</v> <a s=9>/\</a> __cong <v>b</v> <v>c</v> <a s=10>==&gt;</a> __cong <v>a</v> <v>c</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=17>REWRITE_TAC</a>[<a s=18>congs_rot</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=30>GMATCH_SIMP_TAC</a> (<a s=58>REWRITE_RULE</a>[<m c=9>TAUT</m> <t>`(a <a s=10>==&gt;</a> b <a s=10>==&gt;</a> c) &lt;=&gt; (a <a s=9>/\</a> b <a s=10>==&gt;</a> c)`</t>] <a s=32>Seq</a>.<m c=10>rot_add_mod</m>);
+  <a s=30>GMATCH_SIMP_TAC</a> (<a s=59>REWRITE_RULE</a>[<m c=9>TAUT</m> <t>`(a <a s=10>==&gt;</a> b <a s=10>==&gt;</a> c) &lt;=&gt; (a <a s=9>/\</a> b <a s=10>==&gt;</a> c)`</t>] <a s=32>Seq</a>.<m c=10>rot_add_mod</m>);
   <a s=19>REPEAT</a> (<a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=36>LENGTH</a>`</t> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<a s=39>size</a>];
   <a s=42>SIMP_TAC</a>[];
   <a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=4>size_rot</m>];
@@ -127,117 +127,117 @@ let CONG_NIL = prove_by_refinement(
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
   <a s=22>TYPIFY</a> <t>`(if n' <m c=6>+</m> n <m c=5>&lt;=</m> <a s=23>sizel</a> a then n' <m c=6>+</m> n else (n' <m c=6>+</m> n) <m c=1>-</m> <a s=23>sizel</a> a)`</t> <m c=2>EXISTS_TAC</m>;
   <a s=17>REWRITE_TAC</a>[];
-  <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>)
+  <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>)
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=64>cong_class</d> = <m c=0>prove_by_refinement</m>(
+<k>let</k> <d s=65>cong_class</d> = <m c=0>prove_by_refinement</m>(
   <t>`<a s=7>!</a><v>a</v> <v>b</v>. __cong <v>a</v> = __cong <v>b</v> <a s=10>==&gt;</a> __cong <v>a</v> <v>b</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=17>REWRITE_TAC</a>[<a s=65>FUN_EQ_THM</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=66>FUN_EQ_THM</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=50>BY</a>(<a s=63>FIRST_X_ASSUM</a> (<a s=66>C</a> <m c=11>INTRO_TAC</m> [<t>`b`</t>]) <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=53>cong_refl</a>])
+  <a s=51>BY</a>(<a s=64>FIRST_X_ASSUM</a> (<a s=67>C</a> <m c=11>INTRO_TAC</m> [<t>`b`</t>]) <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=54>cong_refl</a>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=69>cong_eq_hypermap_of_list</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> (<v>y</v>:((A)list)list). <a s=70>uniq</a>(<a s=71>list_of_darts</a> <v>y</v>) <a s=9>/\</a> <a s=72>MAP</a> __cong <v>x</v> = <a s=72>MAP</a> __cong <v>y</v> <a s=10>==&gt;</a>
+<k>let</k> <d s=70>cong_eq_hypermap_of_list</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> (<v>y</v>:((A)<a s=71>list</a>)<a s=71>list</a>). <a s=72>uniq</a>(<a s=73>list_of_darts</a> <v>y</v>) <a s=9>/\</a> <a s=74>MAP</a> __cong <v>x</v> = <a s=74>MAP</a> __cong <v>y</v> <a s=10>==&gt;</a>
     <a s=12>hypermap_of_list</a> <v>x</v> = <a s=12>hypermap_of_list</a> <v>y</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=73>MATCH_MP_TAC</a> <a s=74>List_hypermap_iso</a>.<m c=12>rot_hypermap_of_list_eq</m>;
+  <a s=75>MATCH_MP_TAC</a> <a s=76>List_hypermap_iso</a>.<m c=12>rot_hypermap_of_list_eq</m>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>;
-  <a s=22>TYPIFY</a> <t>`x`</t> (<k>fun</k> t -&gt; <a s=77>SPEC_TAC</a> (<a href="#L113">t</a>,<a href="#L113">t</a>));
-  <a s=63>FIRST_X_ASSUM</a> <a s=78>kill</a>;
-  <a s=22>TYPIFY</a> <t>`y`</t> (<k>fun</k> t -&gt; <a s=77>SPEC_TAC</a> (<a href="#L115">t</a>,<a href="#L115">t</a>));
-  <a s=79>LIST_INDUCT_TAC</a>;
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=80>ALL2_DEF</a>;<a s=81>MAP_EQ_NIL</a>;<a s=82>MAP</a>]);
-  <a s=79>LIST_INDUCT_TAC</a>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=82>MAP</a>;<a s=83>NOT_CONS_NIL</a>;<a s=81>MAP_EQ_NIL</a>;]);
-  <a s=17>REWRITE_TAC</a>[<a s=80>ALL2_DEF</a>;<a s=82>MAP</a>;<a s=84>CONS_11</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=80>ALL2_DEF</a>;<a s=82>MAP</a>;<a s=84>CONS_11</a>;<a s=83>NOT_CONS_NIL</a>];
+  <a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>;
+  <a s=22>TYPIFY</a> <t>`x`</t> (<k>fun</k> t -&gt; <a s=79>SPEC_TAC</a> (<a href="#L113">t</a>,<a href="#L113">t</a>));
+  <a s=64>FIRST_X_ASSUM</a> <a s=80>kill</a>;
+  <a s=22>TYPIFY</a> <t>`y`</t> (<k>fun</k> t -&gt; <a s=79>SPEC_TAC</a> (<a href="#L115">t</a>,<a href="#L115">t</a>));
+  <a s=81>LIST_INDUCT_TAC</a>;
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=82>ALL2_DEF</a>;<a s=83>MAP_EQ_NIL</a>;<a s=84>MAP</a>]);
+  <a s=81>LIST_INDUCT_TAC</a>;
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=84>MAP</a>;<a s=85>NOT_CONS_NIL</a>;<a s=83>MAP_EQ_NIL</a>;]);
+  <a s=17>REWRITE_TAC</a>[<a s=82>ALL2_DEF</a>;<a s=84>MAP</a>;<a s=86>CONS_11</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=82>ALL2_DEF</a>;<a s=84>MAP</a>;<a s=86>CONS_11</a>;<a s=85>NOT_CONS_NIL</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=63>FIRST_X_ASSUM</a> (<a s=66>C</a> <m c=11>INTRO_TAC</m> [<t>`t'`</t>]);
-  <a s=85>ASM_SIMP_TAC</a>[<a s=86>TL</a>;<a s=87>HD</a>];
-  <a s=88>DISCH_TAC</a>;
-  <a s=89>REPLICATE_TAC</a> 2 (<a s=63>FIRST_X_ASSUM</a> <a s=78>kill</a>);
-  <a s=63>FIRST_X_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=64>cong_class</a>));
-  <a s=63>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=14>cong_sym</a>));
+  <a s=64>FIRST_X_ASSUM</a> (<a s=67>C</a> <m c=11>INTRO_TAC</m> [<t>`t'`</t>]);
+  <a s=87>ASM_SIMP_TAC</a>[<a s=88>TL</a>;<a s=89>HD</a>];
+  <a s=90>DISCH_TAC</a>;
+  <a s=91>REPLICATE_TAC</a> 2 (<a s=64>FIRST_X_ASSUM</a> <a s=80>kill</a>);
+  <a s=64>FIRST_X_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=65>cong_class</a>));
+  <a s=64>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=14>cong_sym</a>));
   <a s=17>REWRITE_TAC</a>[<a s=18>congs_rot</a>];
-  <a s=50>BY</a>(<a s=93>MESON_TAC</a>[])
+  <a s=51>BY</a>(<a s=95>MESON_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=94>good_list_cong_uniq</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v>:((A)list)list. <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=70>uniq</a> (<a s=72>MAP</a> __cong <v>x</v>)`</t>,
+<k>let</k> <d s=96>good_list_cong_uniq</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v>:((A)<a s=71>list</a>)<a s=71>list</a>. <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=72>uniq</a> (<a s=74>MAP</a> __cong <v>x</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=22>TYPIFY</a> <t>`<a s=70>uniq</a> (<a s=72>MAP</a> __cong x) &lt;=&gt; <a s=70>uniq</a> x`</t> <a s=95>ENOUGH_TO_SHOW_TAC</a>;
-    <a s=96>DISCH_THEN</a> <a s=97>SUBST1_TAC</a>;
-    <a s=73>MATCH_MP_TAC</a> <a s=98>List_hypermap</a>.<a s=99>good_list_uniq</a>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
+  <a s=22>TYPIFY</a> <t>`<a s=72>uniq</a> (<a s=74>MAP</a> __cong x) &lt;=&gt; <a s=72>uniq</a> x`</t> <a s=97>ENOUGH_TO_SHOW_TAC</a>;
+    <a s=98>DISCH_THEN</a> <a s=99>SUBST1_TAC</a>;
+    <a s=75>MATCH_MP_TAC</a> <a s=100>List_hypermap</a>.<a s=101>good_list_uniq</a>;
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
   <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=13>map_MAP</m>];
-  <a s=73>MATCH_MP_TAC</a> <a s=32>Seq</a>.<m c=14>map_inj_in_uniq</m>;
-  <a s=104>X_GENv_TAC</a> <g>"a"</g>;
-  <a s=104>X_GENv_TAC</a> <g>"b"</g>;
+  <a s=75>MATCH_MP_TAC</a> <a s=32>Seq</a>.<m c=14>map_inj_in_uniq</m>;
+  <a s=106>X_GENv_TAC</a> <g>"a"</g>;
+  <a s=106>X_GENv_TAC</a> <g>"b"</g>;
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=63>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=64>cong_class</a>));
+  <a s=64>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=65>cong_class</a>));
   <a s=17>REWRITE_TAC</a>[<a s=18>congs_rot</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=73>MATCH_MP_TAC</a> <a s=98>List_hypermap</a>.<a s=105>uniq_imp_unique_list</a>;
-  <a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=98>List_hypermap</a>.<a s=106>rot_list_pairs</a>;<a s=32>Seq</a>.<m c=15>mem_rot</m>];
-  <a s=22>TYPIFY</a> <t>`<a s=109>?</a><v>d</v>. <a s=110>MEM</a> <v>d</v> (<a s=111>list_pairs</a> a)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=37>MP_TAC</a>);
-    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=98>List_hypermap</a>.<a s=113>mem_not_nil</a>];
-    <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=114>size_list_pairs</a>];
-    <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=114>size_list_pairs</a>;<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=16>size_eq0</m>];
+  <a s=75>MATCH_MP_TAC</a> <a s=100>List_hypermap</a>.<a s=107>uniq_imp_unique_list</a>;
+  <a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=100>List_hypermap</a>.<a s=108>rot_list_pairs</a>;<a s=32>Seq</a>.<m c=15>mem_rot</m>];
+  <a s=22>TYPIFY</a> <t>`<a s=111>?</a><v>d</v>. <a s=112>MEM</a> <v>d</v> (<a s=113>list_pairs</a> a)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=37>MP_TAC</a>);
+    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=100>List_hypermap</a>.<a s=115>mem_not_nil</a>];
+    <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=116>size_list_pairs</a>];
+    <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=116>size_list_pairs</a>;<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=16>size_eq0</m>];
     <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=16>size_eq0</m>];
-    <a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=8>good_list</a>`</t> <a s=37>MP_TAC</a> <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=32>Seq</a>.<m c=17>allP</m>]);
+    <a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=8>good_list</a>`</t> <a s=37>MP_TAC</a> <a s=38>THEN</a> <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=32>Seq</a>.<m c=17>allP</m>]);
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=122>GEXISTL_TAC</a> [<t>`d`</t>;<t>`x`</t>];
+  <a s=124>GEXISTL_TAC</a> [<t>`d`</t>;<t>`x`</t>];
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=123>CONJ2_TAC</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[]);
-  <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>])
+  <a s=125>CONJ2_TAC</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[]);
+  <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=124>good_list_cong_perm_eq</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> <v>y</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> <a s=125>IMAGE</a> __cong (<a s=126>set_of_list</a> <v>x</v>) = <a s=125>IMAGE</a> __cong (<a s=126>set_of_list</a> <v>y</v>) <a s=10>==&gt;</a> <a s=127>perm_eq</a> (<a s=72>MAP</a> __cong <v>x</v>) (<a s=72>MAP</a> __cong <v>y</v>)`</t>,
+<k>let</k> <d s=126>good_list_cong_perm_eq</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> <v>y</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> <a s=127>IMAGE</a> __cong (<a s=128>set_of_list</a> <v>x</v>) = <a s=127>IMAGE</a> __cong (<a s=128>set_of_list</a> <v>y</v>) <a s=10>==&gt;</a> <a s=129>perm_eq</a> (<a s=74>MAP</a> __cong <v>x</v>) (<a s=74>MAP</a> __cong <v>y</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=73>MATCH_MP_TAC</a> <a s=128>uniq_perm_eq_map</a>;
-  <a s=85>ASM_SIMP_TAC</a>[<a s=94>good_list_cong_uniq</a>];
-  <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=129>SET_OF_LIST_MAP</a>])
+  <a s=75>MATCH_MP_TAC</a> <a s=130>uniq_perm_eq_map</a>;
+  <a s=87>ASM_SIMP_TAC</a>[<a s=96>good_list_cong_uniq</a>];
+  <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=131>SET_OF_LIST_MAP</a>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=130>CONG_hypermap_of_list</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> <v>y</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> <a s=125>IMAGE</a> __cong (<a s=126>set_of_list</a> <v>x</v>) = <a s=125>IMAGE</a> __cong (<a s=126>set_of_list</a> <v>y</v>) <a s=10>==&gt;</a>
+<k>let</k> <d s=132>CONG_hypermap_of_list</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> <v>y</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> <a s=127>IMAGE</a> __cong (<a s=128>set_of_list</a> <v>x</v>) = <a s=127>IMAGE</a> __cong (<a s=128>set_of_list</a> <v>y</v>) <a s=10>==&gt;</a>
     <a s=12>hypermap_of_list</a> <v>x</v> = <a s=12>hypermap_of_list</a> <v>y</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <m c=11>INTRO_TAC</m> <a s=124>good_list_cong_perm_eq</a> [<t>`x`</t>;<t>`y`</t>];
-  <a s=85>ASM_SIMP_TAC</a>[];
+  <m c=11>INTRO_TAC</m> <a s=126>good_list_cong_perm_eq</a> [<t>`x`</t>;<t>`y`</t>];
+  <a s=87>ASM_SIMP_TAC</a>[];
   <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=13>map_MAP</m>];
-  <a s=96>DISCH_THEN</a> (<a s=37>MP_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=131>perm_eq_map_exists</a>)); <c>(* _ *)</c>
+  <a s=98>DISCH_THEN</a> (<a s=37>MP_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=133>perm_eq_map_exists</a>)); <c>(* _ *)</c>
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=32>Seq</a>.<m c=13>map_MAP</m>]);
-  <a s=22>TYPIFY</a> <t>`<a s=12>hypermap_of_list</a> x' = <a s=12>hypermap_of_list</a> y`</t> <a s=95>ENOUGH_TO_SHOW_TAC</a>;
-    <a s=96>DISCH_THEN</a> (<a s=97>SUBST1_TAC</a> <a s=91>o</a> <a s=31>GSYM</a>);
-    <a s=73>MATCH_MP_TAC</a> <a s=74>List_hypermap_iso</a>.<m c=18>hypermap_of_list_perm</m>;
+  <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=32>Seq</a>.<m c=13>map_MAP</m>]);
+  <a s=22>TYPIFY</a> <t>`<a s=12>hypermap_of_list</a> x' = <a s=12>hypermap_of_list</a> y`</t> <a s=97>ENOUGH_TO_SHOW_TAC</a>;
+    <a s=98>DISCH_THEN</a> (<a s=99>SUBST1_TAC</a> <a s=93>o</a> <a s=31>GSYM</a>);
+    <a s=75>MATCH_MP_TAC</a> <a s=76>List_hypermap_iso</a>.<m c=18>hypermap_of_list_perm</m>;
     <a s=21>ASM_REWRITE_TAC</a>[];
-    <a s=135>ONCE_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=19>perm_eq_sym</m>];
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
-  <a s=73>MATCH_MP_TAC</a> <a s=69>cong_eq_hypermap_of_list</a>;
+    <a s=137>ONCE_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=19>perm_eq_sym</m>];
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
+  <a s=75>MATCH_MP_TAC</a> <a s=70>cong_eq_hypermap_of_list</a>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>])
+  <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>])
   ]);;
   <c>(* }}} *)</c>
 
@@ -246,315 +246,315 @@ let CONG_NIL = prove_by_refinement(
 <c>(* ************************************************************************ *)</c>
 
 
-<k>let</k> <d s=138>good_list_REVERSE</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a>(<v>x</v>:((A)list)list). <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=8>good_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>)`</t>,
+<k>let</k> <d s=140>good_list_REVERSE</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a>(<v>x</v>:((A)<a s=71>list</a>)<a s=71>list</a>). <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=8>good_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
   <m c=20>COMMENT</m> <g>"[]"</g>;
-  <a s=142>nCONJ_TAC</a> 1;
-    <a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=143>all</a>`</t> <a s=37>MP_TAC</a>;
-    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=17>allP</m>;<a s=144>MEM_MAP</a>];
+  <a s=144>nCONJ_TAC</a> 1;
+    <a s=35>FIRST_X_ASSUM_ST</a> <t>`<a s=145>all</a>`</t> <a s=37>MP_TAC</a>;
+    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=17>allP</m>;<a s=146>MEM_MAP</a>];
     <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-    <a s=63>FIRST_X_ASSUM</a> (<a s=66>C</a> <m c=11>INTRO_TAC</m> [<t>`x''`</t>]);
+    <a s=64>FIRST_X_ASSUM</a> (<a s=67>C</a> <m c=11>INTRO_TAC</m> [<t>`x''`</t>]);
     <a s=21>ASM_REWRITE_TAC</a>[];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=145>REVERSE_REVERSE</a>;<a s=146>REVERSE</a>]);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=147>REVERSE_REVERSE</a>;<a s=148>REVERSE</a>]);
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=123>CONJ2_TAC</a>;
-    <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>;<a s=148>list_of_darts_rev</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=149>FST</a>;<a s=150>SND</a>;<a s=151>PAIR</a>]);
+  <a s=125>CONJ2_TAC</a>;
+    <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>;<a s=150>list_of_darts_rev</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=151>FST</a>;<a s=152>SND</a>;<a s=153>PAIR</a>]);
   <m c=20>COMMENT</m> <g>"uniq"</g>;
-  <a s=63>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=152>list_of_darts_rev_uniq</a>));
+  <a s=64>FIRST_X_ASSUM</a> (<a s=37>MP_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=154>list_of_darts_rev_uniq</a>));
   <a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=21>map_inj_uniq</m>;
-  <a s=155>CONJ_TAC</a>;
-    <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>];
-    <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
-    <a s=50>BY</a>(<a s=93>MESON_TAC</a>[]);
-  <a s=50>BY</a>(<a s=93>MESON_TAC</a>[<a s=32>Seq</a>.<m c=13>map_MAP</m>])
+  <a s=157>CONJ_TAC</a>;
+    <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>];
+    <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
+    <a s=51>BY</a>(<a s=95>MESON_TAC</a>[]);
+  <a s=51>BY</a>(<a s=95>MESON_TAC</a>[<a s=32>Seq</a>.<m c=13>map_MAP</m>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=157>dart_REVERSE</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v>. <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=158>dart</a>(<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>)) = 
-    <a s=158>dart</a>(<a s=12>hypermap_of_list</a> <v>x</v>)`</t>,
+<k>let</k> <d s=159>dart_REVERSE</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v>. <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> <a s=160>dart</a>(<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>)) = 
+    <a s=160>dart</a>(<a s=12>hypermap_of_list</a> <v>x</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=161>EXTENSION</a>;<a s=162>IN_SET_OF_LIST</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=148>list_of_darts_rev</a>];
-  <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=147>FORALL_PAIR_THM</a>]);
-  <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[])
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=163>EXTENSION</a>;<a s=164>IN_SET_OF_LIST</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=150>list_of_darts_rev</a>];
+  <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=149>FORALL_PAIR_THM</a>]);
+  <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=164>edge_map_reverse</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=110>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=71>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a> 
-    <a s=165>edge_map</a> (<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>)) (<v>p1</v>,<v>p2</v>) = (<v>p2</v>,<v>p1</v>)`</t>,
+<k>let</k> <d s=166>edge_map_reverse</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=112>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=73>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a> 
+    <a s=167>edge_map</a> (<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>)) (<v>p1</v>,<v>p2</v>) = (<v>p2</v>,<v>p1</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>;];
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=166>Lp_gen_theory</a>.<m c=22>e_list_ext_eq_e_list</m>;
-  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=162>IN_SET_OF_LIST</a>];
-  <m c=11>INTRO_TAC</m> <a s=157>dart_REVERSE</a> [<t>`x`</t>];
-  <a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=98>List_hypermap</a>.<a s=169>e_list</a>];
-  <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=162>IN_SET_OF_LIST</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>])
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>;];
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=168>Lp_gen_theory</a>.<m c=22>e_list_ext_eq_e_list</m>;
+  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=164>IN_SET_OF_LIST</a>];
+  <m c=11>INTRO_TAC</m> <a s=159>dart_REVERSE</a> [<t>`x`</t>];
+  <a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=100>List_hypermap</a>.<a s=171>e_list</a>];
+  <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=164>IN_SET_OF_LIST</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=170>list_of_faces_rev</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> (<v>f</v>). <a s=110>MEM</a> <v>f</v> (<a s=171>list_of_faces</a> <v>x</v>) <a s=10>==&gt;</a> <a s=110>MEM</a> (<a s=172>rot</a> 1 (<a s=139>REVERSE</a> (<a s=72>MAP</a> (\ (d:A#A). <a s=173>SND</a> d,<a s=174>FST</a> d)  <v>f</v>)))
- (<a s=171>list_of_faces</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>)) `</t>,
+<k>let</k> <d s=172>list_of_faces_rev</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> (<v>f</v>). <a s=112>MEM</a> <v>f</v> (<a s=173>list_of_faces</a> <v>x</v>) <a s=10>==&gt;</a> <a s=112>MEM</a> (<a s=174>rot</a> 1 (<a s=141>REVERSE</a> (<a s=74>MAP</a> (\ (d:A#A). <a s=175>SND</a> d,<a s=176>FST</a> d)  <v>f</v>)))
+ (<a s=173>list_of_faces</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>)) `</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=175>list_of_faces</a>;<a s=31>GSYM</a> <a s=176>MAP_o</a>];
-  <a s=22>TYPIFY</a> <t>`<a s=111>list_pairs</a> <a s=177>o</a> <a s=139>REVERSE</a> = (\<v>x</v>:(A)list. <a s=172>rot</a> 1 (<a s=139>REVERSE</a> (<a s=72>MAP</a> (\<v>d</v>. <a s=173>SND</a> <v>d</v>,<a s=174>FST</a> <v>d</v>) (<a s=111>list_pairs</a> <v>x</v>))))`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=65>FUN_EQ_THM</a>;<a s=178>o_THM</a>;<a s=179>list_pairs2_rev</a>]);
-  <a s=17>REWRITE_TAC</a>[<a s=144>MEM_MAP</a>];
-  <a s=50>BY</a>(<a s=93>MESON_TAC</a>[])
+  <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=177>list_of_faces</a>;<a s=31>GSYM</a> <a s=178>MAP_o</a>];
+  <a s=22>TYPIFY</a> <t>`<a s=113>list_pairs</a> <a s=179>o</a> <a s=141>REVERSE</a> = (\<v>x</v>:(A)<a s=71>list</a>. <a s=174>rot</a> 1 (<a s=141>REVERSE</a> (<a s=74>MAP</a> (\<v>d</v>. <a s=175>SND</a> <v>d</v>,<a s=176>FST</a> <v>d</v>) (<a s=113>list_pairs</a> <v>x</v>))))`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=66>FUN_EQ_THM</a>;<a s=180>o_THM</a>;<a s=181>list_pairs2_rev</a>]);
+  <a s=17>REWRITE_TAC</a>[<a s=146>MEM_MAP</a>];
+  <a s=51>BY</a>(<a s=95>MESON_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=180>find_face_rev</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=110>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=71>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a>
-   <a s=181>find_face</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>) (<v>p1</v>,<v>p2</v>) = <a s=172>rot</a> 1 (<a s=139>REVERSE</a>(<a s=72>MAP</a> (\<v>d</v>. <a s=173>SND</a> <v>d</v>,<a s=174>FST</a> <v>d</v>)
-				   (<a s=181>find_face</a> <v>x</v> (<v>p2</v>,<v>p1</v>))))`</t>,
+<k>let</k> <d s=182>find_face_rev</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=112>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=73>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a>
+   <a s=183>find_face</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>) (<v>p1</v>,<v>p2</v>) = <a s=174>rot</a> 1 (<a s=141>REVERSE</a>(<a s=74>MAP</a> (\<v>d</v>. <a s=175>SND</a> <v>d</v>,<a s=176>FST</a> <v>d</v>)
+				   (<a s=183>find_face</a> <v>x</v> (<v>p2</v>,<v>p1</v>))))`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=98>List_hypermap</a>.<a s=182>find_face_eq</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=155>CONJ_TAC</a>;
-      <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>]);
-    <a s=17>REWRITE_TAC</a>[<a s=148>list_of_darts_rev</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=151>PAIR</a>;<a s=150>SND</a>;<a s=149>FST</a>]);
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=100>List_hypermap</a>.<a s=184>find_face_eq</a>;
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=157>CONJ_TAC</a>;
+      <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>]);
+    <a s=17>REWRITE_TAC</a>[<a s=150>list_of_darts_rev</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=153>PAIR</a>;<a s=152>SND</a>;<a s=151>FST</a>]);
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=123>CONJ2_TAC</a>;
+  <a s=125>CONJ2_TAC</a>;
     <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=15>mem_rot</m>;<m c=23>REVERSE_rev</m>;<a s=32>Seq</a>.<m c=24>mem_rev</m>];
-    <a s=17>REWRITE_TAC</a>[<a s=144>MEM_MAP</a>;<a s=188>EXISTS_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
-    <a s=122>GEXISTL_TAC</a> [<t>`p2`</t>;<t>`p1`</t>];
-    <a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=98>List_hypermap</a>.<a s=189>dart_in_face</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=150>SND</a>;<a s=149>FST</a>;<a s=151>PAIR</a>]);
-  <a s=22>TYPIFY</a> <t>`<a s=110>MEM</a> (p2,p1) (<a s=181>find_face</a> x (p2,p1))`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=98>List_hypermap</a>.<a s=189>dart_in_face</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=150>SND</a>;<a s=149>FST</a>;<a s=151>PAIR</a>]);
-  <m c=11>INTRO_TAC</m> <a s=98>List_hypermap</a>.<a s=190>mem_find_face</a> [<t>`p2,p1`</t>;<t>`x`</t>];
-  <a s=191>ANTS_TAC</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=150>SND</a>;<a s=149>FST</a>;<a s=151>PAIR</a>]);
-  <a s=88>DISCH_TAC</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=170>list_of_faces_rev</a>));
-  <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[])
+    <a s=17>REWRITE_TAC</a>[<a s=146>MEM_MAP</a>;<a s=190>EXISTS_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
+    <a s=124>GEXISTL_TAC</a> [<t>`p2`</t>;<t>`p1`</t>];
+    <a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=100>List_hypermap</a>.<a s=191>dart_in_face</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=152>SND</a>;<a s=151>FST</a>;<a s=153>PAIR</a>]);
+  <a s=22>TYPIFY</a> <t>`<a s=112>MEM</a> (p2,p1) (<a s=183>find_face</a> x (p2,p1))`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=100>List_hypermap</a>.<a s=191>dart_in_face</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=152>SND</a>;<a s=151>FST</a>;<a s=153>PAIR</a>]);
+  <m c=11>INTRO_TAC</m> <a s=100>List_hypermap</a>.<a s=192>mem_find_face</a> [<t>`p2,p1`</t>;<t>`x`</t>];
+  <a s=193>ANTS_TAC</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=152>SND</a>;<a s=151>FST</a>;<a s=153>PAIR</a>]);
+  <a s=90>DISCH_TAC</a>;
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=172>list_of_faces_rev</a>));
+  <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=192>indexl_rev</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>y</v> (<v>d</v>:A). <a s=70>uniq</a> <v>y</v> <a s=9>/\</a> 
-     <a s=110>MEM</a> <v>d</v> <v>y</v> <a s=10>==&gt;</a> <a s=193>indexl</a> <v>d</v> (<a s=194>rev</a> <v>y</v>) = <a s=23>sizel</a> <v>y</v> <m c=1>-</m> <a s=195>SUC</a>(<a s=193>indexl</a> <v>d</v> <v>y</v>)`</t>,
+<k>let</k> <d s=194>indexl_rev</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>y</v> (<v>d</v>:A). <a s=72>uniq</a> <v>y</v> <a s=9>/\</a> 
+     <a s=112>MEM</a> <v>d</v> <v>y</v> <a s=10>==&gt;</a> <a s=195>indexl</a> <v>d</v> (<a s=196>rev</a> <v>y</v>) = <a s=23>sizel</a> <v>y</v> <m c=1>-</m> <a s=197>SUC</a>(<a s=195>indexl</a> <v>d</v> <v>y</v>)`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=73>MATCH_MP_TAC</a> <a s=196>indexl_uniq</a>;
-  <a s=197>TYPED_ABBREV_TAC</a> <t>`c = <a s=198>CHOICE</a> (:A)`</t>;
+  <a s=75>MATCH_MP_TAC</a> <a s=198>indexl_uniq</a>;
+  <a s=199>TYPED_ABBREV_TAC</a> <t>`c = <a s=200>CHOICE</a> (:A)`</t>;
   <a s=22>TYPIFY</a> <t>`c`</t> <m c=2>EXISTS_TAC</m>;
   <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=25>rev_uniq</m>];
   <a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=25>rev_uniq</m>];
   <a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=26>nth_rev</m>;
-  <a s=30>GMATCH_SIMP_TAC</a> (<a s=43>arith</a> <t>`i <m c=27>&lt;</m> s <a s=10>==&gt;</a> (s <m c=1>-</m> <a s=195>SUC</a> (s <m c=1>-</m> <a s=195>SUC</a> i) = i)`</t>);
-  <a s=85>ASM_SIMP_TAC</a>[<a s=32>Seq</a>.<m c=28>nth_index</m>];
+  <a s=30>GMATCH_SIMP_TAC</a> (<a s=43>arith</a> <t>`i <m c=27>&lt;</m> s <a s=10>==&gt;</a> (s <m c=1>-</m> <a s=197>SUC</a> (s <m c=1>-</m> <a s=197>SUC</a> i) = i)`</t>);
+  <a s=87>ASM_SIMP_TAC</a>[<a s=32>Seq</a>.<m c=28>nth_index</m>];
   <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=29>size_rev</m>];
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=30>index_mem</m>]);
-  <a s=50>BY</a>(<a s=56>ARITH_TAC</a>)
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=30>index_mem</m>]);
+  <a s=51>BY</a>(<a s=57>ARITH_TAC</a>)
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=212>next_el_rev</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>y</v> (<v>d</v>:A). <a s=70>uniq</a> <v>y</v> <a s=9>/\</a> <a s=110>MEM</a> <v>d</v> <v>y</v> <a s=10>==&gt;</a> <a s=213>next_el</a> (<a s=194>rev</a> <v>y</v>) <v>d</v> = <a s=214>prev_el</a> <v>y</v> <v>d</v>`</t>,
+<k>let</k> <d s=214>next_el_rev</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>y</v> (<v>d</v>:A). <a s=72>uniq</a> <v>y</v> <a s=9>/\</a> <a s=112>MEM</a> <v>d</v> <v>y</v> <a s=10>==&gt;</a> <a s=215>next_el</a> (<a s=196>rev</a> <v>y</v>) <v>d</v> = <a s=216>prev_el</a> <v>y</v> <v>d</v>`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <m c=11>INTRO_TAC</m> <a s=215>Seq2</a>.<m c=31>next_el_alt</m> [<t>`<a s=198>CHOICE</a>(:A)`</t>];
-  <a s=197>TYPED_ABBREV_TAC</a> <t>`c = <a s=198>CHOICE</a> (:A)`</t>;
-  <a s=96>DISCH_THEN</a> (<a s=30>GMATCH_SIMP_TAC</a>);
-  <m c=11>INTRO_TAC</m> <a s=215>Seq2</a>.<m c=32>prev_el_alt</m> [<t>`<a s=198>CHOICE</a>(:A)`</t>];
-  <a s=96>DISCH_THEN</a> <a s=30>GMATCH_SIMP_TAC</a>;
+  <m c=11>INTRO_TAC</m> <a s=217>Seq2</a>.<m c=31>next_el_alt</m> [<t>`<a s=200>CHOICE</a>(:A)`</t>];
+  <a s=199>TYPED_ABBREV_TAC</a> <t>`c = <a s=200>CHOICE</a> (:A)`</t>;
+  <a s=98>DISCH_THEN</a> (<a s=30>GMATCH_SIMP_TAC</a>);
+  <m c=11>INTRO_TAC</m> <a s=217>Seq2</a>.<m c=32>prev_el_alt</m> [<t>`<a s=200>CHOICE</a>(:A)`</t>];
+  <a s=98>DISCH_THEN</a> <a s=30>GMATCH_SIMP_TAC</a>;
   <a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=24>mem_rev</m>];
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=192>indexl_rev</a>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=194>indexl_rev</a>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=215>Seq2</a>.<m c=33>nth_shift_left</m>;
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=215>Seq2</a>.<m c=34>nth_shift_right</m>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=217>Seq2</a>.<m c=33>nth_shift_left</m>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=217>Seq2</a>.<m c=34>nth_shift_right</m>;
   <a s=17>REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=29>size_rev</m>];
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=30>index_mem</m>]);
-  <a s=88>DISCH_TAC</a>;
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a> <a s=38>THEN</a> <a s=56>ARITH_TAC</a>);
-  <a s=88>DISCH_TAC</a>;
-  <a s=224>COND_CASES_TAC</a> <a s=38>THEN</a> <a s=21>ASM_REWRITE_TAC</a>[] <a s=38>THEN</a> <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=26>nth_rev</m>) <a s=38>THEN</a> <a s=224>COND_CASES_TAC</a> <a s=38>THEN</a> <a s=225>NUM_REDUCE_TAC</a>;
-        <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>);
-      <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>);
-    <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>);
-  <a s=22>TYPIFY</a> <t>`(<a s=23>sizel</a> y <m c=1>-</m> <a s=195>SUC</a> (<a s=23>sizel</a> y <m c=1>-</m> <a s=195>SUC</a> (<a s=193>indexl</a> d y) <m c=6>+</m> 1)) = <a s=193>indexl</a> d y <m c=1>-</m> 1`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>);
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=32>Seq</a>.<m c=30>index_mem</m>]);
+  <a s=90>DISCH_TAC</a>;
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a> <a s=38>THEN</a> <a s=57>ARITH_TAC</a>);
+  <a s=90>DISCH_TAC</a>;
+  <a s=226>COND_CASES_TAC</a> <a s=38>THEN</a> <a s=21>ASM_REWRITE_TAC</a>[] <a s=38>THEN</a> <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=26>nth_rev</m>) <a s=38>THEN</a> <a s=226>COND_CASES_TAC</a> <a s=38>THEN</a> <a s=227>NUM_REDUCE_TAC</a>;
+        <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>);
+      <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>);
+    <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>);
+  <a s=22>TYPIFY</a> <t>`(<a s=23>sizel</a> y <m c=1>-</m> <a s=197>SUC</a> (<a s=23>sizel</a> y <m c=1>-</m> <a s=197>SUC</a> (<a s=195>indexl</a> d y) <m c=6>+</m> 1)) = <a s=195>indexl</a> d y <m c=1>-</m> 1`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>);
   <a s=17>REWRITE_TAC</a>[];
-  <a s=50>BY</a>(<a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=56>ARITH_TAC</a>)
+  <a s=51>BY</a>(<a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=57>ARITH_TAC</a>)
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=226>face_map_reverse</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=110>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=71>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a> 
-    <a s=227>face_map</a> (<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>)) (<v>p1</v>,<v>p2</v>) = 
-   (\<v>d</v>. <a s=173>SND</a> <v>d</v>,<a s=174>FST</a> <v>d</v>) (<a s=228>inverse</a> (<a s=227>face_map</a> (<a s=12>hypermap_of_list</a> <v>x</v>)) (<v>p2</v>,<v>p1</v>))`</t>,
+<k>let</k> <d s=228>face_map_reverse</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a><v>x</v> <v>p1</v> <v>p2</v>. <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=112>MEM</a> (<v>p1</v>,<v>p2</v>) (<a s=73>list_of_darts</a> <v>x</v>) <a s=10>==&gt;</a> 
+    <a s=229>face_map</a> (<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>)) (<v>p1</v>,<v>p2</v>) = 
+   (\<v>d</v>. <a s=175>SND</a> <v>d</v>,<a s=176>FST</a> <v>d</v>) (<a s=230>inverse</a> (<a s=229>face_map</a> (<a s=12>hypermap_of_list</a> <v>x</v>)) (<v>p2</v>,<v>p1</v>))`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>;];
-  (<a s=30>GMATCH_SIMP_TAC</a> <a s=229>f_list_ext_f_list</a>);
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=162>IN_SET_OF_LIST</a>;];
-    <a s=21>ASM_REWRITE_TAC</a>[<a s=148>list_of_darts_rev</a>];
-    <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=147>FORALL_PAIR_THM</a>]);
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[]);
-  <a s=88>DISCH_TAC</a>;
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=98>List_hypermap</a>.<a s=230>f_list_ext_inverse</a>;
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;]);
-  <a s=88>DISCH_TAC</a>;
-  <a s=17>REWRITE_TAC</a>[<a s=231>Sphere</a>.<a s=232>res</a>];
-  <a s=22>TYPIFY</a> <t>`p2,p1 <a s=233>IN</a> <a s=234>darts_of_list</a> x`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=162>IN_SET_OF_LIST</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=98>List_hypermap</a>.<a s=117>good_list</a>;<a s=151>PAIR</a>;<a s=149>FST</a>;<a s=150>SND</a>]);
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>;];
+  (<a s=30>GMATCH_SIMP_TAC</a> <a s=231>f_list_ext_f_list</a>);
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=164>IN_SET_OF_LIST</a>;];
+    <a s=21>ASM_REWRITE_TAC</a>[<a s=150>list_of_darts_rev</a>];
+    <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=149>FORALL_PAIR_THM</a>]);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[]);
+  <a s=90>DISCH_TAC</a>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=100>List_hypermap</a>.<a s=232>f_list_ext_inverse</a>;
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;]);
+  <a s=90>DISCH_TAC</a>;
+  <a s=17>REWRITE_TAC</a>[<a s=233>Sphere</a>.<a s=234>res</a>];
+  <a s=22>TYPIFY</a> <t>`p2,p1 <a s=235>IN</a> <a s=236>darts_of_list</a> x`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=164>IN_SET_OF_LIST</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=100>List_hypermap</a>.<a s=119>good_list</a>;<a s=153>PAIR</a>;<a s=151>FST</a>;<a s=152>SND</a>]);
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=17>REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=235>f_list</a>];
-  <m c=11>INTRO_TAC</m> <a s=98>List_hypermap</a>.<a s=236>mem_find_face_nonempty</a> [<t>`p1,p2`</t>;<t>`x`</t>];
+  <a s=17>REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=237>f_list</a>];
+  <m c=11>INTRO_TAC</m> <a s=100>List_hypermap</a>.<a s=238>mem_find_face_nonempty</a> [<t>`p1,p2`</t>;<t>`x`</t>];
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=191>ANTS_TAC</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;]);
-  <a s=197>TYPED_ABBREV_TAC</a> <t>`f = <a s=181>find_face</a> x (p1,p2)`</t>;
-  <a s=88>DISCH_TAC</a>;
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=180>find_face_rev</a>;
+  <a s=193>ANTS_TAC</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;]);
+  <a s=199>TYPED_ABBREV_TAC</a> <t>`f = <a s=183>find_face</a> x (p1,p2)`</t>;
+  <a s=90>DISCH_TAC</a>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=182>find_face_rev</a>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=215>Seq2</a>.<m c=35>next_el_rot_eq</m>;
-  <a s=183>SUBCONJ_TAC</a>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=217>Seq2</a>.<m c=35>next_el_rot_eq</m>;
+  <a s=185>SUBCONJ_TAC</a>;
     <a s=17>REWRITE_TAC</a>[<m c=23>REVERSE_rev</m>;<a s=32>Seq</a>.<m c=25>rev_uniq</m>];
     <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=13>map_MAP</m>];
     <a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=21>map_inj_uniq</m>;
-    <a s=155>CONJ_TAC</a>;
-      <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
-      <a s=50>BY</a>(<a s=93>MESON_TAC</a>[]);
-    <a s=73>MATCH_MP_TAC</a> <a s=98>List_hypermap</a>.<a s=239>uniq_find_face</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;]);
-  <a s=88>DISCH_TAC</a>;
+    <a s=157>CONJ_TAC</a>;
+      <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
+      <a s=51>BY</a>(<a s=95>MESON_TAC</a>[]);
+    <a s=75>MATCH_MP_TAC</a> <a s=100>List_hypermap</a>.<a s=241>uniq_find_face</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;]);
+  <a s=90>DISCH_TAC</a>;
   <a s=17>REWRITE_TAC</a>[<m c=23>REVERSE_rev</m>];
-  (<a s=30>GMATCH_SIMP_TAC</a> <a s=212>next_el_rev</a>);
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=155>CONJ_TAC</a>;
+  (<a s=30>GMATCH_SIMP_TAC</a> <a s=214>next_el_rev</a>);
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=157>CONJ_TAC</a>;
       <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>Seq</a>.<m c=13>map_MAP</m>];
       <a s=30>GMATCH_SIMP_TAC</a> <a s=32>Seq</a>.<m c=21>map_inj_uniq</m>;
-      <a s=155>CONJ_TAC</a>;
-        <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
-        <a s=50>BY</a>(<a s=93>MESON_TAC</a>[]);
-      <a s=73>MATCH_MP_TAC</a> <a s=98>List_hypermap</a>.<a s=239>uniq_find_face</a>;
-      <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>;]);
-    <a s=17>REWRITE_TAC</a>[<a s=144>MEM_MAP</a>;<a s=188>EXISTS_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
-    <a s=122>GEXISTL_TAC</a> [<t>`p2`</t>;<t>`p1`</t>];
+      <a s=157>CONJ_TAC</a>;
+        <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
+        <a s=51>BY</a>(<a s=95>MESON_TAC</a>[]);
+      <a s=75>MATCH_MP_TAC</a> <a s=100>List_hypermap</a>.<a s=241>uniq_find_face</a>;
+      <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>;]);
+    <a s=17>REWRITE_TAC</a>[<a s=146>MEM_MAP</a>;<a s=190>EXISTS_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
+    <a s=124>GEXISTL_TAC</a> [<t>`p2`</t>;<t>`p1`</t>];
     <a s=17>REWRITE_TAC</a>[];
-    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=98>List_hypermap</a>.<a s=189>dart_in_face</a>];
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=162>IN_SET_OF_LIST</a>]);
+    <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=100>List_hypermap</a>.<a s=191>dart_in_face</a>];
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=164>IN_SET_OF_LIST</a>]);
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=22>TYPIFY</a> <t>`p1,p2 = (\<v>d</v>. <a s=173>SND</a> <v>d</v>,<a s=174>FST</a> <v>d</v>) (p2,p1)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[]);
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=240>prev_el_map</a>;
-  <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>;<a s=156>PAIR_EQ</a>];
+  <a s=22>TYPIFY</a> <t>`p1,p2 = (\<v>d</v>. <a s=175>SND</a> <v>d</v>,<a s=176>FST</a> <v>d</v>) (p2,p1)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[]);
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=242>prev_el_map</a>;
+  <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>;<a s=158>PAIR_EQ</a>];
   <a s=17>REWRITE_TAC</a>[];
-  <a s=50>BY</a>(<a s=93>MESON_TAC</a>[])
+  <a s=51>BY</a>(<a s=95>MESON_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=241>hypermap_of_list_reverse</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a>(<v>x</v>:((A)list)list). <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> 
-     <a s=242>hyp_iso</a> <a s=243>I</a> (<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> <v>x</v>),
-     <a s=244>hyp_conj</a> ( (<a s=245>node_map</a> (<a s=12>hypermap_of_list</a> <v>x</v>))) 
+<k>let</k> <d s=243>hypermap_of_list_reverse</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a>(<v>x</v>:((A)<a s=71>list</a>)<a s=71>list</a>). <a s=8>good_list</a> <v>x</v> <a s=10>==&gt;</a> 
+     <a s=244>hyp_iso</a> <a s=245>I</a> (<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> <v>x</v>),
+     <a s=246>hyp_conj</a> ( (<a s=247>node_map</a> (<a s=12>hypermap_of_list</a> <v>x</v>))) 
        (opposite_hypermap (<a s=12>hypermap_of_list</a> <v>x</v>)))`</t>,
   <c>(* {{{ proof *)</c>
   [
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <a s=17>REWRITE_TAC</a>[<a s=246>Hypermap_iso</a>.<m c=36>hyp_iso_edge_face</m>;<a s=250>I_BIJ_EQ</a>;<a s=251>I_THM</a>];
-  <a s=22>TYPIFY</a> <t>`((<a s=245>node_map</a> (<a s=12>hypermap_of_list</a> x))) <a s=252>permutes</a> <a s=158>dart</a> (<a s=12>hypermap_of_list</a> x)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=253>node_map_and_darts</a>]);
-  <a s=85>ASM_SIMP_TAC</a>[<a s=157>dart_REVERSE</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=254>Asfutbf</a>.<a s=255>hyp_conj_opposite_components</a>];
-  <a s=17>REWRITE_TAC</a>[<a s=147>FORALL_PAIR_THM</a>];
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <a s=17>REWRITE_TAC</a>[<a s=248>Hypermap_iso</a>.<m c=36>hyp_iso_edge_face</m>;<a s=252>I_BIJ_EQ</a>;<a s=253>I_THM</a>];
+  <a s=22>TYPIFY</a> <t>`((<a s=247>node_map</a> (<a s=12>hypermap_of_list</a> x))) <a s=254>permutes</a> <a s=160>dart</a> (<a s=12>hypermap_of_list</a> x)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=255>node_map_and_darts</a>]);
+  <a s=87>ASM_SIMP_TAC</a>[<a s=159>dart_REVERSE</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=256>Asfutbf</a>.<a s=257>hyp_conj_opposite_components</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=149>FORALL_PAIR_THM</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=22>TYPIFY</a> <t>`<a s=110>MEM</a> (p1,p2) (<a s=71>list_of_darts</a> x)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=162>IN_SET_OF_LIST</a>]);
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=164>edge_map_reverse</a>;
-  <a s=30>GMATCH_SIMP_TAC</a> <a s=226>face_map_reverse</a>;
+  <a s=22>TYPIFY</a> <t>`<a s=112>MEM</a> (p1,p2) (<a s=73>list_of_darts</a> x)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=164>IN_SET_OF_LIST</a>]);
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=166>edge_map_reverse</a>;
+  <a s=30>GMATCH_SIMP_TAC</a> <a s=228>face_map_reverse</a>;
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=197>TYPED_ABBREV_TAC</a> <t>`H = <a s=12>hypermap_of_list</a> x`</t>;
-  <a s=22>TYPIFY</a> <t>`<a s=228>inverse</a> (<a s=245>node_map</a> H) = <a s=227>face_map</a> H <a s=177>o</a> <a s=165>edge_map</a> H`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=256>inverse_hypermap_maps</a>]);
-  <a s=22>TYPIFY</a> <t>`<a s=245>node_map</a> H = <a s=228>inverse</a> (<a s=165>edge_map</a> H) <a s=177>o</a> <a s=228>inverse</a> (<a s=227>face_map</a> H)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=2>Hypermap</a>.<a s=257>inverse2_hypermap_maps</a>]);
-  <a s=22>TYPIFY</a> <t>`<a s=228>inverse</a> (<a s=227>face_map</a> H) <a s=177>o</a>   <a s=227>face_map</a> H <a s=177>o</a>  <a s=165>edge_map</a> H = <a s=165>edge_map</a> H`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=97>SUBST1_TAC</a>);
-    <a s=135>ONCE_REWRITE_TAC</a>[<a s=258>o_ASSOC</a>];
-    <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=259>Local_lemmas</a>.<a s=260>HYP_MAPS_INVERSABLE</a>;<a s=261>I_O_ID</a>]);
-  <a s=22>TYPIFY</a> <t>`<a s=110>MEM</a> (p2,p1)  (<a s=71>list_of_darts</a> x)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=149>FST</a>;<a s=150>SND</a>;<a s=151>PAIR</a>;<a s=147>FORALL_PAIR_THM</a>;<a s=98>List_hypermap</a>.<a s=117>good_list</a>]);
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[]);
-  <a s=17>REWRITE_TAC</a>[<a s=178>o_THM</a>];
-  <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=262>PERMUTES_INVERSE_EQ</a>);
-  <a s=183>SUBCONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=93>MESON_TAC</a>[<a s=2>Hypermap</a>.<a s=263>edge_map_and_darts</a>]);
-  <a s=96>DISCH_THEN</a> (<a s=264>unlist</a> <a s=17>REWRITE_TAC</a>);
-  <a s=22>TYPIFY</a> <t>`<a s=165>edge_map</a> (<a s=12>hypermap_of_list</a> x) = <a s=265>e_list_ext</a> x`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=37>MP_TAC</a>);
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>]);
+  <a s=199>TYPED_ABBREV_TAC</a> <t>`H = <a s=12>hypermap_of_list</a> x`</t>;
+  <a s=22>TYPIFY</a> <t>`<a s=230>inverse</a> (<a s=247>node_map</a> H) = <a s=229>face_map</a> H <a s=179>o</a> <a s=167>edge_map</a> H`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=258>inverse_hypermap_maps</a>]);
+  <a s=22>TYPIFY</a> <t>`<a s=247>node_map</a> H = <a s=230>inverse</a> (<a s=167>edge_map</a> H) <a s=179>o</a> <a s=230>inverse</a> (<a s=229>face_map</a> H)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=2>Hypermap</a>.<a s=259>inverse2_hypermap_maps</a>]);
+  <a s=22>TYPIFY</a> <t>`<a s=230>inverse</a> (<a s=229>face_map</a> H) <a s=179>o</a>   <a s=229>face_map</a> H <a s=179>o</a>  <a s=167>edge_map</a> H = <a s=167>edge_map</a> H`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=99>SUBST1_TAC</a>);
+    <a s=137>ONCE_REWRITE_TAC</a>[<a s=260>o_ASSOC</a>];
+    <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=261>Local_lemmas</a>.<a s=262>HYP_MAPS_INVERSABLE</a>;<a s=263>I_O_ID</a>]);
+  <a s=22>TYPIFY</a> <t>`<a s=112>MEM</a> (p2,p1)  (<a s=73>list_of_darts</a> x)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=151>FST</a>;<a s=152>SND</a>;<a s=153>PAIR</a>;<a s=149>FORALL_PAIR_THM</a>;<a s=100>List_hypermap</a>.<a s=119>good_list</a>]);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[]);
+  <a s=17>REWRITE_TAC</a>[<a s=180>o_THM</a>];
+  <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=264>PERMUTES_INVERSE_EQ</a>);
+  <a s=185>SUBCONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=95>MESON_TAC</a>[<a s=2>Hypermap</a>.<a s=265>edge_map_and_darts</a>]);
+  <a s=98>DISCH_THEN</a> (<a s=266>unlist</a> <a s=17>REWRITE_TAC</a>);
+  <a s=22>TYPIFY</a> <t>`<a s=167>edge_map</a> (<a s=12>hypermap_of_list</a> x) = <a s=267>e_list_ext</a> x`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=37>MP_TAC</a>);
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>]);
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=96>DISCH_THEN</a> <a s=97>SUBST1_TAC</a>;
-  <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=166>Lp_gen_theory</a>.<m c=22>e_list_ext_eq_e_list</m>);
-  <a s=21>ASM_REWRITE_TAC</a>[<a s=98>List_hypermap</a>.<a s=169>e_list</a>];
-  <a s=22>TYPIFY</a> <t>`<a s=7>!</a><v>d</v>. <v>d</v> <a s=233>IN</a> <a s=158>dart</a> H &lt;=&gt; <a s=110>MEM</a> <v>d</v> (<a s=71>list_of_darts</a> x)`</t> (<a s=66>C</a> <a s=112>SUBGOAL_THEN</a> <a s=90>ASSUME_TAC</a>);
-    <a s=266>FULL_EXPAND_TAC</a> <g>"H"</g>;
-    (<a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>]);
-    <a s=50>BY</a>((<a s=85>ASM_SIMP_TAC</a>[<a s=98>List_hypermap</a>.<a s=160>components_hypermap_of_list</a>;<a s=98>List_hypermap</a>.<a s=163>darts_of_list</a>;<a s=162>IN_SET_OF_LIST</a>]));
-  <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=98>List_hypermap</a>.<a s=117>good_list</a>]);
-  <a s=19>REPEAT</a> (<a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=63>FIRST_X_ASSUM</a> <a s=73>MATCH_MP_TAC</a>;
-  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=267>lemma_dart_inveriant_under_inverse_maps</a> [<t>`H`</t>;<t>`(p2,p1)`</t>];
-  <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[])
+  <a s=98>DISCH_THEN</a> <a s=99>SUBST1_TAC</a>;
+  <a s=19>REPEAT</a> (<a s=30>GMATCH_SIMP_TAC</a> <a s=168>Lp_gen_theory</a>.<m c=22>e_list_ext_eq_e_list</m>);
+  <a s=21>ASM_REWRITE_TAC</a>[<a s=100>List_hypermap</a>.<a s=171>e_list</a>];
+  <a s=22>TYPIFY</a> <t>`<a s=7>!</a><v>d</v>. <v>d</v> <a s=235>IN</a> <a s=160>dart</a> H &lt;=&gt; <a s=112>MEM</a> <v>d</v> (<a s=73>list_of_darts</a> x)`</t> (<a s=67>C</a> <a s=114>SUBGOAL_THEN</a> <a s=92>ASSUME_TAC</a>);
+    <a s=268>FULL_EXPAND_TAC</a> <g>"H"</g>;
+    (<a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>]);
+    <a s=51>BY</a>((<a s=87>ASM_SIMP_TAC</a>[<a s=100>List_hypermap</a>.<a s=162>components_hypermap_of_list</a>;<a s=100>List_hypermap</a>.<a s=165>darts_of_list</a>;<a s=164>IN_SET_OF_LIST</a>]));
+  <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=100>List_hypermap</a>.<a s=119>good_list</a>]);
+  <a s=19>REPEAT</a> (<a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>) <a s=38>THEN</a> <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
+  <a s=64>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a>;
+  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=269>lemma_dart_inveriant_under_inverse_maps</a> [<t>`H`</t>;<t>`(p2,p1)`</t>];
+  <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
-<k>let</k> <d s=268>good_list_iso_fgraph_proper</d> = <m c=0>prove_by_refinement</m>(
+<k>let</k> <d s=270>good_list_iso_fgraph_proper</d> = <m c=0>prove_by_refinement</m>(
   <t>`<a s=7>!</a><v>phi</v>:A -&gt; B x y. <a s=8>good_list</a> x <a s=9>/\</a> <a s=8>good_list</a> y <a s=9>/\</a> 
-  <a s=125>IMAGE</a> __cong (<a s=125>IMAGE</a> (<a s=72>MAP</a> <v>phi</v>) (<a s=126>set_of_list</a> x)) =
-            <a s=125>IMAGE</a> __cong (<a s=126>set_of_list</a> y) <a s=9>/\</a>
-            inj_on <v>phi</v> (<a s=269>UNIONS</a> (<a s=125>IMAGE</a> (\<v>f</v>. <a s=126>set_of_list</a> <v>f</v>) (<a s=126>set_of_list</a> x)))
+  <a s=127>IMAGE</a> __cong (<a s=127>IMAGE</a> (<a s=74>MAP</a> <v>phi</v>) (<a s=128>set_of_list</a> x)) =
+            <a s=127>IMAGE</a> __cong (<a s=128>set_of_list</a> y) <a s=9>/\</a>
+            inj_on <v>phi</v> (<a s=271>UNIONS</a> (<a s=127>IMAGE</a> (\<v>f</v>. <a s=128>set_of_list</a> <v>f</v>) (<a s=128>set_of_list</a> x)))
     <a s=10>==&gt;</a>
 	      (<a s=11>iso</a> (<a s=12>hypermap_of_list</a> (x)) (<a s=12>hypermap_of_list</a> (y)))`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=17>REWRITE_TAC</a>[<a s=270>iso_fgraph</a>;<a s=271>is_iso</a>;<a s=272>is_Iso</a>;<a s=273>is_pr_Iso</a>;<a s=274>is_pr_Hom</a>;<a s=275>EQ_CLASS</a>;<a s=276>IMAGE_INFIX</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=272>iso_fgraph</a>;<a s=273>is_iso</a>;<a s=274>is_Iso</a>;<a s=275>is_pr_Iso</a>;<a s=276>is_pr_Hom</a>;<a s=277>EQ_CLASS</a>;<a s=278>IMAGE_INFIX</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=132>RULE_ASSUM_TAC</a> (<a s=58>REWRITE_RULE</a>[<a s=31>GSYM</a> <a s=277>elements_of_list_unions</a>]);
+  <a s=134>RULE_ASSUM_TAC</a> (<a s=59>REWRITE_RULE</a>[<a s=31>GSYM</a> <a s=279>elements_of_list_unions</a>]);
   <m c=20>COMMENT</m> <g>"proper"</g>;
-  <a s=132>RULE_ASSUM_TAC</a>(<a s=58>REWRITE_RULE</a>[<a s=31>GSYM</a> <a s=129>SET_OF_LIST_MAP</a>]);
-  <a s=132>RULE_ASSUM_TAC</a>(<a s=278>ONCE_REWRITE_RULE</a>[<a s=129>SET_OF_LIST_MAP</a>]);
-  <m c=11>INTRO_TAC</m> <a s=130>CONG_hypermap_of_list</a> [<t>`(<a s=72>MAP</a> (<a s=72>MAP</a> phi) x)`</t>;<t>`y`</t>];
+  <a s=134>RULE_ASSUM_TAC</a>(<a s=59>REWRITE_RULE</a>[<a s=31>GSYM</a> <a s=131>SET_OF_LIST_MAP</a>]);
+  <a s=134>RULE_ASSUM_TAC</a>(<a s=280>ONCE_REWRITE_RULE</a>[<a s=131>SET_OF_LIST_MAP</a>]);
+  <m c=11>INTRO_TAC</m> <a s=132>CONG_hypermap_of_list</a> [<t>`(<a s=74>MAP</a> (<a s=74>MAP</a> phi) x)`</t>;<t>`y`</t>];
   <a s=21>ASM_REWRITE_TAC</a>[];
-  <a s=191>ANTS_TAC</a>;
-    <a s=73>MATCH_MP_TAC</a> <a s=279>map_good_list</a>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
-  <a s=96>DISCH_THEN</a> (<a s=97>SUBST1_TAC</a> <a s=91>o</a> <a s=31>GSYM</a>);
-  <a s=73>MATCH_MP_TAC</a> <a s=280>hypermap_of_list_map</a>;
-  <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[])
+  <a s=193>ANTS_TAC</a>;
+    <a s=75>MATCH_MP_TAC</a> <a s=281>map_good_list</a>;
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[]);
+  <a s=98>DISCH_THEN</a> (<a s=99>SUBST1_TAC</a> <a s=93>o</a> <a s=31>GSYM</a>);
+  <a s=75>MATCH_MP_TAC</a> <a s=282>hypermap_of_list_map</a>;
+  <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[])
   ]);;
   <c>(* }}} *)</c>
 
@@ -585,45 +585,45 @@ comment "improper"
   (* }}} *)
 *)</c>
 
-<k>let</k> <d s=281>ELLLNYZ</d> = <m c=0>prove_by_refinement</m>(
-  <t>`<a s=7>!</a>(<v>x</v>:((A)list) list) (<v>y</v>:((B)list)list). <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> iso_fgraph <v>x</v> <v>y</v> <a s=10>==&gt;</a>
+<k>let</k> <d s=283>ELLLNYZ</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=7>!</a>(<v>x</v>:((A)<a s=71>list</a>) <a s=71>list</a>) (<v>y</v>:((B)<a s=71>list</a>)<a s=71>list</a>). <a s=8>good_list</a> <v>x</v> <a s=9>/\</a> <a s=8>good_list</a> <v>y</v> <a s=9>/\</a> iso_fgraph <v>x</v> <v>y</v> <a s=10>==&gt;</a>
   (<a s=11>iso</a> (<a s=12>hypermap_of_list</a> (<v>x</v>)) (<a s=12>hypermap_of_list</a> (<v>y</v>)) <a s=13>\/</a>
      <a s=11>iso</a> (opposite_hypermap (<a s=12>hypermap_of_list</a> (<v>x</v>))) (<a s=12>hypermap_of_list</a> (<v>y</v>)))`</t>,
   <c>(* {{{ proof *)</c>
   [
-  <a s=17>REWRITE_TAC</a>[<a s=270>iso_fgraph</a>;<a s=271>is_iso</a>;<a s=272>is_Iso</a>;<a s=273>is_pr_Iso</a>;<a s=274>is_pr_Hom</a>;<a s=275>EQ_CLASS</a>;<a s=276>IMAGE_INFIX</a>];
+  <a s=17>REWRITE_TAC</a>[<a s=272>iso_fgraph</a>;<a s=273>is_iso</a>;<a s=274>is_Iso</a>;<a s=275>is_pr_Iso</a>;<a s=276>is_pr_Hom</a>;<a s=277>EQ_CLASS</a>;<a s=278>IMAGE_INFIX</a>];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
   <m c=20>COMMENT</m> <g>"proper"</g>;
-  <a s=63>FIRST_X_ASSUM</a> <a s=282>DISJ_CASES_TAC</a>;
-    <a s=283>DISJ1_TAC</a>;
-    <a s=73>MATCH_MP_TAC</a> <a s=268>good_list_iso_fgraph_proper</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[]);
+  <a s=64>FIRST_X_ASSUM</a> <a s=284>DISJ_CASES_TAC</a>;
+    <a s=285>DISJ1_TAC</a>;
+    <a s=75>MATCH_MP_TAC</a> <a s=270>good_list_iso_fgraph_proper</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[]);
   <m c=20>COMMENT</m> <g>"improper"</g>;
-  <a s=284>DISJ2_TAC</a>;
-  <a s=63>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>;
-  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=129>SET_OF_LIST_MAP</a>];
-  <a s=159>FIRST_ASSUM</a> (<a s=90>ASSUME_TAC</a> <a s=91>o</a> (<a s=92>MATCH_MP</a> <a s=138>good_list_REVERSE</a>));
-  <m c=11>INTRO_TAC</m> <a s=241>hypermap_of_list_reverse</a> [<t>`y`</t>];
+  <a s=286>DISJ2_TAC</a>;
+  <a s=64>FIRST_X_ASSUM</a> <a s=37>MP_TAC</a>;
+  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=131>SET_OF_LIST_MAP</a>];
+  <a s=161>FIRST_ASSUM</a> (<a s=92>ASSUME_TAC</a> <a s=93>o</a> (<a s=94>MATCH_MP</a> <a s=140>good_list_REVERSE</a>));
+  <m c=11>INTRO_TAC</m> <a s=243>hypermap_of_list_reverse</a> [<t>`y`</t>];
   <a s=21>ASM_REWRITE_TAC</a>[];
   <a s=19>REPEAT</a> <a s=20>WEAKER_STRIP_TAC</a>;
-  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=254>Asfutbf</a>.<a s=285>iso_opposite_adjoint</a>];
-  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=286>iso_trans</a> [<t>`<a s=12>hypermap_of_list</a> x`</t>;<t>`<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> y)`</t>;<t>`opposite_hypermap (<a s=12>hypermap_of_list</a> y)`</t>];
-  <a s=96>DISCH_THEN</a> <a s=73>MATCH_MP_TAC</a>;
-  <a s=155>CONJ_TAC</a>;
-    <a s=73>MATCH_MP_TAC</a> <a s=268>good_list_iso_fgraph_proper</a>;
+  <a s=17>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=256>Asfutbf</a>.<a s=287>iso_opposite_adjoint</a>];
+  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=288>iso_trans</a> [<t>`<a s=12>hypermap_of_list</a> x`</t>;<t>`<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> y)`</t>;<t>`opposite_hypermap (<a s=12>hypermap_of_list</a> y)`</t>];
+  <a s=98>DISCH_THEN</a> <a s=75>MATCH_MP_TAC</a>;
+  <a s=157>CONJ_TAC</a>;
+    <a s=75>MATCH_MP_TAC</a> <a s=270>good_list_iso_fgraph_proper</a>;
     <a s=21>ASM_REWRITE_TAC</a>[];
     <a s=22>TYPIFY</a> <t>`phi`</t> <m c=2>EXISTS_TAC</m>;
-    <a s=50>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=129>SET_OF_LIST_MAP</a>]);
-  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=286>iso_trans</a> [<t>`<a s=12>hypermap_of_list</a> (<a s=72>MAP</a> <a s=139>REVERSE</a> y)`</t>;<t>`<a s=244>hyp_conj</a> (<a s=245>node_map</a> (<a s=12>hypermap_of_list</a> y)) (opposite_hypermap (<a s=12>hypermap_of_list</a> y))`</t>;<t>`opposite_hypermap (<a s=12>hypermap_of_list</a> y)`</t>];
-  <a s=96>DISCH_THEN</a> <a s=73>MATCH_MP_TAC</a>;
-  <a s=155>CONJ_TAC</a>;
-    <a s=50>BY</a>(<a s=118>ASM_MESON_TAC</a>[<a s=246>Hypermap_iso</a>.<m c=37>hyp_iso_imp_iso</m>]);
-  <a s=73>MATCH_MP_TAC</a> <a s=2>Hypermap</a>.<a s=289>iso_sym</a>;
-  <a s=73>MATCH_MP_TAC</a> <a s=246>Hypermap_iso</a>.<m c=37>hyp_iso_imp_iso</m>;
-  <a s=22>TYPIFY</a> <t>`(<a s=245>node_map</a> (<a s=12>hypermap_of_list</a> y))`</t> <m c=2>EXISTS_TAC</m>;
-  <a s=73>MATCH_MP_TAC</a> <a s=254>Asfutbf</a>.<a s=290>hyp_conj_hyp_iso</a>;
-  <a s=17>REWRITE_TAC</a>[<a s=291>Tame_opposite</a>.<a s=292>opposite_components</a>];
-  <a s=50>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=253>node_map_and_darts</a>])
+    <a s=51>BY</a>(<a s=21>ASM_REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=131>SET_OF_LIST_MAP</a>]);
+  <m c=11>INTRO_TAC</m> <a s=2>Hypermap</a>.<a s=288>iso_trans</a> [<t>`<a s=12>hypermap_of_list</a> (<a s=74>MAP</a> <a s=141>REVERSE</a> y)`</t>;<t>`<a s=246>hyp_conj</a> (<a s=247>node_map</a> (<a s=12>hypermap_of_list</a> y)) (opposite_hypermap (<a s=12>hypermap_of_list</a> y))`</t>;<t>`opposite_hypermap (<a s=12>hypermap_of_list</a> y)`</t>];
+  <a s=98>DISCH_THEN</a> <a s=75>MATCH_MP_TAC</a>;
+  <a s=157>CONJ_TAC</a>;
+    <a s=51>BY</a>(<a s=120>ASM_MESON_TAC</a>[<a s=248>Hypermap_iso</a>.<m c=37>hyp_iso_imp_iso</m>]);
+  <a s=75>MATCH_MP_TAC</a> <a s=2>Hypermap</a>.<a s=291>iso_sym</a>;
+  <a s=75>MATCH_MP_TAC</a> <a s=248>Hypermap_iso</a>.<m c=37>hyp_iso_imp_iso</m>;
+  <a s=22>TYPIFY</a> <t>`(<a s=247>node_map</a> (<a s=12>hypermap_of_list</a> y))`</t> <m c=2>EXISTS_TAC</m>;
+  <a s=75>MATCH_MP_TAC</a> <a s=256>Asfutbf</a>.<a s=292>hyp_conj_hyp_iso</a>;
+  <a s=17>REWRITE_TAC</a>[<a s=293>Tame_opposite</a>.<a s=294>opposite_components</a>];
+  <a s=51>BY</a>(<a s=17>REWRITE_TAC</a>[<a s=2>Hypermap</a>.<a s=255>node_map_and_darts</a>])
   ]);;
   <c>(* }}} *)</c>
 
@@ -631,7 +631,7 @@ comment "improper"
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[309,""],[109,"../general/hales_tactic.hl.html"],[130,"../hypermap/hypermap.hl.html"],[335,"import_tame_classification.hl.html"],[339,"more_tame_concl.hl.html"],[355,"tame_list.hl.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[475,"../../../hol-light/equal.ml.html"],[494,"../../../hol-light/lists.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[471,"../../../hol-light/class.ml.html"],[493,"../../../hol-light/lib.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[45,"../../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl.html"],[474,"../../../hol-light/drule.ml.html"],[498,"../../../hol-light/meson.ml.html"],[513,"../../../hol-light/sets.ml.html"],[503,"../../../hol-light/pair.ml.html"],[31,"../../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl.html"],[520,"../../../hol-light/trivia.ml.html"],[502,"../../../hol-light/nums.ml.html"],[348,"ssreflect/seq2-compiled.hl.html"],[467,"../../../hol-light/calc_num.ml.html"],[435,"../../../hol-light/Library/permutations.ml.html"],[119,"../general/sphere.hl.html"],[100,"../fan/hypermap_iso-compiled.hl.html"],[298,"ASFUTBF.hl.html"],[217,"../local/local_lemmas.hl.html"],[356,"tame_opposite.hl.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[1,10,0],[2,19,0],[3,12,0],[4,18,0],[5,12,0],[0,18,1],[6,244,70],[7,63,162],[6,98,68],[6,159,69],[2,9614,780],[7,61,161],[6,373,72],[0,47,2],[8,151,23],[9,5,1],[10,666,55],[5,431,41],[11,183,16],[1,424,84],[10,675,59],[1,256,61],[12,18,826],[13,122,571],[14,1764,255],[15,842,281],[16,2662,1254],[11,474,64],[8,256,44],[1,267,63],[17,373,43],[12,4,0],[12,2489,576],[12,2540,582],[1,229,55],[18,43,153],[11,446,58],[11,134,8],[12,18,1],[12,1117,189],[12,1307,330],[10,732,73],[1,497,102],[13,75,564],[15,274,273],[19,44795,2797],[13,105,570],[15,49,270],[16,2659,1253],[1,300,64],[12,1131,191],[12,1309,332],[0,63,3],[12,1110,188],[12,1306,329],[13,2190,493],[0,75,4],[10,644,46],[20,171,19],[20,371,52],[12,2505,578],[12,2542,584],[11,698,91],[0,94,5],[20,35,3],[21,24,5],[22,418,69],[1,505,105],[0,104,6],[12,1732,852],[7,24,138],[18,47,154],[11,582,73],[23,5,0],[23,424,25],[23,645,41],[11,466,61],[1,16,2],[18,17,0],[18,81,15],[18,494,95],[18,46,6],[18,148,29],[18,178,36],[10,738,76],[18,31,2],[18,28,1],[11,432,57],[11,204,22],[11,249,32],[21,28,7],[24,501,17],[25,981,71],[0,134,7],[1,223,54],[11,639,79],[11,404,53],[7,7,0],[7,839,95],[12,2857,643],[12,3024,666],[12,3135,698],[12,3166,703],[1,393,79],[7,217,47],[7,1225,127],[12,1924,426],[12,2011,488],[6,326,71],[18,78,162],[7,22,137],[11,705,92],[7,920,103],[7,253,50],[12,1450,362],[12,1956,433],[7,63,30],[25,979,70],[12,1602,381],[12,1640,386],[12,1975,452],[1,162,43],[1,160,42],[0,169,8],[26,145,698],[26,3941,715],[12,2107,857],[5,822,64],[26,4008,510],[0,180,9],[5,849,66],[11,276,39],[23,371,22],[23,642,38],[10,670,57],[12,2139,506],[12,2358,532],[0,209,10],[18,39,152],[1,214,51],[1,503,104],[1,319,70],[12,411,842],[18,347,69],[18,170,34],[18,38,4],[27,350,33],[5,1239,89],[27,87,18],[27,91,19],[27,95,20],[5,1249,90],[12,3202,708],[12,3212,712],[11,538,67],[27,73,16],[0,238,11],[2,95,696],[11,273,38],[7,630,78],[26,45,1],[26,3997,508],[7,25,5],[0,254,12],[2,97,697],[28,4,0],[28,342,57],[28,480,80],[7,55,24],[0,270,13],[7,26,140],[12,1107,847],[27,71,71],[27,68,70],[7,26,6],[18,225,45],[29,19,17],[29,24,2],[5,1156,86],[0,283,14],[7,53,154],[7,1282,134],[1,313,68],[5,600,53],[5,905,70],[12,1567,378],[12,1972,449],[27,354,34],[7,210,46],[7,107,36],[11,762,100],[0,316,15],[12,1857,854],[12,1317,850],[30,69,36],[5,939,73],[1,511,107],[26,165,702],[12,1797,409],[12,1996,473],[12,1383,348],[12,1404,357],[13,78,565],[14,1767,256],[15,278,274],[12,1874,420],[12,2005,482],[12,1353,344],[12,1400,353],[12,1867,419],[12,2004,481],[0,337,16],[31,24,369],[31,26,370],[31,5,0],[31,1739,315],[31,2019,343],[31,1747,316],[31,2020,344],[31,1607,294],[31,1674,306],[31,1621,295],[31,1675,307],[20,405,56],[32,1493,43],[0,370,17],[2,101,699],[33,15,161],[5,1138,84],[7,448,65],[34,14,0],[34,503,134],[26,39,680],[7,25,139],[7,54,23],[7,140,39],[31,1866,324],[31,2028,352],[7,244,49],[5,948,74],[0,440,18],[35,6,224],[29,22,18],[36,871,49],[2,99,698],[35,4,0],[35,473,72],[35,812,104],[35,888,145],[5,927,72],[29,36,4],[33,8,160],[2,114,20],[36,11,0],[36,907,43],[2,923,158],[2,937,159],[29,30,3],[37,17,0],[37,1784,63],[29,40,5],[33,188,33],[2,111,19],[1,14,1],[7,58,159],[1,443,89],[2,423,86],[0,495,19],[26,94,687],[3,140,30],[3,137,29],[3,134,28],[3,131,27],[3,128,26],[3,120,24],[3,124,25],[5,1066,80],[10,648,48],[5,3401,202],[5,3484,204],[0,548,20],[11,556,70],[11,544,68],[11,550,69],[36,95,6],[2,9660,557],[35,431,68],[35,884,141],[2,9617,556],[36,927,44],[38,15,0],[38,57,3]];window.HOLDOC_SETS=[[15,16],[24,25,26,27],[28,29],[33,34],[40,41],[44,45,46],[47,48,49],[51,52],[54,55],[59,60],[61,62],[67,68],[75,76],[100,101],[102,103],[107,108],[115,116],[119,120,121],[133,134],[136,137],[140,141],[153,154],[167,168],[184,185],[186,187],[199,200],[201,202],[203,204,205],[206,207],[208,209],[210,211],[216,217],[218,219],[220,221],[222,223],[237,238],[247,248,249],[287,288]];</script>
+<script>window.HOLDOC_FILES=[[309,""],[109,"../general/hales_tactic.hl.html"],[130,"../hypermap/hypermap.hl.html"],[335,"import_tame_classification.hl.html"],[339,"more_tame_concl.hl.html"],[355,"tame_list.hl.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[475,"../../../hol-light/equal.ml.html"],[494,"../../../hol-light/lists.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[502,"../../../hol-light/nums.ml.html"],[471,"../../../hol-light/class.ml.html"],[493,"../../../hol-light/lib.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[45,"../../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl.html"],[474,"../../../hol-light/drule.ml.html"],[498,"../../../hol-light/meson.ml.html"],[513,"../../../hol-light/sets.ml.html"],[503,"../../../hol-light/pair.ml.html"],[31,"../../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl.html"],[520,"../../../hol-light/trivia.ml.html"],[348,"ssreflect/seq2-compiled.hl.html"],[467,"../../../hol-light/calc_num.ml.html"],[435,"../../../hol-light/Library/permutations.ml.html"],[119,"../general/sphere.hl.html"],[100,"../fan/hypermap_iso-compiled.hl.html"],[298,"ASFUTBF.hl.html"],[217,"../local/local_lemmas.hl.html"],[356,"tame_opposite.hl.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[1,10,0],[2,19,0],[3,12,0],[4,18,0],[5,12,0],[0,18,1],[6,244,70],[7,63,162],[6,98,68],[6,159,69],[2,9614,780],[7,61,161],[6,373,72],[0,47,2],[8,151,23],[9,5,1],[10,666,55],[5,431,41],[11,183,16],[1,424,84],[10,675,59],[1,256,61],[12,18,826],[13,122,571],[14,1764,255],[15,842,281],[16,2662,1254],[11,474,64],[8,256,44],[1,267,63],[17,373,43],[12,4,0],[12,2489,576],[12,2540,582],[1,229,55],[18,43,153],[11,446,58],[11,134,8],[12,18,1],[12,1117,189],[12,1307,330],[10,732,73],[1,497,102],[13,75,564],[15,274,273],[19,44795,2797],[20,62,38],[13,105,570],[15,49,270],[16,2659,1253],[1,300,64],[12,1131,191],[12,1309,332],[0,63,3],[12,1110,188],[12,1306,329],[13,2190,493],[0,75,4],[10,644,46],[21,171,19],[21,371,52],[12,2505,578],[12,2542,584],[11,698,91],[0,94,5],[21,35,3],[22,24,5],[23,418,69],[1,505,105],[0,104,6],[24,976,92],[12,1732,852],[7,24,138],[18,47,154],[11,582,73],[25,5,0],[25,424,25],[25,645,41],[11,466,61],[1,16,2],[18,17,0],[18,81,15],[18,494,95],[18,46,6],[18,148,29],[18,178,36],[10,738,76],[18,31,2],[18,28,1],[11,432,57],[11,204,22],[11,249,32],[22,28,7],[26,501,17],[27,981,71],[0,134,7],[1,223,54],[11,639,79],[11,404,53],[7,7,0],[7,839,95],[12,2857,643],[12,3024,666],[12,3135,698],[12,3166,703],[1,393,79],[7,217,47],[7,1225,127],[12,1924,426],[12,2011,488],[6,326,71],[18,78,162],[7,22,137],[11,705,92],[7,920,103],[7,253,50],[12,1450,362],[12,1956,433],[7,63,30],[27,979,70],[12,1602,381],[12,1640,386],[12,1975,452],[1,162,43],[1,160,42],[0,169,8],[28,145,698],[28,3941,715],[12,2107,857],[5,822,64],[28,4008,510],[0,180,9],[5,849,66],[11,276,39],[25,371,22],[25,642,38],[10,670,57],[12,2139,506],[12,2358,532],[0,209,10],[18,39,152],[1,214,51],[1,503,104],[1,319,70],[12,411,842],[18,347,69],[18,170,34],[18,38,4],[29,350,33],[5,1239,89],[29,87,18],[29,91,19],[29,95,20],[5,1249,90],[12,3202,708],[12,3212,712],[11,538,67],[29,73,16],[0,238,11],[2,95,696],[11,273,38],[7,630,78],[28,45,1],[28,3997,508],[7,25,5],[0,254,12],[2,97,697],[30,4,0],[30,342,57],[30,480,80],[7,55,24],[0,270,13],[7,26,140],[12,1107,847],[29,71,71],[29,68,70],[7,26,6],[18,225,45],[31,19,17],[31,24,2],[5,1156,86],[0,283,14],[7,53,154],[7,1282,134],[1,313,68],[5,600,53],[5,905,70],[12,1567,378],[12,1972,449],[29,354,34],[7,210,46],[7,107,36],[11,762,100],[0,316,15],[12,1857,854],[12,1317,850],[20,69,36],[5,939,73],[1,511,107],[28,165,702],[12,1797,409],[12,1996,473],[12,1383,348],[12,1404,357],[13,78,565],[14,1767,256],[15,278,274],[12,1874,420],[12,2005,482],[12,1353,344],[12,1400,353],[12,1867,419],[12,2004,481],[0,337,16],[32,24,369],[32,26,370],[32,5,0],[32,1739,315],[32,2019,343],[32,1747,316],[32,2020,344],[32,1607,294],[32,1674,306],[32,1621,295],[32,1675,307],[21,405,56],[33,1493,43],[0,370,17],[2,101,699],[34,15,161],[5,1138,84],[7,448,65],[35,14,0],[35,503,134],[28,39,680],[7,25,139],[7,54,23],[7,140,39],[32,1866,324],[32,2028,352],[7,244,49],[5,948,74],[0,440,18],[36,6,224],[31,22,18],[37,871,49],[2,99,698],[36,4,0],[36,473,72],[36,812,104],[36,888,145],[5,927,72],[31,36,4],[34,8,160],[2,114,20],[37,11,0],[37,907,43],[2,923,158],[2,937,159],[31,30,3],[38,17,0],[38,1784,63],[31,40,5],[34,188,33],[2,111,19],[1,14,1],[7,58,159],[1,443,89],[2,423,86],[0,495,19],[28,94,687],[3,140,30],[3,137,29],[3,134,28],[3,131,27],[3,128,26],[3,120,24],[3,124,25],[5,1066,80],[10,648,48],[5,3401,202],[5,3484,204],[0,548,20],[11,556,70],[11,544,68],[11,550,69],[37,95,6],[2,9660,557],[36,431,68],[36,884,141],[2,9617,556],[37,927,44],[39,15,0],[39,57,3]];window.HOLDOC_SETS=[[15,16],[24,25,26,27],[28,29],[33,34],[40,41],[44,45,46],[48,49,50],[52,53],[55,56],[60,61],[62,63],[68,69],[77,78],[102,103],[104,105],[109,110],[117,118],[121,122,123],[135,136],[138,139],[142,143],[155,156],[169,170],[186,187],[188,189],[201,202],[203,204],[205,206,207],[208,209],[210,211],[212,213],[218,219],[220,221],[222,223],[224,225],[239,240],[249,250,251],[289,290]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>

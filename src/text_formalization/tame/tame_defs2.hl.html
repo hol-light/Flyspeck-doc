@@ -185,193 +185,193 @@
 <c>(* ========================================================================== *)</c>
 
 <k>let</k> <d s=15>good_list</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a>(<v>L</v>:((A)list)list). <a s=17>good_list</a> <v>L</v> &lt;=&gt;
-            <a s=18>uniq</a> (<a s=19>list_of_darts</a> <v>L</v>) <a s=20>/\</a>
-            <a s=21>all</a> (\<v>l</v>. <a s=22>~</a>(<v>l</v> = [])) <v>L</v> <a s=20>/\</a>
-            (<a s=16>!</a><v>d</v>. <a s=23>MEM</a> <v>d</v> (<a s=19>list_of_darts</a> <v>L</v>)
-                 <a s=24>==&gt;</a> <a s=23>MEM</a> (<a s=25>SND</a> <v>d</v>,<a s=26>FST</a> <v>d</v>) (<a s=19>list_of_darts</a> <v>L</v>))`</t>;;
+  <t>`<a s=16>!</a>(<v>L</v>:((A)<a s=17>list</a>)<a s=17>list</a>). <a s=18>good_list</a> <v>L</v> &lt;=&gt;
+            <a s=19>uniq</a> (<a s=20>list_of_darts</a> <v>L</v>) <a s=21>/\</a>
+            <a s=22>all</a> (\<v>l</v>. <a s=23>~</a>(<v>l</v> = [])) <v>L</v> <a s=21>/\</a>
+            (<a s=16>!</a><v>d</v>. <a s=24>MEM</a> <v>d</v> (<a s=20>list_of_darts</a> <v>L</v>)
+                 <a s=25>==&gt;</a> <a s=24>MEM</a> (<a s=26>SND</a> <v>d</v>,<a s=27>FST</a> <v>d</v>) (<a s=20>list_of_darts</a> <v>L</v>))`</t>;;
 
-<k>let</k> <d s=27>good_list_nodes</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a>(<v>L</v>:((A)list)list). <a s=28>good_list_nodes</a> <v>L</v> &lt;=&gt;
-            <a s=29>node_set</a> (<a s=30>hypermap_of_list</a> <v>L</v>) = 
-      <a s=31>set_of_list</a> (<a s=32>nodes_of_list</a> <v>L</v>)`</t>;;
+<k>let</k> <d s=28>good_list_nodes</d> = <a s=6>new_definition'</a>
+  <t>`<a s=16>!</a>(<v>L</v>:((A)<a s=17>list</a>)<a s=17>list</a>). <a s=29>good_list_nodes</a> <v>L</v> &lt;=&gt;
+            <a s=30>node_set</a> (<a s=31>hypermap_of_list</a> <v>L</v>) = 
+      <a s=32>set_of_list</a> (<a s=33>nodes_of_list</a> <v>L</v>)`</t>;;
 
 <c>(* May 14, 2014 added *)</c>
 
-<k>let</k> <d s=33>facesAt_v2</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a><v>g</v> <v>v</v>. facesAt_v2 <v>g</v> <v>v</v> = <a s=34>FILTER</a> (\<v>f</v>. <a s=23>MEM</a> <v>v</v> (<a s=26>FST</a> <v>f</v>)) (faces <v>g</v>)`</t>;;
+<k>let</k> <d s=34>facesAt_v2</d> = <a s=6>new_definition'</a>
+  <t>`<a s=16>!</a><v>g</v> <v>v</v>. facesAt_v2 <v>g</v> <v>v</v> = <a s=35>FILTER</a> (\<v>f</v>. <a s=24>MEM</a> <v>v</v> (<a s=27>FST</a> <v>f</v>)) (faces <v>g</v>)`</t>;;
 
-<k>let</k> <d s=35>good_faces</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=36>good_faces</d> = <a s=6>new_definition'</a>
  <t>`<a s=16>!</a><v>g</v>. good_faces_v3 <v>g</v> &lt;=&gt;
- (<a s=16>!</a><v>v</v>. <v>v</v> <a s=36>IN</a> vertices_set2 <v>g</v> <a s=24>==&gt;</a>
-     <a s=37>perm_eq</a> (facesAt_v2 <v>g</v> <v>v</v>) (facesAt <v>g</v> <v>v</v>))`</t>;;
+ (<a s=16>!</a><v>v</v>. <v>v</v> <a s=37>IN</a> vertices_set2 <v>g</v> <a s=25>==&gt;</a>
+     <a s=38>perm_eq</a> (facesAt_v2 <v>g</v> <v>v</v>) (facesAt <v>g</v> <v>v</v>))`</t>;;
 
-<k>let</k> <d s=38>good_graph</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=39>good_graph</d> = <a s=6>new_definition'</a>
  <t>`<a s=16>!</a><v>g</v>. good_graph_v4 <v>g</v> &lt;=&gt;
-            <a s=17>good_list</a> (fgraph <v>g</v>) <a s=20>/\</a>
-            <a s=28>good_list_nodes</a> (fgraph <v>g</v>) <a s=20>/\</a>
-            finalGraph <v>g</v> <a s=20>/\</a>
-            <a s=21>all</a> <a s=18>uniq</a> (fgraph <v>g</v>) <a s=20>/\</a>
-	    good_faces_v3 <v>g</v> <a s=20>/\</a>
-            vertices_set2 <v>g</v> = <a s=39>elements_of_list</a> (fgraph <v>g</v>)`</t>;;
+            <a s=18>good_list</a> (fgraph <v>g</v>) <a s=21>/\</a>
+            <a s=29>good_list_nodes</a> (fgraph <v>g</v>) <a s=21>/\</a>
+            finalGraph <v>g</v> <a s=21>/\</a>
+            <a s=22>all</a> <a s=19>uniq</a> (fgraph <v>g</v>) <a s=21>/\</a>
+	    good_faces_v3 <v>g</v> <a s=21>/\</a>
+            vertices_set2 <v>g</v> = <a s=40>elements_of_list</a> (fgraph <v>g</v>)`</t>;;
 
-<k>let</k> <d s=40>iso_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v> <v>L'</v> <v>N'</v>. iso_list (<v>L</v>,<v>N</v>) (<v>L'</v>,<v>N'</v>) &lt;=&gt;
-   (<a s=41>?</a>(<v>phi</v>:A-&gt;B).  inj_on <v>phi</v> (<a s=39>elements_of_list</a> <v>L</v>) <a s=20>/\</a>
-      <v>L'</v> = <a s=42>MAP</a> (<a s=42>MAP</a> <v>phi</v>) <v>L</v> <a s=20>/\</a>
-      <v>N'</v> = <a s=42>MAP</a> (<a s=42>MAP</a> (\<v>u</v>. <v>phi</v> (<a s=26>FST</a> <v>u</v>),<v>phi</v> (<a s=25>SND</a> <v>u</v>))) <v>N</v>)`</t>;;
+<k>let</k> <d s=41>iso_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v> <v>L'</v> <v>N'</v>. iso_list (<v>L</v>,<v>N</v>) (<v>L'</v>,<v>N'</v>) &lt;=&gt;
+   (<a s=42>?</a>(<v>phi</v>:A-&gt;B).  inj_on <v>phi</v> (<a s=40>elements_of_list</a> <v>L</v>) <a s=21>/\</a>
+      <v>L'</v> = <a s=43>MAP</a> (<a s=43>MAP</a> <v>phi</v>) <v>L</v> <a s=21>/\</a>
+      <v>N'</v> = <a s=43>MAP</a> (<a s=43>MAP</a> (\<v>u</v>. <v>phi</v> (<a s=27>FST</a> <v>u</v>),<v>phi</v> (<a s=26>SND</a> <v>u</v>))) <v>N</v>)`</t>;;
 
-<k>let</k> <d s=43>isop_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v> <v>L'</v> <v>N'</v>. 
+<k>let</k> <d s=44>isop_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v> <v>L'</v> <v>N'</v>. 
   isop_list (phi:A-&gt;B) (<v>L</v>,<v>N</v>) (<v>L'</v>,<v>N'</v>) &lt;=&gt;
-   (inj_on phi (<a s=39>elements_of_list</a> <v>L</v>) <a s=20>/\</a>
-      <v>L'</v> = <a s=42>MAP</a> (<a s=42>MAP</a> phi) <v>L</v> <a s=20>/\</a>
-      <v>N'</v> = <a s=42>MAP</a> (<a s=42>MAP</a> (\<v>u</v>. phi (<a s=26>FST</a> <v>u</v>),phi (<a s=25>SND</a> <v>u</v>))) <v>N</v>)`</t>;;
+   (inj_on phi (<a s=40>elements_of_list</a> <v>L</v>) <a s=21>/\</a>
+      <v>L'</v> = <a s=43>MAP</a> (<a s=43>MAP</a> phi) <v>L</v> <a s=21>/\</a>
+      <v>N'</v> = <a s=43>MAP</a> (<a s=43>MAP</a> (\<v>u</v>. phi (<a s=27>FST</a> <v>u</v>),phi (<a s=26>SND</a> <v>u</v>))) <v>N</v>)`</t>;;
 
-<k>let</k> <d s=44>indexf</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>s</v> <v>x</v> <v>y</v>. indexf (<v>x</v>:A) <v>y</v> <v>s</v> = 
-  if (<a s=23>MEM</a> <v>x</v> <v>s</v> <a s=20>/\</a> <a s=23>MEM</a> <v>y</v> <v>s</v>) 
-  then (<a s=45>indexl</a> <v>y</v> <v>s</v> <m c=3>+</m> (<a s=49>sizel</a> <v>s</v> <m c=4>-</m> <a s=45>indexl</a> <v>x</v> <v>s</v>)) MOD <a s=49>sizel</a> <v>s</v> 
-  else <a s=49>sizel</a> <v>s</v>`</t>;;
+<k>let</k> <d s=45>indexf</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>s</v> <v>x</v> <v>y</v>. indexf (<v>x</v>:A) <v>y</v> <v>s</v> = 
+  if (<a s=24>MEM</a> <v>x</v> <v>s</v> <a s=21>/\</a> <a s=24>MEM</a> <v>y</v> <v>s</v>) 
+  then (<a s=46>indexl</a> <v>y</v> <v>s</v> <m c=3>+</m> (<a s=50>sizel</a> <v>s</v> <m c=4>-</m> <a s=46>indexl</a> <v>x</v> <v>s</v>)) MOD <a s=50>sizel</a> <v>s</v> 
+  else <a s=50>sizel</a> <v>s</v>`</t>;;
 
-<k>let</k> <d s=54>f_last</d> = <a s=6>new_definition'</a>
- <t>`f_last L (s:(A#A)list) &lt;=&gt; (<a s=55>next_el</a> s (<a s=56>LAST</a> s) = <a s=57>f_list</a> L (<a s=56>LAST</a> s))`</t>;;
+<k>let</k> <d s=55>f_last</d> = <a s=6>new_definition'</a>
+ <t>`f_last L (s:(A#A)<a s=17>list</a>) &lt;=&gt; (<a s=56>next_el</a> s (<a s=57>LAST</a> s) = <a s=58>f_list</a> L (<a s=57>LAST</a> s))`</t>;;
 
-<k>let</k> <d s=58>one_step_list</d> = <a s=6>new_definition'</a> <t>`one_step_list L (x:A#A) y = 
-  (y = <a s=57>f_list</a> L x <a s=59>\/</a> y = (<a s=57>f_list</a> L (<a s=60>e_list</a> x)))`</t>;;
+<k>let</k> <d s=59>one_step_list</d> = <a s=6>new_definition'</a> <t>`one_step_list L (x:A#A) y = 
+  (y = <a s=58>f_list</a> L x <a s=60>\/</a> y = (<a s=58>f_list</a> L (<a s=61>e_list</a> x)))`</t>;;
 
-<k>let</k> <d s=61>loop_list</d> = <a s=6>new_definition'</a>
-  <t>`loop_list L (s:(A#A)list) &lt;=&gt;
-    (<a s=21>all</a> (\<v>x</v>. <a s=23>MEM</a> <v>x</v> (<a s=19>list_of_darts</a> L) <a s=20>/\</a> one_step_list L <v>x</v> (<a s=55>next_el</a> s <v>x</v>)) s)`</t>;;
+<k>let</k> <d s=62>loop_list</d> = <a s=6>new_definition'</a>
+  <t>`loop_list L (s:(A#A)<a s=17>list</a>) &lt;=&gt;
+    (<a s=22>all</a> (\<v>x</v>. <a s=24>MEM</a> <v>x</v> (<a s=20>list_of_darts</a> L) <a s=21>/\</a> one_step_list L <v>x</v> (<a s=56>next_el</a> s <v>x</v>)) s)`</t>;;
 
-<k>let</k> <d s=62>contour_list</d> = <a s=6>new_definition'</a>
-  <t>`contour_list L (s:(A#A) list) &lt;=&gt;
-    (<a s=21>all</a> (\<v>x</v>. <a s=23>MEM</a> <v>x</v> (<a s=19>list_of_darts</a> L)) s <a s=20>/\</a> 
-     (<a s=16>!</a><v>i</v>. <a s=63>SUC</a> <v>i</v> <m c=5>&lt;</m> <a s=49>sizel</a> s <a s=24>==&gt;</a> one_step_list L (<a s=67>EL</a> <v>i</v> s) (<a s=67>EL</a> (<a s=63>SUC</a> <v>i</v>) s)))`</t>;;
+<k>let</k> <d s=63>contour_list</d> = <a s=6>new_definition'</a>
+  <t>`contour_list L (s:(A#A) <a s=17>list</a>) &lt;=&gt;
+    (<a s=22>all</a> (\<v>x</v>. <a s=24>MEM</a> <v>x</v> (<a s=20>list_of_darts</a> L)) s <a s=21>/\</a> 
+     (<a s=16>!</a><v>i</v>. <a s=64>SUC</a> <v>i</v> <m c=5>&lt;</m> <a s=50>sizel</a> s <a s=25>==&gt;</a> one_step_list L (<a s=68>EL</a> <v>i</v> s) (<a s=68>EL</a> (<a s=64>SUC</a> <v>i</v>) s)))`</t>;;
 
-<k>let</k> <d s=68>normal_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=69>normal_list</d> = <a s=6>new_definition'</a>
   <t>`normal_list L N &lt;=&gt;
-    (<a s=18>uniq</a> (<a s=69>flatten</a> N) <a s=20>/\</a>
-     <a s=21>all</a> (\<v>s</v>. <a s=22>~</a>(<v>s</v> = [])) N <a s=20>/\</a>
-     <a s=21>all</a> (f_last L) N <a s=20>/\</a>
-     <a s=21>all</a> (loop_list L) N <a s=20>/\</a>
-     (<a s=16>!</a>(d:A#A). <a s=23>MEM</a> d (<a s=69>flatten</a> N) <a s=24>==&gt;</a> 
-	(<a s=70>node</a> (<a s=30>hypermap_of_list</a> L) d <a s=71>SUBSET</a> <a s=31>set_of_list</a> (<a s=69>flatten</a> N))))`</t>;;
+    (<a s=19>uniq</a> (<a s=70>flatten</a> N) <a s=21>/\</a>
+     <a s=22>all</a> (\<v>s</v>. <a s=23>~</a>(<v>s</v> = [])) N <a s=21>/\</a>
+     <a s=22>all</a> (f_last L) N <a s=21>/\</a>
+     <a s=22>all</a> (loop_list L) N <a s=21>/\</a>
+     (<a s=16>!</a>(d:A#A). <a s=24>MEM</a> d (<a s=70>flatten</a> N) <a s=25>==&gt;</a> 
+	(<a s=71>node</a> (<a s=31>hypermap_of_list</a> L) d <a s=72>SUBSET</a> <a s=32>set_of_list</a> (<a s=70>flatten</a> N))))`</t>;;
 
-<k>let</k> <d s=72>list_of_face</d> = <a s=6>new_definition'</a> <t>`list_of_face H (ff:A-&gt;bool) = 
-  <a s=73>map</a> (\<v>i</v>. <a s=70>node</a> H ((<a s=74>face_map</a> H <m c=6>POWER</m> <v>i</v>) (<a s=77>CHOICE</a> ff))) (upt 0 (<a s=78>CARD</a> ff))`</t>;;
+<k>let</k> <d s=73>list_of_face</d> = <a s=6>new_definition'</a> <t>`list_of_face H (ff:A-&gt;<a s=74>bool</a>) = 
+  <a s=75>map</a> (\<v>i</v>. <a s=71>node</a> H ((<a s=76>face_map</a> H <m c=6>POWER</m> <v>i</v>) (<a s=79>CHOICE</a> ff))) (upt 0 (<a s=80>CARD</a> ff))`</t>;;
 
-<k>let</k> <d s=79>list_of_hypermap</d> = <a s=6>new_definition'</a> <t>`list_of_hypermap (H:(A)hypermap) = 
-  <a s=73>map</a> (list_of_face H) (<a s=80>list_of_set</a> (<a s=81>face_set</a> H))`</t>;;
+<k>let</k> <d s=81>list_of_hypermap</d> = <a s=6>new_definition'</a> <t>`list_of_hypermap (H:(A)<a s=82>hypermap</a>) = 
+  <a s=75>map</a> (list_of_face H) (<a s=83>list_of_set</a> (<a s=84>face_set</a> H))`</t>;;
 
-<k>let</k> <d s=82>core_list</d> = <a s=6>new_definition'</a> <t>`core_list PN = 
-  <a s=73>map</a> (\<v>f</v>. <a s=73>map</a> (\<v>x</v>. <a s=26>FST</a> (<a s=83>HD</a> (<v>x</v>:(A#B)list))) <v>f</v>) PN`</t>;;
+<k>let</k> <d s=85>core_list</d> = <a s=6>new_definition'</a> <t>`core_list PN = 
+  <a s=75>map</a> (\<v>f</v>. <a s=75>map</a> (\<v>x</v>. <a s=27>FST</a> (<a s=86>HD</a> (<v>x</v>:(A#B)<a s=17>list</a>))) <v>f</v>) PN`</t>;;
 
-<k>let</k> <d s=84>partition_into_atom0</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=87>partition_into_atom0</d> (n:A-&gt;A) acc [] = acc <a s=20>/\</a>
-   <a s=87>partition_into_atom0</a> (n:A-&gt;A) acc (r::rs) = 
-     if (acc = []) then <a s=87>partition_into_atom0</a> n [[r]] rs
-     else (if (n r = <a s=83>HD</a>(<a s=83>HD</a> acc)) 
-           then <a s=87>partition_into_atom0</a> n ((r:: <a s=83>HD</a> acc)::<a s=88>TL</a> acc) rs
-	   else <a s=87>partition_into_atom0</a> n ([r]::acc) rs)`</t>;;
+<k>let</k> <d s=87>partition_into_atom0</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=90>partition_into_atom0</d> (n:A-&gt;A) acc [] = acc <a s=21>/\</a>
+   <a s=90>partition_into_atom0</a> (n:A-&gt;A) acc (r::rs) = 
+     if (acc = []) then <a s=90>partition_into_atom0</a> n [[r]] rs
+     else (if (n r = <a s=86>HD</a>(<a s=86>HD</a> acc)) 
+           then <a s=90>partition_into_atom0</a> n ((r:: <a s=86>HD</a> acc)::<a s=91>TL</a> acc) rs
+	   else <a s=90>partition_into_atom0</a> n ([r]::acc) rs)`</t>;;
 
-<k>let</k> <d s=89>partition_into_atom0r</d> = <a s=6>new_definition'</a> 
-  <t>`partition_into_atom0r n acc (r:(A)list) = 
-  <a s=87>partition_into_atom0</a> n acc (<a s=90>rev</a> r)`</t>;;
+<k>let</k> <d s=92>partition_into_atom0r</d> = <a s=6>new_definition'</a> 
+  <t>`partition_into_atom0r n acc (r:(A)<a s=17>list</a>) = 
+  <a s=90>partition_into_atom0</a> n acc (<a s=93>rev</a> r)`</t>;;
      
-<k>let</k> <d s=91>partition_into_atom</d> = <a s=6>new_definition'</a> <t>`partition_into_atom n r =
-  <a s=87>partition_into_atom0</a> (n:A-&gt;A) [] (<a s=90>rev</a> r)`</t>;;
+<k>let</k> <d s=94>partition_into_atom</d> = <a s=6>new_definition'</a> <t>`partition_into_atom n r =
+  <a s=90>partition_into_atom0</a> (n:A-&gt;A) [] (<a s=93>rev</a> r)`</t>;;
 
-<k>let</k> <d s=92>parts</d> = <a s=6>new_definition'</a> <t>`parts L (r:(A#A)list) = 
-  partition_into_atom ((<a s=57>f_list</a> L) <a s=93>o</a> <a s=60>e_list</a>) r`</t>;;
+<k>let</k> <d s=95>parts</d> = <a s=6>new_definition'</a> <t>`parts L (r:(A#A)<a s=17>list</a>) = 
+  partition_into_atom ((<a s=58>f_list</a> L) <a s=96>o</a> <a s=61>e_list</a>) r`</t>;;
 
-<k>let</k> <d s=94>core</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>(<v>L</v>:((A)list)list) <v>r</v>.
-  core <v>L</v> <v>r</v> = <a s=42>MAP</a> (<a s=26>FST</a> <a s=93>o</a> <a s=83>HD</a>) (parts <v>L</v> <v>r</v>)`</t>;;
+<k>let</k> <d s=97>core</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>(<v>L</v>:((A)<a s=17>list</a>)<a s=17>list</a>) <v>r</v>.
+  core <v>L</v> <v>r</v> = <a s=43>MAP</a> (<a s=27>FST</a> <a s=96>o</a> <a s=86>HD</a>) (parts <v>L</v> <v>r</v>)`</t>;;
 
 <c>(* redone, feb 2 2014 *)</c>
 
-<k>let</k> <d s=95>quotient_list</d> = <a s=6>new_definition'</a>
- <t>`quotient_list (L:((A)list)list) N = 
-  core_list (<a s=73>map</a> (parts L) N)`</t>;;
+<k>let</k> <d s=98>quotient_list</d> = <a s=6>new_definition'</a>
+ <t>`quotient_list (L:((A)<a s=17>list</a>)<a s=17>list</a>) N = 
+  core_list (<a s=75>map</a> (parts L) N)`</t>;;
 
-<k>let</k> <d s=96>final_list</d> = <a s=6>new_definition'</a> 
-  <t>`final_list L r &lt;=&gt; <a s=21>all</a> (\ (d:A#A). <a s=57>f_list</a> L d = <a s=55>next_el</a> r d) r`</t>;;
+<k>let</k> <d s=99>final_list</d> = <a s=6>new_definition'</a> 
+  <t>`final_list L r &lt;=&gt; <a s=22>all</a> (\ (d:A#A). <a s=58>f_list</a> L d = <a s=56>next_el</a> r d) r`</t>;;
 
 <c>(* removed feb 28 2014.
 let final_list = new_definition' `final_list L (r:(A#A)list) = 
    all (\p. sizel p = 1) (parts L r)`;;
 *)</c>
 
-<k>let</k> <d s=97>final_dart_list</d> = <a s=6>new_definition'</a> <t>`final_dart_list (L:((A)list)list) N = 
-  <a s=69>flatten</a> (<a s=98>filter</a> (final_list L) N)`</t>;;
+<k>let</k> <d s=100>final_dart_list</d> = <a s=6>new_definition'</a> <t>`final_dart_list (L:((A)<a s=17>list</a>)<a s=17>list</a>) N = 
+  <a s=70>flatten</a> (<a s=101>filter</a> (final_list L) N)`</t>;;
 
-<k>let</k> <d s=99>loop_of_list</d> = <a s=6>new_definition'</a> <t>`loop_of_list (r:(A)list) = 
-  loop(<a s=31>set_of_list</a> r, <a s=55>next_el</a> r)`</t>;;
+<k>let</k> <d s=102>loop_of_list</d> = <a s=6>new_definition'</a> <t>`loop_of_list (r:(A)<a s=17>list</a>) = 
+  loop(<a s=32>set_of_list</a> r, <a s=56>next_el</a> r)`</t>;;
 
-<k>let</k> <d s=100>loop_family_of_list</d> = <a s=6>new_definition'</a> <t>`loop_family_of_list (N:((A)list)list) = 
-  <a s=31>set_of_list</a> (<a s=73>map</a> loop_of_list N )`</t>;;
+<k>let</k> <d s=103>loop_family_of_list</d> = <a s=6>new_definition'</a> <t>`loop_family_of_list (N:((A)<a s=17>list</a>)<a s=17>list</a>) = 
+  <a s=32>set_of_list</a> (<a s=75>map</a> loop_of_list N )`</t>;;
 
-<k>let</k> <d s=101>split_list_face_n</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>newVs</v> (<v>f</v>:(A) list) <v>ram1</v> <v>ram2</v>.
+<k>let</k> <d s=104>split_list_face_n</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>newVs</v> (<v>f</v>:(A) <a s=17>list</a>) <v>ram1</v> <v>ram2</v>.
          split_list_face_n <v>f</v> <v>ram1</v> <v>ram2</v> <v>newVs</v> =
-         (let f1 = <a s=102>APPEND</a> [<v>ram1</v>] (<a s=102>APPEND</a> (betwn <v>f</v> <v>ram1</v> <v>ram2</v>) [<v>ram2</v>]) in
-          let f2 = <a s=102>APPEND</a> [<v>ram2</v>] (<a s=102>APPEND</a> (betwn <v>f</v> <v>ram2</v> <v>ram1</v>) [<v>ram1</v>]) in
-          <a s=102>APPEND</a> (<a s=103>REVERSE</a> <v>newVs</v>) f1,<a s=102>APPEND</a> f2 <v>newVs</v>)`</t>;;
+         (let f1 = <a s=105>APPEND</a> [<v>ram1</v>] (<a s=105>APPEND</a> (betwn <v>f</v> <v>ram1</v> <v>ram2</v>) [<v>ram2</v>]) in
+          let f2 = <a s=105>APPEND</a> [<v>ram2</v>] (<a s=105>APPEND</a> (betwn <v>f</v> <v>ram2</v> <v>ram1</v>) [<v>ram1</v>]) in
+          <a s=105>APPEND</a> (<a s=106>REVERSE</a> <v>newVs</v>) f1,<a s=105>APPEND</a> f2 <v>newVs</v>)`</t>;;
 
-<k>let</k> <d s=104>splitFace_list</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a><v>newVs</v> <v>oldF</v> <v>ram1</v> <v>ram2</v> (<v>fs</v>:((A) list)list).
+<k>let</k> <d s=107>splitFace_list</d> = <a s=6>new_definition'</a>
+  <t>`<a s=16>!</a><v>newVs</v> <v>oldF</v> <v>ram1</v> <v>ram2</v> (<v>fs</v>:((A) <a s=17>list</a>)<a s=17>list</a>).
       splitFace_list <v>fs</v> <v>ram1</v> <v>ram2</v> <v>oldF</v> <v>newVs</v> =
          (let f1,f2 = split_list_face_n <v>oldF</v> <v>ram1</v> <v>ram2</v> <v>newVs</v> in
-            f1,f2,(<a s=102>APPEND</a> (<a s=105>replace</a> <v>oldF</v> [f2] <v>fs</v>) [f1]))`</t>;;
+            f1,f2,(<a s=105>APPEND</a> (<a s=108>replace</a> <v>oldF</v> [f2] <v>fs</v>) [f1]))`</t>;;
 
-<k>let</k> <d s=106>split_normal_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r f (ram1:A#A) (ram2:A#A). 
+<k>let</k> <d s=109>split_normal_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r f (ram1:A#A) (ram2:A#A). 
   split_normal_list L r f ram1 ram2 = 
-    (let ram1' = <a s=55>next_el</a> r ram1 in
-     let ram2' = <a s=55>next_el</a> r ram2 in
-     let sz = (\<v>x</v>. <a s=49>sizel</a> (<a s=98>filter</a> (\<v>t</v>. <v>t</v> = <v>x</v>) (<a s=69>flatten</a> L))) in
-     let nd = (\<v>x</v>. <a s=73>map</a> (\<v>i</v>. (<a s=107>n_list</a> L <m c=6>POWER</m> <v>i</v>) <v>x</v>) (upt 1 (sz (<a s=26>FST</a> <v>x</v>)))) in
+    (let ram1' = <a s=56>next_el</a> r ram1 in
+     let ram2' = <a s=56>next_el</a> r ram2 in
+     let sz = (\<v>x</v>. <a s=50>sizel</a> (<a s=101>filter</a> (\<v>t</v>. <v>t</v> = <v>x</v>) (<a s=70>flatten</a> L))) in
+     let nd = (\<v>x</v>. <a s=75>map</a> (\<v>i</v>. (<a s=110>n_list</a> L <m c=6>POWER</m> <v>i</v>) <v>x</v>) (upt 1 (sz (<a s=27>FST</a> <v>x</v>)))) in
      let new2 = betwn f ram1 ram2' in
-     let new1 = <a s=69>flatten</a> (<a s=73>map</a> nd new2) in
-     let f1 = <a s=102>APPEND</a> [ram1'] (<a s=102>APPEND</a> (betwn r ram1' ram2) [ram2]) in
-     let f2 = <a s=102>APPEND</a> [ram2'] (<a s=102>APPEND</a> (betwn r ram2' ram1) [ram1]) in
-       (<a s=102>APPEND</a> (<a s=103>REVERSE</a> new1) f1,<a s=102>APPEND</a> f2 new2))`</t>;;
+     let new1 = <a s=70>flatten</a> (<a s=75>map</a> nd new2) in
+     let f1 = <a s=105>APPEND</a> [ram1'] (<a s=105>APPEND</a> (betwn r ram1' ram2) [ram2]) in
+     let f2 = <a s=105>APPEND</a> [ram2'] (<a s=105>APPEND</a> (betwn r ram2' ram1) [ram1]) in
+       (<a s=105>APPEND</a> (<a s=106>REVERSE</a> new1) f1,<a s=105>APPEND</a> f2 new2))`</t>;;
 
 <c>(* 9. Plane Graph Enumeration  *)</c>
 <c>(* planarity *)</c>
 
-<k>let</k> <d s=108>C_EL</d> = <a s=6>new_definition'</a> <t>`( #!# ) (l:(A) list) n = <a s=67>EL</a> n l`</t>;;
+<k>let</k> <d s=111>C_EL</d> = <a s=6>new_definition'</a> <t>`( #!# ) (l:(A) <a s=17>list</a>) n = <a s=68>EL</a> n l`</t>;;
 
-<k>let</k> <d s=109>not_equal</d> = <a s=6>new_definition'</a> <t>`( ~= ) (x : A) y &lt;=&gt; ( <a s=22>~</a>(x = y))`</t>;;
+<k>let</k> <d s=112>not_equal</d> = <a s=6>new_definition'</a> <t>`( ~= ) (x : A) y &lt;=&gt; ( <a s=23>~</a>(x = y))`</t>;;
 
-<k>let</k> <d s=110>list_prod1</d> = <a s=6>new_definition'</a> <t>`list_prod1 (a:A) (b:B list) = 
-   <a s=42>MAP</a>(\<v>x</v>. (a,<v>x</v>)) b`</t>;;
+<k>let</k> <d s=113>list_prod1</d> = <a s=6>new_definition'</a> <t>`list_prod1 (a:A) (b:B <a s=17>list</a>) = 
+   <a s=43>MAP</a>(\<v>x</v>. (a,<v>x</v>)) b`</t>;;
 
-<k>let</k> <d s=111>list_prod</d> = <a s=6>new_definition'</a> <t>`list_prod (a:A list) (b:B list) =
-   <a s=69>flatten</a> (<a s=42>MAP</a> (\<v>x</v>. list_prod1 <v>x</v> b) a)`</t>;;
+<k>let</k> <d s=114>list_prod</d> = <a s=6>new_definition'</a> <t>`list_prod (a:A <a s=17>list</a>) (b:B <a s=17>list</a>) =
+   <a s=70>flatten</a> (<a s=43>MAP</a> (\<v>x</v>. list_prod1 <v>x</v> b) a)`</t>;;
 
 <c>(* clean this up later.  Isabelle has special notation for (list_update f n [] xs) *)</c>
 
-<k>let</k> <d s=112>list_update</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=113>list_update</d> [] i (v:A) = [] <a s=20>/\</a>
-   <a s=113>list_update</a> (x :: xs) i (v:A) = 
-      if (i=0) then (v :: xs) else (x :: <a s=113>list_update</a> xs (i<m c=4>-</m>1) v)`</t>;;
+<k>let</k> <d s=115>list_update</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=116>list_update</d> [] i (v:A) = [] <a s=21>/\</a>
+   <a s=116>list_update</a> (x :: xs) i (v:A) = 
+      if (i=0) then (v :: xs) else (x :: <a s=116>list_update</a> xs (i<m c=4>-</m>1) v)`</t>;;
 
-<k>let</k> <d s=114>mapAt</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a> 
-  <t>`(<d s=115>mapAt</d> [] (f:A-&gt;A) (xs:A list) = xs) <a s=20>/\</a>
-    (<a s=115>mapAt</a> ((n:num) :: ns) (f:A-&gt;A) (xs:A list) = if (n <m c=5>&lt;</m> <a s=116>LENGTH</a> xs) 
-       then <a s=115>mapAt</a> ns f (<a s=113>list_update</a> xs n (f (<a s=67>EL</a> n xs))) else <a s=115>mapAt</a> ns f xs)`</t>;;
+<k>let</k> <d s=117>mapAt</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a> 
+  <t>`(<d s=118>mapAt</d> [] (f:A-&gt;A) (xs:A <a s=17>list</a>) = xs) <a s=21>/\</a>
+    (<a s=118>mapAt</a> ((n:<a s=119>num</a>) :: ns) (f:A-&gt;A) (xs:A <a s=17>list</a>) = if (n <m c=5>&lt;</m> <a s=120>LENGTH</a> xs) 
+       then <a s=118>mapAt</a> ns f (<a s=116>list_update</a> xs n (f (<a s=68>EL</a> n xs))) else <a s=118>mapAt</a> ns f xs)`</t>;;
 
-<k>let</k> <d s=117>sub1</d> = <a s=6>new_definition'</a> <t>`sub1 ((xs:A list), (n:num)) = <a s=67>EL</a> n xs`</t>;;
+<k>let</k> <d s=121>sub1</d> = <a s=6>new_definition'</a> <t>`sub1 ((xs:A <a s=17>list</a>), (n:<a s=119>num</a>)) = <a s=68>EL</a> n xs`</t>;;
 
-<k>let</k> <d s=118>sub</d> = <a s=6>new_definition'</a> <t>`sub   (a:A list) n = sub1 (a,n)`</t>;;
+<k>let</k> <d s=122>sub</d> = <a s=6>new_definition'</a> <t>`sub   (a:A <a s=17>list</a>) n = sub1 (a,n)`</t>;;
 
-<k>let</k> <d s=119>enumBase</d> = <a s=6>new_definition'</a> 
-  <t>`enumBase nmax = <a s=42>MAP</a> (\<v>i</v>. [<v>i</v>]) (upt 0  (<a s=63>SUC</a> nmax))`</t>;;
+<k>let</k> <d s=123>enumBase</d> = <a s=6>new_definition'</a> 
+  <t>`enumBase nmax = <a s=43>MAP</a> (\<v>i</v>. [<v>i</v>]) (upt 0  (<a s=64>SUC</a> nmax))`</t>;;
 
-<k>let</k> <d s=120>enumAppend</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=124>enumAppend</d> = <a s=6>new_definition'</a>
   <c>(* `enumAppend nmax iss = 
    flatten (MAP (\is.   MAP (\n.  is #@# [n]) (upt (LAST is) (SUC nmax))) iss)`;; *)</c>
   <t>`enumAppend nmax iss =
-         <a s=69>flatten</a>
-         (<a s=42>MAP</a> (\<v>is</v>. <a s=42>MAP</a> (\<v>n</v>. <a s=102>APPEND</a> <v>is</v> [<v>n</v>]) (upt (<a s=56>LAST</a> <v>is</v>) (<a s=63>SUC</a> nmax))) iss)`</t>;;
+         <a s=70>flatten</a>
+         (<a s=43>MAP</a> (\<v>is</v>. <a s=43>MAP</a> (\<v>n</v>. <a s=105>APPEND</a> <v>is</v> [<v>n</v>]) (upt (<a s=57>LAST</a> <v>is</v>) (<a s=64>SUC</a> nmax))) iss)`</t>;;
 
-<k>let</k> <d s=121>enumerator</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=125>enumerator</d> = <a s=6>new_definition'</a>
 <c>(*   `enumerator inner outer = 
       (let nmax = outer - 2 in
        let k = inner - 3 in
@@ -380,67 +380,67 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
    <t>`enumerator inner outer =
          (let nmax = outer <m c=4>-</m> 2 in
           let k = inner <m c=4>-</m> 3 in
-          <a s=42>MAP</a> (\<v>is</v>. <a s=102>APPEND</a> [0] (<a s=102>APPEND</a> <v>is</v> [outer <m c=4>-</m> 1]))
+          <a s=43>MAP</a> (\<v>is</v>. <a s=105>APPEND</a> [0] (<a s=105>APPEND</a> <v>is</v> [outer <m c=4>-</m> 1]))
           ((enumAppend nmax <m c=6>POWER</m> k) (enumBase nmax)))`</t>;;
 
-<k>let</k> <d s=122>hideDupsRec</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a> 
-  <t>`<d s=123>hideDupsRec</d> (a:A) [] = []  <a s=20>/\</a>
+<k>let</k> <d s=126>hideDupsRec</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a> 
+  <t>`<d s=127>hideDupsRec</d> (a:A) [] = []  <a s=21>/\</a>
     <m c=7>hideDupsRec</m> a (b :: bs) = 
       if (a = b) then NONE :: (<m c=7>hideDupsRec</m> b bs) 
       else  (SOME b) :: (<m c=7>hideDupsRec</m> b bs)`</t>;;
 
-<k>let</k> <d s=125>hideDups</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=126>hideDups</d> ([]:A list) = [] <a s=20>/\</a>
+<k>let</k> <d s=129>hideDups</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=130>hideDups</d> ([]:A <a s=17>list</a>) = [] <a s=21>/\</a>
     <m c=8>hideDups</m> ((b:A) :: bs) = (SOME b) :: (<m c=7>hideDupsRec</m> b bs)`</t>;;
 
-<k>let</k> <d s=128>indexToVertexList</d> = <a s=6>new_definition'</a> <t>`indexToVertexList f v is = 
-  <m c=8>hideDups</m> (<a s=42>MAP</a> (\<v>k</v>. nextVertices f <v>k</v> v) is)`</t>;;
+<k>let</k> <d s=132>indexToVertexList</d> = <a s=6>new_definition'</a> <t>`indexToVertexList f v is = 
+  <m c=8>hideDups</m> (<a s=43>MAP</a> (\<v>k</v>. nextVertices f <v>k</v> v) is)`</t>;;
 
-<k>let</k> <d s=129>height</d> = <a s=6>new_definition'</a> <t>`height g v = <a s=67>EL</a> v (heights g)`</t>;;
+<k>let</k> <d s=133>height</d> = <a s=6>new_definition'</a> <t>`height g v = <a s=68>EL</a> v (heights g)`</t>;;
 
-<k>let</k> <d s=130>heightsNewVertices</d> = <a s=6>new_definition'</a> 
+<k>let</k> <d s=134>heightsNewVertices</d> = <a s=6>new_definition'</a> 
   <t>`heightsNewVertices h1 h2 n = 
-       <a s=42>MAP</a> (\<v>i</v>. <a s=131>MIN</a>  (h1 <m c=3>+</m> <v>i</v> <m c=3>+</m> 1) (h2 <m c=3>+</m> n <m c=4>-</m><v>i</v>)  ) (upt 0  n)`</t>;;
+       <a s=43>MAP</a> (\<v>i</v>. <a s=135>MIN</a>  (h1 <m c=3>+</m> <v>i</v> <m c=3>+</m> 1) (h2 <m c=3>+</m> n <m c=4>-</m><v>i</v>)  ) (upt 0  n)`</t>;;
 
-<k>let</k> <d s=132>minimalFace</d> = <a s=6>new_definition'</a> 
-  <t>`minimalFace = <a s=133>minimal_el</a> (<a s=116>LENGTH</a> <a s=93>o</a> (<a s=26>FST</a>:num list # bool -&gt; num list))`</t>;;
+<k>let</k> <d s=136>minimalFace</d> = <a s=6>new_definition'</a> 
+  <t>`minimalFace = <a s=137>minimal_el</a> (<a s=120>LENGTH</a> <a s=96>o</a> (<a s=27>FST</a>:<a s=119>num</a> <a s=17>list</a> # <a s=74>bool</a> -&gt; <a s=119>num</a> <a s=17>list</a>))`</t>;;
 
-<k>let</k> <d s=134>minimalVertex</d> = <a s=6>new_definition'</a>
-  <t>`minimalVertex g f = <a s=133>minimal_el</a> (height g) (<a s=26>FST</a> (f:num list # bool))`</t>;;
+<k>let</k> <d s=138>minimalVertex</d> = <a s=6>new_definition'</a>
+  <t>`minimalVertex g f = <a s=137>minimal_el</a> (height g) (<a s=27>FST</a> (f:<a s=119>num</a> <a s=17>list</a> # <a s=74>bool</a>))`</t>;;
 
-<k>let</k> <d s=135>split_face</d> = <a s=6>new_definition'</a> 
+<k>let</k> <d s=139>split_face</d> = <a s=6>new_definition'</a> 
 <c>(*   `split_face (f:num list # bool) (ram1) ram2 newVs = 
       (let vs = vertices f in
        let f1 =  [ram1] #@#  (betwn vs ram1 ram2) #@# [ram2] in
        let f2 =  [ram2] #@# (betwn vs ram2 ram1) #@# [ram1] in
 	 (Face (REVERSE newVs #@# f1) F), Face (f2 #@# newVs) F)`;; *)</c>
- <t>`split_face (f:num list # bool) ram1 ram2 newVs =
-         (let vs = <a s=26>FST</a> f in
-          let f1 = <a s=102>APPEND</a> [ram1] (<a s=102>APPEND</a> (betwn vs ram1 ram2) [ram2]) in
-          let f2 = <a s=102>APPEND</a> [ram2] (<a s=102>APPEND</a> (betwn vs ram2 ram1) [ram1]) in
-          Face (<a s=102>APPEND</a> (<a s=103>REVERSE</a> newVs) f1) <a s=136>F</a>,Face (<a s=102>APPEND</a> f2 newVs) <a s=136>F</a>)`</t>;;
+ <t>`split_face (f:<a s=119>num</a> <a s=17>list</a> # <a s=74>bool</a>) ram1 ram2 newVs =
+         (let vs = <a s=27>FST</a> f in
+          let f1 = <a s=105>APPEND</a> [ram1] (<a s=105>APPEND</a> (betwn vs ram1 ram2) [ram2]) in
+          let f2 = <a s=105>APPEND</a> [ram2] (<a s=105>APPEND</a> (betwn vs ram2 ram1) [ram1]) in
+          Face (<a s=105>APPEND</a> (<a s=106>REVERSE</a> newVs) f1) <a s=140>F</a>,Face (<a s=105>APPEND</a> f2 newVs) <a s=140>F</a>)`</t>;;
 
-<k>let</k> <d s=137>split_list_face_n</d> = <a s=6>new_definition'</a> 
+<k>let</k> <d s=141>split_list_face_n</d> = <a s=6>new_definition'</a> 
 <c>(*   `split_list_face_n (f:(A) list) (ram1) ram2 newVs = 
       (let f1 =  [ram1] #@#  (betwn f ram1 ram2) #@# [ram2] in
        let f2 =  [ram2] #@# (betwn f ram2 ram1) #@# [ram1] in
 	 ( (REVERSE newVs #@# f1)),  (f2 #@# newVs))`;; *)</c>
-   <t>`split_list_face_n (f:(A) list) ram1 ram2 newVs =
-         (let f1 = <a s=102>APPEND</a> [ram1] (<a s=102>APPEND</a> (betwn f ram1 ram2) [ram2]) in
-          let f2 = <a s=102>APPEND</a> [ram2] (<a s=102>APPEND</a> (betwn f ram2 ram1) [ram1]) in
-          <a s=102>APPEND</a> (<a s=103>REVERSE</a> newVs) f1,<a s=102>APPEND</a> f2 newVs)`</t>;;
+   <t>`split_list_face_n (f:(A) <a s=17>list</a>) ram1 ram2 newVs =
+         (let f1 = <a s=105>APPEND</a> [ram1] (<a s=105>APPEND</a> (betwn f ram1 ram2) [ram2]) in
+          let f2 = <a s=105>APPEND</a> [ram2] (<a s=105>APPEND</a> (betwn f ram2 ram1) [ram1]) in
+          <a s=105>APPEND</a> (<a s=106>REVERSE</a> newVs) f1,<a s=105>APPEND</a> f2 newVs)`</t>;;
 
 
-<k>let</k> <d s=138>replacefacesAt</d> = <a s=6>new_definition'</a>
-  <t>`replacefacesAt ns (f:(A) list # bool) fs Fs = <a s=115>mapAt</a> ns (<a s=105>replace</a> f fs) Fs`</t>;;
+<k>let</k> <d s=142>replacefacesAt</d> = <a s=6>new_definition'</a>
+  <t>`replacefacesAt ns (f:(A) <a s=17>list</a> # <a s=74>bool</a>) fs Fs = <a s=118>mapAt</a> ns (<a s=108>replace</a> f fs) Fs`</t>;;
 
 
 <c>(* a and b are vertices on the face f.  True if a and b are not
    equal and not adjacent, but connected by some "remote" edge *)</c>
 
-<k>let</k> <d s=139>duplicateEdge</d> = <a s=6>new_definition'</a> <t>`duplicateEdge g f a b &lt;=&gt;
-   (2 <m c=9>&lt;=</m> directedLength f a b <a s=20>/\</a> 2 <m c=9>&lt;=</m> directedLength f b a <a s=20>/\</a>
-    b <a s=36>IN</a> <a s=31>set_of_list</a> (neighbors g a))`</t>;;
+<k>let</k> <d s=143>duplicateEdge</d> = <a s=6>new_definition'</a> <t>`duplicateEdge g f a b &lt;=&gt;
+   (2 <m c=9>&lt;=</m> directedLength f a b <a s=21>/\</a> 2 <m c=9>&lt;=</m> directedLength f b a <a s=21>/\</a>
+    b <a s=37>IN</a> <a s=32>set_of_list</a> (neighbors g a))`</t>;;
 
 <c>(* in practice, N = as defined below in containsDuplicateEdge.
    We test for enumerators (a weakly increasing list of indices)
@@ -454,14 +454,14 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
 
 *)</c>
 
-<k>let</k> <d s=143>containsUnacceptableEdgeSnd</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=144>containsUnacceptableEdgeSnd</d> N (v:num) [] = <a s=136>F</a> <a s=20>/\</a>
-    (<a s=144>containsUnacceptableEdgeSnd</a> N v (w :: ws) = 
-  if (ws = []) then <a s=136>F</a> else
-    (let w' = <a s=83>HD</a> ws in
-     let ws' = <a s=88>TL</a> ws in
-  if (v <m c=5>&lt;</m> w <a s=20>/\</a> w <m c=5>&lt;</m> w' <a s=20>/\</a> N w w') then <a s=145>T</a> 
-  else <a s=144>containsUnacceptableEdgeSnd</a> N w ws))`</t>;;
+<k>let</k> <d s=147>containsUnacceptableEdgeSnd</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=148>containsUnacceptableEdgeSnd</d> N (v:<a s=119>num</a>) [] = <a s=140>F</a> <a s=21>/\</a>
+    (<a s=148>containsUnacceptableEdgeSnd</a> N v (w :: ws) = 
+  if (ws = []) then <a s=140>F</a> else
+    (let w' = <a s=86>HD</a> ws in
+     let ws' = <a s=91>TL</a> ws in
+  if (v <m c=5>&lt;</m> w <a s=21>/\</a> w <m c=5>&lt;</m> w' <a s=21>/\</a> N w w') then <a s=149>T</a> 
+  else <a s=148>containsUnacceptableEdgeSnd</a> N w ws))`</t>;;
 
 <c>(* in practice, N = as defined below in containsDuplicateEdge.
    We test for enumerators (a weakly increasing list of indices)
@@ -473,68 +473,68 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
 
 *)</c>
   
-<k>let</k> <d s=146>containsUnacceptableEdge</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=147>containsUnacceptableEdge</d> N [] = <a s=136>F</a> <a s=20>/\</a>
-  <a s=147>containsUnacceptableEdge</a> N (v :: vs) = 
-  if (vs = []) then <a s=136>F</a> else
-    (let w = <a s=83>HD</a> vs in
-     let ws = <a s=88>TL</a> vs in
-       if ((v:num) <m c=5>&lt;</m> w <a s=20>/\</a> N v w) then <a s=145>T</a> else <a s=144>containsUnacceptableEdgeSnd</a> N v vs)`</t>;;
+<k>let</k> <d s=150>containsUnacceptableEdge</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=151>containsUnacceptableEdge</d> N [] = <a s=140>F</a> <a s=21>/\</a>
+  <a s=151>containsUnacceptableEdge</a> N (v :: vs) = 
+  if (vs = []) then <a s=140>F</a> else
+    (let w = <a s=86>HD</a> vs in
+     let ws = <a s=91>TL</a> vs in
+       if ((v:<a s=119>num</a>) <m c=5>&lt;</m> w <a s=21>/\</a> N v w) then <a s=149>T</a> else <a s=148>containsUnacceptableEdgeSnd</a> N v vs)`</t>;;
 
-<k>let</k> <d s=148>containsDuplicateEdge</d> = <a s=6>new_definition'</a>
-  <t>`containsDuplicateEdge g f v is = <a s=147>containsUnacceptableEdge</a>
+<k>let</k> <d s=152>containsDuplicateEdge</d> = <a s=6>new_definition'</a>
+  <t>`containsDuplicateEdge g f v is = <a s=151>containsUnacceptableEdge</a>
     (\<v>i</v> <v>j</v>. duplicateEdge g f (nextVertices f <v>i</v> v ) (nextVertices f <v>j</v> v)) is`</t>;;
 
-<k>let</k> <d s=149>splitFace</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=153>splitFace</d> = <a s=6>new_definition'</a>
   <t>`splitFace g ram1 ram2 oldF newVs =
          (let fs = faces g in
           let n = countVertices g in
           let Fs = faceListAt g in
           let h = heights g in
-          let vs1 = betwn (<a s=26>FST</a> oldF) ram1 ram2 in
-          let vs2 = betwn (<a s=26>FST</a> oldF) ram2 ram1 in
+          let vs1 = betwn (<a s=27>FST</a> oldF) ram1 ram2 in
+          let vs2 = betwn (<a s=27>FST</a> oldF) ram2 ram1 in
           let f1,f2 = split_face oldF ram1 ram2 newVs in
           let Fs = replacefacesAt vs1 oldF [f1] Fs in
           let Fs = replacefacesAt vs2 oldF [f2] Fs in
           let Fs = replacefacesAt [ram1] oldF [f2; f1] Fs in
           let Fs = replacefacesAt [ram2] oldF [f1; f2] Fs in
-          let Fs = <a s=102>APPEND</a> Fs (<a s=150>REPLICATE</a> (<a s=116>LENGTH</a> newVs) [f1; f2]) in
+          let Fs = <a s=105>APPEND</a> Fs (<a s=154>REPLICATE</a> (<a s=120>LENGTH</a> newVs) [f1; f2]) in
           f1,
           f2,
-          Graph (<a s=102>APPEND</a> (<a s=105>replace</a> oldF [f2] fs) [f1]) (n <m c=3>+</m> <a s=116>LENGTH</a> newVs) Fs
-          (<a s=102>APPEND</a> h
-          (heightsNewVertices (#!# h ram1) (#!# h ram2) (<a s=116>LENGTH</a> newVs))))`</t>;;
+          Graph (<a s=105>APPEND</a> (<a s=108>replace</a> oldF [f2] fs) [f1]) (n <m c=3>+</m> <a s=120>LENGTH</a> newVs) Fs
+          (<a s=105>APPEND</a> h
+          (heightsNewVertices (#!# h ram1) (#!# h ram2) (<a s=120>LENGTH</a> newVs))))`</t>;;
 
-<k>let</k> <d s=151>subdivFace0</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=152>subdivFace0</d> g f u n [] = makeFaceFinal f g <a s=20>/\</a>
-    <a s=152>subdivFace0</a> g f u n (vo :: vos) = 
-      if (vo = NONE) then <a s=152>subdivFace0</a> g f u (<a s=63>SUC</a> n) vos else
+<k>let</k> <d s=155>subdivFace0</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=156>subdivFace0</d> g f u n [] = makeFaceFinal f g <a s=21>/\</a>
+    <a s=156>subdivFace0</a> g f u n (vo :: vos) = 
+      if (vo = NONE) then <a s=156>subdivFace0</a> g f u (<a s=64>SUC</a> n) vos else
 	(let v = the vo in
-	   if (nextVertex f u = v <a s=20>/\</a> n = 0) then <a s=152>subdivFace0</a> g f v 0 vos
+	   if (nextVertex f u = v <a s=21>/\</a> n = 0) then <a s=156>subdivFace0</a> g f v 0 vos
 	   else 
 	     (let ws = upt (countVertices g) (countVertices g <m c=3>+</m> n) in
 	      let (f1,f2,g') = splitFace g u v f ws in
-		<a s=152>subdivFace0</a> g' f2 v 0 vos))`</t>;;
+		<a s=156>subdivFace0</a> g' f2 v 0 vos))`</t>;;
 
-<k>let</k> <d s=153>subdivFace</d> = <a s=6>new_definition'</a> 
-  <t>`subdivFace g f vos = <a s=152>subdivFace0</a> g f (the(<a s=83>HD</a> vos)) 0 (<a s=88>TL</a> vos)`</t>;;
+<k>let</k> <d s=157>subdivFace</d> = <a s=6>new_definition'</a> 
+  <t>`subdivFace g f vos = <a s=156>subdivFace0</a> g f (the(<a s=86>HD</a> vos)) 0 (<a s=91>TL</a> vos)`</t>;;
 
 <c>(* second version, where makeFaceFinal is pulled out *)</c>
 
-<k>let</k> <d s=154>subdivFace0_alt</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=155>subdivFace0_alt</d> g f u n [] = (f,g) <a s=20>/\</a>
-    <a s=155>subdivFace0_alt</a> g f u n (vo :: vos) = 
-      if (vo = NONE) then <a s=155>subdivFace0_alt</a> g f u (<a s=63>SUC</a> n) vos else
+<k>let</k> <d s=158>subdivFace0_alt</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=159>subdivFace0_alt</d> g f u n [] = (f,g) <a s=21>/\</a>
+    <a s=159>subdivFace0_alt</a> g f u n (vo :: vos) = 
+      if (vo = NONE) then <a s=159>subdivFace0_alt</a> g f u (<a s=64>SUC</a> n) vos else
 	(let v = the vo in
-	   if (nextVertex f u = v <a s=20>/\</a> n = 0) then <a s=155>subdivFace0_alt</a> g f v 0 vos
+	   if (nextVertex f u = v <a s=21>/\</a> n = 0) then <a s=159>subdivFace0_alt</a> g f v 0 vos
 	   else 
 	     (let ws = upt (countVertices g) (countVertices g <m c=3>+</m> n) in
 	      let (f1,f2,g') = splitFace g u v f ws in
-		<a s=155>subdivFace0_alt</a> g' f2 v 0 vos))`</t>;;
+		<a s=159>subdivFace0_alt</a> g' f2 v 0 vos))`</t>;;
 
-<k>let</k> <d s=156>subdivFaceFinal</d> = <a s=6>new_definition'</a> 
+<k>let</k> <d s=160>subdivFaceFinal</d> = <a s=6>new_definition'</a> 
   <t>`subdivFaceFinal g f vos = 
-  (let (f,g) =<a s=155>subdivFace0_alt</a> g f (the(<a s=83>HD</a> vos)) 0 (<a s=88>TL</a> vos)
+  (let (f,g) =<a s=159>subdivFace0_alt</a> g f (the(<a s=86>HD</a> vos)) 0 (<a s=91>TL</a> vos)
    in makeFaceFinal f g)`</t>;;
 
 <c>(* subdivFace = subdivFaceFinal *)</c>
@@ -542,193 +542,193 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
 <c>(* Feb 4, 2014.
  yet another variant that preprocesses the list vos into triples (u,v,n) *)</c>
 
-<k>let</k> <d s=157>subdivFace0_alt2</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=158>subdivFace0_alt2</d> g f n0 ([]:(num#num#num) list) = (f,g) <a s=20>/\</a>
-  <a s=158>subdivFace0_alt2</a> g f n0 (uvn :: uvnos) = 
+<k>let</k> <d s=161>subdivFace0_alt2</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=162>subdivFace0_alt2</d> g f n0 ([]:(<a s=119>num</a>#<a s=119>num</a>#<a s=119>num</a>) <a s=17>list</a>) = (f,g) <a s=21>/\</a>
+  <a s=162>subdivFace0_alt2</a> g f n0 (uvn :: uvnos) = 
     (let (u,v,n) = uvn in
      let ws = upt n0 (n0<m c=3>+</m>n) in
      let (f1,f2,g') = splitFace g u v f ws in
-       <a s=158>subdivFace0_alt2</a> g' f2 (n<m c=3>+</m>n0) uvnos)`</t>;;
+       <a s=162>subdivFace0_alt2</a> g' f2 (n<m c=3>+</m>n0) uvnos)`</t>;;
 
-<k>let</k> <d s=159>subdivFaceFinal2</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=163>subdivFaceFinal2</d> = <a s=6>new_definition'</a>
   <t>`subdivFaceFinal2 g f uvns = 
-  (let (f,g) = <a s=158>subdivFace0_alt2</a> g f (countVertices g) uvns in
+  (let (f,g) = <a s=162>subdivFace0_alt2</a> g f (countVertices g) uvns in
      makeFaceFinal f g)`</t>;;
 
-<k>let</k> <d s=160>generatePolygon</d> = <a s=6>new_definition'</a> 
-  <t>`generatePolygon n v (f:(num)list#bool) g = 
-  (let enumeration = enumerator n (<a s=116>LENGTH</a> (<a s=26>FST</a> f)) in
-   let enumeration = <a s=34>FILTER</a> (\<v>is</v>. <a s=22>~</a>(containsDuplicateEdge g f v <v>is</v>)) enumeration in
-   let vertexLists = <a s=42>MAP</a> (\<v>is</v>. indexToVertexList f v <v>is</v>) enumeration in
-     <a s=42>MAP</a> (\<v>vs</v>. subdivFace g f <v>vs</v>) vertexLists)`</t>;;
+<k>let</k> <d s=164>generatePolygon</d> = <a s=6>new_definition'</a> 
+  <t>`generatePolygon n v (f:(<a s=119>num</a>)<a s=17>list</a>#<a s=74>bool</a>) g = 
+  (let enumeration = enumerator n (<a s=120>LENGTH</a> (<a s=27>FST</a> f)) in
+   let enumeration = <a s=35>FILTER</a> (\<v>is</v>. <a s=23>~</a>(containsDuplicateEdge g f v <v>is</v>)) enumeration in
+   let vertexLists = <a s=43>MAP</a> (\<v>is</v>. indexToVertexList f v <v>is</v>) enumeration in
+     <a s=43>MAP</a> (\<v>vs</v>. subdivFace g f <v>vs</v>) vertexLists)`</t>;;
 
-<k>let</k> <d s=161>next_plane</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=165>next_plane</d> = <a s=6>new_definition'</a>
   <t>`next_plane p g = 
   (let fs = nonFinals g in
      if (fs = []) then [] else
        (let f = minimalFace fs in
 	let v = minimalVertex g f in
-	  (<a s=69>flatten</a> (<a s=42>MAP</a> (\<v>i</v>. generatePolygon <v>i</v> v f g) 
-		      (upt 3 (<a s=63>SUC</a> (maxGon p))) ))))`</t>;;
+	  (<a s=70>flatten</a> (<a s=43>MAP</a> (\<v>i</v>. generatePolygon <v>i</v> v f g) 
+		      (upt 3 (<a s=64>SUC</a> (maxGon p))) ))))`</t>;;
 
-<k>let</k> <d s=162>PlaneGraphsP</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=166>PlaneGraphsP</d> = <a s=6>new_definition'</a>
   <t>`planeGraphsP p = 
-   { g | (Seed p,g) <a s=36>IN</a> RTranCl (next_plane p)  <a s=20>/\</a> finalGraph g} `</t>;;
+   { g | (Seed p,g) <a s=37>IN</a> RTranCl (next_plane p)  <a s=21>/\</a> finalGraph g} `</t>;;
 
 <c>(* XX Complete_Lattices.thy 930--955 contains special syntax for UNION &lt;Union&gt;,... *)</c>
 
-<k>let</k> <d s=163>PlaneGraphs</d> = <a s=6>new_definition'</a>
-  <t>`PlaneGraphs = <a s=164>UNIONS</a> (<a s=165>IMAGE</a> planeGraphsP <a s=166>UNIV</a>)`</t>;;
+<k>let</k> <d s=167>PlaneGraphs</d> = <a s=6>new_definition'</a>
+  <t>`PlaneGraphs = <a s=168>UNIONS</a> (<a s=169>IMAGE</a> planeGraphsP <a s=170>UNIV</a>)`</t>;;
 
-<k>let</k> <d s=167>planegraph</d> = <a s=6>new_definition'</a>
-  <t>`planegraph g = (<a s=41>?</a><v>p</v>. 
-   (Seed <v>p</v>,g) <a s=36>IN</a> RTranCl (next_plane <v>p</v>))`</t>;;
+<k>let</k> <d s=171>planegraph</d> = <a s=6>new_definition'</a>
+  <t>`planegraph g = (<a s=42>?</a><v>p</v>. 
+   (Seed <v>p</v>,g) <a s=37>IN</a> RTranCl (next_plane <v>p</v>))`</t>;;
 
 <c>(* add parameter q for variable upper bound on polygon size. *)</c>
 
-<k>let</k> <d s=168>planegraph_relaxed</d> = <a s=6>new_definition'</a>
-  <t>`planegraph_relaxed g = (<a s=41>?</a><v>p</v> <v>q</v>. 
-   (Seed <v>p</v>,g) <a s=36>IN</a> RTranCl (next_plane <v>q</v>))`</t>;;
+<k>let</k> <d s=172>planegraph_relaxed</d> = <a s=6>new_definition'</a>
+  <t>`planegraph_relaxed g = (<a s=42>?</a><v>p</v> <v>q</v>. 
+   (Seed <v>p</v>,g) <a s=37>IN</a> RTranCl (next_plane <v>q</v>))`</t>;;
 
-<k>let</k> <d s=169>planegraphP</d> = <a s=6>new_definition'</a>
-  <t>`planegraphP p g = ((Seed p,g) <a s=36>IN</a> RTranCl (next_plane p))`</t>;;
+<k>let</k> <d s=173>planegraphP</d> = <a s=6>new_definition'</a>
+  <t>`planegraphP p g = ((Seed p,g) <a s=37>IN</a> RTranCl (next_plane p))`</t>;;
 
-<k>let</k> <d s=170>l_m</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (x:A#A). l'm L r x = 
-     <a s=171>min_num</a> 
-       { m | <a s=22>~</a>(<a s=172>ITER</a> (<a s=63>SUC</a>(<a s=63>SUC</a> m)) (<a s=55>next_el</a> r) x = 
-	     <a s=57>f_list</a> L (<a s=172>ITER</a> (<a s=63>SUC</a> m) (<a s=55>next_el</a> r) x))  }`</t>;;
+<k>let</k> <d s=174>l_m</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (x:A#A). l'm L r x = 
+     <a s=175>min_num</a> 
+       { m | <a s=23>~</a>(<a s=176>ITER</a> (<a s=64>SUC</a>(<a s=64>SUC</a> m)) (<a s=56>next_el</a> r) x = 
+	     <a s=58>f_list</a> L (<a s=176>ITER</a> (<a s=64>SUC</a> m) (<a s=56>next_el</a> r) x))  }`</t>;;
 
-<k>let</k> <d s=173>l_y</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (x:A#A). l'y L r x = 
-   ((<a s=57>f_list</a> L) <m c=6>POWER</m> (<a s=63>SUC</a> (l'm L r x))) x`</t>;;
+<k>let</k> <d s=177>l_y</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (x:A#A). l'y L r x = 
+   ((<a s=58>f_list</a> L) <m c=6>POWER</m> (<a s=64>SUC</a> (l'm L r x))) x`</t>;;
 
-<k>let</k> <d s=174>l_p</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'p L N r x = 
-  <a s=171>min_num</a> 
-  { p | <a s=23>MEM</a> ((<a s=57>f_list</a> L <m c=6>POWER</m> (<a s=63>SUC</a> p)) (l'y L r x)) (<a s=69>flatten</a> N) }`</t>;;
+<k>let</k> <d s=178>l_p</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'p L N r x = 
+  <a s=175>min_num</a> 
+  { p | <a s=24>MEM</a> ((<a s=58>f_list</a> L <m c=6>POWER</m> (<a s=64>SUC</a> p)) (l'y L r x)) (<a s=70>flatten</a> N) }`</t>;;
 
-<k>let</k> <d s=175>l_z</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'z L N r x =
-  (<a s=57>f_list</a> L <m c=6>POWER</m> (<a s=63>SUC</a> (l'p L N r x))) (l'y L r x)`</t>;;
+<k>let</k> <d s=179>l_z</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'z L N r x =
+  (<a s=58>f_list</a> L <m c=6>POWER</m> (<a s=64>SUC</a> (l'p L N r x))) (l'y L r x)`</t>;;
 
-<k>let</k> <d s=176>l_q</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'q L N r x = 
-    hyp'q (<a s=30>hypermap_of_list</a> L) (loop_family_of_list N) (loop_of_list r) x`</t>;;
+<k>let</k> <d s=180>l_q</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A). l'q L N r x = 
+    hyp'q (<a s=31>hypermap_of_list</a> L) (loop_family_of_list N) (loop_of_list r) x`</t>;;
 
-<k>let</k> <d s=177>transform_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
+<k>let</k> <d s=181>transform_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
   transform_list L x (N, r)  = 
   (
    let y = l'y L r x in
    let z = l'z L N r x in
-   let ram2 = <a s=178>prev_el</a> r z in
-   let f = <a s=179>find_face</a> L y in
+   let ram2 = <a s=182>prev_el</a> r z in
+   let f = <a s=183>find_face</a> L y in
    let split = split_normal_list L r f y ram2 in
-   let N' = <a s=102>APPEND</a> (<a s=105>replace</a> r [<a s=25>SND</a> split] N) [<a s=26>FST</a> split] in
-     if (final_list L r) then (N,r) else (N', <a s=25>SND</a> split))`</t>;;
+   let N' = <a s=105>APPEND</a> (<a s=108>replace</a> r [<a s=26>SND</a> split] N) [<a s=27>FST</a> split] in
+     if (final_list L r) then (N,r) else (N', <a s=26>SND</a> split))`</t>;;
 
-<k>let</k> <d s=180>ntrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
-  ntrans L N r x i = <a s=26>FST</a> ((transform_list L x <m c=6>POWER</m> i) (N,r))`</t>;;
+<k>let</k> <d s=184>ntrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
+  ntrans L N r x i = <a s=27>FST</a> ((transform_list L x <m c=6>POWER</m> i) (N,r))`</t>;;
 
-<k>let</k> <d s=181>rtrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
-  rtrans L N r x i = <a s=25>SND</a> ((transform_list L x <m c=6>POWER</m> i) (N,r))`</t>;;
+<k>let</k> <d s=185>rtrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
+  rtrans L N r x i = <a s=26>SND</a> ((transform_list L x <m c=6>POWER</m> i) (N,r))`</t>;;
 
-<k>let</k> <d s=182>ytrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
+<k>let</k> <d s=186>ytrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
   ytrans L N r x i = l'y L (rtrans L N r x i) x`</t>;;
 
-<k>let</k> <d s=183>ztrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
+<k>let</k> <d s=187>ztrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
   ztrans L N r x i = l'z L (ntrans L N r x i) (rtrans L N r x i) x`</t>;;
 
-<k>let</k> <d s=184>ftrans</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a>L N r (x:A#A) i. ftrans L N r x i = if i = 0 then <a s=25>SND</a> x else <a s=26>FST</a> (ztrans L N r x (<a s=185>PRE</a> i))`</t>;;
+<k>let</k> <d s=188>ftrans</d> = <a s=6>new_definition'</a>
+  <t>`<a s=16>!</a>L N r (x:A#A) i. ftrans L N r x i = if i = 0 then <a s=26>SND</a> x else <a s=27>FST</a> (ztrans L N r x (<a s=189>PRE</a> i))`</t>;;
 
-<k>let</k> <d s=186>mtrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
+<k>let</k> <d s=190>mtrans</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A) i.
   mtrans L N r x i = l'm L (rtrans L N r x i) x`</t>;;
 
-<k>let</k> <d s=187>transform_count</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=191>transform_count</d> = <a s=6>new_definition'</a>
   <t>`<a s=16>!</a>L N r (x:A#A). transform_count L N r x = 
-      <a s=171>min_num</a> {i | final_list L (rtrans L N r x i) }`</t>;;
+      <a s=175>min_num</a> {i | final_list L (rtrans L N r x i) }`</t>;;
 
-<k>let</k> <d s=188>s_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (d:A#A).
+<k>let</k> <d s=192>s_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L r (d:A#A).
      s_list L r d = 
-    <a s=42>MAP</a> (\<v>i</v>. (<a s=57>f_list</a> L <m c=6>POWER</m> <v>i</v>) d) (<m c=10>iota</m> 1  (l'm L r d))`</t>;;
+    <a s=43>MAP</a> (\<v>i</v>. (<a s=58>f_list</a> L <m c=6>POWER</m> <v>i</v>) d) (<m c=10>iota</m> 1  (l'm L r d))`</t>;;
 
-<k>let</k> <d s=191>s_flag_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
+<k>let</k> <d s=195>s_flag_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
      s_flag_list L N r x &lt;=&gt;
      (<a s=16>!</a><v>u</v> <v>v</v>.
-          <a s=23>MEM</a> <v>u</v> (final_dart_list L N) <a s=20>/\</a> <a s=23>MEM</a> <v>v</v> (final_dart_list L N)
-          <a s=24>==&gt;</a> (<a s=41>?</a><v>s</v>. contour_list L <v>s</v> <a s=20>/\</a>
-		   <a s=22>~</a>(<v>s</v> = []) <a s=20>/\</a>
-                   <a s=83>HD</a> <v>s</v> = <v>u</v> <a s=20>/\</a>
-                   <a s=56>LAST</a> <v>s</v> = <v>v</v> <a s=20>/\</a>
-                   <a s=31>set_of_list</a> <v>s</v> <a s=71>SUBSET</a> <a s=31>set_of_list</a> (final_dart_list L N))) <a s=20>/\</a>
+          <a s=24>MEM</a> <v>u</v> (final_dart_list L N) <a s=21>/\</a> <a s=24>MEM</a> <v>v</v> (final_dart_list L N)
+          <a s=25>==&gt;</a> (<a s=42>?</a><v>s</v>. contour_list L <v>s</v> <a s=21>/\</a>
+		   <a s=23>~</a>(<v>s</v> = []) <a s=21>/\</a>
+                   <a s=86>HD</a> <v>s</v> = <v>u</v> <a s=21>/\</a>
+                   <a s=57>LAST</a> <v>s</v> = <v>v</v> <a s=21>/\</a>
+                   <a s=32>set_of_list</a> <v>s</v> <a s=72>SUBSET</a> <a s=32>set_of_list</a> (final_dart_list L N))) <a s=21>/\</a>
      (<a s=16>!</a><v>r'</v> <v>p</v> <v>y</v>.
-          <v>y</v> = <a s=56>LAST</a> <v>p</v> <a s=20>/\</a> // was <a s=83>HD</a>
-          <a s=23>MEM</a> <v>p</v> (parts L <v>r'</v>) <a s=20>/\</a>
-          <a s=23>MEM</a> <v>r'</v> N <a s=20>/\</a>
-          <a s=22>~</a>final_list L <v>r'</v> <a s=20>/\</a>
-          <a s=22>~</a><a s=23>MEM</a> <v>y</v> (s_list L r x)
-          <a s=24>==&gt;</a> <a s=23>MEM</a> (<a s=60>e_list</a> <v>y</v>) (<a s=192>cat</a> (s_list L r x) (final_dart_list L N)))`</t>;;
+          <v>y</v> = <a s=57>LAST</a> <v>p</v> <a s=21>/\</a> // was <a s=86>HD</a>
+          <a s=24>MEM</a> <v>p</v> (parts L <v>r'</v>) <a s=21>/\</a>
+          <a s=24>MEM</a> <v>r'</v> N <a s=21>/\</a>
+          <a s=23>~</a>final_list L <v>r'</v> <a s=21>/\</a>
+          <a s=23>~</a><a s=24>MEM</a> <v>y</v> (s_list L r x)
+          <a s=25>==&gt;</a> <a s=24>MEM</a> (<a s=61>e_list</a> <v>y</v>) (<a s=196>cat</a> (s_list L r x) (final_dart_list L N)))`</t>;;
 
-<k>let</k> <d s=193>flag_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v>.
+<k>let</k> <d s=197>flag_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a><v>L</v> <v>N</v>.
      flag_list <v>L</v> <v>N</v> &lt;=&gt;
      (<a s=16>!</a>(u:A#A) v.
-          <a s=23>MEM</a> u (final_dart_list <v>L</v> <v>N</v>) <a s=20>/\</a> <a s=23>MEM</a> v (final_dart_list <v>L</v> <v>N</v>)
-          <a s=24>==&gt;</a> (<a s=41>?</a><v>s</v>. contour_list <v>L</v> <v>s</v> <a s=20>/\</a>
-		   <a s=22>~</a>(<v>s</v> = []) <a s=20>/\</a>
-                   <a s=83>HD</a> <v>s</v> = u <a s=20>/\</a>
-                   <a s=56>LAST</a> <v>s</v> = v <a s=20>/\</a>
-                   <a s=31>set_of_list</a> <v>s</v> <a s=71>SUBSET</a> <a s=31>set_of_list</a> (final_dart_list <v>L</v> <v>N</v>))) <a s=20>/\</a>
+          <a s=24>MEM</a> u (final_dart_list <v>L</v> <v>N</v>) <a s=21>/\</a> <a s=24>MEM</a> v (final_dart_list <v>L</v> <v>N</v>)
+          <a s=25>==&gt;</a> (<a s=42>?</a><v>s</v>. contour_list <v>L</v> <v>s</v> <a s=21>/\</a>
+		   <a s=23>~</a>(<v>s</v> = []) <a s=21>/\</a>
+                   <a s=86>HD</a> <v>s</v> = u <a s=21>/\</a>
+                   <a s=57>LAST</a> <v>s</v> = v <a s=21>/\</a>
+                   <a s=32>set_of_list</a> <v>s</v> <a s=72>SUBSET</a> <a s=32>set_of_list</a> (final_dart_list <v>L</v> <v>N</v>))) <a s=21>/\</a>
      (<a s=16>!</a><v>r'</v> <v>p</v> <v>y</v>.
-          <v>y</v> = <a s=56>LAST</a> <v>p</v> <a s=20>/\</a> 
-          <a s=23>MEM</a> <v>p</v> (parts <v>L</v> <v>r'</v>) <a s=20>/\</a>
-          <a s=23>MEM</a> <v>r'</v> <v>N</v> <a s=20>/\</a>
-          <a s=22>~</a>final_list <v>L</v> <v>r'</v> 
-          <a s=24>==&gt;</a> <a s=23>MEM</a> (<a s=60>e_list</a> <v>y</v>) (final_dart_list <v>L</v> <v>N</v>))`</t>;;
+          <v>y</v> = <a s=57>LAST</a> <v>p</v> <a s=21>/\</a> 
+          <a s=24>MEM</a> <v>p</v> (parts <v>L</v> <v>r'</v>) <a s=21>/\</a>
+          <a s=24>MEM</a> <v>r'</v> <v>N</v> <a s=21>/\</a>
+          <a s=23>~</a>final_list <v>L</v> <v>r'</v> 
+          <a s=25>==&gt;</a> <a s=24>MEM</a> (<a s=61>e_list</a> <v>y</v>) (final_dart_list <v>L</v> <v>N</v>))`</t>;;
   
-<k>let</k> <d s=194>match_quotient_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=198>match_quotient_list</d> = <a s=6>new_definition'</a>
  <t>`match_quotient_list g L N &lt;=&gt;
    (
-    <a s=31>set_of_list</a> (<a s=42>MAP</a> (<a s=195>list_pairs</a> <a s=93>o</a> <a s=26>FST</a>) 
-       (<a s=98>filter</a> <a s=25>SND</a> (faces g)))
-     <a s=71>SUBSET</a> (<a s=31>set_of_list</a> (<a s=98>filter</a> (final_list L) N)) <a s=20>/\</a>
+    <a s=32>set_of_list</a> (<a s=43>MAP</a> (<a s=199>list_pairs</a> <a s=96>o</a> <a s=27>FST</a>) 
+       (<a s=101>filter</a> <a s=26>SND</a> (faces g)))
+     <a s=72>SUBSET</a> (<a s=32>set_of_list</a> (<a s=101>filter</a> (final_list L) N)) <a s=21>/\</a>
    (fgraph g = quotient_list L N))`</t>;;
 
 <c>(* Compare with the definition of marked_list.
    premarked_list gives conditions that will lead to a marked_list, 
    when supplied with a loop_choice r and x *)</c>
 
-<k>let</k> <d s=196>premarked_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=200>premarked_list</d> = <a s=6>new_definition'</a>
   <t>`<a s=16>!</a><v>g</v> <v>L</v> <v>N</v>. premarked_list <v>g</v> <v>L</v> <v>N</v> &lt;=&gt; 
-     (normal_list <v>L</v> <v>N</v> <a s=20>/\</a>
-     match_quotient_list <v>g</v> <v>L</v> <v>N</v> <a s=20>/\</a> 
-     flag_list <v>L</v> <v>N</v> <a s=20>/\</a>
-     <a s=21>all</a> <a s=18>uniq</a> (fgraph <v>g</v>) <a s=20>/\</a>  
-     <a s=21>all</a> (\<v>v</v>. <a s=49>sizel</a> (<a s=98>filter</a> (<a s=23>MEM</a> <v>v</v>) (fgraph <v>g</v>)) <m c=11>&gt;</m> 1) 
-       (<a s=69>flatten</a> (fgraph <v>g</v>)))  
+     (normal_list <v>L</v> <v>N</v> <a s=21>/\</a>
+     match_quotient_list <v>g</v> <v>L</v> <v>N</v> <a s=21>/\</a> 
+     flag_list <v>L</v> <v>N</v> <a s=21>/\</a>
+     <a s=22>all</a> <a s=19>uniq</a> (fgraph <v>g</v>) <a s=21>/\</a>  
+     <a s=22>all</a> (\<v>v</v>. <a s=50>sizel</a> (<a s=101>filter</a> (<a s=24>MEM</a> <v>v</v>) (fgraph <v>g</v>)) <m c=11>&gt;</m> 1) 
+       (<a s=70>flatten</a> (fgraph <v>g</v>)))  
      `</t>;;
 
-<k>let</k> <d s=200>marked_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
+<k>let</k> <d s=204>marked_list</d> = <a s=6>new_definition'</a> <t>`<a s=16>!</a>L N r (x:A#A).
   marked_list L N r x &lt;=&gt;
-    <a s=201>is_restricted</a> (<a s=30>hypermap_of_list</a> L) <a s=20>/\</a>
-    normal_list L N <a s=20>/\</a>
-    <a s=23>MEM</a> r N <a s=20>/\</a>
-    <a s=23>MEM</a> x r <a s=20>/\</a>
+    <a s=205>is_restricted</a> (<a s=31>hypermap_of_list</a> L) <a s=21>/\</a>
+    normal_list L N <a s=21>/\</a>
+    <a s=24>MEM</a> r N <a s=21>/\</a>
+    <a s=24>MEM</a> x r <a s=21>/\</a>
     (let qs = quotient_list L N in
-       <a s=21>all</a> <a s=18>uniq</a> qs <a s=20>/\</a> // 1. simple
-       <a s=21>all</a> (\<v>v</v>. <a s=49>sizel</a> (<a s=98>filter</a> (<a s=23>MEM</a> <v>v</v>) qs) <m c=11>&gt;</m> 1) 
-	 (<a s=69>flatten</a> qs)) <a s=20>/\</a> // 2. n' nondeg.
-    <a s=55>next_el</a> r x = <a s=57>f_list</a> L x <a s=20>/\</a>  // 3.
-    (let r' = find_list N (<a s=60>e_list</a> x) in final_list L r') <a s=20>/\</a> // 4.
-    (final_list L r <a s=24>==&gt;</a> flag_list L N) <a s=20>/\</a>
-    (<a s=22>~</a>final_list L r <a s=24>==&gt;</a> s_flag_list L N r x) // 5. flag
+       <a s=22>all</a> <a s=19>uniq</a> qs <a s=21>/\</a> // 1. simple
+       <a s=22>all</a> (\<v>v</v>. <a s=50>sizel</a> (<a s=101>filter</a> (<a s=24>MEM</a> <v>v</v>) qs) <m c=11>&gt;</m> 1) 
+	 (<a s=70>flatten</a> qs)) <a s=21>/\</a> // 2. n' nondeg.
+    <a s=56>next_el</a> r x = <a s=58>f_list</a> L x <a s=21>/\</a>  // 3.
+    (let r' = find_list N (<a s=61>e_list</a> x) in final_list L r') <a s=21>/\</a> // 4.
+    (final_list L r <a s=25>==&gt;</a> flag_list L N) <a s=21>/\</a>
+    (<a s=23>~</a>final_list L r <a s=25>==&gt;</a> s_flag_list L N r x) // 5. flag
      `</t>;;
 
 <c>(* This needs to be proved as a theorem *)</c>
 
-<k>let</k> <d s=202>transform_assumption</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=206>transform_assumption</d> = <a s=6>new_definition'</a>
    <t>`transform_assumption_v2 L  &lt;=&gt; (<a s=16>!</a>N r (x:A#A).
-    (<a s=17>good_list</a> L <a s=20>/\</a> <a s=28>good_list_nodes</a> L <a s=20>/\</a> marked_list L N r x <a s=24>==&gt;</a> 
+    (<a s=18>good_list</a> L <a s=21>/\</a> <a s=29>good_list_nodes</a> L <a s=21>/\</a> marked_list L N r x <a s=25>==&gt;</a> 
     marked_list L (ntrans L N r x 1) (rtrans L N r x 1) x))`</t>;;
 
-<k>let</k> <d s=203>dih2k_list</d> =
-  <a s=6>new_definition'</a> <t>`dih2k_list L &lt;=&gt; (<a s=41>?</a>(<v>u</v>:A list). <a s=18>uniq</a> <v>u</v> <a s=20>/\</a>
-				      L = [<v>u</v>;<a s=90>rev</a> <v>u</v>])`</t>;;
+<k>let</k> <d s=207>dih2k_list</d> =
+  <a s=6>new_definition'</a> <t>`dih2k_list L &lt;=&gt; (<a s=42>?</a>(<v>u</v>:A <a s=17>list</a>). <a s=19>uniq</a> <v>u</v> <a s=21>/\</a>
+				      L = [<v>u</v>;<a s=93>rev</a> <v>u</v>])`</t>;;
 
 <c>(*  enumeration lists.
     mk_triple1 inverse of dest_triple
@@ -737,212 +737,212 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
  *)</c>
 
 
-<k>let</k> <d s=204>mk_triple0</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-    <t>`<d s=205>mk_triple0</d> f u n sofar [] = <a s=90>rev</a> sofar <a s=20>/\</a>
-     <a s=205>mk_triple0</a> f u n sofar (vo::vos) = 
-      if (vo = NONE) then <a s=205>mk_triple0</a> f u (<a s=63>SUC</a> n) sofar vos else
+<k>let</k> <d s=208>mk_triple0</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+    <t>`<d s=209>mk_triple0</d> f u n sofar [] = <a s=93>rev</a> sofar <a s=21>/\</a>
+     <a s=209>mk_triple0</a> f u n sofar (vo::vos) = 
+      if (vo = NONE) then <a s=209>mk_triple0</a> f u (<a s=64>SUC</a> n) sofar vos else
 	(let (v:A) = the vo in 
-	   if (<a s=55>next_el</a> f u = v <a s=20>/\</a> n = 0) 
+	   if (<a s=56>next_el</a> f u = v <a s=21>/\</a> n = 0) 
 	   then 
-	     <a s=205>mk_triple0</a> f v 0 sofar vos
+	     <a s=209>mk_triple0</a> f v 0 sofar vos
 	   else 
-	     <a s=205>mk_triple0</a> f v 0 ((u,v,n)::sofar) vos)`</t>;;
+	     <a s=209>mk_triple0</a> f v 0 ((u,v,n)::sofar) vos)`</t>;;
 
-<k>let</k> <d s=206>mk_triple1</d> = <a s=6>new_definition'</a>
- <t>`mk_triple1 f (vs:((A)option)list) = 
-   if (vs = []) then [] else <a s=205>mk_triple0</a> f (the (<a s=83>HD</a> vs)) 0 [] (<a s=88>TL</a> vs)`</t>;;
+<k>let</k> <d s=210>mk_triple1</d> = <a s=6>new_definition'</a>
+ <t>`mk_triple1 f (vs:((A)<a s=211>option</a>)<a s=17>list</a>) = 
+   if (vs = []) then [] else <a s=209>mk_triple0</a> f (the (<a s=86>HD</a> vs)) 0 [] (<a s=91>TL</a> vs)`</t>;;
 
-<k>let</k> <d s=207>dest_triple0</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-   <t>`<d s=208>dest_triple0</d> f sofar [] = sofar <a s=20>/\</a>
-    <a s=208>dest_triple0</a> f sofar (uvn::uvns) =
+<k>let</k> <d s=212>dest_triple0</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+   <t>`<d s=213>dest_triple0</d> f sofar [] = sofar <a s=21>/\</a>
+    <a s=213>dest_triple0</a> f sofar (uvn::uvns) =
       (let ((u:A),v,n) = uvn in
-       let ns = <a s=209>nseq</a> n NONE in
-       let u0 = the (<a s=56>LAST</a> sofar) in
-       let b = <a s=42>MAP</a> SOME (betwn f u0 u) in
+       let ns = <a s=214>nseq</a> n NONE in
+       let u0 = the (<a s=57>LAST</a> sofar) in
+       let b = <a s=43>MAP</a> SOME (betwn f u0 u) in
 	 if (sofar = []) 
-	 then <a s=208>dest_triple0</a> f (<a s=69>flatten</a>[sofar;[SOME u];ns;[SOME v]]) uvns
+	 then <a s=213>dest_triple0</a> f (<a s=70>flatten</a>[sofar;[SOME u];ns;[SOME v]]) uvns
 	 else
-	   (if (u0 = u) then <a s=208>dest_triple0</a> f (<a s=69>flatten</a>[sofar;ns;[SOME v]]) uvns
-	    else (if (<a s=55>next_el</a> f u0 = u) 
-		  then <a s=208>dest_triple0</a> f (<a s=69>flatten</a>[sofar;[SOME u];ns;[SOME v]]) uvns
-		  else (<a s=208>dest_triple0</a> f (<a s=69>flatten</a>[sofar;b;[SOME u];ns;[SOME v]]) uvns)
+	   (if (u0 = u) then <a s=213>dest_triple0</a> f (<a s=70>flatten</a>[sofar;ns;[SOME v]]) uvns
+	    else (if (<a s=56>next_el</a> f u0 = u) 
+		  then <a s=213>dest_triple0</a> f (<a s=70>flatten</a>[sofar;[SOME u];ns;[SOME v]]) uvns
+		  else (<a s=213>dest_triple0</a> f (<a s=70>flatten</a>[sofar;b;[SOME u];ns;[SOME v]]) uvns)
 		 )))`</t>;;
 
-<k>let</k> <d s=210>dest_triple_full</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=215>dest_triple_full</d> = <a s=6>new_definition'</a>
   <t>`dest_triple_full f v0 uvns = 
-  (let uvn = <a s=83>HD</a> uvns in
+  (let uvn = <a s=86>HD</a> uvns in
    let ((u:A),v,n) = uvn in
-   let initial_seg = if (v0=u) then [] else (SOME v0) :: ( <a s=42>MAP</a> SOME (betwn f v0 u)) in
-   let uvn' = <a s=56>LAST</a> uvns in 
+   let initial_seg = if (v0=u) then [] else (SOME v0) :: ( <a s=43>MAP</a> SOME (betwn f v0 u)) in
+   let uvn' = <a s=57>LAST</a> uvns in 
    let (u',v',n') = uvn' in
-   let u0 = <a s=178>prev_el</a> f v0 in
-   let final_seg = if (v'=u0) then [] else <a s=211>rcons</a> (<a s=42>MAP</a> SOME (betwn f v' u0)) (SOME u0) in
-     <a s=69>flatten</a> [initial_seg; (<a s=208>dest_triple0</a> f [] uvns) ; final_seg])`</t>;;
+   let u0 = <a s=182>prev_el</a> f v0 in
+   let final_seg = if (v'=u0) then [] else <a s=216>rcons</a> (<a s=43>MAP</a> SOME (betwn f v' u0)) (SOME u0) in
+     <a s=70>flatten</a> [initial_seg; (<a s=213>dest_triple0</a> f [] uvns) ; final_seg])`</t>;;
 
 
 <c>(* next 3 defs are from Isabelle *)</c>
 
-<k>let</k> <d s=212>hideDupsRec</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a> 
-  <t>`<d s=124>hideDupsRec</d> (a:A) [] = []  <a s=20>/\</a>
+<k>let</k> <d s=217>hideDupsRec</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a> 
+  <t>`<d s=128>hideDupsRec</d> (a:A) [] = []  <a s=21>/\</a>
     <m c=7>hideDupsRec</m> a (b :: bs) = 
       if (a = b) then NONE :: (<m c=7>hideDupsRec</m> b bs) 
       else  (SOME b) :: (<m c=7>hideDupsRec</m> b bs)`</t>;;
 
-<k>let</k> <d s=213>hideDups</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=127>hideDups</d> ([]:A list) = [] <a s=20>/\</a>
+<k>let</k> <d s=218>hideDups</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=131>hideDups</d> ([]:A <a s=17>list</a>) = [] <a s=21>/\</a>
     <m c=8>hideDups</m> ((b:A) :: bs) = (SOME b) :: (<m c=7>hideDupsRec</m> b bs)`</t>;;
 
-<k>let</k> <d s=214>indexToVertexList</d> = <a s=6>new_definition'</a> <t>`indexToVertexList f v is = 
-  <m c=8>hideDups</m> (<a s=42>MAP</a> (\<v>k</v>. nextVertices f <v>k</v> v) is)`</t>;;
+<k>let</k> <d s=219>indexToVertexList</d> = <a s=6>new_definition'</a> <t>`indexToVertexList f v is = 
+  <m c=8>hideDups</m> (<a s=43>MAP</a> (\<v>k</v>. nextVertices f <v>k</v> v) is)`</t>;;
 
-<k>let</k> <d s=215>showDups0</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=216>showDups0</d> (a:A) [] = [] <a s=20>/\</a>
-   <a s=216>showDups0</a> a (b::bs) = 
-    if (b = NONE) then (a:: (<a s=216>showDups0</a> a bs))
-    else ((the b) :: (<a s=216>showDups0</a> (the b) bs))`</t>;;
+<k>let</k> <d s=220>showDups0</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=221>showDups0</d> (a:A) [] = [] <a s=21>/\</a>
+   <a s=221>showDups0</a> a (b::bs) = 
+    if (b = NONE) then (a:: (<a s=221>showDups0</a> a bs))
+    else ((the b) :: (<a s=221>showDups0</a> (the b) bs))`</t>;;
 
-<k>let</k> <d s=217>showDups</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`<d s=218>showDups</d> ([]:((A)option)list) = [] <a s=20>/\</a>
-   <a s=218>showDups</a> ((b:(A)option)::bs) = <a s=216>showDups0</a> (the b) (b::bs)`</t>;;
+<k>let</k> <d s=222>showDups</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`<d s=223>showDups</d> ([]:((A)<a s=211>option</a>)<a s=17>list</a>) = [] <a s=21>/\</a>
+   <a s=223>showDups</a> ((b:(A)<a s=211>option</a>)::bs) = <a s=221>showDups0</a> (the b) (b::bs)`</t>;;
 
-<k>let</k> <d s=219>enum_of_VertexList</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=224>enum_of_VertexList</d> = <a s=6>new_definition'</a>
   <t>`enum_of_VertexList f (v:A) vs = 
-    <a s=42>MAP</a> (\<v>u</v>. indexf v <v>u</v> f  ) (<a s=218>showDups</a> vs)`</t>;;
+    <a s=43>MAP</a> (\<v>u</v>. indexf v <v>u</v> f  ) (<a s=223>showDups</a> vs)`</t>;;
 
-<k>let</k> <d s=220>unadj</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`(<d s=221>unadj</d> ([]:(A)list) = <a s=145>T</a>) <a s=20>/\</a>
-   <m c=12>unadj</m> ((h:A) ::t) = if (t = []) then <a s=145>T</a> else (<a s=22>~</a>((h:A) = <a s=83>HD</a> t) <a s=20>/\</a> <m c=12>unadj</m> t)`</t>;;
+<k>let</k> <d s=225>unadj</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`(<d s=226>unadj</d> ([]:(A)<a s=17>list</a>) = <a s=149>T</a>) <a s=21>/\</a>
+   <m c=12>unadj</m> ((h:A) ::t) = if (t = []) then <a s=149>T</a> else (<a s=23>~</a>((h:A) = <a s=86>HD</a> t) <a s=21>/\</a> <m c=12>unadj</m> t)`</t>;;
 
-<k>let</k> <d s=223>pairwisel</d> = <a s=85>new_recursive_definition</a> <a s=86>list_RECURSION</a>
-  <t>`(<d s=224>pairwisel</d> f ([]:(A)list) = <a s=145>T</a>) <a s=20>/\</a>
-    <a s=224>pairwisel</a> f ((h:A)::t) = if (t=[]) then <a s=145>T</a> else (f h (<a s=83>HD</a> t) <a s=20>/\</a> <a s=224>pairwisel</a> f t)`</t>;;
+<k>let</k> <d s=228>pairwisel</d> = <a s=88>new_recursive_definition</a> <a s=89>list_RECURSION</a>
+  <t>`(<d s=229>pairwisel</d> f ([]:(A)<a s=17>list</a>) = <a s=149>T</a>) <a s=21>/\</a>
+    <a s=229>pairwisel</a> f ((h:A)::t) = if (t=[]) then <a s=149>T</a> else (f h (<a s=86>HD</a> t) <a s=21>/\</a> <a s=229>pairwisel</a> f t)`</t>;;
 
 <c>(* deleted image_hide1 *)</c>
 
-<k>let</k> <d s=225>image_hideDups</d> = <m c=2>new_definition</m>
-  <t>`<d s=226>image_hideDups</d> s = 
-    (s = [] <a s=59>\/</a> (<m c=12>unadj</m> (<a s=98>filter</a> <a s=227>isSome</a> s) <a s=20>/\</a> <a s=227>isSome</a> (<a s=83>HD</a> s)))`</t>;;
+<k>let</k> <d s=230>image_hideDups</d> = <m c=2>new_definition</m>
+  <t>`<d s=231>image_hideDups</d> s = 
+    (s = [] <a s=60>\/</a> (<m c=12>unadj</m> (<a s=101>filter</a> <a s=232>isSome</a> s) <a s=21>/\</a> <a s=232>isSome</a> (<a s=86>HD</a> s)))`</t>;;
 
-<k>let</k> <d s=228>foldr2</d> = <a s=6>new_definition'</a>
-  <t>`foldr2 (f:B-&gt;A-&gt;A) xs z = <a s=229>foldr</a> f z xs`</t>;;
+<k>let</k> <d s=233>foldr2</d> = <a s=6>new_definition'</a>
+  <t>`foldr2 (f:B-&gt;A-&gt;A) xs z = <a s=234>foldr</a> f z xs`</t>;;
 
-<k>let</k> <d s=230>split_condition_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=235>split_condition_list</d> = <a s=6>new_definition'</a>
   <t>`split_condition_list L N r (d:A#A) &lt;=&gt;
-    <a s=201>is_restricted</a> (<a s=30>hypermap_of_list</a> L) <a s=20>/\</a>
-    normal_list L N <a s=20>/\</a> 
-    <a s=23>MEM</a> r N <a s=20>/\</a>
-    <a s=22>~</a>(final_list L r) <a s=20>/\</a>
-    <a s=23>MEM</a> d r <a s=20>/\</a>
-    <a s=56>LAST</a> (find_list (parts L r) d) = d`</t>;;
+    <a s=205>is_restricted</a> (<a s=31>hypermap_of_list</a> L) <a s=21>/\</a>
+    normal_list L N <a s=21>/\</a> 
+    <a s=24>MEM</a> r N <a s=21>/\</a>
+    <a s=23>~</a>(final_list L r) <a s=21>/\</a>
+    <a s=24>MEM</a> d r <a s=21>/\</a>
+    <a s=57>LAST</a> (find_list (parts L r) d) = d`</t>;;
 
-<k>let</k> <d s=231>atom_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=236>atom_list</d> = <a s=6>new_definition'</a>
   <t>`atom_list L r (d:A#A) = find_list (parts L r) d`</t>;;
 
-<k>let</k> <d s=232>find_atom</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=237>find_atom</d> = <a s=6>new_definition'</a>
    <t>`find_atom L N (d:A#A) = atom_list L (find_list N d) d`</t>;;
 
-<k>let</k> <d s=233>facesAt_list</d> = <a s=6>new_definition'</a>
- <t>`facesAt_list (L:((A)list)list) (v:A) =  <a s=34>FILTER</a> (<a s=23>MEM</a> v) L`</t>;;
+<k>let</k> <d s=238>facesAt_list</d> = <a s=6>new_definition'</a>
+ <t>`facesAt_list (L:((A)<a s=17>list</a>)<a s=17>list</a>) (v:A) =  <a s=35>FILTER</a> (<a s=24>MEM</a> v) L`</t>;;
 
 <c>(* added 2014-05-04 *)</c>
 
-<k>let</k> <d s=234>restricted_hypermaps_are_planegraphs</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=239>restricted_hypermaps_are_planegraphs</d> = <a s=6>new_definition'</a>
   <t>`restricted_hypermaps_are_planegraphs_v4 &lt;=&gt;
-  (<a s=16>!</a><v>Ln</v>:((num)list)list. 
-  <a s=17>good_list</a> <v>Ln</v> <a s=20>/\</a> <a s=28>good_list_nodes</a> <v>Ln</v> <a s=20>/\</a>
-  <a s=201>is_restricted</a> (<a s=30>hypermap_of_list</a> <v>Ln</v>) <a s=24>==&gt;</a>
-  (<a s=41>?</a><v>gn</v>. PlaneGraphs <v>gn</v> <a s=20>/\</a> 
-     good_graph_v4 <v>gn</v> <a s=20>/\</a>
-     <a s=235>iso</a> (<a s=30>hypermap_of_list</a> <v>Ln</v>) (<a s=30>hypermap_of_list</a> (fgraph <v>gn</v>))))`</t>;;
+  (<a s=16>!</a><v>Ln</v>:((<a s=119>num</a>)<a s=17>list</a>)<a s=17>list</a>. 
+  <a s=18>good_list</a> <v>Ln</v> <a s=21>/\</a> <a s=29>good_list_nodes</a> <v>Ln</v> <a s=21>/\</a>
+  <a s=205>is_restricted</a> (<a s=31>hypermap_of_list</a> <v>Ln</v>) <a s=25>==&gt;</a>
+  (<a s=42>?</a><v>gn</v>. PlaneGraphs <v>gn</v> <a s=21>/\</a> 
+     good_graph_v4 <v>gn</v> <a s=21>/\</a>
+     <a s=240>iso</a> (<a s=31>hypermap_of_list</a> <v>Ln</v>) (<a s=31>hypermap_of_list</a> (fgraph <v>gn</v>))))`</t>;;
 
-<k>let</k> <d s=236>newvertex</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=241>newvertex</d> = <a s=6>new_definition'</a>
   <t>`newvertex L r (x:A#A) =
-    (let f = <a s=179>find_face</a> L x in
+    (let f = <a s=183>find_face</a> L x in
       let f' = rotate_to f x in
-	<a s=42>MAP</a> <a s=26>FST</a> (<a s=98>filter</a> (\<v>d</v>. <a s=22>~</a><a s=23>MEM</a> <v>d</v> r) f'))`</t>;;
+	<a s=43>MAP</a> <a s=27>FST</a> (<a s=101>filter</a> (\<v>d</v>. <a s=23>~</a><a s=24>MEM</a> <v>d</v> r) f'))`</t>;;
 
-<k>let</k> <d s=237>newvertex_prepped</d> = <a s=6>new_definition'</a>
-  <t>`newvertex_prepped L (N:((num#num)list)list) r x &lt;=&gt;
-  (final_list L r <a s=59>\/</a>
-      let n = <a s=49>sizel</a> (<a s=238>undup</a> (<a s=42>MAP</a> <a s=26>FST</a> (<a s=69>flatten</a> N))) in
+<k>let</k> <d s=242>newvertex_prepped</d> = <a s=6>new_definition'</a>
+  <t>`newvertex_prepped L (N:((<a s=119>num</a>#<a s=119>num</a>)<a s=17>list</a>)<a s=17>list</a>) r x &lt;=&gt;
+  (final_list L r <a s=60>\/</a>
+      let n = <a s=50>sizel</a> (<a s=243>undup</a> (<a s=43>MAP</a> <a s=27>FST</a> (<a s=70>flatten</a> N))) in
       let news = newvertex L r x in
-	news = <m c=10>iota</m> n (<a s=49>sizel</a> news))`</t>;;
+	news = <m c=10>iota</m> n (<a s=50>sizel</a> news))`</t>;;
 
-<k>let</k> <d s=239>contour_list_connected</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=244>contour_list_connected</d> = <a s=6>new_definition'</a>
   <t>`contour_list_connected_v2 L X (u:A#A) v  = 
-    (<a s=41>?</a><v>s</v>. (<a s=22>~</a>(<v>s</v> = []) <a s=20>/\</a> <a s=83>HD</a> <v>s</v> = u <a s=20>/\</a> <a s=56>LAST</a> <v>s</v> = v <a s=20>/\</a>  contour_list L <v>s</v> <a s=20>/\</a>
-	<a s=31>set_of_list</a> <v>s</v> <a s=71>SUBSET</a> X))`</t>;;
+    (<a s=42>?</a><v>s</v>. (<a s=23>~</a>(<v>s</v> = []) <a s=21>/\</a> <a s=86>HD</a> <v>s</v> = u <a s=21>/\</a> <a s=57>LAST</a> <v>s</v> = v <a s=21>/\</a>  contour_list L <v>s</v> <a s=21>/\</a>
+	<a s=32>set_of_list</a> <v>s</v> <a s=72>SUBSET</a> X))`</t>;;
 
 <c>(* corrected loop_choice on Jul 2, 2014 : *)</c>
 
-<k>let</k> <d s=240>loop_choice</d> = <a s=6>new_definition'</a>
- <t>`<a s=16>!</a><v>g</v> <v>L</v> <v>N</v>. loop_choice2 <v>g</v> (<v>L</v>:((num)list)list) <v>N</v> =
+<k>let</k> <d s=245>loop_choice</d> = <a s=6>new_definition'</a>
+ <t>`<a s=16>!</a><v>g</v> <v>L</v> <v>N</v>. loop_choice2 <v>g</v> (<v>L</v>:((<a s=119>num</a>)<a s=17>list</a>)<a s=17>list</a>) <v>N</v> =
   (let f = minimalFace (nonFinals <v>g</v>) in
    let w = minimalVertex <v>g</v> f in
-   let v = <a s=178>prev_el</a> (<a s=26>FST</a> f) w in
+   let v = <a s=182>prev_el</a> (<a s=27>FST</a> f) w in
    let d = (v,w) in
    let r = find_list <v>N</v> d in
    let p = parts <v>L</v> r in
-     (r,<a s=56>LAST</a> (find_list p d)))`</t>;;
+     (r,<a s=57>LAST</a> (find_list p d)))`</t>;;
 
-<k>let</k> <d s=241>generatePolygon_reduction</d> = <a s=6>new_definition'</a>
-  <t>`generatePolygon_reduction_v7 &lt;=&gt; (<a s=16>!</a><v>L</v>:((num)list)list N N' g p fs f v k r x.  
-      <a s=17>good_list</a> <v>L</v> <a s=20>/\</a>
-      <a s=28>good_list_nodes</a> <v>L</v> <a s=20>/\</a>
-      <a s=201>is_restricted</a> (<a s=30>hypermap_of_list</a> <v>L</v>) <a s=20>/\</a>
-      newvertex_prepped <v>L</v> N r x <a s=20>/\</a>
-      marked_list <v>L</v> N r x <a s=20>/\</a>
-      <a s=22>~</a>final_list <v>L</v> r <a s=20>/\</a>
-      match_quotient_list g <v>L</v> N <a s=20>/\</a> 
-      <a s=22>~</a>(finalGraph g) <a s=20>/\</a>
-      planegraphP p g <a s=20>/\</a>
-      good_faces_v3 g <a s=20>/\</a>
-      vertices_set2 g = <a s=39>elements_of_list</a> (fgraph g) <a s=20>/\</a>
-      p = <a s=229>foldr</a> <a s=242>maxn</a> 0 (<a s=42>MAP</a> <a s=49>sizel</a> <v>L</v>) <m c=4>-</m>3 <a s=20>/\</a>
-      fs = nonFinals g <a s=20>/\</a>
-      f = minimalFace fs <a s=20>/\</a>
-      v = minimalVertex g f <a s=20>/\</a>
-      (r,x) = loop_choice2 g <v>L</v> N   <a s=20>/\</a>
-      k = transform_count <v>L</v> N r x <a s=20>/\</a>
+<k>let</k> <d s=246>generatePolygon_reduction</d> = <a s=6>new_definition'</a>
+  <t>`generatePolygon_reduction_v7 &lt;=&gt; (<a s=16>!</a><v>L</v>:((<a s=119>num</a>)<a s=17>list</a>)<a s=17>list</a> N N' g p fs f v k r x.  
+      <a s=18>good_list</a> <v>L</v> <a s=21>/\</a>
+      <a s=29>good_list_nodes</a> <v>L</v> <a s=21>/\</a>
+      <a s=205>is_restricted</a> (<a s=31>hypermap_of_list</a> <v>L</v>) <a s=21>/\</a>
+      newvertex_prepped <v>L</v> N r x <a s=21>/\</a>
+      marked_list <v>L</v> N r x <a s=21>/\</a>
+      <a s=23>~</a>final_list <v>L</v> r <a s=21>/\</a>
+      match_quotient_list g <v>L</v> N <a s=21>/\</a> 
+      <a s=23>~</a>(finalGraph g) <a s=21>/\</a>
+      planegraphP p g <a s=21>/\</a>
+      good_faces_v3 g <a s=21>/\</a>
+      vertices_set2 g = <a s=40>elements_of_list</a> (fgraph g) <a s=21>/\</a>
+      p = <a s=234>foldr</a> <a s=247>maxn</a> 0 (<a s=43>MAP</a> <a s=50>sizel</a> <v>L</v>) <m c=4>-</m>3 <a s=21>/\</a>
+      fs = nonFinals g <a s=21>/\</a>
+      f = minimalFace fs <a s=21>/\</a>
+      v = minimalVertex g f <a s=21>/\</a>
+      (r,x) = loop_choice2 g <v>L</v> N   <a s=21>/\</a>
+      k = transform_count <v>L</v> N r x <a s=21>/\</a>
       N' = ntrans <v>L</v> N r x k 
-    <a s=24>==&gt;</a>
-      (<a s=41>?</a><v>g'</v> <v>i</v>. 
-	 match_quotient_list <v>g'</v> <v>L</v> N' <a s=20>/\</a>
-	 // planegraphP p <v>g'</v> <a s=20>/\</a>
-	 3 <m c=9>&lt;=</m> <v>i</v> <a s=20>/\</a> <v>i</v> <m c=9>&lt;=</m> maxGon p <a s=20>/\</a>
-	 good_faces_v3 <v>g'</v> <a s=20>/\</a>
-         vertices_set2 <v>g'</v> = <a s=39>elements_of_list</a> (fgraph <v>g'</v>) <a s=20>/\</a>
-       <a s=23>MEM</a> <v>g'</v> (generatePolygon <v>i</v> v f g)
+    <a s=25>==&gt;</a>
+      (<a s=42>?</a><v>g'</v> <v>i</v>. 
+	 match_quotient_list <v>g'</v> <v>L</v> N' <a s=21>/\</a>
+	 // planegraphP p <v>g'</v> <a s=21>/\</a>
+	 3 <m c=9>&lt;=</m> <v>i</v> <a s=21>/\</a> <v>i</v> <m c=9>&lt;=</m> maxGon p <a s=21>/\</a>
+	 good_faces_v3 <v>g'</v> <a s=21>/\</a>
+         vertices_set2 <v>g'</v> = <a s=40>elements_of_list</a> (fgraph <v>g'</v>) <a s=21>/\</a>
+       <a s=24>MEM</a> <v>g'</v> (generatePolygon <v>i</v> v f g)
   ))`</t>;;
 
-<k>let</k> <d s=243>r_rtrans_eq</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=248>r_rtrans_eq</d> = <a s=6>new_definition'</a>
   <t>`r_rtrans_eq L N r (x:A#A) &lt;=&gt; 
-  (let w = <a s=55>next_el</a> (<a s=179>find_face</a> L x) x in
-  (<a s=16>!</a><v>x'</v>. <a s=23>MEM</a> <v>x'</v> (<a s=179>find_face</a> L x) <a s=20>/\</a>
-               indexf w (l'z L N r x) (<a s=179>find_face</a> L x) <m c=9>&lt;=</m>
-               indexf w <v>x'</v> (<a s=179>find_face</a> L x)
-               <a s=24>==&gt;</a> (<a s=23>MEM</a> <v>x'</v> r &lt;=&gt; <a s=23>MEM</a> <v>x'</v> (rtrans L N r x 1))  ))`</t>;;
+  (let w = <a s=56>next_el</a> (<a s=183>find_face</a> L x) x in
+  (<a s=16>!</a><v>x'</v>. <a s=24>MEM</a> <v>x'</v> (<a s=183>find_face</a> L x) <a s=21>/\</a>
+               indexf w (l'z L N r x) (<a s=183>find_face</a> L x) <m c=9>&lt;=</m>
+               indexf w <v>x'</v> (<a s=183>find_face</a> L x)
+               <a s=25>==&gt;</a> (<a s=24>MEM</a> <v>x'</v> r &lt;=&gt; <a s=24>MEM</a> <v>x'</v> (rtrans L N r x 1))  ))`</t>;;
 
-<k>let</k> <d s=244>core_split_normal_list</d> = <a s=6>new_definition'</a>
+<k>let</k> <d s=249>core_split_normal_list</d> = <a s=6>new_definition'</a>
   <t>`<a s=16>!</a>L N r (x:A#A). core_split_normal_list L N r x &lt;=&gt;
      ( let y = l'y L r x in
        let z = l'z L N r x in
-       let z' = <a s=178>prev_el</a> r z in
-       let fx = <a s=179>find_face</a> L x in
+       let z' = <a s=182>prev_el</a> r z in
+       let fx = <a s=183>find_face</a> L x in
        let f1,f2 = split_normal_list L r fx y z' in
-       let newVs = <a s=42>MAP</a> <a s=26>FST</a> (betwn fx y z) in
+       let newVs = <a s=43>MAP</a> <a s=27>FST</a> (betwn fx y z) in
 	 (core L f1 =
-             <a s=192>cat</a> (<a s=90>rev</a> newVs)
-             (<a s=192>cat</a> [<a s=26>FST</a> y] (<a s=192>cat</a> (betwn (core L r) (<a s=26>FST</a> y) (<a s=26>FST</a> z')) [<a s=26>FST</a> z'])) <a s=20>/\</a>
+             <a s=196>cat</a> (<a s=93>rev</a> newVs)
+             (<a s=196>cat</a> [<a s=27>FST</a> y] (<a s=196>cat</a> (betwn (core L r) (<a s=27>FST</a> y) (<a s=27>FST</a> z')) [<a s=27>FST</a> z'])) <a s=21>/\</a>
              core L f2 =
-             <a s=192>cat</a>
-             (<a s=192>cat</a> [<a s=26>FST</a> z'] (<a s=192>cat</a> (betwn (core L r) (<a s=26>FST</a> z') (<a s=26>FST</a> y)) [<a s=26>FST</a> y]))
+             <a s=196>cat</a>
+             (<a s=196>cat</a> [<a s=27>FST</a> z'] (<a s=196>cat</a> (betwn (core L r) (<a s=27>FST</a> z') (<a s=27>FST</a> y)) [<a s=27>FST</a> y]))
              newVs))`</t>;;
 
 <c>(* DEFS *)</c>
 
-<k>let</k> <d s=245>ifbetwn</d> = <a s=6>new_definition'</a>
-  <t>`<a s=16>!</a><v>s</v> (<v>x</v>:A) <v>y</v>. ifbetwn <v>s</v> <v>x</v> <v>y</v> = if <a s=23>MEM</a> <v>x</v> <v>s</v> <a s=20>/\</a> <a s=23>MEM</a> <v>y</v> <v>s</v> <a s=20>/\</a> <a s=22>~</a>(<v>x</v>=<v>y</v>) then <a s=211>rcons</a> (betwn <v>s</v> <v>x</v> <v>y</v>) <v>y</v> else []`</t>;;
+<k>let</k> <d s=250>ifbetwn</d> = <a s=6>new_definition'</a>
+  <t>`<a s=16>!</a><v>s</v> (<v>x</v>:A) <v>y</v>. ifbetwn <v>s</v> <v>x</v> <v>y</v> = if <a s=24>MEM</a> <v>x</v> <v>s</v> <a s=21>/\</a> <a s=24>MEM</a> <v>y</v> <v>s</v> <a s=21>/\</a> <a s=23>~</a>(<v>x</v>=<v>y</v>) then <a s=216>rcons</a> (betwn <v>s</v> <v>x</v> <v>y</v>) <v>y</v> else []`</t>;;
 
 <c>(* END DEFS *)</c>
 
@@ -954,7 +954,7 @@ let final_list = new_definition' `final_list L (r:(A#A)list) =
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../build/strictbuild.hl.html"],[353,""],[506,"../../../hol-light/printer.ml.html"],[109,"../general/hales_tactic.hl.html"],[116,"../general/print_types.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[494,"../../../hol-light/lists.ml.html"],[130,"../hypermap/hypermap.hl.html"],[513,"../../../hol-light/sets.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../hol-light/realax.ml.html"],[348,"ssreflect/seq2-compiled.hl.html"],[502,"../../../hol-light/nums.ml.html"],[96,"../fan/fan.hl.html"],[511,"../../../hol-light/recursion.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[520,"../../../hol-light/trivia.ml.html"],[352,"tame_defs.hl.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[137,"../jordan/misc_defs_and_lemmas.hl.html"],[433,"../../../hol-light/Library/iter.ml.html"],[355,"tame_list.hl.html"],[78,"../../jHOLLight/Examples/ssrbool-compiled.hl.html"],[80,"../../jHOLLight/Examples/ssrnat-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[1,238,37],[2,15,0],[3,85,20],[3,85,19],[2,20,1],[4,10,0],[4,96,31],[4,356,75],[5,7,0],[5,66,9],[6,575,19],[7,150,27],[1,254,42],[2,31,2],[8,244,70],[9,63,162],[10,1732,852],[9,24,138],[8,98,68],[10,411,842],[8,429,74],[11,78,162],[8,159,69],[7,71,71],[7,68,70],[2,38,3],[9,67,163],[12,165,712],[9,61,161],[13,3941,715],[9,32,145],[2,45,4],[11,108,166],[2,48,5],[13,39,680],[10,2107,857],[2,53,6],[9,29,143],[2,62,7],[8,326,71],[11,47,154],[2,67,8],[2,73,9],[10,1857,854],[14,105,570],[15,49,270],[16,2659,1253],[10,18,826],[14,122,571],[17,1764,255],[15,842,281],[16,2662,1254],[2,78,10],[18,24,369],[11,51,155],[9,54,155],[2,81,11],[8,373,72],[9,55,156],[2,84,12],[2,88,13],[19,69,36],[14,78,565],[17,1767,256],[15,278,274],[11,104,165],[2,93,14],[10,3670,872],[12,124,701],[13,117,692],[2,102,15],[10,2854,860],[12,101,699],[20,2231,258],[12,37,694],[13,165,702],[13,2017,706],[2,105,16],[13,3945,716],[12,167,713],[2,108,17],[11,29,149],[2,111,18],[21,100,1],[22,974,44],[2,112,118],[11,32,150],[2,119,19],[10,1317,850],[2,123,20],[2,126,21],[23,19,17],[2,129,22],[2,134,23],[2,138,24],[2,146,25],[10,405,839],[2,149,26],[2,152,27],[2,155,28],[11,35,151],[11,39,152],[2,161,29],[24,318,118],[2,167,30],[9,56,157],[2,182,31],[2,184,32],[2,186,33],[2,189,34],[2,194,35],[2,195,119],[2,199,36],[2,200,120],[11,43,153],[2,204,37],[2,206,38],[2,208,39],[2,211,40],[2,218,41],[2,230,42],[2,231,121],[2,630,130],[2,236,43],[2,237,122],[2,636,131],[2,240,44],[2,243,45],[2,245,46],[15,295,278],[2,249,47],[24,309,117],[2,252,48],[2,255,49],[8,426,73],[2,267,50],[2,278,51],[2,285,52],[14,75,564],[15,274,273],[25,44795,2797],[2,301,53],[2,302,123],[8,77,67],[2,320,54],[2,321,124],[2,328,55],[2,332,56],[11,58,157],[2,352,57],[2,353,125],[2,363,58],[2,368,59],[2,369,126],[2,379,60],[2,389,61],[2,390,127],[2,397,62],[2,402,63],[2,409,64],[2,418,65],[2,424,66],[13,94,687],[13,145,698],[13,88,685],[2,427,67],[2,433,68],[2,437,69],[2,440,70],[26,38,68],[27,8,16],[2,445,71],[2,448,72],[2,452,73],[2,455,74],[2,458,75],[18,26,370],[9,53,154],[2,469,76],[2,472,77],[2,475,78],[2,478,79],[2,481,80],[15,41,269],[2,484,81],[2,487,82],[2,491,83],[10,3271,862],[24,385,122],[2,495,84],[10,77,832],[2,512,85],[2,528,86],[9,22,137],[2,540,87],[14,84,567],[17,1773,258],[15,285,276],[2,550,88],[12,11174,790],[2,568,89],[2,573,90],[2,584,91],[2,585,128],[2,595,92],[2,599,93],[2,600,129],[10,44,831],[2,615,94],[10,128,833],[2,629,95],[2,635,96],[2,639,97],[2,642,98],[2,643,132],[2,648,99],[2,649,133],[2,652,100],[2,656,101],[2,657,134],[28,2935,663],[2,660,102],[2,661,135],[2,666,103],[2,667,136],[29,206,126],[2,670,104],[10,3379,864],[2,673,105],[2,682,106],[2,685,107],[2,688,108],[2,693,109],[12,9614,780],[2,702,110],[2,708,111],[10,1814,853],[2,715,112],[2,722,113],[2,732,114],[30,742,306],[2,762,115],[2,770,116],[2,788,117]];window.HOLDOC_SETS=[[0,1],[8,9],[12,13,14],[46,47,48],[50,51,52,53],[64,65,66],[75,76],[123,124],[126,127],[140,141,142],[189,190],[197,198,199],[221,222]];</script>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../build/strictbuild.hl.html"],[353,""],[506,"../../../hol-light/printer.ml.html"],[109,"../general/hales_tactic.hl.html"],[116,"../general/print_types.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[465,"../../../hol-light/bool.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[494,"../../../hol-light/lists.ml.html"],[130,"../hypermap/hypermap.hl.html"],[513,"../../../hol-light/sets.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../hol-light/realax.ml.html"],[348,"ssreflect/seq2-compiled.hl.html"],[502,"../../../hol-light/nums.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[96,"../fan/fan.hl.html"],[511,"../../../hol-light/recursion.ml.html"],[520,"../../../hol-light/trivia.ml.html"],[352,"tame_defs.hl.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[137,"../jordan/misc_defs_and_lemmas.hl.html"],[433,"../../../hol-light/Library/iter.ml.html"],[355,"tame_list.hl.html"],[78,"../../jHOLLight/Examples/ssrbool-compiled.hl.html"],[80,"../../jHOLLight/Examples/ssrnat-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[1,238,37],[2,15,0],[3,85,20],[3,85,19],[2,20,1],[4,10,0],[4,96,31],[4,356,75],[5,7,0],[5,66,9],[6,575,19],[7,150,27],[1,254,42],[2,31,2],[8,244,70],[9,976,92],[10,63,162],[11,1732,852],[10,24,138],[8,98,68],[11,411,842],[8,429,74],[12,78,162],[8,159,69],[7,71,71],[7,68,70],[2,38,3],[10,67,163],[13,165,712],[10,61,161],[14,3941,715],[10,32,145],[2,45,4],[12,108,166],[2,48,5],[14,39,680],[11,2107,857],[2,53,6],[10,29,143],[2,62,7],[8,326,71],[12,47,154],[2,67,8],[2,73,9],[11,1857,854],[15,105,570],[16,49,270],[17,2659,1253],[11,18,826],[15,122,571],[18,1764,255],[16,842,281],[17,2662,1254],[2,78,10],[19,24,369],[12,51,155],[10,54,155],[2,81,11],[8,373,72],[10,55,156],[2,84,12],[2,88,13],[20,69,36],[15,78,565],[18,1767,256],[16,278,274],[12,104,165],[2,93,14],[11,3670,872],[13,124,701],[14,117,692],[2,102,15],[21,114,75],[11,2854,860],[13,101,699],[22,2231,258],[13,37,694],[14,165,702],[14,2017,706],[2,105,16],[13,93,807],[14,3945,716],[13,167,713],[2,108,17],[12,29,149],[2,111,18],[23,100,1],[9,974,44],[2,112,118],[12,32,150],[2,119,19],[11,1317,850],[2,123,20],[2,126,21],[24,19,17],[2,129,22],[2,134,23],[2,138,24],[2,146,25],[11,405,839],[2,149,26],[2,152,27],[2,155,28],[12,35,151],[12,39,152],[2,161,29],[25,318,118],[2,167,30],[10,56,157],[2,182,31],[2,184,32],[2,186,33],[2,189,34],[2,194,35],[2,195,119],[2,199,36],[2,200,120],[20,62,38],[12,43,153],[2,204,37],[2,206,38],[2,208,39],[2,211,40],[2,218,41],[2,230,42],[2,231,121],[2,630,130],[2,236,43],[2,237,122],[2,636,131],[2,240,44],[2,243,45],[2,245,46],[16,295,278],[2,249,47],[25,309,117],[2,252,48],[2,255,49],[8,426,73],[2,267,50],[2,278,51],[2,285,52],[15,75,564],[16,274,273],[26,44795,2797],[2,301,53],[2,302,123],[8,77,67],[2,320,54],[2,321,124],[2,328,55],[2,332,56],[12,58,157],[2,352,57],[2,353,125],[2,363,58],[2,368,59],[2,369,126],[2,379,60],[2,389,61],[2,390,127],[2,397,62],[2,402,63],[2,409,64],[2,418,65],[2,424,66],[14,94,687],[14,145,698],[14,88,685],[2,427,67],[2,433,68],[2,437,69],[2,440,70],[27,38,68],[28,8,16],[2,445,71],[2,448,72],[2,452,73],[2,455,74],[2,458,75],[19,26,370],[10,53,154],[2,469,76],[2,472,77],[2,475,78],[2,478,79],[2,481,80],[16,41,269],[2,484,81],[2,487,82],[2,491,83],[11,3271,862],[25,385,122],[2,495,84],[11,77,832],[2,512,85],[2,528,86],[10,22,137],[2,540,87],[15,84,567],[18,1773,258],[16,285,276],[2,550,88],[13,11174,790],[2,568,89],[2,573,90],[2,584,91],[2,585,128],[2,595,92],[9,972,91],[2,599,93],[2,600,129],[11,44,831],[2,615,94],[11,128,833],[2,629,95],[2,635,96],[2,639,97],[2,642,98],[2,643,132],[2,648,99],[2,649,133],[2,652,100],[2,656,101],[2,657,134],[29,2935,663],[2,660,102],[2,661,135],[2,666,103],[2,667,136],[30,206,126],[2,670,104],[11,3379,864],[2,673,105],[2,682,106],[2,685,107],[2,688,108],[2,693,109],[13,9614,780],[2,702,110],[2,708,111],[11,1814,853],[2,715,112],[2,722,113],[2,732,114],[31,742,306],[2,762,115],[2,770,116],[2,788,117]];window.HOLDOC_SETS=[[0,1],[8,9],[12,13,14],[47,48,49],[51,52,53,54],[65,66,67],[77,78],[127,128],[130,131],[144,145,146],[193,194],[201,202,203],[226,227]];</script>
 <script src="../../../static/app.js"></script>
 </body>
 </html>
