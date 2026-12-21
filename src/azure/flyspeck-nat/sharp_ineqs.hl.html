@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/sharp_ineqs.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/sharp_ineqs.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/sharp_ineqs.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (103)</summary><ul class="outline"><li class="k-value"><a href="#L9" title="verify_flyspeck_ineq">verify_flyspeck_ineq</a></li>
+<li class="k-value"><a href="#L31" title="flyspeck_conv">flyspeck_conv</a></li>
+<li class="k-value"><a href="#L33" title="num_eq_numeral">num_eq_numeral</a></li>
+<li class="k-theorem"><a href="#L39" title="increasing_pass_lemma">increasing_pass_lemma</a></li>
+<li class="k-theorem"><a href="#L83" title="decreasing_pass_lemma">decreasing_pass_lemma</a></li>
+<li class="k-theorem"><a href="#L127" title="point_domain">point_domain</a></li>
+<li class="k-value"><a href="#L132" title="gen_decreasing_lemma">gen_decreasing_lemma</a></li>
+<li class="k-value"><a href="#L146" title="gen_increasing_lemma">gen_increasing_lemma</a></li>
+<li class="k-value"><a href="#L160" title="apply_mono_th">apply_mono_th</a></li>
+<li class="k-theorem"><a href="#L180" title="decimal48">decimal48</a></li>
+<li class="k-value"><a href="#L183" title="float1">float1</a></li>
+<li class="k-value"><a href="#L184" title="float4">float4</a></li>
+<li class="k-value"><a href="#L185" title="float8">float8</a></li>
+<li class="k-value"><a href="#L188" title="prove_mono_case">prove_mono_case</a></li>
+<li class="k-value"><a href="#L257" title="pp">pp</a></li>
+<li class="k-value"><a href="#L258" title="LET_RULE">LET_RULE</a></li>
+<li class="k-term"><a href="#L266" title="case_tm">case_tm</a></li>
+<li class="k-value"><a href="#L279" title="case_id">case_id</a></li>
+<li class="k-value"><a href="#L282" title="eq_th">eq_th</a></li>
+<li class="k-value"><a href="#L282" title="th">th</a></li>
+<li class="k-value"><a href="#L283" title="th1">th1</a></li>
+<li class="k-theorem"><a href="#L284" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L285" title="case_th">case_th</a></li>
+<li class="k-value"><a href="#L288" title="hash">hash</a></li>
+<li class="k-value"><a href="#L289" title="str">str</a></li>
+<li class="k-term"><a href="#L299" title="case_tm">case_tm</a></li>
+<li class="k-value"><a href="#L314" title="case_id">case_id</a></li>
+<li class="k-term"><a href="#L317" title="case0_tm">case0_tm</a></li>
+<li class="k-term"><a href="#L332" title="case1_tm">case1_tm</a></li>
+<li class="k-term"><a href="#L347" title="case2_tm">case2_tm</a></li>
+<li class="k-value"><a href="#L363" title="case1_eq">case1_eq</a></li>
+<li class="k-value"><a href="#L364" title="case1_th0">case1_th0</a></li>
+<li class="k-value"><a href="#L365" title="case1_th">case1_th</a></li>
+<li class="k-value"><a href="#L367" title="case2_eq">case2_eq</a></li>
+<li class="k-value"><a href="#L368" title="case2_th0">case2_th0</a></li>
+<li class="k-value"><a href="#L369" title="case2_th">case2_th</a></li>
+<li class="k-value"><a href="#L371" title="eq_th">eq_th</a></li>
+<li class="k-value"><a href="#L371" title="th">th</a></li>
+<li class="k-value"><a href="#L372" title="th1">th1</a></li>
+<li class="k-theorem"><a href="#L373" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L374" title="case0_th">case0_th</a></li>
+<li class="k-value"><a href="#L376" title="cases_imp">cases_imp</a></li>
+<li class="k-value"><a href="#L377" title="cases_eq_th">cases_eq_th</a></li>
+<li class="k-value"><a href="#L378" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L379" title="case_th">case_th</a></li>
+<li class="k-value"><a href="#L383" title="hash">hash</a></li>
+<li class="k-value"><a href="#L384" title="str">str</a></li>
+<li class="k-term"><a href="#L393" title="case_tm">case_tm</a></li>
+<li class="k-value"><a href="#L401" title="case_id">case_id</a></li>
+<li class="k-term"><a href="#L404" title="case0_tm">case0_tm</a></li>
+<li class="k-term"><a href="#L412" title="case1_tm">case1_tm</a></li>
+<li class="k-term"><a href="#L420" title="case2_tm">case2_tm</a></li>
+<li class="k-term"><a href="#L428" title="case3_tm">case3_tm</a></li>
+<li class="k-value"><a href="#L437" title="case1_eq">case1_eq</a></li>
+<li class="k-value"><a href="#L438" title="case1_th0">case1_th0</a></li>
+<li class="k-value"><a href="#L439" title="case1_th">case1_th</a></li>
+<li class="k-value"><a href="#L441" title="case2_eq">case2_eq</a></li>
+<li class="k-value"><a href="#L442" title="case2_th0">case2_th0</a></li>
+<li class="k-value"><a href="#L443" title="case2_th">case2_th</a></li>
+<li class="k-value"><a href="#L445" title="case3_eq">case3_eq</a></li>
+<li class="k-value"><a href="#L446" title="case3_th0">case3_th0</a></li>
+<li class="k-value"><a href="#L447" title="case3_th">case3_th</a></li>
+<li class="k-value"><a href="#L449" title="eq_th">eq_th</a></li>
+<li class="k-value"><a href="#L449" title="th">th</a></li>
+<li class="k-value"><a href="#L450" title="th1">th1</a></li>
+<li class="k-theorem"><a href="#L451" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L452" title="case0_th">case0_th</a></li>
+<li class="k-value"><a href="#L454" title="cases_imp">cases_imp</a></li>
+<li class="k-value"><a href="#L455" title="cases_eq_th">cases_eq_th</a></li>
+<li class="k-theorem"><a href="#L456" title="split1">split1</a></li>
+<li class="k-theorem"><a href="#L458" title="split2">split2</a></li>
+<li class="k-theorem"><a href="#L460" title="split3">split3</a></li>
+<li class="k-value"><a href="#L462" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L464" title="case_th">case_th</a></li>
+<li class="k-value"><a href="#L469" title="hash">hash</a></li>
+<li class="k-value"><a href="#L470" title="str">str</a></li>
+<li class="k-term"><a href="#L479" title="case_tm">case_tm</a></li>
+<li class="k-value"><a href="#L485" title="case_id">case_id</a></li>
+<li class="k-term"><a href="#L488" title="case0_tm">case0_tm</a></li>
+<li class="k-term"><a href="#L493" title="case1_tm">case1_tm</a></li>
+<li class="k-value"><a href="#L498" title="case1_eq">case1_eq</a></li>
+<li class="k-value"><a href="#L499" title="case1_th0">case1_th0</a></li>
+<li class="k-value"><a href="#L500" title="case1_th">case1_th</a></li>
+<li class="k-value"><a href="#L502" title="eq_th">eq_th</a></li>
+<li class="k-value"><a href="#L502" title="th">th</a></li>
+<li class="k-value"><a href="#L503" title="th1">th1</a></li>
+<li class="k-theorem"><a href="#L504" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L505" title="case0_th">case0_th</a></li>
+<li class="k-value"><a href="#L507" title="cases_imp">cases_imp</a></li>
+<li class="k-value"><a href="#L508" title="cases_eq_th">cases_eq_th</a></li>
+<li class="k-value"><a href="#L509" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L510" title="case_th">case_th</a></li>
+<li class="k-value"><a href="#L514" title="hash">hash</a></li>
+<li class="k-value"><a href="#L515" title="str">str</a></li>
+<li class="k-term"><a href="#L525" title="case_tm">case_tm</a></li>
+<li class="k-value"><a href="#L531" title="case_id">case_id</a></li>
+<li class="k-value"><a href="#L534" title="eq_th">eq_th</a></li>
+<li class="k-value"><a href="#L534" title="th">th</a></li>
+<li class="k-value"><a href="#L535" title="th1">th1</a></li>
+<li class="k-theorem"><a href="#L536" title="imp_th">imp_th</a></li>
+<li class="k-value"><a href="#L537" title="case_th">case_th</a></li>
+<li class="k-value"><a href="#L539" title="hash">hash</a></li>
+<li class="k-value"><a href="#L540" title="str">str</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="547"></pre><pre class="src"><k>open</k> <a s=0>Misc_functions</a>;;
+<k>open</k> <a s=1>Ssrbool</a>;;
+<k>open</k> <a s=2>Multivariate_taylor</a>;;
+<k>open</k> <a s=3>M_verifier_main</a>;;
+<k>open</k> <a s=4>M_taylor</a>;;
+<k>open</k> <a s=5>M_verifier</a>;;
+<k>open</k> <a s=6>Misc_vars</a>;;
+
+<k>let</k> <d s=7>verify_flyspeck_ineq</d> pp ineq_tm =
+  <k>let</k> conv = <a s=8>REWRITE_CONV</a>[<m c=0>TAUT</m> <t>`(P <a s=11>==&gt;</a> Q) &lt;=&gt; (<a s=12>~</a>P <a s=13>\/</a> Q)`</t>; 
+			  <m c=1>REAL_ARITH</m> <t>`<a s=12>~</a>(a <m c=2>&gt;</m> b:<a s=20>real</a>) &lt;=&gt; a <m c=3>&lt;=</m> b`</t>;
+			  <m c=1>REAL_ARITH</m> <t>`<a s=12>~</a>(a <m c=4>&lt;</m> b:<a s=20>real</a>) &lt;=&gt; b <m c=3>&lt;=</m> a`</t>;
+			  <m c=1>REAL_ARITH</m> <t>`<a s=12>~</a>(a <m c=5>&gt;=</m> b:<a s=20>real</a>) &lt;=&gt; a <m c=4>&lt;</m> b`</t>;
+			  <m c=1>REAL_ARITH</m> <t>`<a s=12>~</a>(a <m c=3>&lt;=</m> b:<a s=20>real</a>) &lt;=&gt; b <m c=4>&lt;</m> a`</t>]
+                <a s=30>THENC</a> <a s=8>REWRITE_CONV</a> ([<a s=31>ineq</a>; <a s=32>IMP_IMP</a>; <a s=33>real_div</a>] @ <a s=34>flyspeck_defs</a>) 
+		<a s=30>THENC</a> <a s=35>DEPTH_CONV</a> <a s=36>let_CONV</a> <k>in</k>
+  <k>let</k> eq_th = <a href="#L10">conv</a> <a href="#L9">ineq_tm</a> <k>in</k>
+  <k>let</k> ineq_tm1 = (<a s=37>rand</a> <a s=38>o</a> <a s=39>concl</a>) <a href="#L17">eq_th</a> <k>in</k>
+  <k>let</k> th, time = <a s=40>verify_ineq</a> {<a s=41>default_params</a> <k>with</k> eps = 0.0} <a href="#L9">pp</a> <a href="#L18">ineq_tm1</a> <k>in</k>
+  <k>let</k> th2 = 
+    <k>try</k>
+      <k>let</k> th1 = <a s=42>SPEC_ALL</a> <a href="#L19">th</a> <k>in</k>
+      <k>let</k> imp_tm = <a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a href="#L18">ineq_tm1</a>) <k>in</k>
+      <k>let</k> imp_th = <m c=1>REAL_ARITH</m> imp_tm <k>in</k>
+	<a s=49>MP</a> <a href="#L24">imp_th</a> <m c=6>th1</m>
+    <k>with</k> _ -&gt;
+      <k>let</k> _ = print_endline <g>"WARNING: INEXACT"</g> <k>in</k>
+	<a s=42>SPEC_ALL</a> <a href="#L19">th</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <a href="#L17">eq_th</a>] th2, <a s=52>time</a>;;
+
+<k>let</k> <d s=53>flyspeck_conv</d> = <a s=8>REWRITE_CONV</a> (<a s=33>real_div</a> :: <a s=34>flyspeck_defs</a>) <a s=30>THENC</a> <a s=35>DEPTH_CONV</a> <a s=36>let_CONV</a>;;
+
+<k>let</k> <d s=54>num_eq_numeral</d> j =
+  <k>let</k> j_tm = <a s=55>mk_small_numeral</a> <a href="#L33">j</a> <k>in</k>
+  <k>let</k> th = <a s=56>Arith_nat</a>.<a s=57>NUMERAL_TO_NUM_CONV</a> <a href="#L34">j_tm</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=58>Arith_num</a>.<a s=59>NUM_THM</a>] (<a s=60>SYM</a> <a href="#L35">th</a>);;
+
+
+<k>let</k> <d s=61>increasing_pass_lemma</d> = <a s=62>prove</a>(<t>`<a s=63>!</a><v>j</v> <v>x</v> <v>z</v> <v>u</v> <v>domain</v> <v>lo</v> <v>f</v>. 
+			  interval [<v>x</v>:<a s=20>real</a>^N,<v>z</v>] <a s=64>SUBSET</a> interval [<v>domain</v>] <a s=11>==&gt;</a>
+			  (<a s=63>!</a><v>i</v>. <v>i</v> <a s=65>IN</a> 1<a s=66>..</a><a s=67>dimindex</a> (:N) <a s=11>==&gt;</a> <a s=12>~</a>(<v>i</v> = <v>j</v>) <a s=11>==&gt;</a> <v>u</v><a s=68>$</a><v>i</v> = <v>x</v><a s=68>$</a><v>i</v>) <a s=11>==&gt;</a>
+						  <v>u</v><a s=68>$</a><v>j</v> = <v>z</v><a s=68>$</a><v>j</v> <a s=11>==&gt;</a>
+			   <a s=69>diff2c_domain</a> <v>domain</v> <v>f</v> <a s=11>==&gt;</a>
+			   <m c=7>&amp;</m>0 <m c=3>&lt;=</m> <v>lo</v> <a s=11>==&gt;</a>
+			    (<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>domain</v>] <a s=11>==&gt;</a> <v>lo</v> <m c=3>&lt;=</m> <a s=72>partial</a> <v>j</v> <v>f</v> <v>y</v>) <a s=11>==&gt;</a>
+                            (<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>u</v>,<v>z</v>] <a s=11>==&gt;</a> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0) <a s=11>==&gt;</a>
+		          (<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>x</v>,<v>z</v>] <a s=11>==&gt;</a> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>,
+   <a s=73>REWRITE_TAC</a>[<a s=74>SUBSET</a>] <a s=75>THEN</a> <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a>
+     <a s=78>ASM_CASES_TAC</a> <t>`<a s=12>~</a>(<a s=63>!</a><v>i</v>. <v>i</v> <a s=65>IN</a> 1<a s=66>..</a><a s=67>dimindex</a> (:N) <a s=11>==&gt;</a> (x:<a s=20>real</a>^N)<a s=68>$</a><v>i</v> <m c=3>&lt;=</m> (z:<a s=20>real</a>^N)<a s=68>$</a><v>i</v>)`</t> <a s=79>THENL</a> [
+       <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a>
+	 <a s=73>REWRITE_TAC</a>[<a s=82>NOT_FORALL_THM</a>; <a s=83>NOT_IMP</a>; <a s=84>IN_INTERVAL</a>; <a s=51>GSYM</a> <a s=85>IN_NUMSEG</a>] <a s=75>THEN</a>
+	 <a s=86>DISCH_TAC</a> <a s=75>THEN</a>
+	 <a s=87>DISCH_THEN</a> (<a s=88>CHOOSE_THEN</a> <a s=89>STRIP_ASSUME_TAC</a>) <a s=75>THEN</a>
+	 <a s=90>FIRST_X_ASSUM</a> (<a s=81>MP_TAC</a> <a s=38>o</a> <a s=91>SPEC</a> <t>`i:num`</t>) <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+	 <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <m c=8>REAL_ARITH_TAC</m>;
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <a s=73>REWRITE_TAC</a>[<a s=96>negbK</a>] <a s=75>THEN</a> <a s=86>DISCH_TAC</a> <a s=75>THEN</a>
+     <a s=97>SUBGOAL_THEN</a> <t>`<a s=98>diff2_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=99>ASSUME_TAC</a> <a s=79>THENL</a> [
+       <a s=100>UNDISCH_TAC</a> <t>`<a s=69>diff2c_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=75>THEN</a>
+	  <a s=101>SIMP_TAC</a>[<a s=102>diff2_domain</a>; <a s=103>diff2c_domain</a>; <a s=104>diff2c</a>];
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=81>MP_TAC</a> (<a s=105>SPECL</a> [<t>`f:<a s=20>real</a>^N-&gt;<a s=20>real</a>`</t>; <t>`j:num`</t>; <t>`u:<a s=20>real</a>^N`</t>; <t>`x:<a s=20>real</a>^N`</t>; <t>`z:<a s=20>real</a>^N`</t>; <t>`<m c=7>&amp;</m>0`</t>] <m c=9>partial_increasing_right</m>) <a s=75>THEN</a>
+     <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+     <a s=108>ANTS_TAC</a> <a s=79>THENL</a> [
+       <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <m c=10>diff2_imp_diff</m> <a s=75>THEN</a>
+	 <a s=100>UNDISCH_TAC</a> <t>`<a s=98>diff2_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=75>THEN</a> <a s=73>REWRITE_TAC</a>[<a s=102>diff2_domain</a>] <a s=75>THEN</a>
+	 <a s=87>DISCH_THEN</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a>
+	 <a s=90>FIRST_X_ASSUM</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[];
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=108>ANTS_TAC</a> <a s=79>THENL</a> [
+       <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a> <a s=109>MATCH_MP_TAC</a> <a s=113>REAL_LE_TRANS</a> <a s=75>THEN</a>
+	 <a s=114>EXISTS_TAC</a> <t>`lo:<a s=20>real</a>`</t> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+	 <a s=76>REPEAT</a> (<a s=90>FIRST_X_ASSUM</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[]);
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=115>ASM_SIMP_TAC</a>[]);;
+
+
+<k>let</k> <d s=116>decreasing_pass_lemma</d> = <a s=62>prove</a>(<t>`<a s=63>!</a><v>j</v> <v>x</v> <v>z</v> <v>u</v> <v>domain</v> <v>hi</v> <v>f</v>. 
+				    interval [<v>x</v>:<a s=20>real</a>^N,<v>z</v>] <a s=64>SUBSET</a> interval [<v>domain</v>] <a s=11>==&gt;</a>
+				    (<a s=63>!</a><v>i</v>. <v>i</v> <a s=65>IN</a> 1<a s=66>..</a><a s=67>dimindex</a> (:N) <a s=11>==&gt;</a> <a s=12>~</a>(<v>i</v> = <v>j</v>) <a s=11>==&gt;</a> <v>u</v><a s=68>$</a><v>i</v> = <v>z</v><a s=68>$</a><v>i</v>) <a s=11>==&gt;</a>
+				    <v>u</v><a s=68>$</a><v>j</v> = <v>x</v><a s=68>$</a><v>j</v> <a s=11>==&gt;</a>
+					<a s=69>diff2c_domain</a> <v>domain</v> <v>f</v> <a s=11>==&gt;</a>
+					<v>hi</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0 <a s=11>==&gt;</a>
+					(<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>domain</v>] <a s=11>==&gt;</a> <a s=72>partial</a> <v>j</v> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <v>hi</v>) <a s=11>==&gt;</a>
+					(<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>x</v>,<v>u</v>] <a s=11>==&gt;</a> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0) <a s=11>==&gt;</a>
+					(<a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>x</v>,<v>z</v>] <a s=11>==&gt;</a> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>,
+   <a s=73>REWRITE_TAC</a>[<a s=74>SUBSET</a>] <a s=75>THEN</a> <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a>
+     <a s=78>ASM_CASES_TAC</a> <t>`<a s=12>~</a>(<a s=63>!</a><v>i</v>. <v>i</v> <a s=65>IN</a> 1<a s=66>..</a><a s=67>dimindex</a> (:N) <a s=11>==&gt;</a> (x:<a s=20>real</a>^N)<a s=68>$</a><v>i</v> <m c=3>&lt;=</m> (z:<a s=20>real</a>^N)<a s=68>$</a><v>i</v>)`</t> <a s=79>THENL</a> [
+       <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a>
+	 <a s=73>REWRITE_TAC</a>[<a s=82>NOT_FORALL_THM</a>; <a s=83>NOT_IMP</a>; <a s=84>IN_INTERVAL</a>; <a s=51>GSYM</a> <a s=85>IN_NUMSEG</a>] <a s=75>THEN</a>
+	 <a s=86>DISCH_TAC</a> <a s=75>THEN</a>
+	 <a s=87>DISCH_THEN</a> (<a s=88>CHOOSE_THEN</a> <a s=89>STRIP_ASSUME_TAC</a>) <a s=75>THEN</a>
+	 <a s=90>FIRST_X_ASSUM</a> (<a s=81>MP_TAC</a> <a s=38>o</a> <a s=91>SPEC</a> <t>`i:num`</t>) <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+	 <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <m c=8>REAL_ARITH_TAC</m>;
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=80>POP_ASSUM</a> <a s=81>MP_TAC</a> <a s=75>THEN</a> <a s=73>REWRITE_TAC</a>[<a s=96>negbK</a>] <a s=75>THEN</a> <a s=86>DISCH_TAC</a> <a s=75>THEN</a>
+     <a s=97>SUBGOAL_THEN</a> <t>`<a s=98>diff2_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=99>ASSUME_TAC</a> <a s=79>THENL</a> [
+       <a s=100>UNDISCH_TAC</a> <t>`<a s=69>diff2c_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=75>THEN</a>
+	  <a s=101>SIMP_TAC</a>[<a s=102>diff2_domain</a>; <a s=103>diff2c_domain</a>; <a s=104>diff2c</a>];
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=81>MP_TAC</a> (<a s=105>SPECL</a> [<t>`f:<a s=20>real</a>^N-&gt;<a s=20>real</a>`</t>; <t>`j:num`</t>; <t>`u:<a s=20>real</a>^N`</t>; <t>`x:<a s=20>real</a>^N`</t>; <t>`z:<a s=20>real</a>^N`</t>; <t>`<m c=7>&amp;</m>0`</t>] <m c=11>partial_decreasing_left</m>) <a s=75>THEN</a>
+     <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+     <a s=108>ANTS_TAC</a> <a s=79>THENL</a> [
+       <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <m c=10>diff2_imp_diff</m> <a s=75>THEN</a>
+	 <a s=100>UNDISCH_TAC</a> <t>`<a s=98>diff2_domain</a> domain (f:<a s=20>real</a>^N-&gt;<a s=20>real</a>)`</t> <a s=75>THEN</a> <a s=73>REWRITE_TAC</a>[<a s=102>diff2_domain</a>] <a s=75>THEN</a>
+	 <a s=87>DISCH_THEN</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a>
+	 <a s=90>FIRST_X_ASSUM</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[];
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=108>ANTS_TAC</a> <a s=79>THENL</a> [
+       <a s=76>REPEAT</a> <a s=77>STRIP_TAC</a> <a s=75>THEN</a> <a s=109>MATCH_MP_TAC</a> <a s=113>REAL_LE_TRANS</a> <a s=75>THEN</a>
+	 <a s=114>EXISTS_TAC</a> <t>`hi:<a s=20>real</a>`</t> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[] <a s=75>THEN</a>
+	 <a s=76>REPEAT</a> (<a s=90>FIRST_X_ASSUM</a> <a s=109>MATCH_MP_TAC</a> <a s=75>THEN</a> <a s=92>ASM_REWRITE_TAC</a>[]);
+       <a s=95>ALL_TAC</a>
+     ] <a s=75>THEN</a>
+     <a s=115>ASM_SIMP_TAC</a>[]);;
+
+
+<k>let</k> <d s=119>point_domain</d> = <a s=62>prove</a>(<t>`<a s=63>!</a>(<v>x</v>:<a s=20>real</a>^N) <v>f</v>. <v>f</v> <v>x</v> = <m c=7>&amp;</m>0
+    <a s=11>==&gt;</a> <a s=63>!</a><v>y</v>. <v>y</v> <a s=65>IN</a> interval [<v>x</v>, <v>x</v>] <a s=11>==&gt;</a> <v>f</v> <v>y</v> <m c=3>&lt;=</m> <m c=7>&amp;</m>0`</t>,
+   <a s=101>SIMP_TAC</a>[<a s=120>INTERVAL_SING</a>; <a s=121>IN_SING</a>; <a s=122>REAL_LE_REFL</a>]);;
+
+
+<k>let</k> <d s=123>gen_decreasing_lemma</d> n j =
+  <k>let</k> mk_vars name = <a s=124>map</a> (<k>fun</k> i -&gt; <a s=125>mk_var</a> (Printf.sprintf <g>"%s%d"</g> <a href="#L133">name</a> <a href="#L133">i</a>, <a s=126>real_ty</a>)) (1<a s=127>--</a><a href="#L132">n</a>) <k>in</k>
+  <k>let</k> xs = <a href="#L133">mk_vars</a> <g>"x"</g> <k>and</k>
+      zs = <a href="#L133">mk_vars</a> <g>"z"</g> <k>and</k>
+      j_tm = <a s=55>mk_small_numeral</a> <a href="#L132">j</a> <k>in</k>
+  <k>let</k> x_tm = <a s=128>mk_vector_list</a> <a href="#L134">xs</a> <k>and</k>
+      z_tm = <a s=128>mk_vector_list</a> <a href="#L135">zs</a> <k>and</k>
+      u_tm = <a s=128>mk_vector_list</a> (<a s=124>map</a> (<k>fun</k> i -&gt; List.nth (<k>if</k> <a href="#L139">i</a> = <a href="#L132">j</a> <k>then</k> <a href="#L134">xs</a> <k>else</k> <a href="#L135">zs</a>) (<a href="#L139">i</a> - 1)) (1<a s=127>--</a><a href="#L132">n</a>)) <k>in</k>
+  <k>let</k> th0 = (<a s=42>SPEC_ALL</a> <a s=38>o</a> <a s=129>ISPECL</a> [<a href="#L136">j_tm</a>; <a href="#L137">x_tm</a>; <a href="#L138">z_tm</a>; <a href="#L139">u_tm</a>]) <a s=116>decreasing_pass_lemma</a> <k>in</k>
+  <k>let</k> th1 = <a s=50>REWRITE_RULE</a>[dimindex_array.(<a href="#L132">n</a>); <a s=85>IN_NUMSEG</a>; <a s=130>gen_in_interval</a> <a href="#L132">n</a>; <a s=131>ARITH</a>] <a href="#L140">th0</a> <k>in</k>
+  <k>let</k> th2 = <a s=50>REWRITE_RULE</a> (Array.to_list comp_thms_array.(<a href="#L132">n</a>)) <a href="#L141">th1</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=60>SYM</a> (<a s=54>num_eq_numeral</a> <a href="#L132">j</a>)] <a href="#L142">th2</a>;;
+
+
+<k>let</k> <d s=132>gen_increasing_lemma</d> n j =
+  <k>let</k> mk_vars name = <a s=124>map</a> (<k>fun</k> i -&gt; <a s=125>mk_var</a> (sprintf <g>"%s%d"</g> <a href="#L147">name</a> <a href="#L147">i</a>, <a s=126>real_ty</a>)) (1<a s=127>--</a><a href="#L146">n</a>) <k>in</k>
+  <k>let</k> xs = <a href="#L147">mk_vars</a> <g>"x"</g> <k>and</k>
+      zs = <a href="#L147">mk_vars</a> <g>"z"</g> <k>and</k>
+      j_tm = <a s=55>mk_small_numeral</a> <a href="#L146">j</a> <k>in</k>
+  <k>let</k> x_tm = <a s=128>mk_vector_list</a> <a href="#L148">xs</a> <k>and</k>
+      z_tm = <a s=128>mk_vector_list</a> <a href="#L149">zs</a> <k>and</k>
+      u_tm = <a s=128>mk_vector_list</a> (<a s=124>map</a> (<k>fun</k> i -&gt; List.nth (<k>if</k> <a href="#L153">i</a> = <a href="#L146">j</a> <k>then</k> <a href="#L149">zs</a> <k>else</k> <a href="#L148">xs</a>) (<a href="#L153">i</a> - 1)) (1<a s=127>--</a><a href="#L146">n</a>)) <k>in</k>
+  <k>let</k> th0 = (<a s=42>SPEC_ALL</a> <a s=38>o</a> <a s=129>ISPECL</a> [<a href="#L150">j_tm</a>; <a href="#L151">x_tm</a>; <a href="#L152">z_tm</a>; <a href="#L153">u_tm</a>]) <a s=61>increasing_pass_lemma</a> <k>in</k>
+  <k>let</k> th1 = <a s=50>REWRITE_RULE</a>[dimindex_array.(<a href="#L146">n</a>); <a s=85>IN_NUMSEG</a>; <a s=130>gen_in_interval</a> <a href="#L146">n</a>; <a s=131>ARITH</a>] <a href="#L154">th0</a> <k>in</k>
+  <k>let</k> th2 = <a s=50>REWRITE_RULE</a> (Array.to_list comp_thms_array.(<a href="#L146">n</a>)) <a href="#L155">th1</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=60>SYM</a> (<a s=54>num_eq_numeral</a> <a href="#L146">j</a>)] <a href="#L156">th2</a>;;
+
+
+<k>let</k> <d s=133>apply_mono_th</d> n j decr_flag diff2_th sub_th partial_th pass_th =
+  <k>let</k> mono_th = 
+    <k>if</k> <a href="#L160">decr_flag</a> <k>then</k> 
+      <m c=12>gen_decreasing_lemma</m> <a href="#L160">n</a> <a href="#L160">j</a>
+    <k>else</k>
+      <m c=13>gen_increasing_lemma</m> <a href="#L160">n</a> <a href="#L160">j</a> <k>in</k>
+  <k>let</k> le_th =
+    <k>if</k> <a href="#L160">decr_flag</a> <k>then</k>
+      <k>let</k> hi_tm = (<a s=37>rand</a> <a s=38>o</a> <a s=37>rand</a> <a s=38>o</a> snd <a s=38>o</a> <a s=136>dest_forall</a> <a s=38>o</a> <a s=39>concl</a>) <a href="#L160">partial_th</a> <k>in</k>
+	<a s=137>EQT_ELIM</a> (<a s=138>Arith_float</a>.<a s=139>float_le0</a> <a href="#L168">hi_tm</a>)
+    <k>else</k>
+      <k>let</k> lo_tm = (<a s=140>lhand</a> <a s=38>o</a> <a s=37>rand</a> <a s=38>o</a> snd <a s=38>o</a> <a s=136>dest_forall</a> <a s=38>o</a> <a s=39>concl</a>) <a href="#L160">partial_th</a> <k>in</k>
+	<a s=137>EQT_ELIM</a> (<a s=138>Arith_float</a>.<a s=141>float_ge0</a> <a href="#L171">lo_tm</a>) <k>in</k>
+  <k>let</k> th1 = <a s=142>MATCH_MP</a> <a href="#L161">mono_th</a> <a href="#L160">sub_th</a> <k>in</k>
+  <k>let</k> th2 = <a s=142>MATCH_MP</a> <a href="#L173">th1</a> <a href="#L160">diff2_th</a> <k>in</k>
+  <k>let</k> th3 = <a s=142>MATCH_MP</a> <a href="#L174">th2</a> <a href="#L166">le_th</a> <k>in</k>
+  <k>let</k> th4 = <a s=142>MATCH_MP</a> <a href="#L175">th3</a> <a href="#L160">partial_th</a> <k>in</k>
+    <a s=142>MATCH_MP</a> <a href="#L176">th4</a> <a href="#L160">pass_th</a>;;
+
+
+<k>let</k> <d s=143>decimal48</d> = <a s=62>prove</a>(<t>`#4.0 = <m c=7>&amp;</m>4 <a s=144>/\</a> #8.0 = <m c=7>&amp;</m>8`</t>, <m c=8>REAL_ARITH_TAC</m>);;
+<c>(* mk_float is Arith_float's; More_float reaches it by opening Arith_float and
+   does not re-export it. *)</c>
+<k>let</k> <d s=145>float1</d> = <a s=138>Arith_float</a>.<a s=146>FLOAT_TO_NUM_CONV</a> (<a s=138>Arith_float</a>.<a s=147>mk_float</a> 1 0);;
+<k>let</k> <d s=148>float4</d> = <a s=138>Arith_float</a>.<a s=146>FLOAT_TO_NUM_CONV</a> (<a s=138>Arith_float</a>.<a s=147>mk_float</a> 4 0);;
+<k>let</k> <d s=149>float8</d> = <a s=138>Arith_float</a>.<a s=146>FLOAT_TO_NUM_CONV</a> (<a s=138>Arith_float</a>.<a s=147>mk_float</a> 8 0);;
+
+
+<k>let</k> <d s=150>prove_mono_case</d> pp decr_flags case_tm =
+  <k>let</k> case_eq_th = (<a s=151>ineqm_conv</a> <a s=30>THENC</a> <a s=8>REWRITE_CONV</a>[<a s=31>ineq</a>; <a s=51>GSYM</a> <a s=32>IMP_IMP</a>; <a s=143>decimal48</a>]) <a href="#L188">case_tm</a> <k>in</k>
+  <k>let</k> ineq_tm0 = <a s=37>rand</a> (<a s=39>concl</a> <a href="#L189">case_eq_th</a>) <k>in</k>
+  <k>let</k> ineq_tm, var_names, (lo_tm, hi_tm) = <a s=152>dest_ineq</a> <a href="#L190">ineq_tm0</a> <k>in</k>
+  <k>let</k> params0 = <a s=41>default_params</a> <k>in</k>
+  <k>let</k> eq_th1 = <a s=153>mk_standard_ineq</a> [] <a href="#L191">ineq_tm</a> <k>in</k>
+  <k>let</k> ineq_tm = (<a s=37>rand</a> <a s=38>o</a> <a s=39>concl</a>) <a href="#L193">eq_th1</a> <k>in</k>
+  <k>let</k> ineq_tm1 = <a s=140>lhand</a> <a href="#L194">ineq_tm</a> <k>in</k>
+  <k>let</k> fun_tm', v1 = <a s=154>expr_to_vector_fun</a> <a href="#L195">ineq_tm1</a> <k>in</k>
+  <k>let</k> fun_tm = (<a s=37>rand</a> <a s=38>o</a> <a s=39>concl</a> <a s=38>o</a> <a s=53>flyspeck_conv</a>) <a href="#L196">fun_tm'</a> <k>in</k>
+  <k>let</k> fun_eq_th = (<a s=155>GEN_ALL</a> <a s=38>o</a> <a s=60>SYM</a> <a s=38>o</a> 
+		     (<a s=53>flyspeck_conv</a> <a s=30>THENC</a> <a s=8>REWRITE_CONV</a>[<a s=33>real_div</a>]) <a s=38>o</a> snd <a s=38>o</a> <a s=156>dest_abs</a>) <a href="#L196">fun_tm'</a> <k>in</k>
+  <k>let</k> vars = <a s=124>map</a> (fst <a s=38>o</a> <a s=157>dest_var</a>) (<a s=158>dest_vector</a> v1) <k>in</k>
+  <k>let</k> lo_list = <a s=159>dest_list</a> lo_tm <k>and</k>
+      hi_list = <a s=159>dest_list</a> hi_tm <k>in</k>
+  <k>let</k> bounds0 = <a s=160>zip</a> var_names (<a s=160>zip</a> <a href="#L201">lo_list</a> <a href="#L202">hi_list</a>) <k>in</k>
+  <k>let</k> bounds = <a s=161>itlist</a> (<k>fun</k> name list -&gt; <a s=162>assoc</a> <a href="#L204">name</a> <a href="#L203">bounds0</a> :: <a href="#L204">list</a>) <a href="#L200">vars</a> [] <k>in</k>
+  <k>let</k> xx, zz = <a s=163>unzip</a> <a href="#L204">bounds</a> <k>in</k>
+  <k>let</k> xx, zz = <a s=164>mk_real_list</a> <a href="#L205">xx</a>, <a s=164>mk_real_list</a> <a href="#L206">zz</a> <k>in</k>
+  <k>let</k> domain_sub_th, (xx1, zz1) = <a s=165>mk_float_domain</a> <a href="#L188">pp</a> (<a href="#L206">xx</a>, zz) <k>in</k>
+  <k>let</k> n = (<a s=166>get_dim</a> <a s=38>o</a> fst <a s=38>o</a> <a s=156>dest_abs</a>) <a href="#L197">fun_tm</a> <k>in</k>
+  <k>let</k> params = ref {<a href="#L192">params0</a> <k>with</k> 
+		      mono_pass_flag = <k>false</k>;
+		      convex_flag = <k>false</k>;
+		      allow_derivatives = <k>false</k>} <k>in</k>
+  <k>let</k> eval_fs_list, _ = <a s=167>mk_verification_functions</a> <a href="#L209">params</a> <a href="#L188">pp</a> <a href="#L197">fun_tm</a> <k>in</k>
+  <k>let</k> dom_th = <a s=168>mk_m_center_domain</a> <a href="#L208">n</a> <a href="#L188">pp</a> xx1 zz1 <k>in</k>
+  <k>let</k> ti_th = <a s=50>REWRITE_RULE</a>[<a href="#L198">fun_eq_th</a>] (eval_fs_list.M_verifier_build.taylor <a href="#L188">pp</a> <a href="#L188">pp</a> <a href="#L214">dom_th</a>) <k>in</k>
+  <k>let</k> _, diff2_th, _, _ = <a s=169>dest_m_taylor_thms</a> <a href="#L208">n</a> <a href="#L215">ti_th</a> <k>in</k>
+  <k>let</k> partial_ths = <a s=170>map2</a> (<k>fun</k> i decr_flag -&gt; 
+			    <k>if</k> <a href="#L217">decr_flag</a> <k>then</k>
+			      <a s=171>eval_m_taylor_partial_upper</a> <a href="#L208">n</a> <a href="#L188">pp</a> <a href="#L217">i</a> <a href="#L215">ti_th</a>
+			    <k>else</k>
+			      <a s=172>eval_m_taylor_partial_lower</a> <a href="#L208">n</a> <a href="#L188">pp</a> <a href="#L217">i</a> <a href="#L215">ti_th</a>) (1<a s=127>--</a><a href="#L208">n</a>) <a href="#L188">decr_flags</a> <k>in</k>
+  <k>let</k> <k>rec</k> apply_trans sub_ths th0 acc =
+    <k>match</k> <a href="#L222">sub_ths</a> <k>with</k>
+      | [] -&gt; <a s=173>rev</a> <a href="#L222">acc</a>
+      | th :: ths -&gt; 
+	  <k>let</k> th' = <a s=174>eval_subset_trans</a> <a href="#L225">th</a> <a href="#L222">th0</a> <k>in</k>
+	    <a href="#L222">apply_trans</a> <a href="#L225">ths</a> <a href="#L226">th'</a> (<a href="#L226">th'</a> :: <a href="#L222">acc</a>) <k>in</k>
+  <k>let</k> <k>rec</k> mk_domains mono th0 acc =
+    <k>match</k> <a href="#L228">mono</a> <k>with</k>
+      | [] -&gt; <a s=173>rev</a> <a href="#L228">acc</a>
+      | (j, decr_flag) :: ms -&gt;
+	  <k>let</k> ths = <a s=175>restrict_domain</a> <a href="#L208">n</a> <a href="#L231">j</a> <a href="#L231">decr_flag</a> <a href="#L228">th0</a> <k>in</k>
+	    <a href="#L228">mk_domains</a> <a href="#L231">ms</a> (fst <a href="#L232">ths</a>) (<a href="#L232">ths</a> :: <a href="#L228">acc</a>) <k>in</k>
+  <k>let</k> mono_pars = <a s=160>zip</a> (1<a s=127>--</a><a href="#L208">n</a>) <a href="#L188">decr_flags</a> <k>in</k>
+  <k>let</k> domain_ths = <a href="#L228">mk_domains</a> <a href="#L234">mono_pars</a> <a href="#L214">dom_th</a> [] <k>in</k>
+  <k>let</k> sub_th0 = (<a s=176>eval_subset_refl</a> <a s=38>o</a> <a s=37>rand</a> <a s=38>o</a> <a s=39>concl</a> <a s=38>o</a> snd <a s=38>o</a> <a s=177>hd</a>) <a href="#L235">domain_ths</a> <k>in</k>
+  <k>let</k> sub_ths = <a href="#L222">apply_trans</a> (<a href="#L236">sub_th0</a> :: <a s=124>map</a> snd (<a s=178>butlast</a> <a href="#L235">domain_ths</a>)) <a href="#L236">sub_th0</a> [] <k>in</k>
+  <k>let</k> xx0, zz0 = <a s=159>dest_list</a> xx1, <a s=159>dest_list</a> zz1 <k>in</k>
+  <k>let</k> point_tm = <a s=128>mk_vector_list</a> (<a s=170>map2</a> (<k>fun</k> (j,decr_flag) (x,z) -&gt;
+					 <k>if</k> <a href="#L239">decr_flag</a> <k>then</k> <a href="#L239">x</a> <k>else</k> <a href="#L239">z</a>)
+				   <a href="#L234">mono_pars</a> (<a s=160>zip</a> <a href="#L238">xx0</a> zz0)) <k>in</k>
+  <k>let</k> point_th = <a s=179>UNDISCH</a> (<a s=129>ISPECL</a>[<a href="#L239">point_tm</a>; <a href="#L196">fun_tm'</a>] <a s=119>point_domain</a>) <k>in</k>
+  <k>let</k> pass_th = <a s=180>rev_itlist</a> (<k>fun</k> (((j, decr_flag), partial_th), sub_th) pass_th -&gt;
+			      <a s=133>apply_mono_th</a> <a href="#L208">n</a> <a href="#L243">j</a> <a href="#L243">decr_flag</a> diff2_th <a href="#L243">sub_th</a> <a href="#L243">partial_th</a> <a href="#L243">pass_th</a>)
+    (<a s=173>rev</a> (<a s=160>zip</a> (<a s=160>zip</a> <a href="#L234">mono_pars</a> <a href="#L217">partial_ths</a>) <a href="#L237">sub_ths</a>)) <a href="#L242">point_th</a> <k>in</k>
+  <k>let</k> th1 = <a s=91>SPEC</a> v1 <a href="#L243">pass_th</a> <k>in</k>
+  <k>let</k> comp_thms = <a s=181>end_itlist</a> <a s=182>CONJ</a> (Array.to_list comp_thms_array.(<a href="#L208">n</a>)) <k>in</k>
+  <k>let</k> th2 = (<a s=183>UNDISCH_ALL</a> <a s=38>o</a> <a s=50>REWRITE_RULE</a>[<a href="#L247">comp_thms</a>] <a s=38>o</a> <a s=184>DISCH_ALL</a>) <a href="#L246">th1</a> <k>in</k>
+  <k>let</k> th3 = (<a s=183>UNDISCH_ALL</a> <a s=38>o</a> <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <a href="#L193">eq_th1</a>]) <a href="#L248">th2</a> <k>in</k>
+  <k>let</k> dom_th = (<a s=183>UNDISCH_ALL</a> <a s=38>o</a> <a s=91>SPEC</a> v1 <a s=38>o</a> <a s=50>REWRITE_RULE</a>[<a s=74>SUBSET</a>]) <a href="#L207">domain_sub_th</a> <k>in</k>
+  <k>let</k> th4 = (<a s=184>DISCH_ALL</a> <a s=38>o</a> <a s=185>MY_PROVE_HYP</a> <a href="#L250">dom_th</a>) <a href="#L249">th3</a> <k>in</k>
+  <k>let</k> th5 = <a s=50>REWRITE_RULE</a>[<a s=84>IN_INTERVAL</a>; dimindex_array.(<a href="#L208">n</a>); <a s=130>gen_in_interval</a> <a href="#L208">n</a>; <a href="#L247">comp_thms</a>] <a href="#L251">th4</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=145>float1</a>; <a s=148>float4</a>; <a s=149>float8</a>] <a href="#L252">th5</a>, <a href="#L189">case_eq_th</a>;;
+
+<c>(******************************************)</c>
+
+<k>let</k> <d s=186>pp</d> = 8;;
+<k>let</k> <d s=187>LET_RULE</d> = <a s=188>CONV_RULE</a> (<a s=35>DEPTH_CONV</a> <a s=36>let_CONV</a>);;
+
+
+<c>(* -------------------------------------- *)</c>
+<c>(* (prep-TSKAJXY-RIBCYXU sharp,0)         *)</c>
+<c>(* -------------------------------------- *)</c>
+
+
+<k>let</k> <d s=189>case_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001; 
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001;  
+   #4.0, #2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001] 
+  (<a s=193>vol_x</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m> 
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m>  #8 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m> 
+   <m c=15>--</m>(<m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>)) <m c=16>+</m>  <a s=205>gchi</a> (<a s=206>sqrt</a> x1) <m c=14>*</m> dihatn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x2) <m c=14>*</m> dih2atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x3) <m c=14>*</m> dih3atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x4) <m c=14>*</m> dih4atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x5) <m c=14>*</m> dih5atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x6) <m c=14>*</m> dih6atn_x x1 x2 x3 x4 x5 x6 <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=207>case_id</d> = <g>"13158,(prep-TSKAJXY-RIBCYXU sharp,0)"</g>;;
+<k>let</k> _ = print_endline (Printf.sprintf <g>"\nVerifying: %s"</g> <m c=18>case_id</m>);;
+
+<k>let</k> <d s=212>th</d>, <d s=213>eq_th</d> = <a s=150>prove_mono_case</a> <a s=186>pp</a> [<k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>] <m c=19>case_tm</m>;;
+<k>let</k> <d s=44>th1</d> = <a s=50>REWRITE_RULE</a>[<a s=187>LET_RULE</a> <a s=218>TSKAJXY_RIBCYXU_SHARP</a>; <a s=51>GSYM</a> <a s=33>real_div</a>] <m c=20>th</m>;;
+<k>let</k> <d s=236>imp_th</d> = <m c=1>REAL_ARITH</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a s=37>rand</a> (<a s=39>concl</a> <m c=21>eq_th</m>)));;
+<k>let</k> <d s=241>case_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=21>eq_th</m>] (<a s=49>MP</a> <m c=22>imp_th</m> <m c=6>th1</m>);;
+<k>let</k> _ = <k>assert</k> (<a s=39>concl</a> <m c=23>case_th</m> = <m c=19>case_tm</m>);;
+
+<k>let</k> <d s=253>hash</d> = <a s=254>full_digest_thm</a> <m c=23>case_th</m>;;
+<k>let</k> <d s=255>str</d> = Printf.sprintf <g>"\nTheorem %s: %s\n\nHash %s: %s\n\n"</g>
+	<m c=18>case_id</m> (<a s=256>string_of_thm</a> <m c=23>case_th</m>) <m c=18>case_id</m> <m c=24>hash</m>;;
+<k>let</k> _ = print_endline <m c=25>str</m>;;
+
+
+
+<c>(* -------------------------------------- *)</c>
+<c>(* (prep-TSKAJXY-IYOUOBF sharp v2,0)      *)</c>
+<c>(* -------------------------------------- *)</c>
+
+<k>let</k> <d s=214>case_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [(#2.0 <m c=14>*</m> #1.3254) <m c=14>*</m> #2.0 <m c=14>*</m> #1.3254,#8.0; #4.0,#2.001 <m c=14>*</m> #2.001; 
+   #4.0,#2.001 <m c=14>*</m> #2.001;  #4.0, (#2.0 <m c=14>*</m> <a s=265>hminus</a>) <m c=14>*</m> #2.0 <m c=14>*</m> <a s=265>hminus</a>; 
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001] 
+  (<a s=193>vol_x</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m>  #8 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=15>--</m>(<m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>)) <m c=16>+</m>  
+     dihatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m>  <m c=7>&amp;</m>4 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>) <m c=14>*</m>  <m c=7>&amp;</m>1 <m c=17>/</m> <a s=200>pi</a> <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x2) <m c=14>*</m> dih2atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x3) <m c=14>*</m> dih3atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x4) <m c=14>*</m> dih4atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x5) <m c=14>*</m> dih5atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x6) <m c=14>*</m> dih6atn_x x1 x2 x3 x4 x5 x6 <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=208>case_id</d> = <g>"13077,(prep-TSKAJXY-IYOUOBF sharp v2,0)"</g>
+<k>let</k> _ = print_endline (Printf.sprintf <g>"\nVerifying: %s"</g> <m c=18>case_id</m>);;
+
+<k>let</k> <d s=266>case0_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#7.99,#8.0; #4.0,#2.001 <m c=14>*</m> #2.001; 
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001;
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001] 
+  (<a s=193>vol_x</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m>  #8 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=15>--</m>(<m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>)) <m c=16>+</m>  
+     dihatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m>  <m c=7>&amp;</m>4 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>) <m c=14>*</m>  <m c=7>&amp;</m>1 <m c=17>/</m> <a s=200>pi</a> <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x2) <m c=14>*</m> dih2atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x3) <m c=14>*</m> dih3atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x4) <m c=14>*</m> dih4atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x5) <m c=14>*</m> dih5atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x6) <m c=14>*</m> dih6atn_x x1 x2 x3 x4 x5 x6 <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=267>case1_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [(#2.0 <m c=14>*</m> #1.3254) <m c=14>*</m> #2.0 <m c=14>*</m> #1.3254,#7.99; #4.0,#2.001 <m c=14>*</m> #2.001; 
+   #4.0,#2.001 <m c=14>*</m> #2.001;  #4.0, (#2.0 <m c=14>*</m> <a s=265>hminus</a>) <m c=14>*</m> #2.0 <m c=14>*</m> <a s=265>hminus</a>; 
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001] 
+  (<a s=193>vol_x</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m>  #8 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=15>--</m>(<m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>)) <m c=16>+</m>  
+     dihatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m>  <m c=7>&amp;</m>4 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>) <m c=14>*</m>  <m c=7>&amp;</m>1 <m c=17>/</m> <a s=200>pi</a> <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x2) <m c=14>*</m> dih2atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x3) <m c=14>*</m> dih3atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x4) <m c=14>*</m> dih4atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x5) <m c=14>*</m> dih5atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x6) <m c=14>*</m> dih6atn_x x1 x2 x3 x4 x5 x6 <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=268>case2_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [(#2.0 <m c=14>*</m> #1.3254) <m c=14>*</m> #2.0 <m c=14>*</m> #1.3254,#8.0; #4.0,#2.001 <m c=14>*</m> #2.001; 
+   #4.0,#2.001 <m c=14>*</m> #2.001;  #2.001 <m c=14>*</m> #2.001, (#2.0 <m c=14>*</m> <a s=265>hminus</a>) <m c=14>*</m> #2.0 <m c=14>*</m> <a s=265>hminus</a>; 
+   #4.0,#2.001 <m c=14>*</m> #2.001; #4.0,#2.001 <m c=14>*</m> #2.001] 
+  (<a s=193>vol_x</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m>  #8 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=15>--</m>(<m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>)) <m c=16>+</m>  
+     dihatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m>  <m c=7>&amp;</m>4 <m c=14>*</m>  <a s=200>pi</a> <m c=14>*</m>  <a s=201>const1</a> <m c=14>*</m>  <a s=202>sqrt8</a> <m c=14>*</m>  
+   <m c=7>&amp;</m>1 <m c=17>/</m> (<m c=7>&amp;</m>4 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m> <m c=7>&amp;</m>20 <m c=14>*</m> <a s=200>pi</a> <m c=14>*</m> <m c=15>--</m><a s=201>const1</a>) <m c=14>*</m>  <m c=7>&amp;</m>1 <m c=17>/</m> <a s=200>pi</a> <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x2) <m c=14>*</m> dih2atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x3) <m c=14>*</m> dih3atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x4) <m c=14>*</m> dih4atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m> 
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x5) <m c=14>*</m> dih5atn_x x1 x2 x3 x4 x5 x6 <m c=16>+</m>  
+     <a s=205>gchi</a> (<a s=206>sqrt</a> x6) <m c=14>*</m> dih6atn_x x1 x2 x3 x4 x5 x6 <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+
+<k>let</k> <d s=269>case1_eq</d> = <a s=151>ineqm_conv</a> <m c=26>case1_tm</m>;;
+<k>let</k> <d s=272>case1_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <m c=28>case1_eq</m>));;
+<k>let</k> <d s=276>case1_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=28>case1_eq</m>] <m c=29>case1_th0</m>;;
+
+<k>let</k> <d s=279>case2_eq</d> = <a s=151>ineqm_conv</a> <m c=30>case2_tm</m>;;
+<k>let</k> <d s=281>case2_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <m c=31>case2_eq</m>));;
+<k>let</k> <d s=283>case2_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=31>case2_eq</m>] <m c=32>case2_th0</m>;;
+
+<k>let</k> <d s=232>th</d>, <d s=237>eq_th</d> = <a s=150>prove_mono_case</a> <a s=186>pp</a> [<k>false</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>] <m c=33>case0_tm</m>;;
+<k>let</k> <d s=45>th1</d> = <a s=50>REWRITE_RULE</a>[<a s=187>LET_RULE</a> <a s=287>TSKAJXY_IYOUOBF_SHARP_V2</a>; <a s=51>GSYM</a> <a s=33>real_div</a>] <m c=20>th</m>;;
+<k>let</k> <d s=242>imp_th</d> = <m c=1>REAL_ARITH</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a s=37>rand</a> (<a s=39>concl</a> <m c=21>eq_th</m>)));;
+<k>let</k> <d s=288>case0_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=21>eq_th</m>] (<a s=49>MP</a> <m c=22>imp_th</m> <m c=6>th1</m>);;
+
+<k>let</k> <d s=289>cases_imp</d> = <a s=43>mk_imp</a> (<a s=290>mk_conj</a> (<m c=33>case0_tm</m>, <a s=290>mk_conj</a> (<m c=26>case1_tm</m>, <m c=30>case2_tm</m>)), <m c=19>case_tm</m>);;
+<k>let</k> <d s=291>cases_eq_th</d> = <a s=8>REWRITE_CONV</a>[<a s=292>ineqm</a>; <a s=293>MAP2</a>; <a s=31>ineq</a>] <m c=34>cases_imp</m>;;
+<k>let</k> <d s=243>imp_th</d> = (<a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=35>cases_eq_th</m>] <a s=38>o</a> <m c=1>REAL_ARITH</m>) (<a s=37>rand</a> (<a s=39>concl</a> <m c=35>cases_eq_th</m>));;
+<k>let</k> <d s=249>case_th</d> = <a s=49>MP</a> <m c=22>imp_th</m> (<a s=182>CONJ</a> <m c=36>case0_th</m> (<a s=182>CONJ</a> <m c=37>case1_th</m> <m c=38>case2_th</m>));;
+
+<k>let</k> _ = <k>assert</k> (<a s=39>concl</a> <m c=23>case_th</m> = <m c=19>case_tm</m>);;
+
+<k>let</k> <d s=257>hash</d> = <a s=254>full_digest_thm</a> <m c=23>case_th</m>;;
+<k>let</k> <d s=261>str</d> = Printf.sprintf <g>"\nTheorem %s: %s\n\nHash %s: %s\n\n"</g>
+	<m c=18>case_id</m> (<a s=256>string_of_thm</a> <m c=23>case_th</m>) <m c=18>case_id</m> <m c=24>hash</m>;;
+<k>let</k> _ = print_endline <m c=25>str</m>;;
+
+
+<c>(* -------------------------------------- *)</c>
+<c>(* (prep-OMKYNLT 3336871894,0)            *)</c>
+<c>(* -------------------------------------- *)</c>
+
+<k>let</k> <d s=215>case_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#4.0,#6.3504; #4.0,#6.3504; #4.0,#6.3504; 
+   #4.0,#4.0; #4.0,#4.0; #4.0,#4.0] 
+  (rhazimatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim2atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim3atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m>  <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=201>const1</a> <m c=14>*</m> <a s=200>pi</a> <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=209>case_id</d> = <g>"11966,(prep-OMKYNLT 3336871894,0)"</g>;;
+<k>let</k> _ = print_endline (Printf.sprintf <g>"\nVerifying: %s"</g> <m c=18>case_id</m>);;
+
+<k>let</k> <d s=285>case0_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#4.0,#2.01 <m c=14>*</m> #2.01; #4.0,#2.01 <m c=14>*</m> #2.01; #4.0,#2.01 <m c=14>*</m> #2.01; 
+   #4.0,#4.0; #4.0,#4.0; #4.0,#4.0] 
+  (rhazimatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim2atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim3atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m>  <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=201>const1</a> <m c=14>*</m> <a s=200>pi</a> <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=270>case1_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#2.01 <m c=14>*</m> #2.01,#6.3504; #4.0,#6.3504; #4.0,#6.3504; 
+   #4.0,#4.0; #4.0,#4.0; #4.0,#4.0] 
+  (rhazimatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim2atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim3atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m>  <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=201>const1</a> <m c=14>*</m> <a s=200>pi</a> <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=280>case2_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#4.0,#6.3504; #2.01 <m c=14>*</m> #2.01,#6.3504; #4.0,#6.3504; 
+   #4.0,#4.0; #4.0,#4.0; #4.0,#4.0] 
+  (rhazimatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim2atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim3atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m>  <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=201>const1</a> <m c=14>*</m> <a s=200>pi</a> <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=303>case3_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#4.0,#6.3504; #4.0,#6.3504; #2.01 <m c=14>*</m> #2.01,#6.3504; 
+   #4.0,#4.0; #4.0,#4.0; #4.0,#4.0] 
+  (rhazimatn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim2atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     rhazim3atn_x x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=16>+</m>  
+     <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=200>pi</a> <m c=16>+</m>  <a s=199>unit6</a> x1 x2 x3 x4 x5 x6 <m c=14>*</m> <a s=201>const1</a> <m c=14>*</m> <a s=200>pi</a> <m c=3>&lt;=</m>  <m c=7>&amp;</m>0)`</t>;;
+
+
+<k>let</k> <d s=274>case1_eq</d> = <a s=151>ineqm_conv</a> <m c=26>case1_tm</m>;;
+<k>let</k> <d s=277>case1_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <m c=28>case1_eq</m>));;
+<k>let</k> <d s=300>case1_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=28>case1_eq</m>] <m c=29>case1_th0</m>;;
+
+<k>let</k> <d s=282>case2_eq</d> = <a s=151>ineqm_conv</a> <m c=30>case2_tm</m>;;
+<k>let</k> <d s=284>case2_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <m c=31>case2_eq</m>));;
+<k>let</k> <d s=302>case2_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=31>case2_eq</m>] <m c=32>case2_th0</m>;;
+
+<k>let</k> <d s=304>case3_eq</d> = <a s=151>ineqm_conv</a> <a s=303>case3_tm</a>;;
+<k>let</k> <d s=305>case3_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <a s=304>case3_eq</a>));;
+<k>let</k> <d s=306>case3_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <a s=304>case3_eq</a>] <a s=305>case3_th0</a>;;
+
+<k>let</k> <d s=233>th</d>, <d s=238>eq_th</d> = <a s=150>prove_mono_case</a> <a s=186>pp</a> [<k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>] <m c=33>case0_tm</m>;;
+<k>let</k> <d s=46>th1</d> = <a s=50>REWRITE_RULE</a>[<a s=187>LET_RULE</a> <a s=307>OMKYNLT_3336871894_SHARP</a>; <a s=51>GSYM</a> <a s=33>real_div</a>] <m c=20>th</m>;;
+<k>let</k> <d s=244>imp_th</d> = <m c=1>REAL_ARITH</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a s=37>rand</a> (<a s=39>concl</a> <m c=21>eq_th</m>)));;
+<k>let</k> <d s=298>case0_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=21>eq_th</m>] (<a s=49>MP</a> <m c=22>imp_th</m> <m c=6>th1</m>);;
+
+<k>let</k> <d s=294>cases_imp</d> = <a s=43>mk_imp</a> (<a s=290>mk_conj</a> (<m c=33>case0_tm</m>, <a s=290>mk_conj</a> (<m c=26>case1_tm</m>, <a s=290>mk_conj</a> (<m c=30>case2_tm</m>, <a s=303>case3_tm</a>))), <m c=19>case_tm</m>);;
+<k>let</k> <d s=296>cases_eq_th</d> = <a s=8>REWRITE_CONV</a>[<a s=292>ineqm</a>; <a s=293>MAP2</a>; <a s=31>ineq</a>] <m c=34>cases_imp</m>;;
+<k>let</k> <d s=308>split1</d> = <m c=1>REAL_ARITH</m> <t>`(#4.0 <m c=3>&lt;=</m> x1 <a s=144>/\</a> x1 <m c=3>&lt;=</m> #6.3504) &lt;=&gt; 
+  ((#4.0 <m c=3>&lt;=</m> x1 <a s=144>/\</a> x1 <m c=3>&lt;=</m> #2.01 <m c=14>*</m> #2.01) <a s=13>\/</a> (#2.01 <m c=14>*</m> #2.01 <m c=3>&lt;=</m> x1 <a s=144>/\</a> x1 <m c=3>&lt;=</m> #6.3504))`</t>;;
+<k>let</k> <d s=309>split2</d> = <m c=1>REAL_ARITH</m> <t>`(#4.0 <m c=3>&lt;=</m> x2 <a s=144>/\</a> x2 <m c=3>&lt;=</m> #6.3504) &lt;=&gt; 
+  ((#4.0 <m c=3>&lt;=</m> x2 <a s=144>/\</a> x2 <m c=3>&lt;=</m> #2.01 <m c=14>*</m> #2.01) <a s=13>\/</a> (#2.01 <m c=14>*</m> #2.01 <m c=3>&lt;=</m> x2 <a s=144>/\</a> x2 <m c=3>&lt;=</m> #6.3504))`</t>;;
+<k>let</k> <d s=310>split3</d> = <m c=1>REAL_ARITH</m> <t>`(#4.0 <m c=3>&lt;=</m> x3 <a s=144>/\</a> x3 <m c=3>&lt;=</m> #6.3504) &lt;=&gt; 
+  ((#4.0 <m c=3>&lt;=</m> x3 <a s=144>/\</a> x3 <m c=3>&lt;=</m> #2.01 <m c=14>*</m> #2.01) <a s=13>\/</a> (#2.01 <m c=14>*</m> #2.01 <m c=3>&lt;=</m> x3 <a s=144>/\</a> x3 <m c=3>&lt;=</m> #6.3504))`</t>;;
+<k>let</k> <d s=245>imp_th</d> =
+  <m c=0>TAUT</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <a s=308>split1</a>, <a s=43>mk_imp</a> (<a s=39>concl</a> <a s=309>split2</a>, <a s=43>mk_imp</a> (<a s=39>concl</a> <a s=310>split3</a>, <a s=37>rand</a> (<a s=39>concl</a> <m c=35>cases_eq_th</m>)))));;
+<k>let</k> <d s=250>case_th</d> = <a s=49>MP</a> (<a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=35>cases_eq_th</m>] (<a s=49>MP</a> (<a s=49>MP</a> (<a s=49>MP</a> <m c=22>imp_th</m> <a s=308>split1</a>) <a s=309>split2</a>) <a s=310>split3</a>))
+  (<a s=182>CONJ</a> <m c=36>case0_th</m> (<a s=182>CONJ</a> <m c=37>case1_th</m> (<a s=182>CONJ</a> <m c=38>case2_th</m> <a s=306>case3_th</a>)));;
+
+<k>let</k> _ = <k>assert</k> (<a s=39>concl</a> <m c=23>case_th</m> = <m c=19>case_tm</m>);;
+
+<k>let</k> <d s=258>hash</d> = <a s=254>full_digest_thm</a> <m c=23>case_th</m>;;
+<k>let</k> <d s=262>str</d> = Printf.sprintf <g>"\nTheorem %s: %s\n\nHash %s: %s\n\n"</g>
+	<m c=18>case_id</m> (<a s=256>string_of_thm</a> <m c=23>case_th</m>) <m c=18>case_id</m> <m c=24>hash</m>;;
+<k>let</k> _ = print_endline <m c=25>str</m>;;
+
+
+<c>(* -------------------------------------- *)</c>
+<c>(* (prep-GRKIBMP B V2,0)                  *)</c>
+<c>(* -------------------------------------- *)</c>
+
+<k>let</k> <d s=216>case_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#2.0 <m c=14>*</m> #1.3254 <m c=14>*</m> #2.0 <m c=14>*</m> #1.3254,#8.0; 
+   <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1;  <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1, <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1] 
+  (<a s=311>gamma2_x1_div_a_v2</a> (<m c=7>&amp;</m>0) x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>;;
+
+
+<k>let</k> <d s=210>case_id</d> = <g>"11959,(prep-GRKIBMP B V2,0)"</g>;;
+<k>let</k> _ = print_endline (Printf.sprintf <g>"\nVerifying: %s"</g> <m c=18>case_id</m>);;
+
+<k>let</k> <d s=286>case0_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+  [#7.99,#8.0; 
+   <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1;  <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1, <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1] 
+  (<a s=311>gamma2_x1_div_a_v2</a> (<m c=7>&amp;</m>0) x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=271>case1_tm</d> = <t>`ineqm [x1; x2; x3; x4; x5; x6]
+  [#2.0 <m c=14>*</m> #1.3254 <m c=14>*</m> #2.0 <m c=14>*</m> #1.3254,#7.99; 
+   <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1;  <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1, <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1] 
+  (<a s=311>gamma2_x1_div_a_v2</a> (<m c=7>&amp;</m>0) x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=275>case1_eq</d> = <a s=151>ineqm_conv</a> <m c=26>case1_tm</m>;;
+<k>let</k> <d s=278>case1_th0</d>, _ = <m c=27>verify_flyspeck_ineq</m> <a s=186>pp</a> (<a s=37>rand</a> (<a s=39>concl</a> <m c=28>case1_eq</m>));;
+<k>let</k> <d s=301>case1_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=28>case1_eq</m>] <m c=29>case1_th0</m>;;
+
+<k>let</k> <d s=234>th</d>, <d s=239>eq_th</d> = <a s=150>prove_mono_case</a> <a s=186>pp</a> [<k>false</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>] <m c=33>case0_tm</m>;;
+<k>let</k> <d s=47>th1</d> = <a s=50>REWRITE_RULE</a>[<a s=187>LET_RULE</a> <a s=312>GRKIBMP_B_V2_SHARP</a>; <a s=51>GSYM</a> <a s=33>real_div</a>] <m c=20>th</m>;;
+<k>let</k> <d s=246>imp_th</d> = <m c=1>REAL_ARITH</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a s=37>rand</a> (<a s=39>concl</a> <m c=21>eq_th</m>)));;
+<k>let</k> <d s=299>case0_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=21>eq_th</m>] (<a s=49>MP</a> <m c=22>imp_th</m> <m c=6>th1</m>);;
+
+<k>let</k> <d s=295>cases_imp</d> = <a s=43>mk_imp</a> (<a s=290>mk_conj</a> (<m c=33>case0_tm</m>, <m c=26>case1_tm</m>), <m c=19>case_tm</m>);;
+<k>let</k> <d s=297>cases_eq_th</d> = <a s=8>REWRITE_CONV</a>[<a s=292>ineqm</a>; <a s=293>MAP2</a>; <a s=31>ineq</a>] <m c=34>cases_imp</m>;;
+<k>let</k> <d s=247>imp_th</d> = (<a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=35>cases_eq_th</m>] <a s=38>o</a> <m c=1>REAL_ARITH</m>) (<a s=37>rand</a> (<a s=39>concl</a> <m c=35>cases_eq_th</m>));;
+<k>let</k> <d s=251>case_th</d> = <a s=49>MP</a> <m c=22>imp_th</m> (<a s=182>CONJ</a> <m c=36>case0_th</m> <m c=37>case1_th</m>);;
+
+<k>let</k> _ = <k>assert</k> (<a s=39>concl</a> <m c=23>case_th</m> = <m c=19>case_tm</m>);;
+
+<k>let</k> <d s=259>hash</d> = <a s=254>full_digest_thm</a> <m c=23>case_th</m>;;
+<k>let</k> <d s=263>str</d> = Printf.sprintf <g>"\nTheorem %s: %s\n\nHash %s: %s\n\n"</g>
+	<m c=18>case_id</m> (<a s=256>string_of_thm</a> <m c=23>case_th</m>) <m c=18>case_id</m> <m c=24>hash</m>;;
+<k>let</k> _ = print_endline <m c=25>str</m>;;
+
+
+
+<c>(* -------------------------------------- *)</c>
+<c>(* (prep-QZECFIC wt0 corner,0)            *)</c>
+<c>(* -------------------------------------- *)</c>
+
+<k>let</k> <d s=217>case_tm</d> =
+  <t>`ineqm [x1; x2; x3; x4; x5; x6] 
+    [<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; <m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1,<m c=7>&amp;</m>1 <m c=14>*</m> <m c=7>&amp;</m>1; 
+     #4.0,#2.01 <m c=14>*</m> #2.01;  #4.0, #2.01 <m c=14>*</m> #2.01; #4.0,#2.01 <m c=14>*</m> #2.01] 
+    (<a s=313>gamma3f_x_div_sqrtdelta</a> (<m c=7>&amp;</m>1) (<m c=7>&amp;</m>1) (<m c=7>&amp;</m>1) x1 x2 x3 x4 x5 x6 <m c=14>*</m> <m c=15>--</m> <m c=7>&amp;</m>1 <m c=3>&lt;=</m> <m c=7>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=211>case_id</d> = <g>"13075,(prep-QZECFIC wt0 corner,0)"</g>;;
+<k>let</k> _ = print_endline (Printf.sprintf <g>"\nVerifying: %s"</g> <m c=18>case_id</m>);;
+
+<k>let</k> <d s=235>th</d>, <d s=240>eq_th</d> = <a s=150>prove_mono_case</a> <a s=186>pp</a> [<k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>; <k>true</k>] <m c=19>case_tm</m>;;
+<k>let</k> <d s=48>th1</d> = <a s=50>REWRITE_RULE</a>[<a s=187>LET_RULE</a> <a s=314>QZECFIC_WT0_CORNER</a>; <a s=51>GSYM</a> <a s=33>real_div</a>] <m c=20>th</m>;;
+<k>let</k> <d s=248>imp_th</d> = <m c=1>REAL_ARITH</m> (<a s=43>mk_imp</a> (<a s=39>concl</a> <m c=6>th1</m>, <a s=37>rand</a> (<a s=39>concl</a> <m c=21>eq_th</m>)));;
+<k>let</k> <d s=252>case_th</d> = <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <m c=21>eq_th</m>] (<a s=49>MP</a> <m c=22>imp_th</m> <m c=6>th1</m>);;
+
+<k>let</k> <d s=260>hash</d> = <a s=254>full_digest_thm</a> <m c=23>case_th</m>;;
+<k>let</k> <d s=264>str</d> = Printf.sprintf <g>"\nTheorem %s: %s\n\nHash %s: %s\n\n"</g>
+	<m c=18>case_id</m> (<a s=256>string_of_thm</a> <m c=23>case_th</m>) <m c=18>case_id</m> <m c=24>hash</m>;;
+<k>let</k> _ = print_endline <m c=25>str</m>;;
+
+
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[399,"../../../hol-light/Formal_ineqs/misc/misc_functions.hl.html"],[391,"../../../hol-light/Formal_ineqs/lib/ssrbool.hl.html"],[405,"../../../hol-light/Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl.html"],[426,"../../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"],[402,"../../../hol-light/Formal_ineqs/taylor/m_taylor.hl.html"],[424,"../../../hol-light/Formal_ineqs/verifier/m_verifier.hl.html"],[400,"../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"],[6,""],[514,"../../../hol-light/simp.ml.html"],[471,"../../../hol-light/class.ml.html"],[465,"../../../hol-light/bool.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[475,"../../../hol-light/equal.ml.html"],[1,"definitions.hl.html"],[519,"../../../hol-light/theorems.ml.html"],[503,"../../../hol-light/pair.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[493,"../../../hol-light/lib.ml.html"],[502,"../../../hol-light/nums.ml.html"],[368,"../../../hol-light/Formal_ineqs/arith/arith_nat.hl.html"],[369,"../../../hol-light/Formal_ineqs/arith/arith_num.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[513,"../../../hol-light/sets.ml.html"],[492,"../../../hol-light/iterate.ml.html"],[470,"../../../hol-light/cart.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[508,"../../../hol-light/real.ml.html"],[467,"../../../hol-light/calc_num.ml.html"],[463,"../../../hol-light/basics.ml.html"],[367,"../../../hol-light/Formal_ineqs/arith/arith_float.hl.html"],[474,"../../../hol-light/drule.ml.html"],[0,"break_case.hl.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[7,"sharp_theorems.hl.html"],[458,"../../../hol-light/Multivariate/topology.ml.html"],[437,"../../../hol-light/Library/products.ml.html"],[432,"../../../hol-light/Library/grouptheory.ml.html"],[5,"serialization.hl.html"],[506,"../../../hol-light/printer.ml.html"],[494,"../../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,4,0],[2,6,0],[3,23,0],[4,24,0],[5,19,0],[6,13,0],[7,9,0],[8,627,41],[9,171,19],[9,371,52],[10,159,69],[10,429,74],[10,373,72],[11,557,40],[12,536,31],[12,690,33],[13,84,567],[14,1773,258],[15,285,276],[16,1556,379],[13,75,564],[15,274,273],[17,44795,2797],[13,78,565],[14,1767,256],[15,278,274],[13,81,566],[14,1770,257],[15,282,275],[18,101,14],[19,17,2],[20,95,15],[14,1782,232],[19,1313,203],[18,215,32],[21,486,57],[22,410,41],[23,28,7],[22,492,52],[3,720,20],[3,66,1],[10,277,34],[10,161,18],[7,283,20],[7,372,38],[7,450,64],[7,503,85],[7,535,98],[10,163,19],[8,644,46],[18,373,43],[23,464,85],[7,31,1],[7,33,2],[24,238,27],[25,17,0],[25,24,3],[26,74,0],[26,101,12],[18,66,7],[7,39,3],[27,907,115],[10,244,70],[28,117,692],[28,39,680],[29,19,341],[30,15,106],[30,116,107],[2,1355,618],[13,87,568],[14,397,242],[2,20,607],[8,666,55],[28,116,15],[27,134,8],[27,183,16],[27,688,89],[9,165,18],[27,134,9],[27,259,34],[27,446,58],[9,245,29],[9,191,22],[31,9948,1171],[29,47,7],[27,432,57],[27,639,79],[27,645,81],[27,671,85],[27,698,91],[10,249,31],[8,675,59],[11,566,41],[32,101,13],[27,177,14],[1,93,17],[27,705,92],[2,1353,617],[27,249,32],[27,458,60],[8,732,73],[2,1353,169],[2,1355,170],[2,958,150],[10,263,32],[2,840,136],[2,886,142],[27,762,100],[27,582,73],[2,2100,315],[2,2214,324],[2,2266,373],[14,1723,215],[27,474,64],[8,738,76],[7,83,4],[2,793,133],[2,883,139],[7,127,5],[31,10014,1177],[28,221,38],[14,1723,213],[7,132,6],[23,48,12],[22,257,24],[6,172,122],[23,188,33],[4,104,24],[10,294,36],[4,628,63],[33,196,17],[7,146,7],[7,160,8],[5,1013,68],[5,982,64],[34,331,43],[10,81,7],[35,99,0],[35,2544,257],[18,22,0],[35,2553,258],[36,501,17],[7,180,9],[10,98,68],[7,183,10],[35,4155,356],[35,157,15],[7,184,11],[7,185,12],[7,188,13],[37,117,10],[3,481,14],[3,409,10],[3,442,11],[10,316,39],[22,288,31],[22,279,28],[4,96,22],[34,356,57],[23,312,58],[23,118,23],[23,298,56],[23,318,59],[6,181,128],[3,381,9],[4,315,41],[3,335,7],[4,250,37],[4,1061,81],[23,77,17],[4,1487,102],[4,1490,103],[23,70,16],[5,80,6],[5,1227,80],[5,93,7],[23,38,10],[23,61,14],[10,196,22],[23,123,24],[23,128,25],[10,103,12],[10,200,23],[10,192,21],[0,28,4],[7,257,14],[7,258,15],[18,344,40],[7,266,16],[13,130,572],[15,146,271],[16,54,373],[19,492,291],[13,95,569],[31,2656,1252],[13,105,570],[15,49,270],[31,2659,1253],[19,156,249],[38,1182,781],[19,1061,335],[19,62,213],[14,1783,261],[16,62,375],[19,117,234],[32,1618,335],[7,279,17],[7,314,26],[7,401,48],[7,485,77],[7,531,95],[7,282,18],[7,282,19],[7,299,25],[7,393,47],[7,479,76],[7,525,94],[39,97,6],[29,1992,204],[29,2849,315],[38,2525,311],[38,2533,312],[16,2065,329],[31,1786,248],[31,10490,1214],[40,24230,1971],[40,25162,2035],[41,352,46],[41,667,97],[41,1071,155],[42,1177,141],[7,371,36],[7,449,62],[7,502,83],[7,534,96],[7,284,21],[7,371,37],[7,449,63],[7,502,84],[7,534,97],[7,285,22],[7,373,39],[7,378,43],[7,451,65],[7,462,72],[7,504,86],[7,509,90],[7,536,99],[7,379,44],[7,464,73],[7,510,91],[7,537,100],[7,288,23],[43,375,40],[7,289,24],[44,750,72],[7,383,45],[7,469,74],[7,514,92],[7,539,101],[7,384,46],[7,470,75],[7,515,93],[7,540,102],[19,79,225],[7,317,27],[7,332,28],[7,347,29],[7,363,30],[7,412,50],[7,493,79],[7,364,31],[39,14,0],[7,437,53],[7,498,80],[7,365,32],[7,438,54],[7,499,81],[7,367,33],[7,420,51],[7,368,34],[7,441,56],[7,369,35],[7,442,57],[7,404,49],[7,488,78],[39,200,12],[7,374,40],[7,376,41],[10,100,10],[7,377,42],[19,25,5],[45,98,18],[7,454,67],[7,507,88],[7,455,68],[7,508,89],[7,452,66],[7,505,87],[7,439,55],[7,500,82],[7,443,58],[7,428,52],[7,445,59],[7,446,60],[7,447,61],[39,78,5],[7,456,69],[7,458,70],[7,460,71],[19,525,295],[39,229,13],[19,977,328],[39,236,14]];window.HOLDOC_SETS=[[9,10],[14,15,16],[17,18,19],[21,22,23],[24,25,26],[27,28,29],[44,45,46,47,48],[70,71],[93,94],[106,107],[110,111,112],[117,118],[123,134],[132,135],[190,191,192],[194,195],[196,197,198],[203,204],[207,208,209,210,211],[189,214,215,216,217],[212,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235],[213,237,238,239,240],[236,242,243,244,245,246,247,248],[241,249,250,251,252],[253,257,258,259,260],[255,261,262,263,264],[267,270,271],[7,273],[269,274,275],[272,277,278],[268,280],[279,282],[281,284],[266,285,286],[289,294,295],[291,296,297],[288,298,299],[276,300,301],[283,302]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

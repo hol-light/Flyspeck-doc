@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/the_kepler_conjecture.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/the_kepler_conjecture.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/the_kepler_conjecture.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (10)</summary><ul class="outline"><li class="k-module"><a href="#L10" title="The_kepler_conjecture">The_kepler_conjecture</a></li>
+<li class="k-definition"><a href="#L21" title="The_kepler_conjecture.linear_programming_results">linear_programming_results</a></li>
+<li class="k-constant"><a href="#L22" title="linear_programming_results">linear_programming_results</a></li>
+<li class="k-value"><a href="#L40" title="The_kepler_conjecture.archive">archive</a></li>
+<li class="k-value"><a href="#L42" title="The_kepler_conjecture.import_tame_classification">import_tame_classification</a></li>
+<li class="k-value"><a href="#L46" title="The_kepler_conjecture.import_tame_classification_tame">import_tame_classification_tame</a></li>
+<li class="k-value"><a href="#L56" title="The_kepler_conjecture.IN_SIMEQ">IN_SIMEQ</a></li>
+<li class="k-value"><a href="#L60" title="The_kepler_conjecture.import_tame_classification_alt">import_tame_classification_alt</a></li>
+<li class="k-value"><a href="#L69" title="The_kepler_conjecture.kepler_conjecture_with_assumptions_and_archive">kepler_conjecture_with_assumptions_and_archive</a></li>
+<li class="k-value"><a href="#L89" title="The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture">tame_nonlinear_imp_kepler_conjecture</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="audit_formal_proof.hl.html">text_formalization/general/audit_formal_proof.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../formal_lp/hypermap/ineqs/lp_ineqs.hl.html">../formal_lp/hypermap/ineqs/lp_ineqs.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="serialization.hl.html">text_formalization/general/serialization.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="141"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter:  Final Conclusion                                           *)</c>
+<c>(* Date: March 12, 2014                                                 *)</c>
+<c>(* ========================================================================== *)</c>
+
+<a s=0>flyspeck_needs</a> <a href="../../formal_lp/hypermap/ineqs/lp_ineqs.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_ineqs.hl"</g></a>;;
+
+<k>module</k> <d s=1>The_kepler_conjecture</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Hales_tactic</a>;;
+<k>open</k> <a s=3>Tame_defs</a>;;
+<k>open</k> <a s=4>Tame_defs2</a>;;
+<k>open</k> <a s=5>Tame_list</a>;;
+<k>open</k> <a s=6>Hypermap</a>;;
+<k>open</k> <a s=7>The_main_statement</a>;;
+
+<c>(* The remaining results add in the archive *)</c>
+
+<k>let</k> <d s=8>linear_programming_results</d> = <m c=0>new_definition</m>
+  <t>`<d s=12>linear_programming_results</d> &lt;=&gt;
+      (<a s=13>!</a><v>V</v>. lp_ineqs <a s=14>/\</a> lp_main_estimate <a s=14>/\</a>
+	 (<a s=15>?</a><v>L</v>. <a s=16>MEM</a> <v>L</v> tame_archive_lists <a s=14>/\</a> 
+	    <a s=17>iso</a> (<m c=1>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>)) (<a s=20>hypermap_of_list</a> <v>L</v>)) <a s=21>==&gt;</a>
+	 <a s=22>~</a>(<a s=23>contravening</a> <v>V</v>))`</t>;;
+
+<c>(*
+let good_linear_programming_results_lpr = prove_by_refinement(
+  `good_linear_programming_results tame_archive_lists &lt;=&gt; 
+    ALL good_list tame_archive_lists /\
+    linear_programming_results`,
+  (* {{{ proof *)
+  [
+  REWRITE_TAC[good_linear_programming_results;linear_programming_results];
+  ]);;
+  (* }}} *)
+*)</c>
+
+<k>let</k> <d s=24>archive</d> = <m c=2>new_definition'</m> <t>`archive = <a s=28>set_of_list</a> tame_archive_lists`</t>;;
+
+<k>let</k> <d s=29>import_tame_classification</d> = <m c=2>new_definition'</m> 
+  <t>`import_tame_classification = 
+  (<a s=13>!</a><v>g</v>. PlaneGraphs <v>g</v> <a s=14>/\</a> tame <v>g</v> <a s=21>==&gt;</a> (<a s=15>?</a><v>y</v>. <v>y</v> <a s=30>IN</a> archive <a s=14>/\</a> iso_fgraph (fgraph <v>g</v>) <v>y</v>))`</t>;;
+
+<k>let</k> <d s=31>import_tame_classification_tame</d> = <m c=3>prove_by_refinement</m>(
+  <t>`import_tame_classification = tame_classification tame_archive_lists`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=34>REWRITE_TAC</a>[<a s=24>archive</a>;<a s=29>import_tame_classification</a>;<a s=35>tame_classification</a>];
+  ]);;
+  <c>(* }}} *)</c>
+
+<a s=36>parse_as_infix</a> (<g>"IN_simeq"</g>, (11, <g>"right"</g>));;
+
+<k>let</k> <d s=37>IN_SIMEQ</d> = <m c=2>new_definition'</m>
+  <t>`<a s=13>!</a><v>A</v> (<v>x</v>:((<v>A</v>)list)list). 
+  <v>x</v> IN_simeq <v>A</v> &lt;=&gt; (<a s=15>?</a>(<v>y</v>:((B)list)list). <v>y</v> <a s=30>IN</a> <v>A</v> <a s=14>/\</a> iso_fgraph <v>x</v> <v>y</v>)`</t>;;
+
+<k>let</k> <d s=38>import_tame_classification_alt</d> = <m c=3>prove_by_refinement</m>(
+  <t>`import_tame_classification &lt;=&gt; 
+  (<a s=13>!</a><v>g</v>. <v>g</v> <a s=30>IN</a> PlaneGraphs <a s=14>/\</a> tame <v>g</v> <a s=21>==&gt;</a> fgraph <v>g</v> IN_simeq archive)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+    <a s=39>BY</a>(<a s=34>REWRITE_TAC</a>[<a s=29>import_tame_classification</a>;<a s=37>IN_SIMEQ</a>;<a s=40>IN</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=41>kepler_conjecture_with_assumptions_and_archive</d> = <m c=3>prove_by_refinement</m>(
+  <t>`import_tame_classification <a s=14>/\</a>
+    <m c=4>linear_programming_results</m> <a s=14>/\</a> 
+    the_nonlinear_inequalities
+    <a s=21>==&gt;</a> the_kepler_conjecture
+    `</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=43>REPEAT</a> <a s=44>WEAKER_STRIP_TAC</a>;
+  <m c=5>INTRO_TAC</m> <a s=47>kepler_conjecture_with_assumptions</a> [<t>`tame_archive_lists`</t>];
+  <a s=48>DISCH_THEN</a> <a s=49>MATCH_MP_TAC</a>;
+  <a s=50>ASM_REWRITE_TAC</a>[<a s=51>good_linear_programming_results</a>;<a s=52>GSYM</a> <a s=8>linear_programming_results</a>];
+  <a s=50>ASM_REWRITE_TAC</a>[<a s=52>GSYM</a> <a s=31>import_tame_classification_tame</a>];
+  <a s=53>MP_TAC</a> <a s=54>Good_list_archive</a>.<a s=55>good_list_archive</a>;
+  <a s=39>BY</a>(<a s=34>REWRITE_TAC</a>[<a s=54>Good_list_archive</a>.<a s=55>good_list_archive</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+<c>(* final result *)</c>
+
+<k>let</k> <d s=56>tame_nonlinear_imp_kepler_conjecture</d> = 
+  <a s=57>REWRITE_RULE</a>[<a s=58>Linear_programming_results</a>.<a s=59>linear_programming_results_th</a>]
+    <a s=41>kepler_conjecture_with_assumptions_and_archive</a>;;
+
+<c>(* simple -&gt; full corrected Sep 9, 2014 *)</c>
+
+<c>(* check_md5 verifies that constants have not been altered from one session to another
+   by checking a thm `c ==&gt; c` against a stored md5 digest of the thm.
+*)</c>
+
+<c>(* let check_md5 c md5 = 
+  let imp = mk_imp (c,c) in
+  let _ = is_const c || failwith "constant expected in check_md5" in
+  let th' = Serialization.canonize_thm (MESON[] imp) in
+  let md5' = Serialization.full_digest_thm th' in
+  let check = (md5' = md5) in
+  let _ = if (not check) then 
+    report ("FAILED MD5 CHECK "^(string_of_term c)^" "^md5') in 
+    check;; *)</c>
+
+<c>(* let check_nonlinear_md5 = 
+  check_md5 `the_nonlinear_inequalities` "a4a27fe9b050b585a81af8414db2f340";; *)</c>
+   <c>(* simple: "1f054717131cf915bd8cc95ab7b645c3" *)</c>
+
+<c>(* (These hang because they too big a term)
+let check_linear_md5 = 
+  check_md5 `linear_programming_results` "0";;
+   (* simple: "ff5f953dece7d2a4bb712303d0a7a179";; *)
+
+
+let check_graph_md5 = 
+  check_md5 `import_tame_classification` "0";;
+   (* simple: "921b44e90681ed302d31b4f9ce93ddad";; *)
+
+let check_kepler_conjecture_md5 = 
+    check_md5 `the_kepler_conjecture` "0";;
+   (* simple: "0fb2a76af8f8c13cbb7ea0d4e2ab4149";; *)
+
+let check_all_md5 = 
+  check_nonlinear_md5 &amp;&amp;
+    check_linear_md5 &amp;&amp;
+    check_graph_md5 &amp;&amp;
+    check_kepler_conjecture_md5 ;;
+*)</c>
+
+   <c>(*  
+       The file "nonlinear/mk_all_ineq.hl" uses 
+       the "serialization" version of HOL Light to prove
+       |- the_nonlinear_inequalities
+   *)</c>
+
+
+ <k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../build/strictbuild.hl.html"],[122,""],[109,"hales_tactic.hl.html"],[352,"../tame/tame_defs.hl.html"],[353,"../tame/tame_defs2.hl.html"],[355,"../tame/tame_list.hl.html"],[130,"../hypermap/hypermap.hl.html"],[123,"the_main_statement.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[465,"../../../hol-light/bool.ml.html"],[494,"../../../hol-light/lists.ml.html"],[97,"../fan/fan_defs.hl.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[513,"../../../hol-light/sets.ml.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"],[506,"../../../hol-light/printer.ml.html"],[336,"../tame/linear_programming_results.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[475,"../../../hol-light/equal.ml.html"],[334,"../tame/good_list_archive.hl.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,10,0],[2,10,0],[3,18,0],[4,15,0],[5,12,0],[6,19,0],[7,10,0],[1,21,1],[8,575,19],[9,150,27],[0,254,42],[1,22,9],[10,244,70],[10,98,68],[10,326,71],[11,78,162],[6,9614,780],[12,129,62],[3,231,111],[13,61,161],[10,159,69],[10,429,74],[3,249,114],[1,40,2],[2,106,33],[3,20,1],[4,20,1],[14,3941,715],[1,42,3],[14,39,680],[1,46,4],[0,151,23],[15,5,1],[16,666,55],[7,61,5],[17,85,20],[1,56,5],[1,60,6],[2,300,64],[14,38,0],[1,69,7],[18,13,6],[19,183,16],[2,424,84],[20,418,69],[2,505,105],[7,170,11],[19,639,79],[19,582,73],[16,675,59],[7,47,3],[21,373,43],[19,446,58],[22,8,0],[22,89,11],[1,89,8],[16,644,46],[18,4,0],[18,40,5]];window.HOLDOC_SETS=[[9,10,11],[18,19],[25,26,27],[32,33],[12,42],[45,46]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

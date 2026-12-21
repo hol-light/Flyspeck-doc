@@ -1,0 +1,1 @@
+HOLDOC.shard("vb",[["VBTIKLP","Topology.VBTIKLP","theorem","src/text_formalization/fan/topology.hl.html#L2113","text_formalization/fan/topology.hl"],["VBVYGGT","Collect_geom2.VBVYGGT","theorem","src/text_formalization/leg/collect_geom2.hl.html#L1331","text_formalization/leg/collect_geom2.hl"]]);

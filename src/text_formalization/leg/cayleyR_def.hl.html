@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/leg/cayleyR_def.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/leg/cayleyR_def.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/leg/cayleyR_def.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (4)</summary><ul class="outline"><li class="k-module"><a href="#L29" title="Cayleyr">Cayleyr</a></li>
+<li class="k-definition"><a href="#L32" title="Cayleyr.cayleyR">cayleyR</a></li>
+<li class="k-constant"><a href="#L33" title="cayleyR">cayleyR</a></li>
+<li class="k-theorem"><a href="#L57" title="Cayleyr.cayleyR_quadratic">cayleyR_quadratic</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="affprops.hl.html">text_formalization/leg/affprops.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="collect_geom.hl.html">text_formalization/leg/collect_geom.hl</a></li><li><a href="collect_geom2.hl.html">text_formalization/leg/collect_geom2.hl</a></li><li><a href="muR_def.hl.html">text_formalization/leg/muR_def.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="muR_def.hl.html">text_formalization/leg/muR_def.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="106"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Definition: cayleyR                                                        *)</c>
+<c>(* Chapter: LEG                                                               *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-07                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+
+
+<c>(*
+This is the 5 vertex Cayley-Menger determinant
+EDSFZOT
+NUHSVLM
+See http://www.math.pitt.edu/~thales/papers/Lemmas_Elementary_Geometry.pdf
+Properties of cayleyR have been formalized by Nguyen Quang Truong
+*)</c>
+
+
+
+<k>module</k> <k>type</k> Cayleyr_def_type = <k>sig</k>
+  <k>val</k> cayleyR : thm
+  <k>val</k> cayleyR_quadratic : thm
+<k>end</k>;;
+
+
+<k>module</k> <d s=0>Cayleyr</d> : Cayleyr_def_type = <k>struct</k>
+
+
+ <k>let</k> <d s=1>cayleyR</d> = 
+<m c=0>new_definition</m> <t>`<d s=5>cayleyR</d> x12 x13 x14 x15  x23 x24 x25  x34 x35 x45 = 
+  <m c=1>--</m> (x14<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x23) <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x23 <m c=5>-</m> x15<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x23 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x24 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24 <m c=5>-</m> x13<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x24 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x24 <m c=5>-</m> x15<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x24 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x25 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x25 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x25 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x25 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x25 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x24<m c=2>*</m>x25 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x25 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x25 <m c=5>-</m> x13<m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x25 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x25 <m c=5>-</m> x14<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x25 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x34 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x34 <m c=3>+</m> 
+   <m c=4>&amp;</m>4 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x25<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x25<m c=2>*</m>x34 <m c=5>-</m> 
+   x12<m c=2>*</m>x12<m c=2>*</m>x34<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x34 <m c=5>-</m> x15<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x34 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x34 <m c=5>-</m> 
+   x25<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x34 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x35 <m c=3>+</m> 
+   <m c=4>&amp;</m>4 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x24<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x24<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x35 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x24<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x24<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x35 <m c=3>+</m> 
+   <m c=4>&amp;</m>4 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x12<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x35 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x24<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x35 <m c=5>-</m> 
+   x12<m c=2>*</m>x12<m c=2>*</m>x35<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x35<m c=2>*</m>x35 <m c=5>-</m> x14<m c=2>*</m>x14<m c=2>*</m>x35<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x35 <m c=5>-</m> 
+   x24<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x35 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x23<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x45 <m c=3>+</m> 
+   <m c=4>&amp;</m>4 <m c=2>*</m>x14<m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x23<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x23<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x45 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x24<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x45 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x25<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x25<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x12<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x15<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x23<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x15<m c=2>*</m>x23<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x23<m c=2>*</m>x25<m c=2>*</m>x34<m c=2>*</m>x45 <m c=3>+</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x12<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x14<m c=2>*</m>x35<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x14<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x23<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x14<m c=2>*</m>x23<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> 
+   <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x23<m c=2>*</m>x24<m c=2>*</m>x35<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>4 <m c=2>*</m>x12<m c=2>*</m>x34<m c=2>*</m>x35<m c=2>*</m>x45 <m c=5>-</m> x12<m c=2>*</m>x12<m c=2>*</m>x45<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x13<m c=2>*</m>x45<m c=2>*</m>x45 <m c=5>-</m> 
+   x13<m c=2>*</m>x13<m c=2>*</m>x45<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x12<m c=2>*</m>x23<m c=2>*</m>x45<m c=2>*</m>x45 <m c=3>+</m> <m c=4>&amp;</m>2 <m c=2>*</m>x13<m c=2>*</m>x23<m c=2>*</m>x45<m c=2>*</m>x45 <m c=5>-</m> x23<m c=2>*</m>x23<m c=2>*</m>x45<m c=2>*</m>x45`</t> ;;
+
+<k>let</k> <d s=20>cayleyR_quadratic</d> = <m c=6>prove</m>( <t>`<a s=5>cayleyR</a> x12 x13 x14 x15  x23 x24 x25  x34 x35 =
+ \ <v>x45</v> .
+ ( let a = (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=7>pow</m> 2)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> ((x13 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x23)) <m c=7>pow</m> 2)) <m c=3>+</m> 
+(<m c=4>&amp;</m>2 <m c=2>*</m> (x12 <m c=2>*</m> (x13 <m c=3>+</m> x23)))))     in
+   let b = (<m c=4>&amp;</m>2 <m c=2>*</m> (((x13 <m c=7>pow</m> 2) <m c=2>*</m> (x24 <m c=3>+</m> x25)) <m c=3>+</m> (((x12 <m c=7>pow</m> 2) <m c=2>*</m> (x34 <m c=3>+</m> x35)) <m c=3>+</m> ((x23 <m c=2>*</m> 
+((x15 <m c=2>*</m> (x23 <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x24) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x34)))) <m c=3>+</m> ((x25 <m c=2>*</m> x34) <m c=3>+</m> ((x14 <m c=2>*</m> 
+((<m c=4>&amp;</m>2 <m c=2>*</m> x15) <m c=3>+</m> (x23 <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x25) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35))))) <m c=3>+</m> (x24 <m c=2>*</m> x35))))) 
+<m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x13 <m c=2>*</m> ((x23 <m c=2>*</m> x24) <m c=3>+</m> ((x23 <m c=2>*</m> x25) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> (x24 <m c=2>*</m> x25)) <m c=3>+</m> 
+((x15 <m c=2>*</m> (x23 <m c=3>+</m> (x24 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x34)))) <m c=3>+</m> ((x25 <m c=2>*</m> x34) <m c=3>+</m> ((x14 <m c=2>*</m> (x23 <m c=3>+</m> (x25 
+<m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35)))) <m c=3>+</m> (x24 <m c=2>*</m> x35))))))))) <m c=3>+</m> (x12 <m c=2>*</m> ((<m c=4>&amp;</m>2 <m c=2>*</m> (x13 <m c=2>*</m> x23)) <m c=3>+</m> 
+(((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x14 <m c=2>*</m> x23)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x15 <m c=2>*</m> x23)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x13 <m c=2>*</m> 
+x24)) <m c=3>+</m> ((x15 <m c=2>*</m> x24) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x13 <m c=2>*</m> x25)) <m c=3>+</m> ((x14 <m c=2>*</m> x25) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> 
+(x13 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x15 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x23 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> 
+<m c=4>&amp;</m>1) <m c=2>*</m> (x25 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x13 <m c=2>*</m> x35)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x14 <m c=2>*</m> x35)) <m c=3>+</m> 
+(((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x23 <m c=2>*</m> x35)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x24 <m c=2>*</m> x35)) <m c=3>+</m> (<m c=4>&amp;</m>2 <m c=2>*</m> (x34 <m c=2>*</m> 
+x35)))))))))))))))))))))))      in
+   let c =  (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> ((x15 <m c=7>pow</m> 2) <m c=2>*</m> ((x23 <m c=7>pow</m> 2) <m c=3>+</m> (((x24 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x34)) <m c=7>pow</m> 2) <m c=3>+</m> 
+((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> (x23 <m c=2>*</m> (x24 <m c=3>+</m> x34))))))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (((x13 <m c=2>*</m> x24) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> 
+(x13 <m c=2>*</m> x25)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=2>*</m> x34)) <m c=3>+</m> ((x25 <m c=2>*</m> x34) <m c=3>+</m> ((x12 <m c=2>*</m> x35) <m c=3>+</m> ((<m c=1>--</m> 
+<m c=4>&amp;</m>1) <m c=2>*</m> (x24 <m c=2>*</m> x35))))))) <m c=7>pow</m> 2)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> ((x14 <m c=7>pow</m> 2) <m c=2>*</m> ((x23 <m c=7>pow</m> 2) <m c=3>+</m> 
+(((x25 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35)) <m c=7>pow</m> 2) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> (x23 <m c=2>*</m> (x25 <m c=3>+</m> x35))))))) <m c=3>+</m> 
+(((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> (x15 <m c=2>*</m> (((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> (x23 <m c=2>*</m> (x24 <m c=2>*</m> x34))) <m c=3>+</m> ((x23 <m c=2>*</m> (x25 <m c=2>*</m> x34)) <m c=3>+</m> 
+((x24 <m c=2>*</m> (x25 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x25 <m c=2>*</m> (x34 <m c=7>pow</m> 2))) <m c=3>+</m> ((x13 <m c=2>*</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> 
+(x24 <m c=7>pow</m> 2)) <m c=3>+</m> ((x23 <m c=2>*</m> (x24 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x25))) <m c=3>+</m> ((x25 <m c=2>*</m> x34) <m c=3>+</m> (x24 <m c=2>*</m> (x25 
+<m c=3>+</m> (x34 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> x35)))))))) <m c=3>+</m> ((x23 <m c=2>*</m> (x24 <m c=2>*</m> x35)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> ((x24 <m c=7>pow</m> 2) 
+<m c=2>*</m> x35)) <m c=3>+</m> ((x24 <m c=2>*</m> (x34 <m c=2>*</m> x35)) <m c=3>+</m> (x12 <m c=2>*</m> ((x23 <m c=2>*</m> (x34 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35))) 
+<m c=3>+</m> ((x34 <m c=2>*</m> (((<m c=1>--</m> <m c=4>&amp;</m>2) <m c=2>*</m> x25) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x34) <m c=3>+</m> x35))) <m c=3>+</m> (x24 <m c=2>*</m> (x34 <m c=3>+</m> 
+x35))))))))))))))) <m c=3>+</m> (<m c=4>&amp;</m>2 <m c=2>*</m> (x14 <m c=2>*</m> ((x12 <m c=2>*</m> (x23 <m c=2>*</m> x34)) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=2>*</m> 
+(x25 <m c=2>*</m> x34))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x23 <m c=2>*</m> (x25 <m c=2>*</m> x34))) <m c=3>+</m> (((x25 <m c=7>pow</m> 2) <m c=2>*</m> x34) <m c=3>+</m> 
+(((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=2>*</m> (x23 <m c=2>*</m> x35))) <m c=3>+</m> ((<m c=4>&amp;</m>2 <m c=2>*</m> (x12 <m c=2>*</m> (x24 <m c=2>*</m> x35))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> 
+(x23 <m c=2>*</m> (x24 <m c=2>*</m> x35))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=2>*</m> (x25 <m c=2>*</m> x35))) <m c=3>+</m> ((<m c=4>&amp;</m>2 <m c=2>*</m> (x23 <m c=2>*</m> (x25 
+<m c=2>*</m> x35))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x24 <m c=2>*</m> (x25 <m c=2>*</m> x35))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x12 <m c=2>*</m> (x34 <m c=2>*</m> 
+x35))) <m c=3>+</m> (((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x25 <m c=2>*</m> (x34 <m c=2>*</m> x35))) <m c=3>+</m> ((x12 <m c=2>*</m> (x35 <m c=7>pow</m> 2)) <m c=3>+</m> ((x24 <m c=2>*</m> (x35 
+<m c=7>pow</m> 2)) <m c=3>+</m> ((x13 <m c=2>*</m> ((x23 <m c=2>*</m> (x24 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x25))) <m c=3>+</m> ((x25 <m c=2>*</m> (x25 <m c=3>+</m> ((<m c=4>&amp;</m>2 <m c=2>*</m> 
+x34) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35)))) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> (x24 <m c=2>*</m> (x25 <m c=3>+</m> x35)))))) <m c=3>+</m> (x15 <m c=2>*</m> ((x23 
+<m c=7>pow</m> 2) <m c=3>+</m> (((x24 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x34)) <m c=2>*</m> (x25 <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> x35))) <m c=3>+</m> ((<m c=1>--</m> <m c=4>&amp;</m>1) <m c=2>*</m> 
+(x23 <m c=2>*</m> (x24 <m c=3>+</m> (x25 <m c=3>+</m> (x34 <m c=3>+</m> x35)))))))))))))))))))))))))))))    in
+     (a <m c=2>*</m> <v>x45</v> <m c=7>pow</m> 2 <m c=3>+</m> b <m c=2>*</m> <v>x45</v> <m c=3>+</m> c))`</t>,
+  (<a s=27>ONCE_REWRITE_TAC</a>[<a s=28>FUN_EQ_THM</a>]) <a s=29>THEN</a>
+  <a s=30>BETA_TAC</a> <a s=29>THEN</a>
+  (  <a s=31>REWRITE_TAC</a>[<a s=1>cayleyR</a>]) <a s=29>THEN</a>
+  (<a s=32>REPEAT</a> <a s=33>LET_TAC</a>) <a s=29>THEN</a>
+  (<a s=34>EXPAND_TAC</a> <g>"a"</g>) <a s=29>THEN</a>
+  (<a s=34>EXPAND_TAC</a> <g>"b"</g>) <a s=29>THEN</a>
+  (<a s=34>EXPAND_TAC</a> <g>"c"</g>) <a s=29>THEN</a>
+  (<a s=35>ARITH_TAC</a>));;
+
+
+<k>end</k>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[151,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../build/strictbuild.hl.html"],[490,"../../../hol-light/int.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[510,"../../../hol-light/realax.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"],[471,"../../../hol-light/class.ml.html"]];window.HOLDOC_SYMBOLS=[[0,29,0],[0,32,1],[1,575,19],[2,150,27],[3,254,42],[0,33,3],[4,95,569],[5,2656,1252],[4,130,572],[6,146,271],[7,54,373],[4,105,570],[6,49,270],[5,2659,1253],[4,87,568],[8,397,242],[4,122,571],[8,1764,255],[6,842,281],[5,2662,1254],[0,57,2],[9,907,115],[3,150,22],[10,4,0],[4,173,577],[8,1779,260],[7,65,376],[11,670,57],[12,35,3],[9,134,8],[9,410,55],[11,666,55],[9,183,16],[2,505,58],[11,766,80],[4,2190,493]];window.HOLDOC_SETS=[[2,3,4],[6,7],[8,9,10],[11,12,13],[14,15],[16,17,18,19],[21,22,23],[24,25,26]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/main/lp_certificate.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/main/lp_certificate.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/main/lp_certificate.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="Lp_certificate">Lp_certificate</a></li>
+<li class="k-value"><a href="#L15" title="Lp_certificate.empty_terminal">empty_terminal</a></li>
+<li class="k-value"><a href="#L45" title="Lp_certificate.count_terminals">count_terminals</a></li>
+<li class="k-value"><a href="#L51" title="Lp_certificate.case_info">case_info</a></li>
+<li class="k-value"><a href="#L86" title="Lp_certificate.certificate_info">certificate_info</a></li>
+<li class="k-value"><a href="#L88" title="Lp_certificate.run_command">run_command</a></li>
+<li class="k-value"><a href="#L95" title="Lp_certificate.create_tmp_dir">create_tmp_dir</a></li>
+<li class="k-value"><a href="#L112" title="Lp_certificate.write_lp_certificates">write_lp_certificates</a></li>
+<li class="k-value"><a href="#L118" title="Lp_certificate.read_raw_lp_certificates">read_raw_lp_certificates</a></li>
+<li class="k-value"><a href="#L124" title="Lp_certificate.read_compressed_lp_certificates">read_compressed_lp_certificates</a></li>
+<li class="k-value"><a href="#L139" title="Lp_certificate.read_lp_certificates">read_lp_certificates</a></li>
+<li class="k-value"><a href="#L152" title="Lp_certificate.build_test_split">build_test_split</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../ineqs/lp_body_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_body_ineqs.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="../../glpk/build_certificates.hl.html">formal_lp/glpk/build_certificates.hl</a></li><li><a href="../../glpk/lp_binary_certificate.hl.html">formal_lp/glpk/lp_binary_certificate.hl</a></li><li><a href="../computations/informal_computations.hl.html">formal_lp/hypermap/computations/informal_computations.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="prove_flyspeck_lp.hl.html">formal_lp/hypermap/main/prove_flyspeck_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="158"></pre><pre class="src"><k>module</k> <d s=0>Lp_certificate</d> = <k>struct</k>
+
+<c>(* inequality id, indices of inequalities, coefficients *)</c>
+<k>type</k> constraint_type = string * int list * int64 list;;
+
+<k>type</k> terminal_case = {
+  <a s=1>precision</a> : int;
+  <a s=2>infeasible</a>: bool;
+  <a s=3>constraints</a> : constraint_type list;
+  <a s=4>target_variables</a> : constraint_type list;
+  <a s=5>variable_bounds</a> : constraint_type list;
+};;
+
+<c>(* For testing *)</c>
+<k>let</k> <d s=6>empty_terminal</d> = {
+  <a s=1>precision</a> = 0; 
+  <a s=2>infeasible</a> = <k>false</k>; 
+  <a s=3>constraints</a> = []; 
+  <a s=4>target_variables</a> = [];
+  <a s=5>variable_bounds</a> = [];
+};;
+
+<k>type</k> split_case = {
+  split_type : string;
+  split_face : int list;
+};;
+
+<k>type</k> lp_certificate_case = 
+    Lp_terminal <k>of</k> terminal_case
+  | Lp_split <k>of</k> split_case * lp_certificate_case list;;
+
+<k>type</k> lp_certificate = {
+  hypermap_string : string;
+  root_case : lp_certificate_case;
+};;
+
+<k>type</k> lp_certificate_info = {
+  terminals : int;
+  infeasibles: int;
+  precision_table: (int * int)list;
+  split_table: (string * int)list;
+};;
+
+<c>(* Counts the number of terminal cases *)</c>
+<k>let</k> <k>rec</k> <d s=7>count_terminals</d> lp_case =
+  <k>match</k> <a href="#L45">lp_case</a> <k>with</k>
+    | Lp_terminal _ -&gt; 1
+    | Lp_split (_, cs) -&gt; <a s=8>itlist</a> (+) (<a s=9>map</a> <a s=7>count_terminals</a> <a href="#L48">cs</a>) 0;;
+
+
+<k>let</k> <d s=10>case_info</d> lp_case =
+  <k>let</k> terminals = ref 0 <k>and</k>
+      infs = ref 0 <k>and</k>
+      precision = Hashtbl.create 5 <k>and</k>
+      split = Hashtbl.create 10 <k>in</k>
+  <k>let</k> add_precision p =
+    <k>try</k>
+      <k>let</k> n = Hashtbl.find <a href="#L54">precision</a> <a href="#L56">p</a> <k>in</k>
+	Hashtbl.replace <a href="#L54">precision</a> <a href="#L56">p</a> (<a href="#L58">n</a> + 1)
+    <k>with</k> Not_found -&gt;
+      Hashtbl.add <a href="#L54">precision</a> <a href="#L56">p</a> 1 <k>in</k>
+  <k>let</k> add_split name =
+    <k>try</k>
+      <k>let</k> n = Hashtbl.find <a href="#L55">split</a> <a href="#L62">name</a> <k>in</k>
+	Hashtbl.replace <a href="#L55">split</a> <a href="#L62">name</a> (<a href="#L64">n</a> + 1)
+    <k>with</k> Not_found -&gt;
+      Hashtbl.add <a href="#L55">split</a> <a href="#L62">name</a> 1 <k>in</k>
+  <k>let</k> <k>rec</k> count case =
+    <k>match</k> <a href="#L68">case</a> <k>with</k>
+      | Lp_terminal t -&gt; 
+	  <k>let</k> _ = <a href="#L52">terminals</a> := !<a href="#L52">terminals</a> + 1 <k>in</k>
+	  <k>let</k> _ = <a href="#L53">infs</a> := !<a href="#L53">infs</a> + <k>if</k> t.infeasible <k>then</k> 1 <k>else</k> 0 <k>in</k>
+	    <a href="#L56">add_precision</a> t.precision
+      | Lp_split (info, cs) -&gt;
+	  <k>let</k> _ = <a href="#L62">add_split</a> info.split_type <k>in</k>
+	  <k>let</k> _ = <a s=9>map</a> <a href="#L68">count</a> <a href="#L74">cs</a> <k>in</k>
+	    () <k>in</k>
+  <k>let</k> _ = <a href="#L68">count</a> <a href="#L51">lp_case</a> <k>in</k>
+    {
+      <a href="#L52">terminals</a> = !<a href="#L52">terminals</a>; infeasibles = !<a href="#L53">infs</a>; 
+      precision_table = Hashtbl.fold (<k>fun</k> key v list -&gt; (<a href="#L81">key</a>,<a href="#L81">v</a>) :: <a href="#L81">list</a>) <a href="#L54">precision</a> [];
+      split_table = Hashtbl.fold (<k>fun</k> key v list -&gt; (<a href="#L82">key</a>,<a href="#L82">v</a>) :: <a href="#L82">list</a>) <a href="#L55">split</a> [];
+    };;
+
+
+<k>let</k> <d s=11>certificate_info</d> cert = <a s=10>case_info</a> cert.root_case;;
+
+<k>let</k> <d s=12>run_command</d> dir com =
+  <k>let</k> cur_dir = Sys.getcwd() <k>in</k>
+  <k>let</k> _ = Sys.chdir <a href="#L88">dir</a> <k>in</k>
+  <k>let</k> result = Sys.command <a href="#L88">com</a> <k>in</k>
+  <k>let</k> _ = Sys.chdir <a href="#L89">cur_dir</a> <k>in</k>
+    <a href="#L91">result</a>;;
+
+<k>let</k> <d s=13>create_tmp_dir</d> base_dir = 
+  <k>let</k> tmp_dir = Filename.concat <a href="#L95">base_dir</a> <g>"tmp"</g> <k>in</k>
+    <k>if</k> Sys.file_exists <a href="#L96">tmp_dir</a> <k>then</k>
+      <k>if</k> Sys.is_directory <a href="#L96">tmp_dir</a> <k>then</k>
+	<k>if</k> Array.length (Sys.readdir <a href="#L96">tmp_dir</a>) &gt; 0 <k>then</k>
+	  failwith (<g>"create_tmp_dir: the directory is not empty: "</g> ^
+		      <a href="#L96">tmp_dir</a>)
+	<k>else</k>
+	  <a href="#L96">tmp_dir</a>
+      <k>else</k>
+	failwith (<g>"create_tmp_dir: cannot create the directory "</g> ^
+		    <a href="#L96">tmp_dir</a>)
+    <k>else</k>
+      <k>let</k> _ = Unix.mkdir <a href="#L96">tmp_dir</a> 0o777 <k>in</k>
+	<a href="#L96">tmp_dir</a>;;
+
+<c>(* Writes a certificate into a binary file *)</c>
+<k>let</k> <d s=14>write_lp_certificates</d> fname (certificates : lp_certificate list) =
+  <k>let</k> out = open_out_bin <a href="#L112">fname</a> <k>in</k>
+  <k>let</k> _ = Marshal.to_channel <a href="#L113">out</a> <a href="#L112">certificates</a> [] <k>in</k>
+    close_out <a href="#L113">out</a>;;
+
+<c>(* Reads a certificate from a binary file *)</c>
+<k>let</k> <d s=15>read_raw_lp_certificates</d> fname =
+  <k>let</k> input = open_in_bin <a href="#L118">fname</a> <k>in</k>
+  <k>let</k> certificates = (Marshal.from_channel <a href="#L119">input</a> : lp_certificate list) <k>in</k>
+  <k>let</k> _ = close_in <a href="#L119">input</a> <k>in</k>
+    <a href="#L120">certificates</a>;;
+
+<k>let</k> <d s=16>read_compressed_lp_certificates</d> fname =
+  <k>let</k> base_dir = Filename.dirname <a href="#L124">fname</a> <k>in</k>
+  <k>let</k> tmp_dir = <a s=13>create_tmp_dir</a> <a href="#L125">base_dir</a> <k>in</k>
+  <k>let</k> cmd = Format.sprintf <g>"tar -xvzf \"%s\""</g> <a href="#L124">fname</a> <k>in</k>
+  <k>let</k> _ = <a s=12>run_command</a> <a href="#L126">tmp_dir</a> <a href="#L127">cmd</a> <k>in</k>
+  <k>let</k> files = Sys.readdir <a href="#L126">tmp_dir</a> <k>in</k>
+  <k>let</k> certs =
+    Array.fold_left 
+      (<k>fun</k> all file -&gt;
+	 <k>let</k> fname = Filename.concat <a href="#L126">tmp_dir</a> <a href="#L132">file</a> <k>in</k>
+	 <k>let</k> cs = <a s=15>read_raw_lp_certificates</a> <a href="#L133">fname</a> <k>in</k>
+	   <a href="#L134">cs</a> @ <a href="#L132">all</a>) [] <a href="#L129">files</a> <k>in</k>
+  <k>let</k> _ = <a s=12>run_command</a> <a href="#L125">base_dir</a> (Format.sprintf <g>"rm -rf \"%s\""</g> <a href="#L126">tmp_dir</a>) <k>in</k>
+    <a href="#L130">certs</a>;;
+
+<k>let</k> <d s=17>read_lp_certificates</d> fname =
+  <k>if</k> Filename.check_suffix <a href="#L139">fname</a> <g>".gz"</g> <k>then</k>
+    <a s=16>read_compressed_lp_certificates</a> <a href="#L139">fname</a>
+  <k>else</k>
+    <a s=15>read_raw_lp_certificates</a> <a href="#L139">fname</a>;;
+
+	
+<c>(******************)</c>
+<c>(* Test functions *)</c>
+<c>(******************)</c>
+
+<k>type</k> test_split = Dummy | Info <k>of</k> string * int list * (test_split list);;
+
+<k>let</k> <k>rec</k> <d s=18>build_test_split</d> case =
+  <k>match</k> <a href="#L152">case</a> <k>with</k>
+    | Lp_terminal _ -&gt; Dummy
+    | Lp_split (info, cs) -&gt;
+	  Info (info.split_type, info.split_face, <a s=9>map</a> <a s=18>build_test_split</a> <a href="#L155">cs</a>);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[39,""],[42,"test_hard.hl.html"],[493,"../../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[1,467,58],[1,468,59],[1,462,54],[1,463,55],[1,464,56],[0,15,1],[0,45,2],[2,118,23],[2,48,12],[0,51,3],[0,86,4],[0,88,5],[0,95,6],[0,112,7],[0,118,8],[0,124,9],[0,139,10],[0,152,11]];window.HOLDOC_SETS=[];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

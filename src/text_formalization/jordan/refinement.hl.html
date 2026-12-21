@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/refinement.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/refinement.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/refinement.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L12" title="Refinement">Refinement</a></li>
+<li class="k-value"><a href="#L23" title="Refinement.LABEL_ALL_TAC">LABEL_ALL_TAC</a></li>
+<li class="k-value"><a href="#L45" title="Refinement.enhance">enhance</a></li>
+<li class="k-value"><a href="#L49" title="Refinement.e_enhance">e_enhance</a></li>
+<li class="k-value"><a href="#L58" title="Refinement.has_stv">has_stv</a></li>
+<li class="k-value"><a href="#L62" title="Refinement.enhanced_prove_by_refinement">enhanced_prove_by_refinement</a></li>
+<li class="k-value"><a href="#L78" title="Refinement.prove_by_refinement">prove_by_refinement</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../leg/collect_geom2.hl.html">text_formalization/leg/collect_geom2.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="lib_ext.hl.html">text_formalization/jordan/lib_ext.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../packing/UPFZBZM_support_lemmas.hl.html">text_formalization/packing/UPFZBZM_support_lemmas.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="80"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+
+<k>module</k> <d s=0>Refinement</d> = <k>struct</k>
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* This bundles an interactive session into a proof. *)</c>
+<c>(* Later split off into general/prove_by_refinement *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+<c>(*
+let labels_flag = ref false;; (* if true add labels to assumptions *)
+*)</c>
+
+<k>let</k> <d s=1>LABEL_ALL_TAC</d>:tactic = 
+ <k>let</k> mk_label avoid =
+  <k>let</k> <k>rec</k> mk_one_label i avoid  = 
+    <k>let</k> label = <g>"Z-"</g>^(string_of_int <a href="#L25">i</a>) <k>in</k>
+      <k>if</k> not(<a s=2>mem</a> <a href="#L26">label</a> <a href="#L25">avoid</a>) <k>then</k> <a href="#L26">label</a> <k>else</k> <a href="#L25">mk_one_label</a> (<a href="#L25">i</a>+1) <a href="#L25">avoid</a> <k>in</k>
+    <a href="#L25">mk_one_label</a> 0 <a href="#L24">avoid</a> <k>in</k>
+ <k>let</k> update_label i asl = 
+  <k>let</k> <k>rec</k> f_at_i f j =
+    <k>function</k> [] -&gt; []
+      | a::b -&gt; <k>if</k> (<a href="#L30">j</a>=0) <k>then</k> (<a href="#L30">f</a> <a href="#L32">a</a>)::<a href="#L32">b</a> <k>else</k> <a href="#L32">a</a>::(<a href="#L30">f_at_i</a> <a href="#L30">f</a> (<a href="#L30">j</a>-1) <a href="#L32">b</a>) <k>in</k>
+  <k>let</k> avoid = <a s=3>map</a> fst <a href="#L29">asl</a> <k>in</k>
+  <k>let</k> current = <a s=4>el</a> <a href="#L29">i</a> <a href="#L33">avoid</a> <k>in</k>
+  <k>let</k> new_label = <a href="#L24">mk_label</a> <a href="#L33">avoid</a> <k>in</k>
+  <k>if</k> (String.length <a href="#L34">current</a> &gt; 0) <k>then</k> <a href="#L29">asl</a> <k>else</k> 
+    <a href="#L30">f_at_i</a> (<k>fun</k> (_,y) -&gt; (<a href="#L35">new_label</a>,<a href="#L37">y</a>) ) <a href="#L29">i</a> <a href="#L29">asl</a> <k>in</k>
+  <k>fun</k> gl  -&gt;  
+    <k>let</k> (asl,w) = <a s=5>dest_goal</a> <a href="#L38">gl</a> <k>in</k>
+    <k>let</k> aslp = ref <a href="#L39">asl</a> <k>in</k>
+    (<k>for</k> i=0 <k>to</k> ((<a s=6>length</a> <a href="#L39">asl</a>)-1) <k>do</k> (<a href="#L40">aslp</a> := <a href="#L29">update_label</a> <a href="#L41">i</a> !<a href="#L40">aslp</a>) <k>done</k>;
+    (<a s=7>ALL_TAC</a> (<a s=8>mk_goal</a>(!<a href="#L40">aslp</a>,<a href="#L39">w</a>))));;
+
+<c>(* global_var *)</c>
+<k>let</k> <d s=9>enhance</d> flag every tac =
+  <k>if</k> <a href="#L45">flag</a> <k>then</k> (<a href="#L45">tac</a> <a s=10>THEN</a> <a href="#L45">every</a>) <a s=10>THEN</a> <a s=1>LABEL_ALL_TAC</a>
+   <k>else</k> <a href="#L45">tac</a>;;
+
+<k>let</k> (<d s=11>e_enhance</d> :bool -&gt;tactic-&gt;tactic -&gt;goalstack) =  
+   <k>fun</k> flag every tac -&gt; <a s=12>refine</a>(<a s=13>by</a>(<a s=14>VALID</a> (<a s=9>enhance</a> <a href="#L50">flag</a> <a href="#L50">every</a> <a href="#L50">tac</a>)));;
+
+<c>(*
+let e_bak = e;;
+let every = ALL_TAC;;
+let e = e_enhance true every;;
+*)</c>
+
+<k>let</k> <d s=15>has_stv</d> t = 
+  <k>let</k> typ = (<a s=16>type_vars_in_term</a> <a href="#L58">t</a>) <k>in</k>
+  <a s=17>can</a> (<a s=18>find</a> (<k>fun</k> ty -&gt; (<a s=19>is_vartype</a> <a href="#L60">ty</a>) &amp;&amp; ((<a s=20>dest_vartype</a> <a href="#L60">ty</a>).[0] = '?'))) <a href="#L59">typ</a>;;
+
+<k>let</k> <d s=21>enhanced_prove_by_refinement</d> flag every (t,(tacl:tactic list)) = 
+  <k>if</k> (<a s=6>length</a> (<a s=22>frees</a> <a href="#L62">t</a>) &gt; 0) 
+    <k>then</k> failwith <g>"prove_by_refinement: free vars"</g> <k>else</k>
+  <k>if</k> (<a s=15>has_stv</a> <a href="#L62">t</a>) 
+    <k>then</k> failwith <g>"prove_by_refinement: has stv"</g> <k>else</k>
+  <k>let</k> gstate = <a s=23>mk_goalstate</a> ([],<a href="#L62">t</a>) <k>in</k>
+  <k>let</k> _,sgs,just = <a s=24>rev_itlist</a> 
+    (<k>fun</k> tac gs -&gt; <a s=13>by</a>  (<a s=9>enhance</a> <a href="#L62">flag</a> <a href="#L62">every</a> <a href="#L69">tac</a>) <a href="#L69">gs</a>)
+     <a href="#L62">tacl</a> <a href="#L67">gstate</a> <k>in</k>
+  <k>let</k> th = <k>if</k> sgs = [] <k>then</k> just <a s=25>null_inst</a> []
+  <k>else</k> failwith <g>"BY_REFINEMENT_PROOF: Unsolved goals"</g> <k>in</k>
+  <k>let</k> t' = <a s=26>concl</a> <a href="#L71">th</a> <k>in</k>
+  <k>if</k> <a href="#L73">t'</a> = <a href="#L62">t</a> <k>then</k> <a href="#L71">th</a> <k>else</k>
+  <k>try</k> <a s=27>EQ_MP</a> (<a s=28>ALPHA</a> <a href="#L73">t'</a> <a href="#L62">t</a>) <a href="#L71">th</a>
+  <k>with</k> Failure _ -&gt; failwith <g>"prove_by_refinement: generated wrong theorem"</g>;;
+
+<k>let</k> <d s=29>prove_by_refinement</d> = <a s=21>enhanced_prove_by_refinement</a> <k>false</k> <a s=7>ALL_TAC</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[144,""],[493,"../../../hol-light/lib.ml.html"],[91,"../build/strictbuild.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[475,"../../../hol-light/equal.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[0,23,1],[1,274,48],[1,48,12],[1,67,15],[2,243,38],[1,210,37],[3,177,14],[2,246,41],[0,45,2],[3,134,8],[0,49,3],[3,921,117],[3,852,111],[3,114,7],[0,58,4],[4,329,36],[1,93,19],[1,235,41],[4,170,10],[4,159,8],[0,62,5],[4,295,32],[3,893,113],[1,123,24],[3,17,0],[4,492,52],[4,545,58],[5,72,8],[0,78,6]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

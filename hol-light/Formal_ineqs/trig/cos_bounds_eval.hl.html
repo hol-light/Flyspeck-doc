@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/trig/cos_bounds_eval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/trig/cos_bounds_eval.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/trig/cos_bounds_eval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (14)</summary><ul class="outline"><li class="k-module"><a href="#L22" title="Cos_bounds_eval">Cos_bounds_eval</a></li>
+<li class="k-value"><a href="#L37" title="Cos_bounds_eval.th_rule">th_rule</a></li>
+<li class="k-value"><a href="#L38" title="Cos_bounds_eval.case_rule">case_rule</a></li>
+<li class="k-value"><a href="#L40" title="Cos_bounds_eval.cos_high_trivial">cos_high_trivial</a></li>
+<li class="k-value"><a href="#L44" title="Cos_bounds_eval.cos_low_trivial">cos_low_trivial</a></li>
+<li class="k-theorem"><a href="#L48" title="Cos_bounds_eval.bound_high_transformation">bound_high_transformation</a></li>
+<li class="k-theorem"><a href="#L62" title="Cos_bounds_eval.bound_low_transformation">bound_low_transformation</a></li>
+<li class="k-value"><a href="#L77" title="Cos_bounds_eval.mk_cos_bound_tables">mk_cos_bound_tables</a></li>
+<li class="k-value"><a href="#L100" title="Cos_bounds_eval.x_pow_over_fact">x_pow_over_fact</a></li>
+<li class="k-value"><a href="#L106" title="Cos_bounds_eval.n_of_p_cos">n_of_p_cos</a></li>
+<li class="k-value"><a href="#L120" title="Cos_bounds_eval.mk_cos_upper">mk_cos_upper</a></li>
+<li class="k-value"><a href="#L130" title="Cos_bounds_eval.mk_cos_lower">mk_cos_lower</a></li>
+<li class="k-value"><a href="#L140" title="Cos_bounds_eval.float_cos_high_raw">float_cos_high_raw</a></li>
+<li class="k-value"><a href="#L166" title="Cos_bounds_eval.float_cos_low_raw">float_cos_low_raw</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="sin_cos.hl.html">Formal_ineqs/trig/sin_cos.hl</a></li><li><a href="poly_eval.hl.html">Formal_ineqs/trig/poly_eval.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="cos_eval.hl.html">HOL Light: Formal_ineqs/trig/cos_eval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="208"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Formal interval evaluation of functions: cos                               *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="sin_cos.hl.html"><g>"Formal_ineqs/trig/sin_cos.hl"</g></a>;;
+<a s=0>needs</a> <a href="poly_eval.hl.html"><g>"Formal_ineqs/trig/poly_eval.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Cos_bounds_eval_sig =
+  <k>sig</k>
+    <k>val</k> float_cos_high_raw : int -&gt; term -&gt; thm
+    <k>val</k> float_cos_low_raw : int -&gt; term -&gt; thm
+  <k>end</k>;;
+
+<k>module</k> <d s=1>Cos_bounds_eval</d> : Cos_bounds_eval_sig = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Sin_cos</a>;;
+<k>open</k> <a s=4>More_list</a>;;
+<k>open</k> <a s=5>Poly</a>;;
+<k>open</k> <a s=6>Poly_eval</a>;;
+<k>open</k> <a s=7>Interval_arith</a>;;
+<k>open</k> <a s=8>Float_theory</a>;;
+<k>open</k> <a s=9>Arith_float</a>;;
+<k>open</k> <a s=10>More_float</a>;;
+<k>open</k> <a s=11>Misc_vars</a>;;
+
+<a s=12>prioritize_real</a>();;
+
+<k>let</k> <d s=13>th_rule</d> = <a s=14>UNDISCH_ALL</a> <a s=15>o</a> <a s=16>PURE_REWRITE_RULE</a>[<a s=17>GSYM</a> <a s=18>IMP_IMP</a>] <a s=15>o</a> <a s=19>SPEC_ALL</a>;;
+<k>let</k> <d s=20>case_rule</d> = <a s=16>PURE_REWRITE_RULE</a>[<a s=21>NOT_CLAUSES</a>; <a s=17>GSYM</a> <a s=22>float1_eq</a>; <a s=23>FLOAT_NEG</a>] <a s=15>o</a> <a s=13>th_rule</a>;;
+
+<k>let</k> <d s=24>cos_high_trivial</d> = (<a s=20>case_rule</a> <a s=15>o</a> <a s=25>prove</a>)
+  (<t>`<a s=26>cos</a> x <m c=0>&lt;=</m> <m c=1>&amp;</m>1`</t>,
+   <a s=32>REWRITE_TAC</a>[<a s=33>COS_BOUNDS</a>]);;
+
+<k>let</k> <d s=34>cos_low_trivial</d> = (<a s=20>case_rule</a> <a s=15>o</a> <a s=25>prove</a>)
+  (<t>`<m c=2>--</m> <m c=1>&amp;</m>1 <m c=0>&lt;=</m> <a s=26>cos</a> x`</t>,
+   <a s=32>REWRITE_TAC</a>[<a s=33>COS_BOUNDS</a>]);;
+
+<k>let</k> <d s=37>bound_high_transformation</d> = <a s=25>prove</a>(<t>`<a s=38>!</a><v>c</v> <v>x</v> <v>p1</v> <v>p2</v> <v>a</v> <v>b</v> <v>m</v> <v>n</v> <v>r</v>. <v>c</v> <m c=0>&lt;=</m> <v>p1</v> <m c=3>-</m> <v>x</v> <m c=4>*</m> <v>p2</v> <a s=46>==&gt;</a>
+					<a s=47>interval_arith</a> <v>p1</v> (<m c=1>&amp;</m>0, <v>a</v>) <a s=48>/\</a>
+					<a s=47>interval_arith</a> <v>b</v> (<m c=1>&amp;</m>0, <v>p2</v>) <a s=48>/\</a>
+					<a s=47>interval_arith</a> <v>m</v> (<m c=1>&amp;</m>0, <v>x</v>) <a s=48>/\</a>
+					<v>n</v> <m c=0>&lt;=</m> <v>m</v> <m c=4>*</m> <v>b</v> <a s=48>/\</a>
+					<v>a</v> <m c=3>-</m> <v>n</v> <m c=0>&lt;=</m> <v>r</v>
+					<a s=46>==&gt;</a> <v>c</v> <m c=0>&lt;=</m> <v>r</v>`</t>, 
+   <a s=32>REWRITE_TAC</a>[<a s=49>interval_arith</a>] <a s=50>THEN</a> <a s=51>REPEAT</a> <a s=52>STRIP_TAC</a> <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`a <m c=3>-</m> n:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`p1 <m c=3>-</m> x <m c=4>*</m> p2:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=32>REWRITE_TAC</a>[<a s=58>real_sub</a>] <a s=50>THEN</a> <a s=53>MATCH_MP_TAC</a> <a s=59>REAL_LE_ADD2</a> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[<a s=60>REAL_LE_NEG2</a>] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`m <m c=4>*</m> b:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=61>REAL_LE_MUL2</a> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=62>bound_low_transformation</d> = <a s=25>prove</a>(<t>`<a s=38>!</a><v>c</v> <v>x</v> <v>p1</v> <v>p2</v> <v>a</v> <v>b</v> <v>m</v> <v>n</v> <v>r</v>. <v>p1</v> <m c=3>-</m> <v>x</v> <m c=4>*</m> <v>p2</v> <m c=0>&lt;=</m> <v>c</v> <a s=46>==&gt;</a>
+				       <a s=47>interval_arith</a> <v>a</v> (<m c=1>&amp;</m>0, <v>p1</v>) <a s=48>/\</a>
+				       <a s=47>interval_arith</a> <v>p2</v> (<m c=1>&amp;</m>0, <v>b</v>) <a s=48>/\</a>
+				       <a s=47>interval_arith</a> <v>x</v> (<m c=1>&amp;</m>0, <v>m</v>) <a s=48>/\</a>
+				       <v>m</v> <m c=4>*</m> <v>b</v> <m c=0>&lt;=</m> <v>n</v> <a s=48>/\</a>
+				       <v>r</v> <m c=0>&lt;=</m> <v>a</v> <m c=3>-</m> <v>n</v>
+				       <a s=46>==&gt;</a> <v>r</v> <m c=0>&lt;=</m> <v>c</v>`</t>, 
+   <a s=32>REWRITE_TAC</a>[<a s=49>interval_arith</a>] <a s=50>THEN</a> <a s=51>REPEAT</a> <a s=52>STRIP_TAC</a> <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`a <m c=3>-</m> n:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`p1 <m c=3>-</m> x <m c=4>*</m> p2:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=32>REWRITE_TAC</a>[<a s=58>real_sub</a>] <a s=50>THEN</a> <a s=53>MATCH_MP_TAC</a> <a s=59>REAL_LE_ADD2</a> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[<a s=60>REAL_LE_NEG2</a>] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=54>REAL_LE_TRANS</a> <a s=50>THEN</a> <a s=55>EXISTS_TAC</a> <t>`m <m c=4>*</m> b:<a s=56>real</a>`</t> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[] <a s=50>THEN</a>
+     <a s=53>MATCH_MP_TAC</a> <a s=61>REAL_LE_MUL2</a> <a s=50>THEN</a> <a s=57>ASM_REWRITE_TAC</a>[]);;
+
+
+<k>let</k> <d s=63>mk_cos_bound_tables</d> cos_bound_th =
+  <k>let</k> cos_bound = (<a s=19>SPEC_ALL</a> <a s=15>o</a> 
+		     <a s=64>REWRITE_RULE</a>[<a s=65>poly_f_even</a>; <a s=66>poly_f_odd</a>; <a s=17>GSYM</a> <a s=67>REAL_POW_2</a>; <a s=68>REAL_POW_POW</a>] <a s=15>o</a>
+		     <a s=64>REWRITE_RULE</a>[<a s=69>alt_sum_eq_poly_f_even</a>; <a s=70>real_div</a>]) <a href="#L77">cos_bound_th</a> <k>in</k>
+    <c>(* This rule does not simplify factorials *)</c>
+  <k>let</k> reduce_rule = <a s=71>CONV_RULE</a> (<a s=72>DEPTH_CONV</a> (<a s=73>FIRST_CONV</a> [<a s=74>NUM_SUC_CONV</a>; <a s=75>NUM_ADD_CONV</a>; <a s=76>NUM_MULT_CONV</a>])) <k>in</k>
+  <k>let</k> find_poly_f = <a s=77>rev</a> <a s=15>o</a> <a s=78>find_terms</a> (<k>fun</k> tm -&gt; 
+				   <k>try</k> (<a s=79>rator</a> <a s=15>o</a> <a s=79>rator</a>) <a href="#L83">tm</a> = <t>`<a s=80>poly_f</a>`</t> <k>with</k> Failure _ -&gt; <k>false</k>) <k>in</k>
+    <k>fun</k> pp n -&gt;
+      <k>let</k> n_tm = <a s=81>mk_small_numeral</a> <a href="#L85">n</a> <k>in</k>
+      <k>let</k> th0 = <a s=82>INST</a>[<a href="#L86">n_tm</a>, <a s=83>n_var_num</a>] <a href="#L78">cos_bound</a> <k>in</k>
+      <k>let</k> th1 = <a s=71>CONV_RULE</a> <a s=84>NUM_REDUCE_CONV</a> <a href="#L87">th0</a> <k>in</k>
+      <k>let</k> poly_tms0 = <a href="#L83">find_poly_f</a> (<a s=85>concl</a> <a href="#L88">th1</a>) <k>in</k>
+      <k>let</k> ns_th = <a s=86>map</a> (<a s=87>REDEPTH_CONV</a> <a s=88>num_CONV</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a>) <a href="#L89">poly_tms0</a> <k>in</k>
+      <k>let</k> th2 = <a s=64>REWRITE_RULE</a>(<a href="#L90">ns_th</a> @ [<a s=90>TABLE_SUC</a>; <a s=91>TABLE_0</a>; <a s=92>APPEND</a>]) <a href="#L88">th1</a> <k>in</k>
+      <k>let</k> bound_th = <a href="#L82">reduce_rule</a> <a href="#L91">th2</a> <k>in</k>
+      <k>let</k> poly_tms = <a href="#L83">find_poly_f</a> (<a s=85>concl</a> <a href="#L92">bound_th</a>) <k>in</k>
+      <k>let</k> cs_tms = <a s=86>map</a> (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a>) <a href="#L93">poly_tms</a> <k>in</k>
+      <k>let</k> cs_lists = <a s=86>map</a> (<a s=93>mk_poly_coeffs</a> <a href="#L85">pp</a>) <a href="#L94">cs_tms</a> <k>in</k>
+	<a href="#L92">bound_th</a>, <a s=94>zip</a> <a href="#L94">cs_tms</a> <a href="#L95">cs_lists</a>;;
+
+
+<c>(* Computes x^k / k! *)</c>
+<k>let</k> <k>rec</k> <d s=95>x_pow_over_fact</d> x k =
+  <k>if</k> <a href="#L100">k</a> &lt;= 0 <k>then</k> 1. <k>else</k>
+    <a href="#L100">x</a> /. (float_of_int <a href="#L100">k</a>) *. <a s=95>x_pow_over_fact</a> <a href="#L100">x</a> (<a href="#L100">k</a> - 1);;
+
+
+<c>(* Computes i such that x^(2(i + 1))/(2(i + 1))! &lt;= base^(-(p + 1)) and cond(i) *)</c>
+<k>let</k> <d s=96>n_of_p_cos</d> x pp cond = 
+  <k>let</k> t = (float_of_int <a s=97>Arith_num</a>.<a s=98>arith_base</a>) ** (float_of_int (-<a href="#L106">pp</a> - 1)) <k>in</k>
+  <k>let</k> <k>rec</k> try_i i =
+    <k>let</k> _ = <k>if</k> <a href="#L108">i</a> &gt; 50 <k>then</k> failwith <g>"n_of_p_cos: cannot find i"</g> <k>else</k> () <k>in</k>
+      <k>if</k> <a href="#L106">cond</a> <a href="#L108">i</a> <k>then</k>
+	<k>let</k> r = <a s=95>x_pow_over_fact</a> <a href="#L106">x</a> (2 * (<a href="#L108">i</a> + 1)) <k>in</k>
+	  <k>if</k> <a href="#L111">r</a> &lt;= <a href="#L107">t</a> <k>then</k> <a href="#L108">i</a> <k>else</k> <a href="#L108">try_i</a> (<a href="#L108">i</a> + 1) 
+      <k>else</k>
+	<a href="#L108">try_i</a> (<a href="#L108">i</a> + 1)
+  <k>in</k>
+    <a href="#L108">try_i</a> 0;;
+
+<c>(* Makes the table of cosine coefficients assuming the interval [-pi/2, pi/2] *)</c>
+<c>(* TODO: restrict cos to [-pi/4, pi/4] *)</c>
+<k>let</k> <d s=99>mk_cos_upper</d> pp =
+  <k>let</k> n = <a s=96>n_of_p_cos</a> (2.0 *. atan 1.0) <a href="#L120">pp</a> (<k>fun</k> i -&gt; <a href="#L121">i</a> <k>land</k> 1 = 0) <k>in</k>
+  <k>let</k> bound_th0, css = <a s=63>mk_cos_bound_tables</a> <a s=100>cos_poly_upper_bound</a> (<a href="#L120">pp</a> + 1) <a href="#L121">n</a> <k>in</k>
+  <k>let</k> cs1, cs2 = <a s=101>pair_of_list</a> css <k>in</k>
+  <k>let</k> RULE2 = <a s=14>UNDISCH_ALL</a> <a s=15>o</a> <a s=64>REWRITE_RULE</a>[<a s=17>GSYM</a> <a s=18>IMP_IMP</a>] <a s=15>o</a> <a s=19>SPEC_ALL</a> <k>in</k>
+  <k>let</k> bound_th = (<a href="#L124">RULE2</a> <a s=15>o</a> <a s=102>MATCH_MP</a> <a s=37>bound_high_transformation</a>) <a href="#L122">bound_th0</a> <k>in</k>
+    <a href="#L125">bound_th</a>, <a href="#L123">cs1</a>, cs2;;
+
+<c>(* Makes the table of cosine coefficients assuming the interval [-pi/2, pi/2] *)</c>
+<c>(* TODO: restrict cos to [-pi/4, pi/4] *)</c>
+<k>let</k> <d s=103>mk_cos_lower</d> pp =
+  <k>let</k> n = <a s=96>n_of_p_cos</a> (2.0 *. atan 1.0) <a href="#L130">pp</a> (<k>fun</k> i -&gt; <a href="#L131">i</a> <k>land</k> 1 = 1) <k>in</k>
+  <k>let</k> bound_th0, css = <a s=63>mk_cos_bound_tables</a> <a s=104>cos_poly_lower_bound</a> (<a href="#L130">pp</a> + 1) <a href="#L131">n</a> <k>in</k>
+  <k>let</k> cs1, cs2 = <a s=101>pair_of_list</a> css <k>in</k>
+  <k>let</k> RULE2 = <a s=14>UNDISCH_ALL</a> <a s=15>o</a> <a s=64>REWRITE_RULE</a>[<a s=17>GSYM</a> <a s=18>IMP_IMP</a>] <a s=15>o</a> <a s=19>SPEC_ALL</a> <k>in</k>
+  <k>let</k> bound_th = (<a href="#L134">RULE2</a> <a s=15>o</a> <a s=102>MATCH_MP</a> <a s=62>bound_low_transformation</a>) <a href="#L132">bound_th0</a> <k>in</k>
+    <a href="#L135">bound_th</a>, <a href="#L133">cs1</a>, cs2;;
+
+<c>(* Computes an upper bound of cosine at the given floating-point number.            *)</c>
+<c>(* The given number should be relatively small (|x| &lt;= pi/2) to get a good results. *)</c>
+<k>let</k> <d s=105>float_cos_high_raw</d> =
+  <k>let</k> cos_upper_table = Array.init 21 <a s=99>mk_cos_upper</a> <k>in</k>
+    <k>fun</k> pp x_tm -&gt;
+      <k>let</k> bound_th, cs1, cs2 = cos_upper_table.(<a href="#L142">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L142">pp</a> + 1 <k>in</k>
+      <k>let</k> x_pow4_high = <a s=106>eval_pow4_high</a> <a href="#L144">pp</a> <a href="#L142">x_tm</a> <k>in</k>
+      <k>let</k> x_pow2_low, x_pow4_low = <a s=107>eval_pow2_pow4_low</a> <a href="#L144">pp</a> <a href="#L142">x_tm</a> <k>in</k>
+      <k>let</k> p1_high_th = <a s=108>eval_high_poly_f_pos_pos</a> <a href="#L144">pp</a> cs1 <a href="#L145">x_pow4_high</a> <k>in</k>
+      <k>let</k> p2_low_th = <a s=109>eval_low_poly_f_pos_pos</a> <a href="#L144">pp</a> cs2 x_pow4_low <k>in</k>
+      <k>let</k> a_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L147">p1_high_th</a> <k>in</k>
+      <k>let</k> b_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L148">p2_low_th</a> <k>in</k>
+      <k>let</k> m_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L146">x_pow2_low</a> <k>in</k>
+      <k>let</k> n_le_mb_th = <a s=110>float_mul_lo</a> <a href="#L144">pp</a> <a href="#L151">m_tm</a> <a href="#L150">b_tm</a> <k>in</k>
+      <k>let</k> n_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L152">n_le_mb_th</a> <k>in</k>
+      <k>let</k> an_le_r_th = <a s=111>float_sub_hi</a> <a href="#L144">pp</a> <a href="#L149">a_tm</a> <a href="#L153">n_tm</a> <k>in</k>
+      <k>let</k> r_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L154">an_le_r_th</a> <k>in</k>
+      <k>let</k> cmp_1 = <a s=112>float_le</a> <a href="#L155">r_tm</a> <a s=113>one_float</a> <k>in</k>
+	<k>if</k> (fst <a s=15>o</a> <a s=114>dest_const</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L156">cmp_1</a> = <g>"F"</g> <k>then</k> 
+	  <a s=82>INST</a>[<a href="#L142">x_tm</a>, <a s=115>x_var_real</a>] <a s=24>cos_high_trivial</a>
+	<k>else</k> 
+	  <k>let</k> th0 = <a s=82>INST</a>[<a href="#L149">a_tm</a>, <a s=116>a_var_real</a>; <a href="#L150">b_tm</a>, <a s=117>b_var_real</a>; <a href="#L151">m_tm</a>, <m c=5>m_var_real</m>; 
+			 <a href="#L153">n_tm</a>, <m c=6>n_var_real</m>; <a href="#L155">r_tm</a>, <a s=122>r_var_real</a>; <a href="#L142">x_tm</a>, <a s=115>x_var_real</a>] <a href="#L143">bound_th</a> <k>in</k>
+	    <a s=123>itlist</a> <a s=124>MY_PROVE_HYP</a> [<a href="#L147">p1_high_th</a>; <a href="#L148">p2_low_th</a>; <a href="#L146">x_pow2_low</a>; <a href="#L152">n_le_mb_th</a>; <a href="#L154">an_le_r_th</a>] <a href="#L160">th0</a>;;
+
+<c>(* Computes a lower bound of cosine at the given floating-point number.            *)</c>
+<c>(* The given number should be relatively small (|x| &lt;= pi/2) to get a good results. *)</c>
+<k>let</k> <d s=125>float_cos_low_raw</d> =
+  <k>let</k> cos_lower_table = Array.init 21 <a s=103>mk_cos_lower</a> <k>in</k>
+  <k>let</k> neg_one_tm = <a s=126>mk_float</a> (-1) 0 <k>in</k>
+    <k>fun</k> pp x_tm -&gt;
+      <k>let</k> bound_th, cs1, cs2 = cos_lower_table.(<a href="#L169">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L169">pp</a> + 1 <k>in</k>
+      <k>let</k> x_pow2_high, x_pow4_high = <a s=127>eval_pow2_pow4_high</a> <a href="#L171">pp</a> <a href="#L169">x_tm</a> <k>and</k>
+	  x_pow4_low = <a s=128>eval_pow4_low</a> <a href="#L171">pp</a> <a href="#L169">x_tm</a> <k>in</k>
+      <k>let</k> p1_low_th = <a s=109>eval_low_poly_f_pos_pos</a> <a href="#L171">pp</a> cs1 <a href="#L173">x_pow4_low</a> <k>and</k>
+	  p2_high_th = <a s=108>eval_high_poly_f_pos_pos</a> <a href="#L171">pp</a> cs2 x_pow4_high <k>in</k>
+      <k>let</k> a_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L174">p1_low_th</a> <k>in</k>
+      <k>let</k> b_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L175">p2_high_th</a> <k>in</k>
+      <k>let</k> m_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L172">x_pow2_high</a> <k>in</k>
+      <k>let</k> mb_le_n = <a s=129>float_mul_hi</a> <a href="#L171">pp</a> <a href="#L178">m_tm</a> <a href="#L177">b_tm</a> <k>in</k>
+      <k>let</k> n_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L179">mb_le_n</a> <k>in</k>
+      <k>let</k> r_le_an = <a s=130>float_sub_lo</a> <a href="#L171">pp</a> <a href="#L176">a_tm</a> <a href="#L180">n_tm</a> <k>in</k>
+      <k>let</k> r_tm = (<a s=89>rand</a> <a s=15>o</a> <a s=79>rator</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L181">r_le_an</a> <k>in</k>
+      <k>let</k> cmp_1 = <a s=112>float_le</a> <a href="#L168">neg_one_tm</a> <a href="#L182">r_tm</a> <k>in</k>
+	<k>if</k> (fst <a s=15>o</a> <a s=114>dest_const</a> <a s=15>o</a> <a s=89>rand</a> <a s=15>o</a> <a s=85>concl</a>) <a href="#L183">cmp_1</a> = <g>"F"</g> <k>then</k> 
+	  <a s=82>INST</a>[<a href="#L169">x_tm</a>, <a s=115>x_var_real</a>] <a s=34>cos_low_trivial</a>
+	<k>else</k> 
+	  <k>let</k> th0 = <a s=82>INST</a>[<a href="#L176">a_tm</a>, <a s=116>a_var_real</a>; <a href="#L177">b_tm</a>, <a s=117>b_var_real</a>; <a href="#L178">m_tm</a>, <m c=5>m_var_real</m>; 
+			 <a href="#L180">n_tm</a>, <m c=6>n_var_real</m>; <a href="#L182">r_tm</a>, <a s=122>r_var_real</a>; <a href="#L169">x_tm</a>, <a s=115>x_var_real</a>] <a href="#L170">bound_th</a> <k>in</k>
+	    <a s=123>itlist</a> <a s=124>MY_PROVE_HYP</a> [<a href="#L174">p1_low_th</a>; <a href="#L175">p2_high_th</a>; <a href="#L172">x_pow2_high</a>; <a href="#L179">mb_le_n</a>; <a href="#L181">r_le_an</a>] <a href="#L187">th0</a>;;
+
+
+<k>end</k>;;
+
+<c>(*
+let pp = 10;;
+let x_tm = (rand o rand o concl o float_interval_const pp) `#3.1415926 / &amp;2`;;
+let x_tm = (rand o rand o concl o float_interval_const pp) `&amp;1`;;
+
+float_cos_high_raw 10 x_tm;;
+float_cos_low_raw 10 x_tm;;
+(* 0.492, 54030230603, real = 0.54030230586 *)
+test 100 (float_cos_high_raw 10) x_tm;;
+
+let x_th = Float_atn.pi_approx_array.(10);;
+Float_atn.float_interval_atn 10 x_th;;
+
+test 100 (Float_atn.float_interval_atn 10) x_th;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[411,""],[399,"../misc/misc_functions.hl.html"],[421,"sin_cos.hl.html"],[398,"../list/more_list.hl.html"],[418,"poly.hl.html"],[419,"poly_eval.hl.html"],[373,"../arith/interval_arith.hl.html"],[372,"../arith/float_theory.hl.html"],[367,"../arith/arith_float.hl.html"],[374,"../arith/more_float.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[471,"../../class.ml.html"],[517,"../../tactics.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[490,"../../int.ml.html"],[462,"../../arith.ml.html"],[453,"../../Multivariate/metric.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[508,"../../real.ml.html"],[466,"../../calc_int.ml.html"],[509,"../../realarith.ml.html"],[467,"../../calc_num.ml.html"],[463,"../../basics.ml.html"],[477,"../../fusion.ml.html"],[502,"../../nums.ml.html"],[494,"../../lists.ml.html"],[369,"../arith/arith_num.hl.html"],[474,"../../drule.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,22,0],[2,15,0],[3,13,0],[4,13,0],[5,16,0],[6,18,0],[7,15,0],[8,18,0],[9,99,0],[10,16,0],[11,13,0],[12,1757,225],[1,37,1],[13,200,23],[14,28,7],[15,642,45],[16,373,43],[17,95,15],[13,277,34],[1,38,2],[18,188,21],[10,99,7],[8,61,11],[1,40,3],[19,907,115],[20,621,779],[21,75,564],[22,274,273],[23,44795,2797],[21,87,568],[12,397,242],[15,666,55],[20,785,113],[1,44,4],[21,95,569],[24,2656,1252],[1,48,5],[13,244,70],[21,122,571],[12,1764,255],[22,842,281],[24,2662,1254],[21,130,572],[22,146,271],[25,54,373],[13,159,69],[7,22,17],[13,98,68],[7,21,1],[19,134,8],[19,183,16],[19,688,89],[19,582,73],[12,1723,215],[19,474,64],[25,1556,379],[15,675,59],[12,1763,226],[26,207,39],[27,134,19],[26,962,194],[1,62,6],[1,77,7],[15,644,46],[5,31,3],[5,34,4],[28,120,23],[26,1145,220],[5,231,28],[12,1782,232],[16,344,40],[16,215,32],[16,111,16],[29,219,21],[29,219,22],[29,219,23],[14,70,16],[30,267,28],[31,405,40],[5,28,31],[32,238,27],[31,563,61],[11,44,9],[29,1478,40],[31,492,52],[14,48,12],[16,216,33],[29,1499,44],[31,410,41],[4,57,9],[4,54,8],[33,34,3],[6,94,4],[14,312,58],[1,100,8],[1,106,9],[34,74,0],[34,79,1],[1,120,10],[3,101,6],[2,43,6],[35,501,17],[1,130,11],[3,125,7],[1,140,12],[6,278,10],[6,338,13],[6,165,6],[6,212,7],[9,2626,267],[9,2773,274],[9,2593,264],[10,120,16],[31,282,29],[11,66,29],[11,70,33],[11,71,34],[11,79,42],[9,4035,346],[11,80,43],[9,4034,345],[11,81,44],[14,118,23],[2,28,4],[1,166,13],[9,157,15],[6,319,12],[6,297,11],[9,2647,268],[9,2752,273]];window.HOLDOC_SETS=[[27,28,29],[30,31],[35,36],[39,40,41,42],[43,44,45],[118,119],[120,121]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

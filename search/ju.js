@@ -1,0 +1,1 @@
+HOLDOC.shard("ju",[["JUNG","JUNG","theorem","hol-light/Multivariate/convex.ml.html#L8593","HOL Light: Multivariate/convex.ml"],["JUTSTKG","Planarity.JUTSTKG","theorem","src/text_formalization/fan/planarity.hl.html#L13413","text_formalization/fan/planarity.hl"]]);

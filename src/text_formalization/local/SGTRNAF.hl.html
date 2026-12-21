@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/local/SGTRNAF.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/local/SGTRNAF.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/local/SGTRNAF.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Sgtrnaf">Sgtrnaf</a></li>
+<li class="k-value"><a href="#L75" title="Sgtrnaf.UXCKFPE2">UXCKFPE2</a></li>
+<li class="k-theorem"><a href="#L166" title="Sgtrnaf.SGTRNAF">SGTRNAF</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="UXCKFPE.hl.html">text_formalization/local/UXCKFPE.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="QKNVMLB.hl.html">text_formalization/local/QKNVMLB.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="191"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Local Fan                                              *)</c>
+<c>(* Author: Hoang Le Truong                                        *)</c>
+<c>(* Date: 2012-04-01                                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+
+<c>(*
+remaining conclusions from appendix to Local Fan chapter
+*)</c>
+
+
+<k>module</k> <d s=0>Sgtrnaf</d> = <k>struct</k>
+<k>open</k> <a s=1>Polyhedron</a>;;
+<k>open</k> <a s=2>Sphere</a>;;
+<k>open</k> <a s=3>Topology</a>;;		
+<k>open</k> <a s=4>Fan_misc</a>;;
+<k>open</k> <a s=5>Planarity</a>;; 
+<k>open</k> <a s=6>Conforming</a>;;
+<k>open</k> <a s=7>Hypermap</a>;;
+<k>open</k> <a s=8>Fan</a>;;
+<k>open</k> <a s=3>Topology</a>;;
+<k>open</k> <a s=9>Wrgcvdr_cizmrrh</a>;;
+<k>open</k> <a s=10>Local_lemmas</a>;;
+<k>open</k> <a s=11>Collect_geom</a>;;
+<k>open</k> <a s=12>Dih2k_hypermap</a>;;
+<k>open</k> <a s=13>Wjscpro</a>;;
+<k>open</k> <a s=14>Tecoxbm</a>;;
+<k>open</k> <a s=15>Hdplygy</a>;;
+<k>open</k> <a s=16>Nkezbfc_local</a>;;
+<k>open</k> <a s=17>Flyspeck_constants</a>;;
+<k>open</k> <a s=18>Gbycpxs</a>;;
+<k>open</k> <a s=19>Pcrttid</a>;;
+<k>open</k> <a s=20>Local_lemmas1</a>;;
+<k>open</k> <a s=21>Pack_defs</a>;;
+
+<k>open</k> <a s=22>Hales_tactic</a>;;
+
+<k>open</k> <a s=23>Appendix</a>;;
+
+
+
+
+
+<k>open</k> <a s=7>Hypermap</a>;;
+<k>open</k> <a s=8>Fan</a>;;
+<k>open</k> <a s=9>Wrgcvdr_cizmrrh</a>;;
+<k>open</k> <a s=10>Local_lemmas</a>;;
+<k>open</k> <a s=17>Flyspeck_constants</a>;;
+<k>open</k> <a s=21>Pack_defs</a>;;
+
+<k>open</k> <a s=22>Hales_tactic</a>;;
+
+<k>open</k> <a s=23>Appendix</a>;;
+
+
+<k>open</k> <a s=24>Zithlqn</a>;;
+
+
+<k>open</k> <a s=25>Xwitccn</a>;;
+
+<k>open</k> <a s=26>Ayqjtmd</a>;;
+
+<k>open</k> <a s=27>Jkqewgv</a>;;
+
+
+<k>open</k> <a s=28>Mtuwlun</a>;;
+
+<k>open</k> <a s=29>Uxckfpe</a>;;
+
+
+
+<k>let</k> <d s=30>UXCKFPE2</d>=<m c=0>prove_by_refinement</m>(
+<t>` <a s=33>!</a><v>s</v> <v>vv</v>. <a s=34>is_scs_v39</a> <v>s</v> <a s=35>/\</a> <v>vv</v> <a s=36>IN</a> <a s=37>BBs_v39</a> <v>s</v>
+<a s=35>/\</a>  <a s=38>taustar_v39</a> <v>s</v> <v>vv</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0
+ <a s=44>==&gt;</a> <a s=45>~</a>(<a s=46>BBprime2_v39</a> <v>s</v> = {})`</t>,
+  <c>(* {{{ proof *)</c>
+[
+<a s=47>REPEAT</a> <a s=48>GEN_TAC</a>
+<a s=49>THEN</a>  <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <m c=3>MRESA_TAC</m> <a s=53>UXCKFPE</a>[<t>`s:scs_v39`</t>;<t>`vv:num-&gt;<a s=54>real</a>^3`</t>]
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=57>REWRITE_TAC</a>[<m c=4>SET_RULE</m><t>`<a s=45>~</a>(A={})&lt;=&gt; <a s=64>?</a><v>vv1</v>. <v>vv1</v> <a s=36>IN</a> A`</t>;<a s=65>BBprime2_v39</a>;<a s=66>IN</a>;<a s=67>BBindex_min_v39</a>;]
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=68>SUBGOAL_THEN</a><t>`<a s=64>?</a><v>n</v>. (<a s=64>?</a><v>vv1</v>. <a s=69>BBprime_v39</a> s <v>vv1</v> <a s=35>/\</a>
+     <a s=70>BBindex_v39</a> s <v>vv1</v>=<v>n</v>)`</t> <a s=71>ASSUME_TAC</a>;
+
+<m c=5>EXISTS_TAC</m><t>`<a s=70>BBindex_v39</a> s vv1`</t>
+<a s=49>THEN</a> <m c=5>EXISTS_TAC</m><t>`vv1:num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+<a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=57>REWRITE_TAC</a>[<a s=75>MINIMAL</a>]
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <m c=5>EXISTS_TAC</m><t>`vv1':num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=74>ASM_REWRITE_TAC</a>[<a s=76>SYM</a> <a href="#L99">th</a>] <a s=49>THEN</a> <a s=71>ASSUME_TAC</a> (<a s=76>SYM</a> <a href="#L99">th</a>))
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[<a s=77>Misc_defs_and_lemmas</a>.<a s=78>min_num</a>;<m c=6>ARITH_RULE</m><t>`(A=B:num)&lt;=&gt; (B=A)`</t>]
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=82>MATCH_MP_TAC</a> <a s=83>SELECT_UNIQUE</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[<a s=84>BETA_THM</a>;<a s=85>IMAGE</a>;<a s=86>IN_ELIM_THM</a>;]
+<a s=49>THEN</a> <a s=57>REWRITE_TAC</a>[<a s=66>IN</a>]
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=87>EQ_TAC</a>;
+
+<a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[]
+<a s=49>THEN</a> <a s=68>SUBGOAL_THEN</a><t>`(<a s=64>?</a><v>x</v>. <a s=69>BBprime_v39</a> s <v>x</v> <a s=35>/\</a> <a s=70>BBindex_v39</a> s vv1' = <a s=70>BBindex_v39</a> s <v>x</v>)`</t><a s=71>ASSUME_TAC</a>;
+
+<m c=5>EXISTS_TAC</m><t>`vv1':num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+<a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=7>MRESA1_TAC</m> <a href="#L117">th</a><t>`<a s=70>BBindex_v39</a> s vv1'`</t>)
+<a s=49>THEN</a> <a s=56>MP_TAC</a>(<m c=6>ARITH_RULE</m><t>`<a s=70>BBindex_v39</a> s x <m c=8>&lt;=</m> <a s=70>BBindex_v39</a> s vv1' <a s=44>==&gt;</a>
+<a s=70>BBindex_v39</a> s x <m c=1>&lt;</m> <a s=70>BBindex_v39</a> s vv1' <a s=93>\/</a> <a s=70>BBindex_v39</a> s x = <a s=70>BBindex_v39</a> s vv1'`</t>)
+<a s=49>THEN</a> <m c=9>RESA_TAC</m>
+<a s=49>THEN</a> <a s=96>REPLICATE_TAC</a> 5 (<a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>)
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=47>REPEAT</a> <a s=50>STRIP_TAC</a> <a s=49>THEN</a> 
+<m c=7>MRESA1_TAC</m> <a href="#L122">th</a><t>` <a s=70>BBindex_v39</a> s x`</t>)
+<a s=49>THEN</a> <a s=68>SUBGOAL_THEN</a><t>`(<a s=64>?</a><v>vv1</v>. <a s=69>BBprime_v39</a> s <v>vv1</v> <a s=35>/\</a> <a s=70>BBindex_v39</a> s x = <a s=70>BBindex_v39</a> s <v>vv1</v>)`</t><a s=71>ASSUME_TAC</a>;
+
+<m c=5>EXISTS_TAC</m><t>`x:num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+<a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+<a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[]
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>;
+
+
+
+<m c=5>EXISTS_TAC</m><t>`vv1':num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+
+<a s=47>REPEAT</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[]
+<a s=49>THEN</a> <a s=56>MP_TAC</a>(<m c=6>ARITH_RULE</m><t>`<a s=70>BBindex_v39</a> s x <m c=1>&lt;</m><a s=70>BBindex_v39</a> s vv1'   <a s=93>\/</a> <a s=70>BBindex_v39</a> s vv1' <m c=8>&lt;=</m> <a s=70>BBindex_v39</a> s x`</t>)
+<a s=49>THEN</a> <m c=9>RESA_TAC</m>;
+
+
+
+<a s=96>REPLICATE_TAC</a> 4 (<a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>)
+<a s=49>THEN</a> <a s=55>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=47>REPEAT</a> <a s=50>STRIP_TAC</a> <a s=49>THEN</a> 
+<m c=7>MRESA1_TAC</m> <a href="#L150">th</a><t>` <a s=70>BBindex_v39</a> s x`</t>)
+<a s=49>THEN</a> <a s=68>SUBGOAL_THEN</a><t>`(<a s=64>?</a><v>vv1</v>. <a s=69>BBprime_v39</a> s <v>vv1</v> <a s=35>/\</a> <a s=70>BBindex_v39</a> s x = <a s=70>BBindex_v39</a> s <v>vv1</v>)`</t><a s=71>ASSUME_TAC</a>;
+
+<m c=5>EXISTS_TAC</m><t>`x:num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+
+
+<a s=55>POP_ASSUM</a> <a s=56>MP_TAC</a>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[];
+]);;
+  <c>(* }}} *)</c>
+
+
+
+
+<k>let</k> <d s=97>SGTRNAF</d> =<m c=10>prove</m>(
+<t>`<a s=33>!</a><v>s</v> <v>vv</v>. <a s=34>is_scs_v39</a> <v>s</v><a s=35>/\</a> <a s=101>unadorned_v39</a> <v>s</v> <a s=35>/\</a> <v>vv</v> <a s=36>IN</a> <a s=37>BBs_v39</a> <v>s</v> <a s=35>/\</a>
+  <a s=38>taustar_v39</a> <v>s</v> <v>vv</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0
+ <a s=44>==&gt;</a> <a s=45>~</a>(<a s=102>MMs_v39</a> <v>s</v> = {})`</t>,
+<a s=47>REPEAT</a> <a s=48>GEN_TAC</a>
+<a s=49>THEN</a> <a s=50>STRIP_TAC</a>
+<a s=49>THEN</a> <a s=56>MP_TAC</a> <a s=103>unadorned_MMs</a>
+<a s=49>THEN</a> <m c=9>RESA_TAC</m>
+<a s=49>THEN</a> <a s=82>MATCH_MP_TAC</a> <a s=30>UXCKFPE2</a>
+<a s=49>THEN</a> <m c=5>EXISTS_TAC</m><t>`vv:num-&gt;<a s=54>real</a>^3`</t>
+<a s=49>THEN</a> <a s=74>ASM_REWRITE_TAC</a>[]);;
+
+
+
+
+ <k>end</k>;;
+
+
+<c>(*
+let check_completeness_claimA_concl = 
+  Ineq.mk_tplate `\x. scs_arrow_v13 (set_of_list x) 
+*)</c>
+
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[196,""],[102,"../fan/polyhedron.hl.html"],[119,"../general/sphere.hl.html"],[103,"../fan/topology.hl.html"],[98,"../fan/fan_misc.hl.html"],[101,"../fan/planarity.hl.html"],[94,"../fan/Conforming.hl.html"],[130,"../hypermap/hypermap.hl.html"],[96,"../fan/fan.hl.html"],[205,"WRGCVDR.hl.html"],[217,"local_lemmas.hl.html"],[152,"../leg/collect_geom.hl.html"],[215,"dih2k.hl.html"],[203,"WJSCPRO.hl.html"],[197,"TECOXBM.hl.html"],[169,"HDPLYGY.hl.html"],[185,"NKEZBFC.hl.html"],[132,"../jordan/flyspeck_constants.hl.html"],[168,"GBYCPXS.hl.html"],[190,"PCRTTID.hl.html"],[218,"local_lemmas1.hl.html"],[285,"../packing/pack_defs.hl.html"],[109,"../general/hales_tactic.hl.html"],[213,"appendix.hl.html"],[211,"ZITHLQN.hl.html"],[207,"XWITCCN.hl.html"],[161,"AYQJTMD.hl.html"],[176,"JKQEWGV.hl.html"],[184,"MTUWLUN.hl.html"],[200,"UXCKFPE.hl.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[513,"../../../hol-light/sets.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[137,"../jordan/misc_defs_and_lemmas.hl.html"],[471,"../../../hol-light/class.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,106,0],[2,14,0],[3,15,0],[4,15,0],[5,17,0],[6,10,0],[7,19,0],[8,14,0],[9,11,0],[10,17,0],[11,16,0],[12,13,0],[13,13,0],[14,12,0],[15,10,0],[16,1,0],[17,10,0],[18,13,0],[19,10,0],[20,8,0],[21,14,0],[22,10,0],[23,16,0],[24,15,0],[25,14,0],[26,14,0],[27,15,0],[28,13,0],[29,15,0],[0,75,1],[30,151,23],[31,5,1],[32,244,70],[23,354,261],[32,98,68],[33,39,680],[23,418,264],[23,441,266],[34,78,565],[35,1767,256],[36,278,274],[34,87,568],[35,397,242],[32,159,69],[32,429,74],[23,665,278],[37,183,16],[37,518,65],[37,134,8],[37,688,89],[8,39,15],[22,80,25],[29,2602,59],[38,1556,379],[37,259,34],[37,446,58],[39,666,55],[33,350,55],[30,154,26],[31,8,4],[11,319,47],[9,40,3],[9,2749,122],[32,326,71],[23,665,90],[33,38,0],[23,662,89],[37,705,92],[23,656,275],[23,659,276],[37,249,32],[37,474,64],[30,256,44],[39,675,59],[36,1762,255],[40,66,7],[41,17,0],[41,37,4],[34,2159,492],[30,156,28],[31,10,6],[37,582,73],[42,107,12],[43,47,6],[33,144,23],[33,63,4],[37,451,59],[8,40,16],[22,82,26],[34,75,564],[36,274,273],[44,44795,2797],[32,373,72],[8,26,5],[22,54,15],[37,204,22],[0,166,2],[37,907,115],[30,150,22],[31,4,0],[23,384,262],[23,668,279],[26,161,2]];window.HOLDOC_SETS=[[31,32],[39,40,41],[42,43],[51,52],[58,59,60,61,62,63],[72,73],[79,80,81],[88,89],[90,91,92],[94,95],[98,99,100]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

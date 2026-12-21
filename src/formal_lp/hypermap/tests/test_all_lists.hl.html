@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/tests/test_all_lists.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/tests/test_all_lists.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/tests/test_all_lists.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (28)</summary><ul class="outline"><li class="k-value"><a href="#L14" title="undup">undup</a></li>
+<li class="k-value"><a href="#L21" title="uniq_test">uniq_test</a></li>
+<li class="k-value"><a href="#L28" title="list_of_elements">list_of_elements</a></li>
+<li class="k-value"><a href="#L32" title="list_pairs">list_pairs</a></li>
+<li class="k-value"><a href="#L43" title="list_of_faces">list_of_faces</a></li>
+<li class="k-value"><a href="#L48" title="list_of_darts">list_of_darts</a></li>
+<li class="k-value"><a href="#L52" title="find_pair_list">find_pair_list</a></li>
+<li class="k-value"><a href="#L59" title="find_face">find_face</a></li>
+<li class="k-value"><a href="#L63" title="next_el">next_el</a></li>
+<li class="k-value"><a href="#L74" title="prev_el">prev_el</a></li>
+<li class="k-value"><a href="#L83" title="e_list">e_list</a></li>
+<li class="k-value"><a href="#L87" title="f_list">f_list</a></li>
+<li class="k-value"><a href="#L91" title="n_list">n_list</a></li>
+<li class="k-value"><a href="#L95" title="orbit">orbit</a></li>
+<li class="k-value"><a href="#L103" title="orbits">orbits</a></li>
+<li class="k-value"><a href="#L114" title="good_list">good_list</a></li>
+<li class="k-value"><a href="#L123" title="good_list_nodes">good_list_nodes</a></li>
+<li class="k-value"><a href="#L131" title="tm">tm</a></li>
+<li class="k-value"><a href="#L135" title="good_test">good_test</a></li>
+<li class="k-value"><a href="#L136" title="good_nodes_test">good_nodes_test</a></li>
+<li class="k-value"><a href="#L138" title="tri_test">tri_test</a></li>
+<li class="k-value"><a href="#L139" title="quad_test">quad_test</a></li>
+<li class="k-value"><a href="#L140" title="pent_test">pent_test</a></li>
+<li class="k-value"><a href="#L141" title="hex_test">hex_test</a></li>
+<li class="k-value"><a href="#L144" title="tri_test2">tri_test2</a></li>
+<li class="k-value"><a href="#L145" title="quad_test2">quad_test2</a></li>
+<li class="k-value"><a href="#L146" title="pent_test2">pent_test2</a></li>
+<li class="k-value"><a href="#L147" title="hex_test2">hex_test2</a></li></ul></details>
+<details open><summary>Loads (4)</summary><ul><li class="missing">../formal_lp/hypermap/tests/Tri2.ml</li><li class="missing">../formal_lp/hypermap/tests/Quad2.ml</li><li class="missing">../formal_lp/hypermap/tests/Pent2.ml</li><li class="missing">../formal_lp/hypermap/tests/Hex2.ml</li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="147"></pre><pre class="src"><a s=0>needs</a> <g>"../formal_lp/hypermap/tests/Tri2.ml"</g>;;
+<a s=0>needs</a> <g>"../formal_lp/hypermap/tests/Quad2.ml"</g>;;
+<a s=0>needs</a> <g>"../formal_lp/hypermap/tests/Pent2.ml"</g>;;
+<a s=0>needs</a> <g>"../formal_lp/hypermap/tests/Hex2.ml"</g>;;
+
+<c>(* 18762 *)</c>
+<a s=1>length</a> pent + <a s=1>length</a> hex + <a s=1>length</a> tri + <a s=1>length</a> quad;;
+
+
+
+<k>open</k> List;;
+
+<c>(* undup *)</c>
+<k>let</k> <k>rec</k> <d s=2>undup</d> s =
+  <k>match</k> <a href="#L14">s</a> <k>with</k>
+      [] -&gt; []
+    | h :: t -&gt; <k>if</k> <a s=3>mem</a> <a href="#L17">h</a> <a href="#L17">t</a> <k>then</k> <a s=2>undup</a> <a href="#L17">t</a> <k>else</k> <a href="#L17">h</a> :: <a s=2>undup</a> <a href="#L17">t</a>;;
+
+
+<c>(* uniq *)</c>
+<k>let</k> <k>rec</k> <d s=4>uniq_test</d> s =
+  <k>match</k> <a href="#L21">s</a> <k>with</k>
+      [] -&gt; <k>true</k>
+    | h :: t -&gt; <k>if</k> <a s=3>mem</a> <a href="#L24">h</a> <a href="#L24">t</a> <k>then</k> <k>false</k> <k>else</k> <a s=4>uniq_test</a> <a href="#L24">t</a>;;
+
+
+<c>(* list_of_elements *)</c>
+<k>let</k> <d s=5>list_of_elements</d> hyp = <a s=2>undup</a> (flatten <a href="#L28">hyp</a>);;
+
+
+<c>(* list_pairs *)</c>
+<k>let</k> <d s=6>list_pairs</d> s =
+  <k>let</k> head = <a s=7>hd</a> <a href="#L32">s</a> <k>in</k>
+  <k>let</k> <k>rec</k> list_pairs_head s =
+    <k>match</k> <a href="#L34">s</a> <k>with</k>
+	[] -&gt; failwith <g>"list_pairs"</g>
+      | [h] -&gt; [<a href="#L37">h</a>,<a href="#L33">head</a>]
+      | h1 :: h2 :: t -&gt; (<a href="#L38">h1</a>,<a href="#L38">h2</a>) :: <a href="#L34">list_pairs_head</a> (<a href="#L38">h2</a> :: <a href="#L38">t</a>) <k>in</k>
+    <a href="#L34">list_pairs_head</a> <a href="#L32">s</a>;;
+
+
+<c>(* list_of_faces *)</c>
+<k>let</k> <d s=8>list_of_faces</d> hyp =
+  <a s=9>map</a> <a s=6>list_pairs</a> <a href="#L43">hyp</a>;;
+
+
+<c>(* list_of_darts *)</c>
+<k>let</k> <d s=10>list_of_darts</d> hyp = flatten (<a s=8>list_of_faces</a> <a href="#L48">hyp</a>);;
+
+
+<c>(* find_pair_list *)</c>
+<k>let</k> <k>rec</k> <d s=11>find_pair_list</d> hyp d =
+  <k>match</k> <a href="#L52">hyp</a> <k>with</k>
+      [] -&gt; []
+    | f :: t -&gt; <k>if</k> <a s=3>mem</a> <a href="#L52">d</a> (<a s=6>list_pairs</a> <a href="#L55">f</a>) <k>then</k> <a href="#L55">f</a> <k>else</k> <a s=11>find_pair_list</a> <a href="#L55">t</a> <a href="#L52">d</a>;;
+
+
+<c>(* find_face *)</c>
+<k>let</k> <d s=12>find_face</d> hyp d = <a s=6>list_pairs</a> (<a s=11>find_pair_list</a> <a href="#L59">hyp</a> <a href="#L59">d</a>);;
+
+
+<c>(* next_el *)</c>
+<k>let</k> <d s=13>next_el</d> s d =
+  <k>let</k> head = <a s=7>hd</a> <a href="#L63">s</a> <k>in</k>
+  <k>let</k> <k>rec</k> next s =
+    <k>match</k> <a href="#L65">s</a> <k>with</k>
+	[] -&gt; failwith <g>"next_el"</g>
+      | [h] -&gt; <k>if</k> Stdlib.compare <a href="#L68">h</a> <a href="#L63">d</a> = 0 <k>then</k> <a href="#L64">head</a> <k>else</k> <a href="#L65">next</a> []
+      | h1 :: h2 :: t -&gt; <k>if</k> Stdlib.compare <a href="#L69">h1</a> <a href="#L63">d</a> = 0 <k>then</k> <a href="#L69">h2</a> <k>else</k> <a href="#L65">next</a> (<a href="#L69">h2</a> :: <a href="#L69">t</a>) <k>in</k>
+    <a href="#L65">next</a> <a href="#L63">s</a>;;
+
+
+<c>(* prev_el *)</c>
+<k>let</k> <d s=14>prev_el</d> s d =
+  <k>let</k> <k>rec</k> prev_rec prev s =
+    <k>match</k> <a href="#L75">s</a> <k>with</k>
+	[] -&gt; failwith <g>"prev_el"</g>
+      | h :: t -&gt; <k>if</k> Stdlib.compare <a href="#L78">h</a> <a href="#L74">d</a> = 0 <k>then</k> <a href="#L75">prev</a> <k>else</k> <a href="#L75">prev_rec</a> <a href="#L78">h</a> <a href="#L78">t</a> <k>in</k>
+    <a href="#L75">prev_rec</a> (<a s=15>last</a> <a href="#L74">s</a>) <a href="#L74">s</a>;;
+
+
+<c>(* e_list *)</c>
+<k>let</k> <d s=16>e_list</d> (d1,d2) = <a href="#L83">d2</a>,<a href="#L83">d1</a>;;
+
+
+<c>(* f_list *)</c>
+<k>let</k> <d s=17>f_list</d> hyp d = <a s=13>next_el</a> (<a s=12>find_face</a> <a href="#L87">hyp</a> <a href="#L87">d</a>) <a href="#L87">d</a>;;
+
+
+<c>(* n_list *)</c>
+<k>let</k> <d s=18>n_list</d> hyp d = <a s=16>e_list</a> (<a s=14>prev_el</a> (<a s=12>find_face</a> <a href="#L91">hyp</a> <a href="#L91">d</a>) <a href="#L91">d</a>);;
+
+
+<c>(* orbit *)</c>
+<k>let</k> <d s=19>orbit</d> f d =
+  <k>let</k> <k>rec</k> orbit_acc acc x =
+    <k>let</k> next = <a href="#L95">f</a> <a href="#L96">x</a> <k>in</k>
+      <k>if</k> <a s=3>mem</a> <a href="#L97">next</a> <a href="#L96">acc</a> <k>then</k> <a href="#L96">acc</a> <k>else</k> <a href="#L96">orbit_acc</a> (<a href="#L97">next</a> :: <a href="#L96">acc</a>) <a href="#L97">next</a> <k>in</k>
+    <a s=20>rev</a> (<a href="#L96">orbit_acc</a> [<a href="#L95">d</a>] <a href="#L95">d</a>);;
+
+
+<c>(* orbits *)</c>
+<k>let</k> <d s=21>orbits</d> f set =
+  <k>let</k> <k>rec</k> orbits_rec set =
+    <k>match</k> <a href="#L104">set</a> <k>with</k>
+	[] -&gt; []
+      | h :: t -&gt;
+	  <k>let</k> x = <a s=19>orbit</a> <a href="#L103">f</a> <a href="#L107">h</a> <k>in</k>
+	    <a href="#L108">x</a> :: <a href="#L104">orbits_rec</a> (<a s=22>subtract</a> <a href="#L104">set</a> <a href="#L108">x</a>) <k>in</k>
+    <a href="#L104">orbits_rec</a> <a href="#L103">set</a>;;
+
+
+<c>(* good_list *)</c>
+<k>let</k> <d s=23>good_list</d> hyp =
+  <k>let</k> darts = <a s=10>list_of_darts</a> <a href="#L114">hyp</a> <k>in</k>
+  <k>let</k> c1 = <a s=4>uniq_test</a> <a href="#L115">darts</a> <k>in</k>
+  <k>let</k> c2 = for_all (<k>fun</k> l -&gt; <a href="#L117">l</a> &lt;&gt; []) <a href="#L114">hyp</a> <k>in</k>
+  <k>let</k> c3 = for_all (<k>fun</k> (d1,d2) -&gt; <a s=3>mem</a> (<a href="#L118">d2</a>,<a href="#L118">d1</a>) <a href="#L115">darts</a>) <a href="#L115">darts</a> <k>in</k>
+    <a href="#L116">c1</a> &amp; <a href="#L117">c2</a> &amp; <a href="#L118">c3</a>;;
+
+
+<c>(* good_list_nodes *)</c>
+<k>let</k> <d s=24>good_list_nodes</d> hyp =
+  <k>let</k> darts = <a s=10>list_of_darts</a> <a href="#L123">hyp</a> <k>in</k>
+  <k>let</k> n0 = <a s=1>length</a> (<a s=5>list_of_elements</a> <a href="#L123">hyp</a>) <k>in</k>
+  <k>let</k> n1 = <a s=1>length</a> (<a s=21>orbits</a> (<a s=18>n_list</a> <a href="#L123">hyp</a>) <a href="#L124">darts</a>) <k>in</k>
+    <a href="#L125">n0</a> = <a href="#L126">n1</a>;;
+
+
+
+<k>let</k> <d s=25>tm</d> = <a s=7>hd</a> hex;;
+<a s=23>good_list</a> <a s=25>tm</a>;;
+<a s=24>good_list_nodes</a> <a s=25>tm</a>;;
+
+<k>let</k> <d s=26>good_test</d> = fold_left (<k>fun</k> l h -&gt; <a href="#L135">l</a> &amp; <a s=23>good_list</a> <a href="#L135">h</a>) <k>true</k>;;
+<k>let</k> <d s=27>good_nodes_test</d> = fold_left (<k>fun</k> l h -&gt; <a href="#L136">l</a> &amp; <a s=24>good_list_nodes</a> <a href="#L136">h</a>) <k>true</k>;;
+
+<k>let</k> <d s=28>tri_test</d> = <a s=26>good_test</a> tri;;
+<k>let</k> <d s=29>quad_test</d> = <a s=26>good_test</a> quad;;
+<k>let</k> <d s=30>pent_test</d> = <a s=26>good_test</a> pent;;
+<k>let</k> <d s=31>hex_test</d> = <a s=26>good_test</a> hex;;
+
+
+<k>let</k> <d s=32>tri_test2</d> = <a s=27>good_nodes_test</a> tri;;
+<k>let</k> <d s=33>quad_test2</d> = <a s=27>good_nodes_test</a> quad;;
+<k>let</k> <d s=34>pent_test2</d> = <a s=27>good_nodes_test</a> pent;;
+<k>let</k> <d s=35>hex_test2</d> = <a s=27>good_nodes_test</a> hex;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[493,"../../../../hol-light/lib.ml.html"],[46,""]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,210,37],[2,14,0],[1,274,48],[2,21,1],[2,28,2],[2,32,3],[1,38,10],[2,43,4],[1,48,12],[2,48,5],[2,52,6],[2,59,7],[2,63,8],[2,74,9],[1,55,13],[2,83,10],[2,87,11],[2,91,12],[2,95,13],[1,70,16],[2,103,14],[1,288,53],[2,114,15],[2,123,16],[2,131,17],[2,135,18],[2,136,19],[2,138,20],[2,139,21],[2,140,22],[2,141,23],[2,144,24],[2,145,25],[2,146,26],[2,147,27]];window.HOLDOC_SETS=[];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

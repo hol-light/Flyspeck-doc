@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/tame/tame_opposite.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/tame/tame_opposite.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/tame/tame_opposite.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (32)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Tame_opposite">Tame_opposite</a></li>
+<li class="k-theorem"><a href="#L23" title="Tame_opposite.tuple_opposite_hypermap">tuple_opposite_hypermap</a></li>
+<li class="k-theorem"><a href="#L39" title="Tame_opposite.opposite_hypermap_plain">opposite_hypermap_plain</a></li>
+<li class="k-theorem"><a href="#L57" title="Tame_opposite.opposite_components">opposite_components</a></li>
+<li class="k-theorem"><a href="#L77" title="Tame_opposite.opposite_hypermap_simple">opposite_hypermap_simple</a></li>
+<li class="k-theorem"><a href="#L86" title="Tame_opposite.hypermap_eq_lemma">hypermap_eq_lemma</a></li>
+<li class="k-theorem"><a href="#L100" title="Tame_opposite.opposite_opposite_hypermap_eq_hypermap">opposite_opposite_hypermap_eq_hypermap</a></li>
+<li class="k-theorem"><a href="#L117" title="Tame_opposite.truncated_path_lemma">truncated_path_lemma</a></li>
+<li class="k-theorem"><a href="#L139" title="Tame_opposite.opposite_path">opposite_path</a></li>
+<li class="k-theorem"><a href="#L243" title="Tame_opposite.opposite_path_alt">opposite_path_alt</a></li>
+<li class="k-theorem"><a href="#L254" title="Tame_opposite.opposite_sets_of_components">opposite_sets_of_components</a></li>
+<li class="k-theorem"><a href="#L284" title="Tame_opposite.opposite_hypermap_connected">opposite_hypermap_connected</a></li>
+<li class="k-theorem"><a href="#L291" title="Tame_opposite.opposite_nondegenerate">opposite_nondegenerate</a></li>
+<li class="k-theorem"><a href="#L313" title="Tame_opposite.opposite_no_double_joints">opposite_no_double_joints</a></li>
+<li class="k-theorem"><a href="#L384" title="Tame_opposite.plain_hypermap_edge">plain_hypermap_edge</a></li>
+<li class="k-theorem"><a href="#L395" title="Tame_opposite.opposite_no_loops">opposite_no_loops</a></li>
+<li class="k-theorem"><a href="#L434" title="Tame_opposite.edge_CARD_dart">edge_CARD_dart</a></li>
+<li class="k-theorem"><a href="#L453" title="Tame_opposite.edge_CARD">edge_CARD</a></li>
+<li class="k-theorem"><a href="#L466" title="Tame_opposite.opposite_planar">opposite_planar</a></li>
+<li class="k-theorem"><a href="#L482" title="Tame_opposite.CARD_faces1">CARD_faces1</a></li>
+<li class="k-theorem"><a href="#L489" title="Tame_opposite.CARD_in_face">CARD_in_face</a></li>
+<li class="k-theorem"><a href="#L496" title="Tame_opposite.CARD_nodes">CARD_nodes</a></li>
+<li class="k-theorem"><a href="#L502" title="Tame_opposite.CARD_in_node">CARD_in_node</a></li>
+<li class="k-theorem"><a href="#L511" title="Tame_opposite.the_SAME_orbit_triangles">the_SAME_orbit_triangles</a></li>
+<li class="k-theorem"><a href="#L521" title="Tame_opposite.the_SAME_orbit_quadrilaterals">the_SAME_orbit_quadrilaterals</a></li>
+<li class="k-theorem"><a href="#L530" title="Tame_opposite.the_SAME_orbit_exceptional">the_SAME_orbit_exceptional</a></li>
+<li class="k-theorem"><a href="#L540" title="Tame_opposite.the_SAME_orbit_face">the_SAME_orbit_face</a></li>
+<li class="k-theorem"><a href="#L548" title="Tame_opposite.the_SAME_type">the_SAME_type</a></li>
+<li class="k-theorem"><a href="#L557" title="Tame_opposite.opposite_tame_12o">opposite_tame_12o</a></li>
+<li class="k-theorem"><a href="#L566" title="Tame_opposite.opposite_tame_13a">opposite_tame_13a</a></li>
+<li class="k-theorem"><a href="#L587" title="Tame_opposite.tame_opposite_hypermap">tame_opposite_hypermap</a></li>
+<li class="k-theorem"><a href="#L598" title="Tame_opposite.PPHEUFG">PPHEUFG</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="JGTDEBU.hl.html">text_formalization/tame/JGTDEBU.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../hypermap/hypermap.hl.html">hypermap/hypermap.hl</a></li><li><a href="tame_defs.hl.html">tame/tame_defs.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="FATUGPD.hl.html">text_formalization/tame/FATUGPD.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="612"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Lemma: PPHEUFG                                                             *)</c>
+<c>(* Chapter: Tame Hypermap                                                     *)</c>
+<c>(* Authors: Trieu Thi Diep, Alexey Solovyev                                   *)</c>
+<c>(* Date: 2010-02-26                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+
+<a s=0>flyspeck_needs</a> <a href="../hypermap/hypermap.hl.html"><g>"hypermap/hypermap.hl"</g></a>;;
+<a s=0>flyspeck_needs</a> <a href="tame_defs.hl.html"><g>"tame/tame_defs.hl"</g></a>;;
+
+<k>module</k> <d s=1>Tame_opposite</d>  = <k>struct</k>
+
+
+<k>open</k> <a s=2>Hypermap</a>;;
+<k>open</k> <a s=3>Tame_defs</a>;;
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=4>tuple_opposite_hypermap</d> = <m c=0>prove</m>
+(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap). tuple_hypermap (opposite_hypermap <v>H</v>) = ((<a s=9>dart</a> <v>H</v>),<a s=10>face_map</a> <v>H</v> <a s=11>o</a> <a s=12>node_map</a> <v>H</v> , <a s=13>inverse</a>(<a s=12>node_map</a> <v>H</v>),<a s=13>inverse</a>(<a s=10>face_map</a> <v>H</v>))`</t>,
+  <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=17>opposite_hypermap</a>] <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=19>hypermap_tybij</a>] <a s=15>THEN</a>
+    <a s=20>MP_TAC</a> (<a s=21>SPEC</a> <t>`H:(A)hypermap`</t> <a s=22>hypermap_lemma</a>) <a s=15>THEN</a>
+    <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+    <a s=24>ASM_SIMP_TAC</a>[<a s=25>PERMUTES_INVERSE</a>; <a s=26>PERMUTES_COMPOSE</a>] <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>] <a s=15>THEN</a>
+    <a s=20>MP_TAC</a> (<a s=30>ISPECL</a> [<t>`(<a s=12>node_map</a> H):A-&gt;A`</t>; <t>`(<a s=9>dart</a> H):A-&gt;bool`</t>] <a s=31>PERMUTES_INVERSES_o</a>) <a s=15>THEN</a>
+    <a s=20>MP_TAC</a> (<a s=30>ISPECL</a> [<t>`(<a s=10>face_map</a> H):A-&gt;A`</t>; <t>`(<a s=9>dart</a> H):A-&gt;bool`</t>] <a s=31>PERMUTES_INVERSES_o</a>) <a s=15>THEN</a>
+    <a s=24>ASM_SIMP_TAC</a>[<a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>]);;
+
+
+
+
+<c>(* LEMMA: plain (tame_1a) *)</c>
+<k>let</k> <d s=32>opposite_hypermap_plain</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+       <a s=33>plain_hypermap</a> <v>H</v> <a s=34>==&gt;</a> <a s=33>plain_hypermap</a> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=35>plain_hypermap</a>] <a s=15>THEN</a>
+     <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=37>edge_map</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+     <a s=38>SUBGOAL_THEN</a> <t>`(<a s=10>face_map</a> (H:(A)hypermap) <a s=11>o</a> <a s=12>node_map</a> H) <a s=11>o</a> <a s=10>face_map</a> H <a s=11>o</a> <a s=12>node_map</a> H = (<a s=10>face_map</a> H) <a s=11>o</a> ((<a s=12>node_map</a> H) <a s=11>o</a> (<a s=10>face_map</a> H) <a s=11>o</a> (<a s=39>edge_map</a> H)) <a s=11>o</a> (<a s=39>edge_map</a> H) <a s=11>o</a> (<a s=12>node_map</a> H)`</t> <a s=20>MP_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=41>POP_ASSUM</a> <a s=20>MP_TAC</a> <a s=15>THEN</a>
+         <a s=42>SIMP_TAC</a>[<a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L51">th</a>]) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=45>hypermap_cyclic</a>; <a s=46>I_O_ID</a>]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=47>opposite_components</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+        <a s=9>dart</a> (opposite_hypermap <v>H</v>) = <a s=9>dart</a> <v>H</v> <a s=48>/\</a>
+        <a s=49>node</a> (opposite_hypermap <v>H</v>) <v>x</v> = <a s=49>node</a> <v>H</v> <v>x</v> <a s=48>/\</a>
+        <a s=50>face</a> (opposite_hypermap <v>H</v>) <v>x</v> = <a s=50>face</a> <v>H</v> <v>x</v>`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+     <a s=53>CONJ_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=16>REWRITE_TAC</a>[<a s=54>node</a>; <a s=55>node_map</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=55>node_map</a>];
+       <a s=16>REWRITE_TAC</a>[<a s=56>face</a>; <a s=57>face_map</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=57>face_map</a>]
+     ] <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> <a s=59>lemma_card_inverse_map_eq</a> <a s=15>THEN</a>
+     <m c=1>EXISTS_TAC</m> <t>`(<a s=9>dart</a> H):A-&gt;bool`</t> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>]);;
+
+
+
+
+<c>(* LEMMA: simple (tame_2b) *)</c>
+<k>let</k> <d s=62>opposite_hypermap_simple</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+                <a s=63>simple_hypermap</a> <v>H</v> <a s=34>==&gt;</a> <a s=63>simple_hypermap</a> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=64>simple_hypermap</a>; <a s=47>opposite_components</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=65>hypermap_eq_lemma</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap). tuple_hypermap <v>H</v> = <a s=9>dart</a> <v>H</v>,<a s=39>edge_map</a> <v>H</v>,<a s=12>node_map</a> <v>H</v>,<a s=10>face_map</a> <v>H</v>`</t>,
+    <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+      <a s=20>MP_TAC</a> (<a s=66>ISPEC</a> <t>`tuple_hypermap (H:(A)hypermap)`</t> <a s=67>PAIR_SURJECTIVE</a>) <a s=15>THEN</a>
+      <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+      <a s=20>MP_TAC</a> (<a s=66>ISPEC</a> <t>`y:(A-&gt;A)#(A-&gt;A)#(A-&gt;A)`</t> <a s=67>PAIR_SURJECTIVE</a>) <a s=15>THEN</a>
+      <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+      <a s=20>MP_TAC</a> (<a s=66>ISPEC</a> <t>`y':(A-&gt;A)#(A-&gt;A)`</t> <a s=67>PAIR_SURJECTIVE</a>) <a s=15>THEN</a>
+      <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+      <a s=68>ASM_REWRITE_TAC</a>[<a s=69>PAIR_EQ</a>] <a s=15>THEN</a>
+      <a s=68>ASM_REWRITE_TAC</a>[<a s=52>dart</a>; <a s=37>edge_map</a>; <a s=55>node_map</a>; <a s=57>face_map</a>]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=70>opposite_opposite_hypermap_eq_hypermap</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap). opposite_hypermap (opposite_hypermap <v>H</v>) = <v>H</v>`</t>,
+   <a s=71>ONCE_REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=19>hypermap_tybij</a>] <a s=15>THEN</a>
+     <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=72>AP_TERM_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>; <a s=65>hypermap_eq_lemma</a>; <a s=69>PAIR_EQ</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=57>face_map</a>; <a s=55>node_map</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=52>dart</a>; <a s=18>GSYM</a> <a s=57>face_map</a>; <a s=18>GSYM</a> <a s=55>node_map</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=73>inverse2_hypermap_maps</a>] <a s=15>THEN</a>
+     <a s=53>CONJ_TAC</a> <a s=15>THEN</a> <a s=58>MATCH_MP_TAC</a> (<a s=74>GEN_ALL</a> <a s=75>PERMUTES_INVERSE_INVERSE</a>) <a s=15>THEN</a>
+     <m c=1>EXISTS_TAC</m> <t>`<a s=9>dart</a> (H:(A)hypermap)`</t> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>]);;
+
+
+
+
+
+<c>(* LEMMA: aux *)</c>
+<k>let</k> <d s=76>truncated_path_lemma</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>p</v> <v>q</v> <v>n</v>. <a s=77>is_path</a> <v>H</v> <v>p</v> <v>n</v> <a s=48>/\</a>
+                                   (<a s=8>!</a><v>i</v>. <v>i</v> <m c=2>&lt;=</m> <v>n</v> <a s=34>==&gt;</a> <v>q</v> <v>i</v> = <v>p</v> <v>i</v>)
+                                 <a s=34>==&gt;</a> <a s=77>is_path</a> <v>H</v> <v>q</v> <v>n</v>`</t>,
+   <a s=81>REPLICATE_TAC</a> 3 <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=82>INDUCT_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<a s=87>is_imp</a> <a s=85>o</a> <a s=88>concl</a>)) <a s=15>THEN</a>
+     <a s=68>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+     <a s=89>ANTS_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+         <a s=24>ASM_SIMP_TAC</a>[<m c=3>ARITH_RULE</m> <t>`i <m c=2>&lt;=</m> n <a s=34>==&gt;</a> i <m c=2>&lt;=</m> <a s=93>SUC</a> n`</t>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=94>FIRST_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=21>SPEC</a> <t>`n:num`</t>) <a s=15>THEN</a>
+     <a s=94>FIRST_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=21>SPEC</a> <t>`<a s=93>SUC</a> n`</t>) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=95>LE_REFL</a>; <m c=3>ARITH_RULE</m> <t>`n <m c=2>&lt;=</m> <a s=93>SUC</a> n`</t>] <a s=15>THEN</a>
+     <a s=24>ASM_SIMP_TAC</a>[]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=96>opposite_path</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>p</v> <v>n</v>. <a s=77>is_path</a> <v>H</v> <v>p</v> <v>n</v> <a s=34>==&gt;</a>
+                            <a s=97>?</a><v>q</v> <v>m</v>. <a s=77>is_path</a> (opposite_hypermap <v>H</v>) <v>q</v> <v>m</v> <a s=48>/\</a>
+                            <v>q</v> 0 = <v>p</v> 0 <a s=48>/\</a> <v>q</v> <v>m</v> = <v>p</v> <v>n</v>`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=82>INDUCT_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>] <a s=40>THENL</a>
+     [
+       <a s=98>MAP_EVERY</a> <m c=1>EXISTS_TAC</m> [<t>`p:num-&gt;A`</t>; <t>`0`</t>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<a s=87>is_imp</a> <a s=85>o</a> <a s=88>concl</a>)) <a s=15>THEN</a>
+     <a s=68>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<k>fun</k> th -&gt; <a s=99>rator</a> (<a s=99>rator</a> (<a s=88>concl</a> <a href="#L153">th</a>)) = <t>`<a s=100>go_one_step</a> (H:(A)hypermap)`</t>)) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=40>THENL</a>
+     [
+       <m c=1>EXISTS_TAC</m> <t>`(\<v>i</v>:num. if <v>i</v> <m c=2>&lt;=</m> m then (q:num-&gt;A) <v>i</v> else (if <v>i</v> = m <m c=4>+</m> 1 then <a s=13>inverse</a> (<a s=12>node_map</a> H) (q m) else <a s=39>edge_map</a> H ((p:num-&gt;A) n)))`</t> <a s=15>THEN</a>
+         <m c=1>EXISTS_TAC</m> <t>`<a s=93>SUC</a>(<a s=93>SUC</a> m)`</t> <a s=15>THEN</a>
+         <a s=105>BETA_TAC</a> <a s=15>THEN</a>
+         <a s=24>ASM_SIMP_TAC</a>[<a s=106>LE_0</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a>(<a s=93>SUC</a> m) = m <m c=4>+</m> 1)`</t>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>] <a s=15>THEN</a>
+         <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=76>truncated_path_lemma</a> <a s=15>THEN</a>
+             <m c=1>EXISTS_TAC</m> <t>`q:num-&gt;A`</t> <a s=15>THEN</a>
+             <a s=24>ASM_SIMP_TAC</a>[];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<a s=95>LE_REFL</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(m = m <m c=4>+</m> 1)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=108>DISJ2_TAC</a> <a s=15>THEN</a> <a s=109>DISJ1_TAC</a> <a s=15>THEN</a>
+             <a s=110>GEN_REWRITE_TAC</a> (<a s=111>RAND_CONV</a> <a s=85>o</a> <a s=112>DEPTH_CONV</a>) [<a s=55>node_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) = m <m c=4>+</m> 1) <a s=48>/\</a> <a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=108>DISJ2_TAC</a> <a s=15>THEN</a> <a s=108>DISJ2_TAC</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=57>face_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+             <a s=20>MP_TAC</a> (<a s=21>SPEC</a> <t>`H:(A)hypermap`</t> <a s=73>inverse2_hypermap_maps</a>) <a s=15>THEN</a>
+             <a s=42>SIMP_TAC</a>[<a s=28>o_THM</a>; <a s=27>FUN_EQ_THM</a>];
+         ];
+
+      <m c=1>EXISTS_TAC</m> <t>`(\<v>i</v>:num. if <v>i</v> <m c=2>&lt;=</m> m then (q:num-&gt;A) <v>i</v> else (if <v>i</v> = m <m c=4>+</m> 1 then ((<a s=10>face_map</a> H) <a s=11>o</a> (<a s=12>node_map</a> H)) (q m) else <a s=12>node_map</a> H ((p:num-&gt;A) n)))`</t> <a s=15>THEN</a>
+         <m c=1>EXISTS_TAC</m> <t>`<a s=93>SUC</a>(<a s=93>SUC</a> m)`</t> <a s=15>THEN</a>
+         <a s=105>BETA_TAC</a> <a s=15>THEN</a>
+         <a s=24>ASM_SIMP_TAC</a>[<a s=106>LE_0</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a>(<a s=93>SUC</a> m) = m <m c=4>+</m> 1)`</t>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>] <a s=15>THEN</a>
+         <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=76>truncated_path_lemma</a> <a s=15>THEN</a>
+             <m c=1>EXISTS_TAC</m> <t>`q:num-&gt;A`</t> <a s=15>THEN</a>
+             <a s=24>ASM_SIMP_TAC</a>[];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<a s=95>LE_REFL</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(m = m <m c=4>+</m> 1)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=109>DISJ1_TAC</a> <a s=15>THEN</a>
+             <a s=110>GEN_REWRITE_TAC</a> (<a s=111>RAND_CONV</a> <a s=85>o</a> <a s=112>DEPTH_CONV</a>) [<a s=37>edge_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) = m <m c=4>+</m> 1) <a s=48>/\</a> <a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=108>DISJ2_TAC</a> <a s=15>THEN</a> <a s=108>DISJ2_TAC</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=57>face_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=57>face_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=28>o_THM</a>] <a s=15>THEN</a>
+             <a s=20>MP_TAC</a> (<a s=30>ISPECL</a> [<t>`<a s=10>face_map</a> (H:(A)hypermap)`</t>; <t>`<a s=9>dart</a> (H:(A)hypermap)`</t>] <a s=31>PERMUTES_INVERSES_o</a>) <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>; <a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>] <a s=15>THEN</a>
+             <a s=42>SIMP_TAC</a>[];
+         ];
+
+      <m c=1>EXISTS_TAC</m> <t>`(\<v>i</v>:num. if <v>i</v> <m c=2>&lt;=</m> m then (q:num-&gt;A) <v>i</v> else (if <v>i</v> = m <m c=4>+</m> 1 then <a s=13>inverse</a> (<a s=12>node_map</a> H) (q m) else <a s=10>face_map</a> H ((p:num-&gt;A) n)))`</t> <a s=15>THEN</a>
+         <m c=1>EXISTS_TAC</m> <t>`<a s=93>SUC</a>(<a s=93>SUC</a> m)`</t> <a s=15>THEN</a>
+         <a s=105>BETA_TAC</a> <a s=15>THEN</a>
+         <a s=24>ASM_SIMP_TAC</a>[<a s=106>LE_0</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a>(<a s=93>SUC</a> m) = m <m c=4>+</m> 1)`</t>] <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=83>is_path</a>] <a s=15>THEN</a>
+         <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=76>truncated_path_lemma</a> <a s=15>THEN</a>
+             <m c=1>EXISTS_TAC</m> <t>`q:num-&gt;A`</t> <a s=15>THEN</a>
+             <a s=24>ASM_SIMP_TAC</a>[];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<a s=95>LE_REFL</a>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(m = m <m c=4>+</m> 1)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m)`</t>; <m c=3>ARITH_RULE</m> <t>`<a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=108>DISJ2_TAC</a> <a s=15>THEN</a> <a s=109>DISJ1_TAC</a> <a s=15>THEN</a>
+             <a s=110>GEN_REWRITE_TAC</a> (<a s=111>RAND_CONV</a> <a s=85>o</a> <a s=112>DEPTH_CONV</a>) [<a s=55>node_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>];
+
+           <a s=68>ASM_REWRITE_TAC</a>[<m c=3>ARITH_RULE</m> <t>`<a s=107>~</a>(<a s=93>SUC</a> m <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) <m c=2>&lt;=</m> m) <a s=48>/\</a> <a s=107>~</a>(<a s=93>SUC</a> (<a s=93>SUC</a> m) = m <m c=4>+</m> 1) <a s=48>/\</a> <a s=93>SUC</a> m = m <m c=4>+</m> 1`</t>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=101>go_one_step</a>] <a s=15>THEN</a>
+             <a s=109>DISJ1_TAC</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=37>edge_map</a>] <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+             <a s=20>MP_TAC</a> (<a s=30>ISPECL</a> [<t>`<a s=12>node_map</a> (H:(A)hypermap)`</t>; <t>`<a s=9>dart</a> (H:(A)hypermap)`</t>] <a s=31>PERMUTES_INVERSES_o</a>) <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>; <a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>] <a s=15>THEN</a>
+             <a s=42>SIMP_TAC</a>[]
+         ]
+     ]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=113>opposite_path_alt</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>q</v> <v>m</v>. <a s=77>is_path</a> (opposite_hypermap <v>H</v>) <v>q</v> <v>m</v>
+                              <a s=34>==&gt;</a> (<a s=97>?</a><v>p</v> <v>n</v>. <a s=77>is_path</a> <v>H</v> <v>p</v> <v>n</v> <a s=48>/\</a>
+                                     <v>p</v> 0 = <v>q</v> 0 <a s=48>/\</a> <v>p</v> <v>n</v> = <v>q</v> <v>m</v>)`</t>,
+   <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=71>ONCE_REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=70>opposite_opposite_hypermap_eq_hypermap</a>] <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> <a s=96>opposite_path</a> <a s=15>THEN</a>
+     <a s=68>ASM_REWRITE_TAC</a>[]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=114>opposite_sets_of_components</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+     <a s=115>node_set</a> (opposite_hypermap <v>H</v>) = <a s=115>node_set</a> <v>H</v> <a s=48>/\</a>
+     <a s=116>face_set</a> (opposite_hypermap <v>H</v>) = <a s=116>face_set</a> <v>H</v> <a s=48>/\</a>
+     <a s=117>set_of_components</a> (opposite_hypermap <v>H</v>) = <a s=117>set_of_components</a> <v>H</v>`</t>,
+  <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=118>node_set</a>; <a s=119>face_set</a>; <a s=120>set_of_orbits</a>] <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=54>node</a>; <a s=18>GSYM</a> <a s=56>face</a>; <a s=47>opposite_components</a>] <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+    <a s=38>SUBGOAL_THEN</a> <t>`<a s=8>!</a><v>x</v> <v>y</v>:A. (<a s=97>?</a>(<v>p</v>:num-&gt;A) <v>n</v>. <v>p</v> 0 = <v>x</v> <a s=48>/\</a> <v>p</v> <v>n</v> = <v>y</v> <a s=48>/\</a> <a s=77>is_path</a> H <v>p</v> <v>n</v>) &lt;=&gt; (<a s=97>?</a>(<v>q</v>:num-&gt;A) <v>m</v>. <v>q</v> 0 = <v>x</v> <a s=48>/\</a> <v>q</v> <v>m</v> = <v>y</v> <a s=48>/\</a> <a s=77>is_path</a> (opposite_hypermap H) <v>q</v> <v>m</v>)`</t> <a s=121>ASSUME_TAC</a> <a s=40>THENL</a>
+    [
+      <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=122>EQ_TAC</a> <a s=15>THEN</a> <a s=23>STRIP_TAC</a> <a s=40>THENL</a>
+        [
+          <a s=71>ONCE_REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`A <a s=48>/\</a> B <a s=48>/\</a> C &lt;=&gt; C <a s=48>/\</a> A <a s=48>/\</a> B`</t>] <a s=15>THEN</a>
+            <a s=81>REPLICATE_TAC</a> 2 (<a s=84>FIRST_X_ASSUM</a> ((<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a s=125>SYM</a> <a href="#L267">th</a>]) <a s=85>o</a> <a s=86>check</a> (<a s=126>is_eq</a> <a s=85>o</a> <a s=88>concl</a>))) <a s=15>THEN</a>
+            <a s=58>MATCH_MP_TAC</a> <a s=96>opposite_path</a> <a s=15>THEN</a>
+            <a s=68>ASM_REWRITE_TAC</a>[];
+          <a s=71>ONCE_REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`A <a s=48>/\</a> B <a s=48>/\</a> C &lt;=&gt; C <a s=48>/\</a> A <a s=48>/\</a> B`</t>] <a s=15>THEN</a>
+            <a s=81>REPLICATE_TAC</a> 2 (<a s=84>FIRST_X_ASSUM</a> ((<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a s=125>SYM</a> <a href="#L271">th</a>]) <a s=85>o</a> <a s=86>check</a> (<a s=126>is_eq</a> <a s=85>o</a> <a s=88>concl</a>))) <a s=15>THEN</a>
+            <a s=58>MATCH_MP_TAC</a> <a s=113>opposite_path_alt</a> <a s=15>THEN</a>
+            <a s=68>ASM_REWRITE_TAC</a>[]
+        ];
+      <a s=43>ALL_TAC</a>
+    ] <a s=15>THEN</a>
+    <a s=16>REWRITE_TAC</a>[<a s=127>set_of_components</a>; <a s=128>set_part_components</a>; <a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+    <a s=68>ASM_REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=52>dart</a>; <a s=129>comb_component</a>; <a s=130>is_in_component</a>]);;
+
+
+
+
+<c>(* LEMMA: connected (tame_2a) *)</c>
+<k>let</k> <d s=131>opposite_hypermap_connected</d> = <m c=0>prove</m> (
+<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).<a s=132>connected_hypermap</a> <v>H</v> <a s=34>==&gt;</a> <a s=132>connected_hypermap</a> (opposite_hypermap <v>H</v>)`</t>,
+     <a s=16>REWRITE_TAC</a>[<a s=133>connected_hypermap</a>;<a s=134>number_of_components</a>; <a s=114>opposite_sets_of_components</a>]);;
+
+
+
+<c>(* LEMMA: is_edge_nondegenerate (tame_3) *)</c>
+<k>let</k> <d s=135>opposite_nondegenerate</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+        <a s=33>plain_hypermap</a> <v>H</v> <a s=48>/\</a> <m c=6>is_edge_nondegenerate</m> <v>H</v> <a s=34>==&gt;</a> <m c=6>is_edge_nondegenerate</m> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=35>plain_hypermap</a>; <m c=7>is_edge_nondegenerate</m>] <a s=15>THEN</a>
+     <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=41>POP_ASSUM</a> <a s=20>MP_TAC</a> <a s=15>THEN</a> <a s=41>POP_ASSUM</a> <a s=20>MP_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=37>edge_map</a>; <a s=4>tuple_opposite_hypermap</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=52>dart</a>] <a s=15>THEN</a>
+     <a s=36>DISCH_TAC</a> <a s=15>THEN</a> <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<a s=140>is_forall</a> <a s=85>o</a> <a s=88>concl</a>)) <a s=15>THEN</a>
+     <a s=71>ONCE_REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`(A <a s=34>==&gt;</a> <a s=107>~</a>B) &lt;=&gt; (B <a s=34>==&gt;</a> <a s=107>~</a>A)`</t>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=141>NOT_FORALL_THM</a>; <m c=5>TAUT</m> <t>`<a s=107>~</a>(A <a s=34>==&gt;</a> <a s=107>~</a>B) &lt;=&gt; A <a s=48>/\</a> B`</t>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=28>o_THM</a>] <a s=15>THEN</a> <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+     <m c=1>EXISTS_TAC</m> <t>`<a s=12>node_map</a> H (x:A)`</t> <a s=15>THEN</a>
+     <a s=24>ASM_SIMP_TAC</a>[<a s=142>lemma_dart_invariant</a>] <a s=15>THEN</a>
+     <a s=41>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=110>GEN_REWRITE_TAC</a> (<a s=143>LAND_CONV</a> <a s=85>o</a> <a s=112>DEPTH_CONV</a>) [<a s=125>SYM</a> <a href="#L305">th</a>]) <a s=15>THEN</a>
+     <a s=20>MP_TAC</a> (<a s=144>REWRITE_RULE</a>[<a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>] <a s=22>hypermap_lemma</a>) <a s=15>THEN</a>
+     <a s=42>SIMP_TAC</a>[]);;
+
+
+
+
+<c>(* LEMMA: is_no_double_joins (tame_5a) *)</c>
+<k>let</k> <d s=145>opposite_no_double_joints</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+                <m c=8>is_no_double_joins</m> <v>H</v> <a s=48>/\</a> <a s=33>plain_hypermap</a> <v>H</v>
+                                      <a s=34>==&gt;</a> <m c=8>is_no_double_joins</m> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<m c=9>is_no_double_joins</m>; <a s=150>edge_map_convolution</a>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=4>tuple_opposite_hypermap</a>; <a s=47>opposite_components</a>; <a s=37>edge_map</a>] <a s=15>THEN</a>
+     <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <m c=10>ABBREV_TAC</m> <t>`z:A = <a s=12>node_map</a> H y`</t> <a s=15>THEN</a>
+     <m c=10>ABBREV_TAC</m> <t>`u:A = <a s=12>node_map</a> H x`</t> <a s=15>THEN</a>
+     <a s=38>SUBGOAL_THEN</a> <t>`z:A = u:A <a s=34>==&gt;</a> x:A = y`</t> <a s=58>MATCH_MP_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=153>EXPAND_TAC</a> <g>"z"</g> <a s=15>THEN</a> <a s=153>EXPAND_TAC</a> <g>"u"</g> <a s=15>THEN</a>
+         <a s=42>SIMP_TAC</a>[<a s=154>node_map_injective</a>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> <a s=58>MATCH_MP_TAC</a> <a s=15>THEN</a>
+     <a s=38>SUBGOAL_THEN</a> <t>`<a s=49>node</a> H (y:A) = <a s=49>node</a> H x`</t> <a s=121>ASSUME_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a>
+         <a s=58>MATCH_MP_TAC</a> <a s=156>lemma_node_identity</a> <a s=15>THEN</a>
+         <a s=68>ASM_REWRITE_TAC</a>[];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+
+     <a s=51>REPEAT</a> <a s=53>CONJ_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=153>EXPAND_TAC</a> <g>"u"</g> <a s=15>THEN</a>
+         <a s=24>ASM_SIMP_TAC</a>[<a s=142>lemma_dart_invariant</a>];
+
+       <a s=38>SUBGOAL_THEN</a> <t>`<a s=49>node</a> H (u:A) = <a s=49>node</a> H y`</t> <a s=121>ASSUME_TAC</a> <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=156>lemma_node_identity</a> <a s=15>THEN</a>
+             <a s=68>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+             <a s=153>EXPAND_TAC</a> <g>"u"</g> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=158>node_refl</a>];
+           <a s=43>ALL_TAC</a>
+         ] <a s=15>THEN</a>
+         <a s=41>POP_ASSUM</a> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L353">th</a>]) <a s=15>THEN</a>
+         <a s=153>EXPAND_TAC</a> <g>"z"</g> <a s=15>THEN</a>
+         <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+         <a s=16>REWRITE_TAC</a>[<a s=158>node_refl</a>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+
+     <a s=68>ASM_REWRITE_TAC</a>[<a s=28>o_THM</a>] <a s=15>THEN</a>
+     <a s=38>SUBGOAL_THEN</a> <t>`<a s=8>!</a><v>v</v> <v>w</v>:A. <v>v</v> <a s=159>IN</a> <a s=49>node</a> H <v>w</v> <a s=34>==&gt;</a> <a s=12>node_map</a> H <v>v</v> <a s=159>IN</a> <a s=49>node</a> H (<a s=12>node_map</a> H <v>w</v>)`</t> <a s=58>MATCH_MP_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+         <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+         <a s=38>SUBGOAL_THEN</a> <t>`<a s=49>node</a> H (<a s=12>node_map</a> H (w:A)) = <a s=49>node</a> H w`</t> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L365">th</a>]) <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=156>lemma_node_identity</a> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=158>node_refl</a>];
+           <a s=43>ALL_TAC</a>
+         ] <a s=15>THEN</a>
+         <a s=68>ASM_REWRITE_TAC</a>[];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<a s=160>is_binary</a> <g>"IN"</g> <a s=85>o</a> <a s=88>concl</a>)) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=28>o_THM</a>] <a s=15>THEN</a>
+     <a s=153>EXPAND_TAC</a> <g>"z"</g> <a s=15>THEN</a> <a s=153>EXPAND_TAC</a> <g>"u"</g> <a s=15>THEN</a>
+     <a s=42>SIMP_TAC</a>[]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=161>plain_hypermap_edge</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+                                  <a s=33>plain_hypermap</a> <v>H</v> <a s=34>==&gt;</a> <a s=162>edge</a> <v>H</v> <v>x</v> = {<v>x</v>, <a s=39>edge_map</a> <v>H</v> <v>x</v>}`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=35>plain_hypermap</a>] <a s=15>THEN</a>
+     <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=163>edge</a>] <a s=15>THEN</a>
+     <a s=164>SPEC_TAC</a> (<t>`x:A`</t>, <t>`x:A`</t>) <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> <a s=165>lemma_orbit_convolution_map</a> <a s=15>THEN</a>
+     <a s=68>ASM_REWRITE_TAC</a>[]);;
+
+
+<c>(* LEMMA: no_loops (tame_4) *)</c>
+<k>let</k> <d s=166>opposite_no_loops</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+                                <a s=167>no_loops</a> <v>H</v> <a s=48>/\</a> <a s=33>plain_hypermap</a> <v>H</v>
+                                <a s=34>==&gt;</a> <a s=167>no_loops</a> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=168>no_loops</a>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=94>FIRST_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> (<k>fun</k> th -&gt; <a s=169>MATCH_MP</a> <a s=161>plain_hypermap_edge</a> <a href="#L400">th</a>)) <a s=15>THEN</a>
+     <a s=94>FIRST_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> (<k>fun</k> th -&gt; <a s=169>MATCH_MP</a> <a s=32>opposite_hypermap_plain</a> <a href="#L401">th</a>)) <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<a s=20>MP_TAC</a> <a s=85>o</a> (<k>fun</k> th -&gt; <a s=169>MATCH_MP</a> <a s=161>plain_hypermap_edge</a> <a href="#L402">th</a>)) <a s=15>THEN</a>
+     <a s=41>POP_ASSUM</a> <a s=20>MP_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=150>edge_map_convolution</a>] <a s=15>THEN</a>
+     <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L405">th</a>]) <a s=15>THEN</a>
+     <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>; <a s=37>edge_map</a>; <a s=4>tuple_opposite_hypermap</a>; <a s=28>o_THM</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=170>Collect_geom</a>.<a s=171>IN_SET2</a>] <a s=15>THEN</a>
+     <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=38>SUBGOAL_THEN</a> <t>`<a s=12>node_map</a> H (x:A) = <a s=12>node_map</a> H y <a s=34>==&gt;</a> x = y`</t> <a s=58>MATCH_MP_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=16>REWRITE_TAC</a>[<a s=154>node_map_injective</a>];
+       <a s=43>ALL_TAC</a>
+     ] <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> <a s=58>MATCH_MP_TAC</a> <a s=15>THEN</a>
+     <a s=53>CONJ_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=68>ASM_REWRITE_TAC</a>[<a s=28>o_THM</a>; <a s=170>Collect_geom</a>.<a s=171>IN_SET2</a>];
+       <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+         <a s=38>SUBGOAL_THEN</a> <t>`<a s=49>node</a> H (<a s=12>node_map</a> H (y:A)) = <a s=49>node</a> H y`</t> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L420">th</a>]) <a s=40>THENL</a>
+         [
+           <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=156>lemma_node_identity</a> <a s=15>THEN</a>
+             <a s=58>MATCH_MP_TAC</a> <a s=157>lemma_in_node1</a> <a s=15>THEN</a>
+             <a s=16>REWRITE_TAC</a>[<a s=158>node_refl</a>];
+           <a s=43>ALL_TAC</a>
+         ] <a s=15>THEN</a>
+         <a s=68>ASM_REWRITE_TAC</a>[]
+     ]);;
+
+
+
+<c>(* LEMMA: aux *)</c>
+<k>let</k> <d s=172>edge_CARD_dart</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+                             <a s=33>plain_hypermap</a> <v>H</v> <a s=48>/\</a> <m c=6>is_edge_nondegenerate</m> <v>H</v> <a s=34>==&gt;</a>
+                             <a s=173>CARD</a> (<a s=9>dart</a> <v>H</v>) = 2 <m c=11>*</m> <a s=177>number_of_edges</a> <v>H</v>`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=35>plain_hypermap</a>; <m c=7>is_edge_nondegenerate</m>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=178>number_of_edges</a>; <a s=179>edge_set</a>] <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> (<a s=144>REWRITE_RULE</a>[<a s=180>number_of_orbits</a>] <a s=181>lemma_card_eq</a>) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>] <a s=15>THEN</a>
+     <a s=51>REPEAT</a> <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <a s=20>MP_TAC</a> (<a s=182>SPECL</a> [<t>`(<a s=9>dart</a> H):A-&gt;bool`</t>; <t>`(<a s=39>edge_map</a> H):A-&gt;A`</t>] <a s=183>lemma_orbit_of_size_2</a>) <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=22>hypermap_lemma</a>] <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=16>REWRITE_TAC</a>[<a href="#L446">th</a>]) <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=21>SPEC</a> <t>`x:A`</t>) <a s=15>THEN</a>
+     <a s=84>FIRST_X_ASSUM</a> (<a s=20>MP_TAC</a> <a s=85>o</a> <a s=86>check</a> (<a s=126>is_eq</a> <a s=85>o</a> <a s=88>concl</a>)) <a s=15>THEN</a>
+     <a s=24>ASM_SIMP_TAC</a>[<a s=27>FUN_EQ_THM</a>; <a s=28>o_THM</a>; <a s=29>I_THM</a>]);;
+
+
+<c>(* LEMMA: aux *)</c>
+<k>let</k> <d s=184>edge_CARD</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+                        <a s=33>plain_hypermap</a> <v>H</v> <a s=48>/\</a> <m c=6>is_edge_nondegenerate</m> <v>H</v> <a s=34>==&gt;</a>
+                        <a s=177>number_of_edges</a> <v>H</v> = <a s=173>CARD</a> (<a s=9>dart</a> <v>H</v>) DIV 2`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<a s=121>ASSUME_TAC</a> <a s=85>o</a> (<k>fun</k> th -&gt; <a s=169>MATCH_MP</a> <a s=172>edge_CARD_dart</a> <a href="#L457">th</a>)) <a s=15>THEN</a>
+     <a s=58>MATCH_MP_TAC</a> <a s=155>EQ_SYM</a> <a s=15>THEN</a> <a s=58>MATCH_MP_TAC</a> <a s=185>DIV_UNIQ</a> <a s=15>THEN</a>
+     <m c=1>EXISTS_TAC</m> <t>`0`</t> <a s=15>THEN</a> <a s=68>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+     <a s=186>ARITH_TAC</a>);;
+
+
+
+
+<c>(* LEMMA: planar (tame_1b) *)</c>
+<k>let</k> <d s=187>opposite_planar</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+                <a s=188>planar_hypermap</a> <v>H</v> <a s=48>/\</a> <m c=6>is_edge_nondegenerate</m> <v>H</v> <a s=48>/\</a> <a s=33>plain_hypermap</a> <v>H</v>
+                              <a s=34>==&gt;</a> <a s=188>planar_hypermap</a> (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=189>planar_hypermap</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=190>number_of_nodes</a>; <a s=191>number_of_faces</a>; <a s=134>number_of_components</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=114>opposite_sets_of_components</a>] <a s=15>THEN</a>
+     <a s=44>DISCH_THEN</a> (<a s=192>CONJUNCTS_THEN2</a> <a s=20>MP_TAC</a> <a s=121>ASSUME_TAC</a>) <a s=15>THEN</a>
+     <a s=20>MP_TAC</a> (<a s=21>SPEC</a> <t>`opposite_hypermap (H:(A)hypermap)`</t> <a s=184>edge_CARD</a>) <a s=15>THEN</a>
+     <a s=24>ASM_SIMP_TAC</a>[<a s=32>opposite_hypermap_plain</a>; <a s=135>opposite_nondegenerate</a>] <a s=15>THEN</a>
+     <a s=20>MP_TAC</a> (<a s=21>SPEC</a> <t>`H:(A)hypermap`</t> <a s=184>edge_CARD</a>) <a s=15>THEN</a>
+     <a s=24>ASM_SIMP_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+
+
+<c>(* LEMMA: tame_8 *)</c>
+<k>let</k> <d s=193>CARD_faces1</d> = <m c=0>prove</m> (<t>`<a s=8>!</a> (<v>H</v>:(A)hypermap).
+        tame_8 <v>H</v>  <a s=34>==&gt;</a> tame_8 (opposite_hypermap <v>H</v>) `</t>,
+   <a s=16>REWRITE_TAC</a>[<a s=194>tame_8</a>; <a s=191>number_of_faces</a>; <a s=114>opposite_sets_of_components</a>]);;
+
+
+
+<c>(* LEMMA: tame_9a *)</c>
+<k>let</k> <d s=195>CARD_in_face</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+        tame_9a <v>H</v>   <a s=34>==&gt;</a> tame_9a (opposite_hypermap <v>H</v>) `</t>,
+   <a s=16>REWRITE_TAC</a>[<a s=196>tame_9a</a>; <a s=47>opposite_components</a>] <a s=15>THEN</a>
+     <a s=42>SIMP_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+<c>(* LEMMA: tame_10 *)</c>
+<k>let</k> <d s=197>CARD_nodes</d> = <m c=0>prove</m> (<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+        tame_10 <v>H</v> <a s=34>==&gt;</a> tame_10 (opposite_hypermap <v>H</v>)`</t>,
+   <a s=16>REWRITE_TAC</a>[<a s=198>tame_10</a>; <a s=114>opposite_sets_of_components</a>; <a s=190>number_of_nodes</a>]);;
+
+
+<c>(* LEMMA: tame_11a /\ tame_11b *)</c>
+<k>let</k> <d s=199>CARD_in_node</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap).
+        tame_11a <v>H</v>  <a s=48>/\</a> tame_11b <v>H</v> <a s=34>==&gt;</a>
+        tame_11a (opposite_hypermap <v>H</v>) <a s=48>/\</a> tame_11b (opposite_hypermap <v>H</v>)`</t>,
+   <a s=16>REWRITE_TAC</a>[<a s=200>tame_11a</a>; <a s=201>tame_11b</a>; <a s=47>opposite_components</a>] <a s=15>THEN</a>
+     <a s=42>SIMP_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=202>the_SAME_orbit_triangles</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+        set_of_triangles_meeting_node <v>H</v> <v>x</v> =
+               set_of_triangles_meeting_node (opposite_hypermap <v>H</v>) <v>x</v>`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=203>set_of_triangles_meeting_node</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=204>the_SAME_orbit_quadrilaterals</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+        set_of_quadrilaterals_meeting_node <v>H</v> <v>x</v> =
+               set_of_quadrilaterals_meeting_node (opposite_hypermap <v>H</v>) <v>x</v>`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=205>set_of_quadrilaterals_meeting_node</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>; <a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=206>the_SAME_orbit_exceptional</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+        set_of_exceptional_meeting_node <v>H</v> <v>x</v> =
+               set_of_exceptional_meeting_node (opposite_hypermap <v>H</v>) <v>x</v>`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=207>set_of_exceptional_meeting_node</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>; <a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=208>the_SAME_orbit_face</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap) <v>x</v>.
+        set_of_face_meeting_node <v>H</v> <v>x</v> = set_of_face_meeting_node (opposite_hypermap <v>H</v>) <v>x</v>`</t>,
+   <a s=51>REPEAT</a> <a s=14>GEN_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=209>set_of_face_meeting_node</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>; <a s=52>dart</a>; <a s=4>tuple_opposite_hypermap</a>]);;
+
+
+<c>(* LEMMA: general *)</c>
+<k>let</k> <d s=210>the_SAME_type</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v> (<v>x</v>:A). type_of_node <v>H</v> <v>x</v> = type_of_node (opposite_hypermap <v>H</v>) <v>x</v>`</t>,
+   <a s=16>REWRITE_TAC</a>[<a s=211>type_of_node</a>; <a s=69>PAIR_EQ</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=202>the_SAME_orbit_triangles</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=204>the_SAME_orbit_quadrilaterals</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=206>the_SAME_orbit_exceptional</a>]);;
+
+
+
+<c>(* LEMMA: tame_12o *)</c>
+<k>let</k> <d s=212>opposite_tame_12o</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap. tame_12o <v>H</v> <a s=34>==&gt;</a> tame_12o (opposite_hypermap <v>H</v>)`</t>,
+    <a s=16>REWRITE_TAC</a>[<a s=213>tame_12o</a>] <a s=15>THEN</a>
+      <a s=16>REWRITE_TAC</a>[<a s=214>node_type_exceptional_face</a>; <a s=215>exceptional_face</a>] <a s=15>THEN</a>
+      <a s=16>REWRITE_TAC</a>[<a s=216>node_exceptional_face</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=47>opposite_components</a>; <a s=18>GSYM</a> <a s=210>the_SAME_type</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=215>exceptional_face</a>; <a s=47>opposite_components</a>]);;
+
+
+<c>(* LEMMA: tame_13a *)</c>
+<k>let</k> <d s=217>opposite_tame_13a</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>H</v>:(A)hypermap.
+        tame_13a <v>H</v> <a s=34>==&gt;</a> tame_13a (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=218>tame_13a</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=219>admissible_weight</a>; <a s=220>adm_1</a>; <a s=221>adm_2</a>; <a s=222>adm_3</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=210>the_SAME_type</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=206>the_SAME_orbit_exceptional</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=204>the_SAME_orbit_quadrilaterals</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=202>the_SAME_orbit_triangles</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=208>the_SAME_orbit_face</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=47>opposite_components</a>] <a s=15>THEN</a>
+     <a s=23>STRIP_TAC</a> <a s=15>THEN</a>
+     <m c=1>EXISTS_TAC</m> <t>`w:(A-&gt;bool)-&gt;<a s=223>real</a>`</t> <a s=15>THEN</a>
+     <a s=68>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+     <a s=41>POP_ASSUM</a> <a s=20>MP_TAC</a> <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=224>total_weight</a>] <a s=15>THEN</a>
+     <a s=16>REWRITE_TAC</a>[<a s=114>opposite_sets_of_components</a>]);;
+
+
+
+
+<c>(* LEMMA: tame H ==&gt; tame (opposite H) *)</c>
+<k>let</k> <d s=225>tame_opposite_hypermap</d> = <m c=0>prove</m> ( <t>`<a s=8>!</a>(<v>H</v>:(A)hypermap). tame_planar_hypermap <v>H</v> <a s=34>==&gt;</a> tame_planar_hypermap (opposite_hypermap <v>H</v>)`</t>,
+    <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=16>REWRITE_TAC</a>[<a s=226>tame_planar_hypermap</a>; <a s=227>tame_1</a>; <a s=228>tame_2</a>; <a s=229>tame_3</a>; <a s=230>tame_4</a>; <a s=231>tame_5a</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=32>opposite_hypermap_plain</a>; <a s=187>opposite_planar</a>; <a s=131>opposite_hypermap_connected</a>; <a s=62>opposite_hypermap_simple</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=135>opposite_nondegenerate</a>; <a s=166>opposite_no_loops</a>; <a s=145>opposite_no_double_joints</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=193>CARD_faces1</a>; <a s=195>CARD_in_face</a>; <a s=197>CARD_nodes</a>; <a s=199>CARD_in_node</a>] <a s=15>THEN</a>
+      <a s=42>SIMP_TAC</a>[<a s=212>opposite_tame_12o</a>; <a s=217>opposite_tame_13a</a>]);;
+
+
+
+
+<c>(* LEMMA: the main result *)</c>
+<k>let</k> <d s=232>PPHEUFG</d> = <m c=0>prove</m> (<t>`<a s=8>!</a>(<v>H</v>:(A)hypermap). tame_planar_hypermap <v>H</v> &lt;=&gt; tame_planar_hypermap (opposite_hypermap <v>H</v>)`</t>,
+   <a s=14>GEN_TAC</a> <a s=15>THEN</a> <a s=122>EQ_TAC</a> <a s=40>THENL</a>
+     [
+       <a s=16>REWRITE_TAC</a>[<a s=225>tame_opposite_hypermap</a>];
+       <a s=36>DISCH_TAC</a> <a s=15>THEN</a>
+         <a s=71>ONCE_REWRITE_TAC</a>[<a s=18>GSYM</a> <a s=70>opposite_opposite_hypermap_eq_hypermap</a>] <a s=15>THEN</a>
+         <a s=58>MATCH_MP_TAC</a> <a s=225>tame_opposite_hypermap</a> <a s=15>THEN</a>
+         <a s=68>ASM_REWRITE_TAC</a>[]
+     ]);;
+
+
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../build/strictbuild.hl.html"],[356,""],[130,"../hypermap/hypermap.hl.html"],[352,"tame_defs.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[520,"../../../hol-light/trivia.ml.html"],[435,"../../../hol-light/Library/permutations.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[471,"../../../hol-light/class.ml.html"],[503,"../../../hol-light/pair.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[502,"../../../hol-light/nums.ml.html"],[493,"../../../hol-light/lib.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[99,"../fan/hypermap_and_fan.hl.html"],[519,"../../../hol-light/theorems.ml.html"],[513,"../../../hol-light/sets.ml.html"],[474,"../../../hol-light/drule.ml.html"],[152,"../leg/collect_geom.hl.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,15,0],[2,19,0],[3,18,0],[1,23,1],[4,907,115],[0,150,22],[5,4,0],[6,244,70],[2,95,696],[2,101,699],[7,19,17],[2,99,698],[8,15,161],[4,518,65],[4,134,8],[9,666,55],[3,186,36],[10,373,43],[2,92,13],[4,446,58],[6,249,31],[2,103,18],[4,688,89],[9,738,76],[8,357,50],[8,353,49],[11,35,3],[7,24,2],[7,36,4],[6,294,36],[8,161,27],[1,39,2],[2,180,718],[6,159,69],[2,180,40],[4,432,57],[2,97,15],[4,705,92],[2,97,697],[4,134,9],[4,259,34],[9,732,73],[4,177,14],[4,639,79],[2,913,156],[7,40,5],[1,57,3],[6,98,68],[2,124,701],[2,126,702],[4,183,16],[2,95,14],[4,538,67],[2,124,23],[2,99,16],[2,126,24],[2,101,17],[4,582,73],[2,13510,692],[4,474,64],[0,256,44],[1,77,4],[2,186,720],[2,186,42],[1,86,5],[6,286,35],[12,77,17],[9,675,59],[12,73,16],[1,100,6],[9,670,57],[4,392,50],[2,937,159],[6,316,39],[8,362,51],[1,117,7],[2,136,704],[13,75,564],[14,274,273],[15,44795,2797],[4,204,22],[16,165,21],[2,135,26],[4,698,91],[17,28,7],[17,95,20],[18,327,40],[19,492,52],[4,762,100],[13,2159,492],[0,156,28],[5,10,6],[16,69,36],[4,273,38],[14,334,57],[1,139,8],[6,326,71],[4,192,19],[19,405,40],[2,132,703],[2,131,25],[13,105,570],[14,49,270],[20,2659,1253],[4,410,55],[14,322,55],[6,429,74],[4,550,69],[4,544,68],[9,662,53],[10,139,22],[10,215,32],[1,243,9],[1,254,10],[2,165,712],[2,167,713],[2,153,708],[2,165,34],[2,167,35],[2,157,31],[4,249,32],[4,451,59],[11,171,19],[11,371,52],[10,66,7],[19,652,71],[2,152,30],[2,149,29],[2,142,28],[2,140,27],[1,284,11],[2,1000,733],[2,1000,161],[2,175,39],[1,291,12],[2,198,723],[3,30,105],[2,197,45],[3,30,2],[18,330,42],[11,245,29],[2,412,83],[10,145,23],[9,644,46],[1,313,13],[21,2490,120],[2,10647,786],[2,10647,600],[3,41,5],[2,4843,360],[9,748,79],[0,255,43],[9,766,80],[2,388,76],[22,25,2],[2,2141,266],[2,10680,605],[2,906,154],[23,39,680],[18,116,14],[1,384,14],[2,122,700],[2,122,22],[4,466,61],[2,1203,175],[1,395,15],[21,2488,119],[3,39,4],[24,501,17],[25,16,0],[25,364,61],[1,434,16],[23,2017,706],[13,130,572],[14,146,271],[26,54,373],[2,169,714],[2,169,36],[2,163,33],[2,160,32],[2,1185,174],[6,263,32],[2,4869,362],[1,453,17],[14,1155,175],[13,2190,493],[1,466,18],[2,182,719],[2,182,41],[2,171,37],[2,173,38],[4,620,75],[1,482,19],[3,153,28],[1,489,20],[3,156,29],[1,496,21],[3,160,30],[1,502,22],[3,164,31],[3,168,32],[1,511,23],[3,46,7],[1,521,24],[3,50,8],[1,530,25],[3,54,9],[1,540,26],[3,58,10],[1,548,27],[3,62,11],[1,557,28],[3,172,33],[3,68,12],[3,44,6],[3,72,13],[1,566,29],[3,176,34],[3,129,22],[3,115,19],[3,118,20],[3,124,21],[26,1556,379],[3,112,18],[1,587,30],[3,180,35],[3,136,23],[3,140,24],[3,144,25],[3,147,26],[3,150,27],[1,598,31]];window.HOLDOC_SETS=[[5,6,7],[60,61],[78,79,80],[90,91,92],[102,103,104],[123,124],[136,137],[138,139],[146,147],[148,149],[151,152],[174,175,176]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

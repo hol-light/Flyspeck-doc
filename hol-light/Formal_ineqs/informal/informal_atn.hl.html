@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_atn.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_atn.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_atn.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (18)</summary><ul class="outline"><li class="k-module"><a href="#L27" title="Informal_atn">Informal_atn</a></li>
+<li class="k-value"><a href="#L34" title="Informal_atn.halfatn_pos_hi">halfatn_pos_hi</a></li>
+<li class="k-value"><a href="#L43" title="Informal_atn.halfatn_pos_lo">halfatn_pos_lo</a></li>
+<li class="k-value"><a href="#L52" title="Informal_atn.halfatn4_pos_hi">halfatn4_pos_hi</a></li>
+<li class="k-value"><a href="#L57" title="Informal_atn.halfatn4_pos_lo">halfatn4_pos_lo</a></li>
+<li class="k-value"><a href="#L62" title="Informal_atn.fact">fact</a></li>
+<li class="k-value"><a href="#L66" title="Informal_atn.atn_tables">atn_tables</a></li>
+<li class="k-value"><a href="#L73" title="Informal_atn.x_pow_over_fact">x_pow_over_fact</a></li>
+<li class="k-value"><a href="#L78" title="Informal_atn.n_of_p_atn">n_of_p_atn</a></li>
+<li class="k-value"><a href="#L91" title="Informal_atn.mk_atn_upper">mk_atn_upper</a></li>
+<li class="k-value"><a href="#L95" title="Informal_atn.mk_atn_lower">mk_atn_lower</a></li>
+<li class="k-value"><a href="#L99" title="Informal_atn.atn_float_pos_high">atn_float_pos_high</a></li>
+<li class="k-value"><a href="#L119" title="Informal_atn.atn_float_pos_low">atn_float_pos_low</a></li>
+<li class="k-value"><a href="#L143" title="Informal_atn.atn_float_hi">atn_float_hi</a></li>
+<li class="k-value"><a href="#L150" title="Informal_atn.atn_float_lo">atn_float_lo</a></li>
+<li class="k-value"><a href="#L158" title="Informal_atn.atn_interval">atn_interval</a></li>
+<li class="k-value"><a href="#L165" title="Informal_atn.pi2_approx_array">pi2_approx_array</a></li>
+<li class="k-value"><a href="#L165" title="Informal_atn.pi_approx_array">pi_approx_array</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="informal_interval.hl.html">Formal_ineqs/informal/informal_interval.hl</a></li><li><a href="informal_poly.hl.html">Formal_ineqs/informal/informal_poly.hl</a></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="informal_asn_acs.hl.html">HOL Light: Formal_ineqs/informal/informal_asn_acs.hl</a></li><li><a href="informal_eval_interval.hl.html">HOL Light: Formal_ineqs/informal/informal_eval_interval.hl</a></li><li><a href="informal_matan.hl.html">HOL Light: Formal_ineqs/informal/informal_matan.hl</a></li><li><a href="informal_sin_cos.hl.html">HOL Light: Formal_ineqs/informal/informal_sin_cos.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="234"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: atn                                        *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_interval.hl.html"><g>"Formal_ineqs/informal/informal_interval.hl"</g></a>;;
+<a s=0>needs</a> <a href="informal_poly.hl.html"><g>"Formal_ineqs/informal/informal_poly.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Informal_atn_sig =
+  <k>sig</k>
+    <k>val</k> atn_float_lo : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> atn_float_hi : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> atn_interval : int -&gt; <a s=2>Informal_interval</a>.interval -&gt; <a s=2>Informal_interval</a>.interval
+    <k>val</k> pi_approx_array : <a s=2>Informal_interval</a>.interval array
+    <k>val</k> pi2_approx_array : <a s=2>Informal_interval</a>.interval array
+  <k>end</k>;;
+
+
+<k>module</k> <d s=3>Informal_atn</d> : Informal_atn_sig = <k>struct</k>
+
+<k>open</k> <a s=4>Num</a>;;
+<k>open</k> <a s=1>Informal_float</a>;;
+<k>open</k> <a s=2>Informal_interval</a>;;
+<k>open</k> <a s=5>Informal_poly</a>;;
+
+<k>let</k> <d s=6>halfatn_pos_hi</d> pp t =
+  <k>let</k> a = <a s=7>mul_float_lo</a> <a href="#L34">pp</a> <a href="#L34">t</a> <a href="#L34">t</a> <k>in</k>
+  <k>let</k> b = <a s=8>add_float_lo</a> <a href="#L34">pp</a> <m c=0>float1</m> <a href="#L35">a</a> <k>in</k>
+  <k>let</k> c = <a s=11>sqrt_float_lo</a> <a href="#L34">pp</a> <a href="#L36">b</a> <k>in</k>
+  <k>let</k> x1 = <a s=8>add_float_lo</a> <a href="#L34">pp</a> <a href="#L37">c</a> <m c=0>float1</m> <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=12>sign_float</a> <a href="#L38">x1</a> = <k>false</k>) <k>in</k>
+  <k>let</k> hi = <a s=13>div_float_hi</a> <a href="#L34">pp</a> <a href="#L34">t</a> <a href="#L38">x1</a> <k>in</k>
+    <a href="#L40">hi</a>;;
+
+<k>let</k> <d s=14>halfatn_pos_lo</d> pp t =
+  <k>let</k> a = <a s=15>mul_float_hi</a> <a href="#L43">pp</a> <a href="#L43">t</a> <a href="#L43">t</a> <k>in</k>
+  <k>let</k> b = <a s=16>add_float_hi</a> <a href="#L43">pp</a> <m c=0>float1</m> <a href="#L44">a</a> <k>in</k>
+  <k>let</k> c = <a s=17>sqrt_float_hi</a> <a href="#L43">pp</a> <a href="#L45">b</a> <k>in</k>
+  <k>let</k> r = <a s=16>add_float_hi</a> <a href="#L43">pp</a> <a href="#L46">c</a> <m c=0>float1</m> <k>in</k>
+  <k>let</k> lo = <a s=18>div_float_lo</a> <a href="#L43">pp</a> <a href="#L43">t</a> <a href="#L47">r</a> <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=12>sign_float</a> <a href="#L48">lo</a> = <k>false</k>) <k>in</k>
+    <a href="#L48">lo</a>;;
+
+<k>let</k> <d s=19>halfatn4_pos_hi</d> pp t =
+  <k>let</k> _ = <k>assert</k> (<a s=12>sign_float</a> <a href="#L52">t</a> = <k>false</k>) <k>in</k>
+  <k>let</k> f = <a s=6>halfatn_pos_hi</a> <a href="#L52">pp</a> <k>in</k>
+    <a href="#L54">f</a> (<a href="#L54">f</a> (<a href="#L54">f</a> (<a href="#L54">f</a> <a href="#L52">t</a>)));;
+
+<k>let</k> <d s=20>halfatn4_pos_lo</d> pp t =
+  <k>let</k> _ = <k>assert</k> (<a s=12>sign_float</a> <a href="#L57">t</a> = <k>false</k>) <k>in</k>
+  <k>let</k> f = <a s=14>halfatn_pos_lo</a> <a href="#L57">pp</a> <k>in</k>
+    <a href="#L59">f</a> (<a href="#L59">f</a> (<a href="#L59">f</a> (<a href="#L59">f</a> <a href="#L57">t</a>)));;
+
+<k>let</k> <k>rec</k> <d s=21>fact</d> n =
+  <k>if</k> <a s=22>sign_num</a> <a href="#L62">n</a> &lt;= 0 <k>then</k> <a s=4>Num</a>.<a s=23>num_of_int</a> 1 <k>else</k>
+    <a href="#L62">n</a> <a s=24>*/</a> <a s=21>fact</a> (<a href="#L62">n</a> <a s=25>-/</a> <a s=26>num_1</a>);;
+
+<k>let</k> <d s=27>atn_tables</d> pp n =
+  <k>let</k> t1 = <a s=28>map</a> (<k>fun</k> i -&gt; 4 * <a href="#L67">i</a> + 1) (0 <a s=29>--</a> (<a href="#L66">n</a> / 2)) <k>and</k>
+      t2 = <a s=28>map</a> (<k>fun</k> i -&gt; 4 * <a href="#L68">i</a> + 3) (0 <a s=29>--</a> ((<a href="#L66">n</a> + 1) / 2 - 1)) <k>in</k>
+  <k>let</k> f n = <k>if</k> <a href="#L69">n</a> = 1 <k>then</k> <a s=30>mk_num_interval</a> (<a s=4>Num</a>.<a s=23>num_of_int</a> <a href="#L69">n</a>) <k>else</k> <a s=31>inv_interval</a> <a href="#L66">pp</a> (<a s=30>mk_num_interval</a> (<a s=4>Num</a>.<a s=23>num_of_int</a> <a href="#L69">n</a>)) <k>in</k>
+    <a s=28>map</a> <a href="#L69">f</a> <a href="#L67">t1</a>, <a s=28>map</a> <a href="#L69">f</a> <a href="#L68">t2</a>;;
+
+<c>(* Computes x^k / k! *)</c>
+<k>let</k> <k>rec</k> <d s=32>x_pow_over_fact</d> x k =
+  <k>if</k> <a href="#L73">k</a> &lt;= 0 <k>then</k> 1. <k>else</k>
+    <a href="#L73">x</a> /. (float_of_int <a href="#L73">k</a>) *. <a s=32>x_pow_over_fact</a> <a href="#L73">x</a> (<a href="#L73">k</a> - 1);;
+
+<c>(* Computes i such that x^(2 * i + 1) / (2 * i + 1) &lt;= base^(-(p + 1)) and cond(i) *)</c>
+<k>let</k> <d s=33>n_of_p_atn</d> x pp cond = 
+  <k>let</k> t = (float_of_int <a s=34>Informal_nat</a>.<a s=35>arith_base</a>) ** (float_of_int (-<a href="#L78">pp</a> - 1)) <k>in</k>
+  <k>let</k> <k>rec</k> try_i i =
+    <k>let</k> _ = <k>if</k> <a href="#L80">i</a> &gt; 50 <k>then</k> failwith <g>"n_of_p_atn: cannot find i"</g> <k>else</k> () <k>in</k>
+      <k>if</k> <a href="#L78">cond</a> <a href="#L80">i</a> <k>then</k>
+	<k>let</k> d = float_of_int (2 * <a href="#L80">i</a> + 1) <k>in</k>
+	<k>let</k> r = (<a href="#L78">x</a> ** <a href="#L83">d</a>) /. <a href="#L83">d</a> <k>in</k>
+	  <k>if</k> <a href="#L84">r</a> &lt;= <a href="#L79">t</a> <k>then</k> <a href="#L80">i</a> <k>else</k> <a href="#L80">try_i</a> (<a href="#L80">i</a> + 1) 
+      <k>else</k>
+	<a href="#L80">try_i</a> (<a href="#L80">i</a> + 1)
+  <k>in</k>
+    <a href="#L80">try_i</a> 0;;
+
+<k>let</k> <d s=36>mk_atn_upper</d> pp =
+  <k>let</k> n = <a s=33>n_of_p_atn</a> 0.125 <a href="#L91">pp</a> (<k>fun</k> i -&gt; <a href="#L92">i</a> <k>land</k> 1 = 0) <k>in</k>
+    <a s=27>atn_tables</a> (<a href="#L91">pp</a> + 1) <a href="#L92">n</a>;;
+
+<k>let</k> <d s=37>mk_atn_lower</d> pp =
+  <k>let</k> n = <a s=33>n_of_p_atn</a> 0.125 <a href="#L95">pp</a> (<k>fun</k> i -&gt; <a href="#L96">i</a> <k>land</k> 1 = 1) <k>in</k>
+    <a s=27>atn_tables</a> (<a href="#L95">pp</a> + 1) <a href="#L96">n</a>;;
+
+<k>let</k> <d s=38>atn_float_pos_high</d> =
+  <k>let</k> tables = Array.init 21 <a s=36>mk_atn_upper</a> <k>and</k>
+      float16 = <a s=39>mk_float</a> 16 0 <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = tables.(<a href="#L102">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L102">pp</a> + 1 <k>in</k>
+      <k>let</k> t = <a s=19>halfatn4_pos_hi</a> <a href="#L104">pp</a> <a href="#L102">x</a> <k>in</k>
+      <k>let</k> t4_high = <a s=40>eval_pow4_high</a> <a href="#L104">pp</a> <a href="#L105">t</a> <k>in</k>
+      <k>let</k> m, t4_low = <a s=41>eval_pow2_pow4_low</a> <a href="#L104">pp</a> <a href="#L105">t</a> <k>in</k>
+      <k>let</k> a = <a s=42>eval_high_poly_f_pos_pos</a> <a href="#L104">pp</a> <a href="#L103">cs1</a> <a href="#L106">t4_high</a> <k>in</k>
+      <k>let</k> b = <a s=43>eval_low_poly_f_pos_pos</a> <a href="#L104">pp</a> cs2 t4_low <k>in</k>
+      <k>let</k> n = <a s=7>mul_float_lo</a> <a href="#L104">pp</a> <a href="#L107">m</a> <a href="#L109">b</a> <k>in</k>
+      <k>let</k> c = <a s=44>sub_float_hi</a> <a href="#L104">pp</a> <a href="#L108">a</a> <a href="#L110">n</a> <k>in</k>
+      <k>let</k> r = <a s=15>mul_float_hi</a> <a href="#L104">pp</a> <a href="#L105">t</a> <a href="#L111">c</a> <k>in</k>
+      <k>let</k> hi = <a s=15>mul_float_hi</a> <a href="#L104">pp</a> <a href="#L101">float16</a> <a href="#L112">r</a> <k>in</k>
+	<k>if</k> not (<a s=45>lt_float</a> <a href="#L105">t</a> <m c=0>float1</m>) <k>then</k>
+	  failwith <g>"Informal.atn_float_pos_high: t &gt;= 1"</g>
+	<k>else</k>
+	  <a href="#L113">hi</a>;;
+
+<k>let</k> <d s=46>atn_float_pos_low</d> =
+  <k>let</k> tables = Array.init 21 <a s=37>mk_atn_lower</a> <k>and</k>
+      float16 = <a s=39>mk_float</a> 16 0 <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = tables.(<a href="#L122">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L122">pp</a> + 1 <k>in</k>
+      <k>let</k> t = <a s=20>halfatn4_pos_lo</a> <a href="#L124">pp</a> <a href="#L122">x</a> <k>in</k>
+      <k>let</k> t4_low = <a s=47>eval_pow4_low</a> <a href="#L124">pp</a> <a href="#L125">t</a> <k>in</k>
+      <k>let</k> m, t4_high = <a s=48>eval_pow2_pow4_high</a> <a href="#L124">pp</a> <a href="#L125">t</a> <k>in</k>
+      <k>let</k> a = <a s=43>eval_low_poly_f_pos_pos</a> <a href="#L124">pp</a> <a href="#L123">cs1</a> <a href="#L126">t4_low</a> <k>in</k>
+      <k>let</k> b = <a s=42>eval_high_poly_f_pos_pos</a> <a href="#L124">pp</a> cs2 t4_high <k>in</k>
+      <k>let</k> n = <a s=15>mul_float_hi</a> <a href="#L124">pp</a> <a href="#L127">m</a> <a href="#L129">b</a> <k>in</k>
+      <k>let</k> c = <a s=49>sub_float_lo</a> <a href="#L124">pp</a> <a href="#L128">a</a> <a href="#L130">n</a> <k>in</k>
+      <k>let</k> r = <a s=7>mul_float_lo</a> <a href="#L124">pp</a> <a href="#L125">t</a> <a href="#L131">c</a> <k>in</k>
+      <k>let</k> lo = <a s=7>mul_float_lo</a> <a href="#L124">pp</a> <a href="#L121">float16</a> <a href="#L132">r</a> <k>in</k>
+	<k>if</k> <a s=12>sign_float</a> <a href="#L133">lo</a> <k>then</k>
+	  <m c=1>float0</m>
+	<k>else</k>
+	  <k>if</k> not (<a s=45>lt_float</a> <a href="#L125">t</a> <m c=0>float1</m>) <k>then</k>
+	    failwith <g>"Informal.atn_float_pos_low: t &gt;= 1"</g>
+	  <k>else</k>
+	    <a href="#L133">lo</a>;;
+
+
+<k>let</k> <d s=52>atn_float_hi</d> pp x =
+  <k>if</k> not (<a s=12>sign_float</a> <a href="#L143">x</a>) <k>then</k>
+    <a s=38>atn_float_pos_high</a> <a href="#L143">pp</a> <a href="#L143">x</a>
+  <k>else</k>
+    <k>let</k> lo = <a s=46>atn_float_pos_low</a> <a href="#L143">pp</a> (<a s=53>abs_float</a> <a href="#L143">x</a>) <k>in</k>
+      <a s=54>neg_float</a> <a href="#L147">lo</a>;;
+
+<k>let</k> <d s=55>atn_float_lo</d> pp x =
+  <k>if</k> not (<a s=12>sign_float</a> <a href="#L150">x</a>) <k>then</k>
+    <a s=46>atn_float_pos_low</a> <a href="#L150">pp</a> <a href="#L150">x</a>
+  <k>else</k>
+    <k>let</k> hi = <a s=38>atn_float_pos_high</a> <a href="#L150">pp</a> (<a s=53>abs_float</a> <a href="#L150">x</a>) <k>in</k>
+      <a s=54>neg_float</a> <a href="#L154">hi</a>;;
+
+
+<k>let</k> <d s=56>atn_interval</d> pp i =
+  <k>let</k> a, b = <a s=57>dest_interval</a> <a href="#L158">i</a> <k>in</k>
+  <k>let</k> lo = <a s=55>atn_float_lo</a> <a href="#L158">pp</a> <a href="#L159">a</a> <k>and</k>
+      hi = <a s=52>atn_float_hi</a> <a href="#L158">pp</a> <a s=58>b</a> <k>in</k>
+    <m c=2>mk_interval</m> (<a href="#L160">lo</a>, <a href="#L161">hi</a>);;
+
+
+<k>let</k> <d s=61>pi_approx_array</d>, <d s=62>pi2_approx_array</d> =
+  <k>let</k> pp = 20 <k>in</k>
+  <k>let</k> x = <a s=63>one_interval</a> <k>in</k>
+  <k>let</k> r1 = <a s=56>atn_interval</a> <a href="#L166">pp</a> <a href="#L167">x</a> <k>in</k>
+  <k>let</k> r2 = <a s=64>mul_interval</a> <a href="#L166">pp</a> (<a s=65>mk_small_num_interval</a> 4) <a href="#L168">r1</a> <k>in</k>
+  <k>let</k> float_pi = <a href="#L169">r2</a> <k>in</k>
+  <k>let</k> float_pi2 = <a s=66>div_interval</a> <a href="#L166">pp</a> <a href="#L170">float_pi</a> <a s=67>two_interval</a> <k>in</k>
+  <k>let</k> pi_int0 = <a s=65>mk_small_num_interval</a> 0 <k>in</k>
+  <k>let</k> pi2_int0 = <a href="#L172">pi_int0</a> <k>in</k>
+  <k>let</k> pi = Array.init 19 (<k>fun</k> i -&gt; <k>if</k> <a href="#L174">i</a> = 0 <k>then</k> <a href="#L172">pi_int0</a> <k>else</k> <a s=68>round_interval</a> <a href="#L174">i</a> <a href="#L170">float_pi</a>) <k>and</k>
+      pi2 = Array.init 19 (<k>fun</k> i -&gt; <k>if</k> <a href="#L175">i</a> = 0 <k>then</k> <a href="#L173">pi2_int0</a> <k>else</k> <a s=68>round_interval</a> <a href="#L175">i</a> <a href="#L171">float_pi2</a>) <k>in</k>
+    <a href="#L174">pi</a>, <a href="#L175">pi2</a>;;
+
+<k>end</k>;;
+
+<c>(******************)</c>
+
+<c>(*
+
+needs "Formal_ineqs/trig/atn_eval.hl";;
+
+#install_printer print_ifloat;;
+#install_printer print_interval;;
+
+let x = mk_float 0 0 and
+    y = mk_float (-1) 0;;
+
+let i1 = mk_interval (y, x) and
+    i2 = mk_interval (x, x) and
+    i3 = mk_interval (y, y);;
+
+let x_tm, y_tm =
+  let mk = Arith_float.mk_float in
+    mk 0 0, mk (-1) 0;;
+
+let i1_th, i2_th, i3_th =
+  let mk = (PURE_REWRITE_RULE[GSYM Float_theory.FLOAT_NEG_T] o More_float.RULE o ASSUME) in
+    mk `interval_arith y (-- &amp;1, &amp;0)`,
+    mk `interval_arith z (&amp;0, &amp;0)`,
+    mk `interval_arith u (-- &amp;1, -- &amp;1)`;;
+
+let pp = 10;;
+
+atn_float_pos_high pp x;;
+atn_float_hi pp x;;
+Atn_eval.float_atn_hi pp x_tm;;
+
+atn_float_pos_low pp x;;
+atn_float_lo pp x;;
+Atn_eval.float_atn_lo pp x_tm;;
+
+atn_float_hi pp y;;
+Atn_eval.float_atn_hi pp y_tm;;
+
+atn_float_lo pp y;;
+Atn_eval.float_atn_lo pp y_tm;;
+
+atn_interval pp i1;;
+Atn_eval.float_interval_atn pp i1_th;;
+
+atn_interval pp i2;;
+Atn_eval.float_interval_atn pp i2_th;;
+
+atn_interval pp i3;;
+Atn_eval.float_interval_atn pp i3_th;;
+
+pi_approx_array.(18);;
+Atn_eval.pi_approx_array.(18);;
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[381,"informal_float.hl.html"],[382,"informal_interval.hl.html"],[378,""],[464,"../../bignum_zarith.ml.html"],[386,"informal_poly.hl.html"],[6,"../../../src/azure/flyspeck-nat/sharp_ineqs.hl.html"],[493,"../../lib.ml.html"],[385,"informal_nat.hl.html"],[402,"../taylor/m_taylor.hl.html"],[517,"../../tactics.ml.html"],[373,"../arith/interval_arith.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,69,0],[2,51,0],[3,27,0],[4,9,0],[5,31,0],[3,34,1],[1,297,37],[1,368,43],[1,104,8],[6,183,10],[1,424,47],[1,161,17],[1,342,40],[3,43,2],[1,311,38],[1,392,44],[1,442,48],[1,327,39],[3,52,3],[3,57,4],[3,62,5],[4,75,23],[4,12,3],[4,132,39],[4,128,37],[7,396,69],[3,66,6],[7,48,12],[7,188,33],[2,70,4],[2,187,20],[3,73,7],[3,78,8],[8,56,0],[8,63,1],[3,91,9],[3,95,10],[3,99,11],[1,93,4],[5,91,6],[5,103,9],[5,44,2],[5,65,3],[1,419,46],[1,251,31],[3,119,12],[5,95,7],[5,99,8],[1,418,45],[1,103,7],[9,60,6],[3,143,13],[1,227,26],[1,222,25],[3,150,14],[3,158,15],[2,81,10],[10,982,124],[2,67,3],[11,67,15],[3,165,16],[3,165,17],[2,78,8],[2,116,18],[2,73,5],[2,157,19],[2,79,9],[2,83,11]];window.HOLDOC_SETS=[[9,10],[50,51],[59,60]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

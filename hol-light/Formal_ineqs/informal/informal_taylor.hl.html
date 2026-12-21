@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_taylor.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_taylor.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_taylor.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (34)</summary><ul class="outline"><li class="k-module"><a href="#L18" title="Informal_taylor">Informal_taylor</a></li>
+<li class="k-value"><a href="#L51" title="Informal_taylor.float_0">float_0</a></li>
+<li class="k-value"><a href="#L52" title="Informal_taylor.float_1">float_1</a></li>
+<li class="k-value"><a href="#L53" title="Informal_taylor.float_2">float_2</a></li>
+<li class="k-value"><a href="#L55" title="Informal_taylor.float_inv2">float_inv2</a></li>
+<li class="k-value"><a href="#L58" title="Informal_taylor.convert_to_float_list">convert_to_float_list</a></li>
+<li class="k-value"><a href="#L67" title="Informal_taylor.mk_m_center_domain">mk_m_center_domain</a></li>
+<li class="k-value"><a href="#L87" title="Informal_taylor.eval_m_taylor">eval_m_taylor</a></li>
+<li class="k-value"><a href="#L113" title="Informal_taylor.mk_eval_function">mk_eval_function</a></li>
+<li class="k-value"><a href="#L124" title="Informal_taylor.error_mul_f2_hi">error_mul_f2_hi</a></li>
+<li class="k-value"><a href="#L129" title="Informal_taylor.eval_m_taylor_error">eval_m_taylor_error</a></li>
+<li class="k-value"><a href="#L141" title="Informal_taylor.eval_m_taylor_upper_bound">eval_m_taylor_upper_bound</a></li>
+<li class="k-value"><a href="#L152" title="Informal_taylor.eval_m_taylor_lower_bound">eval_m_taylor_lower_bound</a></li>
+<li class="k-value"><a href="#L164" title="Informal_taylor.eval_m_taylor_bound">eval_m_taylor_bound</a></li>
+<li class="k-value"><a href="#L178" title="Informal_taylor.eval_m_taylor_partial_upper">eval_m_taylor_partial_upper</a></li>
+<li class="k-value"><a href="#L191" title="Informal_taylor.eval_m_taylor_partial_lower">eval_m_taylor_partial_lower</a></li>
+<li class="k-value"><a href="#L204" title="Informal_taylor.eval_m_taylor_partial_bound">eval_m_taylor_partial_bound</a></li>
+<li class="k-value"><a href="#L219" title="Informal_taylor.eval_m_taylor_add">eval_m_taylor_add</a></li>
+<li class="k-value"><a href="#L231" title="Informal_taylor.eval_m_taylor_sub">eval_m_taylor_sub</a></li>
+<li class="k-value"><a href="#L243" title="Informal_taylor.eval_m_taylor_mul">eval_m_taylor_mul</a></li>
+<li class="k-value"><a href="#L273" title="Informal_taylor.eval_m_taylor_neg">eval_m_taylor_neg</a></li>
+<li class="k-value"><a href="#L284" title="Informal_taylor.eval_m_taylor_abs">eval_m_taylor_abs</a></li>
+<li class="k-value"><a href="#L292" title="Informal_taylor.eval_m_taylor_pow2">eval_m_taylor_pow2</a></li>
+<li class="k-value"><a href="#L318" title="Informal_taylor.eval_m_taylor_pow">eval_m_taylor_pow</a></li>
+<li class="k-value"><a href="#L357" title="Informal_taylor.eval_m_taylor_inv">eval_m_taylor_inv</a></li>
+<li class="k-value"><a href="#L388" title="Informal_taylor.eval_m_taylor_sqrt">eval_m_taylor_sqrt</a></li>
+<li class="k-value"><a href="#L419" title="Informal_taylor.eval_m_taylor_exp">eval_m_taylor_exp</a></li>
+<li class="k-value"><a href="#L449" title="Informal_taylor.eval_m_taylor_log">eval_m_taylor_log</a></li>
+<li class="k-value"><a href="#L481" title="Informal_taylor.eval_m_taylor_matan">eval_m_taylor_matan</a></li>
+<li class="k-value"><a href="#L511" title="Informal_taylor.eval_m_taylor_atn">eval_m_taylor_atn</a></li>
+<li class="k-value"><a href="#L545" title="Informal_taylor.eval_m_taylor_cos">eval_m_taylor_cos</a></li>
+<li class="k-value"><a href="#L575" title="Informal_taylor.eval_m_taylor_sin">eval_m_taylor_sin</a></li>
+<li class="k-value"><a href="#L606" title="Informal_taylor.eval_m_taylor_asn">eval_m_taylor_asn</a></li>
+<li class="k-value"><a href="#L640" title="Informal_taylor.eval_m_taylor_acs">eval_m_taylor_acs</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="informal_eval_interval.hl.html">Formal_ineqs/informal/informal_eval_interval.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="informal_search.hl.html">HOL Light: Formal_ineqs/informal/informal_search.hl</a></li><li><a href="informal_verifier.hl.html">HOL Light: Formal_ineqs/informal/informal_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="673"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal taylor intervals                                                  *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="../misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<a s=0>needs</a> <a href="informal_eval_interval.hl.html"><g>"Formal_ineqs/informal/informal_eval_interval.hl"</g></a>;;
+
+
+<k>module</k> <d s=1>Informal_taylor</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Informal_interval</a>;;
+<k>open</k> <a s=4>Informal_float</a>;;
+<k>open</k> <a s=5>Informal_exp</a>;;
+<k>open</k> <a s=6>Informal_log</a>;;
+<k>open</k> <a s=7>Informal_atn</a>;;
+<k>open</k> <a s=8>Informal_asn_acs</a>;;
+<k>open</k> <a s=9>Informal_sin_cos</a>;;
+<k>open</k> <a s=10>Informal_matan</a>;;
+<k>open</k> <a s=11>Informal_eval_interval</a>;;
+
+
+<k>type</k> <a s=12>m_cell_domain</a> = 
+{
+  lo : ifloat list;
+  hi : ifloat list;
+  y : ifloat list;
+  w : ifloat list;
+};;
+
+
+<k>type</k> <a s=13>m_taylor_interval</a> =
+{
+  n : int;
+  domain : <a s=12>m_cell_domain</a>;
+  f : <a s=14>interval</a>;
+  df : <a s=14>interval</a> list;
+  ddf : <a s=14>interval</a> list list; 
+};;
+
+
+<k>let</k> <d s=15>float_0</d> = <a s=16>mk_small_num_float</a> 0 <k>and</k>
+    <d s=17>float_1</d> = <a s=16>mk_small_num_float</a> 1 <k>and</k>
+    <d s=18>float_2</d> = <a s=16>mk_small_num_float</a> 2;;
+
+<k>let</k> <d s=19>float_inv2</d> = <a s=20>div_float_lo</a> 1 <a s=17>float_1</a> <a s=18>float_2</a>;;
+
+<c>(* convert_to_float_list *)</c>
+<k>let</k> <d s=21>convert_to_float_list</d> pp lo_flag list_tm =
+  <k>let</k> tms = <a s=22>dest_list</a> <a href="#L58">list_tm</a> <k>in</k>
+  <k>let</k> i_funs = <a s=23>map</a> <a s=24>build_interval_fun</a> <a href="#L59">tms</a> <k>in</k>
+  <k>let</k> ints = <a s=23>map</a> (<k>fun</k> f -&gt; <a s=25>eval_interval_fun</a> <a href="#L58">pp</a> <a href="#L61">f</a> [] []) <a href="#L60">i_funs</a> <k>in</k>
+  <k>let</k> extract = (<k>if</k> <a href="#L58">lo_flag</a> <k>then</k> fst <k>else</k> snd) <a s=26>o</a> <a s=27>dest_interval</a> <k>in</k>
+    <a s=23>map</a> <a href="#L62">extract</a> <a href="#L61">ints</a>;;
+
+
+<c>(* mk_m_center_domain *)</c>
+<k>let</k> <d s=28>mk_m_center_domain</d> pp x_list z_list =
+  <k>let</k> y_list =
+    <k>let</k> ( * ), (+) = <a s=29>mul_float_eq</a>, <a s=30>add_float_hi</a> <a href="#L67">pp</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> x z -&gt; <k>if</k> <a s=32>eq_float</a> <a href="#L70">x</a> <a href="#L70">z</a> <k>then</k> <a href="#L70">x</a> <k>else</k> <a s=19>float_inv2</a> * (<a href="#L70">x</a> + <a href="#L70">z</a>)) <a href="#L67">x_list</a> <a href="#L67">z_list</a> <k>in</k>
+
+  <c>(* test: x &lt;= y &lt;= z *)</c>
+  <k>let</k> flag1 = <a s=33>itlist2</a> (<k>fun</k> x y a -&gt; <a s=34>le_float</a> <a href="#L73">x</a> <a href="#L73">y</a> &amp;&amp; <a href="#L73">a</a>) <a href="#L67">x_list</a> <a href="#L68">y_list</a> <k>true</k> <k>and</k>
+      flag2 = <a s=33>itlist2</a> (<k>fun</k> y z a -&gt; <a s=34>le_float</a> <a href="#L74">y</a> <a href="#L74">z</a> &amp;&amp; <a href="#L74">a</a>) <a href="#L68">y_list</a> <a href="#L67">z_list</a> <k>true</k> <k>in</k>
+    <k>if</k> not <a href="#L73">flag1</a> || not <a href="#L74">flag2</a> <k>then</k>
+      failwith <g>"mk_m_center_domain: ~(x &lt;= y &lt;= z)"</g>
+    <k>else</k>
+      <k>let</k> w_list =
+	<k>let</k> (-) = <a s=35>sub_float_hi</a> <a href="#L67">pp</a> <k>in</k>
+	<k>let</k> w1 = <a s=31>map2</a> (-) <a href="#L68">y_list</a> <a href="#L67">x_list</a> <k>in</k>
+	<k>let</k> w2 = <a s=31>map2</a> (-) <a href="#L67">z_list</a> <a href="#L68">y_list</a> <k>in</k>
+	  <a s=31>map2</a> <a s=36>max_float</a> <a href="#L80">w1</a> <a href="#L81">w2</a> <k>in</k>
+	{lo = <a href="#L67">x_list</a>; hi = <a href="#L67">z_list</a>; y = <a href="#L68">y_list</a>; w = <a href="#L78">w_list</a>};;
+
+
+<c>(* eval_m_taylor (pp0 for initial evaluation of constants) *)</c>
+<k>let</k> <d s=37>eval_m_taylor</d> pp0 f_tm partials partials2 =
+  <k>let</k> build = <a s=38>eval_constants</a> <a href="#L87">pp0</a> <a s=26>o</a> <a s=24>build_interval_fun</a> <a s=26>o</a> snd <a s=26>o</a> <a s=39>dest_abs</a> <k>in</k>
+  <k>let</k> f = <a href="#L88">build</a> <a href="#L87">f_tm</a> <k>in</k>
+  <k>let</k> n = <a s=40>length</a> <a href="#L87">partials</a> <k>in</k>
+  <c>(* Verify that the list of second partial derivatives is correct *)</c>
+  <k>let</k> _ =  <a s=31>map2</a> (<k>fun</k> i list -&gt; <k>if</k> <a s=40>length</a> <a href="#L92">list</a> &lt;&gt; <a href="#L92">i</a> <k>then</k> 
+		   failwith <g>"eval_m_taylor: incorrect partials2"</g> <k>else</k> ()) (1<a s=41>--</a><a href="#L90">n</a>) <a href="#L87">partials2</a> <k>in</k>
+  <k>let</k> dfs = <a s=23>map</a> (<a href="#L88">build</a> <a s=26>o</a> <a s=42>rand</a> <a s=26>o</a> <a s=43>concl</a>) <a href="#L87">partials</a> <k>in</k>
+  <k>let</k> d2fs = <a s=23>map</a> (<a href="#L88">build</a> <a s=26>o</a> <a s=42>rand</a> <a s=26>o</a> <a s=43>concl</a>) (List.flatten <a href="#L87">partials2</a>) <k>in</k>
+  <k>let</k> f_dfs_list = <a s=44>find_and_replace_all</a> (<a href="#L89">f</a> :: <a href="#L94">dfs</a>) [] <k>in</k>
+  <k>let</k> <k>rec</k> shape_list dd i =
+    <k>if</k> <a href="#L97">i</a> &gt;= <a href="#L90">n</a> <k>then</k> [<a href="#L97">dd</a>] <k>else</k>
+      <k>let</k> l1, l2 = <a s=45>chop_list</a> <a href="#L97">i</a> <a href="#L97">dd</a> <k>in</k>
+	<a href="#L99">l1</a> :: <a href="#L97">shape_list</a> l2 (<a href="#L97">i</a> + 1) <k>in</k>
+  <k>let</k> d2fs_list = <a s=44>find_and_replace_all</a> <a href="#L95">d2fs</a> [] <k>in</k>
+    <k>fun</k> p_lin p_second domain -&gt;
+      <k>let</k> y_ints = <a s=23>map</a> (<k>fun</k> y -&gt; <m c=0>mk_interval</m> (<a href="#L103">y</a>, <a href="#L103">y</a>)) domain.y <k>in</k>
+      <k>let</k> xz_ints = <a s=23>map</a> <m c=0>mk_interval</m> (<a s=48>zip</a> domain.lo domain.hi) <k>in</k>
+      <k>let</k> f_dfs_vals = <a s=49>eval_interval_fun_list</a> <a href="#L102">p_lin</a> <a href="#L96">f_dfs_list</a> <a href="#L103">y_ints</a> <k>in</k>
+      <k>let</k> d2fs_vals = <a s=49>eval_interval_fun_list</a> <a href="#L102">p_second</a> <a href="#L101">d2fs_list</a> <a href="#L104">xz_ints</a> <k>in</k>
+	{<a href="#L90">n</a> = <a href="#L90">n</a>; <a href="#L102">domain</a> = <a href="#L102">domain</a>;
+	 <a href="#L89">f</a> = <a s=50>hd</a> <a href="#L105">f_dfs_vals</a>; df = <a s=51>tl</a> <a href="#L105">f_dfs_vals</a>;
+	ddf = <a href="#L97">shape_list</a> <a href="#L106">d2fs_vals</a> 1};;
+
+
+<c>(* mk_eval_function *)</c>
+<k>let</k> <d s=52>mk_eval_function</d> pp0 f_tm =
+  <k>let</k> build = <a s=38>eval_constants</a> <a href="#L113">pp0</a> <a s=26>o</a> <a s=24>build_interval_fun</a> <a s=26>o</a> snd <a s=26>o</a> <a s=39>dest_abs</a> <k>in</k>
+  <k>let</k> f = <a href="#L114">build</a> <a href="#L113">f_tm</a> <k>in</k>
+  <k>let</k> f_list = <a s=44>find_and_replace_all</a> [<a href="#L115">f</a>] [] <k>in</k>
+    <k>fun</k> pp x_list z_list -&gt;
+      <k>let</k> xz_ints = <a s=23>map</a> <m c=0>mk_interval</m> (<a s=48>zip</a> <a href="#L117">x_list</a> <a href="#L117">z_list</a>) <k>in</k>
+      <k>let</k> f_val = <a s=49>eval_interval_fun_list</a> <a href="#L117">pp</a> <a href="#L116">f_list</a> <a href="#L118">xz_ints</a> <k>in</k>
+	<a s=50>hd</a> <a href="#L119">f_val</a>;;
+
+
+<c>(* error_mul_f2_hi *)</c>
+<k>let</k> <d s=53>error_mul_f2_hi</d> pp a int = <a s=54>mul_float_hi</a> <a href="#L124">pp</a> <a href="#L124">a</a> (<a s=55>iabs_interval</a> <a href="#L124">int</a>);;
+
+
+<c>(* eval_m_taylor_error *)</c>
+<c>(* sum_{i = 1}^n (w_i * (f_ii * w_i + 2 * sum_{j = 1}^{i - 1} w_j * f_ij)) *)</c>
+<k>let</k> <d s=56>eval_m_taylor_error</d> pp ti =
+  <k>let</k> w = ti.domain.w <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a>ti.n <k>in</k>
+  <k>let</k> ( * ), ( + ) = <a s=54>mul_float_hi</a> <a href="#L129">pp</a>, <a s=30>add_float_hi</a> <a href="#L129">pp</a> <k>in</k>
+  <k>let</k> mul_wdd = <a s=31>map2</a> (<k>fun</k> list i -&gt; <a s=57>my_map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L129">pp</a>) <a href="#L130">w</a> <a href="#L133">list</a>) ti.ddf <a href="#L131">ns</a> <k>in</k>
+  <k>let</k> sums1 = <a s=23>map</a> (<a s=58>end_itlist</a> ( + ) <a s=26>o</a> <a s=59>butlast</a>) (<a s=51>tl</a> <a href="#L133">mul_wdd</a>) <k>in</k>
+  <k>let</k> sums2 = (<a s=50>hd</a> <a s=26>o</a> <a s=50>hd</a>) <a href="#L133">mul_wdd</a> :: <a s=31>map2</a> (<k>fun</k> list t1 -&gt; <a s=60>last</a> <a href="#L135">list</a> + <a s=18>float_2</a> * <a href="#L135">t1</a>) (<a s=51>tl</a> <a href="#L133">mul_wdd</a>) <a href="#L134">sums1</a> <k>in</k>
+  <k>let</k> sums = <a s=31>map2</a> ( * ) <a href="#L130">w</a> <a href="#L135">sums2</a> <k>in</k>
+    <a s=58>end_itlist</a> ( + ) <a href="#L136">sums</a>;;
+    
+
+<c>(* eval_m_taylor_upper_bound *)</c>
+<k>let</k> <d s=61>eval_m_taylor_upper_bound</d> pp ti =
+  <k>let</k> f_hi = (snd <a s=26>o</a> <a s=27>dest_interval</a>) ti.f <k>in</k>
+  <k>let</k> error = <a s=56>eval_m_taylor_error</a> <a href="#L141">pp</a> <a href="#L141">ti</a> <k>in</k>
+  <k>let</k> ( * ), ( + ) = <a s=54>mul_float_hi</a> <a href="#L141">pp</a>, <a s=30>add_float_hi</a> <a href="#L141">pp</a> <k>in</k>
+  <k>let</k> sum2 =
+    <k>let</k> mul_wd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L141">pp</a>) ti.domain.w ti.df <k>in</k>
+      <a s=58>end_itlist</a> ( + ) <a href="#L146">mul_wd</a> <k>in</k>
+  <k>let</k> a = <a href="#L145">sum2</a> + <a s=19>float_inv2</a> * <a href="#L143">error</a> <k>in</k>
+    <a href="#L142">f_hi</a> + <a href="#L148">a</a>;;
+
+<c>(* eval_m_taylor_lower_bound *)</c>
+<k>let</k> <d s=62>eval_m_taylor_lower_bound</d> pp ti =
+  <k>let</k> f_lo = (fst <a s=26>o</a> <a s=27>dest_interval</a>) ti.f <k>in</k>
+  <k>let</k> error = <a s=56>eval_m_taylor_error</a> <a href="#L152">pp</a> <a href="#L152">ti</a> <k>in</k>
+  <k>let</k> ( * ), ( + ), ( - ) = <a s=54>mul_float_hi</a> <a href="#L152">pp</a>, <a s=30>add_float_hi</a> <a href="#L152">pp</a>, <a s=63>sub_float_lo</a> <a href="#L152">pp</a> <k>in</k>
+  <k>let</k> sum2 =
+    <k>let</k> mul_wd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L152">pp</a>) ti.domain.w ti.df <k>in</k>
+      <a s=58>end_itlist</a> ( + ) <a href="#L157">mul_wd</a> <k>in</k>
+  <k>let</k> a = <a href="#L156">sum2</a> + <a s=19>float_inv2</a> * <a href="#L154">error</a> <k>in</k>
+    <a href="#L153">f_lo</a> - <a href="#L159">a</a>;;
+
+
+<c>(* eval_m_taylor_bound *)</c>
+<k>let</k> <d s=64>eval_m_taylor_bound</d> pp ti =
+  <k>let</k> f_lo, f_hi = <a s=27>dest_interval</a> ti.f <k>in</k>
+  <k>let</k> error = <a s=56>eval_m_taylor_error</a> <a href="#L164">pp</a> <a href="#L164">ti</a> <k>in</k>
+  <k>let</k> ( * ), ( + ), ( - ) = <a s=54>mul_float_hi</a> <a href="#L164">pp</a>, <a s=30>add_float_hi</a> <a href="#L164">pp</a>, <a s=63>sub_float_lo</a> <a href="#L164">pp</a> <k>in</k>
+  <k>let</k> sum2 =
+    <k>let</k> mul_wd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L164">pp</a>) ti.domain.w ti.df <k>in</k>
+      <a s=58>end_itlist</a> ( + ) <a href="#L169">mul_wd</a> <k>in</k>
+  <k>let</k> a = <a href="#L168">sum2</a> + <a s=19>float_inv2</a> * <a href="#L166">error</a> <k>in</k>
+  <k>let</k> hi = f_hi + <a href="#L171">a</a> <k>in</k>
+  <k>let</k> lo = <a href="#L165">f_lo</a> - <a href="#L171">a</a> <k>in</k>
+    <m c=0>mk_interval</m> (<a href="#L173">lo</a>, <a href="#L172">hi</a>);;
+
+
+<c>(* eval_m_taylor_partial_upper *)</c>
+<k>let</k> <d s=65>eval_m_taylor_partial_upper</d> pp i ti =
+  <k>let</k> df_hi = (snd <a s=26>o</a> <a s=27>dest_interval</a> <a s=26>o</a> List.nth ti.df) (<a href="#L178">i</a> - 1) <k>in</k>
+  <k>let</k> dd_list = <a s=23>map</a> (<k>fun</k> j -&gt; <k>if</k> <a href="#L180">j</a> &lt;= <a href="#L178">i</a> <k>then</k>
+		       List.nth (List.nth ti.ddf (<a href="#L178">i</a> - 1)) (<a href="#L180">j</a> - 1) 
+		     <k>else</k>
+		       List.nth (List.nth ti.ddf (<a href="#L180">j</a> - 1)) (<a href="#L178">i</a> - 1)) (1<a s=41>--</a>ti.n) <k>in</k>
+  <k>let</k> sum2 = 
+    <k>let</k> mul_dd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L178">pp</a>) ti.domain.w <a href="#L180">dd_list</a> <k>in</k>
+      <a s=58>end_itlist</a> (<a s=30>add_float_hi</a> <a href="#L178">pp</a>) <a href="#L185">mul_dd</a> <k>in</k>
+    <a s=30>add_float_hi</a> <a href="#L178">pp</a> <a href="#L179">df_hi</a> <a href="#L184">sum2</a>;;
+
+
+<c>(* eval_m_taylor_partial_lower *)</c>
+<k>let</k> <d s=66>eval_m_taylor_partial_lower</d> pp i ti =
+  <k>let</k> df_lo = (fst <a s=26>o</a> <a s=27>dest_interval</a> <a s=26>o</a> List.nth ti.df) (<a href="#L191">i</a> - 1) <k>in</k>
+  <k>let</k> dd_list = <a s=23>map</a> (<k>fun</k> j -&gt; <k>if</k> <a href="#L193">j</a> &lt;= <a href="#L191">i</a> <k>then</k>
+		       List.nth (List.nth ti.ddf (<a href="#L191">i</a> - 1)) (<a href="#L193">j</a> - 1) 
+		     <k>else</k>
+		       List.nth (List.nth ti.ddf (<a href="#L193">j</a> - 1)) (<a href="#L191">i</a> - 1)) (1<a s=41>--</a>ti.n) <k>in</k>
+  <k>let</k> sum2 = 
+    <k>let</k> mul_dd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L191">pp</a>) ti.domain.w <a href="#L193">dd_list</a> <k>in</k>
+      <a s=58>end_itlist</a> (<a s=30>add_float_hi</a> <a href="#L191">pp</a>) <a href="#L198">mul_dd</a> <k>in</k>
+    <a s=63>sub_float_lo</a> <a href="#L191">pp</a> <a href="#L192">df_lo</a> <a href="#L197">sum2</a>;;
+
+
+<c>(* eval_m_taylor_partial_bound *)</c>
+<k>let</k> <d s=67>eval_m_taylor_partial_bound</d> pp i ti =
+  <k>let</k> df_lo, df_hi = (<a s=27>dest_interval</a> <a s=26>o</a> List.nth ti.df) (<a href="#L204">i</a> - 1) <k>in</k>
+  <k>let</k> dd_list = <a s=23>map</a> (<k>fun</k> j -&gt; <k>if</k> <a href="#L206">j</a> &lt;= <a href="#L204">i</a> <k>then</k>
+		       List.nth (List.nth ti.ddf (<a href="#L204">i</a> - 1)) (<a href="#L206">j</a> - 1) 
+		     <k>else</k>
+		       List.nth (List.nth ti.ddf (<a href="#L206">j</a> - 1)) (<a href="#L204">i</a> - 1)) (1<a s=41>--</a>ti.n) <k>in</k>
+  <k>let</k> sum2 = 
+    <k>let</k> mul_dd = <a s=31>map2</a> (<a s=53>error_mul_f2_hi</a> <a href="#L204">pp</a>) ti.domain.w <a href="#L206">dd_list</a> <k>in</k>
+      <a s=58>end_itlist</a> (<a s=30>add_float_hi</a> <a href="#L204">pp</a>) <a href="#L211">mul_dd</a> <k>in</k>
+  <k>let</k> lo = <a s=63>sub_float_lo</a> <a href="#L204">pp</a> <a href="#L205">df_lo</a> <a href="#L210">sum2</a> <k>in</k>
+  <k>let</k> hi = <a s=30>add_float_hi</a> <a href="#L204">pp</a> df_hi <a href="#L210">sum2</a> <k>in</k>
+    <m c=0>mk_interval</m> (<a href="#L213">lo</a>, <a href="#L214">hi</a>);;
+
+
+<c>(* add *)</c>
+<k>let</k> <d s=68>eval_m_taylor_add</d> p_lin p_second taylor1 taylor2 =
+  <k>let</k> ( + ), ( <a s=69>++</a> ) = <a s=70>add_interval</a> <a href="#L219">p_lin</a>, <a s=70>add_interval</a> <a href="#L219">p_second</a> <k>in</k>
+    {
+      n = taylor1.n;
+      domain = taylor1.domain;
+      f = taylor1.f + taylor2.f;
+      df = <a s=31>map2</a> (+) taylor1.df taylor2.df;
+      ddf = <a s=31>map2</a> (<a s=31>map2</a> (<a s=69>++</a>)) taylor1.ddf taylor2.ddf
+    };;
+
+
+<c>(* sub *)</c>
+<k>let</k> <d s=71>eval_m_taylor_sub</d> p_lin p_second taylor1 taylor2 =
+  <k>let</k> ( - ), ( <a s=41>--</a> ) = <a s=72>sub_interval</a> <a href="#L231">p_lin</a>, <a s=72>sub_interval</a> <a href="#L231">p_second</a> <k>in</k>
+    {
+      n = taylor1.n;
+      domain = taylor1.domain;
+      f = taylor1.f - taylor2.f;
+      df = <a s=31>map2</a> (-) taylor1.df taylor2.df;
+      ddf = <a s=31>map2</a> (<a s=31>map2</a> (<a s=41>--</a>)) taylor1.ddf taylor2.ddf
+    };;
+   
+
+<c>(* mul *)</c>
+<k>let</k> <d s=73>eval_m_taylor_mul</d> p_lin p_second ti1 ti2 =
+  <k>let</k> n = ti1.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L244">n</a> <k>in</k>
+  <k>let</k> bounds = <a s=74>mul_interval</a> <a href="#L243">p_lin</a> ti1.f ti2.f <k>in</k>
+  <k>let</k> df = <a s=31>map2</a> (<k>fun</k> d1 d2 -&gt;
+		   <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L243">p_lin</a>, <a s=70>add_interval</a> <a href="#L243">p_lin</a> <k>in</k>
+		     <a href="#L247">d1</a> * ti2.f + ti1.f * <a href="#L247">d2</a>) ti1.df ti2.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L243">p_second</a> <a href="#L250">i</a> <a href="#L243">ti1</a>) <a href="#L245">ns</a> <k>in</k>
+  <k>let</k> d2_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L243">p_second</a> <a href="#L251">i</a> <a href="#L243">ti2</a>) <a href="#L245">ns</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L243">p_second</a> <a href="#L243">ti1</a> <k>in</k>
+  <k>let</k> f2_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L243">p_second</a> <a href="#L243">ti2</a> <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L243">p_second</a>, <a s=70>add_interval</a> <a href="#L243">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> (list1, list2) i -&gt;
+	      <k>let</k> di1 = List.nth <a href="#L250">d1_bounds</a> (<a href="#L256">i</a> - 1) <k>in</k>
+	      <k>let</k> di2 = List.nth <a href="#L251">d2_bounds</a> (<a href="#L256">i</a> - 1) <k>in</k>
+		<a s=31>map2</a> (<k>fun</k> (dd1, dd2) j -&gt;
+			<k>let</k> dj1 = List.nth <a href="#L250">d1_bounds</a> (<a href="#L259">j</a> - 1) <k>in</k>
+			<k>let</k> dj2 = List.nth <a href="#L251">d2_bounds</a> (<a href="#L259">j</a> - 1) <k>in</k>
+			  (<a href="#L259">dd1</a> * <a href="#L253">f2_bound</a> + <a href="#L257">di1</a> * <a href="#L261">dj2</a>) + (<a href="#L260">dj1</a> * <a href="#L258">di2</a> + <a href="#L252">f1_bound</a> * <a href="#L259">dd2</a>))
+		  (<a s=48>zip</a> <a href="#L256">list1</a> <a href="#L256">list2</a>) (1<a s=41>--</a><a href="#L256">i</a>)) (<a s=48>zip</a> ti1.ddf ti2.ddf) <a href="#L245">ns</a> <k>in</k>
+    {
+      <a href="#L244">n</a> = <a href="#L244">n</a>;
+      domain = ti1.domain;
+      f = <a href="#L246">bounds</a>;
+      <a href="#L247">df</a> = <a href="#L247">df</a>;
+      <a href="#L254">ddf</a> = <a href="#L254">ddf</a>;
+    };;
+
+<c>(* neg *)</c>
+<k>let</k> <d s=77>eval_m_taylor_neg</d> taylor1 =
+  <k>let</k> neg = <a s=78>neg_interval</a> <k>in</k>
+    {
+      n = taylor1.n;
+      domain = taylor1.domain;
+      f = <a href="#L274">neg</a> taylor1.f;
+      df = <a s=23>map</a> <a href="#L274">neg</a> taylor1.df;
+      ddf = <a s=23>map</a> (<a s=23>map</a> <a href="#L274">neg</a>) taylor1.ddf;
+    };;
+
+<c>(* abs *)</c>
+<k>let</k> <d s=79>eval_m_taylor_abs</d> p_second ti =
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L284">p_second</a> <a href="#L284">ti</a> <k>in</k>
+    <k>match</k> (<a s=80>compare0_interval</a> <a href="#L285">f1_bound</a>) <k>with</k>
+      | -1 -&gt; <a s=77>eval_m_taylor_neg</a> <a href="#L284">ti</a>
+      | 1 -&gt; <a href="#L284">ti</a>
+      | _ -&gt; failwith <g>"eval_m_taylor_abs: interval contains 0"</g>;;
+
+<c>(* pow2 *)</c>
+<k>let</k> <d s=81>eval_m_taylor_pow2</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L293">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L292">p_second</a> <a href="#L292">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=82>pow_interval</a> <a href="#L292">p_lin</a> 2 ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L292">p_lin</a> <k>in</k>
+      <a s=83>two_interval</a> * ti.f <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L292">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L297">u_bounds</a> * <a href="#L302">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L292">p_second</a> <a href="#L303">i</a> <a href="#L292">ti</a>) <a href="#L294">ns</a> <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L292">p_second</a>, <a s=70>add_interval</a> <a href="#L292">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt; <a s=83>two_interval</a> * (<a href="#L307">dj1</a> * <a href="#L306">di1</a> + <a href="#L295">f1_bound</a> * <a href="#L307">dd</a>))
+		<a href="#L306">dd_list</a> <a href="#L303">d1_bounds</a>) ti.ddf <a href="#L303">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L293">n</a> = <a href="#L293">n</a>;
+      domain = ti.domain;
+      f = <a href="#L296">bounds</a>;
+      <a href="#L300">df</a> = <a href="#L300">df</a>;
+      <a href="#L304">ddf</a> = <a href="#L304">ddf</a>;
+    };;
+
+<c>(* pow *)</c>
+<k>let</k> <d s=84>eval_m_taylor_pow</d> k =
+  <k>if</k> <a href="#L318">k</a> &lt;= 1 <k>then</k> failwith <g>"Informal.eval_m_taylor_pow: k &lt;= 1"</g>
+  <k>else</k> <k>if</k> <a href="#L318">k</a> = 2 <k>then</k> <a s=81>eval_m_taylor_pow2</a>
+  <k>else</k>
+    <k>let</k> k_interval = <a s=85>mk_small_num_interval</a> <a href="#L318">k</a> <k>in</k>
+    <k>let</k> k1_interval = <a s=85>mk_small_num_interval</a> (<a href="#L318">k</a> - 1) <k>in</k>
+      <k>fun</k> p_lin p_second ti -&gt;
+	<k>let</k> n = ti.n <k>in</k>
+	<k>let</k> ns = 1<a s=41>--</a><a href="#L325">n</a> <k>in</k>
+	<k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L324">p_second</a> <a href="#L324">ti</a> <k>in</k>
+	<k>let</k> bounds_pow_k1 = <a s=82>pow_interval</a> <a href="#L324">p_lin</a> (<a href="#L318">k</a> - 1) ti.f <k>in</k>
+	<k>let</k> bounds = 
+	  <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L324">p_lin</a> <k>in</k>
+	    ti.f * <a href="#L328">bounds_pow_k1</a> <k>in</k>
+	<k>let</k> u_bounds =
+	  <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L324">p_lin</a> <k>in</k>
+	    <a href="#L322">k_interval</a> * <a href="#L328">bounds_pow_k1</a> <k>in</k>
+	<k>let</k> df =
+	  <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L324">p_lin</a> <k>in</k>
+	    <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L332">u_bounds</a> * <a href="#L337">d</a>) ti.df <k>in</k>
+	<k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L324">p_second</a> <a href="#L338">i</a> <a href="#L324">ti</a>) <a href="#L326">ns</a> <k>in</k>
+	<k>let</k> d2 =
+	  <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L324">p_second</a> <k>in</k>
+	  <k>let</k> pow_k2 = <a s=82>pow_interval</a> <a href="#L324">p_second</a> (<a href="#L318">k</a> - 2) <k>in</k>
+	    <a href="#L322">k_interval</a> * <a href="#L341">pow_k2</a> <a href="#L327">f1_bound</a> <k>in</k>
+	<k>let</k> ddf = 
+	  <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L324">p_second</a>, <a s=70>add_interval</a> <a href="#L324">p_second</a> <k>in</k>
+	    <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+		    <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt; <a href="#L339">d2</a> * ((<a href="#L323">k1_interval</a> * <a href="#L346">dj1</a>) * <a href="#L345">di1</a> + <a href="#L327">f1_bound</a> * <a href="#L346">dd</a>))
+		      <a href="#L345">dd_list</a> <a href="#L338">d1_bounds</a>) ti.ddf <a href="#L338">d1_bounds</a> <k>in</k>
+	  {
+	    <a href="#L325">n</a> = <a href="#L325">n</a>;
+	    domain = ti.domain;
+	    f = <a href="#L329">bounds</a>;
+	    <a href="#L335">df</a> = <a href="#L335">df</a>;
+	    <a href="#L343">ddf</a> = <a href="#L343">ddf</a>;
+	  };;
+
+<c>(* inv *)</c>
+<k>let</k> <d s=86>eval_m_taylor_inv</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L358">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L357">p_second</a> <a href="#L357">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=87>inv_interval</a> <a href="#L357">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> neg, inv, ( * ) = <a s=78>neg_interval</a>, <a s=87>inv_interval</a> <a href="#L357">p_lin</a>, <a s=74>mul_interval</a> <a href="#L357">p_lin</a> <k>in</k>
+      <a href="#L363">neg</a> (inv (ti.f * ti.f)) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L357">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L362">u_bounds</a> * <a href="#L367">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L357">p_second</a> <a href="#L368">i</a> <a href="#L357">ti</a>) <a href="#L359">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> inv, ( * ) = <a s=87>inv_interval</a> <a href="#L357">p_second</a>, <a s=74>mul_interval</a> <a href="#L357">p_second</a> <k>in</k>
+    <k>let</k> ff = <a href="#L360">f1_bound</a> * <a href="#L360">f1_bound</a> <k>in</k>
+      <a href="#L370">inv</a> <a href="#L371">ff</a>, <a s=83>two_interval</a> * <a href="#L370">inv</a> (<a href="#L360">f1_bound</a> * <a href="#L371">ff</a>) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( - ) = <a s=74>mul_interval</a> <a href="#L357">p_second</a>, <a s=72>sub_interval</a> <a href="#L357">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L376">dj1</a>) * <a href="#L375">di1</a> - <a href="#L369">d1</a> * <a href="#L376">dd</a>) <a href="#L375">dd_list</a> <a href="#L368">d1_bounds</a>) ti.ddf <a href="#L368">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L358">n</a> = <a href="#L358">n</a>;
+      domain = ti.domain;
+      f = <a href="#L361">bounds</a>;
+      <a href="#L365">df</a> = <a href="#L365">df</a>;
+      <a href="#L373">ddf</a> = <a href="#L373">ddf</a>;
+    };;
+
+
+<c>(* sqrt *)</c>
+<k>let</k> <d s=88>eval_m_taylor_sqrt</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L389">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L388">p_second</a> <a href="#L388">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=89>sqrt_interval</a> <a href="#L388">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> inv, ( * ) = <a s=87>inv_interval</a> <a href="#L388">p_lin</a>, <a s=74>mul_interval</a> <a href="#L388">p_lin</a> <k>in</k>
+      <a href="#L394">inv</a> (<a s=83>two_interval</a> * <a href="#L392">bounds</a>) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L388">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L393">u_bounds</a> * <a href="#L398">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L388">p_second</a> <a href="#L399">i</a> <a href="#L388">ti</a>) <a href="#L390">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> neg, sqrt, inv, ( * ) = <a s=78>neg_interval</a>, <a s=89>sqrt_interval</a> <a href="#L388">p_second</a>, 
+      <a s=87>inv_interval</a> <a href="#L388">p_second</a>, <a s=74>mul_interval</a> <a href="#L388">p_second</a> <k>in</k>
+    <k>let</k> two_sqrt_f = <a s=83>two_interval</a> * <a s=90>sqrt</a> <a href="#L391">f1_bound</a> <k>in</k>
+      <a href="#L394">inv</a> <a href="#L403">two_sqrt_f</a>, <a href="#L401">neg</a> (<a href="#L394">inv</a> (<a href="#L403">two_sqrt_f</a> * (<a s=83>two_interval</a> * <a href="#L391">f1_bound</a>))) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L388">p_second</a>, <a s=70>add_interval</a> <a href="#L388">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L408">dj1</a>) * <a href="#L407">di1</a> + <a href="#L400">d1</a> * <a href="#L408">dd</a>) <a href="#L407">dd_list</a> <a href="#L399">d1_bounds</a>) ti.ddf <a href="#L399">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L389">n</a> = <a href="#L389">n</a>;
+      domain = ti.domain;
+      f = <a href="#L392">bounds</a>;
+      <a href="#L396">df</a> = <a href="#L396">df</a>;
+      <a href="#L405">ddf</a> = <a href="#L405">ddf</a>;
+    };;
+
+<c>(* exp *)</c>
+<k>let</k> <d s=91>eval_m_taylor_exp</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L420">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L419">p_second</a> <a href="#L419">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=92>exp_interval</a> <a href="#L419">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> exp = <a s=92>exp_interval</a> <a href="#L419">p_lin</a> <k>in</k>
+      <a href="#L425">exp</a> ti.f <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L419">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L424">u_bounds</a> * <a href="#L429">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L419">p_second</a> <a href="#L430">i</a> <a href="#L419">ti</a>) <a href="#L421">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> exp = <a s=92>exp_interval</a> <a href="#L419">p_second</a> <k>in</k>
+    <k>let</k> exp_f = <a href="#L432">exp</a> <a href="#L422">f1_bound</a> <k>in</k>
+      <a href="#L433">exp_f</a>, <a href="#L433">exp_f</a> <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L419">p_second</a>, <a s=70>add_interval</a> <a href="#L419">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L438">dj1</a>) * <a href="#L437">di1</a> + <a href="#L431">d1</a> * <a href="#L438">dd</a>) <a href="#L437">dd_list</a> <a href="#L430">d1_bounds</a>) ti.ddf <a href="#L430">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L420">n</a> = <a href="#L420">n</a>;
+      domain = ti.domain;
+      f = <a href="#L423">bounds</a>;
+      <a href="#L427">df</a> = <a href="#L427">df</a>;
+      <a href="#L435">ddf</a> = <a href="#L435">ddf</a>;
+    };;
+
+<c>(* log *)</c>
+<k>let</k> <d s=93>eval_m_taylor_log</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L450">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L449">p_second</a> <a href="#L449">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=94>log_interval</a> <a href="#L449">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> inv = <a s=87>inv_interval</a> <a href="#L449">p_lin</a> <k>in</k>
+      <a href="#L455">inv</a> (ti.f) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L449">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L454">u_bounds</a> * <a href="#L459">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L449">p_second</a> <a href="#L460">i</a> <a href="#L449">ti</a>) <a href="#L451">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> neg, pow2, inv = 
+      <a s=78>neg_interval</a>, <a s=82>pow_interval</a> <a href="#L449">p_second</a> 2, <a s=87>inv_interval</a> <a href="#L449">p_second</a> <k>in</k>
+    <k>let</k> inv_f = <a href="#L455">inv</a> <a href="#L452">f1_bound</a> <k>in</k>
+      <a href="#L464">inv_f</a>, <a href="#L462">neg</a> (<m c=3>pow2</m> <a href="#L464">inv_f</a>) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L449">p_second</a>, <a s=70>add_interval</a> <a href="#L449">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L469">dj1</a>) * <a href="#L468">di1</a> + <a href="#L461">d1</a> * <a href="#L469">dd</a>) <a href="#L468">dd_list</a> <a href="#L460">d1_bounds</a>) ti.ddf <a href="#L460">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L450">n</a> = <a href="#L450">n</a>;
+      domain = ti.domain;
+      f = <a href="#L453">bounds</a>;
+      <a href="#L457">df</a> = <a href="#L457">df</a>;
+      <a href="#L466">ddf</a> = <a href="#L466">ddf</a>;
+    };;
+
+
+<c>(* matan *)</c>
+<k>let</k> <d s=97>eval_m_taylor_matan</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L482">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L481">p_second</a> <a href="#L481">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=98>matan_interval</a> <a href="#L481">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> dmatan = <a s=99>dmatan_interval</a> <a href="#L481">p_lin</a> <k>in</k>
+      <a href="#L487">dmatan</a> ti.f <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L481">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L486">u_bounds</a> * <a href="#L491">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L481">p_second</a> <a href="#L492">i</a> <a href="#L481">ti</a>) <a href="#L483">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> dmatan, ddmatan = <a s=99>dmatan_interval</a> <a href="#L481">p_second</a>, <a s=100>ddmatan_interval</a> <a href="#L481">p_second</a> <k>in</k>
+      <a href="#L494">dmatan</a> <a href="#L484">f1_bound</a>, ddmatan <a href="#L484">f1_bound</a> <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L481">p_second</a>, <a s=70>add_interval</a> <a href="#L481">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L499">dj1</a>) * <a href="#L498">di1</a> + <a href="#L493">d1</a> * <a href="#L499">dd</a>) <a href="#L498">dd_list</a> <a href="#L492">d1_bounds</a>) ti.ddf <a href="#L492">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L482">n</a> = <a href="#L482">n</a>;
+      domain = ti.domain;
+      f = <a href="#L485">bounds</a>;
+      <a href="#L489">df</a> = <a href="#L489">df</a>;
+      <a href="#L496">ddf</a> = <a href="#L496">ddf</a>;
+    };;
+
+
+<c>(* atn *)</c>
+<k>let</k> <d s=101>eval_m_taylor_atn</d> =
+  <k>let</k> neg_two_interval = <a s=78>neg_interval</a> <a s=83>two_interval</a> <k>in</k>
+    <k>fun</k> p_lin p_second ti -&gt;
+      <k>let</k> n = ti.n <k>in</k>
+      <k>let</k> ns = 1<a s=41>--</a><a href="#L514">n</a> <k>in</k>
+      <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L513">p_second</a> <a href="#L513">ti</a> <k>in</k>
+      <k>let</k> bounds = <a s=102>atn_interval</a> <a href="#L513">p_lin</a> ti.f <k>in</k>
+      <k>let</k> u_bounds =
+	<k>let</k> inv, ( + ), ( * ) = <a s=87>inv_interval</a> <a href="#L513">p_lin</a>, <a s=70>add_interval</a> <a href="#L513">p_lin</a>, <a s=74>mul_interval</a> <a href="#L513">p_lin</a> <k>in</k>
+	  <a href="#L519">inv</a> (<a s=103>one_interval</a> + ti.f * ti.f) <k>in</k>
+      <k>let</k> df =
+	<k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L513">p_lin</a> <k>in</k>
+	  <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L518">u_bounds</a> * <a href="#L523">d</a>) ti.df <k>in</k>
+      <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L513">p_second</a> <a href="#L524">i</a> <a href="#L513">ti</a>) <a href="#L515">ns</a> <k>in</k>
+      <k>let</k> d1, d2 =
+	<k>let</k> neg, inv, ( + ), ( * ) = <a s=78>neg_interval</a>, <a s=87>inv_interval</a> <a href="#L513">p_second</a>, 
+	  <a s=70>add_interval</a> <a href="#L513">p_second</a>, <a s=74>mul_interval</a> <a href="#L513">p_second</a> <k>in</k>
+	<k>let</k> pow2 = <a s=82>pow_interval</a> <a href="#L513">p_second</a> 2 <k>in</k>
+	<k>let</k> inv_one_ff = <a href="#L519">inv</a> (<a s=103>one_interval</a> + <a href="#L516">f1_bound</a> * <a href="#L516">f1_bound</a>) <k>in</k>
+	  <a href="#L529">inv_one_ff</a>, (<a href="#L512">neg_two_interval</a> * <a href="#L516">f1_bound</a>) * <a href="#L528">pow2</a> <a href="#L529">inv_one_ff</a> <k>in</k>
+      <k>let</k> ddf = 
+	<k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L513">p_second</a>, <a s=70>add_interval</a> <a href="#L513">p_second</a> <k>in</k>
+	  <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+		  <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			     (d2 * <a href="#L534">dj1</a>) * <a href="#L533">di1</a> + <a href="#L525">d1</a> * <a href="#L534">dd</a>) <a href="#L533">dd_list</a> <a href="#L524">d1_bounds</a>) ti.ddf <a href="#L524">d1_bounds</a> <k>in</k>
+	{
+	  <a href="#L514">n</a> = <a href="#L514">n</a>;
+	  domain = ti.domain;
+	  f = <a href="#L517">bounds</a>;
+	  <a href="#L521">df</a> = <a href="#L521">df</a>;
+	  <a href="#L531">ddf</a> = <a href="#L531">ddf</a>;
+	};;
+
+<c>(* cos *)</c>
+<k>let</k> <d s=104>eval_m_taylor_cos</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L546">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L545">p_second</a> <a href="#L545">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=105>cos_interval</a> <a href="#L545">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> sin, neg = <a s=106>sin_interval</a> <a href="#L545">p_lin</a>, <a s=78>neg_interval</a> <k>in</k>
+      neg (<a href="#L551">sin</a> ti.f) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L545">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L550">u_bounds</a> * <a href="#L555">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L545">p_second</a> <a href="#L556">i</a> <a href="#L545">ti</a>) <a href="#L547">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> cos, sin = <a s=105>cos_interval</a> <a href="#L545">p_second</a>, <a s=106>sin_interval</a> <a href="#L545">p_second</a> <k>in</k>
+      <a href="#L551">sin</a> <a href="#L548">f1_bound</a>, <a href="#L558">cos</a> <a href="#L548">f1_bound</a> <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L545">p_second</a>, <a s=70>add_interval</a> <a href="#L545">p_second</a> <k>in</k>
+    <k>let</k> neg = <a s=78>neg_interval</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 <a href="#L562">neg</a> ((d2 * <a href="#L564">dj1</a>) * <a href="#L563">di1</a> + <a href="#L557">d1</a> * <a href="#L564">dd</a>)) <a href="#L563">dd_list</a> <a href="#L556">d1_bounds</a>) ti.ddf <a href="#L556">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L546">n</a> = <a href="#L546">n</a>;
+      domain = ti.domain;
+      f = <a href="#L549">bounds</a>;
+      <a href="#L553">df</a> = <a href="#L553">df</a>;
+      <a href="#L560">ddf</a> = <a href="#L560">ddf</a>;
+    };;
+
+<c>(* sin *)</c>
+<k>let</k> <d s=107>eval_m_taylor_sin</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L576">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L575">p_second</a> <a href="#L575">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=106>sin_interval</a> <a href="#L575">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> cos = <a s=105>cos_interval</a> <a href="#L575">p_lin</a> <k>in</k>
+      <a href="#L581">cos</a> ti.f <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L575">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L580">u_bounds</a> * <a href="#L585">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L575">p_second</a> <a href="#L586">i</a> <a href="#L575">ti</a>) <a href="#L577">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> cos, sin = <a s=105>cos_interval</a> <a href="#L575">p_second</a>, <a s=106>sin_interval</a> <a href="#L575">p_second</a> <k>in</k>
+    <k>let</k> neg = <a s=78>neg_interval</a> <k>in</k>
+      <a href="#L588">cos</a> <a href="#L578">f1_bound</a>, <a href="#L589">neg</a> (<a s=108>sin</a> <a href="#L578">f1_bound</a>) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L575">p_second</a>, <a s=70>add_interval</a> <a href="#L575">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L594">dj1</a>) * <a href="#L593">di1</a> + <a href="#L587">d1</a> * <a href="#L594">dd</a>) <a href="#L593">dd_list</a> <a href="#L586">d1_bounds</a>) ti.ddf <a href="#L586">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L576">n</a> = <a href="#L576">n</a>;
+      domain = ti.domain;
+      f = <a href="#L579">bounds</a>;
+      <a href="#L583">df</a> = <a href="#L583">df</a>;
+      <a href="#L591">ddf</a> = <a href="#L591">ddf</a>;
+    };;
+
+
+<c>(* asn *)</c>
+<k>let</k> <d s=109>eval_m_taylor_asn</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L607">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L606">p_second</a> <a href="#L606">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=110>asn_interval</a> <a href="#L606">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> inv, sqrt = <a s=87>inv_interval</a> <a href="#L606">p_lin</a>, <a s=89>sqrt_interval</a> <a href="#L606">p_lin</a> <k>in</k>
+    <k>let</k> ( * ), ( - ) = <a s=74>mul_interval</a> <a href="#L606">p_lin</a>, <a s=72>sub_interval</a> <a href="#L606">p_lin</a> <k>in</k>
+      <a href="#L612">inv</a> (<a s=90>sqrt</a> (<a s=103>one_interval</a> - ti.f * ti.f)) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L606">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L611">u_bounds</a> * <a href="#L617">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L606">p_second</a> <a href="#L618">i</a> <a href="#L606">ti</a>) <a href="#L608">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> sqrt, inv = <a s=89>sqrt_interval</a> <a href="#L606">p_second</a>, <a s=87>inv_interval</a> <a href="#L606">p_second</a> <k>in</k>
+    <k>let</k> ( - ), ( * ), ( / ) = <a s=72>sub_interval</a> <a href="#L606">p_second</a>, <a s=74>mul_interval</a> <a href="#L606">p_second</a>, <a s=111>div_interval</a> <a href="#L606">p_second</a> <k>in</k>
+    <k>let</k> pow3 = <a s=82>pow_interval</a> <a href="#L606">p_second</a> 3 <k>in</k>
+    <k>let</k> ff_1 = <a s=103>one_interval</a> - <a href="#L609">f1_bound</a> * <a href="#L609">f1_bound</a> <k>in</k>
+      <a href="#L612">inv</a> (<a href="#L620">sqrt</a> <a href="#L623">ff_1</a>), <a href="#L609">f1_bound</a> / <a href="#L620">sqrt</a> (<a href="#L622">pow3</a> <a href="#L623">ff_1</a>) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( + ) = <a s=74>mul_interval</a> <a href="#L606">p_second</a>, <a s=70>add_interval</a> <a href="#L606">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L628">dj1</a>) * <a href="#L627">di1</a> + <a href="#L619">d1</a> * <a href="#L628">dd</a>) <a href="#L627">dd_list</a> <a href="#L618">d1_bounds</a>) ti.ddf <a href="#L618">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L607">n</a> = <a href="#L607">n</a>;
+      domain = ti.domain;
+      f = <a href="#L610">bounds</a>;
+      <a href="#L615">df</a> = <a href="#L615">df</a>;
+      <a href="#L625">ddf</a> = <a href="#L625">ddf</a>;
+    };;
+
+
+<c>(* acs *)</c>
+<k>let</k> <d s=112>eval_m_taylor_acs</d> p_lin p_second ti =
+  <k>let</k> n = ti.n <k>in</k>
+  <k>let</k> ns = 1<a s=41>--</a><a href="#L641">n</a> <k>in</k>
+  <k>let</k> f1_bound = <m c=2>eval_m_taylor_bound</m> <a href="#L640">p_second</a> <a href="#L640">ti</a> <k>in</k>
+  <k>let</k> bounds = <a s=113>acs_interval</a> <a href="#L640">p_lin</a> ti.f <k>in</k>
+  <k>let</k> u_bounds =
+    <k>let</k> inv, sqrt, neg = <a s=87>inv_interval</a> <a href="#L640">p_lin</a>, <a s=89>sqrt_interval</a> <a href="#L640">p_lin</a>, <a s=78>neg_interval</a> <k>in</k>
+    <k>let</k> ( * ), ( - ) = <a s=74>mul_interval</a> <a href="#L640">p_lin</a>, <a s=72>sub_interval</a> <a href="#L640">p_lin</a> <k>in</k>
+      neg (<a href="#L646">inv</a> (<a s=90>sqrt</a> (<a s=103>one_interval</a> - ti.f * ti.f))) <k>in</k>
+  <k>let</k> df =
+    <k>let</k> ( * ) = <a s=74>mul_interval</a> <a href="#L640">p_lin</a> <k>in</k>
+      <a s=23>map</a> (<k>fun</k> d -&gt; <a href="#L645">u_bounds</a> * <a href="#L651">d</a>) ti.df <k>in</k>
+  <k>let</k> d1_bounds = <a s=23>map</a> (<k>fun</k> i -&gt; <m c=1>eval_m_taylor_partial_bound</m> <a href="#L640">p_second</a> <a href="#L652">i</a> <a href="#L640">ti</a>) <a href="#L642">ns</a> <k>in</k>
+  <k>let</k> d1, d2 =
+    <k>let</k> neg, sqrt, inv = <a s=78>neg_interval</a>, <a s=89>sqrt_interval</a> <a href="#L640">p_second</a>, <a s=87>inv_interval</a> <a href="#L640">p_second</a> <k>in</k>
+    <k>let</k> ( - ), ( * ), ( / ) = <a s=72>sub_interval</a> <a href="#L640">p_second</a>, <a s=74>mul_interval</a> <a href="#L640">p_second</a>, <a s=111>div_interval</a> <a href="#L640">p_second</a> <k>in</k>
+    <k>let</k> pow3 = <a s=82>pow_interval</a> <a href="#L640">p_second</a> 3 <k>in</k>
+    <k>let</k> ff_1 = <a s=103>one_interval</a> - <a href="#L643">f1_bound</a> * <a href="#L643">f1_bound</a> <k>in</k>
+      <a href="#L646">inv</a> (<a s=90>sqrt</a> <a href="#L657">ff_1</a>), <a href="#L654">neg</a> (<a href="#L643">f1_bound</a> / <a s=90>sqrt</a> (<a href="#L656">pow3</a> <a href="#L657">ff_1</a>)) <k>in</k>
+  <k>let</k> ddf = 
+    <k>let</k> ( * ), ( - ) = <a s=74>mul_interval</a> <a href="#L640">p_second</a>, <a s=72>sub_interval</a> <a href="#L640">p_second</a> <k>in</k>
+      <a s=31>map2</a> (<k>fun</k> dd_list di1 -&gt;
+	      <a s=57>my_map2</a> (<k>fun</k> dd dj1 -&gt;
+			 (d2 * <a href="#L662">dj1</a>) * <a href="#L661">di1</a> - <a href="#L653">d1</a> * <a href="#L662">dd</a>) <a href="#L661">dd_list</a> <a href="#L652">d1_bounds</a>) ti.ddf <a href="#L652">d1_bounds</a> <k>in</k>
+    {
+      <a href="#L641">n</a> = <a href="#L641">n</a>;
+      domain = ti.domain;
+      f = <a href="#L644">bounds</a>;
+      <a href="#L649">df</a> = <a href="#L649">df</a>;
+      <a href="#L659">ddf</a> = <a href="#L659">ddf</a>;
+    };;
+		    
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[389,""],[399,"../misc/misc_functions.hl.html"],[382,"informal_interval.hl.html"],[381,"informal_float.hl.html"],[380,"informal_exp.hl.html"],[383,"informal_log.hl.html"],[378,"informal_atn.hl.html"],[377,"informal_asn_acs.hl.html"],[388,"informal_sin_cos.hl.html"],[384,"informal_matan.hl.html"],[379,"informal_eval_interval.hl.html"],[405,"../taylor/theory/multivariate_taylor-compiled.hl.html"],[460,"../../Multivariate/vectors.ml.html"],[463,"../../basics.ml.html"],[493,"../../lib.ml.html"],[477,"../../fusion.ml.html"],[373,"../arith/interval_arith.hl.html"],[504,"../../parser.ml.html"],[402,"../taylor/m_taylor.hl.html"],[508,"../../real.ml.html"],[1,"../../../src/azure/flyspeck-nat/definitions.hl.html"],[459,"../../Multivariate/transcendentals.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,18,0],[2,15,0],[3,51,0],[4,69,0],[5,25,0],[6,24,0],[7,27,0],[8,27,0],[9,24,0],[10,24,0],[11,21,0],[12,1349,167],[12,3007,538],[13,9941,1170],[1,51,1],[4,101,6],[1,52,2],[1,53,3],[1,55,4],[4,327,39],[1,58,5],[14,356,57],[15,48,12],[11,166,8],[11,112,6],[15,28,7],[3,81,10],[1,67,6],[4,287,36],[4,392,44],[15,77,17],[4,163,18],[15,134,26],[4,261,32],[4,419,46],[4,277,34],[1,87,7],[11,131,7],[16,288,31],[15,210,37],[15,188,33],[16,410,41],[16,492,52],[11,239,11],[15,253,45],[3,67,3],[17,67,15],[15,312,58],[11,269,12],[15,38,10],[15,43,11],[1,113,8],[1,124,9],[4,311,38],[3,101,14],[1,129,10],[2,80,11],[15,128,25],[15,61,14],[15,55,13],[1,141,11],[1,152,12],[4,418,45],[1,164,13],[1,178,14],[1,191,15],[1,204,16],[1,219,17],[18,29,1],[3,103,15],[1,231,18],[3,106,16],[1,243,19],[3,116,18],[19,1493,104],[19,1267,92],[1,273,20],[3,99,13],[1,284,21],[3,231,25],[1,292,22],[3,191,21],[3,79,9],[1,318,23],[3,73,5],[1,357,24],[3,187,20],[1,388,25],[3,109,17],[20,1617,294],[1,419,26],[5,170,19],[1,449,27],[6,51,3],[15,400,72],[21,139,45],[1,481,28],[10,46,6],[10,83,7],[10,123,8],[1,511,29],[7,158,15],[3,78,8],[1,545,30],[9,273,27],[9,355,29],[1,575,31],[22,619,78],[1,606,32],[8,101,6],[3,157,19],[1,640,33],[8,112,7]];window.HOLDOC_SETS=[[46,47],[67,75],[64,76],[95,96]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

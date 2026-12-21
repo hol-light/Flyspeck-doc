@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/verify_all.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/verify_all.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/verify_all.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (11)</summary><ul class="outline"><li class="k-module"><a href="#L3" title="Verify_all">Verify_all</a></li>
+<li class="k-value"><a href="#L10" title="Verify_all.cert_dir">cert_dir</a></li>
+<li class="k-value"><a href="#L12" title="Verify_all.get_files_with_prefix">get_files_with_prefix</a></li>
+<li class="k-value"><a href="#L19" title="Verify_all.get_certificate_files_with_prefix">get_certificate_files_with_prefix</a></li>
+<li class="k-value"><a href="#L29" title="Verify_all.mem_stat">mem_stat</a></li>
+<li class="k-value"><a href="#L40" title="Verify_all.verify_file">verify_file</a></li>
+<li class="k-value"><a href="#L78" title="Verify_all.init_ineqs">init_ineqs</a></li>
+<li class="k-value"><a href="#L87" title="Verify_all.verify_easy">verify_easy</a></li>
+<li class="k-value"><a href="#L101" title="Verify_all.verify_hard">verify_hard</a></li>
+<li class="k-value"><a href="#L116" title="Verify_all.verify_all">verify_all</a></li>
+<li class="k-value"><a href="#L121" title="Verify_all.test_result">test_result</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="main/prove_flyspeck_lp.hl.html">formal_lp/hypermap/main/prove_flyspeck_lp.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="main/prove_flyspeck_lp.hl.html">../formal_lp/hypermap/main/prove_flyspeck_lp.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../../text_formalization/tame/linear_programming_results.hl.html">text_formalization/tame/linear_programming_results.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../text_formalization/tame/linear_programming_results.hl.html">text_formalization/tame/linear_programming_results.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="129"></pre><pre class="src"><m c=0>needs</m> <a href="main/prove_flyspeck_lp.hl.html"><g>"../formal_lp/hypermap/main/prove_flyspeck_lp.hl"</g></a>;;
+
+<k>module</k> <d s=2>Verify_all</d> = <k>struct</k>
+
+<k>open</k> List;;
+<k>open</k> <a s=3>List_hypermap_computations</a>;;
+<k>open</k> <a s=4>Flyspeck_lp</a>;;
+<k>open</k> <a s=5>Lp_certificate</a>;;
+
+<k>let</k> <d s=6>cert_dir</d> = ref (<m c=1>flyspeck_dir</m> ^ <g>"/../formal_lp/glpk/binary"</g>);;
+
+<k>let</k> <d s=10>get_files_with_prefix</d> dir prefix =
+  <k>let</k> files = Array.to_list (Sys.readdir <a href="#L12">dir</a>) <k>in</k>
+  <k>let</k> n = String.length <a href="#L12">prefix</a> <k>in</k>
+  <k>let</k> files1 = <a s=11>filter</a> (<k>fun</k> f -&gt; String.length <a href="#L15">f</a> &gt;= <a href="#L14">n</a>) <a href="#L13">files</a> <k>in</k>
+  <k>let</k> files2 = <a s=11>filter</a> (<k>fun</k> f -&gt; String.sub <a href="#L16">f</a> 0 <a href="#L14">n</a> = <a href="#L12">prefix</a>) <a href="#L15">files1</a> <k>in</k>
+    <a s=12>map</a> (<k>fun</k> f -&gt; sprintf <g>"%s/%s"</g> <a href="#L12">dir</a> <a href="#L17">f</a>) <a href="#L16">files2</a>;;
+
+<k>let</k> <d s=13>get_certificate_files_with_prefix</d> dir prefix =
+  <k>let</k> alt_dir = <a href="#L19">dir</a> ^ <g>"/lp_certificates"</g> <k>in</k>
+  <k>let</k> files1 = <m c=2>get_files_with_prefix</m> <a href="#L19">dir</a> <a href="#L19">prefix</a> <k>in</k>
+  <k>let</k> files2 =
+    <k>if</k> Sys.file_exists <a href="#L20">alt_dir</a> <k>then</k>
+      <m c=2>get_files_with_prefix</m> <a href="#L20">alt_dir</a> <a href="#L19">prefix</a>
+    <k>else</k>
+      [] <k>in</k>
+    <a href="#L21">files1</a> @ <a href="#L22">files2</a>;;
+
+<k>let</k> <d s=15>mem_stat</d> () =
+  <k>let</k> stat = Gc.stat() <k>in</k>
+  <k>let</k> word = float_of_int (Sys.word_size / 8) <k>in</k>
+  <k>let</k> free = float_of_int stat.Gc.free_words *. <a href="#L31">word</a> /. 1024.0 <k>in</k>
+  <k>let</k> total = float_of_int stat.Gc.heap_words *. <a href="#L31">word</a> /. 1024.0 <k>in</k>
+  <k>let</k> allocated = <a href="#L33">total</a> -. <a href="#L32">free</a> <k>in</k>
+  <k>let</k> str = sprintf <g>"allocated = %f (free = %f; total_size = %f; %f)\n"</g> 
+    <a href="#L34">allocated</a> <a href="#L32">free</a> <a href="#L33">total</a> (<a href="#L32">free</a> /. <a href="#L33">total</a>) <k>in</k>
+    print_string <a href="#L35">str</a>;;
+
+
+<k>let</k> <d s=16>verify_file</d> =
+  <k>let</k> counter = ref 0 <k>and</k>
+      total = ref 0 <k>and</k>
+      remaining_files = ref 0 <k>in</k>
+  <k>let</k> report s =
+    Format.print_string <a href="#L44">s</a>; Format.print_newline(); Format.print_flush() <k>in</k>
+  <k>let</k> process opt_good_table certificate =
+    <k>let</k> _ = <a href="#L41">counter</a> := !<a href="#L41">counter</a> + 1 <k>in</k>
+    <k>let</k> _ = <a href="#L44">report</a> (sprintf <g>"(%d) %d/%d"</g> !<a href="#L43">remaining_files</a> !<a href="#L41">counter</a> !<a href="#L42">total</a>) <k>in</k>
+    <k>let</k> id = fst (<a s=17>convert_to_list</a> certificate.hypermap_string) <k>in</k>
+    <k>let</k> good_th = 
+      <k>match</k> <a href="#L46">opt_good_table</a> <k>with</k>
+	| None -&gt; <a href="#L52">None</a>
+	| Some table -&gt;
+	    (<k>try</k> <a href="#L53">Some</a> (Hashtbl.find <a href="#L53">table</a> <a href="#L49">id</a>) <k>with</k> Not_found -&gt; None) <k>in</k>
+      <a href="#L49">id</a>, <m c=3>verify_lp_certificate</m> <a href="#L46">certificate</a> <a href="#L50">good_th</a> <k>in</k>
+  <k>let</k> process_all test_ids opt_good_table file =
+    <k>let</k> certificates0 = <a s=20>read_lp_certificates</a> <a href="#L56">file</a> <k>in</k>
+    <k>let</k> certificates =
+      <k>if</k> <a href="#L56">test_ids</a> = [] <k>then</k>
+	<a href="#L57">certificates0</a>
+      <k>else</k>
+	<a s=11>filter</a> (<k>fun</k> c -&gt; <a s=21>mem</a> (fst (<a s=17>convert_to_list</a> c.hypermap_string)) <a href="#L56">test_ids</a>) <a href="#L57">certificates0</a> <k>in</k>
+    <k>let</k> _ = <a href="#L41">counter</a> := 0 <k>in</k>
+    <k>let</k> _ = <a href="#L42">total</a> := <a s=22>length</a> <a href="#L58">certificates</a> <k>in</k>
+    <k>let</k> start = Unix.gettimeofday() <k>in</k>
+    <k>let</k> result = <a s=12>map</a> (<a href="#L46">process</a> <a href="#L56">opt_good_table</a>) <a href="#L58">certificates</a> <k>in</k>
+    <k>let</k> finish = Unix.gettimeofday() <k>in</k>
+      <a href="#L66">result</a>, <a href="#L67">finish</a> -. <a href="#L65">start</a> <k>in</k>
+    <k>fun</k> test_ids opt_good_table file r_files -&gt;
+      <k>let</k> _ = <a href="#L44">report</a> (sprintf <g>"Verifying %s"</g> <a href="#L69">file</a>) <k>in</k>
+      <k>let</k> _ = <a href="#L43">remaining_files</a> := <a href="#L69">r_files</a> <k>in</k>
+      <k>let</k> result, time = <a href="#L56">process_all</a> <a href="#L69">test_ids</a> <a href="#L69">opt_good_table</a> <a href="#L69">file</a> <k>in</k>
+      <k>let</k> _ = Gc.compact() <k>in</k>
+      <k>let</k> _ = <m c=4>mem_stat</m>() <k>in</k>
+	<a href="#L72">result</a>, <m c=5>time</m>;;
+
+
+<k>let</k> <d s=26>init_ineqs</d>() =
+  <k>try</k>
+    <k>let</k> _ = <a s=27>Lp_ineqs</a>.<a s=28>find_ineq</a> <k>false</k> 3 <g>"y1_def"</g> <k>in</k>
+    <k>let</k> _ = <m c=6>report</m> <g>"Inequalities are already initialized"</g> <k>in</k>
+      ()
+  <k>with</k> Not_found -&gt;
+    <a s=4>Flyspeck_lp</a>.<a s=31>init_ineqs</a>();;
+
+
+<k>let</k> <d s=32>verify_easy</d> test_ids opt_good_table =
+  <k>let</k> _ = <m c=7>init_ineqs</m>() <k>in</k>
+  <k>let</k> prefix = 
+    <k>if</k> <a href="#L87">test_ids</a> = [] <k>then</k>
+      <g>"easy"</g>
+    <k>else</k>
+      <g>"easy_1.dat"</g> <k>in</k>
+  <k>let</k> files = <a s=13>get_certificate_files_with_prefix</a> !<a s=6>cert_dir</a> <a href="#L89">prefix</a> <k>in</k>
+  <k>let</k> k = ref (<a s=22>length</a> <a href="#L94">files</a>) <k>in</k>
+    <a s=12>map</a> (<k>fun</k> file -&gt;
+	   <k>let</k> result = <a s=16>verify_file</a> <a href="#L87">test_ids</a> <a href="#L87">opt_good_table</a> <a href="#L96">file</a> !<a href="#L95">k</a> <k>in</k>
+	   <k>let</k> _ = decr <a href="#L95">k</a> <k>in</k>
+	     <a href="#L97">result</a>) <a href="#L94">files</a>;;
+
+<k>let</k> <d s=33>verify_hard</d> test_ids opt_good_table =
+  <k>let</k> _ = <m c=7>init_ineqs</m>() <k>in</k>
+  <k>let</k> files = 
+    <k>if</k> <a href="#L101">test_ids</a> = [] <k>then</k>
+      <a s=13>get_certificate_files_with_prefix</a> !<a s=6>cert_dir</a> <g>"hard"</g>
+    <k>else</k>
+      [] <k>in</k>
+  <k>let</k> k = ref (<a s=22>length</a> <a href="#L103">files</a>) <k>in</k>
+    <a s=12>map</a> (<k>fun</k> file -&gt;
+	   <k>let</k> result = <a s=16>verify_file</a> <a href="#L101">test_ids</a> <a href="#L101">opt_good_table</a> <a href="#L109">file</a> !<a href="#L108">k</a> <k>in</k>
+	   <k>let</k> _ = decr <a href="#L108">k</a> <k>in</k>
+	     <a href="#L110">result</a>) <a href="#L103">files</a>;;
+
+<c>(* test_ids - if not empty, only linear programs with these ids are verified *)</c>
+<c>(* opt_good_list - an optional hash table with good_list theorems *)</c>
+<k>let</k> <d s=34>verify_all</d> test_ids opt_good_table =
+  <k>let</k> result_hard = <a s=33>verify_hard</a> <a href="#L116">test_ids</a> <a href="#L116">opt_good_table</a> <k>in</k>
+  <k>let</k> result_easy = <a s=32>verify_easy</a> <a href="#L116">test_ids</a> <a href="#L116">opt_good_table</a> <k>in</k>
+    <a href="#L117">result_hard</a> @ <a href="#L118">result_easy</a>;;
+
+<k>let</k> <d s=35>test_result</d> result =
+  <k>let</k> ths = <a s=12>map</a> snd (List.flatten (<a s=12>map</a> fst <a href="#L121">result</a>)) <k>in</k>
+  <k>let</k> time = <a s=12>map</a> snd <a href="#L121">result</a> <k>in</k>
+  <k>let</k> total = <a s=36>end_itlist</a> (+.) <a href="#L123">time</a> <k>in</k>
+  <k>let</k> concls = <a s=37>setify</a> (<a s=12>map</a> <a s=38>concl</a> <a href="#L122">ths</a>) <k>in</k>
+  <k>let</k> hyps = <a s=39>unions</a> (<a s=12>map</a> (<k>fun</k> th -&gt; <a s=11>filter</a> (<k>fun</k> tm -&gt; not (<a s=40>is_binary</a> <g>"iso"</g> <a href="#L126">tm</a>)) (<a s=41>hyp</a> <a href="#L126">th</a>)) <a href="#L122">ths</a>) <k>in</k>
+    <a href="#L124">total</a>, <a href="#L125">concls</a>, <a href="#L126">hyps</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[47,""],[25,"computations/list_hypermap_computations.hl.html"],[40,"main/prove_flyspeck_lp.hl.html"],[39,"main/lp_certificate.hl.html"],[14,"../glpk/build_main.hl.html"],[19,"../glpk/lpproc.ml.html"],[493,"../../../hol-light/lib.ml.html"],[42,"main/test_hard.hl.html"],[33,"ineqs/lp_ineqs.hl.html"],[477,"../../../hol-light/fusion.ml.html"],[463,"../../../hol-light/basics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,3,0],[3,9,0],[4,10,0],[5,1,0],[2,10,1],[6,5,1],[7,42,1],[1,26,0],[2,12,2],[8,215,38],[8,48,12],[2,19,3],[9,22,1],[2,29,4],[2,40,5],[3,136,43],[4,1042,87],[9,303,21],[5,139,10],[8,274,48],[8,210,37],[9,415,41],[8,464,85],[9,436,45],[2,78,6],[10,9,0],[10,225,17],[8,436,80],[4,425,21],[4,28,1],[2,87,7],[2,101,8],[2,116,9],[2,121,10],[8,128,25],[8,367,64],[11,492,52],[8,284,51],[12,116,14],[11,490,51]];window.HOLDOC_SETS=[[0,1],[7,8,9],[10,14],[18,19],[15,23],[24,25],[29,30],[26,31]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

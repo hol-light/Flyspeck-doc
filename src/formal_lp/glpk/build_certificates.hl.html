@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/glpk/build_certificates.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/glpk/build_certificates.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/glpk/build_certificates.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (34)</summary><ul class="outline"><li class="k-module"><a href="#L8" title="Build_certificates">Build_certificates</a></li>
+<li class="k-value"><a href="#L12" title="Build_certificates.tmp_dir">tmp_dir</a></li>
+<li class="k-value"><a href="#L14" title="Build_certificates.output_dir">output_dir</a></li>
+<li class="k-value"><a href="#L16" title="Build_certificates.lp_hl_dir">lp_hl_dir</a></li>
+<li class="k-value"><a href="#L18" title="Build_certificates.model2_path">model2_path</a></li>
+<li class="k-value"><a href="#L31" title="Build_certificates.mem_stat">mem_stat</a></li>
+<li class="k-value"><a href="#L42" title="Build_certificates.run_command">run_command</a></li>
+<li class="k-value"><a href="#L50" title="Build_certificates.make_models">make_models</a></li>
+<li class="k-value"><a href="#L68" title="Build_certificates.ampl_of_bb&#x27;">ampl_of_bb&#x27;</a></li>
+<li class="k-value"><a href="#L74" title="Build_certificates.save_string">save_string</a></li>
+<li class="k-value"><a href="#L80" title="Build_certificates.find_index">find_index</a></li>
+<li class="k-value"><a href="#L82" title="Build_certificates.find_face_index">find_face_index</a></li>
+<li class="k-value"><a href="#L93" title="Build_certificates.build_permutation">build_permutation</a></li>
+<li class="k-value"><a href="#L96" title="Build_certificates.save_info">save_info</a></li>
+<li class="k-value"><a href="#L112" title="Build_certificates.clean_out_dir">clean_out_dir</a></li>
+<li class="k-value"><a href="#L132" title="Build_certificates.solution_is_optimal">solution_is_optimal</a></li>
+<li class="k-value"><a href="#L148" title="Build_certificates.build_terminal_case">build_terminal_case</a></li>
+<li class="k-value"><a href="#L199" title="Build_certificates.test_mode">test_mode</a></li>
+<li class="k-value"><a href="#L200" title="Build_certificates.print_progress">print_progress</a></li>
+<li class="k-value"><a href="#L203" title="Build_certificates.next_build_case">next_build_case</a></li>
+<li class="k-value"><a href="#L203" title="Build_certificates.next_terminal_case">next_terminal_case</a></li>
+<li class="k-value"><a href="#L203" title="Build_certificates.report_build_progress">report_build_progress</a></li>
+<li class="k-value"><a href="#L203" title="Build_certificates.reset_build_counters">reset_build_counters</a></li>
+<li class="k-value"><a href="#L212" title="Build_certificates.set_face_numerics_info">set_face_numerics_info</a></li>
+<li class="k-value"><a href="#L238" title="Build_certificates.set_node_numerics_info">set_node_numerics_info</a></li>
+<li class="k-value"><a href="#L259" title="Build_certificates.build">build</a></li>
+<li class="k-value"><a href="#L304" title="Build_certificates.split3_hard">split3_hard</a></li>
+<li class="k-value"><a href="#L318" title="Build_certificates.split3">split3</a></li>
+<li class="k-value"><a href="#L328" title="Build_certificates.split4">split4</a></li>
+<li class="k-value"><a href="#L342" title="Build_certificates.split5">split5</a></li>
+<li class="k-value"><a href="#L355" title="Build_certificates.split6">split6</a></li>
+<li class="k-value"><a href="#L370" title="Build_certificates.modify_hex_cases">modify_hex_cases</a></li>
+<li class="k-value"><a href="#L376" title="Build_certificates.build_certificate">build_certificate</a></li>
+<li class="k-value"><a href="#L391" title="Build_certificates.build_and_save_all">build_and_save_all</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../hypermap/main/lp_certificate.hl.html">../formal_lp/hypermap/main/lp_certificate.hl</a></li><li><a href="lp_binary_certificate.hl.html">../formal_lp/glpk/lp_binary_certificate.hl</a></li><li><a href="../hypermap/computations/informal_computations.hl.html">../formal_lp/hypermap/computations/informal_computations.hl</a></li><li><a href="lpproc.ml.html">../formal_lp/glpk/lpproc.ml</a></li><li><a href="hard_lp.ml.html">../formal_lp/glpk/hard_lp.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="build_main.hl.html">formal_lp/glpk/build_main.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="429"></pre><pre class="src"><m c=0>needs</m> <a href="../hypermap/main/lp_certificate.hl.html"><g>"../formal_lp/hypermap/main/lp_certificate.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_binary_certificate.hl.html"><g>"../formal_lp/glpk/lp_binary_certificate.hl"</g></a>;;
+<m c=0>needs</m> <a href="../hypermap/computations/informal_computations.hl.html"><g>"../formal_lp/hypermap/computations/informal_computations.hl"</g></a>;;
+<m c=0>needs</m> <a href="lpproc.ml.html"><g>"../formal_lp/glpk/lpproc.ml"</g></a>;;
+<m c=0>needs</m> <a href="hard_lp.ml.html"><g>"../formal_lp/glpk/hard_lp.ml"</g></a>;;
+
+
+<k>module</k> <d s=2>Build_certificates</d> = <k>struct</k>
+
+
+<c>(* Temporary directory where certificates are computed *)</c>
+<k>let</k> <d s=3>tmp_dir</d> = ref (<m c=1>flyspeck_dir</m> ^ <g>"/../formal_lp/glpk/tmp"</g>);;
+<c>(* Output directory for certificates *)</c>
+<k>let</k> <d s=7>output_dir</d> = ref (<m c=1>flyspeck_dir</m> ^ <g>"/../formal_lp/glpk/binary"</g>);;
+<c>(* Path to LP_HL.exe *)</c>
+<k>let</k> <d s=8>lp_hl_dir</d> = ref (<m c=1>flyspeck_dir</m> ^ <g>"/../formal_lp/LP-HL/LP-HL/bin/Release"</g>);;
+<c>(* Main model file *)</c>
+<k>let</k> <d s=9>model2_path</d> = ref (<a s=10>tame_dir</a> ^ <g>"/model2.mod"</g>);;
+
+
+
+<k>open</k> <a s=11>Glpk_link</a>;;
+<k>open</k> <a s=12>Lp_informal_computations</a>;;
+<k>open</k> <a s=13>Lpproc</a>;;
+<k>open</k> <a s=14>Hard_lp</a>;;
+<k>open</k> List;;
+<k>open</k> <a s=15>Lp_certificate</a>;;
+<k>open</k> <a s=16>Lp_binary_certificate</a>;;
+
+
+<k>let</k> <d s=17>mem_stat</d> () =
+  <k>let</k> stat = Gc.stat() <k>in</k>
+  <k>let</k> word = float_of_int (Sys.word_size / 8) <k>in</k>
+  <k>let</k> free = float_of_int stat.Gc.free_words *. <a href="#L33">word</a> /. 1024.0 <k>in</k>
+  <k>let</k> total = float_of_int stat.Gc.heap_words *. <a href="#L33">word</a> /. 1024.0 <k>in</k>
+  <k>let</k> allocated = <a href="#L35">total</a> -. <a href="#L34">free</a> <k>in</k>
+  <k>let</k> str = <a s=18>sprintf</a> <g>"allocated = %f (free = %f; total_size = %f; %f)\n"</g> 
+    <a href="#L36">allocated</a> <a href="#L34">free</a> <a href="#L35">total</a> (<a href="#L34">free</a> /. <a href="#L35">total</a>) <k>in</k>
+    print_string <a href="#L37">str</a>;;
+
+
+<k>let</k> <d s=19>run_command</d> dir com =
+  <k>let</k> cur_dir = Sys.getcwd() <k>in</k>
+  <k>let</k> _ = Sys.chdir <a href="#L42">dir</a> <k>in</k>
+  <k>let</k> result = Sys.command <a href="#L42">com</a> <k>in</k>
+  <k>let</k> _ = Sys.chdir <a href="#L43">cur_dir</a> <k>in</k>
+    <a href="#L45">result</a>;;
+
+
+<k>let</k> <d s=20>make_models</d> include_main =
+  <k>let</k> _ = <a s=21>make_model</a>() <k>in</k>
+  <k>let</k> sed1 = <g>"s/maximize objective:.*/maximize objective: sum{i in node} ln[i];/"</g> <k>and</k>
+      sed2 = <g>"s/lnsum_def:.*//"</g> <k>and</k>
+      sed3 = <g>"s/main:.*//"</g> <k>in</k>
+  <k>let</k> _ = <k>if</k> <a href="#L50">include_main</a> <k>then</k> () <k>else</k>
+    <k>let</k> cmd = <a s=18>sprintf</a> <g>"sed -e '%s' %s &gt; %s"</g> <a href="#L54">sed3</a> <a s=22>model</a> !<a s=9>model2_path</a> <k>in</k>
+    <k>let</k> cmd2 = <a s=18>sprintf</a> <g>"cp %s %s"</g> !<a s=9>model2_path</a> <a s=22>model</a> <k>in</k>
+    <k>let</k> _ = <m c=2>run_command</m> <a s=10>tame_dir</a> <a href="#L56">cmd</a> <k>in</k>
+    <k>let</k> _ = <m c=2>run_command</m> <a s=10>tame_dir</a> <a href="#L57">cmd2</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> cmds = [<a href="#L52">sed1</a>; <a href="#L53">sed2</a>] <k>in</k>
+  <k>let</k> str1 = <a s=24>itlist</a> (<k>fun</k> cmd str -&gt; <a s=18>sprintf</a> <g>"-e '%s' %s"</g> <a href="#L62">cmd</a> <a href="#L62">str</a>) <a href="#L61">cmds</a> <g>""</g> <k>in</k>
+  <k>let</k> cmd = <a s=18>sprintf</a> <g>"sed %s %s &gt; %s"</g> <a href="#L62">str1</a> <a s=22>model</a> !<a s=9>model2_path</a> <k>in</k>
+  <k>let</k> _ = <m c=2>run_command</m> <a s=10>tame_dir</a> <a href="#L63">cmd</a> <k>in</k>
+    ();;
+
+
+<k>let</k> <d s=25>ampl_of_bb'</d> fname bb =
+  <k>let</k> out = open_out <a href="#L68">fname</a> <k>in</k>
+  <k>let</k> _ = <a s=26>ampl_of_bb</a> <a href="#L69">out</a> <a href="#L68">bb</a> <k>in</k>
+    close_out <a href="#L69">out</a>;;
+
+
+<k>let</k> <d s=27>save_string</d> fname str =
+  <k>let</k> out = open_out <a href="#L74">fname</a> <k>in</k>
+  <k>let</k> _ = Printf.fprintf <a href="#L75">out</a> <g>"%s"</g> <a href="#L74">str</a> <k>in</k>
+    close_out <a href="#L75">out</a>;;
+
+
+<k>let</k> <d s=28>find_index</d> p list = fst (<a s=29>find</a> (<k>fun</k> _,x -&gt; <a href="#L80">p</a> <a href="#L80">x</a>) (<a s=11>Glpk_link</a>.<a s=30>enumerate</a> <a href="#L80">list</a>));;
+
+<k>let</k> <d s=31>find_face_index</d> fs f =
+  <k>let</k> rots = <a s=11>Glpk_link</a>.<a s=32>rotation</a> [<a href="#L82">f</a>] <k>in</k>
+  <k>let</k> <k>rec</k> find fs =
+    <k>match</k> <a href="#L84">fs</a> <k>with</k>
+      | [] -&gt; failwith <g>"find_face_index"</g>
+      | h :: t -&gt;
+	  <k>let</k> eq = fold_right (||) (<a s=33>map</a> ((=) <a href="#L87">h</a>) <a href="#L83">rots</a>) <k>false</k> <k>in</k>
+	    <k>if</k> <a href="#L88">eq</a> <k>then</k> 0 <k>else</k> <a href="#L84">find</a> <a href="#L87">t</a> + 1 <k>in</k>
+    <a href="#L84">find</a> <a href="#L82">fs</a>;;
+
+
+<k>let</k> <d s=34>build_permutation</d> fs0 fs = <a s=33>map</a> (<k>fun</k> f -&gt; <a s=31>find_face_index</a> <a href="#L93">fs</a> <a href="#L93">f</a>) <a href="#L93">fs0</a>;;
+
+
+<k>let</k> <d s=35>save_info</d> out_dir name infeasible hyp_list bb =
+  <k>let</k> f2 = <a s=36>faces</a> <a href="#L96">bb</a> <k>in</k>
+  <k>let</k> perm = <a s=34>build_permutation</a> <a href="#L96">hyp_list</a> <a href="#L97">f2</a> <k>in</k>
+  <k>let</k> _ = <a s=25>ampl_of_bb'</a> (<a s=18>sprintf</a> <g>"%s/%s_pars.txt"</g> <a href="#L96">out_dir</a> <a href="#L96">name</a>) <a href="#L96">bb</a> <k>in</k>
+  <k>let</k> perm_str = String.concat <g>", "</g> (List.map string_of_int <a href="#L98">perm</a>) <k>in</k>
+  <k>let</k> hyp_str = String.concat <g>";"</g> (List.map (String.concat <g>","</g> <a s=37>o</a> List.map string_of_int) <a href="#L96">hyp_list</a>) <k>in</k>
+  <k>let</k> p = <a s=18>sprintf</a> <k>in</k>
+  <k>let</k> lines = [
+    <a href="#L102">p</a> <g>"name: %s"</g> <a href="#L96">name</a>;
+    <a href="#L102">p</a> <g>"infeasible: %b"</g> <a href="#L96">infeasible</a>;
+    <a href="#L102">p</a> <g>"hypermap: %s"</g> <a href="#L101">hyp_str</a>;
+    <a href="#L102">p</a> <g>"faces: %s"</g> <a href="#L100">perm_str</a>;
+  ] <k>in</k>
+    <a s=27>save_string</a> (<a href="#L96">out_dir</a> ^ <g>"/flyspeck-"</g> ^ <a href="#L96">name</a> ^ <g>".txt"</g>) (String.concat <g>"\n"</g> <a href="#L103">lines</a>);;
+
+
+<k>let</k> <d s=38>clean_out_dir</d> =
+  <k>let</k> permanent_files = [
+    <g>"000.txt"</g>;
+    <g>"string_archive.txt"</g>;
+  ] <k>in</k>
+    <k>fun</k> out_dir -&gt;
+      <k>let</k> files = Array.to_list (Sys.readdir <a href="#L117">out_dir</a>) <k>in</k>
+      <k>let</k> files' = <a s=39>filter</a> (<k>fun</k> name -&gt; 
+			     <k>let</k> fname = <a s=18>sprintf</a> <g>"%s/%s"</g> <a href="#L117">out_dir</a> <a href="#L119">name</a> <k>in</k>
+			     not (<a s=40>mem</a> <a href="#L119">name</a> <a href="#L113">permanent_files</a>) &amp;&amp; not (Sys.is_directory <a href="#L120">fname</a>)) <a href="#L118">files</a> <k>in</k>
+      <k>let</k> _ = <a s=33>map</a> (<k>fun</k> name -&gt; Sys.remove (<a s=18>sprintf</a> <g>"%s/%s"</g> <a href="#L117">out_dir</a> <a href="#L122">name</a>)) <a href="#L119">files'</a> <k>in</k>
+	();;
+
+<c>(************************************)</c>	
+
+<c>(* The "s" record of a glpsol solution file is
+       s bas &lt;rows&gt; &lt;columns&gt; &lt;primal status&gt; &lt;dual status&gt; &lt;objective&gt;
+   and a basis is optimal exactly when both statuses are "f".  LP-HL.exe reads
+   the duals, so anything less than optimal would give a certificate that does
+   not prove the bound it claims. *)</c>
+<k>let</k> <d s=41>solution_is_optimal</d> fname =
+  <k>let</k> ic = <a s=42>open_in</a> <a href="#L132">fname</a> <k>in</k>
+  <k>let</k> <k>rec</k> scan () =
+    <k>match</k> (<k>try</k> Some (input_line <a href="#L133">ic</a>) <k>with</k> End_of_file -&gt; None) <k>with</k>
+      | None -&gt; <k>false</k>
+      | Some line -&gt;
+	  <k>if</k> String.length <a href="#L137">line</a> &gt; 1 &amp;&amp; line.[0] = 's' <k>then</k>
+	    (<k>match</k> Str.split (Str.regexp <g>"[ \t]+"</g>) <a href="#L137">line</a> <k>with</k>
+	       | _ :: _ :: _ :: _ :: <g>"f"</g> :: <g>"f"</g> :: _ -&gt; <k>true</k>
+	       | _ -&gt; <k>false</k>)
+	  <k>else</k> <a href="#L134">scan</a> () <k>in</k>
+  <k>let</k> optimal = <a href="#L134">scan</a> () <k>in</k>
+  <k>let</k> _ = close_in <a href="#L133">ic</a> <k>in</k>
+    <a href="#L143">optimal</a>;;
+
+<c>(* Builds a terminal case from the given hypermap *)</c>
+<k>let</k> <d s=43>build_terminal_case</d> =
+  <k>let</k> create_infeasible_solution out_name =
+    <k>let</k> sed1_cmd = <a s=18>sprintf</a> <g>"sed -f %s/../sed_add_slack.sed %s.lp &gt; %s_slack.lp"</g> !<a s=3>tmp_dir</a> <a href="#L149">out_name</a> <a href="#L149">out_name</a> <k>and</k>
+	sed2_cmd = <a s=18>sprintf</a> <g>"sed -f %s/../sed_build_objective.sed %s.lp &gt; /dev/null"</g> !<a s=3>tmp_dir</a> <a href="#L149">out_name</a> <k>and</k>
+	sed3_cmd = <a s=18>sprintf</a> <g>"sed -f %s/../sed_replace_objective.sed %s_slack.lp &gt; %s_slack2.lp"</g> !<a s=3>tmp_dir</a> <a href="#L149">out_name</a> <a href="#L149">out_name</a> <k>in</k>
+    <k>let</k> _ = <m c=2>run_command</m> !<a s=3>tmp_dir</a> <a href="#L150">sed1_cmd</a> <k>and</k>
+	_ = <m c=2>run_command</m> !<a s=3>tmp_dir</a> <a href="#L151">sed2_cmd</a> <k>and</k>
+	_ = <m c=2>run_command</m> !<a s=3>tmp_dir</a> <a href="#L152">sed3_cmd</a> <k>in</k>
+    <k>let</k> solve_com2 = <a s=18>sprintf</a> <g>"glpsol --cpxlp %s_slack2.lp -w %s.txt"</g> <a href="#L149">out_name</a> <a href="#L149">out_name</a> <k>in</k>
+      <m c=2>run_command</m> !<a s=3>tmp_dir</a> <a href="#L156">solve_com2</a> <k>in</k>
+    
+    <k>fun</k> hyp_list infeasible bb -&gt;
+      <k>let</k> error_glpsol = <a s=18>sprintf</a> <g>"build_terminal_case: glpsol failed for %s"</g> bb.hypermap_id <k>in</k>
+      <k>let</k> _ = <a s=38>clean_out_dir</a> !<a s=3>tmp_dir</a> <k>in</k>
+      <k>let</k> out_name = <g>"out"</g> <k>in</k>
+	<c>(* Create info and parameter files *)</c>
+      <k>let</k> _ = <a s=35>save_info</a> !<a s=3>tmp_dir</a> <a href="#L162">out_name</a> <a href="#L159">infeasible</a> <a href="#L159">hyp_list</a> <a href="#L159">bb</a> <k>in</k>
+      <k>let</k> data_file = <a s=18>sprintf</a> <g>"%s_pars.txt"</g> <a href="#L162">out_name</a> <k>in</k>
+	<c>(* Create .lp file and solve a feasible problem *)</c>
+      <k>let</k> solve_com opts = <a s=18>sprintf</a> <g>"glpsol %s -m %s -d %s -w %s.txt --wcpxlp %s.lp &gt; /dev/null"</g>
+	<a href="#L167">opts</a> !<a s=9>model2_path</a> <a href="#L165">data_file</a> <a href="#L162">out_name</a> <a href="#L162">out_name</a> <k>in</k>
+      <c>(* An infeasible case has no optimal basis to reach; its certificate comes
+	 from create_infeasible_solution below, and all that is wanted here is
+	 the .lp file that the slack construction rewrites.  Otherwise the duals
+	 of this basis are the certificate, so it has to be optimal: the
+	 floating point simplex sometimes stops at a basis it calls neither
+	 primal nor dual feasible.  The dual simplex gets most of those and the
+	 exact one, being rational, the rest; it is far slower, hence last. *)</c>
+      <k>let</k> <k>rec</k> solve_until_optimal = <k>function</k>
+	| [] -&gt; failwith (<a s=18>sprintf</a> <g>"build_terminal_case: no optimal basis for %s"</g> bb.hypermap_id)
+	| opts :: rest -&gt;
+	    <k>let</k> result = <m c=2>run_command</m> !<a s=3>tmp_dir</a> (<a href="#L167">solve_com</a> <a href="#L178">opts</a>) <k>in</k>
+	    <k>let</k> _ = <a href="#L179">result</a> = 0 || failwith <a href="#L160">error_glpsol</a> <k>in</k>
+	      <k>if</k> <a href="#L159">infeasible</a> || <a s=41>solution_is_optimal</a> (<a s=18>sprintf</a> <g>"%s/%s.txt"</g> !<a s=3>tmp_dir</a> <a href="#L162">out_name</a>)
+	      <k>then</k> () <k>else</k> <a href="#L176">solve_until_optimal</a> <a href="#L178">rest</a> <k>in</k>
+      <k>let</k> _ = <a href="#L176">solve_until_optimal</a> [<g>""</g>; <g>"--dual"</g>; <g>"--exact"</g>] <k>in</k>
+	<c>(* Solve an infeasible problem *)</c>
+      <k>let</k> result = <k>if</k> <a href="#L159">infeasible</a> <k>then</k> <a href="#L149">create_infeasible_solution</a> <a href="#L162">out_name</a> <k>else</k> 0 <k>in</k>
+      <k>let</k> _ = <a href="#L185">result</a> = 0 || failwith <a href="#L160">error_glpsol</a> <k>in</k>
+	<c>(* Run LP-HL.exe *)</c>
+      <k>let</k> com = <a s=18>sprintf</a> <g>"mono %s/LP-HL.exe %s"</g> !<a s=8>lp_hl_dir</a> (<a s=18>sprintf</a> <g>"flyspeck-%s.txt"</g> <a href="#L162">out_name</a>) <k>in</k>
+      <k>let</k> result = <m c=2>run_command</m> !<a s=3>tmp_dir</a> <a href="#L188">com</a> <k>in</k>
+      <k>let</k> _ = <a href="#L189">result</a> = 0 || failwith (<a s=18>sprintf</a> <g>"LP-HL.exe failed for %s"</g> bb.hypermap_id) <k>in</k>
+	<c>(* Create a certificate *)</c>
+      <k>let</k> terminal = <a s=44>read_binary_terminal</a> (<a s=18>sprintf</a> <g>"%s/%s_out.bin"</g> !<a s=3>tmp_dir</a> <a href="#L162">out_name</a>) <k>in</k>
+	<a href="#L192">terminal</a>;;
+  
+
+<c>(*************************************)</c>
+
+<c>(* If true, then terminal cases are not constructed *)</c>
+<k>let</k> <d s=45>test_mode</d> = ref <k>false</k>;;
+<k>let</k> <d s=46>print_progress</d> = ref <k>false</k>;;
+
+
+<k>let</k> <d s=47>reset_build_counters</d>, <d s=48>next_build_case</d>, <d s=49>next_terminal_case</d>, <d s=50>report_build_progress</d> =
+  <k>let</k> cases = ref 0 <k>and</k>
+      terminals = ref 0 <k>in</k>
+    (<k>fun</k> () -&gt; <a href="#L204">cases</a> := 0; <a href="#L205">terminals</a> := 0),
+  (<k>fun</k> () -&gt; <a href="#L204">cases</a> := !<a href="#L204">cases</a> + 1),
+  (<k>fun</k> () -&gt; <a href="#L205">terminals</a> := !<a href="#L205">terminals</a> + 1),
+  (<k>fun</k> () -&gt; <k>if</k> !<a s=46>print_progress</a> <k>then</k> <a s=51>report</a> (<a s=18>sprintf</a> <g>"cases = %d; terminals = %d"</g> !<a href="#L204">cases</a> !<a href="#L205">terminals</a>) <k>else</k> ());;
+    
+
+<k>let</k> <d s=52>set_face_numerics_info</d> bb = 
+  <k>let</k> opp xs = <a s=53>nub</a> (<a href="#L213">xs</a> @ <a s=33>map</a> (<a s=54>C</a> <a s=55>opposite_edge</a> <a href="#L212">bb</a>) <a href="#L213">xs</a>) <k>in</k>
+  <k>let</k> edge_of_small = <a href="#L213">opp</a> (<a s=32>rotation</a> bb.std3_small) <k>in</k>
+  <k>let</k> short_edge = <a href="#L213">opp</a> bb.d_edge_200_225 <k>in</k>
+  <k>let</k> long_edge = <a href="#L213">opp</a> bb.d_edge_225_252 <k>in</k>
+  <k>let</k> _ =  (<a s=56>intersect</a> <a href="#L214">edge_of_small</a> <a href="#L216">long_edge</a> = []) || failwith <g>"set_face_numerics"</g> <k>in</k>
+  <k>let</k> shortadds =  <a s=57>subtract</a> (<a href="#L214">edge_of_small</a> @ <a href="#L215">short_edge</a>) bb.d_edge_200_225 <k>in</k>
+  <k>let</k> shortfields = (<a s=33>map</a> (<k>fun</k> t-&gt; (<g>"e_200_225"</g>,<a href="#L219">t</a>)) <a href="#L218">shortadds</a>) <k>in</k>
+  <k>let</k> longadds =  <a s=57>subtract</a> <a href="#L216">long_edge</a> bb.d_edge_225_252 <k>in</k>
+  <k>let</k> longfields = (<a s=33>map</a> (<k>fun</k> t-&gt; (<g>"e_225_252"</g>,<a href="#L221">t</a>)) <a href="#L220">longadds</a>) <k>in</k>
+  <k>let</k> r = <a s=39>filter</a> (<k>fun</k> t -&gt; <a s=40>mem</a> <a href="#L222">t</a> (<a s=58>std_faces</a> <a href="#L212">bb</a>) &amp;&amp; (<a s=59>length</a> <a href="#L222">t</a> = 3) )
+          (<a s=53>nub</a> (<a s=33>map</a> (<a s=54>C</a> <a s=60>face_of_dart</a> <a href="#L212">bb</a>) <a href="#L216">long_edge</a>)) <k>in</k>
+  <k>let</k> _ = (<a s=56>intersect</a> (<a s=32>rotation</a> bb.std3_small) <a href="#L222">r</a> =[]) || failwith <g>"set_face_numerics"</g> <k>in</k>
+  <k>let</k> bigfields = <a s=33>map</a> (<k>fun</k> t -&gt; (<g>"bt"</g>,<a href="#L225">t</a>)) (<a s=57>subtract</a> <a href="#L222">r</a> bb.std3_big) <k>in</k>
+  <k>let</k> fields = <a href="#L219">shortfields</a> @ <a href="#L221">longfields</a> @ <a href="#L225">bigfields</a> <k>in</k>
+    <k>if</k> <a href="#L226">fields</a>=[] <k>then</k> <a href="#L212">bb</a>, [] <k>else</k>
+      <k>let</k> new_bb = <a s=61>modify_bb</a> <a href="#L212">bb</a> <k>false</k> <a href="#L226">fields</a> [] <k>in</k>
+	<c>(* Don't need to add symmetric inequalities and short edges for small triangles: *)</c>
+	<c>(* it is done at other steps. Add new big triangles only. *)</c>
+      <k>let</k> new_big_faces = <a s=57>subtract</a> <a href="#L222">r</a> bb.std3_big <k>in</k>
+      <k>let</k> long_edge_faces = <m c=3>zip</m> (<a s=33>map</a> (<a s=54>C</a> <a s=60>face_of_dart</a> <a href="#L212">bb</a>) <a href="#L216">long_edge</a>) <a href="#L216">long_edge</a> <k>in</k>
+      <k>let</k> darts = <a s=33>map</a> (<a s=54>C</a> <a s=64>assoc</a> <a href="#L232">long_edge_faces</a>) <a href="#L231">new_big_faces</a> <k>in</k>
+      <k>let</k> info_list = <a s=33>map</a> (<k>fun</k> d -&gt; {split_type = <g>"add_big"</g>; split_face = <a href="#L234">d</a>}) <a href="#L233">darts</a> <k>in</k>
+	<a href="#L228">new_bb</a>, <a href="#L234">info_list</a>;;
+
+
+<k>let</k> <d s=65>set_node_numerics_info</d> bb = 
+  <k>if</k> not(<a s=66>card_node</a> <a href="#L238">bb</a> = 13) <k>then</k> <a href="#L238">bb</a>, [] <k>else</k>
+  <k>let</k> n_high = <a s=59>length</a> bb.node_236_252 <k>in</k>
+  <k>let</k> n_mid = <a s=59>length</a> bb.node_218_236 <k>in</k>
+  <k>let</k> n_highish = <a s=59>length</a> (<a s=67>highish</a> <a href="#L238">bb</a>) <k>in</k>
+  <k>if</k> (<a href="#L240">n_high</a> =0 )  &amp;&amp; (<a href="#L241">n_mid</a> +<a href="#L242">n_highish</a> &lt; 2) <k>then</k> <a href="#L238">bb</a>, [] <k>else</k>
+  <k>let</k> _ = (<a href="#L241">n_mid</a> * 18 + <a href="#L242">n_highish</a> * 18 + <a href="#L240">n_high</a> *36 &lt;= 52) || failwith <g>"set_node_numerics"</g> <k>in</k>
+  <k>let</k> node_new_low = <a s=57>subtract</a> (<a s=68>node_list</a> <a href="#L238">bb</a>) (<a s=69>unions</a> [bb.node_200_218 ;bb.node_218_236; bb.node_236_252;bb.node_218_252]) <k>in</k>
+  <k>let</k> vfields_low = <a s=33>map</a> (<k>fun</k> t -&gt; (<g>"200_218"</g>,<a href="#L246">t</a>)) <a href="#L245">node_new_low</a> <k>in</k>
+  <k>let</k> vfields_mid = <a s=33>map</a>(<k>fun</k> t-&gt;(<g>"218_236"</g>,<a href="#L247">t</a>)) (<a s=67>highish</a> <a href="#L238">bb</a>) <k>in</k>
+  <k>let</k> vfields = <a href="#L246">vfields_low</a> @ <a href="#L247">vfields_mid</a> <k>in</k>
+    <k>if</k> <a href="#L248">vfields</a> = [] <k>then</k> <a href="#L238">bb</a>, [] <k>else</k>
+      <k>let</k> new_bb = <a s=61>modify_bb</a> <a href="#L238">bb</a> <k>false</k> [] <a href="#L248">vfields</a> <k>in</k>
+      <k>let</k> info =
+	<k>if</k> <a href="#L240">n_high</a> &gt; 0 <k>then</k>
+	  {split_type = <g>"high"</g>; split_face = bb.node_236_252}
+	<k>else</k>
+	  {split_type = <g>"mid"</g>; split_face = bb.node_218_236 @ <a s=67>highish</a> <a href="#L238">bb</a>} <k>in</k>
+	<a href="#L250">new_bb</a>, [<a href="#L251">info</a>];;
+
+
+<k>let</k> <k>rec</k> <d s=70>build</d> hard_flag (hyp_list, bb0) =
+  <k>let</k> _ = <a s=48>next_build_case</a>() <k>in</k>
+  <k>let</k> _ = <a s=50>report_build_progress</a>() <k>in</k>
+
+  <k>let</k> bb, info_list = <k>if</k> not <a href="#L259">hard_flag</a> <k>then</k> <a href="#L259">bb0</a>, []
+  <k>else</k>
+    <k>let</k> bb1, list1 = <a s=52>set_face_numerics_info</a> <a href="#L259">bb0</a> <k>in</k>
+    <k>let</k> bb2, list2 = <a s=65>set_node_numerics_info</a> <a href="#L265">bb1</a> <k>in</k>
+      <a href="#L266">bb2</a>, list1 @ list2 <k>in</k>
+
+  <k>let</k> f_hint = <k>if</k> <a href="#L259">hard_flag</a> <k>then</k> <a s=71>add_hints_include_flat</a> <k>else</k> (<k>fun</k> t -&gt; ()) <k>in</k>
+  <k>let</k> result = <a s=72>solve_f</a> <a href="#L269">f_hint</a> <a href="#L263">bb</a> <k>in</k>
+  <k>let</k> certificate =
+    <k>if</k> not (<a s=73>is_feas</a> <a href="#L270">result</a>) <k>then</k>
+      <k>let</k> _ = <a s=49>next_terminal_case</a>() <k>in</k>
+      <k>let</k> infeasible =
+	<k>match</k> result.lpvalue <k>with</k>
+	  | Lp_infeasible -&gt; <k>true</k>
+	  | _ -&gt; <k>false</k> <k>in</k>
+	<c>(* terminal case *)</c>
+      <k>let</k> terminal = 
+	<k>if</k> !<a s=45>test_mode</a> <k>then</k> 
+	  <a s=74>empty_terminal</a>
+	<k>else</k> 
+	  <a s=43>build_terminal_case</a> <a href="#L259">hyp_list</a> <a href="#L274">infeasible</a> <a href="#L263">bb</a> <k>in</k>
+	Lp_terminal <a href="#L279">terminal</a>
+    <k>else</k>
+      <c>(* split case *)</c>
+      <k>let</k> n = <a s=59>length</a> (<a s=75>hd</a> bb.std_faces_not_super) <k>in</k>
+	<k>if</k> <a href="#L287">n</a> = 3 <k>then</k>
+	  <k>if</k> <a href="#L259">hard_flag</a> <k>then</k>
+	    <a s=76>split3_hard</a> <a href="#L259">hyp_list</a> <a href="#L263">bb</a>
+	  <k>else</k>
+	    <a s=77>split3</a> <a href="#L259">hard_flag</a> <a href="#L259">hyp_list</a> <a href="#L263">bb</a>
+	<k>else</k> <k>if</k> <a href="#L287">n</a> = 4 <k>then</k>
+	  <a s=78>split4</a> <a href="#L259">hard_flag</a> <a href="#L259">hyp_list</a> <a href="#L263">bb</a>
+	<k>else</k> <k>if</k> <a href="#L287">n</a> = 5 <k>then</k>
+	  <a s=79>split5</a> <a href="#L259">hard_flag</a> <a href="#L259">hyp_list</a> <a href="#L263">bb</a>
+	<k>else</k> <k>if</k> <a href="#L287">n</a> = 6 <k>then</k>
+	  <a s=80>split6</a> <a href="#L259">hard_flag</a> <a href="#L259">hyp_list</a> <a href="#L263">bb</a>
+	<k>else</k>
+	  failwith (<a s=18>sprintf</a> <g>"build: incorrect face size - %d"</g> <a href="#L287">n</a>) <k>in</k>
+    <a s=24>itlist</a> (<k>fun</k> info c -&gt; Lp_split (<a href="#L301">info</a>, [<a href="#L301">c</a>])) info_list <a href="#L271">certificate</a>
+
+<c>(* split3 - hard cases *)</c>
+<k>and</k> <d s=76>split3_hard</d> hyp_list bb =
+  <k>let</k> _ = <k>assert</k> (bb.hints &lt;&gt; []) <k>in</k>
+  <k>let</k> bbs, split_type, list = 
+    <k>match</k> <a s=75>hd</a> (bb.hints) <k>with</k>
+      | Triangle_split d -&gt; <a s=81>switch_std3</a> <a href="#L308">d</a> <a href="#L304">bb</a>, <g>"tri"</g>, <a s=60>face_of_dart</a> <a href="#L308">d</a> <a href="#L304">bb</a>
+      | Edge_split d -&gt; <a s=82>switch_edge</a> <a href="#L309">d</a> <a href="#L304">bb</a>, <g>"edge"</g>, <a href="#L309">d</a>
+      | High_low i -&gt; <a s=83>switch_node</a> <a href="#L304">bb</a> <a href="#L310">i</a>, (<k>if</k> <a s=40>mem</a> <a href="#L310">i</a> (<a s=67>highish</a> <a href="#L304">bb</a>) <k>then</k> <g>"236"</g> <k>else</k> <g>"218"</g>), [<a href="#L310">i</a>] <k>in</k>
+  <k>let</k> _ = <a s=33>map</a> <a s=84>clear_hint</a> <a href="#L306">bbs</a> <k>in</k>
+  <k>let</k> case_args = <m c=3>zip</m> [<a href="#L304">hyp_list</a>; <a href="#L304">hyp_list</a>] <a href="#L306">bbs</a> <k>in</k>
+  <k>let</k> cases = <a s=33>map</a> (<a s=70>build</a> <k>true</k>) <a href="#L312">case_args</a> <k>in</k>
+  <k>let</k> info = {split_type = split_type; split_face = list} <k>in</k>
+    Lp_split (<a href="#L314">info</a>, <a href="#L313">cases</a>)
+
+<c>(* split3 *)</c>
+<k>and</k> <d s=77>split3</d> hard_flag hyp_list bb =
+  <k>let</k> split_face = <a s=75>hd</a> (<a s=85>std_tri_prebranch</a> <a href="#L318">bb</a>) <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=59>length</a> <a href="#L319">split_face</a> = 3) <k>in</k>
+  <k>let</k> bbs = <a s=86>switch3</a> <a href="#L318">bb</a> <k>in</k>
+  <k>let</k> case_args = <m c=3>zip</m> [<a href="#L318">hyp_list</a>; <a href="#L318">hyp_list</a>] <a href="#L321">bbs</a> <k>in</k>
+  <k>let</k> cases = <a s=33>map</a> (<a s=70>build</a> <a href="#L318">hard_flag</a>) <a href="#L322">case_args</a> <k>in</k>
+  <k>let</k> info = {split_type = <g>"tri"</g>; <a href="#L319">split_face</a> = <a href="#L319">split_face</a>} <k>in</k>
+    Lp_split (<a href="#L324">info</a>, <a href="#L323">cases</a>)
+    
+<c>(* split4 *)</c>
+<k>and</k> <d s=78>split4</d> hard_flag hyp_list bb =
+  <k>let</k> split_face = <a s=75>hd</a> bb.std_faces_not_super <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=59>length</a> <a href="#L329">split_face</a> = 4) <k>in</k>
+  <k>let</k> bbs = <a s=87>switch4</a> <a href="#L328">bb</a> <k>in</k>
+  <k>let</k> dart13 = nth <a href="#L329">split_face</a> 1, nth <a href="#L329">split_face</a> 2 <k>and</k>
+      dart24 = nth <a href="#L329">split_face</a> 0, nth <a href="#L329">split_face</a> 1 <k>in</k>
+  <k>let</k> split13 = <a s=88>split_list</a> <a href="#L328">hyp_list</a> <a href="#L332">dart13</a> <k>and</k>
+      split24 = <a s=88>split_list</a> <a href="#L328">hyp_list</a> <a href="#L333">dart24</a> <k>in</k>
+  <k>let</k> case_args = <m c=3>zip</m> [<a href="#L334">split13</a>; <a href="#L335">split24</a>; <a href="#L334">split13</a>; <a href="#L335">split24</a>; <a href="#L328">hyp_list</a>] <a href="#L331">bbs</a> <k>in</k>
+  <k>let</k> cases = <a s=33>map</a> (<a s=70>build</a> <a href="#L328">hard_flag</a>) <a href="#L336">case_args</a> <k>in</k>
+  <k>let</k> info = {split_type = <g>"quad"</g>; <a href="#L329">split_face</a> = <a href="#L329">split_face</a>} <k>in</k>
+    Lp_split (<a href="#L338">info</a>, <a href="#L337">cases</a>)
+
+<c>(* split5 *)</c>
+<k>and</k> <d s=79>split5</d> hard_flag hyp_list bb =
+  <k>let</k> split_face = <a s=75>hd</a> bb.std_faces_not_super <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=59>length</a> <a href="#L343">split_face</a> = 5) <k>in</k>
+  <k>let</k> bbs = <a s=89>switch5</a> <a href="#L342">bb</a> <k>in</k>
+  <k>let</k> darts = <m c=4>rotateL</m> 1 (<a s=92>list_pairs</a> <a href="#L343">split_face</a>) <k>in</k>
+  <k>let</k> splits_one = <a s=33>map</a> (<a s=88>split_list</a> <a href="#L342">hyp_list</a>) <a href="#L346">darts</a> <k>in</k>
+  <k>let</k> splits_two = <a s=93>map2</a> <a s=88>split_list</a> <a href="#L347">splits_one</a> (<m c=4>rotateL</m> 2 <a href="#L346">darts</a>) <k>in</k>
+  <k>let</k> case_args = <m c=3>zip</m> (<a href="#L342">hyp_list</a> :: (<a href="#L347">splits_one</a> @ <a href="#L348">splits_two</a>)) <a href="#L345">bbs</a> <k>in</k>
+  <k>let</k> cases = <a s=33>map</a> (<a s=70>build</a> <a href="#L342">hard_flag</a>) <a href="#L349">case_args</a> <k>in</k>
+  <k>let</k> info = {split_type = <g>"pent"</g>; <a href="#L343">split_face</a> = <a href="#L343">split_face</a>} <k>in</k>
+    Lp_split (<a href="#L351">info</a>, <a href="#L350">cases</a>)
+
+<c>(* split6 *)</c>
+<k>and</k> <d s=80>split6</d> hard_flag hyp_list bb =
+  <k>let</k> split_face = <a s=75>hd</a> bb.std_faces_not_super <k>in</k>
+  <k>let</k> _ = <k>assert</k> (<a s=59>length</a> <a href="#L356">split_face</a> = 6) <k>in</k>
+  <k>let</k> bbs = <a s=94>switch6</a> <a href="#L355">bb</a> <k>in</k>
+  <k>let</k> darts = <a s=11>Glpk_link</a>.<a s=91>rotateL</a> 1 (<a s=92>list_pairs</a> <a href="#L356">split_face</a>) <k>in</k>
+  <k>let</k> splits = <a s=33>map</a> (<a s=88>split_list</a> <a href="#L355">hyp_list</a>) <a href="#L359">darts</a> <k>in</k>
+  <k>let</k> case_args = <m c=3>zip</m> (<a href="#L355">hyp_list</a> :: <a href="#L360">splits</a>) <a href="#L358">bbs</a> <k>in</k>
+  <k>let</k> cases = <a s=33>map</a> (<a s=70>build</a> <a href="#L355">hard_flag</a>) <a href="#L361">case_args</a> <k>in</k>
+  <k>let</k> info = {split_type = <g>"hex"</g>; <a href="#L356">split_face</a> = <a href="#L356">split_face</a>} <k>in</k>
+    Lp_split (<a href="#L363">info</a>, <a href="#L362">cases</a>);;
+
+
+<c>(* Moves all hex faces to std56_flat_free *)</c>
+<c>(* This operation can be done on all hypermaps since branching on hexes is not required: *)</c>
+<c>(* there are no inequalities for std56_flat_free INTER std6 *)</c>
+<k>let</k> <d s=95>modify_hex_cases</d> bb =
+  <k>let</k> faces6 = <a s=39>filter</a> (<k>fun</k> f -&gt; <a s=59>length</a> <a href="#L371">f</a> = 6) bb.std_faces_not_super <k>in</k>
+    <a s=24>itlist</a> (<k>fun</k> fc bb -&gt; <a s=61>modify_bb</a> <a href="#L372">bb</a> <k>true</k> [<g>"flat_free"</g>, <a href="#L372">fc</a>] []) <a href="#L371">faces6</a> <a href="#L370">bb</a>;;
+
+
+<c>(* Builds an lp certificate *)</c>
+<k>let</k> <d s=96>build_certificate</d> modify_hex bb =
+  <k>let</k> _ = <a s=47>reset_build_counters</a>() <k>in</k>
+  <k>let</k> bb = <k>if</k> <a href="#L376">modify_hex</a> <k>then</k> <a s=95>modify_hex_cases</a> <a href="#L376">bb</a> <k>else</k> <a href="#L376">bb</a> <k>in</k>
+  <k>let</k> hyp_list = (snd <a s=37>o</a> <a s=97>convert_to_list</a>) bb.string_rep <k>in</k>
+  <k>let</k> hard_flag = bb.hints &lt;&gt; [] <k>in</k>
+  <k>let</k> root = <a s=70>build</a> <a href="#L380">hard_flag</a> (<a href="#L379">hyp_list</a>, <a href="#L378">bb</a>) <k>in</k>
+  <k>let</k> _ = <a s=50>report_build_progress</a>() <k>in</k>
+  <k>let</k> certificate = {hypermap_string = bb.string_rep; root_case = <a href="#L381">root</a>} <k>in</k>
+    <a href="#L383">certificate</a>;;
+ 
+
+
+<c>(************************)</c>
+
+<c>(* Builds and saves certificates for all given cases *)</c>
+<k>let</k> <d s=98>build_and_save_all</d> =
+  <k>let</k> counter = ref 0 <k>and</k>
+      total = ref 0 <k>in</k>
+  <k>let</k> buf = ref [] <k>and</k>
+      file_counter = ref 0 <k>and</k>
+      buf_terminals = ref 0 <k>in</k>
+
+  <k>let</k> save_buf name_prefix =
+    <k>if</k> <a s=59>length</a> !<a href="#L394">buf</a> &gt; 0 <k>then</k>
+      <k>let</k> _ = <a href="#L395">file_counter</a> := !<a href="#L395">file_counter</a> + 1 <k>in</k>
+      <k>let</k> fname = <a s=18>sprintf</a> <g>"%s/%s_%d.dat"</g> !<a s=7>output_dir</a> <a href="#L398">name_prefix</a> !<a href="#L395">file_counter</a> <k>in</k>
+      <k>let</k> _ = <a s=99>write_lp_certificates</a> <a href="#L401">fname</a> !<a href="#L394">buf</a> <k>in</k>
+	<a href="#L394">buf</a> := [];
+	<a href="#L396">buf_terminals</a> := 0
+    <k>else</k>
+      () <k>in</k>
+
+  <k>let</k> process name_prefix max modify_hex bb =
+    <k>let</k> _ = <a href="#L392">counter</a> := !<a href="#L392">counter</a> + 1 <k>in</k>
+    <k>let</k> _ = <a s=51>report</a> (<a s=18>sprintf</a> <g>"%d/%d"</g> !<a href="#L392">counter</a> !<a href="#L393">total</a>) <k>in</k>
+    <k>let</k> certificate = <a s=96>build_certificate</a> <a href="#L408">modify_hex</a> <a href="#L408">bb</a> <k>in</k>
+    <k>let</k> _ = <a href="#L394">buf</a> := <a href="#L411">certificate</a> :: !<a href="#L394">buf</a> <k>in</k>
+    <k>let</k> _ = <a href="#L396">buf_terminals</a> := !<a href="#L396">buf_terminals</a> + <a s=100>count_terminals</a> certificate.root_case <k>in</k>
+      <k>if</k> !<a href="#L396">buf_terminals</a> &gt;= <a href="#L408">max</a> <k>then</k>
+	<a href="#L398">save_buf</a> <a href="#L408">name_prefix</a>
+      <k>else</k>
+	() <k>in</k>
+
+    <k>fun</k> name_prefix max modify_hex bbs -&gt;
+      <k>let</k> _ = <a href="#L393">total</a> := <a s=59>length</a> <a href="#L419">bbs</a> <k>and</k>
+	  _ = <a href="#L392">counter</a> := 0 <k>and</k>
+	  _ = <a href="#L395">file_counter</a> := 0 <k>and</k>
+	  _ = <a href="#L394">buf</a> := [] <k>and</k>
+	  _ = <a href="#L396">buf_terminals</a> := 0 <k>in</k>
+      <k>let</k> _ = <a s=33>map</a> (<a href="#L408">process</a> <a href="#L419">name_prefix</a> <a href="#L419">max</a> <a href="#L419">modify_hex</a>) <a href="#L419">bbs</a> <k>in</k>
+	<a href="#L398">save_buf</a> <a href="#L419">name_prefix</a>;;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[13,""],[14,"build_main.hl.html"],[19,"lpproc.ml.html"],[16,"glpk_link.ml.html"],[23,"../hypermap/computations/informal_computations.hl.html"],[17,"hard_lp.ml.html"],[39,"../hypermap/main/lp_certificate.hl.html"],[18,"lp_binary_certificate.hl.html"],[493,"../../../hol-light/lib.ml.html"],[458,"../../../hol-light/Multivariate/topology.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,8,0],[2,12,1],[3,5,1],[4,42,1],[1,26,0],[2,14,2],[2,16,3],[2,18,4],[4,51,5],[5,16,0],[6,1,0],[4,56,0],[7,17,0],[8,1,0],[9,3,0],[2,31,5],[5,33,1],[2,42,6],[2,50,7],[4,78,9],[4,70,7],[8,88,5],[10,118,23],[2,68,8],[4,304,23],[2,74,9],[2,80,10],[10,235,41],[5,95,13],[2,82,11],[5,75,11],[10,48,12],[2,93,12],[2,96,13],[4,274,17],[10,28,7],[2,112,14],[10,215,38],[10,274,48],[2,132,15],[11,748,128],[2,148,16],[9,45,7],[2,199,17],[2,200,18],[2,203,19],[2,203,20],[2,203,21],[2,203,22],[10,436,80],[2,212,23],[5,109,16],[10,24,5],[7,247,34],[10,286,52],[10,288,53],[4,265,15],[10,210,37],[7,153,23],[4,219,14],[10,312,58],[5,93,12],[10,298,56],[2,238,24],[4,283,19],[7,151,22],[7,221,32],[10,284,51],[2,259,25],[7,188,26],[4,360,25],[4,369,27],[8,15,1],[10,38,10],[2,304,26],[2,318,27],[2,328,28],[2,342,29],[2,355,30],[7,296,37],[7,300,38],[7,303,39],[7,293,36],[4,268,16],[4,396,32],[4,400,33],[6,24,6],[4,408,34],[6,6,3],[5,67,9],[6,14,5],[10,77,17],[4,419,35],[2,370,31],[2,376,32],[5,167,23],[2,391,33],[8,112,7],[8,45,2]];window.HOLDOC_SETS=[[0,1],[4,5,6],[19,23],[62,63],[90,91]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

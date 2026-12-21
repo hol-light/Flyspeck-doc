@@ -1,0 +1,1 @@
+HOLDOC.defs(181,[["module","Lkgrqui","","text_formalization/local/LKGRQUI.hl:15"],["theorem","Lkgrqui.SLICE_IS_UNADORNED","|- unadorned_v39 (scs_half_slice_v39 s p q d' mkj)","text_formalization/local/LKGRQUI.hl:82"],["value","Lkgrqui.LKGRQUI","","text_formalization/local/LKGRQUI.hl:87"]]);

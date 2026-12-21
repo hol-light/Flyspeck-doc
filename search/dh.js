@@ -1,0 +1,1 @@
+HOLDOC.shard("dh",[["DHCVTVE_concl","Oxl_def.DHCVTVE_concl","term","src/text_formalization/packing/OXLZLEZ1.hl.html#L148","text_formalization/packing/OXLZLEZ1.hl"],["DHVFGBC","Planarity.DHVFGBC","theorem","src/text_formalization/fan/planarity.hl.html#L8999","text_formalization/fan/planarity.hl"]]);

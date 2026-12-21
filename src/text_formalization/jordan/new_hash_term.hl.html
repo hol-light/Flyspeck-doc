@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/new_hash_term.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/new_hash_term.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/new_hash_term.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (13)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="New_hash_term">New_hash_term</a></li>
+<li class="k-value"><a href="#L3" title="New_hash_term.hash_of_string">hash_of_string</a></li>
+<li class="k-value"><a href="#L14" title="New_hash_term.saved_hashstring">saved_hashstring</a></li>
+<li class="k-value"><a href="#L16" title="New_hash_term.save_hashstring">save_hashstring</a></li>
+<li class="k-value"><a href="#L18" title="New_hash_term.mem_hashstring">mem_hashstring</a></li>
+<li class="k-value"><a href="#L19" title="New_hash_term.remove_hashstring">remove_hashstring</a></li>
+<li class="k-value"><a href="#L20" title="New_hash_term.find_hashstring">find_hashstring</a></li>
+<li class="k-value"><a href="#L22" title="New_hash_term.memhash_of_string">memhash_of_string</a></li>
+<li class="k-value"><a href="#L26" title="New_hash_term.hash_of_type">hash_of_type</a></li>
+<li class="k-value"><a href="#L52" title="New_hash_term.rename_var">rename_var</a></li>
+<li class="k-value"><a href="#L55" title="New_hash_term.paform">paform</a></li>
+<li class="k-value"><a href="#L65" title="New_hash_term.hash_of_term">hash_of_term</a></li>
+<li class="k-value"><a href="#L88" title="New_hash_term.hs">hs</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="95"></pre><pre class="src"><k>module</k> <d s=0>New_hash_term</d> = <k>struct</k>
+
+  <k>let</k> <d s=1>hash_of_string</d> =
+    <k>let</k> prime200 = 1223 <k>in</k>
+    <k>let</k> prime = 8831 <k>in</k>
+    <k>let</k> <k>rec</k> hashll v = <k>match</k> <a href="#L6">v</a> <k>with</k>
+      | [] -&gt; 0
+      | h::t -&gt;
+     (int_of_char (String.get <a href="#L8">h</a> 0) + <a href="#L4">prime200</a>*( <a href="#L6">hashll</a> <a href="#L8">t</a>)) <k>mod</k> <a href="#L5">prime</a> <k>in</k>
+    <k>fun</k> s -&gt;
+      <k>let</k> slt = <a s=2>explode</a> <a href="#L10">s</a> <k>in</k>
+      <a href="#L6">hashll</a> <a href="#L11">slt</a>;;
+  
+  <k>let</k> <d s=3>saved_hashstring</d> =
+      ref ((Hashtbl.create 300):(string,int) Hashtbl.t);;
+  <k>let</k> <d s=4>save_hashstring</d> string =
+      Hashtbl.add !<a s=3>saved_hashstring</a> (<a href="#L16">string</a>) (<a s=1>hash_of_string</a> <a href="#L16">string</a>);;
+  <k>let</k> <d s=5>mem_hashstring</d> s = Hashtbl.mem !<a s=3>saved_hashstring</a> <a href="#L18">s</a>;;
+  <k>let</k> <d s=6>remove_hashstring</d> s = Hashtbl.remove !<a s=3>saved_hashstring</a> <a href="#L19">s</a>;;
+  <k>let</k> <d s=7>find_hashstring</d> s = Hashtbl.find !<a s=3>saved_hashstring</a> <a href="#L20">s</a>;;
+  
+  <k>let</k> <d s=8>memhash_of_string</d> s =
+     <k>if</k> not(<a s=5>mem_hashstring</a> <a href="#L22">s</a>) <k>then</k> (<a s=4>save_hashstring</a> <a href="#L22">s</a>) ;
+     <a s=7>find_hashstring</a> <a href="#L22">s</a>;;
+  
+  <k>let</k> <d s=9>hash_of_type</d> =
+    <k>let</k> prime150 = 863 <k>in</k>
+    <k>let</k> prime160 = 941 <k>in</k>
+    <k>let</k> prime180 = 1069 <k>in</k>
+    <k>let</k> prime190 = 1151 <k>in</k>
+    <k>let</k> prime1200 = 9733 <k>in</k>
+    <k>let</k> <k>rec</k> hashl u = <k>match</k> <a href="#L32">u</a> <k>with</k>
+      | [] -&gt; 0
+      | h::t -&gt; ((hasht <a href="#L34">h</a>) + <a href="#L30">prime190</a>*(<a href="#L32">hashl</a> <a href="#L34">t</a>)) <k>mod</k> <a href="#L31">prime1200</a>
+      <k>and</k>
+      hasht v = <k>match</k> <a href="#L36">v</a> <k>with</k>
+      | Tyvar s -&gt; (<a href="#L27">prime150</a>*<a s=8>memhash_of_string</a> <a href="#L37">s</a> + <a href="#L28">prime160</a>) <k>mod</k> <a href="#L31">prime1200</a>
+      | Tyapp (s', tlt') -&gt;
+        <k>let</k> s, tlt =
+          <k>try</k>
+            <k>let</k> n = <a s=10>dest_finty</a> <a href="#L36">v</a> <k>in</k>
+            <a s=11>string_of_num</a> <a href="#L41">n</a>, []
+          <k>with</k> Failure _ -&gt; s', tlt' <k>in</k>
+        <k>let</k> h = <a s=8>memhash_of_string</a> <a href="#L39">s</a> <k>in</k>
+        <k>let</k> h2 = (<a href="#L44">h</a>*<a href="#L44">h</a>) <k>mod</k> <a href="#L31">prime1200</a> <k>in</k>
+            (<a href="#L29">prime180</a>*<a href="#L45">h2</a> + <a href="#L32">hashl</a> tlt ) <k>mod</k> <a href="#L31">prime1200</a> <k>in</k>
+    <a href="#L36">hasht</a>;;
+  
+  <c>(* make hash_of_term constant on alpha-equivalence classes of
+     terms *)</c>
+  
+  <k>let</k> <d s=12>rename_var</d> n =
+    <k>fun</k> v -&gt; <a s=13>mk_var</a> (<g>"??_"</g>^(string_of_int <a href="#L52">n</a>),<a s=14>type_of</a> <a href="#L53">v</a>);;
+  
+  <k>let</k> <d s=15>paform</d> =
+    <k>let</k> <k>rec</k> raform n env tm =
+      <k>match</k> <a href="#L56">tm</a> <k>with</k>
+        | Var(_,_) -&gt; <a s=16>assocd</a> <a href="#L56">tm</a> <a href="#L56">env</a> <a href="#L56">tm</a>
+        | Const(_,_) -&gt; <a href="#L56">tm</a>
+        | Comb (s,t) -&gt; <a s=17>mk_comb</a>(<a href="#L56">raform</a> <a href="#L56">n</a> <a href="#L56">env</a> <a href="#L60">s</a>, <a href="#L56">raform</a> <a href="#L56">n</a> <a href="#L56">env</a> <a href="#L60">t</a>)
+        | Abs  (x,t) -&gt; <k>let</k> x1 = <a s=12>rename_var</a> <a href="#L56">n</a> <a href="#L61">x</a> <k>in</k>
+                        <a s=18>mk_abs</a>(<a href="#L61">x1</a>, <a href="#L56">raform</a> (<a href="#L56">n</a>+1) ((<a href="#L61">x</a>,<a href="#L61">x1</a>)::<a href="#L56">env</a>) <a href="#L61">t</a>) <k>in</k>
+    <a href="#L56">raform</a> 0 [];;
+  
+  <k>let</k> <d s=19>hash_of_term</d> =
+    <k>let</k> prime1220 = 9887 <k>in</k>
+    <k>let</k> prime210 = 1291 <k>in</k>
+    <k>let</k> prime220 = 1373 <k>in</k>
+    <k>let</k> prime230 = 1451 <k>in</k>
+    <k>let</k> prime240 = 1511 <k>in</k>
+    <k>let</k> prime250 = 1583 <k>in</k>
+    <k>let</k> prime260 = 1657 <k>in</k>
+    <k>let</k> prime270 = 1733 <k>in</k>
+    <k>let</k> prime280 = 1811 <k>in</k>
+    <k>let</k> <k>rec</k> hasht u = <k>match</k> <a href="#L75">u</a> <k>with</k>
+      | Var (s,t) -&gt;
+        (<a href="#L67">prime210</a>*(<a s=8>memhash_of_string</a> <a href="#L76">s</a>) + <a s=9>hash_of_type</a> <a href="#L76">t</a>) <k>mod</k> <a href="#L66">prime1220</a>
+      | Const (s,t) -&gt;
+        (<a href="#L68">prime220</a>*(<a s=8>memhash_of_string</a> <a href="#L78">s</a>) + <a s=9>hash_of_type</a> <a href="#L78">t</a>) <k>mod</k> <a href="#L66">prime1220</a>
+      | Comb (s,t) -&gt; <k>let</k> h = <a href="#L75">hasht</a> <a href="#L80">s</a> <k>in</k>
+              <k>let</k> h2 = (<a href="#L80">h</a>*<a href="#L80">h</a>) <k>mod</k> <a href="#L66">prime1220</a> <k>in</k>
+               (<a href="#L69">prime230</a>*<a href="#L81">h2</a> + <a href="#L70">prime240</a>*<a href="#L75">hasht</a> <a href="#L80">t</a> + <a href="#L71">prime250</a>) <k>mod</k> <a href="#L66">prime1220</a>
+      | Abs   (s,t) -&gt; <k>let</k> h = <a href="#L75">hasht</a> <a href="#L83">s</a> <k>in</k>
+             <k>let</k> h2 = (<a href="#L83">h</a>*<a href="#L83">h</a>) <k>mod</k> <a href="#L66">prime1220</a> <k>in</k>
+               (<a href="#L72">prime260</a>*<a href="#L84">h2</a> + <a href="#L73">prime270</a>*<a href="#L75">hasht</a> <a href="#L83">t</a> + <a href="#L74">prime280</a>) <k>mod</k> <a href="#L66">prime1220</a>
+    <k>in</k> <a href="#L75">hasht</a> <a s=20>o</a> <a s=15>paform</a>;;
+
+  <k>let</k> <d s=21>hs</d> () =
+    <a s=22>top_goal</a> ()
+      <a s=23>|&gt;</a> fst
+      <a s=23>|&gt;</a> <a s=24>map</a> (<k>fun</k> tm -&gt; <a s=19>hash_of_term</a> tm, tm);;
+  
+  <k>end</k>;;
+  
+<c>(* open New_hash_term;; *)</c></pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[138,""],[493,"../../../hol-light/lib.ml.html"],[463,"../../../hol-light/basics.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,3,1],[1,375,66],[0,14,2],[0,16,3],[0,18,4],[0,19,5],[0,20,6],[0,22,7],[0,26,8],[2,462,69],[3,88,28],[0,52,9],[4,257,24],[4,234,19],[0,55,10],[1,482,86],[4,269,27],[4,264,26],[0,65,11],[1,28,7],[0,88,12],[5,995,127],[1,32,9],[1,48,12]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

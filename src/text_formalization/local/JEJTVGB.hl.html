@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/local/JEJTVGB.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/local/JEJTVGB.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/local/JEJTVGB.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L10" title="Jejtvgb">Jejtvgb</a></li>
+<li class="k-value"><a href="#L14" title="Jejtvgb.SCS_ARROW_TRANS_SING">SCS_ARROW_TRANS_SING</a></li>
+<li class="k-value"><a href="#L23" title="Jejtvgb.JEJTVGB_case_breakdown">JEJTVGB_case_breakdown</a></li>
+<li class="k-value"><a href="#L218" title="Jejtvgb.JEJTVGB">JEJTVGB</a></li>
+<li class="k-definition"><a href="#L232" title="Jejtvgb.lp_main_estimate">lp_main_estimate</a></li>
+<li class="k-value"><a href="#L236" title="Jejtvgb.lp_main_estimate_JEJTVGB">lp_main_estimate_JEJTVGB</a></li>
+<li class="k-value"><a href="#L244" title="Jejtvgb.nonlinear_imp_lp_main_estimate">nonlinear_imp_lp_main_estimate</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="MIQMCSN.hl.html">text_formalization/local/MIQMCSN.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../tame/tame_defs2.hl.html">text_formalization/tame/tame_defs2.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="253"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(* Section: Appendix, Main Estimate, check_completeness                       *)</c>
+<c>(* Chapter: Local Fan                                                         *)</c>
+<c>(* Lemma: JEJTVGB                                                             *)</c>
+<c>(* Author: Hoang Le Truong and Thomas Hales                                   *)</c>
+<c>(* Date: 2013-08-15                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>module</k> <d s=0>Jejtvgb</d> = <k>struct</k>
+
+  <k>open</k> <a s=1>Hales_tactic</a>;;
+
+<k>let</k> <d s=2>SCS_ARROW_TRANS_SING</d> = <m c=0>prove_by_refinement</m>(
+  <t>`<a s=5>!</a><v>a</v> <v>S</v>. <a s=6>scs_arrow_v39</a> {<v>a</v>} <v>S</v> <a s=7>/\</a> (<a s=5>!</a><v>x</v>. <v>x</v> <a s=8>IN</a> <v>S</v> <a s=9>==&gt;</a> <a s=6>scs_arrow_v39</a> {<v>x</v>} {}) <a s=9>==&gt;</a> <a s=6>scs_arrow_v39</a> {<v>a</v>} {}`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=10>REWRITE_TAC</a>[<a s=11>Appendix</a>.<a s=12>scs_arrow_v39</a>;<a s=13>NOT_IN_EMPTY</a>;<a s=14>IN_SING</a>];
+  <a s=15>BY</a>(<a s=16>MESON_TAC</a>[])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=17>JEJTVGB_case_breakdown</d> = <m c=0>prove_by_refinement</m>(
+  <c>(* main_work4 ==&gt; *)</c> <t>` main_nonlinear_terminal_v11 <a s=9>==&gt;</a> (
+  <a s=6>scs_arrow_v39</a> { <a s=18>scs_6I1</a> } { <a s=19>scs_6T1</a>, <a s=20>scs_5M1</a>, <a s=21>scs_4M2</a>, <a s=22>scs_3M1</a> } <a s=7>/\</a> // OEHDBEN
+    <a s=6>scs_arrow_v39</a> { <a s=23>scs_5I1</a> } { <a s=24>scs_stab_diag_v39</a> <a s=23>scs_5I1</a> 0 2 , <a s=25>scs_5M2</a> } <a s=7>/\</a> // OTMTOTJ1
+<a s=6>scs_arrow_v39</a> { <a s=26>scs_5I2</a> } { <a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2 , <a s=25>scs_5M2</a> } <a s=7>/\</a> // 
+
+<a s=6>scs_arrow_v39</a> { <a s=27>scs_5I3</a> } { <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2 , 
+						    <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3, <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2 4, <a s=25>scs_5M2</a> } <a s=7>/\</a> //  OTMTOTJ3
+
+<a s=6>scs_arrow_v39</a> { <a s=20>scs_5M1</a> } { <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2 ,  <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3, 
+    <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2 4, <a s=25>scs_5M2</a> } <a s=7>/\</a> // OTMTOTJ4 
+<a s=6>scs_arrow_v39</a> { <a s=25>scs_5M2</a> }  {<a s=28>scs_5T1</a>, <a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2, <a s=24>scs_stab_diag_v39</a>  <a s=20>scs_5M1</a> 0  2, 
+    <a s=24>scs_stab_diag_v39</a>   <a s=20>scs_5M1</a>  0   3, <a s=24>scs_stab_diag_v39</a>  <a s=20>scs_5M1</a>  2  4, 
+     <a s=29>scs_4M6'</a>, <a s=30>scs_4M7</a>, <a s=31>scs_4M8</a>, <a s=32>scs_3T1</a>, <a s=33>scs_3T4</a>} <a s=7>/\</a> // HIJQAHA
+//{ <a s=32>scs_3T1</a>,<a s=33>scs_3T4</a>,<a s=29>scs_4M6'</a>,<a s=30>scs_4M7</a>,<a s=31>scs_4M8</a>,
+//						   <a s=28>scs_5T1</a>, <a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2 , 
+//						   <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2 ,     <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3, <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2 4 } <a s=7>/\</a> // HIJQAHA
+
+<a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=23>scs_5I1</a> 0 2 }
+    {<a s=22>scs_3M1</a>, <a s=21>scs_4M2</a>  } <a s=7>/\</a> //  CNICGSF1 <a s=34>..</a>
+
+<a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2 }
+    {<a s=32>scs_3T1</a>, <a s=35>scs_4M3'</a>  } <a s=7>/\</a> //  CNICGSF2
+
+<a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2 }
+    {<a s=33>scs_3T4</a>, <a s=21>scs_4M2</a>  } <a s=7>/\</a> //  CNICGSF3
+
+<a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3 }
+    {<a s=36>scs_4M4'</a>, <a s=22>scs_3M1</a> } <a s=7>/\</a> //  CNICGSF4
+
+<a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2 4 }
+    {<a s=22>scs_3M1</a>, <a s=37>scs_4M5'</a>  } <a s=7>/\</a> //  CNICGSF5 <a s=34>..</a>
+
+  <a s=6>scs_arrow_v39</a> { <a s=38>scs_4I1</a> } {<a s=39>scs_4I2</a>, <a s=24>scs_stab_diag_v39</a> <a s=38>scs_4I1</a> 0 2 } <a s=7>/\</a> // FYSSVEV
+
+
+  <a s=6>scs_arrow_v39</a> { <a s=39>scs_4I2</a> } { <a s=40>scs_4T1</a>, <a s=41>scs_4T2</a> } <a s=7>/\</a> // ARDBZYE
+
+
+  <a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=38>scs_4I1</a> 0 2 } { <a s=22>scs_3M1</a> } <a s=7>/\</a> // AUEAHEH
+
+  // <a s=6>scs_arrow_v39</a> { <a s=24>scs_stab_diag_v39</a> <a s=42>scs_4I3</a> 0 2 } { <a s=43>scs_4T4</a> } <a s=7>/\</a> // ZNLLLDL (internal)
+
+  <a s=6>scs_arrow_v39</a> { <a s=42>scs_4I3</a> } {<a s=29>scs_4M6'</a>, <a s=43>scs_4T4</a>} <a s=7>/\</a>  // VQFYMZY <a s=34>..</a>
+
+//  <a s=6>scs_arrow_v39</a> { <a s=44>scs_4M1</a> } { <a s=21>scs_4M2</a>, <a s=29>scs_4M6'</a> } <a s=7>/\</a> // unused.
+
+  <a s=6>scs_arrow_v39</a> { <a s=21>scs_4M2</a> } {<a s=29>scs_4M6'</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>}  <a s=7>/\</a> //  BNAWVNH
+
+  <a s=6>scs_arrow_v39</a> { <a s=35>scs_4M3'</a> } {<a s=29>scs_4M6'</a>, <a s=32>scs_3T1</a>, <a s=45>scs_3T6'</a>}  <a s=7>/\</a> // RAWZDIB
+
+  <a s=6>scs_arrow_v39</a> { <a s=36>scs_4M4'</a> } {<a s=30>scs_4M7</a>, <a s=46>scs_3T3</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>} <a s=7>/\</a> //  MFKLVDK
+
+  <a s=6>scs_arrow_v39</a> { <a s=37>scs_4M5'</a> } {<a s=31>scs_4M8</a>, <a s=33>scs_3T4</a>} <a s=7>/\</a> // RYPDIXT
+
+<a s=6>scs_arrow_v39</a> {<a s=29>scs_4M6'</a>} {<a s=47>scs_4T3</a>,<a s=48>scs_4T5</a>} <a s=7>/\</a> // NWDGKXH
+
+<a s=6>scs_arrow_v39</a> {<a s=30>scs_4M7</a>} {<a s=29>scs_4M6'</a>, <a s=46>scs_3T3</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>} <a s=7>/\</a> // YOBIMPP
+
+<a s=6>scs_arrow_v39</a> {<a s=31>scs_4M8</a>} {<a s=29>scs_4M6'</a>,<a s=49>scs_3T7</a>,<a s=33>scs_3T4</a>} <a s=7>/\</a> // MIQMCSN
+
+    <a s=6>scs_arrow_v39</a> {<a s=22>scs_3M1</a>} {<a s=32>scs_3T1</a>,<a s=50>scs_3T5</a>} // BKOSSGE
+
+<a s=9>==&gt;</a> 
+JEJTVGB_assume_v39)
+`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=51>REPEAT</a> <a s=52>WEAKER_STRIP_TAC</a>;
+  <m c=1>INTRO_TAC</m> (<a s=55>UNDISCH</a> <a s=56>Ocbicby</a>.<a s=57>OCBICBY</a>) [];
+  <a s=51>REPEAT</a> <a s=52>WEAKER_STRIP_TAC</a>;
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=22>scs_3M1</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=32>scs_3T1</a>, <a s=50>scs_3T5</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=29>scs_4M6'</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=47>scs_4T3</a>,<a s=48>scs_4T5</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=30>scs_4M7</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=29>scs_4M6'</a>, <a s=46>scs_3T3</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=31>scs_4M8</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=29>scs_4M6'</a>, <a s=49>scs_3T7</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=37>scs_4M5'</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=31>scs_4M8</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=36>scs_4M4'</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=30>scs_4M7</a>, <a s=46>scs_3T3</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>; <c>(* revised *)</c>
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=35>scs_4M3'</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=29>scs_4M6'</a>, <a s=32>scs_3T1</a>, <a s=45>scs_3T6'</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=21>scs_4M2</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=29>scs_4M6'</a>, <a s=22>scs_3M1</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=42>scs_4I3</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=29>scs_4M6'</a>, <a s=43>scs_4T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=38>scs_4I1</a> 0 2} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=22>scs_3M1</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=39>scs_4I2</a>}  {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=40>scs_4T1</a>, <a s=41>scs_4T2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=38>scs_4I1</a>}  {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=39>scs_4I2</a>, <a s=24>scs_stab_diag_v39</a> <a s=38>scs_4I1</a> 0 2}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2 4}   {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=22>scs_3M1</a>, <a s=37>scs_4M5'</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3}   {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=36>scs_4M4'</a>, <a s=22>scs_3M1</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=33>scs_3T4</a>, <a s=21>scs_4M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=32>scs_3T1</a>, <a s=35>scs_4M3'</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=24>scs_stab_diag_v39</a> <a s=23>scs_5I1</a> 0 2} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=22>scs_3M1</a>, <a s=21>scs_4M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=25>scs_5M2</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=28>scs_5T1</a>, <a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2, <a s=24>scs_stab_diag_v39</a>                                                       <a s=20>scs_5M1</a>                                                      0                                                      2, <a s=24>scs_stab_diag_v39</a>                                                         <a s=20>scs_5M1</a>                                                         0                                                         3, <a s=24>scs_stab_diag_v39</a>                                                            <a s=20>scs_5M1</a>                                                            2                                                            4, <a s=29>scs_4M6'</a>, <a s=30>scs_4M7</a>, <a s=31>scs_4M8</a>, <a s=32>scs_3T1</a>, <a s=33>scs_3T4</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=20>scs_5M1</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2, <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3,       <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2      4, <a s=25>scs_5M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=27>scs_5I3</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 2, <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 0 3,       <a s=24>scs_stab_diag_v39</a> <a s=20>scs_5M1</a> 2      4, <a s=25>scs_5M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=26>scs_5I2</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=24>scs_stab_diag_v39</a> <a s=26>scs_5I2</a> 0 2, <a s=25>scs_5M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=23>scs_5I1</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>` {<a s=24>scs_stab_diag_v39</a> <a s=23>scs_5I1</a> 0 2, <a s=25>scs_5M2</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <a s=58>TYPIFY</a> <t>`<a s=6>scs_arrow_v39</a> {<a s=18>scs_6I1</a>} {}`</t> (<a s=59>C</a> <a s=60>SUBGOAL_THEN</a> <a s=61>ASSUME_TAC</a>);
+    <a s=62>MATCH_MP_TAC</a> <a s=2>SCS_ARROW_TRANS_SING</a>;
+    <a s=58>TYPIFY</a> <t>`{<a s=19>scs_6T1</a>, <a s=20>scs_5M1</a>, <a s=21>scs_4M2</a>, <a s=22>scs_3M1</a>}`</t> <m c=2>EXISTS_TAC</m>;
+    <a s=65>ASM_REWRITE_TAC</a>[<a s=66>IN_INSERT</a>;<a s=13>NOT_IN_EMPTY</a>];
+    <a s=15>BY</a>(<a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[]);
+  <m c=3>COMMENT</m> <g>"final kill"</g>;
+  <a s=62>MATCH_MP_TAC</a> <a s=71>Ayqjtmd</a>.<a s=72>EAPGLE</a>;
+  <a s=10>REWRITE_TAC</a>[<a s=73>GSYM</a> <a s=56>Ocbicby</a>.<a s=74>scs_arrow_sing_empty</a>];
+  <a s=10>REWRITE_TAC</a>[<a s=75>Jotswix</a>.<a s=76>s_init_list_alt</a>;<a s=77>MEM</a>];
+  <a s=51>REPEAT</a> <a s=67>STRIP_TAC</a> <a s=68>THEN</a> <a s=65>ASM_REWRITE_TAC</a>[];
+  <a s=15>BY</a>(<a s=10>REWRITE_TAC</a>[<a s=78>UNDISCH2</a> <a s=75>Jotswix</a>.<a s=79>LFLACKU</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=80>JEJTVGB</d> = <m c=0>prove_by_refinement</m>(
+ <t>`main_nonlinear_terminal_v11 <a s=9>==&gt;</a> JEJTVGB_assume_v39`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=81>DISCH_TAC</a>;
+  <a s=62>MATCH_MP_TAC</a> (<a s=55>UNDISCH</a> <a s=17>JEJTVGB_case_breakdown</a>);
+  <a s=10>REWRITE_TAC</a> (<a s=82>map</a> <a s=78>UNDISCH2</a> [<a s=83>Hexagons</a>.<a s=84>OEHDBEN</a>;<a s=85>Otmtotj</a>.<a s=86>OTMTOTJ1</a>;<a s=85>Otmtotj</a>.<a s=87>OTMTOTJ2</a>;<a s=85>Otmtotj</a>.<a s=88>OTMTOTJ3</a>;<a s=85>Otmtotj</a>.<a s=89>OTMTOTJ4</a>]);
+  <a s=10>REWRITE_TAC</a> (<a s=82>map</a> <a s=78>UNDISCH2</a> [<a s=90>Hijqaha</a>.<a s=91>HIJQAHA</a>;<a s=92>Cnicgsf</a>.<a s=93>CNICGSF1</a>;<a s=92>Cnicgsf</a>.<a s=94>CNICGSF2</a>;<a s=92>Cnicgsf</a>.<a s=95>CNICGSF3</a>;<a s=92>Cnicgsf</a>.<a s=96>CNICGSF4</a>;<a s=92>Cnicgsf</a>.<a s=97>CNICGSF5</a>]);
+  <a s=10>REWRITE_TAC</a> (<a s=82>map</a> <a s=78>UNDISCH2</a> [<a s=98>Ardbzye</a>.<a s=99>FYSSVEV</a>;<a s=98>Ardbzye</a>.<a s=100>ARDBZYE</a>;<a s=101>Aueaheh</a>.<a s=102>AUEAHEH</a>;<a s=101>Aueaheh</a>.<a s=103>VQFYMZY</a>]);
+  <a s=10>REWRITE_TAC</a> (<a s=82>map</a> <a s=78>UNDISCH2</a> [<a s=101>Aueaheh</a>.<a s=104>BNAWVNH</a>;<a s=101>Aueaheh</a>.<a s=105>RAWZDIB</a>;<a s=101>Aueaheh</a>.<a s=106>MFKLVDK</a>;<a s=101>Aueaheh</a>.<a s=107>RYPDIXT</a>]);
+  <a s=15>BY</a>(<a s=10>REWRITE_TAC</a> (<a s=82>map</a> <a s=78>UNDISCH2</a> [<a s=108>Miqmcsn</a>.<a s=109>NWDGKXH</a>;<a s=108>Miqmcsn</a>.<a s=110>YOBIMPP</a>;<a s=108>Miqmcsn</a>.<a s=111>MIQMCSN</a>;<a s=112>Bkossge</a>.<a s=113>BKOSSGE</a>]))
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=114>lp_main_estimate</d> = 
+  <m c=4>new_definition</m> (<a s=118>mk_eq</a> (<t>`lp_main_estimate:bool`</t>,<a s=11>Appendix</a>.<a s=119>JEJTVGB_concl</a>));;
+
+
+<k>let</k> <d s=120>lp_main_estimate_JEJTVGB</d> = <m c=0>prove_by_refinement</m>(
+  <t>`JEJTVGB_assume_v39 &lt;=&gt; lp_main_estimate`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=15>BY</a>(<a s=10>REWRITE_TAC</a>[<m c=5>lp_main_estimate</m>;<a s=11>Appendix</a>.<a s=122>JEJTVGB_assume_v39</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=123>nonlinear_imp_lp_main_estimate</d> = <m c=0>prove_by_refinement</m>(
+  <t>`main_nonlinear_terminal_v11 <a s=9>==&gt;</a> lp_main_estimate`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+    <a s=15>BY</a>(<a s=10>REWRITE_TAC</a>[<a s=73>GSYM</a> <a s=120>lp_main_estimate_JEJTVGB</a>;<a s=80>JEJTVGB</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[175,""],[109,"../general/hales_tactic.hl.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[213,"appendix.hl.html"],[513,"../../../hol-light/sets.ml.html"],[514,"../../../hol-light/simp.ml.html"],[498,"../../../hol-light/meson.ml.html"],[492,"../../../hol-light/iterate.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[187,"OCBICBY.hl.html"],[493,"../../../hol-light/lib.ml.html"],[161,"AYQJTMD.hl.html"],[475,"../../../hol-light/equal.ml.html"],[178,"JOTSWIX.hl.html"],[494,"../../../hol-light/lists.ml.html"],[216,"hexagons.hl.html"],[189,"OTMTOTJ.hl.html"],[170,"HIJQAHA.hl.html"],[163,"CNICGSF.hl.html"],[157,"ARDBZYE.hl.html"],[158,"AUEAHEH.hl.html"],[183,"MIQMCSN.hl.html"],[162,"BKOSSGE.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[38,"../../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[1,10,0],[0,14,1],[2,151,23],[3,5,1],[4,244,70],[5,804,292],[4,98,68],[6,39,680],[4,159,69],[7,666,55],[5,16,0],[5,804,113],[6,174,29],[6,221,38],[1,300,64],[8,981,71],[0,23,2],[5,878,303],[5,913,311],[5,998,326],[5,1013,329],[5,1048,336],[5,881,304],[5,828,298],[5,1003,327],[5,892,307],[5,900,309],[5,916,312],[5,1033,333],[5,1038,334],[5,1043,335],[5,941,318],[5,972,321],[9,19,341],[5,1018,330],[5,1023,331],[5,1028,332],[5,884,305],[5,896,308],[5,919,313],[5,923,314],[5,905,310],[5,931,316],[5,1008,328],[5,984,323],[5,966,320],[5,926,315],[5,936,317],[5,990,324],[5,978,322],[10,183,16],[1,424,84],[11,418,69],[1,505,105],[4,196,22],[12,12,0],[12,4755,157],[1,256,61],[13,24,5],[10,705,92],[10,249,32],[10,582,73],[10,474,64],[2,256,44],[7,675,59],[6,202,36],[10,688,89],[10,134,8],[1,214,51],[1,503,104],[14,14,0],[14,222,5],[15,373,43],[12,4725,154],[16,1,0],[16,216,7],[17,77,14],[1,42,9],[16,191,6],[0,218,3],[10,432,57],[13,48,12],[18,20,0],[18,2135,121],[19,15,0],[19,1156,36],[19,1169,37],[19,1500,48],[19,1520,49],[20,15,0],[20,4094,121],[21,15,0],[21,207,4],[21,361,7],[21,527,12],[21,696,14],[21,876,16],[22,15,0],[22,2881,82],[22,2514,68],[23,15,0],[23,245,4],[23,772,43],[23,1204,55],[23,1665,67],[23,2201,78],[23,2674,90],[24,15,0],[24,2110,79],[24,2453,91],[24,3436,123],[25,10,0],[25,304,12],[0,232,4],[26,575,19],[27,150,27],[2,254,42],[28,657,72],[5,190,19],[0,236,5],[29,103,11],[5,195,20],[0,244,6]];window.HOLDOC_SETS=[[3,4],[53,54],[63,64],[69,70],[115,116,117],[114,121]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

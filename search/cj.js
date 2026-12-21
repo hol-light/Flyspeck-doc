@@ -1,0 +1,1 @@
+HOLDOC.shard("cj",[["CJBDXXN","Cuxvzoz.CJBDXXN","value","src/text_formalization/local/CUXVZOZ.hl.html#L4319","text_formalization/local/CUXVZOZ.hl"],["CJBDXXN_concl","Appendix.CJBDXXN_concl","term","src/text_formalization/local/appendix.hl.html#L1534","text_formalization/local/appendix.hl"]]);

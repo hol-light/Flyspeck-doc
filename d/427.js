@@ -1,0 +1,1 @@
+HOLDOC.defs(427,[["module","Verifier_options","","HOL Light: Formal_ineqs/verifier_options.hl:13"],["value","Verifier_options.report0","","HOL Light: Formal_ineqs/verifier_options.hl:15"],["value","Verifier_options.info_print_level","","HOL Light: Formal_ineqs/verifier_options.hl:22"]]);

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_graph/archive/make_archive.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_graph/archive/make_archive.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_graph/archive/make_archive.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (26)</summary><ul class="outline"><li class="k-module"><a href="#L31" title="Make_archive">Make_archive</a></li>
+<li class="k-value"><a href="#L37" title="Make_archive.check1">check1</a></li>
+<li class="k-value"><a href="#L46" title="Make_archive.project_root_dir">project_root_dir</a></li>
+<li class="k-value"><a href="#L48" title="Make_archive.archive_dir">archive_dir</a></li>
+<li class="k-value"><a href="#L50" title="Make_archive.archiveraw">archiveraw</a></li>
+<li class="k-value"><a href="#L52" title="Make_archive.strip_archive">strip_archive</a></li>
+<li class="k-value"><a href="#L58" title="Make_archive.convert_to_list3">convert_to_list3</a></li>
+<li class="k-value"><a href="#L74" title="Make_archive.archive_from_java_generator">archive_from_java_generator</a></li>
+<li class="k-value"><a href="#L78" title="Make_archive.check2">check2</a></li>
+<li class="k-value"><a href="#L88" title="Make_archive.ocaml_string">ocaml_string</a></li>
+<li class="k-value"><a href="#L97" title="Make_archive.save_out_archive">save_out_archive</a></li>
+<li class="k-value"><a href="#L97" title="Make_archive.tmp_archive">tmp_archive</a></li>
+<li class="k-value"><a href="#L114" title="Make_archive.tame3">tame3</a></li>
+<li class="k-value"><a href="#L114" title="Make_archive.tame4">tame4</a></li>
+<li class="k-value"><a href="#L114" title="Make_archive.tame5">tame5</a></li>
+<li class="k-value"><a href="#L114" title="Make_archive.tame6">tame6</a></li>
+<li class="k-value"><a href="#L127" title="Make_archive.check3">check3</a></li>
+<li class="k-value"><a href="#L135" title="Make_archive.ml_string">ml_string</a></li>
+<li class="k-value"><a href="#L151" title="Make_archive.f3_out">f3_out</a></li>
+<li class="k-value"><a href="#L152" title="Make_archive.f4_out">f4_out</a></li>
+<li class="k-value"><a href="#L153" title="Make_archive.f5_out">f5_out</a></li>
+<li class="k-value"><a href="#L154" title="Make_archive.f6_out">f6_out</a></li>
+<li class="k-value"><a href="#L156" title="Make_archive.save_out">save_out</a></li>
+<li class="k-value"><a href="#L171" title="Make_archive.check4">check4</a></li>
+<li class="k-value"><a href="#L181" title="Make_archive.checks">checks</a></li>
+<li class="k-value"><a href="#L192" title="Make_archive.convert_archive">convert_archive</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="archive_all.ml.html">../formal_graph/archive/archive_all.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../../informal_code/build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="270"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - ISABELLE CODE                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter:  Tame graph generation                                           *)</c>
+<c>(* Author:  Thomas Hales     *)</c>
+<c>(* Date: Jan 23, 2014                                                *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(*
+
+Check compatibility of different representations of the tame
+graph archive.
+
+
+Generate the tame archive files Tri.ML Quad.ML Pent.ML Hex.ML
+from the java-generated data.
+
+Convert Tri.ML etc. from ML format back into Ocaml lists.
+
+The files Tri.ML,... were generated on Jan 24, 2014.
+*)</c>
+
+
+<a s=0>flyspeck_needs</a> <a href="archive_all.ml.html"><g>"../formal_graph/archive/archive_all.ml"</g></a>;;
+
+
+<c>(* ========================================================================== *)</c>
+
+
+
+<k>module</k> <d s=1>Make_archive</d> = <k>struct</k>
+
+
+
+<c>(* ========================================================================== *)</c>
+
+<k>let</k> <d s=2>check1</d> = 
+  (List.length <a s=3>Archive_all</a>.<a s=4>tame_list</a> = 19715) <k>or</k> failwith <g>"list length"</g>;; <c>(* as of Jul 2014. *)</c>
+
+<c>(* ========================================================================== *)</c>
+
+<c>(* Generate a graph list from the output of the informal Java code *)</c>
+
+<c>(* ========================================================================== *)</c>
+
+<k>let</k> <d s=5>project_root_dir</d> = (Filename.concat (<m c=0>flyspeck_dir</m>) Filename.parent_dir_name);;
+
+<k>let</k> <d s=8>archive_dir</d> = Filename.concat <m c=1>project_root_dir</m> <g>"formal_graph/archive"</g>;;
+
+<k>let</k> <d s=10>archiveraw</d> = (Filename.concat <m c=2>archive_dir</m> <g>"string_archive.txt"</g>);;
+
+<k>let</k> <d s=12>strip_archive</d> filename =  <c>(* strip // comments, blank lines, quotation marks etc. *)</c>
+  <k>let</k> (ic,oc) = Unix.open_process(sprintf <g>"cat %s | grep -v '=' | grep -v 'list' | grep -v '^//' | grep -v '^$' | grep '^[^a-z/-]' | sed 's/\"[,;]*//g' | sed 's/_//g' "</g> <a href="#L52">filename</a>) <k>in</k>
+  <k>let</k> s = <a s=13>Flyspeck_lib</a>.<a s=14>load_and_close_channel</a> <k>false</k> <a href="#L53">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process (<a href="#L53">ic</a>,<a href="#L53">oc</a>) <k>in</k>
+    <a href="#L54">s</a>;;
+
+<k>let</k> <d s=15>convert_to_list3</d>  = 
+  <k>let</k> split_sp=  Str.split (Str.regexp <g>" +"</g>) <k>in</k>
+  <k>let</k> strip_ = Str.global_replace (Str.regexp <g>"_"</g>) <g>""</g> <k>in</k>
+  <k>let</k> <k>rec</k> movelist n (x,a) = 
+    <k>if</k> <a href="#L61">n</a>=0 <k>then</k> (<a href="#L61">x</a>,<a href="#L61">a</a>) <k>else</k> <k>match</k> <a href="#L61">x</a> <k>with</k> y::ys -&gt; <a href="#L61">movelist</a> (<a href="#L61">n</a>-1) (<a href="#L62">ys</a>, <a href="#L62">y</a>::<a href="#L61">a</a>) <k>in</k>
+  <k>let</k> getone (x,a) = <k>match</k> <a href="#L63">x</a> <k>with</k>
+    | [] -&gt; ([],<a href="#L63">a</a>)
+    | y::ys -&gt; <k>let</k> (u,v) = <a href="#L61">movelist</a> <a href="#L65">y</a> (<a href="#L65">ys</a>,[]) <k>in</k> (<a href="#L65">u</a>,<a href="#L65">v</a>::<a href="#L63">a</a>) <k>in</k> 
+  <k>let</k> <k>rec</k> getall (x,a) =
+    <k>if</k> (<a href="#L66">x</a>=[]) <k>then</k> (<a href="#L66">x</a>,<a href="#L66">a</a>) <k>else</k> <a href="#L66">getall</a> (<a href="#L63">getone</a> (<a href="#L66">x</a>,<a href="#L66">a</a>)) <k>in</k>
+  <k>fun</k> s -&gt;
+    <k>let</k> h::ss = (<a href="#L59">split_sp</a> (<a href="#L60">strip_</a> <a href="#L68">s</a>)) <k>in</k>
+    <k>let</k> _::ns = <a s=16>map</a> int_of_string ss <k>in</k>
+    <k>let</k> (_,a) = <a href="#L66">getall</a> (ns,[]) <k>in</k>
+      (<a href="#L69">h</a>,<a href="#L68">s</a>,<a s=17>rev</a> (<a s=16>map</a> <a s=17>rev</a> <a href="#L71">a</a>));;
+
+<k>let</k> <d s=18>archive_from_java_generator</d> = <a s=16>map</a> <a s=15>convert_to_list3</a> (<a s=12>strip_archive</a> <a s=10>archiveraw</a>);;
+
+<c>(* check compatibility with master list *)</c>
+
+<k>let</k> <d s=19>check2</d> =
+  (<a s=18>archive_from_java_generator</a> = <a s=3>Archive_all</a>.<a s=4>tame_list</a>)
+  <k>or</k> failwith <g>"mismatch between archives"</g>;;
+
+<c>(* ========================================================================== *)</c>
+
+<c>(* Automatically regenerate Archive_all module from a tame_list *)</c>
+
+<c>(* ========================================================================== *)</c>
+
+<k>let</k> <d s=20>ocaml_string</d> name ss = 
+  <k>let</k> p = Printf.sprintf <k>in</k>
+  <k>let</k> join s = String.concat <a href="#L90">s</a> <k>in</k>
+  <k>let</k> il s = <a href="#L89">p</a> <g>"[%s]"</g> (<a href="#L90">join</a> <g>";"</g> (<a s=16>map</a> string_of_int <a href="#L91">s</a>)) <k>in</k>
+  <k>let</k> il2 (h,s,ls) = <a href="#L89">p</a> <g>"(\"%s\",\"%s\",\n[%s])"</g> <a href="#L92">h</a> <a href="#L92">s</a> (<a href="#L90">join</a> <g>";\n   "</g> (<a s=16>map</a> <a href="#L91">il</a> <a href="#L92">ls</a>)) <k>in</k>
+  <k>let</k> il3 s = (<a href="#L90">join</a> <g>";\n\n"</g> (<a s=16>map</a> <a href="#L92">il2</a> <a href="#L93">s</a>)) <k>in</k>
+    <a href="#L89">p</a> <g>"let %s = [\n%s\n];;\n\n"</g> <a href="#L88">name</a> (<a href="#L93">il3</a> ( <a href="#L88">ss</a>));;
+
+
+<k>let</k> <d s=21>save_out_archive</d>,<d s=22>tmp_archive</d> =
+  <k>let</k> fall_out =  Filename.temp_file <g>"archive_all"</g> <g>".ml"</g> <k>in</k>
+    (<k>fun</k> list -&gt;
+       <k>let</k> s = <g>"module Archive_all = struct\n\n"</g> ^
+	 <a s=20>ocaml_string</a> <g>"tame_list"</g> <a href="#L99">list</a> ^
+	 <g>"end;;"</g> <k>in</k>
+	 <a s=13>Flyspeck_lib</a>.<a s=23>output_filestring</a> <a href="#L98">fall_out</a> <a href="#L100">s</a>),<a href="#L98">fall_out</a>;;
+
+<c>(* save_out_archive Archive_all.tame_list *)</c>
+
+
+<c>(* ========================================================================== *)</c>
+<c>(* Regenerate *.ML files from the master Archive_all *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+
+<k>let</k> (<d s=24>tame3</d>,<d s=25>tame4</d>,<d s=26>tame5</d>,<d s=27>tame6</d>) =
+  <k>let</k> ord a b = <k>if</k> (<a href="#L115">a</a> &lt; <a href="#L115">b</a>) <k>then</k> 1 <k>else</k> <k>if</k> (<a href="#L115">a</a> &gt; <a href="#L115">b</a>) <k>then</k> -1 <k>else</k> 0 <k>in</k>
+  <k>let</k> msize t = <a s=28>hd</a>(<a s=29>uniq</a>(List.sort <a href="#L115">ord</a> (<a s=16>map</a> List.length <a href="#L116">t</a>))) <k>in</k>
+  <k>let</k> pt = <a s=30>partition</a> <k>in</k>
+  <k>let</k> (t3,t_gt3) = <a href="#L117">pt</a> (<k>fun</k> (_,_,t) -&gt; <a href="#L116">msize</a> <a href="#L118">t</a> = 3) <a s=3>Archive_all</a>.<a s=4>tame_list</a> <k>in</k>
+  <k>let</k> (t4,t_gt4) = <a href="#L117">pt</a> (<k>fun</k> (_,_,t) -&gt; <a href="#L116">msize</a> <a href="#L119">t</a> = 4) <a href="#L118">t_gt3</a> <k>in</k>
+  <k>let</k> (t5,t_gt5) = <a href="#L117">pt</a> (<k>fun</k> (_,_,t) -&gt; <a href="#L116">msize</a> <a href="#L120">t</a> = 5) <a href="#L119">t_gt4</a> <k>in</k>
+  <k>let</k> (t6,t_gt6) = <a href="#L117">pt</a> (<k>fun</k> (_,_,t) -&gt; <a href="#L116">msize</a> <a href="#L121">t</a> = 6) <a href="#L120">t_gt5</a> <k>in</k>
+  <k>let</k> _ = <a href="#L121">t_gt6</a> = [] <k>or</k> failwith <g>"empty list expected"</g> <k>in</k>
+    (<a href="#L118">t3</a>,<a href="#L119">t4</a>,<a href="#L120">t5</a>,<a href="#L121">t6</a>);;
+
+<c>(* based on Jul 2, 2014 values *)</c>
+
+<k>let</k> <d s=31>check3</d> =
+  <k>let</k> vv l = string_of_int (List.length <a href="#L128">l</a>) <k>in</k>
+  <k>let</k> _ = List.length <a s=24>tame3</a> = 9 <k>or</k> failwith (<g>"missing3"</g>^ <a href="#L128">vv</a> <a s=24>tame3</a>) <k>in</k>
+  <k>let</k> _ = List.length <a s=25>tame4</a> = 1253 <k>or</k> failwith (<g>"missing4"</g> ^ <a href="#L128">vv</a> <a s=25>tame4</a>) <k>in</k>
+  <k>let</k> _ = List.length <a s=26>tame5</a> = 16080 <k>or</k> failwith (<g>"missing5"</g> ^ <a href="#L128">vv</a> <a s=26>tame5</a>) <k>in</k>
+  <k>let</k> _ = List.length <a s=27>tame6</a> = 2373 <k>or</k> failwith (<g>"missing6"</g> ^ <a href="#L128">vv</a> <a s=27>tame6</a>) <k>in</k>
+   <k>true</k>;;
+
+<k>let</k> <d s=32>ml_string</d> name ss = 
+  <k>let</k> p = Printf.sprintf <k>in</k>
+  <k>let</k> join s = String.concat <a href="#L137">s</a> <k>in</k>
+  <k>let</k> il s = <a href="#L136">p</a> <g>"[%s]"</g> (<a href="#L137">join</a> <g>","</g> (<a s=16>map</a> string_of_int <a href="#L138">s</a>)) <k>in</k>
+  <k>let</k> il2 s = <a href="#L136">p</a> <g>"[%s]"</g> (<a href="#L137">join</a> <g>",\n   "</g> (<a s=16>map</a> <a href="#L138">il</a> <a href="#L139">s</a>)) <k>in</k>
+  <k>let</k> il3 s = (<a href="#L137">join</a> <g>",\n\n"</g> (<a s=16>map</a> <a href="#L139">il2</a> <a href="#L140">s</a>)) <k>in</k>
+    <a href="#L136">p</a> <g>"val %s = [\n%s\n];\n"</g> <a href="#L135">name</a> (<a href="#L140">il3</a> (<a s=16>map</a> (<k>fun</k> (_,_,x) -&gt; <a href="#L141">x</a>) <a href="#L135">ss</a>));;
+
+
+<c>(*
+ml_string "Tri'" tame3;;
+
+report (ml_string "Tri'" tame3);;
+*)</c>
+
+
+<k>let</k> <d s=33>f3_out</d> =  Filename.temp_file <g>"Tri"</g> <g>".ML"</g>;;
+<k>let</k> <d s=34>f4_out</d> =  Filename.temp_file <g>"Quad"</g> <g>".ML"</g>;;
+<k>let</k> <d s=35>f5_out</d> =  Filename.temp_file <g>"Pent"</g> <g>".ML"</g>;;
+<k>let</k> <d s=36>f6_out</d> =  Filename.temp_file <g>"Hex"</g> <g>".ML"</g>;;
+
+<k>let</k> <d s=37>save_out</d> () = 
+  <k>let</k> outfile = <a s=13>Flyspeck_lib</a>.<a s=23>output_filestring</a> <k>in</k>
+  <k>let</k> _ = <a href="#L157">outfile</a> <a s=33>f3_out</a> (<a s=32>ml_string</a> <g>"Tri'"</g> <a s=24>tame3</a>) <k>in</k>
+  <k>let</k> _ = <a href="#L157">outfile</a> <a s=34>f4_out</a> (<a s=32>ml_string</a> <g>"Quad'"</g> <a s=25>tame4</a>) <k>in</k>
+  <k>let</k> _ = <a href="#L157">outfile</a> <a s=35>f5_out</a> (<a s=32>ml_string</a> <g>"Pent'"</g> <a s=26>tame5</a>) <k>in</k>
+  <k>let</k> _ = <a href="#L157">outfile</a> <a s=36>f6_out</a> (<a s=32>ml_string</a> <g>"Hex'"</g> <a s=27>tame6</a>) <k>in</k> ();;
+
+<c>(* To save permanently, copy f3_out to Tri.ML etc. *)</c>
+
+
+
+<c>(* ========================================================================== *)</c>
+<c>(* test *.ML against the temporary copy generated from master. *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>let</k> <d s=38>check4</d> =
+  <k>let</k> _ = <a s=37>save_out</a>() <k>in</k>
+  <k>let</k> l = Filename.concat <m c=2>archive_dir</m> <k>in</k>
+  <k>let</k> md5check f1 f2 = (Digest.compare (Digest.file <a href="#L174">f1</a>) (Digest.file <a href="#L174">f2</a>) =0) <k>in</k>
+  <k>let</k> _ = (<a href="#L174">md5check</a> (<a href="#L173">l</a> <g>"Tri.ML"</g>) <a s=33>f3_out</a>) <k>or</k> failwith <g>"Tri.ML"</g> <k>in</k>
+  <k>let</k> _ = (<a href="#L174">md5check</a> (<a href="#L173">l</a> <g>"Quad.ML"</g>) <a s=34>f4_out</a>) <k>or</k> failwith <g>"Quad.ML"</g> <k>in</k>
+  <k>let</k> _ = (<a href="#L174">md5check</a> (<a href="#L173">l</a> <g>"Pent.ML"</g>) <a s=35>f5_out</a>) <k>or</k> failwith <g>"Pent.ML"</g> <k>in</k>
+  <k>let</k> _ = (<a href="#L174">md5check</a> (<a href="#L173">l</a> <g>"Hex.ML"</g>) <a s=36>f6_out</a>) <k>or</k> failwith <g>"Hex.ML"</g> <k>in</k>
+    <k>true</k>;;
+
+<k>let</k> <d s=39>checks</d> = <a s=2>check1</a> &amp;&amp; <a s=19>check2</a> &amp;&amp; <a s=31>check3</a> &amp;&amp; <a s=38>check4</a>;;
+
+<c>(* ========================================================================== *)</c>
+<c>(* Reconvert *.ML files to Ocaml, for a redundant check that lists agree. *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(* translate commas to semicolons in lists.
+   translate "val Tri' = " to "let arc3' = " etc.
+   creates arc3 = [[ ... ] ...] *)</c>
+
+<k>let</k> <d s=40>convert_archive</d> filename ext = 
+  <k>let</k> (ic,oc) = Unix.open_process(sprintf 
+     <g>"cat %s | tr 'A-Z' 'a-z'| sed 's/;/;;/g'| sed 's/,/;/g'| sed 's/val *[a-z]*/let arc%d/g' "</g> 
+     <a href="#L192">filename</a> <a href="#L192">ext</a>) <k>in</k>
+  <k>let</k> s = <a s=13>Flyspeck_lib</a>.<a s=14>load_and_close_channel</a> <k>false</k> <a href="#L193">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process (<a href="#L193">ic</a>,<a href="#L193">oc</a>) <k>in</k>
+  <k>let</k> ss = String.concat <g>" "</g> <a href="#L196">s</a> <k>in</k>
+    <a s=13>Flyspeck_lib</a>.eval_command ~silent:<k>true</k> <a href="#L198">ss</a>;;
+
+
+<c>(*
+convert_archive f3_out 3;;
+arc3' = map snd tame3;;
+
+convert_archive f4_out 4;;
+arc4' = map snd tame4;;
+
+convert_archive f5_out 5;;
+arc5' = map snd tame5;;
+
+convert_archive f6_out 6;;
+arc6' = map snd tame6;;
+
+map snd Archive_all.tame_list = (arc3' @ arc4' @ arc5' @ arc6');;
+*)</c>
+
+<c>(* ========================================================================== *)</c>
+<c>(*  experimental section *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* md5 comparison of lists after conversion to strings *)</c>
+
+<c>(*
+let md5_of_list2 = 
+  let enclose xs = "["^ String.concat ";" xs ^ "]" in
+  let string_of_list xs =  enclose (map string_of_int xs) in
+  let string_of_list_list xss = enclose (map string_of_list xss) in
+    fun xss -&gt;
+    Digest.to_hex (Digest.string (string_of_list_list (xss)));;
+
+let md5_graph_archive = map md5_of_list2 (map snd Archive_all.tame_list);;
+*)</c>
+
+<c>(*
+convert_archive (archive_dir^"/Tri.ML") 3;;
+convert_archive (archive_dir^"/Quad.ML") 4;;
+convert_archive (archive_dir^"/Pent.ML") 5;;
+convert_archive (archive_dir^"/Hex.ML") 6;;
+let md5_graph_archive_ml = map md5_of_list2 (arc3 @ arc4 @ arc5 @ arc6);;
+setify md5_graph_archive = setify md5_graph_archive_ml;;
+*)</c>
+
+<c>(* (* Test ML files against Flyspeck project version of the tame graph archive. 
+
+      This requires
+      tame/good_list_archive.hl to be loaded, which is done when
+      the strong version of the main statement is loaded.  
+
+      convert_archive translates the ML to Ocaml, 
+      then uses "eval" to create new values
+      arc3, arc4, arc5, arc6 from the files *.ML
+
+
+    *)
+flyspeck_needs "../formal_graph/archive/make_archive.hl";;
+Make_archive.convert_archive (archive_dir^"/Tri.ML") 3;;
+Make_archive.convert_archive (archive_dir^"/Quad.ML") 4;;
+Make_archive.convert_archive (archive_dir^"/Pent.ML") 5;;
+Make_archive.convert_archive (archive_dir^"/Hex.ML") 6;;
+let test_archive_list = 
+  (map snd Good_list_archive.archive_list = (arc3 @ arc4 @ arc5 @ arc6));;
+
+*)</c>
+
+<c>(* convert rawarchive to a list and compare with Isabelle *)</c>
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../../text_formalization/build/strictbuild.hl.html"],[11,""],[10,"archive_all.ml.html"],[19,"../../formal_lp/glpk/lpproc.ml.html"],[108,"../../text_formalization/general/flyspeck_lib.hl.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,31,0],[1,37,1],[2,1,0],[2,3,1],[1,46,2],[3,42,1],[0,26,0],[1,48,3],[3,45,2],[1,50,4],[3,49,4],[1,52,5],[4,17,0],[4,43,4],[1,58,6],[5,48,12],[5,70,16],[1,74,7],[1,78,8],[1,88,9],[1,97,10],[1,97,11],[4,35,3],[1,114,12],[1,114,13],[1,114,14],[1,114,15],[5,38,10],[5,356,63],[5,222,39],[1,127,16],[1,135,17],[1,151,18],[1,152,19],[1,153,20],[1,154,21],[1,156,22],[1,171,23],[1,181,24],[1,192,25]];window.HOLDOC_SETS=[[6,7],[5,9],[8,11]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

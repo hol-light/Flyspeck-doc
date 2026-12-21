@@ -1,0 +1,1 @@
+HOLDOC.defs(167,[["module","Fektyiy","","text_formalization/local/FEKTYIY.hl:16"],["term","Fektyiy.FEKTYIY_concl","!s v.\n  is_scs_v39 s /\\ v IN MMs_v39 s /\\ 3 < scs_k_v39 s  ==>\n  ~coplanar ({vec 0} UNION IMAGE v (:num))","text_formalization/local/FEKTYIY.hl:91"],["value","Fektyiy.FEKTYIY","","text_formalization/local/FEKTYIY.hl:95"]]);

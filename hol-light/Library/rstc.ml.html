@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Library/rstc.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Library/rstc.ml</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Library/rstc.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (144)</summary><ul class="outline"><li class="k-value"><a href="#L7" title="RULE_INDUCT_TAC">RULE_INDUCT_TAC</a></li>
+<li class="k-theorem"><a href="#L14" title="SYM_ALT">SYM_ALT</a></li>
+<li class="k-theorem"><a href="#L18" title="TRANS_ALT">TRANS_ALT</a></li>
+<li class="k-value"><a href="#L29" title="RC_CASES">RC_CASES</a></li>
+<li class="k-value"><a href="#L29" title="RC_INDUCT">RC_INDUCT</a></li>
+<li class="k-value"><a href="#L29" title="RC_RULES">RC_RULES</a></li>
+<li class="k-constant"><a href="#L30" title="RC">RC</a></li>
+<li class="k-theorem"><a href="#L33" title="RC_INC">RC_INC</a></li>
+<li class="k-theorem"><a href="#L37" title="RC_REFL">RC_REFL</a></li>
+<li class="k-theorem"><a href="#L41" title="RC_EXPLICIT">RC_EXPLICIT</a></li>
+<li class="k-theorem"><a href="#L45" title="RC_MONO">RC_MONO</a></li>
+<li class="k-theorem"><a href="#L51" title="RC_CLOSED">RC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L55" title="RC_IDEMP">RC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L59" title="RC_SYM">RC_SYM</a></li>
+<li class="k-theorem"><a href="#L64" title="RC_TRANS">RC_TRANS</a></li>
+<li class="k-value"><a href="#L74" title="SC_CASES">SC_CASES</a></li>
+<li class="k-value"><a href="#L74" title="SC_INDUCT">SC_INDUCT</a></li>
+<li class="k-value"><a href="#L74" title="SC_RULES">SC_RULES</a></li>
+<li class="k-constant"><a href="#L75" title="SC">SC</a></li>
+<li class="k-theorem"><a href="#L78" title="SC_INC">SC_INC</a></li>
+<li class="k-theorem"><a href="#L82" title="SC_SYM">SC_SYM</a></li>
+<li class="k-theorem"><a href="#L86" title="SC_EXPLICIT">SC_EXPLICIT</a></li>
+<li class="k-theorem"><a href="#L91" title="SC_MONO">SC_MONO</a></li>
+<li class="k-theorem"><a href="#L97" title="SC_CLOSED">SC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L101" title="SC_IDEMP">SC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L105" title="SC_REFL">SC_REFL</a></li>
+<li class="k-value"><a href="#L113" title="TC_CASES">TC_CASES</a></li>
+<li class="k-value"><a href="#L113" title="TC_INDUCT">TC_INDUCT</a></li>
+<li class="k-value"><a href="#L113" title="TC_RULES">TC_RULES</a></li>
+<li class="k-constant"><a href="#L114" title="TC">TC</a></li>
+<li class="k-theorem"><a href="#L117" title="TC_INC">TC_INC</a></li>
+<li class="k-theorem"><a href="#L121" title="TC_TRANS">TC_TRANS</a></li>
+<li class="k-theorem"><a href="#L125" title="TC_MONO">TC_MONO</a></li>
+<li class="k-theorem"><a href="#L132" title="TC_CLOSED">TC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L140" title="TC_IDEMP">TC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L144" title="TC_REFL">TC_REFL</a></li>
+<li class="k-theorem"><a href="#L148" title="TC_SYM">TC_SYM</a></li>
+<li class="k-theorem"><a href="#L157" title="RC_SC">RC_SC</a></li>
+<li class="k-theorem"><a href="#L161" title="SC_RC">SC_RC</a></li>
+<li class="k-theorem"><a href="#L165" title="RC_TC">RC_TC</a></li>
+<li class="k-theorem"><a href="#L171" title="TC_RC">TC_RC</a></li>
+<li class="k-theorem"><a href="#L175" title="TC_SC">TC_SC</a></li>
+<li class="k-theorem"><a href="#L180" title="SC_TC">SC_TC</a></li>
+<li class="k-theorem"><a href="#L188" title="TC_TRANS_L">TC_TRANS_L</a></li>
+<li class="k-theorem"><a href="#L192" title="TC_TRANS_R">TC_TRANS_R</a></li>
+<li class="k-theorem"><a href="#L196" title="TC_CASES_L">TC_CASES_L</a></li>
+<li class="k-theorem"><a href="#L201" title="TC_CASES_R">TC_CASES_R</a></li>
+<li class="k-theorem"><a href="#L206" title="TC_INDUCT_L">TC_INDUCT_L</a></li>
+<li class="k-theorem"><a href="#L215" title="TC_INDUCT_R">TC_INDUCT_R</a></li>
+<li class="k-theorem"><a href="#L224" title="WF_TC">WF_TC</a></li>
+<li class="k-definition"><a href="#L236" title="RSC">RSC</a></li>
+<li class="k-constant"><a href="#L237" title="RSC">RSC</a></li>
+<li class="k-theorem"><a href="#L239" title="RSC_INC">RSC_INC</a></li>
+<li class="k-theorem"><a href="#L243" title="RSC_REFL">RSC_REFL</a></li>
+<li class="k-theorem"><a href="#L247" title="RSC_SYM">RSC_SYM</a></li>
+<li class="k-theorem"><a href="#L251" title="RSC_CASES">RSC_CASES</a></li>
+<li class="k-theorem"><a href="#L255" title="RSC_INDUCT">RSC_INDUCT</a></li>
+<li class="k-theorem"><a href="#L263" title="RSC_MONO">RSC_MONO</a></li>
+<li class="k-theorem"><a href="#L269" title="RSC_CLOSED">RSC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L273" title="RSC_IDEMP">RSC_IDEMP</a></li>
+<li class="k-definition"><a href="#L281" title="RTC">RTC</a></li>
+<li class="k-constant"><a href="#L282" title="RTC">RTC</a></li>
+<li class="k-theorem"><a href="#L284" title="RTC_INC">RTC_INC</a></li>
+<li class="k-theorem"><a href="#L288" title="RTC_REFL">RTC_REFL</a></li>
+<li class="k-theorem"><a href="#L292" title="RTC_TRANS">RTC_TRANS</a></li>
+<li class="k-theorem"><a href="#L296" title="RTC_RULES">RTC_RULES</a></li>
+<li class="k-theorem"><a href="#L303" title="RTC_TRANS_L">RTC_TRANS_L</a></li>
+<li class="k-theorem"><a href="#L307" title="RTC_TRANS_R">RTC_TRANS_R</a></li>
+<li class="k-theorem"><a href="#L311" title="RTC_CASES">RTC_CASES</a></li>
+<li class="k-theorem"><a href="#L315" title="RTC_CASES_L">RTC_CASES_L</a></li>
+<li class="k-theorem"><a href="#L319" title="RTC_CASES_R">RTC_CASES_R</a></li>
+<li class="k-theorem"><a href="#L323" title="RTC_INDUCT">RTC_INDUCT</a></li>
+<li class="k-theorem"><a href="#L332" title="RTC_INDUCT_L">RTC_INDUCT_L</a></li>
+<li class="k-theorem"><a href="#L341" title="RTC_INDUCT_R">RTC_INDUCT_R</a></li>
+<li class="k-theorem"><a href="#L350" title="RTC_MONO">RTC_MONO</a></li>
+<li class="k-theorem"><a href="#L356" title="RTC_CLOSED">RTC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L362" title="RTC_IDEMP">RTC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L366" title="RTC_SYM">RTC_SYM</a></li>
+<li class="k-theorem"><a href="#L370" title="RTC_STUTTER">RTC_STUTTER</a></li>
+<li class="k-theorem"><a href="#L376" title="TC_RTC_CASES_L">TC_RTC_CASES_L</a></li>
+<li class="k-theorem"><a href="#L380" title="TC_RTC_CASES_R">TC_RTC_CASES_R</a></li>
+<li class="k-theorem"><a href="#L384" title="TC_TC_RTC_CASES">TC_TC_RTC_CASES</a></li>
+<li class="k-theorem"><a href="#L388" title="TC_RTC_TC_CASES">TC_RTC_TC_CASES</a></li>
+<li class="k-theorem"><a href="#L392" title="RTC_NE_IMP_TC">RTC_NE_IMP_TC</a></li>
+<li class="k-definition"><a href="#L402" title="STC">STC</a></li>
+<li class="k-constant"><a href="#L403" title="STC">STC</a></li>
+<li class="k-theorem"><a href="#L405" title="STC_INC">STC_INC</a></li>
+<li class="k-theorem"><a href="#L409" title="STC_SYM">STC_SYM</a></li>
+<li class="k-theorem"><a href="#L413" title="STC_TRANS">STC_TRANS</a></li>
+<li class="k-theorem"><a href="#L417" title="STC_TRANS_L">STC_TRANS_L</a></li>
+<li class="k-theorem"><a href="#L421" title="STC_TRANS_R">STC_TRANS_R</a></li>
+<li class="k-theorem"><a href="#L425" title="STC_CASES">STC_CASES</a></li>
+<li class="k-theorem"><a href="#L430" title="STC_CASES_L">STC_CASES_L</a></li>
+<li class="k-theorem"><a href="#L435" title="STC_CASES_R">STC_CASES_R</a></li>
+<li class="k-theorem"><a href="#L440" title="STC_INDUCT">STC_INDUCT</a></li>
+<li class="k-theorem"><a href="#L449" title="STC_MONO">STC_MONO</a></li>
+<li class="k-theorem"><a href="#L455" title="STC_CLOSED">STC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L462" title="STC_IDEMP">STC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L466" title="STC_REFL">STC_REFL</a></li>
+<li class="k-definition"><a href="#L474" title="RSTC">RSTC</a></li>
+<li class="k-constant"><a href="#L475" title="RSTC">RSTC</a></li>
+<li class="k-theorem"><a href="#L477" title="RSTC_INC">RSTC_INC</a></li>
+<li class="k-theorem"><a href="#L481" title="RSTC_REFL">RSTC_REFL</a></li>
+<li class="k-theorem"><a href="#L485" title="RSTC_SYM">RSTC_SYM</a></li>
+<li class="k-theorem"><a href="#L489" title="RSTC_TRANS">RSTC_TRANS</a></li>
+<li class="k-theorem"><a href="#L493" title="RSTC_RULES">RSTC_RULES</a></li>
+<li class="k-theorem"><a href="#L501" title="RSTC_TRANS_L">RSTC_TRANS_L</a></li>
+<li class="k-theorem"><a href="#L505" title="RSTC_TRANS_R">RSTC_TRANS_R</a></li>
+<li class="k-theorem"><a href="#L509" title="RSTC_CASES">RSTC_CASES</a></li>
+<li class="k-theorem"><a href="#L515" title="RSTC_CASES_L">RSTC_CASES_L</a></li>
+<li class="k-theorem"><a href="#L521" title="RSTC_CASES_R">RSTC_CASES_R</a></li>
+<li class="k-theorem"><a href="#L527" title="RSTC_INDUCT">RSTC_INDUCT</a></li>
+<li class="k-theorem"><a href="#L538" title="RSTC_MONO">RSTC_MONO</a></li>
+<li class="k-theorem"><a href="#L544" title="RSTC_CLOSED">RSTC_CLOSED</a></li>
+<li class="k-theorem"><a href="#L551" title="RSTC_IDEMP">RSTC_IDEMP</a></li>
+<li class="k-theorem"><a href="#L559" title="RSC_INC_RC">RSC_INC_RC</a></li>
+<li class="k-theorem"><a href="#L563" title="RSC_INC_SC">RSC_INC_SC</a></li>
+<li class="k-theorem"><a href="#L567" title="RTC_INC_RC">RTC_INC_RC</a></li>
+<li class="k-theorem"><a href="#L571" title="RTC_INC_TC">RTC_INC_TC</a></li>
+<li class="k-theorem"><a href="#L575" title="STC_INC_SC">STC_INC_SC</a></li>
+<li class="k-theorem"><a href="#L579" title="STC_INC_TC">STC_INC_TC</a></li>
+<li class="k-theorem"><a href="#L583" title="RSTC_INC_RC">RSTC_INC_RC</a></li>
+<li class="k-theorem"><a href="#L587" title="RSTC_INC_SC">RSTC_INC_SC</a></li>
+<li class="k-theorem"><a href="#L591" title="RSTC_INC_TC">RSTC_INC_TC</a></li>
+<li class="k-theorem"><a href="#L595" title="RSTC_INC_RSC">RSTC_INC_RSC</a></li>
+<li class="k-theorem"><a href="#L599" title="RSTC_INC_RTC">RSTC_INC_RTC</a></li>
+<li class="k-theorem"><a href="#L603" title="RSTC_INC_STC">RSTC_INC_STC</a></li>
+<li class="k-definition"><a href="#L611" title="INV">INV</a></li>
+<li class="k-constant"><a href="#L612" title="INV">INV</a></li>
+<li class="k-theorem"><a href="#L614" title="RC_INV">RC_INV</a></li>
+<li class="k-theorem"><a href="#L618" title="SC_INV">SC_INV</a></li>
+<li class="k-theorem"><a href="#L622" title="SC_INV_STRONG">SC_INV_STRONG</a></li>
+<li class="k-theorem"><a href="#L626" title="TC_INV">TC_INV</a></li>
+<li class="k-theorem"><a href="#L631" title="RSC_INV">RSC_INV</a></li>
+<li class="k-theorem"><a href="#L635" title="RTC_INV">RTC_INV</a></li>
+<li class="k-theorem"><a href="#L639" title="STC_INV">STC_INV</a></li>
+<li class="k-theorem"><a href="#L643" title="RSTC_INV">RSTC_INV</a></li>
+<li class="k-definition"><a href="#L651" title="RELPOW">RELPOW</a></li>
+<li class="k-constant"><a href="#L652" title="RELPOW">RELPOW</a></li>
+<li class="k-theorem"><a href="#L655" title="RELPOW_R">RELPOW_R</a></li>
+<li class="k-theorem"><a href="#L662" title="RELPOW_M">RELPOW_M</a></li>
+<li class="k-theorem"><a href="#L667" title="RTC_RELPOW">RTC_RELPOW</a></li>
+<li class="k-theorem"><a href="#L675" title="TC_RELPOW">TC_RELPOW</a></li>
+<li class="k-theorem"><a href="#L682" title="RELPOW_SEQUENCE">RELPOW_SEQUENCE</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (6)</summary><ul><li><a href="../../src/formal_graph/isabelle_hollight_translation.hl.html">formal_graph/isabelle_hollight_translation.hl</a></li><li><a href="../../src/text_formalization/build/strictbuild.hl.html">text_formalization/build/strictbuild.hl</a></li><li><a href="../../src/text_formalization/tame/WMLNYMD.hl.html">text_formalization/tame/WMLNYMD.hl</a></li><li><a href="../../src/text_formalization/tame/more_tame_concl.hl.html">text_formalization/tame/more_tame_concl.hl</a></li><li><a href="../../src/text_formalization/tame/reduction2.hl.html">text_formalization/tame/reduction2.hl</a></li><li><a href="../../src/text_formalization/tame/tame_defs2.hl.html">text_formalization/tame/tame_defs2.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="706"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* All you wanted to know about reflexive symmetric and transitive closures. *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>prioritize_num</a>();;
+
+<k>let</k> <d s=1>RULE_INDUCT_TAC</d> =
+  <a s=2>MATCH_MP_TAC</a> <a s=3>o</a> <a s=4>DISCH_ALL</a> <a s=3>o</a> <a s=5>SPEC_ALL</a> <a s=3>o</a> <a s=6>UNDISCH</a> <a s=3>o</a> <a s=5>SPEC_ALL</a>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Little lemmas about equivalent forms of symmetry and transitivity.        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=7>SYM_ALT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) &lt;=&gt; (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; <v>R</v> <v>y</v> <v>x</v>)`</t>,
+  <a s=13>SMT_TAC</a>[]);;
+
+<k>let</k> <d s=14>TRANS_ALT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) (<v>S</v>:A-&gt;A-&gt;bool) <v>U</v>.
+        (<a s=11>!</a><v>x</v> <v>z</v>. (<a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>S</v> <v>y</v> <v>z</v>) <a s=12>==&gt;</a> <v>U</v> <v>x</v> <v>z</v>) &lt;=&gt;
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>S</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>U</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=20>ONCE_REWRITE_TAC</a>[<a s=21>LEFT_IMP_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=22>EQ_TAC</a> <a s=19>THEN</a> <a s=23>DISCH_TAC</a> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Reflexive closure                                                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=25>RC_RULES</d>,<d s=26>RC_INDUCT</d>,<d s=27>RC_CASES</d> = <a s=28>new_inductive_definition</a>
+  <t>`(<a s=11>!</a><v>x</v> <v>y</v>. R <v>x</v> <v>y</v> <a s=12>==&gt;</a> <d s=29>RC</d> R <v>x</v> <v>y</v>) <a s=16>/\</a>
+   (<a s=11>!</a><v>x</v>:A. <a s=29>RC</a> R <v>x</v> <v>x</v>)`</t>;;
+
+<k>let</k> <d s=30>RC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=25>RC_RULES</a>]);;
+
+<k>let</k> <d s=32>RC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=25>RC_RULES</a>]);;
+
+<k>let</k> <d s=33>RC_EXPLICIT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; <v>R</v> <v>x</v> <v>y</v> <a s=34>\/</a> (<v>x</v> = <v>y</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=27>RC_CASES</a>; <a s=35>EQ_SYM_EQ</a>]);;
+
+<k>let</k> <d s=36>RC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+            (<a s=11>!</a><v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=29>RC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=37>MESON_TAC</a>[<a s=27>RC_CASES</a>]);;
+
+<k>let</k> <d s=38>RC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=29>RC</a> <v>R</v> = <v>R</v>) &lt;=&gt; <a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=40>RC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=29>RC</a>(<a s=29>RC</a> <v>R</v>) = <a s=29>RC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=38>RC_CLOSED</a>; <a s=32>RC_REFL</a>]);;
+
+<k>let</k> <d s=41>RC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) <a s=12>==&gt;</a> (<a s=11>!</a><v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=29>RC</a> <v>R</v> <v>y</v> <v>x</v>)`</t>,
+  <a s=37>MESON_TAC</a>[<a s=27>RC_CASES</a>]);;
+
+<k>let</k> <d s=42>RC_TRANS</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool.
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>R</v> <v>x</v> <v>z</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=29>RC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=29>RC</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Symmetric closure                                                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=43>SC_RULES</d>,<d s=44>SC_INDUCT</d>,<d s=45>SC_CASES</d> = <a s=28>new_inductive_definition</a>
+  <t>`(<a s=11>!</a><v>x</v> <v>y</v>. R <v>x</v> <v>y</v> <a s=12>==&gt;</a> <d s=46>SC</d> R <v>x</v> <v>y</v>) <a s=16>/\</a>
+   (<a s=11>!</a><v>x</v>:A y. <a s=46>SC</a> R <v>x</v> y <a s=12>==&gt;</a> <a s=46>SC</a> R y <v>x</v>)`</t>;;
+
+<k>let</k> <d s=47>SC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=43>SC_RULES</a>]);;
+
+<k>let</k> <d s=48>SC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=46>SC</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=43>SC_RULES</a>]);;
+
+<k>let</k> <d s=49>SC_EXPLICIT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=46>SC</a>(<v>R</v>) x y &lt;=&gt; <v>R</v> x y <a s=34>\/</a> <v>R</v> y x`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=44>SC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]; <a s=37>MESON_TAC</a>[<a s=45>SC_CASES</a>]]);;
+
+<k>let</k> <d s=51>SC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=46>SC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=37>MESON_TAC</a>[<a s=49>SC_EXPLICIT</a>]);;
+
+<k>let</k> <d s=52>SC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=46>SC</a> <v>R</v> = <v>R</v>) &lt;=&gt; <a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=49>SC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=53>SC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=46>SC</a>(<a s=46>SC</a> <v>R</v>) = <a s=46>SC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=52>SC_CLOSED</a>; <a s=48>SC_SYM</a>]);;
+
+<k>let</k> <d s=54>SC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=12>==&gt;</a> (<a s=11>!</a><v>x</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>x</v>)`</t>,
+  <a s=37>MESON_TAC</a>[<a s=49>SC_EXPLICIT</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Transitive closure                                                        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=55>TC_RULES</d>,<d s=56>TC_INDUCT</d>,<d s=57>TC_CASES</d> = <a s=28>new_inductive_definition</a>
+   <t>`(<a s=11>!</a><v>x</v> <v>y</v>. R <v>x</v> <v>y</v> <a s=12>==&gt;</a> <d s=58>TC</d> R <v>x</v> <v>y</v>) <a s=16>/\</a>
+    (<a s=11>!</a>(<v>x</v>:A) <v>y</v> <v>z</v>. <a s=58>TC</a> R <v>x</v> <v>y</v> <a s=16>/\</a> <a s=58>TC</a> R <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=58>TC</a> R <v>x</v> <v>z</v>)`</t>;;
+
+<k>let</k> <d s=59>TC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=60>TC_TRANS</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=58>TC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=61>TC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=64>TC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=58>TC</a> <v>R</v> = <v>R</v>) &lt;=&gt; <a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>] <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]; <a s=17>REPEAT</a> <a s=62>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[];
+    <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]]);;
+
+<k>let</k> <d s=65>TC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=58>TC</a>(<a s=58>TC</a> <v>R</v>) = <a s=58>TC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=64>TC_CLOSED</a>; <a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=66>TC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=12>==&gt;</a> (<a s=11>!</a><v>x</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>x</v>)`</t>,
+  <a s=37>MESON_TAC</a>[<a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=67>TC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) <a s=12>==&gt;</a> (<a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>y</v> <v>x</v>)`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=23>DISCH_TAC</a> <a s=19>THEN</a> <a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a>
+  <a s=63>ASM_MESON_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Commutativity properties of the three basic closure operations            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=68>RC_SC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=29>RC</a>(<a s=46>SC</a> <v>R</v>) = <a s=46>SC</a>(<a s=29>RC</a> <v>R</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=33>RC_EXPLICIT</a>; <a s=49>SC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=69>SC_RC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=46>SC</a>(<a s=29>RC</a> <v>R</v>) = <a s=29>RC</a>(<a s=46>SC</a> <v>R</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=68>RC_SC</a>]);;
+
+<k>let</k> <d s=70>RC_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=29>RC</a>(<a s=58>TC</a> <v>R</v>) = <a s=58>TC</a>(<a s=29>RC</a> <v>R</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>] <a s=19>THEN</a> <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=26>RC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>; <a s=25>RC_RULES</a>; <a s=61>TC_MONO</a>];
+    <a s=1>RULE_INDUCT_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=42>RC_TRANS</a>; <a s=55>TC_RULES</a>; <a s=36>RC_MONO</a>]]);;
+
+<k>let</k> <d s=71>TC_RC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=58>TC</a>(<a s=29>RC</a> <v>R</v>) = <a s=29>RC</a>(<a s=58>TC</a> <v>R</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=70>RC_TC</a>]);;
+
+<k>let</k> <d s=72>TC_SC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=46>SC</a>(<a s=58>TC</a> <v>R</v>) <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=58>TC</a>(<a s=46>SC</a> <v>R</v>) <v>x</v> <v>y</v>`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=2>MATCH_MP_TAC</a> <a s=44>SC_INDUCT</a> <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=61>TC_MONO</a>; <a s=67>TC_SYM</a>; <a s=43>SC_RULES</a>]);;
+
+<k>let</k> <d s=73>SC_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=46>SC</a>(<a s=58>TC</a> <v>R</v>) <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=58>TC</a>(<a s=46>SC</a> <v>R</v>) <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=72>TC_SC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Left and right variants of TC.                                            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=74>TC_TRANS_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=75>TC_TRANS_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=58>TC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=76>TC_CASES_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> (<a s=15>?</a><v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]; <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]]);;
+
+<k>let</k> <d s=77>TC_CASES_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> (<a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=58>TC</a> <v>R</v> <v>y</v> <v>z</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]; <a s=37>MESON_TAC</a>[<a s=55>TC_RULES</a>]]);;
+
+<k>let</k> <d s=78>TC_INDUCT_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>P</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>) <a s=12>==&gt;</a>
+            (<a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=79>SUBGOAL_THEN</a> <t>`<a s=11>!</a><v>y</v>:A z. <a s=58>TC</a>(R) <v>y</v> z <a s=12>==&gt;</a> <a s=11>!</a><v>x</v>:A. P <v>x</v> <v>y</v> <a s=12>==&gt;</a> P <v>x</v> z`</t> <a s=80>MP_TAC</a> <a s=50>THENL</a>
+   [<a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[]; <a s=63>ASM_MESON_TAC</a>[<a s=77>TC_CASES_R</a>]]);;
+
+<k>let</k> <d s=81>TC_INDUCT_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>z</v>. (<a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>P</v> <v>y</v> <v>z</v>) <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>) <a s=12>==&gt;</a>
+            (<a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=79>SUBGOAL_THEN</a> <t>`<a s=11>!</a><v>x</v>:A y. <a s=58>TC</a>(R) <v>x</v> y <a s=12>==&gt;</a> <a s=11>!</a><v>z</v>:A. P y <v>z</v> <a s=12>==&gt;</a> P <v>x</v> <v>z</v>`</t> <a s=80>MP_TAC</a> <a s=50>THENL</a>
+   [<a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[]; <a s=63>ASM_MESON_TAC</a>[<a s=76>TC_CASES_L</a>]]);;
+
+<k>let</k> <d s=82>WF_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=83>WF</a>(<a s=58>TC</a> <v>R</v>) &lt;=&gt; <a s=83>WF</a>(<v>R</v>)`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=37>MESON_TAC</a>[<a s=84>WF_SUBSET</a>; <a s=59>TC_INC</a>];
+    <a s=31>REWRITE_TAC</a>[<a s=85>WF</a>] <a s=19>THEN</a> <a s=23>DISCH_TAC</a> <a s=19>THEN</a> <a s=86>X_GEN_TAC</a> <t>`P:A-&gt;bool`</t> <a s=19>THEN</a>
+    <a s=87>FIRST_X_ASSUM</a>(<a s=80>MP_TAC</a> <a s=3>o</a> <a s=88>SPEC</a> <t>`\<v>y</v>:A. <a s=15>?</a><v>z</v>. P <v>z</v> <a s=16>/\</a> <a s=58>TC</a>(R) <v>z</v> <v>y</v>`</t>) <a s=19>THEN</a>
+    <a s=31>REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=76>TC_CASES_L</a>]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Reflexive symmetric closure                                               *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=89>RSC</d> = <m c=1>new_definition</m>
+  <t>`<d s=93>RSC</d>(R:A-&gt;A-&gt;bool) = <a s=29>RC</a>(<a s=46>SC</a> R)`</t>;;
+
+<k>let</k> <d s=94>RSC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=30>RC_INC</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=95>RSC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=32>RC_REFL</a>]);;
+
+<k>let</k> <d s=96>RSC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=93>RSC</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=68>RC_SC</a>; <a s=48>SC_SYM</a>]);;
+
+<k>let</k> <d s=97>RSC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; (<v>x</v> = <v>y</v>) <a s=34>\/</a> <v>R</v> <v>x</v> <v>y</v> <a s=34>\/</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=33>RC_EXPLICIT</a>; <a s=49>SC_EXPLICIT</a>; <a s=98>DISJ_ACI</a>]);;
+
+<k>let</k> <d s=99>RSC_INDUCT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v>. <v>P</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>P</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>y</v> <v>x</v>)
+        <a s=12>==&gt;</a>  <a s=11>!</a><v>x</v> <v>y</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=33>RC_EXPLICIT</a>; <a s=49>SC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=100>RSC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=93>RSC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=51>SC_MONO</a>; <a s=36>RC_MONO</a>]);;
+
+<k>let</k> <d s=101>RSC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=93>RSC</a> <v>R</v> = <v>R</v>) &lt;=&gt; (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=16>/\</a> (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=89>RSC</a>; <a s=33>RC_EXPLICIT</a>; <a s=49>SC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=102>RSC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=93>RSC</a>(<a s=93>RSC</a> <v>R</v>) = <a s=93>RSC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=101>RSC_CLOSED</a>; <a s=95>RSC_REFL</a>; <a s=96>RSC_SYM</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Reflexive transitive closure                                              *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=103>RTC</d> = <m c=1>new_definition</m>
+  <t>`<d s=104>RTC</d>(R:A-&gt;A-&gt;bool) = <a s=29>RC</a>(<a s=58>TC</a> R)`</t>;;
+
+<k>let</k> <d s=105>RTC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=30>RC_INC</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=106>RTC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=32>RC_REFL</a>]);;
+
+<k>let</k> <d s=107>RTC_TRANS</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>; <a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=108>RTC_RULES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool).
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=105>RTC_INC</a>; <a s=106>RTC_REFL</a>; <a s=107>RTC_TRANS</a>]);;
+
+<k>let</k> <d s=109>RTC_TRANS_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=74>TC_TRANS_L</a>; <a s=30>RC_INC</a>]);;
+
+<k>let</k> <d s=110>RTC_TRANS_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=75>TC_TRANS_R</a>; <a s=30>RC_INC</a>]);;
+
+<k>let</k> <d s=111>RTC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <a s=15>?</a><v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=112>RTC_CASES_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <a s=15>?</a><v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=76>TC_CASES_L</a>; <a s=74>TC_TRANS_L</a>]);;
+
+<k>let</k> <d s=113>RTC_CASES_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=77>TC_CASES_R</a>; <a s=75>TC_TRANS_R</a>]);;
+
+<k>let</k> <d s=114>RTC_INDUCT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v>. <v>P</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>P</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>P</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>)
+        <a s=12>==&gt;</a> <a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=115>RTC_INDUCT_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v>. <v>P</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>P</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>)
+        <a s=12>==&gt;</a> <a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=78>TC_INDUCT_L</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a>
+  <a s=63>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=116>RTC_INDUCT_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v>. <v>P</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>P</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>)
+        <a s=12>==&gt;</a> <a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=81>TC_INDUCT_R</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a>
+  <a s=63>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=117>RTC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=36>RC_MONO</a>; <a s=61>TC_MONO</a>]);;
+
+<k>let</k> <d s=118>RTC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=104>RTC</a> <v>R</v> = <v>R</v>) &lt;=&gt; (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+                                  (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=103>RTC</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=64>TC_CLOSED</a>; <a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=119>RTC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=104>RTC</a>(<a s=104>RTC</a> <v>R</v>) = <a s=104>RTC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=118>RTC_CLOSED</a>; <a s=106>RTC_REFL</a>; <a s=107>RTC_TRANS</a>]);;
+
+<k>let</k> <d s=120>RTC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) <a s=12>==&gt;</a> (<a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>x</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=41>RC_SYM</a>; <a s=67>TC_SYM</a>]);;
+
+<k>let</k> <d s=121>RTC_STUTTER</d> = <m c=0>prove</m>
+ (<t>`<a s=104>RTC</a> R = <a s=104>RTC</a> (\<v>x</v> <v>y</v>. R <v>x</v> <v>y</v> <a s=16>/\</a> <a s=122>~</a>(<v>x</v> = <v>y</v>))`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=70>RC_TC</a>; <a s=103>RTC</a>] <a s=19>THEN</a>
+  <a s=123>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>] <a s=19>THEN</a>
+  <a s=31>REWRITE_TAC</a>[<a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=124>TC_RTC_CASES_L</d> = <m c=0>prove</m>
+ (<t>`<a s=58>TC</a> R x z &lt;=&gt; <a s=15>?</a><v>y</v>. <a s=104>RTC</a> R x <v>y</v> <a s=16>/\</a> R <v>y</v> z`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=76>TC_CASES_L</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=125>TC_RTC_CASES_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> <v>x</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=77>TC_CASES_R</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=126>TC_TC_RTC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> <v>x</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <a s=15>?</a><v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=104>RTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=127>TC_RTC_TC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> <v>x</v> <v>z</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <a s=15>?</a><v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=58>TC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=27>RC_CASES</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=128>RTC_NE_IMP_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> <v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=122>~</a>(<v>x</v> = <v>y</v>) <a s=12>==&gt;</a> <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=20>ONCE_REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=130>IMP_IMP</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=114>RTC_INDUCT</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=59>TC_INC</a>; <a s=57>TC_CASES</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Symmetric transitive closure                                              *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=131>STC</d> = <m c=1>new_definition</m>
+  <t>`<d s=132>STC</d>(R:A-&gt;A-&gt;bool) = <a s=58>TC</a>(<a s=46>SC</a> R)`</t>;;
+
+<k>let</k> <d s=133>STC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=47>SC_INC</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=134>STC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=67>TC_SYM</a>; <a s=48>SC_SYM</a>]);;
+
+<k>let</k> <d s=135>STC_TRANS</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=132>STC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>; <a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=136>STC_TRANS_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=74>TC_TRANS_L</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=137>STC_TRANS_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=132>STC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=75>TC_TRANS_R</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=138>STC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=132>STC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                      <a s=15>?</a><v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=132>STC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=48>SC_SYM</a>; <a s=67>TC_SYM</a>; <a s=59>TC_INC</a>; <a s=60>TC_TRANS</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=139>STC_CASES_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=132>STC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                      <a s=15>?</a><v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=48>SC_SYM</a>; <a s=67>TC_SYM</a>; <a s=59>TC_INC</a>; <a s=60>TC_TRANS</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=140>STC_CASES_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=132>STC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                      <a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=132>STC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=48>SC_SYM</a>; <a s=67>TC_SYM</a>; <a s=59>TC_INC</a>; <a s=60>TC_TRANS</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=141>STC_INDUCT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>P</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>y</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>P</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>P</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>) <a s=12>==&gt;</a>
+                <a s=11>!</a><v>x</v> <v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[<a s=49>SC_EXPLICIT</a>]);;
+
+<k>let</k> <d s=142>STC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=51>SC_MONO</a>; <a s=61>TC_MONO</a>]);;
+
+<k>let</k> <d s=143>STC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=132>STC</a> <v>R</v> = <v>R</v>) &lt;=&gt; (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) <a s=16>/\</a>
+                                  (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>; <a s=49>SC_EXPLICIT</a>] <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=144>DISCH_THEN</a>(<a s=145>SUBST1_TAC</a> <a s=3>o</a> <a s=146>SYM</a>) <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=60>TC_TRANS</a>; <a s=67>TC_SYM</a>; <a s=48>SC_SYM</a>];
+    <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=52>SC_CLOSED</a>; <a s=129>GSYM</a> <a s=64>TC_CLOSED</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[]]);;
+
+<k>let</k> <d s=147>STC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=132>STC</a>(<a s=132>STC</a> <v>R</v>) = <a s=132>STC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=143>STC_CLOSED</a>; <a s=134>STC_SYM</a>; <a s=135>STC_TRANS</a>]);;
+
+<k>let</k> <d s=148>STC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=12>==&gt;</a> <a s=11>!</a><v>x</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=37>MESON_TAC</a>[<a s=133>STC_INC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Reflexive symmetric transitive closure (smallest equivalence relation)    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=149>RSTC</d> = <m c=1>new_definition</m>
+  <t>`<d s=150>RSTC</d>(R:A-&gt;A-&gt;bool) = <a s=29>RC</a>(<a s=58>TC</a>(<a s=46>SC</a> R))`</t>;;
+
+<k>let</k> <d s=151>RSTC_INC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=30>RC_INC</a>; <a s=59>TC_INC</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=152>RSTC_REFL</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=32>RC_REFL</a>]);;
+
+<k>let</k> <d s=153>RSTC_SYM</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>x</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=48>SC_SYM</a>; <a s=67>TC_SYM</a>; <a s=41>RC_SYM</a>]);;
+
+<k>let</k> <d s=154>RSTC_TRANS</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=60>TC_TRANS</a>]);;
+
+<k>let</k> <d s=155>RSTC_RULES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool).
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=151>RSTC_INC</a>; <a s=152>RSTC_REFL</a>; <a s=153>RSTC_SYM</a>; <a s=154>RSTC_TRANS</a>]);;
+
+<k>let</k> <d s=156>RSTC_TRANS_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=74>TC_TRANS_L</a>; <a s=30>RC_INC</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=157>RSTC_TRANS_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=75>TC_TRANS_R</a>; <a s=30>RC_INC</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=158>RSTC_CASES</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=150>RSTC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                       <a s=15>?</a><v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=68>RC_SC</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=138>STC_CASES</a>; <a s=27>RC_CASES</a>]);;
+
+<k>let</k> <d s=159>RSTC_CASES_L</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=150>RSTC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                     <a s=15>?</a><v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=68>RC_SC</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=139>STC_CASES_L</a>; <a s=27>RC_CASES</a>]);;
+
+<k>let</k> <d s=160>RSTC_CASES_R</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>x</v> <v>z</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>z</v> &lt;=&gt; (<v>x</v> = <v>z</v>) <a s=34>\/</a> <v>R</v> <v>x</v> <v>z</v> <a s=34>\/</a> <a s=150>RSTC</a> <v>R</v> <v>z</v> <v>x</v> <a s=34>\/</a>
+                                       <a s=15>?</a><v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <a s=150>RSTC</a> <v>R</v> <v>y</v> <v>z</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=68>RC_SC</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[<a s=140>STC_CASES_R</a>; <a s=27>RC_CASES</a>]);;
+
+<k>let</k> <d s=161>RSTC_INDUCT</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>P</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v>. <v>P</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>P</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>y</v> <v>x</v>) <a s=16>/\</a>
+        (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>P</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>P</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>z</v>)
+        <a s=12>==&gt;</a> <a s=11>!</a><v>x</v> <v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=68>RC_SC</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>] <a s=19>THEN</a>
+  <a s=2>MATCH_MP_TAC</a> <a s=141>STC_INDUCT</a> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=162>RSTC_MONO</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a>(<v>R</v>:A-&gt;A-&gt;bool) <v>S</v>.
+        (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>S</v> <v>x</v> <v>y</v>) <a s=12>==&gt;</a>
+        (<a s=11>!</a><v>x</v> <v>y</v>. <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>S</v> <v>x</v> <v>y</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=36>RC_MONO</a>; <a s=51>SC_MONO</a>; <a s=61>TC_MONO</a>]);;
+
+<k>let</k> <d s=163>RSTC_CLOSED</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. (<a s=150>RSTC</a> <v>R</v> = <v>R</v>) &lt;=&gt; (<a s=11>!</a><v>x</v>. <v>R</v> <v>x</v> <v>x</v>) <a s=16>/\</a>
+                                   (<a s=11>!</a><v>x</v> <v>y</v>. <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <v>R</v> <v>y</v> <v>x</v>) <a s=16>/\</a>
+                                   (<a s=11>!</a><v>x</v> <v>y</v> <v>z</v>. <v>R</v> <v>x</v> <v>y</v> <a s=16>/\</a> <v>R</v> <v>y</v> <v>z</v> <a s=12>==&gt;</a> <v>R</v> <v>x</v> <v>z</v>)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>; <a s=129>GSYM</a> <a s=143>STC_CLOSED</a>] <a s=19>THEN</a>
+  <a s=31>REWRITE_TAC</a>[<a s=33>RC_EXPLICIT</a>; <a s=39>FUN_EQ_THM</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=133>STC_INC</a>]);;
+
+<k>let</k> <d s=164>RSTC_IDEMP</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=150>RSTC</a>(<a s=150>RSTC</a> <v>R</v>) = <a s=150>RSTC</a> <v>R</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=163>RSTC_CLOSED</a>; <a s=152>RSTC_REFL</a>; <a s=153>RSTC_SYM</a>; <a s=154>RSTC_TRANS</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Finally, we prove the inclusion properties for composite closures         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=165>RSC_INC_RC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=68>RC_SC</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=166>RSC_INC_SC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=30>RC_INC</a>]);;
+
+<k>let</k> <d s=167>RTC_INC_RC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=70>RC_TC</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=168>RTC_INC_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=30>RC_INC</a>]);;
+
+<k>let</k> <d s=169>STC_INC_SC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=170>STC_INC_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=61>TC_MONO</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=171>RSTC_INC_RC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=29>RC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=68>RC_SC</a>; <a s=129>GSYM</a> <a s=131>STC</a>; <a s=133>STC_INC</a>]);;
+
+<k>let</k> <d s=172>RSTC_INC_SC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=46>SC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=129>GSYM</a> <a s=103>RTC</a>; <a s=105>RTC_INC</a>]);;
+
+<k>let</k> <d s=173>RSTC_INC_TC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=129>GSYM</a> <a s=89>RSC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=61>TC_MONO</a>; <a s=94>RSC_INC</a>]);;
+
+<k>let</k> <d s=174>RSTC_INC_RSC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=93>RSC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=149>RSTC</a>; <a s=70>RC_TC</a>; <a s=59>TC_INC</a>]);;
+
+<k>let</k> <d s=175>RSTC_INC_RTC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=103>RTC</a>; <a s=149>RSTC</a>] <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=117>RTC_MONO</a>; <a s=47>SC_INC</a>]);;
+
+<k>let</k> <d s=176>RSTC_INC_STC</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v>:A-&gt;A-&gt;bool. <a s=11>!</a><v>x</v> <v>y</v>. <a s=132>STC</a> <v>R</v> <v>x</v> <v>y</v> <a s=12>==&gt;</a> <a s=150>RSTC</a> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=129>GSYM</a> <a s=131>STC</a>; <a s=149>RSTC</a>; <a s=30>RC_INC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Handy things about reverse relations.                                     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=177>INV</d> = <m c=1>new_definition</m>
+  <t>`<d s=178>INV</d> R (x:A) (y:B) &lt;=&gt; R y x`</t>;;
+
+<k>let</k> <d s=179>RC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=29>RC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=29>RC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=33>RC_EXPLICIT</a>; <a s=177>INV</a>; <a s=35>EQ_SYM_EQ</a>]);;
+
+<k>let</k> <d s=180>SC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=46>SC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=46>SC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=49>SC_EXPLICIT</a>; <a s=177>INV</a>; <a s=181>DISJ_SYM</a>]);;
+
+<k>let</k> <d s=182>SC_INV_STRONG</d> = <m c=0>prove</m>
+ (<t>`<a s=46>SC</a>(<a s=178>INV</a> R) = <a s=46>SC</a> R`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=49>SC_EXPLICIT</a>; <a s=177>INV</a>; <a s=181>DISJ_SYM</a>]);;
+
+<k>let</k> <d s=183>TC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=58>TC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=58>TC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=39>FUN_EQ_THM</a>; <a s=177>INV</a>] <a s=19>THEN</a> <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=19>THEN</a>
+  <a s=1>RULE_INDUCT_TAC</a> <a s=56>TC_INDUCT</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=177>INV</a>; <a s=55>TC_RULES</a>]);;
+
+<k>let</k> <d s=184>RSC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=93>RSC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=93>RSC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=89>RSC</a>; <a s=179>RC_INV</a>; <a s=180>SC_INV</a>]);;
+
+<k>let</k> <d s=185>RTC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=104>RTC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=104>RTC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=179>RC_INV</a>; <a s=183>TC_INV</a>]);;
+
+<k>let</k> <d s=186>STC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=132>STC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=132>STC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=131>STC</a>; <a s=180>SC_INV</a>; <a s=183>TC_INV</a>]);;
+
+<k>let</k> <d s=187>RSTC_INV</d> = <m c=0>prove</m>
+ (<t>`<a s=150>RSTC</a>(<a s=178>INV</a> R) = <a s=178>INV</a>(<a s=150>RSTC</a> R)`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=149>RSTC</a>; <a s=179>RC_INV</a>; <a s=180>SC_INV</a>; <a s=183>TC_INV</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* An iterative version of (R)TC.                                            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=188>RELPOW</d> = <a s=189>new_recursive_definition</a> <a s=190>num_RECURSION</a>
+  <t>`(<d s=191>RELPOW</d> 0 (R:A-&gt;A-&gt;bool) x y &lt;=&gt; (x = y)) <a s=16>/\</a>
+   (<a s=191>RELPOW</a> (<a s=192>SUC</a> n) R x y &lt;=&gt; <a s=15>?</a><v>z</v>. <a s=191>RELPOW</a> n R x <v>z</v> <a s=16>/\</a> R <v>z</v> y)`</t>;;
+
+<k>let</k> <d s=193>RELPOW_R</d> = <m c=0>prove</m>
+ (<t>`(<a s=191>RELPOW</a> 0 (R:A-&gt;A-&gt;bool) x y &lt;=&gt; (x = y)) <a s=16>/\</a>
+   (<a s=191>RELPOW</a> (<a s=192>SUC</a> n) R x y &lt;=&gt; <a s=15>?</a><v>z</v>. R x <v>z</v> <a s=16>/\</a> <a s=191>RELPOW</a> n R <v>z</v> y)`</t>,
+  <a s=194>CONJ_TAC</a> <a s=50>THENL</a> [<a s=31>REWRITE_TAC</a>[<a s=188>RELPOW</a>]; <a s=195>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=196>MAP_EVERY</a> (<k>fun</k> t -&gt; <a s=197>SPEC_TAC</a>(<a href="#L659">t</a>,<a href="#L659">t</a>)) [<t>`x:A`</t>; <t>`y:A`</t>; <t>`n:num`</t>] <a s=19>THEN</a>
+  <a s=198>INDUCT_TAC</a> <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[<a s=188>RELPOW</a>]);;
+
+<k>let</k> <d s=199>RELPOW_M</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>m</v> <v>n</v> <v>x</v>:A y. <a s=191>RELPOW</a> (<v>m</v> <m c=2>+</m> <v>n</v>) R <v>x</v> y &lt;=&gt; <a s=15>?</a><v>z</v>. <a s=191>RELPOW</a> <v>m</v> R <v>x</v> <v>z</v> <a s=16>/\</a> <a s=191>RELPOW</a> <v>n</v> R <v>z</v> y`</t>,
+  <a s=198>INDUCT_TAC</a> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[<a s=203>ADD_CLAUSES</a>; <a s=193>RELPOW_R</a>; <a s=204>UNWIND_THM1</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=205>RTC_RELPOW</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> (<v>x</v>:A) <v>y</v>. <a s=104>RTC</a> <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; <a s=15>?</a><v>n</v>. <a s=191>RELPOW</a> <v>n</v> <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+   [<a s=1>RULE_INDUCT_TAC</a> <a s=115>RTC_INDUCT_L</a> <a s=19>THEN</a> <a s=37>MESON_TAC</a>[<a s=188>RELPOW</a>];
+    <a s=31>REWRITE_TAC</a>[<a s=21>LEFT_IMP_EXISTS_THM</a>] <a s=19>THEN</a> <a s=197>SPEC_TAC</a>(<t>`y:A`</t>,<t>`y:A`</t>) <a s=19>THEN</a>
+    <a s=20>ONCE_REWRITE_TAC</a>[<a s=206>SWAP_FORALL_THM</a>] <a s=19>THEN</a> <a s=198>INDUCT_TAC</a> <a s=19>THEN</a>
+    <a s=31>REWRITE_TAC</a>[<a s=188>RELPOW</a>] <a s=19>THEN</a> <a s=63>ASM_MESON_TAC</a>[<a s=106>RTC_REFL</a>; <a s=109>RTC_TRANS_L</a>]]);;
+
+<k>let</k> <d s=207>TC_RELPOW</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> (<v>x</v>:A) <v>y</v>. <a s=58>TC</a> <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; <a s=15>?</a><v>n</v>. <a s=191>RELPOW</a> (<a s=192>SUC</a> <v>n</v>) <v>R</v> <v>x</v> <v>y</v>`</t>,
+  <a s=31>REWRITE_TAC</a>[<a s=188>RELPOW</a>] <a s=19>THEN</a> <a s=20>ONCE_REWRITE_TAC</a>[<a s=208>SWAP_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=31>REWRITE_TAC</a>[<a s=209>LEFT_EXISTS_AND_THM</a>; <a s=129>GSYM</a> <a s=205>RTC_RELPOW</a>] <a s=19>THEN</a>
+  <a s=20>ONCE_REWRITE_TAC</a>[<a s=76>TC_CASES_L</a>] <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[<a s=103>RTC</a>; <a s=33>RC_EXPLICIT</a>] <a s=19>THEN</a>
+  <a s=37>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=210>RELPOW_SEQUENCE</d> = <m c=0>prove</m>
+ (<t>`<a s=11>!</a><v>R</v> <v>n</v> <v>x</v> <v>y</v>. <a s=191>RELPOW</a> <v>n</v> <v>R</v> <v>x</v> <v>y</v> &lt;=&gt; <a s=15>?</a><v>f</v>. (<v>f</v>(0) = <v>x</v>:A) <a s=16>/\</a> (<v>f</v>(<v>n</v>) = <v>y</v>) <a s=16>/\</a>
+                                    <a s=11>!</a><v>i</v>. <v>i</v> <m c=3>&lt;</m> <v>n</v> <a s=12>==&gt;</a> <v>R</v> (<v>f</v> <v>i</v>) (<v>f</v>(<a s=192>SUC</a> <v>i</v>))`</t>,
+  <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=198>INDUCT_TAC</a> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[<a s=214>LT</a>; <a s=188>RELPOW</a>] <a s=50>THENL</a>
+   [<a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=50>THENL</a>
+     [<a s=144>DISCH_THEN</a> <a s=145>SUBST1_TAC</a> <a s=19>THEN</a> <m c=4>EXISTS_TAC</m> <t>`\<v>n</v>:num. y:A`</t> <a s=19>THEN</a> <a s=31>REWRITE_TAC</a>[];
+      <a s=37>MESON_TAC</a>[]];
+    <a s=17>REPEAT</a> <a s=18>GEN_TAC</a> <a s=19>THEN</a> <a s=22>EQ_TAC</a> <a s=19>THEN</a> <a s=17>REPEAT</a> <a s=62>STRIP_TAC</a> <a s=50>THENL</a>
+     [<a s=217>DISJ_CASES_TAC</a>(<m c=5>ARITH_RULE</m> <t>`(n = 0) <a s=34>\/</a> 0 <m c=3>&lt;</m> n`</t>) <a s=50>THENL</a>
+       [<m c=4>EXISTS_TAC</m> <t>`\<v>i</v>. if <v>i</v> = 0 then x else y:A`</t> <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[<a s=221>ARITH</a>; <a s=214>LT</a>] <a s=19>THEN</a>
+        <a s=17>REPEAT</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[<m c=6>NOT_SUC</m>] <a s=19>THEN</a>
+        <a s=63>ASM_MESON_TAC</a>[];
+        <m c=4>EXISTS_TAC</m> <t>`\<v>i</v>. if <v>i</v> <m c=7>&lt;=</m> n then f(<v>i</v>) else (y:A)`</t> <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[<a s=227>LE_0</a>; <m c=5>ARITH_RULE</m> <t>`<a s=122>~</a>(<a s=192>SUC</a> n <m c=7>&lt;=</m> n)`</t>] <a s=19>THEN</a>
+        <a s=17>REPEAT</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[<a s=228>LE_REFL</a>; <m c=5>ARITH_RULE</m> <t>`<a s=122>~</a>(<a s=192>SUC</a> n <m c=7>&lt;=</m> n)`</t>] <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[<a s=229>LE_SUC_LT</a>] <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[<a s=230>LE_LT</a>] <a s=19>THEN</a>
+        <a s=231>FIRST_ASSUM</a> <a s=2>MATCH_MP_TAC</a> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[]];
+      <m c=4>EXISTS_TAC</m> <t>`(f:num-&gt;A) n`</t> <a s=19>THEN</a> <a s=194>CONJ_TAC</a> <a s=50>THENL</a>
+       [<m c=4>EXISTS_TAC</m> <t>`f:num-&gt;A`</t> <a s=19>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+        <a s=17>REPEAT</a> <a s=62>STRIP_TAC</a> <a s=19>THEN</a> <a s=231>FIRST_ASSUM</a> <a s=2>MATCH_MP_TAC</a> <a s=19>THEN</a>
+        <a s=24>ASM_REWRITE_TAC</a>[];
+        <a s=63>ASM_MESON_TAC</a>[]]]]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[510,"../realax.ml.html"],[438,""],[517,"../tactics.ml.html"],[493,"../lib.ml.html"],[465,"../bool.ml.html"],[91,"../../src/text_formalization/build/strictbuild.hl.html"],[92,"../../src/text_formalization/build/use_serialization.hl.html"],[515,"../smt.ml.html"],[514,"../simp.ml.html"],[519,"../theorems.ml.html"],[487,"../ind_defs.ml.html"],[498,"../meson.ml.html"],[471,"../class.ml.html"],[521,"../wf.ml.html"],[474,"../drule.ml.html"],[503,"../pair.ml.html"],[475,"../equal.ml.html"],[511,"../recursion.ml.html"],[502,"../nums.ml.html"],[490,"../int.ml.html"],[462,"../arith.ml.html"],[460,"../Multivariate/vectors.ml.html"],[467,"../calc_num.ml.html"],[453,"../Multivariate/metric.ml.html"]];window.HOLDOC_SYMBOLS=[[0,48,0],[1,7,0],[2,582,73],[3,28,7],[4,192,21],[4,277,34],[4,196,22],[1,14,1],[2,907,115],[5,150,22],[6,4,0],[4,244,70],[4,159,69],[7,1873,61],[1,18,2],[4,326,71],[4,98,68],[2,183,16],[2,518,65],[2,134,8],[8,670,57],[9,333,54],[2,451,59],[2,432,57],[8,675,59],[1,29,3],[1,29,4],[1,29,5],[10,415,11],[1,30,135],[1,33,6],[8,666,55],[1,37,7],[1,41,8],[4,373,72],[9,29,3],[1,45,9],[11,981,71],[1,51,10],[12,35,3],[1,55,11],[1,59,12],[1,64,13],[1,74,14],[1,74,15],[1,74,16],[1,75,136],[1,78,17],[1,82,18],[1,86,19],[2,134,9],[1,91,20],[1,97,21],[1,101,22],[1,105,23],[1,113,24],[1,113,25],[1,113,26],[1,114,137],[1,117,27],[1,121,28],[1,125,29],[2,688,89],[11,979,70],[1,132,30],[1,140,31],[1,144,32],[1,148,33],[1,157,34],[1,161,35],[1,165,36],[1,171,37],[1,175,38],[1,180,39],[1,188,40],[1,192,41],[1,196,42],[1,201,43],[1,206,44],[2,705,92],[2,446,58],[1,215,45],[1,224,46],[13,19,30],[13,188,12],[13,18,0],[2,472,62],[2,698,91],[4,249,31],[1,236,47],[14,575,19],[15,150,27],[5,254,42],[1,237,138],[1,239,48],[1,243,49],[1,247,50],[1,251,51],[9,83,13],[1,255,52],[1,263,53],[1,269,54],[1,273,55],[1,281,56],[1,282,139],[1,284,57],[1,288,58],[1,292,59],[1,296,60],[1,303,61],[1,307,62],[1,311,63],[1,315,64],[1,319,65],[1,323,66],[1,332,67],[1,341,68],[1,350,69],[1,356,70],[1,362,71],[1,366,72],[1,370,73],[4,429,74],[2,392,50],[1,376,74],[1,380,75],[1,384,76],[1,388,77],[1,392,78],[16,373,43],[9,95,15],[1,402,79],[1,403,140],[1,405,80],[1,409,81],[1,413,82],[1,417,83],[1,421,84],[1,425,85],[1,430,86],[1,435,87],[1,440,88],[1,449,89],[1,455,90],[2,639,79],[2,404,53],[16,66,7],[1,462,91],[1,466,92],[1,474,93],[1,475,141],[1,477,94],[1,481,95],[1,485,96],[1,489,97],[1,493,98],[1,501,99],[1,505,100],[1,509,101],[1,515,102],[1,521,103],[1,527,104],[1,538,105],[1,544,106],[1,551,107],[1,559,108],[1,563,109],[1,567,110],[1,571,111],[1,575,112],[1,579,113],[1,583,114],[1,587,115],[1,591,116],[1,595,117],[1,599,118],[1,603,119],[1,611,120],[1,612,142],[1,614,121],[1,618,122],[9,79,12],[1,622,123],[1,626,124],[1,631,125],[1,635,126],[1,639,127],[1,643,128],[1,651,129],[17,100,1],[18,169,22],[1,652,143],[18,69,36],[1,655,130],[2,538,67],[2,177,14],[2,192,19],[2,466,61],[18,165,21],[1,662,131],[19,105,570],[20,49,270],[21,2659,1253],[20,60,4],[9,204,30],[1,667,132],[9,233,34],[1,675,133],[9,237,35],[9,285,44],[1,682,134],[19,78,565],[0,1767,256],[20,278,274],[20,277,46],[2,474,64],[5,256,44],[2,556,70],[19,2159,492],[5,156,28],[6,10,6],[22,196,17],[18,75,13],[18,156,18],[19,75,564],[20,274,273],[23,44795,2797],[20,322,55],[20,334,57],[20,301,51],[20,419,72],[2,273,38]];window.HOLDOC_SETS=[[8,9,10],[90,91,92],[200,201,202],[211,212,213],[215,216],[218,219,220],[222,223],[224,225,226]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

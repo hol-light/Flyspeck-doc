@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/tests/log.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/tests/log.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/tests/log.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L11" title="Log">Log</a></li>
+<li class="k-value"><a href="#L14" title="Log.get_dir">get_dir</a></li>
+<li class="k-value"><a href="#L21" title="Log.append_to_log">append_to_log</a></li>
+<li class="k-value"><a href="#L21" title="Log.close_all_logs">close_all_logs</a></li>
+<li class="k-value"><a href="#L21" title="Log.close_log">close_log</a></li>
+<li class="k-value"><a href="#L21" title="Log.log_fmt">log_fmt</a></li>
+<li class="k-value"><a href="#L21" title="Log.open_log">open_log</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../arith/arith_float.hl.html">HOL Light: Formal_ineqs/arith/arith_float.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="76"></pre><pre class="src"><k>module</k> <k>type</k> Log_sig =
+  <k>sig</k>
+    <k>val</k> get_dir : string -&gt; string
+    <k>val</k> open_log : string -&gt; unit
+    <k>val</k> close_log : string -&gt; unit
+    <k>val</k> close_all_logs : unit -&gt; unit
+    <k>val</k> append_to_log : string -&gt; string -&gt; unit
+    <k>val</k> log_fmt : string -&gt; formatter option
+  <k>end</k>;;
+
+<k>module</k> <d s=0>Log</d> : Log_sig = <k>struct</k>
+
+<c>(* Creates a directory if it doesn't exist and returns its name *)</c>
+<k>let</k> <d s=1>get_dir</d> dir_name =
+  <k>let</k> _ =
+    <k>if</k> Sys.file_exists <a href="#L14">dir_name</a> <k>then</k> ()
+    <k>else</k> Unix.mkdir <a href="#L14">dir_name</a> 0o777 <k>in</k>
+  <a href="#L14">dir_name</a>;;
+
+<c>(* Operations with logs *)</c>
+<k>let</k> <d s=2>open_log</d>, <d s=3>close_log</d>, <d s=4>close_all_logs</d>, <d s=5>append_to_log</d>, <d s=6>log_fmt</d> =
+  <c>(* [name, (channel, formatter)] *)</c>
+  <k>let</k> logs = ref [] <k>in</k>
+  <k>let</k> log_for_name name =
+    <k>try</k>
+      Some (<a s=7>assoc</a> <a href="#L24">name</a> !<a href="#L23">logs</a>)
+    <k>with</k> Failure _ -&gt;
+      None
+  <k>in</k>
+  <k>let</k> add_log name (c, fmt) =
+    <a href="#L23">logs</a> := (<a href="#L30">name</a>, (<a href="#L30">c</a>, <a href="#L30">fmt</a>)) :: !<a href="#L23">logs</a>
+  <k>in</k>
+  <k>let</k> delete_log name =
+    <a href="#L23">logs</a> := <a s=8>filter</a> (<k>fun</k> (n, _) -&gt; <a href="#L34">n</a> &lt;&gt; <a href="#L33">name</a>) !<a href="#L23">logs</a>
+  <k>in</k>
+  <k>let</k> close_log name =
+    <k>match</k> <a href="#L24">log_for_name</a> <a href="#L36">name</a> <k>with</k>
+      | None -&gt; ()
+      | Some (c, _) -&gt;
+	  close_out <a href="#L39">c</a>;
+	  <a href="#L33">delete_log</a> <a href="#L36">name</a>
+  <k>in</k>
+  <k>let</k> close_all_logs () =
+    <k>let</k> names = <a s=9>map</a> fst !<a href="#L23">logs</a> <k>in</k>
+    <k>let</k> _ = <a s=9>map</a> <a href="#L36">close_log</a> <a href="#L44">names</a> <k>in</k>
+      ()
+  <k>in</k>
+  <k>let</k> open_log name =
+    <k>match</k> <a href="#L24">log_for_name</a> <a href="#L48">name</a> <k>with</k>
+      | Some _ -&gt; ()
+      | None -&gt;
+	  <k>let</k> _ = <a s=1>get_dir</a> <g>"log"</g> <k>in</k>
+	  <k>let</k> log_name = Filename.concat <g>"log"</g> (Filename.basename <a href="#L48">name</a> ^ <g>".log"</g>) <k>in</k>
+	  <k>let</k> c = open_out <a href="#L53">log_name</a> <k>in</k>
+	  <k>let</k> fmt = formatter_of_out_channel <a href="#L54">c</a> <k>in</k>
+	    <a href="#L30">add_log</a> <a href="#L48">name</a> (<a href="#L54">c</a>, <a href="#L55">fmt</a>)
+  <k>in</k>
+  <k>let</k> append_to_log name str =
+    <k>match</k> <a href="#L24">log_for_name</a> <a href="#L58">name</a> <k>with</k>
+      | None -&gt; ()
+      | Some (_, fmt) -&gt;
+	pp_print_string <a href="#L61">fmt</a> <a href="#L58">str</a>;
+	pp_print_newline <a href="#L61">fmt</a> ()
+  <k>in</k>
+  <k>let</k> log_fmt name =
+    <k>match</k> <a href="#L24">log_for_name</a> <a href="#L65">name</a> <k>with</k>
+      | None -&gt; <a href="#L67">None</a>
+      | Some (_, fmt) -&gt; <a href="#L68">Some</a> <a href="#L68">fmt</a>
+  <k>in</k>
+  <a href="#L48">open_log</a>,
+  <a href="#L36">close_log</a>,
+  <a href="#L43">close_all_logs</a>,
+  <a href="#L58">append_to_log</a>,
+  <a href="#L65">log_fmt</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[407,""],[493,"../../lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,11,0],[0,14,1],[0,21,2],[0,21,3],[0,21,4],[0,21,5],[0,21,6],[1,298,56],[1,215,38],[1,48,12]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

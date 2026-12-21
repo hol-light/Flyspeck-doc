@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_exp.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_exp.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_exp.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (20)</summary><ul class="outline"><li class="k-module"><a href="#L25" title="Informal_exp">Informal_exp</a></li>
+<li class="k-value"><a href="#L33" title="Informal_exp.exp_max_x">exp_max_x</a></li>
+<li class="k-value"><a href="#L34" title="Informal_exp.num_1">num_1</a></li>
+<li class="k-value"><a href="#L36" title="Informal_exp.fact">fact</a></li>
+<li class="k-value"><a href="#L40" title="Informal_exp.exp_pos_tables">exp_pos_tables</a></li>
+<li class="k-value"><a href="#L45" title="Informal_exp.exp_neg_tables">exp_neg_tables</a></li>
+<li class="k-value"><a href="#L52" title="Informal_exp.x_pow_over_fact">x_pow_over_fact</a></li>
+<li class="k-value"><a href="#L57" title="Informal_exp.n_of_p_exp">n_of_p_exp</a></li>
+<li class="k-value"><a href="#L69" title="Informal_exp.mk_exp_pos_lower">mk_exp_pos_lower</a></li>
+<li class="k-value"><a href="#L73" title="Informal_exp.mk_exp_neg_lower">mk_exp_neg_lower</a></li>
+<li class="k-value"><a href="#L77" title="Informal_exp.mk_exp_neg_upper">mk_exp_neg_upper</a></li>
+<li class="k-value"><a href="#L81" title="Informal_exp.exp_pos_low_raw">exp_pos_low_raw</a></li>
+<li class="k-value"><a href="#L92" title="Informal_exp.exp_neg_low_raw">exp_neg_low_raw</a></li>
+<li class="k-value"><a href="#L108" title="Informal_exp.exp_neg_high_raw">exp_neg_high_raw</a></li>
+<li class="k-value"><a href="#L124" title="Informal_exp.exp_low_raw">exp_low_raw</a></li>
+<li class="k-value"><a href="#L131" title="Informal_exp.exp_high_raw">exp_high_raw</a></li>
+<li class="k-value"><a href="#L139" title="Informal_exp.reduce_float">reduce_float</a></li>
+<li class="k-value"><a href="#L147" title="Informal_exp.exp_float_hi">exp_float_hi</a></li>
+<li class="k-value"><a href="#L157" title="Informal_exp.exp_float_lo">exp_float_lo</a></li>
+<li class="k-value"><a href="#L170" title="Informal_exp.exp_interval">exp_interval</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="informal_interval.hl.html">Formal_ineqs/informal/informal_interval.hl</a></li><li><a href="informal_poly.hl.html">Formal_ineqs/informal/informal_poly.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="informal_eval_interval.hl.html">HOL Light: Formal_ineqs/informal/informal_eval_interval.hl</a></li><li><a href="informal_log.hl.html">HOL Light: Formal_ineqs/informal/informal_log.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="248"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: exp                                        *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_interval.hl.html"><g>"Formal_ineqs/informal/informal_interval.hl"</g></a>;;
+<a s=0>needs</a> <a href="informal_poly.hl.html"><g>"Formal_ineqs/informal/informal_poly.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Informal_exp_sig =
+  <k>sig</k>
+    <k>val</k> exp_float_lo : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> exp_float_hi : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> exp_interval : int -&gt; <a s=2>Informal_interval</a>.interval -&gt; <a s=2>Informal_interval</a>.interval
+  <k>end</k>;;
+
+
+<k>module</k> <d s=3>Informal_exp</d> : Informal_exp_sig = <k>struct</k>
+
+<k>open</k> <a s=4>Num</a>;;
+<k>open</k> <a s=1>Informal_float</a>;;
+<k>open</k> <a s=2>Informal_interval</a>;;
+<k>open</k> <a s=5>Informal_poly</a>;;
+
+<c>(* TODO: Make sure that this constant is the same as in trig/exp_eval.hl *)</c>
+<k>let</k> <d s=6>exp_max_x</d> = 1.0;;
+<k>let</k> <d s=7>num_1</d> = <a s=4>Num</a>.<a s=8>num_of_int</a> 1;;
+
+<k>let</k> <k>rec</k> <d s=9>fact</d> n =
+  <k>if</k> <a s=10>sign_num</a> <a href="#L36">n</a> &lt;= 0 <k>then</k> <a s=4>Num</a>.<a s=8>num_of_int</a> 1 <k>else</k>
+    <a href="#L36">n</a> <a s=11>*/</a> <a s=9>fact</a> (<a href="#L36">n</a> <a s=12>-/</a> <m c=0>num_1</m>);;
+
+<k>let</k> <d s=14>exp_pos_tables</d> pp n =
+  <k>let</k> t1 = <a s=15>map</a> (<k>fun</k> i -&gt; <a s=9>fact</a> (<a s=4>Num</a>.<a s=8>num_of_int</a> <a href="#L41">i</a>)) (0 <a s=16>--</a> <a href="#L40">n</a>) <k>in</k>
+  <k>let</k> f n = <a s=17>inv_interval</a> <a href="#L40">pp</a> (<a s=18>mk_num_interval</a> <a href="#L42">n</a>) <k>in</k>
+    <a s=15>map</a> <a href="#L42">f</a> <a href="#L41">t1</a>;;
+
+<k>let</k> <d s=19>exp_neg_tables</d> pp n =
+  <k>let</k> t1 = <a s=15>map</a> (<k>fun</k> i -&gt; <a s=9>fact</a> (<a s=4>Num</a>.<a s=8>num_of_int</a> (2 * <a href="#L46">i</a>))) (0 <a s=16>--</a> (<a href="#L45">n</a> / 2)) <k>and</k>
+      t2 = <a s=15>map</a> (<k>fun</k> i -&gt; <a s=9>fact</a> (<a s=4>Num</a>.<a s=8>num_of_int</a> (2 * <a href="#L47">i</a> + 1))) (0 <a s=16>--</a> ((<a href="#L45">n</a> + 1) / 2 - 1)) <k>in</k>
+  <k>let</k> f n = <a s=17>inv_interval</a> <a href="#L45">pp</a> (<a s=18>mk_num_interval</a> <a href="#L48">n</a>) <k>in</k>
+    <a s=15>map</a> <a href="#L48">f</a> <a href="#L46">t1</a>, <a s=15>map</a> <a href="#L48">f</a> <a href="#L47">t2</a>;;
+
+<c>(* Computes x^k / k! *)</c>
+<k>let</k> <k>rec</k> <d s=20>x_pow_over_fact</d> x k =
+  <k>if</k> <a href="#L52">k</a> &lt;= 0 <k>then</k> 1. <k>else</k>
+    <a href="#L52">x</a> /. (float_of_int <a href="#L52">k</a>) *. <a s=20>x_pow_over_fact</a> <a href="#L52">x</a> (<a href="#L52">k</a> - 1);;
+
+<c>(* Computes i such that x^i / i! &lt;= base^(-(p + 1)) and cond(i) *)</c>
+<k>let</k> <d s=21>n_of_p_exp</d> x pp cond = 
+  <k>let</k> t = (float_of_int <a s=22>Informal_nat</a>.<a s=23>arith_base</a>) ** (float_of_int (-<a href="#L57">pp</a> - 1)) <k>in</k>
+  <k>let</k> <k>rec</k> try_i i =
+    <k>let</k> _ = <k>if</k> <a href="#L59">i</a> &gt; 50 <k>then</k> failwith <g>"n_of_p_exp: cannot find i"</g> <k>else</k> () <k>in</k>
+      <k>if</k> <a href="#L57">cond</a> <a href="#L59">i</a> <k>then</k>
+	<k>let</k> r = <a s=20>x_pow_over_fact</a> <a href="#L57">x</a> <a href="#L59">i</a> <k>in</k>
+	  <k>if</k> <a href="#L62">r</a> &lt;= <a href="#L58">t</a> <k>then</k> <a href="#L59">i</a> <k>else</k> <a href="#L59">try_i</a> (<a href="#L59">i</a> + 1) 
+      <k>else</k>
+	<a href="#L59">try_i</a> (<a href="#L59">i</a> + 1)
+  <k>in</k>
+    <a href="#L59">try_i</a> 0;;
+
+<k>let</k> <d s=24>mk_exp_pos_lower</d> pp =
+  <k>let</k> n = <a s=21>n_of_p_exp</a> <a s=6>exp_max_x</a> <a href="#L69">pp</a> (<k>fun</k> i -&gt; <k>true</k>) <k>in</k>
+    <a s=14>exp_pos_tables</a> (<a href="#L69">pp</a> + 1) <a href="#L70">n</a>;;
+
+<k>let</k> <d s=25>mk_exp_neg_lower</d> pp =
+  <k>let</k> n = <a s=21>n_of_p_exp</a> <a s=6>exp_max_x</a> <a href="#L73">pp</a> (<k>fun</k> i -&gt; <a href="#L74">i</a> <k>land</k> 1 = 1) <k>in</k>
+    <a s=19>exp_neg_tables</a> (<a href="#L73">pp</a> + 1) <a href="#L74">n</a>;;
+
+<k>let</k> <d s=26>mk_exp_neg_upper</d> pp =
+  <k>let</k> n = <a s=21>n_of_p_exp</a> <a s=6>exp_max_x</a> <a href="#L77">pp</a> (<k>fun</k> i -&gt; <a href="#L78">i</a> <k>land</k> 1 = 0) <k>in</k>
+    <a s=19>exp_neg_tables</a> (<a href="#L77">pp</a> + 1) <a href="#L78">n</a>;;
+
+<k>let</k> <d s=27>exp_pos_low_raw</d> =
+  <k>let</k> table = Array.init 21 <a s=24>mk_exp_pos_lower</a> <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1 = table.(<a href="#L83">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L83">pp</a> + 1 <k>in</k>
+	<k>if</k> not (<a s=28>ge0_float</a> <a href="#L83">x</a>) <k>then</k>
+	  failwith <g>"Informal.exp_pos_low_raw: x &lt; 0"</g>
+	<k>else</k>
+	  <k>let</k> r = <a s=29>eval_low_poly_f_pos_pos</a> <a href="#L85">pp</a> <a href="#L84">cs1</a> <a href="#L83">x</a> <k>in</k>
+	    <a href="#L89">r</a>;;
+
+<k>let</k> <d s=30>exp_neg_low_raw</d> =
+  <k>let</k> table = Array.init 21 <a s=25>mk_exp_neg_lower</a> <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = table.(<a href="#L94">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L94">pp</a> + 1 <k>in</k>
+      <k>let</k> x2_high = <a s=31>eval_pow2_high</a> <a href="#L96">pp</a> <a href="#L94">x</a> <k>and</k>
+	  x2_low = <a s=32>eval_pow2_low</a> <a href="#L96">pp</a> <a href="#L94">x</a> <k>in</k>
+      <k>let</k> a = <a s=29>eval_low_poly_f_pos_pos</a> <a href="#L96">pp</a> <a href="#L95">cs1</a> <a href="#L98">x2_low</a> <k>and</k>
+	  b = <a s=33>eval_high_poly_f_pos_pos</a> <a href="#L96">pp</a> cs2 <a href="#L97">x2_high</a> <k>in</k>
+      <k>let</k> n = <a s=34>mul_float_hi</a> <a href="#L96">pp</a> <a href="#L94">x</a> <a href="#L100">b</a> <k>in</k>
+      <k>let</k> r = <a s=35>sub_float_lo</a> <a href="#L96">pp</a> <a href="#L99">a</a> <a href="#L101">n</a> <k>in</k>
+	<k>if</k> <a s=36>le_float</a> <a href="#L94">x</a> <m c=1>float1</m> &amp;&amp; <a s=28>ge0_float</a> <a href="#L94">x</a> <k>then</k>
+	  <a href="#L102">r</a>
+	<k>else</k>
+	  failwith <g>"Informal.exp_neg_low_raw: bad x"</g>;;
+
+<k>let</k> <d s=39>exp_neg_high_raw</d> =
+  <k>let</k> table = Array.init 21 <a s=26>mk_exp_neg_upper</a> <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = table.(<a href="#L110">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L110">pp</a> + 1 <k>in</k>
+      <k>let</k> x2_high = <a s=31>eval_pow2_high</a> <a href="#L112">pp</a> <a href="#L110">x</a> <k>and</k>
+	  x2_low = <a s=32>eval_pow2_low</a> <a href="#L112">pp</a> <a href="#L110">x</a> <k>in</k>
+      <k>let</k> a = <a s=33>eval_high_poly_f_pos_pos</a> <a href="#L112">pp</a> <a href="#L111">cs1</a> <a href="#L113">x2_high</a> <k>and</k>
+	  b = <a s=29>eval_low_poly_f_pos_pos</a> <a href="#L112">pp</a> cs2 <a href="#L114">x2_low</a> <k>in</k>
+      <k>let</k> n = <a s=40>mul_float_lo</a> <a href="#L112">pp</a> <a href="#L110">x</a> <a href="#L116">b</a> <k>in</k>
+      <k>let</k> r = <a s=41>sub_float_hi</a> <a href="#L112">pp</a> <a href="#L115">a</a> <a href="#L117">n</a> <k>in</k>
+	<k>if</k> <a s=36>le_float</a> <a href="#L110">x</a> <m c=1>float1</m> &amp;&amp; <a s=28>ge0_float</a> <a href="#L110">x</a> <k>then</k>
+	  <a href="#L118">r</a>
+	<k>else</k>
+	  failwith <g>"Informal.exp_neg_high_raw: bad x"</g>;;
+
+<k>let</k> <d s=42>exp_low_raw</d> pp x =
+  <k>let</k> s = <a s=43>sign_float</a> <a href="#L124">x</a> <k>in</k>
+    <k>if</k> not <a href="#L125">s</a> <k>then</k>
+      <a s=27>exp_pos_low_raw</a> <a href="#L124">pp</a> <a href="#L124">x</a>
+    <k>else</k>
+      <a s=30>exp_neg_low_raw</a> <a href="#L124">pp</a> (<a s=44>abs_float</a> <a href="#L124">x</a>);;
+
+<k>let</k> <d s=45>exp_high_raw</d> pp x =
+  <k>let</k> s = <a s=43>sign_float</a> <a href="#L131">x</a> <k>in</k>
+    <k>if</k> not <a href="#L132">s</a> <k>then</k>
+      <k>let</k> t = <a s=30>exp_neg_low_raw</a> <a href="#L131">pp</a> <a href="#L131">x</a> <k>in</k>
+	<a s=46>inv_float_hi</a> <a href="#L131">pp</a> <a href="#L134">t</a>
+    <k>else</k>
+      <a s=39>exp_neg_high_raw</a> <a href="#L131">pp</a> (<a s=44>abs_float</a> <a href="#L131">x</a>);;
+
+<k>let</k> <d s=47>reduce_float</d> x =
+  <k>let</k> f = <a s=48>float_fabs</a> (<a s=49>float_of_ifloat</a> <a href="#L139">x</a>) <k>in</k>
+    <k>if</k> <a href="#L140">f</a> &lt;= <a s=6>exp_max_x</a> <k>then</k>
+      <k>false</k>, 0
+    <k>else</k>
+      <k>let</k> k = int_of_float (floor (<a href="#L140">f</a> /. <a s=6>exp_max_x</a>)) + 1 <k>in</k>
+	<k>true</k>, <a href="#L144">k</a>;;
+
+<k>let</k> <d s=50>exp_float_hi</d> pp x =
+  <k>let</k> flag, k = <a s=47>reduce_float</a> <a href="#L147">x</a> <k>in</k>
+    <k>if</k> not <a href="#L148">flag</a> <k>then</k>
+      <a s=45>exp_high_raw</a> <a href="#L147">pp</a> <a href="#L147">x</a>
+    <k>else</k>
+      <k>let</k> t = <a s=51>mk_float</a> k 0 <k>in</k>
+      <k>let</k> y = <a s=52>div_float_hi</a> (<a href="#L147">pp</a> + 1) <a href="#L147">x</a> <a href="#L152">t</a> <k>in</k>
+      <k>let</k> hi = <a s=45>exp_high_raw</a> (<a href="#L147">pp</a> + 1) <a href="#L153">y</a> <k>in</k>
+	<a s=53>pow_float_hi</a> <a href="#L147">pp</a> k <a href="#L154">hi</a>;;
+
+<k>let</k> <d s=54>exp_float_lo</d> pp x =
+  <k>let</k> flag, k = <a s=47>reduce_float</a> <a href="#L157">x</a> <k>in</k>
+    <k>if</k> not <a href="#L158">flag</a> <k>then</k>
+      <a s=42>exp_low_raw</a> <a href="#L157">pp</a> <a href="#L157">x</a>
+    <k>else</k>
+      <k>let</k> t = <a s=51>mk_float</a> k 0 <k>in</k>
+      <k>let</k> y = <a s=55>div_float_lo</a> (<a href="#L157">pp</a> + 1) <a href="#L157">x</a> <a href="#L162">t</a> <k>in</k>
+      <k>let</k> lo = <a s=42>exp_low_raw</a> (<a href="#L157">pp</a> + 1) <a href="#L163">y</a> <k>in</k>
+	<k>if</k> <a s=28>ge0_float</a> <a href="#L164">lo</a> <k>then</k>
+	  <a s=56>pow_float_lo</a> <a href="#L157">pp</a> k <a href="#L164">lo</a>
+	<k>else</k>
+	  failwith <g>"Informal.exp_float_lo: lo &lt; 0"</g>;;
+
+<k>let</k> <d s=57>exp_interval</d> pp i =
+  <k>let</k> a, b = <a s=58>dest_interval</a> <a href="#L170">i</a> <k>in</k>
+  <k>let</k> lo = <a s=54>exp_float_lo</a> <a href="#L170">pp</a> <a href="#L171">a</a> <k>and</k>
+      hi = <a s=50>exp_float_hi</a> <a href="#L170">pp</a> <a s=59>b</a> <k>in</k>
+    <m c=2>mk_interval</m> (<a href="#L172">lo</a>, <a href="#L173">hi</a>);;
+
+<k>end</k>;;
+
+<c>(******************)</c>
+
+<c>(*
+
+needs "Formal_ineqs/trig/exp_eval.hl";;
+
+open Informal_float;;
+open Informal_interval;;
+open Informal_poly;;
+open Informal_exp;;
+
+#install_printer print_ifloat;;
+#install_printer print_interval;;
+
+let x = mk_float 1 0 and
+    y = mk_float (-1) 0 and
+    z = mk_float 2345 (-1) and
+    r = mk_float 100 0;;
+
+let i1 = mk_interval (y, x) and
+    i2 = mk_interval (x, x) and
+    i3 = mk_interval (y, y) and
+    i4 = mk_interval (z, z);;
+
+let x_tm, y_tm, z_tm, r_tm =
+  let mk = Arith_float.mk_float in
+    mk 1 0, mk (-1) 0, mk 2345 (-1), mk 100 0;;
+
+let i1_th, i2_th, i3_th =
+  let mk = (PURE_REWRITE_RULE[GSYM Float_theory.FLOAT_NEG_T] o More_float.RULE o ASSUME) in
+    mk `interval_arith y (-- &amp;1, &amp;1)`,
+    mk `interval_arith z (&amp;1, &amp;1)`,
+    mk `interval_arith u (-- &amp;1, -- &amp;1)`;;
+
+
+let pp = 10;;
+
+exp_float_hi pp x;;
+Exp_eval.float_exp_hi pp x_tm;;
+
+exp_float_lo pp x;;
+Exp_eval.float_exp_lo pp x_tm;;
+
+exp_float_hi pp y;;
+Exp_eval.float_exp_hi pp y_tm;;
+
+exp_float_lo pp y;;
+Exp_eval.float_exp_lo pp y_tm;;
+
+exp_float_hi pp z;;
+Exp_eval.float_exp_hi pp z_tm;;
+
+exp_float_lo pp z;;
+Exp_eval.float_exp_lo pp z_tm;;
+
+exp_float_hi pp r;;
+Exp_eval.float_exp_hi pp r_tm;;
+
+exp_float_lo pp r;;
+Exp_eval.float_exp_lo pp r_tm;;
+
+exp_interval pp i1;;
+Exp_eval.float_interval_exp pp i1_th;;
+
+exp_interval pp i2;;
+Exp_eval.float_interval_exp pp i2_th;;
+
+exp_interval pp i3;;
+Exp_eval.float_interval_exp pp i3_th;;
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[381,"informal_float.hl.html"],[382,"informal_interval.hl.html"],[380,""],[464,"../../bignum_zarith.ml.html"],[386,"informal_poly.hl.html"],[493,"../../lib.ml.html"],[385,"informal_nat.hl.html"],[6,"../../../src/azure/flyspeck-nat/sharp_ineqs.hl.html"],[483,"../../hol_lib.ml.html"],[517,"../../tactics.ml.html"],[373,"../arith/interval_arith.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,69,0],[2,51,0],[3,25,0],[4,9,0],[5,31,0],[3,33,1],[3,34,2],[4,12,3],[3,36,3],[4,75,23],[4,132,39],[4,128,37],[6,396,69],[3,40,4],[6,48,12],[6,188,33],[2,187,20],[2,70,4],[3,45,5],[3,52,6],[3,57,7],[7,56,0],[7,63,1],[3,69,8],[3,73,9],[3,77,10],[3,81,11],[1,245,30],[5,65,3],[3,92,12],[5,87,4],[5,89,5],[5,44,2],[1,311,38],[1,418,45],[1,261,32],[1,104,8],[8,183,10],[3,108,13],[1,297,37],[1,419,46],[3,124,14],[1,161,17],[1,227,26],[3,131,15],[1,362,42],[3,139,16],[9,26,1],[1,119,15],[3,147,17],[1,93,4],[1,342,40],[1,497,51],[3,157,18],[1,327,39],[1,513,52],[3,170,19],[2,81,10],[10,982,124],[2,67,3],[11,67,15]];window.HOLDOC_SETS=[[7,13],[37,38],[60,61]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

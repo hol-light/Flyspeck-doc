@@ -1,0 +1,1 @@
+HOLDOC.shard("uk",[["UKBAHKV","Trigonometry.UKBAHKV","value","src/text_formalization/trigonometry/trig3.hl.html#L247","text_formalization/trigonometry/trig3.hl"],["UKBRPFE_explicit","Counting_spheres.UKBRPFE_explicit","value","src/text_formalization/packing/counting_spheres.hl.html#L999","text_formalization/packing/counting_spheres.hl"]]);

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/num_ext_gcd.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/num_ext_gcd.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/num_ext_gcd.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (23)</summary><ul class="outline"><li class="k-module"><a href="#L13" title="Num_ext_gcd">Num_ext_gcd</a></li>
+<li class="k-constant"><a href="#L31" title="DIVIDE">DIVIDE</a></li>
+<li class="k-definition"><a href="#L31" title="Num_ext_gcd.DIVIDE">DIVIDE</a></li>
+<li class="k-value"><a href="#L39" title="Num_ext_gcd.DIV_TAC">DIV_TAC</a></li>
+<li class="k-value"><a href="#L46" title="Num_ext_gcd.DIVIDE_DIVIDE">DIVIDE_DIVIDE</a></li>
+<li class="k-value"><a href="#L53" title="Num_ext_gcd.DIVIDE_EQ">DIVIDE_EQ</a></li>
+<li class="k-value"><a href="#L67" title="Num_ext_gcd.DIVIDE_SUM">DIVIDE_SUM</a></li>
+<li class="k-value"><a href="#L74" title="Num_ext_gcd.DIVIDE_SUMMAND">DIVIDE_SUMMAND</a></li>
+<li class="k-value"><a href="#L83" title="Num_ext_gcd.DIVIDE_PROD">DIVIDE_PROD</a></li>
+<li class="k-value"><a href="#L90" title="Num_ext_gcd.DIVIDE_PROD2">DIVIDE_PROD2</a></li>
+<li class="k-constant"><a href="#L97" title="GCD">GCD</a></li>
+<li class="k-definition"><a href="#L97" title="Num_ext_gcd.GCD">GCD</a></li>
+<li class="k-theorem"><a href="#L101" title="Num_ext_gcd.gcd_certificate">gcd_certificate</a></li>
+<li class="k-value"><a href="#L153" title="Num_ext_gcd.gcd_num">gcd_num</a></li>
+<li class="k-value"><a href="#L167" title="Num_ext_gcd.gcd_num">gcd_num</a></li>
+<li class="k-value"><a href="#L182" title="Num_ext_gcd.gcd_numdata">gcd_numdata</a></li>
+<li class="k-value"><a href="#L201" title="Num_ext_gcd.GCD_CONV">GCD_CONV</a></li>
+<li class="k-value"><a href="#L225" title="Num_ext_gcd.hol_gcd">hol_gcd</a></li>
+<li class="k-value"><a href="#L240" title="Num_ext_gcd.test_num_ext_gcd">test_num_ext_gcd</a></li>
+<li class="k-value"><a href="#L253" title="Num_ext_gcd.test_suite_num_ext_gcd">test_suite_num_ext_gcd</a></li>
+<li class="k-value"><a href="#L262" title="Num_ext_gcd.divide">divide</a></li>
+<li class="k-value"><a href="#L263" title="Num_ext_gcd.gcd">gcd</a></li>
+<li class="k-value"><a href="#L264" title="Num_ext_gcd.gcd_conv">gcd_conv</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="266"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* needs tactics_ext.ml;;   
+    needs parse_ext_override_interface.ml;;  *)</c>
+
+<k>module</k> <d s=0>Num_ext_gcd</d> = <k>struct</k>
+
+<k>open</k> Tactics_jordan;;
+<k>open</k> Parse_ext_override_interface;;
+<c>(* 
+        Author: Thomas C. Hales, 2003
+
+        GCD_CONV takes two HOL-light terms (NUMERALs) a and b and
+        produces a theorem of the form
+                |- GCD a b = g
+
+        (In particular, the arguments cannot be negative.)
+
+*)</c>
+
+
+<a s=1>prioritize_num</a>();;
+
+<k>let</k> <d s=2>DIVIDE</d> = <m c=0>new_definition</m>(<t>`<d s=5>DIVIDE</d> a b = <a s=6>?</a><v>m</v>. (b = <v>m</v><m c=1>*</m>a )`</t>);; 
+
+<a s=9>parse_as_infix</a>(<g>"||"</g>,(16,<g>"right"</g>));;
+
+<a s=10>override_interface</a>(<g>"||"</g>,<t>`<a s=5>DIVIDE</a>:num-&gt;num-&gt;bool`</t>);;
+
+<c>(* Now prove the lemmas *)</c>
+
+<k>let</k> <d s=11>DIV_TAC</d> t =   <a s=12>EVERY</a>[ REP_GEN_TAC;
+   <a s=13>REWRITE_TAC</a>[<a s=2>DIVIDE</a>];
+   DISCH_ALL_TAC;
+   <a s=14>REPEAT</a> (<a s=15>FIRST_X_ASSUM</a> <a s=16>CHOOSE_TAC</a>); 
+   <a s=17>TRY</a> (<a s=18>EXISTS_TAC</a> <a href="#L39">t</a>)];;
+
+
+<k>let</k> <d s=19>DIVIDE_DIVIDE</d> = prove_by_refinement(
+  <t>`<a s=20>!</a><v>a</v> <v>b</v> <v>c</v>. (((<v>a</v> || <v>b</v>) <a s=21>/\</a> (<v>b</v> || <v>c</v>)) <a s=22>==&gt;</a> (<v>a</v> || <v>c</v>))`</t>,
+   [
+   <a s=11>DIV_TAC</a> <t>`m'<m c=1>*</m>m`</t>;
+   <a s=23>ASM_REWRITE_TAC</a>[<a s=24>MULT_ASSOC</a>]
+   ]);;
+
+<k>let</k> <d s=25>DIVIDE_EQ</d> = prove_by_refinement( 
+   <t>`<a s=20>!</a> <v>a</v> <v>b</v>. (((<v>a</v> || <v>b</v>) <a s=21>/\</a> (<v>b</v> || <v>a</v>)) <a s=22>==&gt;</a> (<v>a</v> = <v>b</v>))`</t>,
+  [
+  <a s=11>DIV_TAC</a> <t>`1`</t>;
+  <a s=15>FIRST_X_ASSUM</a> (<k>fun</k> th -&gt; (<a s=26>POP_ASSUM</a> <a s=27>MP_TAC</a>) <a s=28>THEN</a> <a s=13>REWRITE_TAC</a>[<a href="#L57">th</a>]);
+  <a s=29>ASM_CASES_TAC</a> <t>`b=0`</t>;
+  <a s=23>ASM_REWRITE_TAC</a>[];
+  <a s=30>ARITH_TAC</a>;
+  <a s=13>REWRITE_TAC</a>[<a s=31>ARITH_RULE</a> <t>`(b = m<m c=1>*</m>m'<m c=1>*</m>b) = (1<m c=1>*</m>b = m<m c=1>*</m>m'<m c=1>*</m>b)`</t>];
+  <a s=23>ASM_REWRITE_TAC</a>[<a s=24>MULT_ASSOC</a>;<a s=32>EQ_MULT_RCANCEL</a>];
+  <a s=33>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=27>MP_TAC</a> (<a s=34>REWRITE_RULE</a>[<a s=35>MULT_EQ_1</a>] (<a s=36>GSYM</a> <a href="#L63">th</a>)) );
+  <a s=33>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=13>REWRITE_TAC</a>[<a s=37>CONJUNCT2</a> <a href="#L64">th</a>] <a s=28>THEN</a> <a s=30>ARITH_TAC</a>);
+  ]);;
+
+<k>let</k> <d s=38>DIVIDE_SUM</d> = prove_by_refinement(
+  <t>`<a s=20>!</a><v>a</v> <v>b</v> <v>h</v>. (((<v>h</v> || <v>a</v>) <a s=21>/\</a> (<v>h</v>||<v>b</v>)) <a s=22>==&gt;</a> (<v>h</v> || (<v>a</v><m c=2>+</m><v>b</v>)))`</t>,
+  [
+  <a s=11>DIV_TAC</a> <t>`m<m c=2>+</m>m'`</t>;
+  <a s=23>ASM_REWRITE_TAC</a>[<a s=41>ARITH</a>;<a s=42>RIGHT_ADD_DISTRIB</a>];
+  ]);;
+
+<k>let</k> <d s=43>DIVIDE_SUMMAND</d> = prove_by_refinement(
+  <t>`<a s=20>!</a><v>a</v> <v>b</v> <v>h</v>. (((<v>h</v>|| <v>b</v>) <a s=21>/\</a> (<v>h</v> || (<v>a</v><m c=2>+</m><v>b</v>))) <a s=22>==&gt;</a> (<v>h</v>|| <v>a</v>))`</t>,
+   [
+   <a s=11>DIV_TAC</a> <t>`m'<m c=3>-</m>m`</t>;
+   <a s=13>REWRITE_TAC</a>[<a s=47>RIGHT_SUB_DISTRIB</a>];
+   <a s=14>REPEAT</a> (<a s=15>FIRST_X_ASSUM</a>  (<k>fun</k> th -&gt; <a s=13>REWRITE_TAC</a>[<a s=36>GSYM</a> <a href="#L79">th</a>]));
+   <a s=30>ARITH_TAC</a>;
+   ]);;
+
+<k>let</k> <d s=48>DIVIDE_PROD</d> = prove_by_refinement(
+   <t>`<a s=20>!</a><v>a</v> <v>b</v> <v>h</v>. (((<v>h</v>|| <v>a</v>) <a s=22>==&gt;</a> (<v>h</v> || (<v>b</v><m c=1>*</m><v>a</v>))))`</t>,
+   [
+   <a s=11>DIV_TAC</a> <t>`b<m c=1>*</m>m`</t>;
+   <a s=23>ASM_REWRITE_TAC</a>[<a s=24>MULT_ASSOC</a>];
+   ]);;
+
+<k>let</k> <d s=49>DIVIDE_PROD2</d> = prove_by_refinement(
+   <t>`<a s=20>!</a><v>a</v> <v>b</v> <v>h</v>. (((<v>h</v>|| <v>a</v>) <a s=22>==&gt;</a> (<v>h</v> || (<v>a</v><m c=1>*</m><v>b</v>))))`</t>,
+   [
+   <a s=11>DIV_TAC</a> <t>`b<m c=1>*</m>m`</t>;
+   <a s=23>ASM_REWRITE_TAC</a>[<a s=50>MULT_AC</a>]
+   ]);;
+
+<k>let</k> <d s=51>GCD</d> = <m c=0>new_definition</m>(<t>`<d s=52>GCD</d> a b = @<v>g</v>. 
+        ((<v>g</v> || a) <a s=21>/\</a> (<v>g</v> || b) <a s=21>/\</a>
+        (<a s=20>!</a><v>h</v>. (((<v>h</v> || a) <a s=21>/\</a> (<v>h</v> || b)) <a s=22>==&gt;</a> (<v>h</v> || <v>g</v>))))`</t>);;
+
+<k>let</k> <d s=53>gcd_certificate</d> = <a s=54>prove</a>(<t>`<a s=20>!</a><v>a</v> <v>b</v> <v>g</v>. ((<a s=6>?</a> <v>r</v> <v>s</v> <v>r'</v> <v>s'</v> <v>a'</v> <v>b'</v>.
+        ((<v>a</v> = <v>a'</v><m c=1>*</m><v>g</v>) <a s=21>/\</a> (<v>b</v> = <v>b'</v><m c=1>*</m><v>g</v>) <a s=21>/\</a> (<v>g</v> <m c=2>+</m><v>r'</v><m c=1>*</m><v>a</v><m c=2>+</m><v>s'</v><m c=1>*</m><v>b</v>= <v>r</v><m c=1>*</m><v>a</v> <m c=2>+</m> <v>s</v><m c=1>*</m><v>b</v>)))
+        <a s=22>==&gt;</a> (<a s=52>GCD</a> <v>a</v> <v>b</v> = <v>g</v>))`</t>,
+        <k>let</k> tac1 = (
+        (<a s=14>REPEAT</a> <a s=55>GEN_TAC</a>)
+        <a s=28>THEN</a> (<a s=56>DISCH_TAC</a>)
+        <a s=28>THEN</a> (<a s=14>REPEAT</a> (<a s=26>POP_ASSUM</a> <a s=16>CHOOSE_TAC</a>))
+        <a s=28>THEN</a> (<a s=13>REWRITE_TAC</a>[<m c=4>GCD</m>])
+        <a s=28>THEN</a> (<a s=58>MATCH_MP_TAC</a> <a s=59>SELECT_UNIQUE</a>)
+        <a s=28>THEN</a> <a s=60>BETA_TAC</a>
+        <a s=28>THEN</a> <a s=55>GEN_TAC</a>
+        <a s=28>THEN</a> <a s=61>EQ_TAC</a>) <k>and</k>
+
+        ygbranch = (
+        <a s=56>DISCH_TAC</a>
+        <a s=28>THEN</a> (<a s=58>MATCH_MP_TAC</a> <a s=25>DIVIDE_EQ</a>)
+        <a s=28>THEN</a> <a s=62>CONJ_TAC</a>) <k>and</k>
+
+        ydivg_branch = (
+        (SUBGOAL_MP_TAC (<t>` (y || (r<m c=1>*</m>a <m c=2>+</m> s<m c=1>*</m>b))<a s=21>/\</a> (y || (r'<m c=1>*</m>a <m c=2>+</m>s'<m c=1>*</m>b))`</t>))
+        <a s=63>THENL</a> [((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=38>DIVIDE_SUM</a>;<a s=48>DIVIDE_PROD</a>]);
+        ((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=43>DIVIDE_SUMMAND</a>])]
+        ) <k>and</k>
+
+        gdivy_branch = (
+        (<a s=66>UNDISCH_TAC</a> 
+          (<t>`(y||a) <a s=21>/\</a> (y ||b) <a s=21>/\</a> (<a s=20>!</a><v>h</v>. (((<v>h</v>||a)<a s=21>/\</a>(<v>h</v>||b))<a s=22>==&gt;</a> (<v>h</v>||y)))`</t>))
+        <a s=28>THEN</a> (TAUT_TAC (<t>` (A <a s=22>==&gt;</a> B) <a s=22>==&gt;</a> ((C <a s=21>/\</a> D<a s=21>/\</a> A)<a s=22>==&gt;</a> B)`</t>))
+        <a s=28>THEN</a> (<a s=56>DISCH_TAC</a>)
+        <a s=28>THEN</a> (<a s=26>POP_ASSUM</a> <a s=58>MATCH_MP_TAC</a>)
+        <a s=28>THEN</a> (<a s=13>REWRITE_TAC</a>[<a s=2>DIVIDE</a>])
+        <a s=28>THEN</a> (<a s=62>CONJ_TAC</a>)
+        <a s=28>THEN</a> ((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[])
+                ) <k>and</k>
+
+        yghyp_branch = (
+        (<a s=56>DISCH_TAC</a>)
+        <a s=28>THEN</a> (<k>let</k> x t = <a s=13>REWRITE_TAC</a>[<a href="#L138">t</a>] <k>in</k> (<a s=26>POP_ASSUM</a> <a href="#L138">x</a>))
+        <a s=28>THEN</a> (<a s=62>CONJ_TAC</a>)
+        <a s=63>THENL</a> [((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=2>DIVIDE</a>]);<a s=67>ALL_TAC</a>]
+        <a s=28>THEN</a> (<a s=62>CONJ_TAC</a>)
+        <a s=63>THENL</a> [((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=2>DIVIDE</a>]);<a s=67>ALL_TAC</a>]
+        <a s=28>THEN</a> <a s=55>GEN_TAC</a>
+        <a s=28>THEN</a> <a s=56>DISCH_TAC</a>
+        <a s=28>THEN</a> (SUBGOAL_MP_TAC (<t>` (h || (r<m c=1>*</m>a <m c=2>+</m> s<m c=1>*</m>b))<a s=21>/\</a> (h || (r'<m c=1>*</m>a<m c=2>+</m>s'<m c=1>*</m>b))`</t>))
+        <a s=63>THENL</a> [((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=38>DIVIDE_SUM</a>;<a s=48>DIVIDE_PROD</a>]);
+                ((<a s=64>ASM</a> <a s=65>MESON_TAC</a>)[<a s=43>DIVIDE_SUMMAND</a>])]
+                ) <k>in</k>
+        <a href="#L104">tac1</a> <a s=63>THENL</a> [<a href="#L114">ygbranch</a> <a s=63>THENL</a> [<a href="#L119">ydivg_branch</a>;<a href="#L125">gdivy_branch</a>];<a href="#L136">yghyp_branch</a>]);;
+
+<c>(* Now compute gcd with CAML num calculations, 
+   then check the answer in HOL-light *)</c>
+<k>let</k> <d s=68>gcd_num</d> x1 x2 =
+        <k>let</k> <k>rec</k> gcd_data (a1,b1,x1,a2,b2,x2) = 
+        <k>if</k> (<a href="#L154">x1</a> &lt; (<a s=69>num</a> 0)) <k>then</k> 
+                <a href="#L154">gcd_data</a>(<a s=70>minus_num</a> <a href="#L154">a1</a>,<a s=70>minus_num</a> <a href="#L154">b1</a>,<a s=70>minus_num</a> <a href="#L154">x1</a>,<a href="#L154">a2</a>,<a href="#L154">b2</a>,<a href="#L154">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L154">x2</a> &lt; (<a s=69>num</a> 0)) <k>then</k> <a href="#L154">gcd_data</a>(<a href="#L154">a1</a>,<a href="#L154">b1</a>,<a href="#L154">x1</a>,<a s=70>minus_num</a> <a href="#L154">a2</a>,<a s=70>minus_num</a>
+        <a href="#L154">b2</a>,<a s=70>minus_num</a> <a href="#L154">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L154">x1</a> = (<a s=69>num</a> 0)) <k>then</k> (<a href="#L154">a2</a>,<a href="#L154">b2</a>,<a href="#L154">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L154">x1</a>&gt;<a href="#L154">x2</a>) <k>then</k> <a href="#L154">gcd_data</a> (<a href="#L154">a2</a>,<a href="#L154">b2</a>,<a href="#L154">x2</a>,<a href="#L154">a1</a>,<a href="#L154">b1</a>,<a href="#L154">x1</a>)
+        <k>else</k> (
+                <k>let</k> r = (<a s=71>quo_num</a> <a href="#L154">x2</a> <a href="#L154">x1</a>) <k>in</k>
+                <a href="#L154">gcd_data</a> (<a href="#L154">a1</a>,<a href="#L154">b1</a>,<a href="#L154">x1</a>,<a href="#L154">a2</a> <a s=72>-/</a> <a href="#L162">r</a><a s=73>*/</a> <a href="#L154">a1</a>,<a href="#L154">b2</a> <a s=72>-/</a> <a href="#L162">r</a><a s=73>*/</a> <a href="#L154">b1</a>, <a href="#L154">x2</a> <a s=72>-/</a> <a href="#L162">r</a><a s=73>*/</a> <a href="#L154">x1</a>)
+             ) <k>in</k>
+        <a href="#L154">gcd_data</a> ((<a s=69>num</a> 1),(<a s=69>num</a> 0),<a href="#L153">x1</a>,(<a s=69>num</a> 0),(<a s=69>num</a> 1),<a href="#L153">x2</a>);;
+
+<k>let</k> <d s=74>gcd_num</d> x1 x2 =
+        <k>let</k> <k>rec</k> gcd_data (a1,b1,x1,a2,b2,x2) = 
+        <k>if</k> (<a href="#L168">x1</a> &lt; (<a s=69>num</a> 0)) <k>then</k> 
+                <a href="#L168">gcd_data</a>(<a s=70>minus_num</a> <a href="#L168">a1</a>,<a s=70>minus_num</a> <a href="#L168">b1</a>,<a s=70>minus_num</a> <a href="#L168">x1</a>,<a href="#L168">a2</a>,<a href="#L168">b2</a>,<a href="#L168">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L168">x2</a> &lt; (<a s=69>num</a> 0)) <k>then</k> <a href="#L168">gcd_data</a>(<a href="#L168">a1</a>,<a href="#L168">b1</a>,<a href="#L168">x1</a>,<a s=70>minus_num</a> <a href="#L168">a2</a>,<a s=70>minus_num</a>
+        <a href="#L168">b2</a>,<a s=70>minus_num</a> <a href="#L168">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L168">x1</a> = (<a s=69>num</a> 0)) <k>then</k> (<a href="#L168">a2</a>,<a href="#L168">b2</a>,<a href="#L168">x2</a>)
+        <k>else</k> <k>if</k> (<a href="#L168">x1</a>&gt;<a href="#L168">x2</a>) <k>then</k> <a href="#L168">gcd_data</a> (<a href="#L168">a2</a>,<a href="#L168">b2</a>,<a href="#L168">x2</a>,<a href="#L168">a1</a>,<a href="#L168">b1</a>,<a href="#L168">x1</a>)
+        <k>else</k> (
+                <k>let</k> r = (<a s=71>quo_num</a> <a href="#L168">x2</a> <a href="#L168">x1</a>) <k>in</k>
+                <a href="#L168">gcd_data</a> (<a href="#L168">a1</a>,<a href="#L168">b1</a>,<a href="#L168">x1</a>,<a href="#L168">a2</a> <a s=72>-/</a> <a href="#L176">r</a><a s=73>*/</a> <a href="#L168">a1</a>,<a href="#L168">b2</a> <a s=72>-/</a> <a href="#L176">r</a><a s=73>*/</a> <a href="#L168">b1</a>, <a href="#L168">x2</a> <a s=72>-/</a> <a href="#L176">r</a><a s=73>*/</a> <a href="#L168">x1</a>)
+             ) <k>in</k>
+        <a href="#L168">gcd_data</a> ((<a s=69>num</a> 1),(<a s=69>num</a> 0),<a href="#L167">x1</a>,(<a s=69>num</a> 0),(<a s=69>num</a> 1),<a href="#L167">x2</a>);;
+
+        <c>(* g = gcd, (a',b') = (a,b)/g, g +r1'*a+s1'*b = r1*a+s1*b *)</c>
+<k>let</k> <d s=75>gcd_numdata</d> a b = 
+        <k>let</k> a = <a s=76>abs_num</a> <a href="#L182">a</a> <k>in</k>
+        <k>let</k> b = <a s=76>abs_num</a> <a href="#L182">b</a> <k>in</k>
+        <k>let</k> Z = <a s=69>num</a> 0 <k>in</k>
+        <k>let</k> (r,s,g) = <m c=5>gcd_num</m> <a href="#L183">a</a> <a href="#L184">b</a> <k>in</k>
+        <k>let</k> a' = <k>if</k> (<a href="#L186">g</a>=<a href="#L185">Z</a>) <k>then</k> <a href="#L185">Z</a> <k>else</k> <a s=78>round_num</a>(<a href="#L183">a</a><a s=79>//</a><a href="#L186">g</a>) <k>in</k>
+        <k>let</k> b' = <k>if</k> (<a href="#L186">g</a>=<a href="#L185">Z</a>) <k>then</k> <a href="#L185">Z</a> <k>else</k> <a s=78>round_num</a>(<a href="#L184">b</a><a s=79>//</a><a href="#L186">g</a>) <k>in</k>
+        <k>let</k> _ = <k>if</k> not(<a href="#L183">a</a>=<a href="#L187">a'</a><a s=73>*/</a><a href="#L186">g</a>) <k>then</k> failwith <g>"GCD_CONV a"</g> <k>else</k> 0 <k>in</k>
+        <k>let</k> _ = <k>if</k> not(<a href="#L184">b</a>=<a href="#L188">b'</a><a s=73>*/</a><a href="#L186">g</a>) <k>then</k> failwith <g>"GCD_CONV b"</g> <k>else</k> 0 <k>in</k>
+        <k>let</k> _ = <k>if</k> not(<a href="#L186">g</a>=<a href="#L186">r</a><a s=73>*/</a><a href="#L183">a</a><a s=80>+/</a><a href="#L186">s</a><a s=73>*/</a><a href="#L184">b</a>) <k>then</k> failwith <g>"GCD_CONV g"</g> <k>else</k> 0 <k>in</k>
+        <k>let</k> (r1,r1') = <k>if</k> (<a href="#L186">r</a> <a s=81>&gt;/</a> <a href="#L185">Z</a>) <k>then</k> (<a href="#L186">r</a>,<a href="#L185">Z</a>) <k>else</k> (<a href="#L185">Z</a>,<a s=70>minus_num</a> <a href="#L186">r</a>) <k>in</k>
+        <k>let</k> (s1,s1') = <k>if</k> (<a href="#L186">s</a> <a s=81>&gt;/</a> <a href="#L185">Z</a>) <k>then</k> (<a href="#L186">s</a>,<a href="#L185">Z</a>) <k>else</k> (<a href="#L185">Z</a>,<a s=70>minus_num</a> <a href="#L186">s</a>) <k>in</k>
+        (<a href="#L186">g</a>,<a href="#L183">a</a>,<a href="#L184">b</a>,<a href="#L187">a'</a>,<a href="#L188">b'</a>,<a href="#L192">r1'</a>,<a href="#L193">s1'</a>,<a href="#L192">r1</a>,<a href="#L193">s1</a>);;
+
+<c>(* Here is the conversion.  
+        Example:
+                GCD_CONV (`66`) (`144`)
+
+*)</c>
+<k>let</k> <d s=82>GCD_CONV</d> at bt =
+        <k>let</k> a = <a s=83>dest_numeral</a> <a href="#L201">at</a> <k>in</k>
+        <k>let</k> b = <a s=83>dest_numeral</a> <a href="#L201">bt</a> <k>in</k>
+        <k>let</k> (g,a,b,a',b',r1',s1',r1,s1) = <a s=75>gcd_numdata</a> <a href="#L202">a</a> <a href="#L203">b</a> <k>in</k>
+        <a s=54>prove</a>(<a s=84>parse_term</a>(<g>"GCD "</g>^(<a s=85>string_of_num</a> <a href="#L204">a</a>)^<g>" "</g>^(<a s=85>string_of_num</a> <a href="#L204">b</a>)^<g>" = "</g>^
+                (<a s=85>string_of_num</a> <a href="#L204">g</a>)),
+                (<a s=58>MATCH_MP_TAC</a> <a s=53>gcd_certificate</a>)
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">r1</a>))
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">s1</a>))
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">r1'</a>))
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">s1'</a>))
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">a'</a>))
+                <a s=28>THEN</a> (<a s=18>EXISTS_TAC</a> (<a s=86>mk_numeral</a> <a href="#L204">b'</a>))
+                <a s=28>THEN</a> (<a s=30>ARITH_TAC</a>));;
+
+<c>(* Example:
+        hol_gcd 66 144
+
+   This version can overflow on CAML integers before it reaches hol-light.
+   Example:
+        hol_gcd 1000000000000000000 10000000000000000000000
+        - : thm = |- GCD 660865024 843055104 = 262144
+*)</c>
+
+<k>let</k> <d s=87>hol_gcd</d> a b = <a s=82>GCD_CONV</a> (<a s=88>mk_small_numeral</a> <a href="#L225">a</a>) (<a s=88>mk_small_numeral</a> <a href="#L225">b</a>);;
+
+<a s=89>remove_interface</a> (<g>"||"</g>);;
+pop_priority();;
+
+
+<c>(* test code *)</c>
+
+<k>exception</k> Test_suite_num_ext_gcd <k>of</k> string;; 
+
+<c>(* For the tests we use integers a and b.  These can overflow if
+   a and b are too large, so that we should confine ourselves to
+   tests that are not too large.
+*)</c>
+
+<k>let</k> <d s=90>test_num_ext_gcd</d> (a, b) = 
+  <k>let</k> a1 = string_of_int (abs <a href="#L240">a</a>) <k>in</k>
+  <k>let</k> b1 = string_of_int (abs <a href="#L240">b</a>) <k>in</k>
+  <k>let</k> c = <m c=6>gcd</m> <a href="#L240">a</a> <a href="#L240">b</a> <k>in</k>
+  <k>let</k> c1 = string_of_int (abs <a href="#L243">c</a>) <k>in</k>
+  <k>let</k> th = <a s=82>GCD_CONV</a> (<a s=88>mk_small_numeral</a> <a href="#L240">a</a>) (<a s=88>mk_small_numeral</a> <a href="#L240">b</a>) <k>in</k>
+  <k>if</k> (not (<a s=93>hyp</a> <a href="#L245">th</a> = ([]:term list))) <k>then</k> raise
+    (failwith (<g>"num_ext_gcd test suite failure "</g>^<a href="#L241">a1</a>^<g>" "</g>^<a href="#L242">b1</a>))
+  <k>else</k> <k>if</k> (not (<a s=94>concl</a> <a href="#L245">th</a> = (<a s=84>parse_term</a> (<g>"GCD "</g>^<a href="#L241">a1</a>^<g>" "</g>^<a href="#L242">b1</a>^<g>"="</g>^<a href="#L244">c1</a>))))
+    <k>then</k> raise (failwith (<g>"num_ext_gcd test suite failure "</g>^<a href="#L241">a1</a>^<g>" "</g>^<a href="#L242">b1</a>))
+  <k>else</k> ();;
+ 
+
+<k>let</k> <d s=95>test_suite_num_ext_gcd</d>  = 
+  <k>let</k> _ =
+    <a s=96>map</a> <a s=90>test_num_ext_gcd</a>
+      [(0,0);(0,1);(1,0);(-0,-0);
+       (2,3);(4,6);
+       (0,2);(2,0);
+       (10,100);(100,10);(17,100);(100,17)] <k>in</k>
+   print_string <g>"num_ext_gcd loaded\n"</g>;;
+
+<k>let</k> <d s=97>divide</d> = <a s=2>DIVIDE</a> <k>and</k>
+    <d s=92>gcd</d> = <m c=4>GCD</m> <k>and</k>
+    <d s=98>gcd_conv</d> = <a s=82>GCD_CONV</a>;;
+  
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[139,""],[510,"../../../hol-light/realax.ml.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[514,"../../../hol-light/simp.ml.html"],[471,"../../../hol-light/class.ml.html"],[475,"../../../hol-light/equal.ml.html"],[467,"../../../hol-light/calc_num.ml.html"],[498,"../../../hol-light/meson.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[463,"../../../hol-light/basics.ml.html"],[504,"../../../hol-light/parser.ml.html"],[502,"../../../hol-light/nums.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,13,0],[1,48,0],[0,31,1],[2,575,19],[3,150,27],[0,31,21],[4,326,71],[5,130,572],[6,146,271],[7,85,20],[8,53,7],[0,39,2],[9,186,17],[10,666,55],[9,183,16],[9,698,91],[9,528,66],[9,180,15],[9,474,64],[0,46,3],[4,244,70],[4,98,68],[4,159,69],[10,675,59],[6,178,27],[0,53,4],[9,259,34],[9,446,58],[9,134,8],[11,165,18],[5,2190,493],[5,2159,492],[6,199,31],[9,639,79],[10,644,46],[6,207,33],[12,373,43],[4,136,14],[0,67,5],[5,105,570],[6,49,270],[13,196,17],[6,174,26],[0,74,6],[5,122,571],[1,1764,255],[6,842,281],[6,904,144],[0,83,7],[0,90,8],[6,182,28],[0,97,9],[0,97,22],[0,101,10],[9,907,115],[9,518,65],[9,432,57],[5,2605,530],[9,582,73],[11,107,12],[9,410,55],[9,451,59],[9,538,67],[9,134,9],[9,319,43],[14,981,71],[9,458,60],[9,177,14],[0,153,11],[15,154,47],[15,49,18],[15,79,25],[15,128,37],[15,132,39],[0,167,12],[0,182,13],[15,23,7],[15,161,49],[15,59,22],[15,130,38],[15,126,36],[15,136,41],[0,201,14],[16,366,59],[17,564,24],[15,88,28],[18,211,26],[0,225,15],[18,238,27],[8,45,5],[0,240,16],[19,385,67],[0,263,19],[20,490,51],[20,492,52],[0,253,17],[19,48,12],[0,262,18],[0,264,20]];window.HOLDOC_SETS=[[3,4],[7,8],[39,40],[44,45,46],[51,57],[68,74,77],[91,92]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

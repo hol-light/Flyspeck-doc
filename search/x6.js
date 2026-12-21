@@ -1,0 +1,1 @@
+HOLDOC.shard("x6",[["x6","Taylor.x6","value","src/informal_code/port_interval/taylor.hl.html#L152","informal_code/port_interval/taylor.hl"],["x6list","Optimize.x6list","value","src/text_formalization/nonlinear/optimize.hl.html#L81","text_formalization/nonlinear/optimize.hl"]]);

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/glpk/lpproc.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/glpk/lpproc.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/glpk/lpproc.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (42)</summary><ul class="outline"><li class="k-value"><a href="#L42" title="flyspeck_dir">flyspeck_dir</a></li>
+<li class="k-value"><a href="#L45" title="project_root_dir">project_root_dir</a></li>
+<li class="k-value"><a href="#L47" title="glpk_dir">glpk_dir</a></li>
+<li class="k-value"><a href="#L49" title="archive_dir">archive_dir</a></li>
+<li class="k-value"><a href="#L51" title="tame_dir">tame_dir</a></li>
+<li class="k-module"><a href="#L56" title="Lpproc">Lpproc</a></li>
+<li class="k-value"><a href="#L68" title="Lpproc.modelbody">modelbody</a></li>
+<li class="k-value"><a href="#L70" title="Lpproc.model">model</a></li>
+<li class="k-value"><a href="#L76" title="Lpproc.glpk_outfile">glpk_outfile</a></li>
+<li class="k-value"><a href="#L78" title="Lpproc.make_model">make_model</a></li>
+<li class="k-value"><a href="#L91" title="Lpproc.order_list">order_list</a></li>
+<li class="k-value"><a href="#L100" title="Lpproc.convert_to_ordered_list">convert_to_ordered_list</a></li>
+<li class="k-value"><a href="#L185" title="Lpproc.mk_order_bb">mk_order_bb</a></li>
+<li class="k-value"><a href="#L215" title="Lpproc.pent_bb">pent_bb</a></li>
+<li class="k-value"><a href="#L219" title="Lpproc.modify_bb">modify_bb</a></li>
+<li class="k-value"><a href="#L265" title="Lpproc.std_faces">std_faces</a></li>
+<li class="k-value"><a href="#L268" title="Lpproc.std_tri_prebranch">std_tri_prebranch</a></li>
+<li class="k-value"><a href="#L274" title="Lpproc.faces">faces</a></li>
+<li class="k-value"><a href="#L277" title="Lpproc.triples">triples</a></li>
+<li class="k-value"><a href="#L283" title="Lpproc.card_node">card_node</a></li>
+<li class="k-value"><a href="#L286" title="Lpproc.card_face">card_face</a></li>
+<li class="k-value"><a href="#L288" title="Lpproc.std_face_of_size">std_face_of_size</a></li>
+<li class="k-value"><a href="#L293" title="Lpproc.wheretriplemod">wheretriplemod</a></li>
+<li class="k-value"><a href="#L304" title="Lpproc.ampl_of_bb">ampl_of_bb</a></li>
+<li class="k-value"><a href="#L346" title="Lpproc.solve_branch_verbose">solve_branch_verbose</a></li>
+<li class="k-value"><a href="#L360" title="Lpproc.solve_f">solve_f</a></li>
+<li class="k-value"><a href="#L365" title="Lpproc.solve">solve</a></li>
+<li class="k-value"><a href="#L369" title="Lpproc.is_feas">is_feas</a></li>
+<li class="k-value"><a href="#L376" title="Lpproc.filter_feas_f">filter_feas_f</a></li>
+<li class="k-value"><a href="#L379" title="Lpproc.filter_feas">filter_feas</a></li>
+<li class="k-value"><a href="#L386" title="Lpproc.split_flatq">split_flatq</a></li>
+<li class="k-value"><a href="#L391" title="Lpproc.asplit_pent">asplit_pent</a></li>
+<li class="k-value"><a href="#L396" title="Lpproc.switch3">switch3</a></li>
+<li class="k-value"><a href="#L400" title="Lpproc.switch4">switch4</a></li>
+<li class="k-value"><a href="#L408" title="Lpproc.switch5">switch5</a></li>
+<li class="k-value"><a href="#L419" title="Lpproc.switch6">switch6</a></li>
+<li class="k-value"><a href="#L426" title="Lpproc.switch_face">switch_face</a></li>
+<li class="k-value"><a href="#L433" title="Lpproc.echo">echo</a></li>
+<li class="k-value"><a href="#L435" title="Lpproc.onepass">onepass</a></li>
+<li class="k-value"><a href="#L440" title="Lpproc.allpass">allpass</a></li>
+<li class="k-value"><a href="#L444" title="Lpproc.hardid">hardid</a></li>
+<li class="k-value"><a href="#L493" title="Lpproc.execute">execute</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../../formal_graph/archive/archive_all.ml.html">formal_graph/archive/archive_all.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (5)</summary><ul><li><a href="build_certificates.hl.html">formal_lp/glpk/build_certificates.hl</a></li><li><a href="build_main.hl.html">formal_lp/glpk/build_main.hl</a></li><li><a href="../hypermap/ssreflect/list_hypermap-compiled.hl.html">formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../informal_code/build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li><li><a href="../../informal_code/linear_program/build_lp.hl.html">informal_code/linear_program/build_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="503"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Lemma: Easy Linear Programs     *)</c>
+<c>(* Chapter: Tame Hypermap                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2009-06-25                 *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(*
+
+This file treats all but a few "hard" cases (hard_bb).
+
+needs new mktop on platforms that do not support dynamic loading of Str.
+
+ocamlmktop unix.cma nums.cma str.cma -o ocampl
+./ocampl
+
+glpk needs to be installed, and glpsol needs to be found in the path.
+
+Execution instructions.
+
+1- Download tame_archive_svn1830.txt from
+     http://weyl.math.pitt.edu/hanoi2009/Kepler/Kepler.  
+     and save it as /tmp/tame_graph.txt
+
+     (* Update: 2011-5-9, This has been added to the project as formal_graph/archive/string_archive.txt *)
+
+2- make body.mod (using Parse_ineq.lpstring) if it doesn't exist already
+     and place it in the directory glpk/tame_archive/
+
+  (* Update: 2012-4-8, This is part of the repository now.  It doesn't need to be regenerated. *)
+
+3- Load this module and execute the following command.
+
+let  (tame_bb,feasible_bb,hard_bb,easy_bb,remaining_easy_bb) = Lpproc.execute();;
+
+*)</c>
+
+#load <g>"str.cma"</g>;;
+
+<k>let</k> <d s=0>flyspeck_dir</d> = 
+  (<k>try</k> Sys.getenv <g>"FLYSPECK_DIR"</g> <k>with</k> Not_found -&gt; Sys.getcwd());;
+
+<k>let</k> <d s=1>project_root_dir</d> = (Filename.concat (<m c=0>flyspeck_dir</m>) Filename.parent_dir_name);;
+
+<k>let</k> <d s=4>glpk_dir</d> =  Filename.concat <a s=1>project_root_dir</a> <g>"formal_lp/glpk"</g>;;
+
+<k>let</k> <d s=5>archive_dir</d> = Filename.concat <a s=1>project_root_dir</a> <g>"formal_graph/archive"</g>;;
+
+<k>let</k> <d s=6>tame_dir</d> =  <a s=4>glpk_dir</a>;;
+
+<m c=1>needs</m> (Filename.concat <a s=4>glpk_dir</a> <g>"glpk_link.ml"</g>);;
+<m c=1>needs</m> (Filename.concat <a s=1>project_root_dir</a> <g>"formal_graph/archive/archive_all.ml"</g>);;
+
+<k>module</k> <d s=9>Lpproc</d> = <k>struct</k> 
+
+<k>open</k> <a s=10>Glpk_link</a>;;
+<k>open</k> List;;
+
+
+<c>(* external files. 
+
+   body.mod is automatically generated by Parse_ineq.lpstring *)</c>
+
+<c>(* let archiveraw = ref (Filename.concat archive_dir "string_archive.txt");; *)</c>
+
+<k>let</k> <d s=11>modelbody</d> = ref (Filename.concat <a s=6>tame_dir</a> <g>"body.mod"</g>);;
+
+<k>let</k> <d s=12>model</d> = Filename.concat <a s=6>tame_dir</a> <g>"graph_all.mod"</g>;; 
+
+<c>(*
+let ampl_datafile = Filename.temp_file "ampl_datafile_" ".dat";;  (* only used for debugging purposes *)
+*)</c>
+
+<k>let</k> <d s=13>glpk_outfile</d> = Filename.temp_file <g>"glpk_outfile_"</g> <g>".out"</g>;;
+
+<k>let</k> <d s=14>make_model</d>() = 
+  (Sys.chdir(<a s=6>tame_dir</a>);
+Sys.command(<g>"cp head.mod "</g>^<a s=12>model</a>^<g>"; cat "</g>^(!<a s=11>modelbody</a>)^<g>"  &gt;&gt; "</g>^
+                     <a s=12>model</a>^<g>"; cat tail.mod &gt;&gt; "</g>^<a s=12>model</a>));;
+
+<c>(* conversion to list.  e.g. convert_to_ordered_list pentstring *)</c>
+
+<c>(* 
+   The order in which the faces occur is the order of branch n bound.
+   The order affects the effectiveness of the branch and bound.
+   My heuristic is to branch on hexagons, then quads, then pents, then tris.
+   Within faces of a given size, look for nodes that appear frequently.
+*)</c>
+<k>let</k> <d s=15>order_list</d> (h,xs) = 
+  <k>let</k> fl = flatten <a href="#L91">xs</a> <k>in</k>
+  <k>let</k> count k = <a s=16>length</a> (<a s=17>filter</a> ((=) <a href="#L93">k</a>) <a href="#L92">fl</a>) <k>in</k>
+  <k>let</k> mc rs = <a s=18>maxlist0</a> (<a s=19>map</a> <a href="#L93">count</a> <a href="#L94">rs</a>) <k>in</k>
+  <k>let</k> sortfn a b = Stdlib.compare (<a href="#L94">mc</a> <a href="#L95">b</a>) (<a href="#L94">mc</a> <a href="#L95">a</a>) <k>in</k>
+  <k>let</k> r k = <a s=17>filter</a> (<k>fun</k> x -&gt; <a s=16>length</a> <a href="#L96">x</a> = <a href="#L96">k</a>) <a href="#L91">xs</a> <k>in</k>
+  <k>let</k> f k = <m c=2>sort</m> <a href="#L95">sortfn</a> (<a href="#L96">r</a> <a href="#L97">k</a>) <k>in</k>
+   (<a href="#L91">h</a>,<a href="#L97">f</a> 6 @ <a href="#L97">f</a> 4 @ <a href="#L97">f</a> 5 @ <a href="#L97">f</a> 3);;
+
+<k>let</k> <d s=22>convert_to_ordered_list</d> s = <a s=15>order_list</a> (<m c=3>convert_to_list</m> <a href="#L100">s</a>);;
+
+<k>type</k> hint  = Triangle_split <k>of</k> int list
+	      | High_low <k>of</k> int
+	      | Edge_split <k>of</k> int list;;
+
+<k>type</k> init = No_data
+            | File <k>of</k> string*Digest.t
+	    | Hash_tables <k>of</k> (((int,float) Hashtbl.t) * (((int*int),float) Hashtbl.t) * (((int*int),float) Hashtbl.t));;
+
+<c>(* change 4/2012 to make compatible with latest version of GLPK ( &gt;= 4.47). 
+   New versions abort when problem is infeasible, rather than printing value 0.
+*)</c>
+
+<k>type</k> lptype = Lp_unset
+	      | Lp_infeasible
+	      | Lp_value <k>of</k> float;;
+
+<c>(* type for holding the parameters for a linear program.
+    Many of the parameters are not needed for the easy cases that are treated
+    in this module.  They will only be needed for the hard cases (hardid). *)</c>
+
+<c>(*
+   Fields for the hard cases: hints, diagnostic, node and edge lists 
+*)</c>
+
+<k>type</k> branchnbound = 
+  { 
+    hypermap_id : string;
+    <k>mutable</k> lpvalue : lptype;
+    <k>mutable</k> hints : hint list;  <c>(* hints about branching *)</c> 
+    <k>mutable</k> diagnostic : init;
+    string_rep : string;
+    <c>(* std_faces is the disjoint union of std_faces_not_super, std56_flat_free, std4_diag3 *)</c>
+    std_faces_not_super: int list list;
+    std56_flat_free : int list list;
+    std4_diag3 : int list list;
+    std3_big : int list list;
+    std3_small : int list list;
+    <c>(* special dart appears first in next ones *)</c>
+    apex_sup_flat : int list list;
+    apex_flat : int list list;
+    apex_A : int list list;
+    apex5 : int list list;
+    apex4 : int list list;
+    <c>(* edge lists *)</c>
+    d_edge_225_252 :  int list list;
+    d_edge_200_225 :  int list list;
+    <c>(* node lists *)</c>
+    node_218_252 : int list;
+    node_236_252 : int list;
+    node_218_236 : int list;
+    node_200_218 : int list;
+  };;
+
+<c>(*
+let mk_bb s = 
+  let (h,face1) = convert_to_ordered_list s in
+ {hypermap_id= h;
+  lpvalue = Lp_unset;
+  diagnostic = No_data;
+  hints = [];
+  string_rep=s;
+  std_faces_not_super = face1;
+  std3_big=[];
+  std3_small=[];
+  std4_diag3=[];
+  std56_flat_free=[];
+
+  apex_flat=[];
+  apex_sup_flat=[];
+  apex_A=[];
+  apex4=[];
+  apex5=[];
+
+  d_edge_225_252=[];
+  d_edge_200_225=[];
+
+  node_218_252=[];
+  node_236_252=[];
+  node_218_236=[];
+  node_200_218=[];
+ };;
+*)</c>
+
+<k>let</k> <d s=25>mk_order_bb</d> (h,s,ls) = 
+  <k>let</k> (h,face1) = <a s=15>order_list</a> (<a href="#L185">h</a>,<a href="#L185">ls</a>) <k>in</k>
+ {hypermap_id= <a href="#L186">h</a>;
+  lpvalue = Lp_unset;
+  diagnostic = No_data;
+  hints = [];
+  string_rep=<a href="#L185">s</a>;
+  std_faces_not_super = <a href="#L186">face1</a>;
+  std3_big=[];
+  std3_small=[];
+  std4_diag3=[];
+  std56_flat_free=[];
+
+  apex_flat=[];
+  apex_sup_flat=[];
+  apex_A=[];
+  apex4=[];
+  apex5=[];
+
+  d_edge_225_252=[];
+  d_edge_200_225=[];
+
+  node_218_252=[];
+  node_236_252=[];
+  node_218_236=[];
+  node_200_218=[];
+ };;
+
+
+
+<k>let</k> <d s=26>pent_bb</d> = <a s=25>mk_order_bb</a>  (<a s=27>convert_to_list3</a> <m c=4>pentstring</m>);;
+
+<c>(* conversion to branchnbound.  e.g. pent_bb  *)</c>
+
+<k>let</k> <d s=30>modify_bb</d> bb drop1std fields vfields = 
+  <k>let</k> add key xs t = <a s=31>nub</a> ((<a s=32>get_values</a> <a href="#L220">key</a> <a href="#L220">xs</a>) @ <a href="#L220">t</a>)  <k>in</k>
+  <k>let</k> jump_queue key xs vs = 
+    <k>let</k> ys = <a s=32>get_values</a> <a href="#L221">key</a> <a href="#L221">xs</a> <k>in</k> 
+    <k>let</k> e = <a s=33>rotation</a> <a href="#L222">ys</a> <k>in</k>
+      <a s=31>nub</a>(<a href="#L222">ys</a> @ (<a s=17>filter</a> (<k>fun</k> t -&gt; not(<a s=34>mem</a> <a href="#L224">t</a> <a href="#L223">e</a>)) <a href="#L221">vs</a>)) <k>in</k> 
+  <k>let</k> std = bb.std_faces_not_super <k>in</k>
+  <k>let</k> jump_queue_std = <a href="#L221">jump_queue</a> <g>"jq"</g> <a href="#L219">fields</a> <a href="#L225">std</a> <k>in</k> 
+{
+hypermap_id = bb.hypermap_id;
+lpvalue = Lp_unset;
+diagnostic = No_data;
+hints = bb.hints;
+string_rep = bb.string_rep;
+
+std_faces_not_super = <k>if</k> <a href="#L219">drop1std</a> <k>then</k> <a s=35>tl</a> <a href="#L225">std</a> <k>else</k> <a href="#L226">jump_queue_std</a>;
+std3_big = <a href="#L220">add</a> <g>"bt"</g> <a href="#L219">fields</a> bb.std3_big;
+std3_small = <a href="#L220">add</a> <g>"st"</g> <a href="#L219">fields</a> bb.std3_small;
+std56_flat_free = <a href="#L220">add</a> <g>"flat_free"</g> <a href="#L219">fields</a> bb.std56_flat_free;
+std4_diag3 = <a href="#L220">add</a> <g>"diag3"</g> <a href="#L219">fields</a> bb.std4_diag3;
+
+apex_flat = <a href="#L220">add</a> <g>"ff"</g> <a href="#L219">fields</a> bb.apex_flat;
+apex_sup_flat = <a href="#L220">add</a> <g>"sf"</g> <a href="#L219">fields</a> bb.apex_sup_flat;
+apex_A = <a href="#L220">add</a> <g>"af"</g> <a href="#L219">fields</a> bb.apex_A;
+apex4 = <a href="#L220">add</a> <g>"apex4"</g> <a href="#L219">fields</a> bb.apex4;
+apex5 = <a href="#L220">add</a> <g>"apex5"</g> <a href="#L219">fields</a> bb.apex5;
+
+d_edge_225_252 = <a href="#L220">add</a> <g>"e_225_252"</g> <a href="#L219">fields</a> bb.d_edge_225_252;
+d_edge_200_225 = <a href="#L220">add</a> <g>"e_200_225"</g> <a href="#L219">fields</a> bb.d_edge_200_225;
+
+node_218_252 = <a href="#L220">add</a> <g>"218_252"</g> <a href="#L219">vfields</a> bb.node_218_252;
+node_236_252 = <a href="#L220">add</a> <g>"236_252"</g> <a href="#L219">vfields</a> bb.node_236_252;
+node_218_236 = <a href="#L220">add</a> <g>"218_236"</g> <a href="#L219">vfields</a> bb.node_218_236;
+node_200_218 = <a href="#L220">add</a> <g>"200_218"</g> <a href="#L219">vfields</a> bb.node_200_218;
+};;
+
+<c>(*
+Example: move [8;1;6;9] from std to std56_flat_free.
+
+modify_bb pent_bb true  ["flat_free",[8;1;6;9];"ff",[9;10;11]] ["200_218",8;"218_252",3;"200_218",7];;
+pent_bb;;
+modify_bb pent_bb false ["jq",[0;3;5;4];"jq",[10;6;4]] [];;
+*)</c>
+
+<c>(* functions on branch n bound *)</c>
+
+<k>let</k> <d s=36>std_faces</d> bb = bb.std_faces_not_super @ bb.std56_flat_free @ bb.std4_diag3;;
+<c>(*  @ bb.std3_big @ bb.std3_small;; *)</c>
+
+<k>let</k> <d s=37>std_tri_prebranch</d> bb = <a s=17>filter</a> 
+   (<k>let</k> r = <a s=33>rotation</a> (bb.std3_big @ bb.std3_small) <k>in</k>
+       <k>fun</k> t -&gt; not(<a s=34>mem</a> <a href="#L270">t</a> <a href="#L269">r</a>)  &amp;&amp; (<a s=16>length</a> <a href="#L270">t</a> = 3)) bb.std_faces_not_super;;
+
+<c>(* should sort faces, so that numbering doesn't change so much when branching *)</c>
+
+<k>let</k> <d s=38>faces</d> bb = (<a s=36>std_faces</a> <a href="#L274">bb</a>) @ bb.apex_sup_flat @ bb.apex_flat @ 
+  bb.apex_A @ bb.apex5 @ bb.apex4;;
+
+<k>let</k> <d s=39>triples</d> w = 
+  <k>let</k> r j = nth <a href="#L277">w</a> (<a href="#L278">j</a> <k>mod</k> <a s=16>length</a> <a href="#L277">w</a>)  <k>in</k>
+  <k>let</k> triple i = 
+      [<a href="#L278">r</a> <a href="#L279">i</a>; <a href="#L278">r</a> (<a href="#L279">i</a>+1); <a href="#L278">r</a>(<a href="#L279">i</a>+2)] <k>in</k>
+    <a s=19>map</a> <a href="#L279">triple</a> (<a s=40>up</a> (<a s=16>length</a> <a href="#L277">w</a>));;
+
+<k>let</k> <d s=41>card_node</d> bb =
+  1+ <a s=18>maxlist0</a> (flatten (<a s=38>faces</a> <a href="#L283">bb</a>));;
+
+<k>let</k> <d s=42>card_face</d> bb = <a s=16>length</a>(<a s=38>faces</a> <a href="#L286">bb</a>);;
+
+<k>let</k> <d s=43>std_face_of_size</d> bb r= 
+  <k>let</k> f = <a s=36>std_faces</a> <a href="#L288">bb</a> <k>in</k>
+  <k>let</k> z = <a s=44>enumerate</a> <a href="#L289">f</a> <k>in</k> 
+    fst(split (<a s=17>filter</a> (<k>function</k> _,y -&gt; <a s=16>length</a> <a href="#L291">y</a>=<a href="#L288">r</a>) <a href="#L290">z</a>));;
+
+<k>let</k> <d s=45>wheretriplemod</d> xs  = 
+  <k>let</k> nth = List.nth <k>in</k>
+  <k>let</k> t3 = (<k>fun</k> t -&gt; [<a href="#L294">nth</a> <a href="#L295">t</a> 0;<a href="#L294">nth</a> <a href="#L295">t</a> 1;<a href="#L294">nth</a> <a href="#L295">t</a> 2]) <k>in</k>
+  <k>let</k> ys = <a s=19>map</a> <a href="#L295">t3</a> (<a s=33>rotation</a> <a href="#L293">xs</a>) <k>in</k> 
+  <k>fun</k> x -&gt;
+   <k>try</k> (
+      <a s=46>whereis</a> (<a href="#L295">t3</a> <a href="#L297">x</a>) <a href="#L296">ys</a>) <k>mod</k> (<a s=16>length</a> <a href="#L293">xs</a>) 
+   <k>with</k> Not_found -&gt; failwith <g>"wheretriplemod"</g>;;
+
+<c>(* generate ampl data string of branch n bound *)</c>
+
+<k>let</k> <d s=47>ampl_of_bb</d> outs bb = 
+  <k>let</k> fs = <a s=38>faces</a> <a href="#L304">bb</a> <k>in</k>
+  <k>let</k> where3 = <a s=48>wheremod</a> <a href="#L305">fs</a> <k>in</k>
+  <k>let</k> number = <a s=19>map</a> <a href="#L306">where3</a> <k>in</k>
+  <k>let</k> list_of = String.concat <g>" "</g> <a s=49>o</a> List.map string_of_int <k>in</k>
+  <k>let</k> mk_faces xs = <a href="#L308">list_of</a> (<a href="#L307">number</a> <a href="#L309">xs</a>) <k>in</k>
+  <k>let</k> e_dart_raw  = 
+    <a s=19>map</a> <a s=39>triples</a> <a href="#L305">fs</a> <k>in</k>
+  <k>let</k> e_dart =
+    <k>let</k> edata_row (i,x) = (<a s=50>sprintf</a> <g>"(*,*,*,%d) "</g> <a href="#L313">i</a>)^(String.concat <g>", "</g> (List.map <a href="#L308">list_of</a> <a href="#L313">x</a>)) <k>in</k>
+      String.concat <g>"\n"</g> (List.map <a href="#L313">edata_row</a> (<a s=44>enumerate</a> <a href="#L310">e_dart_raw</a>)) <k>in</k> 
+  <k>let</k> mk_dart xs = <a s=50>sprintf</a> <g>"%d %d"</g> (<a s=51>hd</a> <a href="#L315">xs</a>) (<a s=45>wheretriplemod</a> <a href="#L305">fs</a> <a href="#L315">xs</a>) <k>in</k>
+  <k>let</k> mk_darts xs = String.concat <g>", "</g> (List.map <a href="#L315">mk_dart</a> <a href="#L316">xs</a>) <k>in</k>
+  <k>let</k> p = <a s=50>sprintf</a> <k>in</k>
+  <k>let</k> j = String.concat <g>"\n"</g> [
+    <a href="#L317">p</a><g>"param card_node := %d;"</g> (<a s=41>card_node</a> <a href="#L304">bb</a>) ;
+    <a href="#L317">p</a><g>"param hypermap_id := %s;"</g> bb.hypermap_id ; 
+    <a href="#L317">p</a><g>"param card_face := %d;\n"</g> (<a s=42>card_face</a> <a href="#L304">bb</a>);
+    <a href="#L317">p</a><g>"set std3 := %s;"</g> (<a href="#L308">list_of</a> (<a s=43>std_face_of_size</a> <a href="#L304">bb</a> 3)) ;
+    <a href="#L317">p</a><g>"set std4 := %s;"</g> (<a href="#L308">list_of</a> (<a s=43>std_face_of_size</a> <a href="#L304">bb</a> 4) );
+    <a href="#L317">p</a><g>"set std5 := %s;"</g> (<a href="#L308">list_of</a> (<a s=43>std_face_of_size</a> <a href="#L304">bb</a> 5)) ;
+    <a href="#L317">p</a><g>"set std6 := %s;\n"</g> (<a href="#L308">list_of</a> (<a s=43>std_face_of_size</a> <a href="#L304">bb</a> 6));
+    <a href="#L317">p</a><g>"set e_dart := \n%s;\n"</g>  (<a href="#L312">e_dart</a>);
+    <a href="#L317">p</a><g>"set std56_flat_free := %s;"</g> (<a href="#L309">mk_faces</a> bb.std56_flat_free);
+    <a href="#L317">p</a><g>"set std4_diag3 := %s;"</g> (<a href="#L309">mk_faces</a> bb.std4_diag3);
+    <a href="#L317">p</a><g>"set apex_sup_flat := %s;"</g> (<a href="#L316">mk_darts</a> bb.apex_sup_flat);
+    <a href="#L317">p</a><g>"set apex_flat := %s;"</g> (<a href="#L316">mk_darts</a> bb.apex_flat);
+    <a href="#L317">p</a><g>"set apex_A := %s;"</g> (<a href="#L316">mk_darts</a> bb.apex_A);
+    <a href="#L317">p</a><g>"set apex5 := %s;"</g> (<a href="#L316">mk_darts</a> bb.apex5);
+    <a href="#L317">p</a><g>"set apex4 := %s;"</g> (<a href="#L316">mk_darts</a> bb.apex4);
+    <a href="#L317">p</a><g>"set d_edge_225_252 := %s;"</g> (<a href="#L316">mk_darts</a> bb.d_edge_225_252);
+    <a href="#L317">p</a><g>"set d_edge_200_225 := %s;"</g> (<a href="#L316">mk_darts</a> bb.d_edge_200_225);
+    <a href="#L317">p</a><g>"set std3_big := %s;"</g> (<a href="#L309">mk_faces</a> bb.std3_big);
+    <a href="#L317">p</a><g>"set std3_small := %s;"</g>  (<a href="#L309">mk_faces</a> bb.std3_small);
+    <a href="#L317">p</a><g>"set node_218_252 := %s;"</g> (<a href="#L308">list_of</a> bb.node_218_252);
+    <a href="#L317">p</a><g>"set node_236_252 := %s;"</g> (<a href="#L308">list_of</a> bb.node_236_252);
+    <a href="#L317">p</a><g>"set node_218_236 := %s;"</g> (<a href="#L308">list_of</a> bb.node_218_236);
+    <a href="#L317">p</a><g>"set node_200_218 := %s;"</g> (<a href="#L308">list_of</a> bb.node_200_218)] <k>in</k>
+    Printf.fprintf <a href="#L304">outs</a> <g>"%s"</g> <a href="#L318">j</a>;;  
+
+<c>(* running of branch in glpsol *)</c>
+
+<k>let</k> <d s=52>solve_branch_verbose</d> addhints bb = 
+  <k>let</k> set_some bb r = <c>(* side effects *)</c>
+    <k>if</k> (<a s=16>length</a> <a href="#L347">r</a> = 1) <k>then</k> bb.lpvalue &lt;- Lp_value (float_of_string(<a s=51>hd</a> <a href="#L347">r</a>)) <k>else</k> () <k>in</k>
+  <k>let</k> (f,inp) = <a s=53>solve_branch_f</a> <a s=12>model</a> <a s=13>glpk_outfile</a> <g>"lnsum"</g> <a s=47>ampl_of_bb</a> <a href="#L346">bb</a> <k>in</k>
+  <k>let</k> _ = <k>if</k> (List.length <a href="#L349">f</a> =0) <k>then</k> (<a href="#L347">set_some</a> <a href="#L346">bb</a> <a href="#L349">inp</a>) <k>else</k> bb.lpvalue &lt;- Lp_infeasible <k>in</k>
+  <k>let</k> _ = bb.diagnostic &lt;- File (<a s=13>glpk_outfile</a>,Digest.file <a s=13>glpk_outfile</a>) <k>in</k>
+  <k>let</k> _ = <a href="#L346">addhints</a> <a href="#L346">bb</a> <k>in</k> <c>(* hints for control flow *)</c>
+  <k>let</k> r = <k>match</k> bb.lpvalue <k>with</k>
+    | Lp_unset -&gt; <g>"not set"</g>
+    | Lp_infeasible -&gt; <g>"infeasible"</g>
+    | Lp_value r -&gt; <a s=50>sprintf</a> <g>"%3.3f"</g> <a href="#L356">r</a> <k>in</k>
+  <k>let</k> _ = Sys.command(<a s=50>sprintf</a> <g>"echo %s: %s\n"</g> bb.hypermap_id <a href="#L353">r</a>) <k>in</k> 
+    <a href="#L346">bb</a>;;
+
+<k>let</k> <d s=54>solve_f</d> f bb = <k>match</k> bb.lpvalue <k>with</k>
+  | Lp_unset -&gt; <a s=52>solve_branch_verbose</a> <a href="#L360">f</a> <a href="#L360">bb</a>
+  | Lp_value _ -&gt; <a href="#L360">bb</a>
+  | Lp_infeasible -&gt; <a href="#L360">bb</a>;;
+
+<k>let</k> <d s=55>solve</d> bb = <a s=54>solve_f</a> (<k>fun</k> t -&gt; <a href="#L365">t</a>) <a href="#L365">bb</a>;;
+
+<c>(* filtering output *)</c>
+
+<k>let</k> <d s=56>is_feas</d> bb = 
+  <k>let</k> feasible r = (<a href="#L370">r</a> &gt; 11.9999) <k>in</k> <c>(* relax a bit from 12.0 *)</c>
+  <k>match</k> bb.lpvalue <k>with</k>
+    | Lp_unset -&gt; failwith <g>"unexpected unset LP"</g>
+    | Lp_infeasible -&gt; <k>false</k>
+    | Lp_value r -&gt; <a href="#L370">feasible</a> <a href="#L374">r</a>;;
+
+<k>let</k> <d s=57>filter_feas_f</d> f bbs = 
+  <a s=17>filter</a> <a s=56>is_feas</a> (<a s=19>map</a> (<a s=54>solve_f</a> <a href="#L376">f</a>) <a href="#L376">bbs</a>);;
+
+<k>let</k> <d s=58>filter_feas</d> bbs = <a s=57>filter_feas_f</a> (<k>fun</k> t-&gt;<a href="#L379">t</a>) <a href="#L379">bbs</a>;;
+
+<c>(* 
+branching on face data:
+switch_face does all the branching on the leading std face 
+*)</c>
+
+<k>let</k> <d s=59>split_flatq</d> xs i =  <c>(* {y1,y3} is the new diagonal *)</c>
+  <k>match</k> <m c=5>rotateL</m> <a href="#L386">i</a> <a href="#L386">xs</a> <k>with</k>
+    | y1::y2::y3::ys  -&gt;  ([<a href="#L388">y2</a>;<a href="#L388">y3</a>;<a href="#L388">y1</a>],<m c=6>rotateR</m> 1 (<a href="#L388">y1</a> :: <a href="#L388">y3</a> :: <a href="#L388">ys</a>))
+    | _ -&gt; failwith <g>"split_flatq match"</g>;;
+  
+<k>let</k> <d s=64>asplit_pent</d> xs i = <k>match</k> <m c=5>rotateL</m> <a href="#L391">i</a> <a href="#L391">xs</a> <k>with</k>
+<c>(* y2,y4 darts of flat; y3 is the point of the A, {y1,y3}, {y3,y5} diags *)</c>
+  | y1::y2::y3::y4::[y5] -&gt;  ([<a href="#L393">y2</a>;<a href="#L393">y3</a>;<a href="#L393">y1</a>],[<a href="#L393">y3</a>;<a href="#L393">y5</a>;<a href="#L393">y1</a>],[<a href="#L393">y4</a>;<a href="#L393">y5</a>;<a href="#L393">y3</a>])
+  | _ -&gt; failwith <g>"asplit_pent match error"</g>;;
+
+<k>let</k> <d s=65>switch3</d> bb = <k>match</k> <a s=37>std_tri_prebranch</a> <a href="#L396">bb</a> <k>with</k>
+  | [] -&gt; failwith (<g>"switch3 empty "</g> ^ bb.hypermap_id)
+  | fc::_  -&gt;   [<a s=30>modify_bb</a> <a href="#L396">bb</a> <k>false</k> [<g>"bt"</g>,<a href="#L398">fc</a>] [];<a s=30>modify_bb</a> <a href="#L396">bb</a> <k>false</k> [<g>"st"</g>,<a href="#L398">fc</a>] []];;
+
+<k>let</k> <d s=66>switch4</d> bb = <k>match</k> bb.std_faces_not_super <k>with</k>
+  | [] -&gt; failwith (<g>"switch4 empty"</g> ^ bb.hypermap_id)
+  | fc::_  -&gt;
+  <k>let</k> mo s (a,b) = <a s=30>modify_bb</a> <a href="#L400">bb</a> <k>true</k> [<a href="#L403">s</a>,<a href="#L403">a</a>;<a href="#L403">s</a>,<a href="#L403">b</a>] [] <k>in</k>
+  <k>let</k> f s i = <a href="#L403">mo</a> <a href="#L404">s</a> (<a s=59>split_flatq</a> <a href="#L402">fc</a> <a href="#L404">i</a>) <k>in</k>
+  <k>let</k> g s = <a s=30>modify_bb</a> <a href="#L400">bb</a> <k>true</k> [<a href="#L405">s</a>,<a href="#L402">fc</a>] [] <k>in</k>
+  [<a href="#L404">f</a> <g>"ff"</g> 0;<a href="#L404">f</a> <g>"ff"</g> 1; <a href="#L404">f</a> <g>"sf"</g> 0; <a href="#L404">f</a> <g>"sf"</g> 1;<a href="#L405">g</a> <g>"diag3"</g>];;
+
+<k>let</k> <d s=67>switch5</d> bb = <k>match</k>  bb.std_faces_not_super <k>with</k>
+  | [] -&gt; failwith (<g>"switch5 empty"</g> ^ bb.hypermap_id)
+  | fc::_ -&gt; 
+  <k>let</k> mo (a,b) = <a s=30>modify_bb</a> <a href="#L408">bb</a> <k>true</k> [<g>"ff"</g>,<a href="#L411">a</a>;<g>"apex4"</g>,<a href="#L411">b</a>] [] <k>in</k>    
+  <k>let</k> f i = <a href="#L411">mo</a> (<a s=59>split_flatq</a> <a href="#L410">fc</a> <a href="#L412">i</a>) <k>in</k>
+  <k>let</k> bbs = <a s=19>map</a> <a href="#L412">f</a> (<a s=40>up</a> 5) <k>in</k>
+  <k>let</k> mo (a,b,c) = <a s=30>modify_bb</a> <a href="#L408">bb</a> <k>true</k> [<g>"ff"</g>,<a href="#L414">a</a>;<g>"af"</g>,<a href="#L414">b</a>;<g>"ff"</g>,<a href="#L414">c</a>] [] <k>in</k>
+  <k>let</k> f i = <a href="#L414">mo</a> (<a s=64>asplit_pent</a> <a href="#L410">fc</a> <a href="#L415">i</a>) <k>in</k>
+  <k>let</k> ccs = <a s=19>map</a> <a href="#L415">f</a> (<a s=40>up</a> 5) <k>in</k>
+   (<a s=30>modify_bb</a> <a href="#L408">bb</a> <k>true</k> [<g>"flat_free"</g>,<a href="#L410">fc</a>] []) :: <a href="#L413">bbs</a> @ <a href="#L416">ccs</a> ;;
+
+<k>let</k> <d s=68>switch6</d> bb = <k>match</k> bb.std_faces_not_super <k>with</k>
+  | [] -&gt; failwith (<g>"switch6 empty"</g> ^ bb.hypermap_id)
+  | fc::_ -&gt;
+  <k>let</k> mo (a,b) = <a s=30>modify_bb</a> <a href="#L419">bb</a> <k>true</k> [<g>"ff"</g>,<a href="#L422">a</a>;<g>"apex5"</g>,<a href="#L422">b</a>] [] <k>in</k>
+  <k>let</k> f i = <a href="#L422">mo</a> (<a s=59>split_flatq</a> <a href="#L421">fc</a> <a href="#L423">i</a>) <k>in</k>
+   (<a s=30>modify_bb</a> <a href="#L419">bb</a> <k>true</k> [<g>"flat_free"</g>,<a href="#L421">fc</a>] []) :: (<a s=19>map</a> <a href="#L423">f</a> (<a s=40>up</a> 6));;
+
+<k>let</k> <d s=69>switch_face</d> bb = <k>match</k> bb.std_faces_not_super <k>with</k>
+  | [] -&gt; [<a href="#L426">bb</a>]
+  | fc::_ -&gt;
+      <k>let</k> j = <a s=16>length</a> <a href="#L428">fc</a> <k>in</k>
+      <k>let</k> fn = (nth [<a s=65>switch3</a>;<a s=66>switch4</a>;<a s=67>switch5</a>;<a s=68>switch6</a>] (<a href="#L429">j</a>-3)) <k>in</k>
+	<a href="#L430">fn</a> <a href="#L426">bb</a>;;
+
+<k>let</k> <d s=70>echo</d> bbs = Sys.command (<a s=50>sprintf</a> <g>"echo STACK %d %d"</g> (<a s=16>length</a> <a href="#L433">bbs</a>) (<a s=71>nextc</a>()));;
+
+<k>let</k> <d s=72>onepass</d> bbs = 
+  <k>let</k> branches = flatten (<a s=19>map</a> <a s=69>switch_face</a> <a href="#L435">bbs</a>) <k>in</k>
+  <k>let</k> _ = <a s=70>echo</a> <a href="#L435">bbs</a> <k>in</k>
+    <a s=58>filter_feas</a> <a href="#L436">branches</a>;;
+
+<k>let</k> <k>rec</k> <d s=73>allpass</d> count bbs = 
+   <k>let</k> t = <a s=18>maxlist0</a> (<a s=19>map</a> (<k>fun</k> b -&gt; <a s=16>length</a> (<a s=37>std_tri_prebranch</a> <a href="#L441">b</a>)) <a href="#L440">bbs</a>) <k>in</k>
+   <k>if</k> <a href="#L441">t</a> = 0 || <a href="#L440">count</a> &lt;= 0 <k>then</k> <a href="#L440">bbs</a> <k>else</k> <a s=73>allpass</a> (<a href="#L440">count</a> - 1) (<a s=72>onepass</a> <a href="#L440">bbs</a>);;
+
+<k>let</k> <d s=74>hardid</d> = 
+[
+<c>(* {3,3,3,3,3,3} *)</c> <g>"161847242261"</g>;
+<c>(* {3,3,3,3,3,3} *)</c> <g>"223336279535"</g>;
+<c>(* {3,3,3,3,3,3} *)</c> <g>"86506100695"</g>;
+<c>(* one quad {3,3,4} *)</c> <g>"179189825656"</g>; 
+<c>(* two quad {3,4,4} *)</c> <g>"154005963125"</g>;
+<c>(* {4,4,4} *)</c> <g>"65974205892"</g>; 
+<c>(* added 2010-06-24 *)</c>
+<g>"50803004532"</g>;<g>"39599353438"</g>;<g>"242652038506"</g>;
+<g>"88089363170"</g>;<g>"75641658977"</g>;<g>"34970074286"</g>;
+<c>(* added 2011-05-18 *)</c>
+<g>"164470574315"</g>; <g>"100126458338"</g>; <g>"215863975889"</g>
+];;
+
+
+<c>(*
+tame_bb is the entire archive.
+feasible_bb are those that pass the first elementary linear program.
+hard_bb are those known to be difficult, and easy_bb is the complement.
+remaining_easy_bb should be empty; the easy ones should be entirely treated.
+*)</c>
+
+<c>(* execute() takes about 2.5 hours to run. 
+
+Tested on 2010-06-24, svn 1847. 
+with graph archive file tame_archive_svn1830.txt (June 17, 2010)
+It does not work on older versions of the archive because of differences
+in the hash code identifiers of graphs.
+
+Retested 2010-07-28, 
+
+with graph archive file tame_archive_svn1830.txt (June 17, 2010)
+Digest.file "/tmp/tame_graph.txt";;
+val it : Digest.t = "X\221\153\0263Z\241\178\188\211S'\244\148f@"
+
+project svn 1909
+body.mod Last Changed Rev: 1849
+lpproc.ml Last Changed Rev: 1850
+
+Retested 2011-05-09, after deleting inequality 7676202716 from body.mod.
+Runs with 24K cases. All still good.
+
+Retested 2011-05-15 on hex cases, using 0.6 instead of 0.7578=tameTableD[6,0].
+All still good.  (But a change in the tameTable would create more tame graphs,
+and this didn't terminate in reasonable time.)
+
+*)</c>
+
+<k>let</k> <d s=75>execute</d>() = 
+  <k>let</k> _ = <a s=14>make_model</a>() <k>in</k>
+  <k>let</k> _ = <a s=76>resetc</a>() <k>in</k>
+  <c>(*   let tame = strip_archive (!archiveraw) in *)</c>
+  <k>let</k> tame_bb = <a s=19>map</a> <a s=25>mk_order_bb</a> <a s=77>Archive_all</a>.<a s=78>tame_list</a> <k>in</k>
+  <k>let</k> feasible_bb =  <a s=58>filter_feas</a> (<a s=19>map</a> <m c=7>solve</m> <a href="#L497">tame_bb</a>) <k>in</k>
+  <k>let</k> (hard_bb,easy_bb) = <a s=80>partition</a> (<k>fun</k> t -&gt; (<a s=34>mem</a> t.hypermap_id <a s=74>hardid</a>)) <a href="#L498">feasible_bb</a> <k>in</k>
+  <k>let</k> remaining_easy_bb = <a s=73>allpass</a> 20 <a href="#L499">easy_bb</a> <k>in</k>
+  (<a href="#L497">tame_bb</a>,<a href="#L498">feasible_bb</a>,<a href="#L499">hard_bb</a>,<a href="#L499">easy_bb</a>,<a href="#L500">remaining_easy_bb</a>);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[19,""],[14,"build_main.hl.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[485,"../../../hol-light/hol_loader.ml.html"],[16,"glpk_link.ml.html"],[493,"../../../hol-light/lib.ml.html"],[25,"../hypermap/computations/list_hypermap_computations.hl.html"],[23,"../hypermap/computations/informal_computations.hl.html"],[10,"../../formal_graph/archive/archive_all.ml.html"]];window.HOLDOC_SYMBOLS=[[0,42,1],[0,45,2],[1,5,1],[2,26,0],[0,47,3],[0,49,4],[0,51,5],[3,115,12],[2,139,21],[0,56,0],[4,16,0],[0,68,6],[0,70,7],[0,76,8],[0,78,9],[0,91,10],[5,210,37],[5,215,38],[4,43,4],[5,48,12],[5,345,62],[4,57,6],[0,100,11],[6,136,43],[4,167,23],[0,185,12],[0,215,13],[4,151,22],[6,131,41],[4,147,21],[0,219,14],[4,109,16],[4,45,5],[4,75,11],[5,274,48],[5,43,11],[0,265,15],[0,268,16],[0,274,17],[0,277,18],[4,65,8],[0,283,19],[0,286,20],[0,288,21],[4,95,13],[0,293,22],[4,97,14],[0,304,23],[4,101,15],[5,28,7],[4,33,1],[5,38,10],[0,346,24],[4,214,27],[0,360,25],[0,365,26],[0,369,27],[0,376,28],[0,379,29],[0,386,30],[7,6,3],[4,67,9],[7,12,4],[4,73,10],[0,391,31],[0,396,32],[0,400,33],[0,408,34],[0,419,35],[0,426,36],[0,433,37],[4,35,2],[0,435,38],[0,440,39],[0,444,40],[0,493,41],[4,35,3],[8,1,0],[8,3,1],[4,199,26],[5,222,39]];window.HOLDOC_SETS=[[0,2,3],[7,8],[20,21],[23,24],[28,29],[60,61],[62,63],[55,79]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

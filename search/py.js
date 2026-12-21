@@ -1,0 +1,1 @@
+HOLDOC.shard("py",[["PYTHAGORAS","PYTHAGORAS","theorem","hol-light/Multivariate/geom.ml.html#L13","HOL Light: Multivariate/geom.ml"],["PYTHAGORAS_PROJECTION","Rogers.PYTHAGORAS_PROJECTION","theorem","src/text_formalization/packing/Rogers.hl.html#L6079","text_formalization/packing/Rogers.hl"]]);

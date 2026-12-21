@@ -1,0 +1,1 @@
+HOLDOC.defs(64,[["module","Build_lp","","informal_code/linear_program/build_lp.hl:23"],["value","Build_lp.test_nonlinear_lp","","informal_code/linear_program/build_lp.hl:25"],["value","Build_lp.rebuild_body_mod","","informal_code/linear_program/build_lp.hl:28"],["value","Build_lp.execute","","informal_code/linear_program/build_lp.hl:39"]]);

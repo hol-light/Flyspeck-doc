@@ -1,0 +1,1 @@
+HOLDOC.shard("uv",[["UV_IN_AFF2","Trigonometry2.UV_IN_AFF2","value","src/text_formalization/trigonometry/trig2.hl.html#L840","text_formalization/trigonometry/trig2.hl"],["uvns_mem_core","Reduction4.uvns_mem_core","value","src/text_formalization/tame/reduction4.hl.html#L2758","text_formalization/tame/reduction4.hl"]]);

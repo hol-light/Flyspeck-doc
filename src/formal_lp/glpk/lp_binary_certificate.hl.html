@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/glpk/lp_binary_certificate.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/glpk/lp_binary_certificate.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/glpk/lp_binary_certificate.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (8)</summary><ul class="outline"><li class="k-module"><a href="#L3" title="Lp_binary_certificate">Lp_binary_certificate</a></li>
+<li class="k-value"><a href="#L7" title="Lp_binary_certificate.read_string">read_string</a></li>
+<li class="k-value"><a href="#L13" title="Lp_binary_certificate.read_int16">read_int16</a></li>
+<li class="k-value"><a href="#L18" title="Lp_binary_certificate.read_int32">read_int32</a></li>
+<li class="k-value"><a href="#L24" title="Lp_binary_certificate.read_int64">read_int64</a></li>
+<li class="k-value"><a href="#L32" title="Lp_binary_certificate.read_constraint">read_constraint</a></li>
+<li class="k-value"><a href="#L40" title="Lp_binary_certificate.read_constraint_list">read_constraint_list</a></li>
+<li class="k-value"><a href="#L45" title="Lp_binary_certificate.read_binary_terminal">read_binary_terminal</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../hypermap/main/lp_certificate.hl.html">../formal_lp/hypermap/main/lp_certificate.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="build_certificates.hl.html">formal_lp/glpk/build_certificates.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="65"></pre><pre class="src"><m c=0>needs</m> <a href="../hypermap/main/lp_certificate.hl.html"><g>"../formal_lp/hypermap/main/lp_certificate.hl"</g></a>;;
+
+<k>module</k> <d s=2>Lp_binary_certificate</d> = <k>struct</k>
+
+<k>open</k> <a s=3>Lp_certificate</a>;;
+
+<k>let</k> <d s=4>read_string</d> in_channel =
+  <k>let</k> n = input_byte <a href="#L7">in_channel</a> <k>in</k>
+  <k>let</k> str = Bytes.create <a href="#L8">n</a> <k>in</k>
+  <k>let</k> _ = really_input <a href="#L7">in_channel</a> <a href="#L9">str</a> 0 <a href="#L8">n</a> <k>in</k>
+    Bytes.to_string <a href="#L9">str</a>;;
+
+<k>let</k> <d s=5>read_int16</d> in_channel =
+  <k>let</k> b1 = input_byte <a href="#L13">in_channel</a> <k>in</k>
+  <k>let</k> b2 = input_byte <a href="#L13">in_channel</a> <k>in</k>
+    (<a href="#L15">b2</a> <k>lsl</k> 8) <k>lor</k> <a href="#L14">b1</a>;;
+
+<k>let</k> <d s=6>read_int32</d> in_channel =
+  <k>let</k> w1 = <a s=5>read_int16</a> <a href="#L18">in_channel</a> <k>in</k>
+  <k>let</k> w2 = <a s=5>read_int16</a> <a href="#L18">in_channel</a> <k>in</k>
+    (<a href="#L20">w2</a> <k>lsl</k> 16) <k>lor</k> <a href="#L19">w1</a>;;
+
+
+<k>let</k> <d s=7>read_int64</d> in_channel =
+  <k>let</k> w1 = Int64.of_int (<a s=5>read_int16</a> <a href="#L24">in_channel</a>) <k>in</k>
+  <k>let</k> w2 = Int64.shift_left (Int64.of_int (<a s=5>read_int16</a> <a href="#L24">in_channel</a>)) 16 <k>in</k>
+  <k>let</k> w3 = Int64.shift_left (Int64.of_int (<a s=5>read_int16</a> <a href="#L24">in_channel</a>)) 32 <k>in</k>
+  <k>let</k> w4 = Int64.shift_left (Int64.of_int (<a s=5>read_int16</a> <a href="#L24">in_channel</a>)) 48 <k>in</k>
+    Int64.logor <a href="#L25">w1</a> (Int64.logor <a href="#L26">w2</a> (Int64.logor <a href="#L27">w3</a> <a href="#L28">w4</a>));;
+
+
+<k>let</k> <d s=8>read_constraint</d> in_channel =
+  <k>let</k> name = <a s=4>read_string</a> <a href="#L32">in_channel</a> <k>in</k>
+  <k>let</k> n_els = <a s=6>read_int32</a> <a href="#L32">in_channel</a> <k>in</k>
+  <k>let</k> indices = <a s=9>map</a> (<k>fun</k> _ -&gt; <a s=5>read_int16</a> <a href="#L32">in_channel</a>) (1<a s=10>--</a><a href="#L34">n_els</a>) <k>in</k>
+  <k>let</k> coefficients = <a s=9>map</a> (<k>fun</k> _ -&gt; <a s=7>read_int64</a> <a href="#L32">in_channel</a>) (1<a s=10>--</a><a href="#L34">n_els</a>) <k>in</k>
+    <a href="#L33">name</a>, <a href="#L35">indices</a>, <a href="#L36">coefficients</a>;;
+
+
+<k>let</k> <d s=11>read_constraint_list</d> in_channel =
+  <k>let</k> count = <a s=6>read_int32</a> <a href="#L40">in_channel</a> <k>in</k>
+    <a s=9>map</a> (<k>fun</k> _ -&gt; <a s=8>read_constraint</a> <a href="#L40">in_channel</a>) (1<a s=10>--</a><a href="#L41">count</a>);;
+
+
+<k>let</k> <d s=12>read_binary_terminal</d> fname =
+  <k>let</k> in_channel = open_in_bin <a href="#L45">fname</a> <k>in</k>
+    <k>try</k>
+      <k>let</k> precision = input_byte <a href="#L46">in_channel</a> <k>in</k>
+      <k>let</k> infeasible = <k>if</k> (input_byte <a href="#L46">in_channel</a> &lt;&gt; 0) <k>then</k> <k>true</k> <k>else</k> <k>false</k> <k>in</k>
+      <k>let</k> constraints = <a s=11>read_constraint_list</a> <a href="#L46">in_channel</a> <k>in</k>
+      <k>let</k> target_vars = <a s=11>read_constraint_list</a> <a href="#L46">in_channel</a> <k>in</k>
+      <k>let</k> vars = <a s=11>read_constraint_list</a> <a href="#L46">in_channel</a> <k>in</k>
+      <k>let</k> _ = close_in <a href="#L46">in_channel</a> <k>in</k>
+	{
+	  <a href="#L48">precision</a> = <a href="#L48">precision</a>;
+	  <a href="#L49">infeasible</a> = <a href="#L49">infeasible</a>;
+	  <a href="#L50">constraints</a> = <a href="#L50">constraints</a>;
+	  target_variables = <a href="#L51">target_vars</a>;
+	  variable_bounds = <a href="#L52">vars</a>;
+	}
+    <k>with</k> _ -&gt;
+      <k>let</k> _ = close_in <a href="#L46">in_channel</a> <k>in</k>
+	failwith <g>"read_binary_terminal: failed"</g>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[18,""],[39,"../hypermap/main/lp_certificate.hl.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,3,0],[3,1,0],[2,7,1],[2,13,2],[2,18,3],[2,24,4],[2,32,5],[4,48,12],[4,188,33],[2,40,6],[2,45,7]];window.HOLDOC_SETS=[[0,1]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

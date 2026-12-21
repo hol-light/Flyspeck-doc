@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/caml/raw_printer.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/caml/raw_printer.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/caml/raw_printer.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (13)</summary><ul class="outline"><li class="k-value"><a href="#L1" title="clear_goalstack">clear_goalstack</a></li>
+<li class="k-value"><a href="#L5" title="top_goalstate">top_goalstate</a></li>
+<li class="k-value"><a href="#L12" title="raw_print_string">raw_print_string</a></li>
+<li class="k-value"><a href="#L16" title="raw_string_of_int">raw_string_of_int</a></li>
+<li class="k-value"><a href="#L19" title="raw_string_of_bool">raw_string_of_bool</a></li>
+<li class="k-value"><a href="#L22" title="raw_string_of_string">raw_string_of_string</a></li>
+<li class="k-value"><a href="#L25" title="raw_string_of_type">raw_string_of_type</a></li>
+<li class="k-value"><a href="#L32" title="raw_string_of_term">raw_string_of_term</a></li>
+<li class="k-value"><a href="#L42" title="raw_string_of_list">raw_string_of_list</a></li>
+<li class="k-value"><a href="#L48" title="raw_string_of_thm">raw_string_of_thm</a></li>
+<li class="k-value"><a href="#L55" title="raw_string_of_pair">raw_string_of_pair</a></li>
+<li class="k-value"><a href="#L60" title="raw_string_of_goal">raw_string_of_goal</a></li>
+<li class="k-value"><a href="#L67" title="raw_string_of_goalstate">raw_string_of_goalstate</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="70"></pre><pre class="src"><k>let</k> <d s=0>clear_goalstack</d>() =
+  <a s=1>current_goalstack</a> := [];;
+
+
+<k>let</k> <d s=2>top_goalstate</d>() =
+  <k>if</k> !<a s=1>current_goalstack</a> = [] <k>then</k>
+    (<a s=3>null_meta</a>, [], <k>fun</k> _ [th] -&gt; <a href="#L7">th</a>)
+  <k>else</k>
+    <a s=4>hd</a> (!<a s=1>current_goalstack</a>);;
+
+
+<k>let</k> <d s=5>raw_print_string</d> str = 
+  print_string (<g>"$begin$"</g> ^ <a href="#L12">str</a> ^ <g>"$end$"</g>);;
+
+
+<k>let</k> <d s=6>raw_string_of_int</d> i = <a s=7>string_of_num</a> <a href="#L16">i</a>;;
+
+
+<k>let</k> <d s=8>raw_string_of_bool</d> b = <k>if</k> <a href="#L19">b</a> <k>then</k> <g>"true"</g> <k>else</k> <g>"false"</g>;;
+  
+
+<k>let</k> <d s=9>raw_string_of_string</d> str = <g>"\""</g> ^ <a href="#L22">str</a> ^ <g>"\""</g>;;
+
+
+<k>let</k> <k>rec</k> <d s=10>raw_string_of_type</d> = 
+  <k>function</k>
+      (Tyapp(name, args)) -&gt; <g>"Tyapp(\""</g> ^ <a href="#L27">name</a> ^ <g>"\"["</g> ^ String.concat <g>","</g> (<a s=11>map</a> <a s=10>raw_string_of_type</a> <a href="#L27">args</a>) ^ <g>"])"</g>
+    | (Tyvar v) -&gt; <g>"Tyvar(\""</g> ^ <a href="#L28">v</a> ^ <g>"\")"</g>;;
+
+
+
+<k>let</k> <k>rec</k> <d s=12>raw_string_of_term</d> =
+  <k>function</k>
+      Var(name,ty) -&gt; <g>"Var(\""</g> ^ <a href="#L34">name</a> ^ <g>"\","</g> ^ <a s=10>raw_string_of_type</a> <a href="#L34">ty</a> ^ <g>")"</g>
+    | Const(name,ty) -&gt; <g>"Const(\""</g> ^ <a href="#L35">name</a> ^ <g>"\","</g> ^ <a s=10>raw_string_of_type</a> <a href="#L35">ty</a> ^ <g>")"</g>
+    | Comb(f,a) -&gt; <g>"Comb("</g> ^ <a s=12>raw_string_of_term</a> <a href="#L36">f</a> ^ <g>","</g> ^ <a s=12>raw_string_of_term</a> <a href="#L36">a</a> ^ <g>")"</g>
+    | Abs(v,b) -&gt; <g>"Abs("</g> ^ <a s=12>raw_string_of_term</a> <a href="#L37">v</a> ^ <g>","</g> ^ <a s=12>raw_string_of_term</a> <a href="#L37">b</a> ^ <g>")"</g>;;
+
+
+
+
+<k>let</k> <d s=13>raw_string_of_list</d> el_type el_f list =
+  <k>let</k> str = String.concat <g>";"</g> (<a s=11>map</a> <a href="#L42">el_f</a> <a href="#L42">list</a>) <k>in</k>
+    <g>"List("</g> ^ <a href="#L42">el_type</a> ^ <g>",["</g> ^ <a href="#L43">str</a> ^ <g>"])"</g>;;
+
+
+
+<k>let</k> <d s=14>raw_string_of_thm</d> th =
+  <k>let</k> c = <a s=12>raw_string_of_term</a> (<a s=15>concl</a> <a href="#L48">th</a>) <k>in</k>
+  <k>let</k> h = <a s=13>raw_string_of_list</a> <g>"Term"</g> <a s=12>raw_string_of_term</a> (<a s=16>hyp</a> <a href="#L48">th</a>) <k>in</k>
+    <g>"Theorem("</g> ^ <a href="#L50">h</a> ^ <g>","</g> ^ <a href="#L49">c</a> ^ <g>")"</g>;;
+
+
+
+<k>let</k> <d s=17>raw_string_of_pair</d> f_fst f_snd p =
+  <g>"Pair("</g> ^ <a href="#L55">f_fst</a> (fst <a href="#L55">p</a>) ^ <g>","</g> ^ <a href="#L55">f_snd</a> (snd <a href="#L55">p</a>) ^ <g>")"</g>;;
+
+
+
+<k>let</k> <d s=18>raw_string_of_goal</d> (g:goal) = 
+  <k>let</k> assumptions = <a s=13>raw_string_of_list</a> <g>"Pair(String,Theorem)"</g> (<a s=17>raw_string_of_pair</a> <a s=9>raw_string_of_string</a> <a s=14>raw_string_of_thm</a>) (fst <a href="#L60">g</a>) <k>in</k>
+  <k>let</k> c = <a s=12>raw_string_of_term</a> (snd <a href="#L60">g</a>) <k>in</k>
+    <g>"Goal("</g> ^ <a href="#L61">assumptions</a> ^ <g>","</g> ^ <a href="#L62">c</a> ^ <g>")"</g>;;
+
+
+
+<k>let</k> <d s=19>raw_string_of_goalstate</d> (g:goalstate) =
+  <k>let</k> s (_,b,_) = <a href="#L68">b</a> <k>in</k>
+  <k>let</k> goals = <a s=13>raw_string_of_list</a> <g>"Goal"</g> <a s=18>raw_string_of_goal</a> (<a href="#L68">s</a> <a href="#L67">g</a>) <k>in</k>
+    <g>"Goalstate("</g>^<a href="#L69">goals</a>^<g>")"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[86,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[477,"../../../hol-light/fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[1,919,116],[0,5,1],[1,19,1],[2,38,10],[0,12,2],[0,16,3],[3,88,28],[0,19,4],[0,22,5],[0,25,6],[2,48,12],[0,32,7],[0,42,8],[0,48,9],[4,492,52],[4,490,51],[0,55,10],[0,60,11],[0,67,12]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

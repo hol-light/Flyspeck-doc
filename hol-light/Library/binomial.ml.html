@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Library/binomial.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Library/binomial.ml</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Library/binomial.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (33)</summary><ul class="outline"><li class="k-definition"><a href="#L5" title="binom">binom</a></li>
+<li class="k-constant"><a href="#L6" title="binom">binom</a></li>
+<li class="k-theorem"><a href="#L10" title="BINOM_0">BINOM_0</a></li>
+<li class="k-theorem"><a href="#L14" title="BINOM_LT">BINOM_LT</a></li>
+<li class="k-theorem"><a href="#L19" title="BINOM_REFL">BINOM_REFL</a></li>
+<li class="k-theorem"><a href="#L23" title="BINOM_1">BINOM_1</a></li>
+<li class="k-theorem"><a href="#L28" title="BINOM_FACT">BINOM_FACT</a></li>
+<li class="k-theorem"><a href="#L35" title="BINOM_EQ_0">BINOM_EQ_0</a></li>
+<li class="k-theorem"><a href="#L44" title="BINOM_PENULT">BINOM_PENULT</a></li>
+<li class="k-theorem"><a href="#L50" title="BINOM_GE_TOP">BINOM_GE_TOP</a></li>
+<li class="k-theorem"><a href="#L64" title="BINOM_TOP_STEP">BINOM_TOP_STEP</a></li>
+<li class="k-theorem"><a href="#L80" title="BINOM_BOTTOM_STEP">BINOM_BOTTOM_STEP</a></li>
+<li class="k-theorem"><a href="#L100" title="HAS_SIZE_RESTRICTED_POWERSET">HAS_SIZE_RESTRICTED_POWERSET</a></li>
+<li class="k-theorem"><a href="#L141" title="CARD_RESTRICTED_POWERSET">CARD_RESTRICTED_POWERSET</a></li>
+<li class="k-theorem"><a href="#L151" title="BINOMIAL_THEOREM">BINOMIAL_THEOREM</a></li>
+<li class="k-theorem"><a href="#L172" title="REAL_BINOMIAL_THEOREM">REAL_BINOMIAL_THEOREM</a></li>
+<li class="k-theorem"><a href="#L194" title="BINOM_TOP_STEP_REAL">BINOM_TOP_STEP_REAL</a></li>
+<li class="k-theorem"><a href="#L208" title="BINOM_BOTTOM_STEP_REAL">BINOM_BOTTOM_STEP_REAL</a></li>
+<li class="k-theorem"><a href="#L217" title="REAL_OF_NUM_BINOM">REAL_OF_NUM_BINOM</a></li>
+<li class="k-theorem"><a href="#L232" title="BINOM_BOTH_STEP_REAL">BINOM_BOTH_STEP_REAL</a></li>
+<li class="k-theorem"><a href="#L240" title="BINOM_BOTH_STEP">BINOM_BOTH_STEP</a></li>
+<li class="k-theorem"><a href="#L246" title="BINOM_BOTH_STEP_DOWN">BINOM_BOTH_STEP_DOWN</a></li>
+<li class="k-theorem"><a href="#L253" title="BINOM">BINOM</a></li>
+<li class="k-theorem"><a href="#L265" title="DIVIDES_GCD_BINOM">DIVIDES_GCD_BINOM</a></li>
+<li class="k-theorem"><a href="#L273" title="DIVIDES_COPRIME_BINOM">DIVIDES_COPRIME_BINOM</a></li>
+<li class="k-theorem"><a href="#L278" title="DIVIDES_PRIME_BINOM">DIVIDES_PRIME_BINOM</a></li>
+<li class="k-theorem"><a href="#L286" title="BINOM_SYM">BINOM_SYM</a></li>
+<li class="k-theorem"><a href="#L295" title="BINOM_MUL_SHIFT">BINOM_MUL_SHIFT</a></li>
+<li class="k-theorem"><a href="#L313" title="APPELL_SEQUENCE">APPELL_SEQUENCE</a></li>
+<li class="k-value"><a href="#L340" title="NUM_BINOM_CONV">NUM_BINOM_CONV</a></li>
+<li class="k-theorem"><a href="#L390" title="INT_CONG_BINOM_PRIME_PRED">INT_CONG_BINOM_PRIME_PRED</a></li>
+<li class="k-theorem"><a href="#L412" title="BINOM_2_DOUBLE">BINOM_2_DOUBLE</a></li>
+<li class="k-theorem"><a href="#L423" title="BINOM_2">BINOM_2</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../Multivariate/realanalysis.ml.html">HOL Light: Multivariate/realanalysis.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="425"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Binomial coefficients and the binomial theorem.                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>let</k> <d s=0>binom</d> = <a s=1>define</a>
+  <t>`(<a s=2>!</a><v>n</v>. <d s=3>binom</d>(<v>n</v>,0) = 1) <a s=4>/\</a>
+   (<a s=2>!</a><v>k</v>. <a s=3>binom</a>(0,<a s=5>SUC</a>(<v>k</v>)) = 0) <a s=4>/\</a>
+   (<a s=2>!</a><v>n</v> <v>k</v>. <a s=3>binom</a>(<a s=5>SUC</a>(<v>n</v>),<a s=5>SUC</a>(<v>k</v>)) = <a s=3>binom</a>(<v>n</v>,<a s=5>SUC</a>(<v>k</v>)) <m c=0>+</m> <a s=3>binom</a>(<v>n</v>,<v>k</v>))`</t>;;
+
+<k>let</k> <d s=9>BINOM_0</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. <a s=3>binom</a>(0,<v>n</v>) = if <v>n</v> = 0 then 1 else 0`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=0>binom</a>; <m c=2>NOT_SUC</m>]);;
+
+<k>let</k> <d s=18>BINOM_LT</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <v>n</v> <m c=3>&lt;</m> <v>k</v> <a s=22>==&gt;</a> <a s=3>binom</a>(<v>n</v>,<v>k</v>) = 0`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=0>binom</a>; <a s=23>ARITH</a>; <a s=24>LT_SUC</a>; <a s=25>LT</a>] <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<m c=4>ARITH_RULE</m> <t>`n <m c=3>&lt;</m> k <a s=22>==&gt;</a> n <m c=3>&lt;</m> <a s=5>SUC</a>(k)`</t>; <a s=23>ARITH</a>]);;
+
+<k>let</k> <d s=30>BINOM_REFL</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. <a s=3>binom</a>(<v>n</v>,<v>n</v>) = 1`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=26>ASM_SIMP_TAC</a>[<a s=0>binom</a>; <a s=18>BINOM_LT</a>; <a s=25>LT</a>; <a s=23>ARITH</a>]);;
+
+<k>let</k> <d s=31>BINOM_1</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. <a s=3>binom</a>(<v>n</v>,1) = <v>n</v>`</t>,
+  <a s=15>REWRITE_TAC</a>[<a s=32>num_CONV</a> <t>`1`</t>] <a s=14>THEN</a>
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=0>binom</a>] <a s=14>THEN</a> <a s=34>ARITH_TAC</a>);;
+
+<k>let</k> <d s=35>BINOM_FACT</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <a s=36>FACT</a> <v>n</v> <m c=5>*</m> <a s=36>FACT</a> <v>k</v> <m c=5>*</m> <a s=3>binom</a>(<v>n</v><m c=0>+</m><v>k</v>,<v>k</v>) = <a s=36>FACT</a>(<v>n</v> <m c=0>+</m> <v>k</v>)`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=40>FACT</a>; <a s=41>ADD_CLAUSES</a>; <a s=42>MULT_CLAUSES</a>; <a s=30>BINOM_REFL</a>] <a s=14>THEN</a>
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=41>ADD_CLAUSES</a>; <a s=40>FACT</a>; <a s=42>MULT_CLAUSES</a>; <a s=0>binom</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`<a s=5>SUC</a> k`</t>) <a s=14>THEN</a> <a s=47>POP_ASSUM</a> <a s=44>MP_TAC</a> <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=41>ADD_CLAUSES</a>; <a s=40>FACT</a>; <a s=0>binom</a>] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=49>NUM_RING</a>);;
+
+<k>let</k> <d s=50>BINOM_EQ_0</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <a s=3>binom</a>(<v>n</v>,<v>k</v>) = 0 &lt;=&gt; <v>n</v> <m c=3>&lt;</m> <v>k</v>`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=53>EQ_TAC</a> <a s=54>THENL</a> [<a s=55>ALL_TAC</a>; <a s=56>MESON_TAC</a>[<a s=18>BINOM_LT</a>]] <a s=14>THEN</a>
+  <a s=57>ONCE_REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=59>CONTRAPOS_THM</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=60>NOT_LT</a>; <a s=61>LE_EXISTS</a>] <a s=14>THEN</a> <a s=57>ONCE_REWRITE_TAC</a>[<a s=62>ADD_SYM</a>] <a s=14>THEN</a>
+  <a s=63>DISCH_THEN</a>(<a s=64>X_CHOOSE_THEN</a> <t>`d:num`</t> <a s=65>SUBST1_TAC</a>) <a s=14>THEN</a>
+  <a s=66>DISCH_TAC</a> <a s=14>THEN</a> <a s=44>MP_TAC</a>(<a s=67>SYM</a>(<a s=68>SPECL</a> [<t>`d:num`</t>; <t>`k:num`</t>] <a s=35>BINOM_FACT</a>)) <a s=14>THEN</a>
+  <a s=33>ASM_REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=69>LT_NZ</a>; <a s=42>MULT_CLAUSES</a>; <a s=70>FACT_LT</a>]);;
+
+<k>let</k> <d s=71>BINOM_PENULT</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. <a s=3>binom</a>(<a s=5>SUC</a> <v>n</v>,<v>n</v>) = <a s=5>SUC</a> <v>n</v>`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a> [<a s=0>binom</a>; <a s=72>ONE</a>; <a s=30>BINOM_REFL</a>] <a s=14>THEN</a>
+  <a s=73>SUBGOAL_THEN</a> <t>`<a s=3>binom</a>(n,<a s=5>SUC</a> n) = 0`</t> <a s=65>SUBST1_TAC</a> <a s=54>THENL</a>
+   [<a s=15>REWRITE_TAC</a> [<a s=50>BINOM_EQ_0</a>; <a s=25>LT</a>]; <a s=15>REWRITE_TAC</a> [<a s=74>ADD</a>; <a s=75>ADD_0</a>; <a s=76>ADD_SUC</a>; <a s=77>SUC_INJ</a>]]);;
+
+<k>let</k> <d s=78>BINOM_GE_TOP</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>m</v> <v>n</v>. 1 <m c=6>&lt;=</m> <v>m</v> <a s=4>/\</a> <v>m</v> <m c=3>&lt;</m> <v>n</v> <a s=22>==&gt;</a> <v>n</v> <m c=6>&lt;=</m> <a s=3>binom</a>(<v>n</v>,<v>m</v>)`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=0>binom</a>] <a s=14>THEN</a>
+  <a s=48>CONV_TAC</a> <a s=82>NUM_REDUCE_CONV</a> <a s=14>THEN</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=84>ASM_CASES_TAC</a> <t>`m = 0`</t> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=31>BINOM_1</a>; <a s=85>ARITH_SUC</a>; <a s=0>binom</a>] <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=86>ADD1</a>; <a s=87>LE_REFL</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`n:num`</t>) <a s=14>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=54>THENL</a> [<a s=89>ASM_ARITH_TAC</a>; <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a>(<m c=4>ARITH_RULE</m> <t>`<a s=91>~</a>(c = 0) <a s=22>==&gt;</a> n <m c=6>&lt;=</m> b <a s=22>==&gt;</a> n <m c=0>+</m> 1 <m c=6>&lt;=</m> c <m c=0>+</m> b`</t>) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=50>BINOM_EQ_0</a>] <a s=14>THEN</a> <a s=89>ASM_ARITH_TAC</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* More potentially useful lemmas.                                           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=92>BINOM_TOP_STEP</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. ((<v>n</v> <m c=0>+</m> 1) <m c=7>-</m> <v>k</v>) <m c=5>*</m> <a s=3>binom</a>(<v>n</v> <m c=0>+</m> 1,<v>k</v>) = (<v>n</v> <m c=0>+</m> 1) <m c=5>*</m> <a s=3>binom</a>(<v>n</v>,<v>k</v>)`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=84>ASM_CASES_TAC</a> <t>`n <m c=3>&lt;</m> k:num`</t> <a s=54>THENL</a>
+   [<a s=97>FIRST_ASSUM</a>(<a s=98>DISJ_CASES_TAC</a> <a s=45>o</a> <a s=99>MATCH_MP</a>
+     (<m c=4>ARITH_RULE</m> <t>`n <m c=3>&lt;</m> k <a s=22>==&gt;</a> n <m c=0>+</m> 1 = k <a s=100>\/</a> n <m c=0>+</m> 1 <m c=3>&lt;</m> k`</t>)) <a s=14>THEN</a>
+    <a s=26>ASM_SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=101>SUB_REFL</a>; <a s=42>MULT_CLAUSES</a>];
+    <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=102>REWRITE_RULE</a>[<a s=60>NOT_LT</a>; <a s=61>LE_EXISTS</a>]) <a s=14>THEN</a>
+  <a s=63>DISCH_THEN</a>(<a s=64>X_CHOOSE_THEN</a> <t>`d:num`</t> <a s=65>SUBST1_TAC</a>) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=103>ADD_ASSOC</a>; <a s=104>ADD_SUB</a>; <a s=105>ADD_SUB2</a>] <a s=14>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`d <m c=0>+</m> 1`</t>; <t>`k:num`</t>] <a s=35>BINOM_FACT</a>) <a s=14>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`d:num`</t>; <t>`k:num`</t>] <a s=35>BINOM_FACT</a>) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=41>ADD_CLAUSES</a>; <a s=40>FACT</a>; <a s=106>ADD_AC</a>] <a s=14>THEN</a>
+  <a s=107>MAP_EVERY</a> (<k>fun</k> t -&gt; <a s=44>MP_TAC</a>(<a s=46>SPEC</a> <a href="#L77">t</a> <a s=70>FACT_LT</a>)) [<t>`d:num`</t>; <t>`k:num`</t>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=69>LT_NZ</a>] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=49>NUM_RING</a>);;
+
+<k>let</k> <d s=108>BINOM_BOTTOM_STEP</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. (<v>k</v> <m c=0>+</m> 1) <m c=5>*</m> <a s=3>binom</a>(<v>n</v>,<v>k</v> <m c=0>+</m> 1) = (<v>n</v> <m c=7>-</m> <v>k</v>) <m c=5>*</m> <a s=3>binom</a>(<v>n</v>,<v>k</v>)`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=84>ASM_CASES_TAC</a> <t>`n <m c=3>&lt;</m> k <m c=0>+</m> 1`</t> <a s=54>THENL</a>
+   [<a s=97>FIRST_ASSUM</a>(<a s=98>DISJ_CASES_TAC</a> <a s=45>o</a> <a s=99>MATCH_MP</a>
+     (<m c=4>ARITH_RULE</m> <t>`n <m c=3>&lt;</m> k <m c=0>+</m> 1 <a s=22>==&gt;</a> n = k <a s=100>\/</a> n <m c=3>&lt;</m> k`</t>)) <a s=14>THEN</a>
+    <a s=26>ASM_SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=101>SUB_REFL</a>; <a s=42>MULT_CLAUSES</a>];
+    <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=102>REWRITE_RULE</a>[<a s=60>NOT_LT</a>; <a s=61>LE_EXISTS</a>]) <a s=14>THEN</a>
+  <a s=63>DISCH_THEN</a>(<a s=64>X_CHOOSE_THEN</a> <t>`d:num`</t> <a s=65>SUBST1_TAC</a>) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=103>ADD_ASSOC</a>; <a s=104>ADD_SUB</a>; <a s=105>ADD_SUB2</a>] <a s=14>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`d <m c=0>+</m> 1`</t>; <t>`k:num`</t>] <a s=35>BINOM_FACT</a>) <a s=14>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`d:num`</t>; <t>`k <m c=0>+</m> 1`</t>] <a s=35>BINOM_FACT</a>) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=41>ADD_CLAUSES</a>; <a s=40>FACT</a>; <a s=106>ADD_AC</a>] <a s=14>THEN</a>
+  <a s=107>MAP_EVERY</a> (<k>fun</k> t -&gt; <a s=44>MP_TAC</a>(<a s=46>SPEC</a> <a href="#L93">t</a> <a s=70>FACT_LT</a>)) [<t>`d:num`</t>; <t>`k:num`</t>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=69>LT_NZ</a>] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=49>NUM_RING</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The "number of combinations", number of size-m subsets of a size-n set.   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=109>HAS_SIZE_RESTRICTED_POWERSET</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>m</v> <v>s</v>:A-&gt;bool.
+        <v>s</v> <a s=110>HAS_SIZE</a> <v>n</v> <a s=22>==&gt;</a> {t | t <a s=111>SUBSET</a> <v>s</v> <a s=4>/\</a> t <a s=110>HAS_SIZE</a> <v>m</v>} <a s=110>HAS_SIZE</a> <a s=3>binom</a>(<v>n</v>,<v>m</v>)`</t>,
+  <k>let</k> binom_induct = <m c=1>prove</m>
+   (<t>`<a s=2>!</a><v>P</v>. (<a s=2>!</a><v>n</v>. <v>P</v> <v>n</v> 0) <a s=4>/\</a>
+         (<a s=2>!</a><v>k</v>. <v>P</v> 0 (<a s=5>SUC</a> <v>k</v>)) <a s=4>/\</a>
+         (<a s=2>!</a><v>n</v> <v>k</v>. <v>P</v> <v>n</v> (<a s=5>SUC</a> <v>k</v>) <a s=4>/\</a> <v>P</v> <v>n</v> <v>k</v> <a s=22>==&gt;</a> <v>P</v> (<a s=5>SUC</a> <v>n</v>) (<a s=5>SUC</a> <v>k</v>))
+         <a s=22>==&gt;</a> <a s=2>!</a><v>m</v> <v>n</v>. <v>P</v> <v>m</v> <v>n</v>`</t>,
+    <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=51>REPEAT</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=112>ASM_MESON_TAC</a>[])
+  <k>and</k> setstep_lemma = <m c=1>prove</m>
+   (<t>`<a s=91>~</a>(a <a s=113>IN</a> t)
+     <a s=22>==&gt;</a> {u | u <a s=111>SUBSET</a> (a:A <a s=114>INSERT</a> t) <a s=4>/\</a> u <a s=110>HAS_SIZE</a> (<a s=5>SUC</a> m)} =
+         {u | u <a s=111>SUBSET</a> t <a s=4>/\</a> u <a s=110>HAS_SIZE</a> (<a s=5>SUC</a> m)} <a s=115>UNION</a>
+         <a s=116>IMAGE</a> (\<v>u</v>. a <a s=114>INSERT</a> <v>u</v>) {u | u <a s=111>SUBSET</a> t <a s=4>/\</a> u <a s=110>HAS_SIZE</a> m}`</t>,
+    <a s=15>REWRITE_TAC</a>[<a s=102>REWRITE_RULE</a>[<a s=117>EXTENSION</a>; <a s=118>IN_ELIM_THM</a>] <a s=119>POWERSET_CLAUSES</a>] <a s=14>THEN</a>
+    <a s=51>REPEAT</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=118>IN_ELIM_THM</a>; <m c=8>SET_RULE</m>
+     <t>`{y | y <a s=113>IN</a> t <a s=115>UNION</a> <a s=116>IMAGE</a> f s <a s=4>/\</a> P y} =
+      {y | y <a s=113>IN</a> t <a s=4>/\</a> P y} <a s=115>UNION</a> <a s=116>IMAGE</a> f {x | x <a s=113>IN</a> s <a s=4>/\</a> P(f x)}`</t>] <a s=14>THEN</a>
+    <a s=123>AP_TERM_TAC</a> <a s=14>THEN</a> <a s=123>AP_TERM_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=124>HAS_SIZE</a>; <a s=125>FINITE_INSERT</a>] <a s=14>THEN</a>
+    <a s=57>ONCE_REWRITE_TAC</a>[<m c=9>TAUT</m> <t>`p <a s=4>/\</a> q <a s=4>/\</a> r &lt;=&gt; <a s=91>~</a>(p <a s=4>/\</a> q <a s=22>==&gt;</a> <a s=91>~</a>r)`</t>] <a s=14>THEN</a>
+    <a s=128>SIMP_TAC</a>[<a s=129>CARD_CLAUSES</a>] <a s=14>THEN</a> <a s=44>MP_TAC</a> <a s=77>SUC_INJ</a> <a s=14>THEN</a> <a s=130>ASM</a> <a s=131>SET_TAC</a>[]) <k>in</k>
+  <a s=90>MATCH_MP_TAC</a> <a href="#L103">binom_induct</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=0>binom</a>] <a s=14>THEN</a> <a s=51>REPEAT</a> <a s=132>CONJ_TAC</a> <a s=54>THENL</a>
+   [<a s=51>REPEAT</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=133>HAS_SIZE_CONV</a> <a s=14>THEN</a>
+    <m c=10>EXISTS_TAC</m> <t>`{}:A-&gt;bool`</t> <a s=14>THEN</a> <a s=128>SIMP_TAC</a>[<a s=117>EXTENSION</a>; <a s=136>IN_SING</a>; <a s=118>IN_ELIM_THM</a>] <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=137>NOT_IN_EMPTY</a>; <a s=138>HAS_SIZE_0</a>] <a s=14>THEN</a> <a s=131>SET_TAC</a>[];
+    <a s=128>SIMP_TAC</a>[<a s=138>HAS_SIZE_0</a>; <a s=139>SUBSET_EMPTY</a>; <a s=140>HAS_SIZE_SUC</a>] <a s=14>THEN</a> <a s=131>SET_TAC</a>[];
+    <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=107>MAP_EVERY</a> <a s=141>X_GEN_TAC</a> [<t>`n:num`</t>; <t>`m:num`</t>] <a s=14>THEN</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a>
+  <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=142>GEN_REWRITE_TAC</a> <a s=143>LAND_CONV</a> [<a s=144>HAS_SIZE_CLAUSES</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=145>LEFT_IMP_EXISTS_THM</a>] <a s=14>THEN</a>
+  <a s=107>MAP_EVERY</a> <a s=141>X_GEN_TAC</a> [<t>`a:A`</t>; <t>`t:A-&gt;bool`</t>] <a s=14>THEN</a>
+  <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=43>FIRST_X_ASSUM</a> <a s=146>SUBST_ALL_TAC</a> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a href="#L109">setstep_lemma</a>] <a s=14>THEN</a> <a s=90>MATCH_MP_TAC</a> <a s=147>HAS_SIZE_UNION</a> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[] <a s=14>THEN</a> <a s=132>CONJ_TAC</a> <a s=54>THENL</a>
+   [<a s=90>MATCH_MP_TAC</a> <a s=148>HAS_SIZE_IMAGE_INJ</a> <a s=14>THEN</a> <a s=26>ASM_SIMP_TAC</a>[] <a s=14>THEN</a>
+    <a s=149>UNDISCH_TAC</a> <t>`<a s=91>~</a>(a:A <a s=113>IN</a> t)`</t> <a s=14>THEN</a> <a s=131>SET_TAC</a>[];
+    <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=150>DISJOINT</a>; <a s=117>EXTENSION</a>; <a s=151>IN_INTER</a>; <a s=137>NOT_IN_EMPTY</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=152>IN_IMAGE</a>; <a s=118>IN_ELIM_THM</a>; <a s=140>HAS_SIZE_SUC</a>] <a s=14>THEN</a>
+  <a s=149>UNDISCH_TAC</a> <t>`<a s=91>~</a>(a:A <a s=113>IN</a> t)`</t> <a s=14>THEN</a> <a s=131>SET_TAC</a>[]);;
+
+<k>let</k> <d s=153>CARD_RESTRICTED_POWERSET</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>s</v> <v>k</v>. <a s=154>FINITE</a> <v>s</v> <a s=22>==&gt;</a> <a s=155>CARD</a> {t | t <a s=111>SUBSET</a> <v>s</v> <a s=4>/\</a> t <a s=110>HAS_SIZE</a> <v>k</v>} = <a s=3>binom</a>(<a s=155>CARD</a> <v>s</v>,<v>k</v>)`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=156>FINITE_HAS_SIZE</a>] <a s=14>THEN</a> <a s=63>DISCH_THEN</a>
+   (<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`k:num`</t> <a s=45>o</a> <a s=99>MATCH_MP</a> <a s=109>HAS_SIZE_RESTRICTED_POWERSET</a>) <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=124>HAS_SIZE</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Binomial expansion.                                                       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=157>BINOMIAL_THEOREM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>x</v> <v>y</v>.
+      (<v>x</v> <m c=0>+</m> <v>y</v>) <a s=158>EXP</a> <v>n</v> = <a s=159>nsum</a>(0<a s=160>..</a><v>n</v>) (\<v>k</v>. <a s=3>binom</a>(<v>n</v>,<v>k</v>) <m c=5>*</m> <v>x</v> <a s=158>EXP</a> <v>k</v> <m c=5>*</m> <v>y</v> <a s=158>EXP</a> (<v>n</v> <m c=7>-</m> <v>k</v>))`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=161>EXP</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=162>NSUM_SING_NUMSEG</a>; <a s=0>binom</a>; <a s=101>SUB_REFL</a>; <a s=161>EXP</a>; <a s=42>MULT_CLAUSES</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=163>NSUM_CLAUSES_LEFT</a>; <a s=86>ADD1</a>; <m c=4>ARITH_RULE</m> <t>`0 <m c=6>&lt;=</m> n <m c=0>+</m> 1`</t>; <a s=164>NSUM_OFFSET</a>] <a s=14>THEN</a>
+  <a s=33>ASM_REWRITE_TAC</a>[<a s=161>EXP</a>; <a s=0>binom</a>; <a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=58>GSYM</a> <a s=165>NSUM_LMUL</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=166>RIGHT_ADD_DISTRIB</a>; <a s=167>NSUM_ADD_NUMSEG</a>; <a s=42>MULT_CLAUSES</a>; <a s=168>SUB_0</a>] <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a>(<m c=4>ARITH_RULE</m> <t>`a:num = e <a s=4>/\</a> b = c <m c=0>+</m> d <a s=22>==&gt;</a> a <m c=0>+</m> b = c <m c=0>+</m> d <m c=0>+</m> e`</t>) <a s=14>THEN</a>
+  <a s=132>CONJ_TAC</a> <a s=54>THENL</a> [<a s=15>REWRITE_TAC</a>[<a s=169>MULT_AC</a>; <a s=170>SUB_SUC</a>]; <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=161>EXP</a>]] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=86>ADD1</a>; <a s=67>SYM</a>(<a s=171>REWRITE_CONV</a>[<a s=164>NSUM_OFFSET</a>]<t>`<a s=159>nsum</a>(m<m c=0>+</m>1<a s=160>..</a>n<m c=0>+</m>1) (\<v>i</v>. f <v>i</v>)`</t>)] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=172>NSUM_CLAUSES_NUMSEG</a>; <a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=173>LE_SUC</a>; <a s=174>LE_0</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=163>NSUM_CLAUSES_LEFT</a>; <a s=174>LE_0</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=25>LT</a>; <a s=42>MULT_CLAUSES</a>; <a s=41>ADD_CLAUSES</a>; <a s=168>SUB_0</a>; <a s=161>EXP</a>; <a s=0>binom</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=23>ARITH</a>; <m c=4>ARITH_RULE</m> <t>`k <m c=6>&lt;=</m> n <a s=22>==&gt;</a> <a s=5>SUC</a> n <m c=7>-</m> k = <a s=5>SUC</a>(n <m c=7>-</m> k)`</t>; <a s=161>EXP</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=169>MULT_AC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Same thing for the reals.                                                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=175>REAL_BINOMIAL_THEOREM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>x</v> <v>y</v>.
+     (<v>x</v> <m c=0>+</m> <v>y</v>) <m c=11>pow</m> <v>n</v> = <a s=179>sum</a>(0<a s=160>..</a><v>n</v>) (\<v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>)) <m c=5>*</m> <v>x</v> <m c=11>pow</m> <v>k</v> <m c=5>*</m> <v>y</v> <m c=11>pow</m> (<v>n</v> <m c=7>-</m> <v>k</v>))`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=182>real_pow</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=183>SUM_SING_NUMSEG</a>; <a s=0>binom</a>; <a s=101>SUB_REFL</a>; <a s=182>real_pow</a>; <a s=184>REAL_MUL_LID</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=185>SUM_CLAUSES_LEFT</a>; <a s=86>ADD1</a>; <m c=4>ARITH_RULE</m> <t>`0 <m c=6>&lt;=</m> n <m c=0>+</m> 1`</t>; <a s=186>SUM_OFFSET</a>] <a s=14>THEN</a>
+  <a s=33>ASM_REWRITE_TAC</a>[<a s=182>real_pow</a>; <a s=0>binom</a>; <a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=58>GSYM</a> <a s=187>SUM_LMUL</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=188>REAL_OF_NUM_ADD</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=189>REAL_ADD_RDISTRIB</a>; <a s=190>SUM_ADD_NUMSEG</a>; <a s=184>REAL_MUL_LID</a>; <a s=168>SUB_0</a>] <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a>(<m c=13>REAL_ARITH</m> <t>`a:<a s=196>real</a> = e <a s=4>/\</a> b = c <m c=0>+</m> d <a s=22>==&gt;</a> a <m c=0>+</m> b = c <m c=0>+</m> d <m c=0>+</m> e`</t>) <a s=14>THEN</a>
+  <a s=132>CONJ_TAC</a> <a s=54>THENL</a> [<a s=128>SIMP_TAC</a>[<a s=197>REAL_MUL_AC</a>; <a s=170>SUB_SUC</a>]; <a s=128>SIMP_TAC</a>[<a s=58>GSYM</a> <a s=182>real_pow</a>]] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=86>ADD1</a>; <a s=67>SYM</a>(<a s=171>REWRITE_CONV</a>[<a s=186>SUM_OFFSET</a>]<t>`<a s=179>sum</a>(m<m c=0>+</m>1<a s=160>..</a>n<m c=0>+</m>1) (\<v>i</v>. f <v>i</v>)`</t>)] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=198>SUM_CLAUSES_NUMSEG</a>; <a s=58>GSYM</a> <a s=86>ADD1</a>; <a s=173>LE_SUC</a>; <a s=174>LE_0</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=185>SUM_CLAUSES_LEFT</a>; <a s=174>LE_0</a>; <a s=18>BINOM_LT</a>; <a s=25>LT</a>; <a s=184>REAL_MUL_LID</a>; <a s=168>SUB_0</a>; <a s=182>real_pow</a>;
+           <a s=0>binom</a>; <a s=199>REAL_MUL_LZERO</a>; <a s=200>REAL_ADD_RID</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=23>ARITH</a>; <m c=4>ARITH_RULE</m> <t>`k <m c=6>&lt;=</m> n <a s=22>==&gt;</a> <a s=5>SUC</a> n <m c=7>-</m> k = <a s=5>SUC</a>(n <m c=7>-</m> k)`</t>; <a s=182>real_pow</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=197>REAL_MUL_AC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* More direct stepping theorems over the reals.                             *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=201>BINOM_TOP_STEP_REAL</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v> <m c=0>+</m> 1,<v>k</v>)):<a s=196>real</a> =
+           if <v>k</v> = <v>n</v> <m c=0>+</m> 1 then <m c=12>&amp;</m>1
+           else (<m c=12>&amp;</m><v>n</v> <m c=0>+</m> <m c=12>&amp;</m>1) <m c=14>/</m> (<m c=12>&amp;</m><v>n</v> <m c=0>+</m> <m c=12>&amp;</m>1 <m c=7>-</m> <m c=12>&amp;</m><v>k</v>) <m c=5>*</m> <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>))`</t>,
+  <a s=51>REPEAT</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a> <a s=204>COND_CASES_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=30>BINOM_REFL</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=205>STRIP_ASSUME_TAC</a> <a s=45>o</a> <a s=99>MATCH_MP</a> (<m c=4>ARITH_RULE</m>
+   <t>`<a s=91>~</a>(k = n <m c=0>+</m> 1) <a s=22>==&gt;</a> n <m c=3>&lt;</m> k <a s=4>/\</a> n <m c=0>+</m> 1 <m c=3>&lt;</m> k <a s=100>\/</a> k <m c=6>&lt;=</m> n <a s=4>/\</a> k <m c=6>&lt;=</m> n <m c=0>+</m> 1`</t>)) <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=206>REAL_MUL_RZERO</a>] <a s=14>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`n:num`</t>; <t>`k:num`</t>] <a s=92>BINOM_TOP_STEP</a>) <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>; <a s=58>GSYM</a> <a s=208>REAL_OF_NUM_MUL</a>; <a s=58>GSYM</a> <a s=188>REAL_OF_NUM_ADD</a>;
+               <a s=58>GSYM</a> <a s=209>REAL_OF_NUM_SUB</a>] <a s=14>THEN</a>
+  <a s=149>UNDISCH_TAC</a> <t>`k <m c=6>&lt;=</m> n:num`</t> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=210>REAL_OF_NUM_LE</a>] <a s=14>THEN</a>
+  <a s=48>CONV_TAC</a> <a s=211>REAL_FIELD</a>);;
+
+<k>let</k> <d s=212>BINOM_BOTTOM_STEP_REAL</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v><m c=0>+</m>1)):<a s=196>real</a> = (<m c=12>&amp;</m><v>n</v> <m c=7>-</m> <m c=12>&amp;</m><v>k</v>) <m c=14>/</m> (<m c=12>&amp;</m><v>k</v> <m c=0>+</m> <m c=12>&amp;</m>1) <m c=5>*</m> <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>))`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=98>DISJ_CASES_TAC</a>(<m c=4>ARITH_RULE</m> <t>`n:num <m c=3>&lt;</m> k <a s=100>\/</a> k <m c=6>&lt;=</m> n`</t>) <a s=54>THENL</a>
+   [<a s=26>ASM_SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <m c=4>ARITH_RULE</m> <t>`n <m c=3>&lt;</m> k <a s=22>==&gt;</a> n <m c=3>&lt;</m> k <m c=0>+</m> 1`</t>; <a s=206>REAL_MUL_RZERO</a>];
+    <a s=44>MP_TAC</a>(<a s=68>SPECL</a> [<t>`n:num`</t>; <t>`k:num`</t>] <a s=108>BINOM_BOTTOM_STEP</a>) <a s=14>THEN</a>
+    <a s=26>ASM_SIMP_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>; <a s=58>GSYM</a> <a s=208>REAL_OF_NUM_MUL</a>;
+                 <a s=58>GSYM</a> <a s=188>REAL_OF_NUM_ADD</a>; <a s=58>GSYM</a> <a s=209>REAL_OF_NUM_SUB</a>] <a s=14>THEN</a>
+    <a s=48>CONV_TAC</a> <a s=211>REAL_FIELD</a>]);;
+
+<k>let</k> <d s=213>REAL_OF_NUM_BINOM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>)):<a s=196>real</a> =
+             if <v>k</v> <m c=6>&lt;=</m> <v>n</v> then <m c=12>&amp;</m>(<a s=36>FACT</a> <v>n</v>) <m c=14>/</m> (<m c=12>&amp;</m>(<a s=36>FACT</a>(<v>n</v> <m c=7>-</m> <v>k</v>)) <m c=5>*</m> <m c=12>&amp;</m>(<a s=36>FACT</a> <v>k</v>))
+             else <m c=12>&amp;</m>0`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=204>COND_CASES_TAC</a> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=58>GSYM</a> <a s=214>NOT_LE</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=215>REAL_EQ_RDIV_EQ</a>; <a s=216>REAL_LT_MUL</a>; <a s=217>REAL_OF_NUM_LT</a>; <a s=70>FACT_LT</a>] <a s=14>THEN</a>
+  <a s=97>FIRST_ASSUM</a>(<a s=218>CHOOSE_THEN</a> <a s=65>SUBST1_TAC</a> <a s=45>o</a> <a s=102>REWRITE_RULE</a>[<a s=61>LE_EXISTS</a>]) <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=105>ADD_SUB2</a>] <a s=14>THEN</a> <a s=57>ONCE_REWRITE_TAC</a>[<a s=62>ADD_SYM</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=35>BINOM_FACT</a>] <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=208>REAL_OF_NUM_MUL</a>; <a s=169>MULT_AC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Some additional theorems for stepping both arguments together.            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=219>BINOM_BOTH_STEP_REAL</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>p</v> <v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>p</v> <m c=0>+</m> 1,<v>k</v> <m c=0>+</m> 1)):<a s=196>real</a> = (<m c=12>&amp;</m><v>p</v> <m c=0>+</m> <m c=12>&amp;</m>1) <m c=14>/</m> (<m c=12>&amp;</m><v>k</v> <m c=0>+</m> <m c=12>&amp;</m>1) <m c=5>*</m> <m c=12>&amp;</m>(<a s=3>binom</a>(<v>p</v>,<v>k</v>))`</t>,
+  <a s=15>REWRITE_TAC</a>[<a s=201>BINOM_TOP_STEP_REAL</a>; <a s=212>BINOM_BOTTOM_STEP_REAL</a>] <a s=14>THEN</a>
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=220>EQ_ADD_RCANCEL</a>] <a s=14>THEN</a>
+  <a s=204>COND_CASES_TAC</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=30>BINOM_REFL</a>] <a s=14>THEN</a> <a s=47>POP_ASSUM</a> <a s=44>MP_TAC</a> <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=188>REAL_OF_NUM_ADD</a>; <a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>] <a s=14>THEN</a>
+  <a s=48>CONV_TAC</a> <a s=211>REAL_FIELD</a>);;
+
+<k>let</k> <d s=221>BINOM_BOTH_STEP</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>p</v> <v>k</v>. (<v>k</v> <m c=0>+</m> 1) <m c=5>*</m> <a s=3>binom</a>(<v>p</v> <m c=0>+</m> 1,<v>k</v> <m c=0>+</m> 1) = (<v>p</v> <m c=0>+</m> 1) <m c=5>*</m> <a s=3>binom</a>(<v>p</v>,<v>k</v>)`</t>,
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>; <a s=58>GSYM</a> <a s=208>REAL_OF_NUM_MUL</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=219>BINOM_BOTH_STEP_REAL</a>; <a s=58>GSYM</a> <a s=188>REAL_OF_NUM_ADD</a>] <a s=14>THEN</a>
+  <a s=48>CONV_TAC</a> <a s=211>REAL_FIELD</a>);;
+
+<k>let</k> <d s=222>BINOM_BOTH_STEP_DOWN</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>p</v> <v>k</v>. (<v>k</v> = 0 <a s=22>==&gt;</a> <v>p</v> = 0) <a s=22>==&gt;</a> <v>k</v> <m c=5>*</m> <a s=3>binom</a>(<v>p</v>,<v>k</v>) = <v>p</v> <m c=5>*</m> <a s=3>binom</a>(<v>p</v> <m c=7>-</m> 1,<v>k</v> <m c=7>-</m> 1)`</t>,
+  <a s=51>REPEAT</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=18>BINOM_LT</a>; <a s=223>LT_0</a>; <a s=224>LT_REFL</a>; <a s=23>ARITH</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=225>SUC_SUB1</a>; <a s=86>ADD1</a>; <a s=221>BINOM_BOTH_STEP</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=42>MULT_CLAUSES</a>]);;
+
+<k>let</k> <d s=226>BINOM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <a s=3>binom</a>(<v>n</v>,<v>k</v>) =
+            if <v>k</v> <m c=6>&lt;=</m> <v>n</v> then <a s=36>FACT</a>(<v>n</v>) DIV (<a s=36>FACT</a>(<v>n</v> <m c=7>-</m> <v>k</v>) <m c=5>*</m> <a s=36>FACT</a>(<v>k</v>))
+            else 0`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=204>COND_CASES_TAC</a> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=50>BINOM_EQ_0</a>; <a s=58>GSYM</a> <a s=214>NOT_LE</a>] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=227>SYM_CONV</a> <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a> <a s=228>DIV_UNIQ</a> <a s=14>THEN</a> <m c=10>EXISTS_TAC</m> <t>`0`</t> <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=229>LT_MULT</a>; <a s=70>FACT_LT</a>; <a s=41>ADD_CLAUSES</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=218>CHOOSE_THEN</a> <a s=65>SUBST1_TAC</a> <a s=45>o</a> <a s=230>GEN_REWRITE_RULE</a> <a s=231>I</a> [<a s=61>LE_EXISTS</a>]) <a s=14>THEN</a>
+  <a s=57>ONCE_REWRITE_TAC</a>[<a s=62>ADD_SYM</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=35>BINOM_FACT</a>; <a s=104>ADD_SUB</a>] <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=169>MULT_AC</a>]);;
+
+<k>let</k> <d s=232>DIVIDES_GCD_BINOM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <v>n</v> <m c=15>divides</m> <a s=235>gcd</a>(<v>n</v>,<v>k</v>) <m c=5>*</m> <a s=3>binom</a>(<v>n</v>,<v>k</v>)`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=84>ASM_CASES_TAC</a> <t>`k = 0`</t> <a s=54>THENL</a>
+   [<a s=33>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=236>NUMBER_RULE</a>; <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=237>W</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=238>PART_MATCH</a> (<a s=239>rand</a> <a s=45>o</a> <a s=240>lhand</a> <a s=45>o</a> <a s=239>rand</a>) <a s=222>BINOM_BOTH_STEP_DOWN</a> <a s=45>o</a>
+    <a s=239>rand</a> <a s=45>o</a> <a s=239>rand</a> <a s=45>o</a> snd) <a s=14>THEN</a>
+  <a s=33>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=47>POP_ASSUM</a> <a s=44>MP_TAC</a> <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=236>NUMBER_RULE</a>);;
+
+<k>let</k> <d s=241>DIVIDES_COPRIME_BINOM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <m c=16>coprime</m>(<v>n</v>,<v>k</v>) <a s=22>==&gt;</a> <v>n</v> <m c=15>divides</m> <a s=3>binom</a> (<v>n</v>,<v>k</v>)`</t>,
+  <a s=244>SMT_TAC</a>[<a s=232>DIVIDES_GCD_BINOM</a>; <a s=42>MULT_CLAUSES</a>; <a s=236>NUMBER_RULE</a>
+   <t>`<m c=16>coprime</m>(n,k) &lt;=&gt; <a s=235>gcd</a>(n,k) = 1`</t>]);;
+
+<k>let</k> <d s=245>DIVIDES_PRIME_BINOM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>p</v>. <a s=246>prime</a> <v>p</v> <a s=4>/\</a> 0 <m c=3>&lt;</m> <v>n</v> <a s=4>/\</a> <v>n</v> <m c=3>&lt;</m> <v>p</v> <a s=22>==&gt;</a> <v>p</v> <m c=15>divides</m> <a s=3>binom</a>(<v>p</v>,<v>n</v>)`</t>,
+  <a s=244>SMT_TAC</a>[<a s=241>DIVIDES_COPRIME_BINOM</a>; <a s=247>DIVIDES_LE</a>; <a s=248>PRIME_COPRIME_EQ_NONDIVISIBLE</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Additional lemmas.                                                        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=249>BINOM_SYM</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v> <v>k</v>. <a s=3>binom</a>(<v>n</v>,<v>n</v><m c=7>-</m><v>k</v>) = if <v>k</v> <m c=6>&lt;=</m> <v>n</v> then <a s=3>binom</a>(<v>n</v>,<v>k</v>) else 1`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=204>COND_CASES_TAC</a> <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=0>binom</a>; <m c=4>ARITH_RULE</m> <t>`<a s=91>~</a>(k <m c=6>&lt;=</m> n) <a s=22>==&gt;</a> n <m c=7>-</m> k = 0`</t>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>; <a s=213>REAL_OF_NUM_BINOM</a>] <a s=14>THEN</a>
+  <a s=33>ASM_REWRITE_TAC</a>[<m c=4>ARITH_RULE</m> <t>`n <m c=7>-</m> k:num <m c=6>&lt;=</m> n`</t>] <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<m c=4>ARITH_RULE</m> <t>`k:num <m c=6>&lt;=</m> n <a s=22>==&gt;</a> n <m c=7>-</m> (n <m c=7>-</m> k) = k`</t>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=208>REAL_OF_NUM_MUL</a>; <a s=250>MULT_SYM</a>]);;
+
+<k>let</k> <d s=251>BINOM_MUL_SHIFT</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>m</v> <v>n</v> <v>k</v>. <v>k</v> <m c=6>&lt;=</m> <v>m</v>
+           <a s=22>==&gt;</a> <a s=3>binom</a>(<v>n</v>,<v>m</v>) <m c=5>*</m> <a s=3>binom</a>(<v>m</v>,<v>k</v>) = <a s=3>binom</a>(<v>n</v>,<v>k</v>) <m c=5>*</m> <a s=3>binom</a>(<v>n</v> <m c=7>-</m> <v>k</v>,<v>m</v> <m c=7>-</m> <v>k</v>)`</t>,
+  <a s=51>REPEAT</a> <a s=83>STRIP_TAC</a> <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>; <a s=58>GSYM</a> <a s=208>REAL_OF_NUM_MUL</a>; <a s=213>REAL_OF_NUM_BINOM</a>] <a s=14>THEN</a>
+  <a s=84>ASM_CASES_TAC</a> <t>`n:num <m c=3>&lt;</m> m`</t> <a s=54>THENL</a>
+   [<a s=51>REPEAT</a>(<a s=204>COND_CASES_TAC</a> <a s=14>THEN</a>
+      <a s=33>ASM_REWRITE_TAC</a>[<a s=199>REAL_MUL_LZERO</a>; <a s=206>REAL_MUL_RZERO</a>]) <a s=14>THEN</a>
+    <a s=90>MATCH_MP_TAC</a>(<m c=9>TAUT</m> <t>`<a s=252>F</a> <a s=22>==&gt;</a> p`</t>) <a s=14>THEN</a> <a s=89>ASM_ARITH_TAC</a>;
+    <a s=51>REPEAT</a>(<a s=204>COND_CASES_TAC</a> <a s=54>THENL</a>
+     [<a s=55>ALL_TAC</a>; <a s=90>MATCH_MP_TAC</a>(<m c=9>TAUT</m> <t>`<a s=252>F</a> <a s=22>==&gt;</a> p`</t>) <a s=14>THEN</a>  <a s=89>ASM_ARITH_TAC</a>]) <a s=14>THEN</a>
+    <a s=253>RULE_ASSUM_TAC</a>(<a s=102>REWRITE_RULE</a>[<a s=60>NOT_LT</a>]) <a s=14>THEN</a>
+    <a s=26>ASM_SIMP_TAC</a>[<m c=4>ARITH_RULE</m>
+     <t>`k:num <m c=6>&lt;=</m> m <a s=4>/\</a> m <m c=6>&lt;=</m> n <a s=22>==&gt;</a> n <m c=7>-</m> k <m c=7>-</m> (m <m c=7>-</m> k) = n <m c=7>-</m> m`</t>] <a s=14>THEN</a>
+    <a s=107>MAP_EVERY</a> (<a s=44>MP_TAC</a> <a s=45>o</a> <a s=254>C</a> <a s=46>SPEC</a> <a s=255>FACT_NZ</a>)
+     [<t>`n:num`</t>; <t>`m:num`</t>; <t>`n <m c=7>-</m> m:num`</t>; <t>`n <m c=7>-</m> k:num`</t>; <t>`m <m c=7>-</m> k:num`</t>] <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=207>REAL_OF_NUM_EQ</a>] <a s=14>THEN</a> <a s=48>CONV_TAC</a> <a s=211>REAL_FIELD</a>]);;
+
+<k>let</k> <d s=256>APPELL_SEQUENCE</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>c</v> <v>n</v> <v>x</v> <v>y</v>. <a s=179>sum</a> (0<a s=160>..</a><v>n</v>)
+               (\<v>k</v>.  <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>)) <m c=5>*</m>
+                     <a s=179>sum</a>(0<a s=160>..</a><v>k</v>)
+                        (\<v>l</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>k</v>,<v>l</v>)) <m c=5>*</m> <v>c</v> <v>l</v> <m c=5>*</m> <v>x</v> <m c=11>pow</m> (<v>k</v> <m c=7>-</m> <v>l</v>)) <m c=5>*</m>
+                     <v>y</v> <m c=11>pow</m> (<v>n</v> <m c=7>-</m> <v>k</v>)) =
+           <a s=179>sum</a> (0<a s=160>..</a><v>n</v>) (\<v>k</v>. <m c=12>&amp;</m>(<a s=3>binom</a>(<v>n</v>,<v>k</v>)) <m c=5>*</m> <v>c</v> <v>k</v> <m c=5>*</m> (<v>x</v> <m c=0>+</m> <v>y</v>) <m c=11>pow</m> (<v>n</v> <m c=7>-</m> <v>k</v>))`</t>,
+  <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=175>REAL_BINOMIAL_THEOREM</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=187>SUM_LMUL</a>; <a s=58>GSYM</a> <a s=257>SUM_RMUL</a>] <a s=14>THEN</a>
+  <a s=128>SIMP_TAC</a>[<a s=258>SUM_SUM_PRODUCT</a>; <a s=259>FINITE_NUMSEG</a>] <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a> <a s=260>SUM_EQ_GENERAL_INVERSES</a> <a s=14>THEN</a>
+  <m c=10>EXISTS_TAC</m> <t>`(\(<v>x</v>,<v>y</v>). <v>y</v>,<v>x</v> <m c=7>-</m> <v>y</v>):num#num-&gt;num#num`</t> <a s=14>THEN</a>
+  <m c=10>EXISTS_TAC</m> <t>`(\(<v>x</v>,<v>y</v>). <v>x</v> <m c=0>+</m> <v>y</v>,<v>x</v>):num#num-&gt;num#num`</t> <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=261>FORALL_IN_GSPEC</a>; <a s=262>IN_ELIM_PAIR_THM</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=263>PAIR_EQ</a>; <a s=264>IN_NUMSEG</a>] <a s=14>THEN</a>
+  <a s=132>CONJ_TAC</a> <a s=54>THENL</a> [<a s=34>ARITH_TAC</a>; <a s=51>REPEAT</a> <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=83>STRIP_TAC</a>] <a s=14>THEN</a>
+  <a s=51>REPEAT</a>(<a s=132>CONJ_TAC</a> <a s=54>THENL</a> [<a s=89>ASM_ARITH_TAC</a>; <a s=55>ALL_TAC</a>]) <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<m c=4>ARITH_RULE</m>
+   <t>`j:num <m c=6>&lt;=</m> k <a s=4>/\</a> k <m c=6>&lt;=</m> n <a s=22>==&gt;</a> (n <m c=7>-</m> j) <m c=7>-</m> (k <m c=7>-</m> j) = n <m c=7>-</m> k`</t>] <a s=14>THEN</a>
+  <a s=90>MATCH_MP_TAC</a>(<m c=17>REAL_RING</m>
+   <t>`c <m c=5>*</m> d:<a s=196>real</a> = a <m c=5>*</m> b <a s=22>==&gt;</a> a <m c=5>*</m> z <m c=5>*</m> b <m c=5>*</m> x <m c=5>*</m> y = c <m c=5>*</m> (d <m c=5>*</m> z <m c=5>*</m> x) <m c=5>*</m> y`</t>) <a s=14>THEN</a>
+  <a s=26>ASM_SIMP_TAC</a>[<a s=208>REAL_OF_NUM_MUL</a>; <a s=207>REAL_OF_NUM_EQ</a>; <a s=251>BINOM_MUL_SHIFT</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Numerical computation of binom.                                           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=268>NUM_BINOM_CONV</d> =
+  <k>let</k> pth_step = <m c=1>prove</m>
+   (<t>`<a s=3>binom</a>(n,k) = y
+     <a s=22>==&gt;</a> k <m c=6>&lt;=</m> n
+         <a s=22>==&gt;</a> (<a s=5>SUC</a> n) <m c=5>*</m> y = ((n <m c=0>+</m> 1) <m c=7>-</m> k) <m c=5>*</m> x <a s=22>==&gt;</a> <a s=3>binom</a>(<a s=5>SUC</a> n,k) = x`</t>,
+    <a s=63>DISCH_THEN</a>(<a s=65>SUBST1_TAC</a> <a s=45>o</a> <a s=67>SYM</a>) <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=86>ADD1</a>; <a s=58>GSYM</a> <a s=92>BINOM_TOP_STEP</a>; <a s=269>EQ_MULT_LCANCEL</a>; <a s=270>SUB_EQ_0</a>] <a s=14>THEN</a>
+    <a s=34>ARITH_TAC</a>)
+  <k>and</k> pth_0 = <m c=1>prove</m>
+   (<t>`n <m c=3>&lt;</m> k <a s=22>==&gt;</a> <a s=3>binom</a>(n,k) = 0`</t>,
+    <a s=15>REWRITE_TAC</a>[<a s=18>BINOM_LT</a>])
+  <k>and</k> pth_1 = <m c=1>prove</m>
+   (<t>`<a s=3>binom</a>(n,n) = 1`</t>,
+    <a s=15>REWRITE_TAC</a>[<a s=30>BINOM_REFL</a>])
+  <k>and</k> pth_swap = <m c=1>prove</m>
+   (<t>`k <m c=6>&lt;=</m> n <a s=22>==&gt;</a> <a s=3>binom</a>(n,k) = <a s=3>binom</a>(n,n <m c=7>-</m> k)`</t>,
+    <a s=56>MESON_TAC</a>[<a s=249>BINOM_SYM</a>])
+  <k>and</k> k_tm = <t>`k:num`</t> <k>and</k> n_tm = <t>`n:num`</t>
+  <k>and</k> x_tm = <t>`x:num`</t> <k>and</k> y_tm = <t>`y:num`</t>
+  <k>and</k> binom_tm = <t>`<a s=3>binom</a>`</t> <k>in</k>
+  <k>let</k> <k>rec</k> BINOM_RULE(n,k) =
+    <k>if</k> <a href="#L360">n</a> <a s=271>&lt;/</a> <a href="#L360">k</a> <k>then</k>
+      <k>let</k> th = <a s=272>INST</a> [<a s=273>mk_numeral</a> <a href="#L360">n</a>,<a href="#L357">n_tm</a>; <a s=273>mk_numeral</a> <a href="#L360">k</a>,<a href="#L357">k_tm</a>] <a href="#L348">pth_0</a> <k>in</k>
+      <a s=274>MP_CONV</a> <a s=275>NUM_LT_CONV</a> <a href="#L362">th</a>
+    <k>else</k> <k>if</k> <a href="#L360">n</a> <a s=276>=/</a> <a href="#L360">k</a> <k>then</k>
+      <a s=272>INST</a> [<a s=273>mk_numeral</a> <a href="#L360">n</a>,<a href="#L357">n_tm</a>] <a href="#L351">pth_1</a>
+    <k>else</k> <k>if</k> <a s=277>num</a> 2 <a s=278>*/</a> <a href="#L360">k</a> <a s=271>&lt;/</a> <a href="#L360">n</a> <k>then</k>
+      <k>let</k> th1 = <a s=272>INST</a> [<a s=273>mk_numeral</a> <a href="#L360">n</a>,<a href="#L357">n_tm</a>; <a s=273>mk_numeral</a> <a href="#L360">k</a>,<a href="#L357">k_tm</a>] <a href="#L354">pth_swap</a> <k>in</k>
+      <k>let</k> th2 = <a s=279>MP</a> <a href="#L367">th1</a> (<a s=280>EQT_ELIM</a>(<a s=281>NUM_LE_CONV</a> (<a s=240>lhand</a>(<a s=282>concl</a> <a href="#L367">th1</a>)))) <k>in</k>
+      <k>let</k> th3 = <a s=283>CONV_RULE</a>(<a s=284>funpow</a> 3 <a s=285>RAND_CONV</a> <a s=286>NUM_SUB_CONV</a>) <a href="#L368">th2</a> <k>in</k>
+      <a s=287>TRANS</a> <a href="#L369">th3</a> (<a href="#L360">BINOM_RULE</a>(<a href="#L360">n</a>,<a href="#L360">n</a> <a s=288>-/</a> <a href="#L360">k</a>))
+    <k>else</k>
+      <k>let</k> th1 = <a href="#L360">BINOM_RULE</a>(<a href="#L360">n</a> <a s=288>-/</a> <a s=277>num</a> 1,<a href="#L360">k</a>) <k>in</k>
+      <k>let</k> y = <a s=289>dest_numeral</a>(<a s=239>rand</a>(<a s=282>concl</a> <a href="#L372">th1</a>)) <k>in</k>
+      <k>let</k> x = (<a href="#L360">n</a> <a s=290>//</a> (<a href="#L360">n</a> <a s=288>-/</a> <a href="#L360">k</a>)) <a s=278>*/</a> <a href="#L373">y</a> <k>in</k>
+      <k>let</k> th2 = <a s=272>INST</a> [<a s=273>mk_numeral</a>(<a href="#L360">n</a> <a s=288>-/</a> <a s=277>num</a> 1),<a href="#L357">n_tm</a>; <a s=273>mk_numeral</a> <a href="#L360">k</a>,<a href="#L357">k_tm</a>;
+                      <a s=273>mk_numeral</a> <a href="#L374">x</a>,<a href="#L358">x_tm</a>; <a s=273>mk_numeral</a> <a href="#L373">y</a>,<a href="#L358">y_tm</a>] <a href="#L341">pth_step</a> <k>in</k>
+      <k>let</k> th3 = <a s=274>MP_CONV</a> <a s=82>NUM_REDUCE_CONV</a> (<a s=274>MP_CONV</a> <a s=281>NUM_LE_CONV</a> (<a s=279>MP</a> <a href="#L375">th2</a> <a href="#L372">th1</a>)) <k>in</k>
+      <a s=283>CONV_RULE</a> (<a s=143>LAND_CONV</a>(<a s=285>RAND_CONV</a>(<a s=143>LAND_CONV</a> <a s=291>NUM_SUC_CONV</a>))) <a href="#L377">th3</a> <k>in</k>
+  <k>fun</k> tm -&gt;
+    <k>let</k> bop,nkp = <a s=292>dest_comb</a> <a href="#L379">tm</a> <k>in</k>
+    <k>if</k> <a href="#L380">bop</a> &lt;&gt; <a href="#L359">binom_tm</a> <k>then</k> failwith <g>"NUM_BINOM_CONV"</g> <k>else</k>
+    <k>let</k> nt,kt = <a s=293>dest_pair</a> nkp <k>in</k>
+    <a href="#L360">BINOM_RULE</a>(<a s=289>dest_numeral</a> <a href="#L382">nt</a>,<a s=289>dest_numeral</a> kt);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The binomial coefficients binom(p - 1,k) modulo a prime p, and            *)</c>
+<c>(* binom(n,2).                                                               *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=294>INT_CONG_BINOM_PRIME_PRED</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>p</v> <v>k</v>. <a s=246>prime</a> <v>p</v> <a s=4>/\</a> <v>k</v> <m c=3>&lt;</m> <v>p</v>
+         <a s=22>==&gt;</a> (<m c=12>&amp;</m>(<a s=3>binom</a>(<v>p</v> <m c=7>-</m> 1,<v>k</v>)):int <a s=295>==</a> (<m c=18>--</m> <m c=12>&amp;</m>1) <m c=11>pow</m> <v>k</v>) (<m c=19>mod</m> <m c=12>&amp;</m><v>p</v>)`</t>,
+  <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a> <a s=83>STRIP_TAC</a> <a s=54>THENL</a>
+   [<a s=15>REWRITE_TAC</a>[<a s=0>binom</a>; <a s=300>INT_POW</a>] <a s=14>THEN</a> <m c=20>INTEGER_TAC</m>; <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=43>FIRST_X_ASSUM</a>(<a s=44>MP_TAC</a> <a s=45>o</a> <a s=303>check</a> (<a s=304>is_imp</a> <a s=45>o</a> <a s=282>concl</a>)) <a s=14>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=54>THENL</a> [<a s=33>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=89>ASM_ARITH_TAC</a>; <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=73>SUBGOAL_THEN</a> <t>`p <m c=15>divides</m> <a s=3>binom</a>(p,<a s=5>SUC</a> k)`</t> <a s=44>MP_TAC</a> <a s=54>THENL</a>
+   [<a s=90>MATCH_MP_TAC</a> <a s=245>DIVIDES_PRIME_BINOM</a> <a s=14>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=34>ARITH_TAC</a>;
+    <a s=15>REWRITE_TAC</a>[<a s=305>num_divides</a>]] <a s=14>THEN</a>
+  <a s=73>SUBGOAL_THEN</a> <t>`<a s=3>binom</a>(p,<a s=5>SUC</a> k) = <a s=3>binom</a>(p <m c=7>-</m> 1,<a s=5>SUC</a> k) <m c=0>+</m> <a s=3>binom</a>(p <m c=7>-</m> 1,k)`</t>
+  <a s=65>SUBST1_TAC</a> <a s=54>THENL</a>
+   [<a s=73>SUBGOAL_THEN</a> <t>`p = <a s=5>SUC</a>(p <m c=7>-</m> 1)`</t> (<k>fun</k> th -&gt;
+      <a s=142>GEN_REWRITE_TAC</a> (<a s=143>LAND_CONV</a> <a s=45>o</a> <a s=285>RAND_CONV</a> <a s=45>o</a> <a s=143>LAND_CONV</a>) [<a href="#L402">th</a>])
+    <a s=54>THENL</a> [<a s=89>ASM_ARITH_TAC</a>; <a s=15>REWRITE_TAC</a>[<a s=0>binom</a>]];
+    <a s=55>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=306>INT_OF_NUM_ADD</a>; <a s=300>INT_POW</a>] <a s=14>THEN</a>
+  <a s=307>SPEC_TAC</a>(<t>`(<m c=18>--</m> <m c=12>&amp;</m>1:int) <m c=11>pow</m> k`</t>,<t>`e:int`</t>) <a s=14>THEN</a>
+  <a s=307>SPEC_TAC</a>(<t>`<m c=12>&amp;</m>(<a s=3>binom</a>(p <m c=7>-</m> 1,k)):int`</t>,<t>`b:int`</t>) <a s=14>THEN</a>
+  <a s=307>SPEC_TAC</a>(<t>`<m c=12>&amp;</m>(<a s=3>binom</a>(p <m c=7>-</m> 1,<a s=5>SUC</a> k)):int`</t>,<t>`c:int`</t>) <a s=14>THEN</a>
+  <m c=20>INTEGER_TAC</m>);;
+
+<k>let</k> <d s=308>BINOM_2_DOUBLE</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. 2 <m c=5>*</m> <a s=3>binom</a>(<v>n</v>,2) = <v>n</v> <m c=5>*</m> (<v>n</v> <m c=7>-</m> 1)`</t>,
+  <a s=13>INDUCT_TAC</a> <a s=54>THENL</a>
+   [<a s=15>REWRITE_TAC</a>[<a s=9>BINOM_0</a>] <a s=14>THEN</a> <a s=34>ARITH_TAC</a>;
+    <a s=15>REWRITE_TAC</a>[<m c=4>ARITH_RULE</m> <t>`2 = <a s=5>SUC</a> 1`</t>; <a s=0>binom</a>; <a s=31>BINOM_1</a>] <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a>(<m c=4>ARITH_RULE</m> <t>`2 = <a s=5>SUC</a> 1`</t>)] <a s=14>THEN</a>
+    <a s=33>ASM_REWRITE_TAC</a>[<a s=309>LEFT_ADD_DISTRIB</a>] <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=225>SUC_SUB1</a>] <a s=14>THEN</a>
+    <a s=307>SPEC_TAC</a>(<t>`n:num`</t>,<t>`n:num`</t>) <a s=14>THEN</a> <a s=13>INDUCT_TAC</a> <a s=14>THEN</a>
+    <a s=15>REWRITE_TAC</a>[<a s=225>SUC_SUB1</a>; <a s=42>MULT_CLAUSES</a>] <a s=14>THEN</a> <a s=34>ARITH_TAC</a>]);;
+
+<k>let</k> <d s=310>BINOM_2</d> = <m c=1>prove</m>
+ (<t>`<a s=2>!</a><v>n</v>. <a s=3>binom</a>(<v>n</v>,2) = (<v>n</v> <m c=5>*</m> (<v>n</v> <m c=7>-</m> 1)) DIV 2`</t>,
+  <a s=52>GEN_TAC</a> <a s=14>THEN</a> <a s=15>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=308>BINOM_2_DOUBLE</a>] <a s=14>THEN</a> <a s=34>ARITH_TAC</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[428,""],[473,"../define.ml.html"],[465,"../bool.ml.html"],[502,"../nums.ml.html"],[490,"../int.ml.html"],[462,"../arith.ml.html"],[460,"../Multivariate/vectors.ml.html"],[517,"../tactics.ml.html"],[91,"../../src/text_formalization/build/strictbuild.hl.html"],[92,"../../src/text_formalization/build/use_serialization.hl.html"],[514,"../simp.ml.html"],[510,"../realax.ml.html"],[467,"../calc_num.ml.html"],[441,"../Multivariate/complex_algebra.ml.html"],[493,"../lib.ml.html"],[478,"../grobner.ml.html"],[498,"../meson.ml.html"],[475,"../equal.ml.html"],[471,"../class.ml.html"],[453,"../Multivariate/metric.ml.html"],[474,"../drule.ml.html"],[513,"../sets.ml.html"],[519,"../theorems.ml.html"],[492,"../iterate.ml.html"],[508,"../real.ml.html"],[468,"../calc_rat.ml.html"],[509,"../realarith.ml.html"],[466,"../calc_int.ml.html"],[477,"../fusion.ml.html"],[515,"../smt.ml.html"],[503,"../pair.ml.html"],[464,"../bignum_zarith.ml.html"],[463,"../basics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,5,0],[1,960,40],[2,244,70],[0,6,32],[2,98,68],[3,69,36],[4,105,570],[5,49,270],[6,2659,1253],[0,10,1],[7,907,115],[8,150,22],[9,4,0],[3,165,21],[7,134,8],[10,666,55],[3,75,13],[3,156,18],[0,14,2],[4,78,565],[11,1767,256],[5,278,274],[2,159,69],[12,196,17],[5,314,54],[5,277,46],[10,738,76],[4,2159,492],[8,156,28],[9,10,6],[0,19,3],[0,23,4],[12,1499,44],[10,675,59],[4,2190,493],[0,28,5],[5,926,282],[4,130,572],[5,146,271],[13,54,373],[5,925,148],[5,60,4],[5,157,23],[7,698,91],[7,446,58],[14,28,7],[2,249,31],[7,259,34],[7,350,46],[15,694,4],[0,35,6],[7,183,16],[7,518,65],[7,451,59],[7,134,9],[7,177,14],[16,981,71],[10,670,57],[17,373,43],[18,193,23],[5,440,75],[5,477,80],[5,67,5],[7,639,79],[7,642,80],[7,404,53],[7,432,57],[17,66,7],[2,263,32],[5,459,78],[5,929,149],[0,44,7],[5,125,17],[7,705,92],[5,48,1],[5,52,2],[5,56,3],[3,80,14],[0,50,8],[4,75,564],[5,274,273],[19,44795,2797],[12,1478,40],[7,688,89],[18,165,18],[12,39,4],[5,137,19],[5,334,57],[7,762,100],[4,2192,494],[7,582,73],[2,429,74],[0,64,9],[4,122,571],[11,1764,255],[5,842,281],[6,2662,1254],[7,273,38],[7,556,70],[20,501,17],[2,373,72],[5,857,134],[10,644,46],[5,71,6],[5,861,135],[5,865,136],[5,75,7],[7,192,19],[0,80,10],[0,100,11],[21,2119,707],[21,117,692],[16,979,70],[21,39,680],[21,81,684],[21,91,686],[21,145,698],[21,45,1],[21,63,4],[21,3489,473],[21,350,55],[8,154,26],[9,8,4],[7,392,50],[21,2118,319],[21,1461,254],[18,171,19],[18,371,52],[10,732,73],[21,2019,308],[7,319,43],[21,334,54],[7,538,67],[21,2224,328],[7,474,64],[8,256,44],[21,221,38],[21,174,29],[21,2125,321],[21,418,68],[21,2139,322],[7,472,62],[10,662,53],[17,145,23],[21,2210,327],[22,333,54],[7,407,54],[21,2162,323],[21,2417,344],[7,458,60],[21,122,17],[21,190,33],[21,225,39],[0,141,12],[21,134,696],[21,2017,706],[21,2202,326],[0,151,13],[5,219,272],[23,1322,350],[23,19,341],[5,218,34],[23,1835,185],[23,1879,193],[23,1870,191],[23,1392,125],[5,174,26],[23,1805,178],[5,845,131],[5,182,28],[5,853,133],[10,627,41],[23,1839,186],[5,310,53],[5,322,55],[0,172,14],[4,173,577],[11,1779,260],[13,65,376],[23,2070,351],[4,87,568],[11,397,242],[11,1778,231],[23,2711,296],[11,1721,211],[23,2756,304],[23,2746,302],[23,2137,221],[11,1726,223],[24,81,10],[23,2668,286],[25,557,40],[26,536,31],[26,690,33],[8,155,27],[9,9,5],[13,1556,379],[24,74,9],[23,2715,297],[27,90,11],[27,116,16],[0,194,15],[11,1783,261],[13,62,375],[18,405,56],[7,671,85],[27,86,10],[11,1726,221],[11,1726,224],[24,41,6],[11,1726,222],[25,645,47],[0,208,16],[0,217,17],[5,433,74],[24,933,188],[24,93,12],[24,17,0],[7,645,81],[0,232,18],[5,89,10],[0,240,19],[0,246,20],[5,326,56],[5,338,58],[5,908,145],[0,253,21],[17,333,39],[5,1155,175],[5,571,94],[10,640,44],[14,20,3],[0,265,22],[4,1184,580],[4,2121,585],[4,2134,588],[4,2575,526],[14,26,6],[20,447,15],[28,410,41],[17,22,0],[0,273,23],[4,1220,582],[4,2131,587],[29,1873,61],[0,278,24],[4,2621,590],[4,2466,509],[4,2638,535],[0,286,25],[5,166,24],[0,295,26],[2,426,73],[7,276,39],[14,24,5],[5,938,151],[0,313,27],[23,2151,222],[23,2513,271],[23,21,1],[23,2529,273],[21,261,47],[21,1096,205],[30,73,16],[23,47,7],[25,503,36],[8,152,24],[9,6,2],[0,340,28],[5,192,30],[5,869,137],[31,134,40],[28,563,61],[3,211,26],[20,52,5],[12,220,25],[31,122,34],[31,154,47],[31,132,39],[2,163,19],[2,81,7],[12,220,26],[28,492,52],[17,344,40],[14,101,21],[17,139,22],[12,1343,31],[28,501,54],[31,128,37],[32,366,59],[31,130,38],[12,219,21],[28,285,30],[30,119,24],[0,390,29],[4,1165,578],[4,95,569],[6,2656,1252],[4,1201,581],[4,2124,586],[4,644,326],[4,1226,381],[4,2047,476],[14,95,20],[32,327,40],[4,2120,485],[4,511,232],[7,466,61],[0,412,30],[5,170,25],[0,423,31]];window.HOLDOC_SETS=[[6,7,8],[10,11,12],[16,17],[19,20,21],[27,28,29],[37,38,39],[79,80,81],[93,94,95,96],[120,121,122],[126,127],[134,135],[176,177,178],[180,181],[191,192,193,194,195],[202,203],[233,234],[242,243],[265,266,267],[296,297],[298,299],[301,302]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

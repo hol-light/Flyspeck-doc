@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/JHOL.app/Contents/Resources/Java/newprinter.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../../../../static/style.css">
+</head>
+<body data-root="../../../../../..">
+<header>
+<a class="home" href="../../../../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/JHOL.app/Contents/Resources/Java/newprinter.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/JHOL.app/Contents/Resources/Java/newprinter.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (45)</summary><ul class="outline"><li class="k-value"><a href="#L9" title="output_functions">output_functions</a></li>
+<li class="k-value"><a href="#L10" title="make">make</a></li>
+<li class="k-value"><a href="#L18" title="new_output_functions">new_output_functions</a></li>
+<li class="k-value"><a href="#L19" title="restore_output_functions">restore_output_functions</a></li>
+<li class="k-value"><a href="#L21" title="pp_print_string&#x27;">pp_print_string&#x27;</a></li>
+<li class="k-value"><a href="#L22" title="print_string&#x27;">print_string&#x27;</a></li>
+<li class="k-value"><a href="#L23" title="pp_print_string">pp_print_string</a></li>
+<li class="k-value"><a href="#L121" title="print_string">print_string</a></li>
+<li class="k-value"><a href="#L127" title="unspaced_binops">unspaced_binops</a></li>
+<li class="k-value"><a href="#L133" title="prebroken_binops">prebroken_binops</a></li>
+<li class="k-value"><a href="#L145" title="typify_universal_set">typify_universal_set</a></li>
+<li class="k-value"><a href="#L151" title="print_all_thm">print_all_thm</a></li>
+<li class="k-value"><a href="#L156" title="reverse_interface_mapping">reverse_interface_mapping</a></li>
+<li class="k-value"><a href="#L161" title="reverse_interface">reverse_interface</a></li>
+<li class="k-value"><a href="#L171" title="name_of">name_of</a></li>
+<li class="k-value"><a href="#L180" title="pp_print_qtype">pp_print_qtype</a></li>
+<li class="k-value"><a href="#L180" title="pp_print_type">pp_print_type</a></li>
+<li class="k-value"><a href="#L200" title="dest_binary&#x27;">dest_binary&#x27;</a></li>
+<li class="k-value"><a href="#L212" title="is_right_assoc">is_right_assoc</a></li>
+<li class="k-value"><a href="#L220" title="power_of_10">power_of_10</a></li>
+<li class="k-value"><a href="#L228" title="bool_of_term">bool_of_term</a></li>
+<li class="k-value"><a href="#L237" title="code_of_term">code_of_term</a></li>
+<li class="k-value"><a href="#L248" title="dest_clause">dest_clause</a></li>
+<li class="k-value"><a href="#L260" title="dest_clauses">dest_clauses</a></li>
+<li class="k-value"><a href="#L270" title="delete_user_printer">delete_user_printer</a></li>
+<li class="k-value"><a href="#L270" title="install_user_printer">install_user_printer</a></li>
+<li class="k-value"><a href="#L270" title="try_user_printer">try_user_printer</a></li>
+<li class="k-value"><a href="#L291" title="get_term_type">get_term_type</a></li>
+<li class="k-value"><a href="#L338" title="pp_print_term">pp_print_term</a></li>
+<li class="k-value"><a href="#L654" title="pp_print_qterm">pp_print_qterm</a></li>
+<li class="k-value"><a href="#L677" title="pp_print_thm">pp_print_thm</a></li>
+<li class="k-value"><a href="#L695" title="pp_print_thm&#x27;">pp_print_thm&#x27;</a></li>
+<li class="k-value"><a href="#L696" title="pp_print_thm">pp_print_thm</a></li>
+<li class="k-value"><a href="#L719" title="print_type">print_type</a></li>
+<li class="k-value"><a href="#L720" title="print_qtype">print_qtype</a></li>
+<li class="k-value"><a href="#L721" title="print_term">print_term</a></li>
+<li class="k-value"><a href="#L722" title="print_qterm">print_qterm</a></li>
+<li class="k-value"><a href="#L723" title="print_thm">print_thm</a></li>
+<li class="k-value"><a href="#L737" title="print_to_string">print_to_string</a></li>
+<li class="k-value"><a href="#L746" title="string_of_type">string_of_type</a></li>
+<li class="k-value"><a href="#L747" title="string_of_term">string_of_term</a></li>
+<li class="k-value"><a href="#L748" title="string_of_thm">string_of_thm</a></li>
+<li class="k-value"><a href="#L754" title="print_typed_var">print_typed_var</a></li>
+<li class="k-value"><a href="#L764" title="pp_print_string">pp_print_string</a></li>
+<li class="k-value"><a href="#L765" title="print_string">print_string</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="768"></pre><pre class="src"><k>include</k> Format;;
+
+set_max_boxes 100;;
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Protection for HTML output                                                *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+ <k>let</k> <d s=0>output_functions</d> = get_all_formatter_output_functions();;
+<k>let</k> <d s=1>make</d> n s=
+  <k>let</k> <k>rec</k> make_aux n s str =
+    <k>match</k> <a href="#L11">n</a> <k>with</k>
+    | 0 -&gt; <a href="#L11">str</a>
+    | _ -&gt; <a href="#L11">make_aux</a> (<a href="#L11">n</a> - 1) <a href="#L11">s</a> (<a href="#L11">str</a> ^ <a href="#L11">s</a>)
+  <k>in</k>
+  <a href="#L11">make_aux</a> <a href="#L10">n</a> <a href="#L10">s</a> <g>""</g>;;
+
+<k>let</k> <d s=2>new_output_functions</d> (x,y,z,w) = set_all_formatter_output_functions <a href="#L18">x</a> <a href="#L18">y</a>  (<k>fun</k> () -&gt;<a href="#L18">x</a> <g>"&lt;br&gt;"</g> 0 4) (<k>fun</k> n -&gt; <a href="#L18">x</a> (<a s=1>make</a> <a href="#L18">n</a> <g>"&amp;#160;"</g>)  0 (6 * <a href="#L18">n</a>));;
+ <k>let</k> <d s=3>restore_output_functions</d> (x,y,z,w) = set_all_formatter_output_functions <a href="#L19">x</a> <a href="#L19">y</a> <a href="#L19">z</a> <a href="#L19">w</a>;;
+
+<k>let</k> <d s=4>pp_print_string'</d> = <m c=0>pp_print_string</m>;;
+<k>let</k> <d s=7>print_string'</d> = <m c=1>print_string</m>;;
+<k>let</k> <k>rec</k> <d s=5>pp_print_string</d> fmt str = 
+<k>match</k> (String.length <a href="#L23">str</a>) <k>with</k>
+| 0 -&gt; ()
+|_-&gt;
+<k>if</k> (Str.string_match (Str.regexp <g>"!"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8704;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"\?"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8707;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"--"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8722;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"|-"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8866;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"~"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#172;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"&lt;=&gt;"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8660;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 3 ((String.length <a href="#L23">str</a>) - 3))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"==&gt;"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8658;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 3 ((String.length <a href="#L23">str</a>) - 3))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"&gt;="</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8805;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"&lt;="</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8804;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"\\\\/"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8744;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"/\\\\"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#8743;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 2 ((String.length <a href="#L23">str</a>) - 2))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"\\\\"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#955;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"&gt;"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#62;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>"&lt;"</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#60;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>if</k> (Str.string_match (Str.regexp <g>" "</g>) <a href="#L23">str</a> 0)
+<k>then</k> <k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 <g>"&amp;#160;"</g>;
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a> (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>
+<k>else</k>
+<k>begin</k>
+pp_print_as <a href="#L23">fmt</a> 1 (String.sub <a href="#L23">str</a> 0 1);
+<m c=0>pp_print_string</m> <a href="#L23">fmt</a>  (String.sub <a href="#L23">str</a> 1 ((String.length <a href="#L23">str</a>) - 1))
+<k>end</k>;;
+<k>let</k> <d s=8>print_string</d> = <m c=0>pp_print_string</m> std_formatter;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Determine binary operators that print without surrounding spaces.         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=10>unspaced_binops</d> = ref [<g>","</g>; <g>".."</g>; <g>"$"</g>];;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Binary operators to print at start of line when breaking.                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=11>prebroken_binops</d> = ref [<g>"==&gt;"</g>];;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Force explicit indications of bound variables in set abstractions.        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* let print_unambiguous_comprehensions = ref false;; *)</c>
+
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <c>(* Print the universal set UNIV:A-&gt;bool as "(:A)".                           *)</c>
+   <c>(* ------------------------------------------------------------------------- *)</c>
+
+   <k>let</k> <d s=12>typify_universal_set</d> = ref <k>true</k>;;
+
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <c>(* Flag controlling whether hypotheses print.                                *)</c>
+   <c>(* ------------------------------------------------------------------------- *)</c>
+
+   <k>let</k> <d s=13>print_all_thm</d> = ref <k>true</k>;;
+
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <c>(* Flag determining whether interface/overloading is reversed on printing.   *)</c>
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <k>let</k> <d s=14>reverse_interface_mapping</d> = ref <k>true</k>;;
+
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <c>(* Uses the_interface to lookup the names of operators                       *)</c>
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <k>let</k> <d s=15>reverse_interface</d> (s0,ty0) =
+   <k>if</k> not(!<m c=2>reverse_interface_mapping</m>) <k>then</k> <a href="#L161">s0</a> <k>else</k>
+   <k>try</k> fst(<a s=17>find</a> (<k>fun</k> (s,(s',ty)) -&gt; <a href="#L163">s'</a> = <a href="#L161">s0</a> &amp; <a s=18>can</a> (<a s=19>type_match</a> <a href="#L163">ty</a> <a href="#L161">ty0</a>) [])
+                (!<a s=20>the_interface</a>))
+   <k>with</k> Failure _ -&gt; <a href="#L161">s0</a>;;
+
+   <c>(* ------------------------------------------------------------------------- *)</c>
+   <c>(* Get the name of a constant or variable.                                   *)</c>
+   <c>(* ------------------------------------------------------------------------- *)</c>
+
+   <k>let</k> <d s=21>name_of</d> tm =
+   <k>match</k> <a href="#L171">tm</a> <k>with</k>
+   Var(x,ty) | Const(x,ty) -&gt; <a href="#L173">x</a>
+  | _ -&gt; <g>""</g>;;
+
+  <c>(* ------------------------------------------------------------------------- *)</c>
+  <c>(* Printer for types.                                                        *)</c>
+  <c>(* ------------------------------------------------------------------------- *)</c>
+
+  <k>let</k> <d s=22>pp_print_type</d>,<d s=23>pp_print_qtype</d> =
+  <k>let</k> soc sep flag ss =
+  <k>if</k> <a href="#L181">ss</a> = [] <k>then</k> <g>""</g> <k>else</k>
+  <k>let</k> s = <a s=24>end_itlist</a> (<k>fun</k> s1 s2 -&gt; <a href="#L183">s1</a>^<a href="#L181">sep</a>^<a href="#L183">s2</a>) <a href="#L181">ss</a> <k>in</k>
+  <k>if</k> <a href="#L181">flag</a> <k>then</k> <g>"("</g>^<a href="#L183">s</a>^<g>")"</g> <k>else</k> <a href="#L183">s</a> <k>in</k>
+  <k>let</k> <k>rec</k> sot pr ty =
+  <k>try</k> <a s=25>dest_vartype</a> <a href="#L185">ty</a> <k>with</k> Failure _ -&gt;
+  <k>match</k> <a s=26>dest_type</a> <a href="#L185">ty</a> <k>with</k>
+  con,[] -&gt; <a href="#L188">con</a>
+  | <g>"fun"</g>,[ty1;ty2] -&gt; <a href="#L181">soc</a> <g>"-&gt;"</g> (<a href="#L185">pr</a> &gt; 0) [<a href="#L185">sot</a> 1 <a href="#L189">ty1</a>; <a href="#L185">sot</a> 0 <a href="#L189">ty2</a>]
+    | <g>"sum"</g>,[ty1;ty2] -&gt; <a href="#L181">soc</a> <g>"+"</g> (<a href="#L185">pr</a> &gt; 2) [<a href="#L185">sot</a> 3 <a href="#L190">ty1</a>; <a href="#L185">sot</a> 2 <a href="#L190">ty2</a>]
+    | <g>"prod"</g>,[ty1;ty2] -&gt; <a href="#L181">soc</a> <g>"#"</g> (<a href="#L185">pr</a> &gt; 4) [<a href="#L185">sot</a> 5 <a href="#L191">ty1</a>; <a href="#L185">sot</a> 4 <a href="#L191">ty2</a>]
+    | <g>"cart"</g>,[ty1;ty2] -&gt; <a href="#L181">soc</a> <g>"^"</g> (<a href="#L185">pr</a> &gt; 6) [<a href="#L185">sot</a> 6 <a href="#L192">ty1</a>; <a href="#L185">sot</a> 7 <a href="#L192">ty2</a>]
+    | con,args -&gt; (<a href="#L181">soc</a> <g>","</g> <k>true</k> (<a s=27>map</a> (<a href="#L185">sot</a> 0) <a href="#L193">args</a>))^<a href="#L193">con</a> <k>in</k>
+  (<k>fun</k> fmt ty -&gt; <m c=0>pp_print_string</m> <a href="#L194">fmt</a> (<a href="#L185">sot</a> 0 <a href="#L194">ty</a>)),
+  (<k>fun</k> fmt ty -&gt; <m c=0>pp_print_string</m> <a href="#L195">fmt</a> (<g>"`:"</g> ^ <a href="#L185">sot</a> 0 <a href="#L195">ty</a> ^ <g>"`"</g>));;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* This returns L and R  if OP = c  in  (tm:= L OP R)                        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=28>dest_binary'</d> c tm =
+<k>try</k> <k>let</k> il,r = <a s=29>dest_comb</a> <a href="#L200">tm</a> <k>in</k>
+<k>let</k> i,l = <a s=29>dest_comb</a> <a href="#L201">il</a> <k>in</k>
+<k>if</k> <a href="#L202">i</a> = <a href="#L200">c</a> <k>or</k>
+(<a s=30>is_const</a> <a href="#L202">i</a> &amp; <a s=30>is_const</a> <a href="#L200">c</a> &amp;
+	  <a s=15>reverse_interface</a>(<a s=31>dest_const</a> <a href="#L202">i</a>) = <a s=15>reverse_interface</a>(<a s=31>dest_const</a> <a href="#L200">c</a>))
+<k>then</k> l,<a s=32>r</a> <k>else</k> <a s=33>fail</a>()
+<k>with</k> Failure _ -&gt; failwith <g>"dest_binary"</g>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* string -&gt; bool   Lookup to see if operator of string is right assoc       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=34>is_right_assoc</d> s =
+<k>match</k> snd(<a s=35>get_infix_status</a> <a href="#L212">s</a>) <k>with</k>
+|<g>"right"</g> -&gt; <k>true</k> 
+      | _ -&gt; <k>false</k>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* num -&gt; bool                                                               *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <k>rec</k> <d s=36>power_of_10</d> n =
+<k>if</k> <a s=37>abs_num</a> <a href="#L220">n</a> <a s=38>&lt;/</a> <a s=39>num</a> 1 <k>then</k> <k>false</k>
+<k>else</k> <k>if</k> <a href="#L220">n</a> <a s=40>=/</a> <a s=39>num</a> 1 <k>then</k> <k>true</k>
+<k>else</k> <a s=36>power_of_10</a> (<a href="#L220">n</a> <a s=41>//</a> <a s=39>num</a> 10);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* term -&gt; bool           converts bool term to ocaml bool                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=42>bool_of_term</d> t =
+<k>match</k> <a href="#L228">t</a> <k>with</k>
+Const(<g>"T"</g>,_) -&gt; <k>true</k>
+| Const(<g>"F"</g>,_) -&gt; <k>false</k>
+    | _ -&gt; failwith <g>"bool_of_term"</g>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* term -&gt; int            converts ASCII term into int equiv                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=43>code_of_term</d> t =
+<k>let</k> f,tms = <a s=44>strip_comb</a> <a href="#L237">t</a> <k>in</k>
+<k>if</k> not(<a s=30>is_const</a> <a href="#L238">f</a> &amp; fst(<a s=31>dest_const</a> <a href="#L238">f</a>) = <g>"ASCII"</g>)
+<k>or</k> not(<a s=45>length</a> tms = 8) <k>then</k> failwith <g>"code_of_term"</g>
+<k>else</k>
+<a s=46>itlist</a> (<k>fun</k> b f -&gt; <k>if</k> <a href="#L242">b</a> <k>then</k> 1 + 2 * <a href="#L242">f</a> <k>else</k> 2 * <a href="#L242">f</a>)
+(<a s=27>map</a> <a s=42>bool_of_term</a> (<a s=47>rev</a> tms)) 0;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(*                       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <k>rec</k> <d s=48>dest_clause</d> tm =
+<k>let</k> pbod = snd(<a s=49>strip_exists</a>(<a s=50>body</a>(<a s=50>body</a> <a href="#L248">tm</a>))) <k>in</k>
+<k>let</k> s,args = <a s=44>strip_comb</a> <a href="#L249">pbod</a> <k>in</k>
+<k>if</k> <m c=3>name_of</m> <a href="#L250">s</a> = <g>"_UNGUARDED_PATTERN"</g> &amp; <a s=45>length</a> args = 2 <k>then</k>
+[<a s=52>rand</a>(<a s=53>rator</a>(<a s=54>hd</a> args));<a s=52>rand</a>(<a s=53>rator</a>(<a s=54>hd</a>(<a s=55>tl</a> args)))]
+<k>else</k> <k>if</k> <m c=3>name_of</m> <a href="#L250">s</a> = <g>"_GUARDED_PATTERN"</g> &amp; <a s=45>length</a> args = 3 <k>then</k>
+[<a s=52>rand</a>(<a s=53>rator</a>(<a s=54>hd</a> args)); <a s=54>hd</a>(<a s=55>tl</a> args); <a s=52>rand</a>(<a s=53>rator</a>(<a s=54>hd</a>(<a s=55>tl</a>(<a s=55>tl</a> args))))]
+<k>else</k> failwith <g>"dest_clause"</g> ;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(*                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <k>rec</k> <d s=56>dest_clauses</d> tm =
+<k>let</k> s,args = <a s=44>strip_comb</a> <a href="#L260">tm</a> <k>in</k>
+<k>if</k> <m c=3>name_of</m> <a href="#L261">s</a> = <g>"_SEQPATTERN"</g> &amp; <a s=45>length</a> args = 2 <k>then</k>
+<a s=48>dest_clause</a> (<a s=54>hd</a> args)::<a s=56>dest_clauses</a>(<a s=54>hd</a>(<a s=55>tl</a> args))
+<k>else</k> [<a s=48>dest_clause</a> <a href="#L260">tm</a>];;
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Allow the installation of user printers. Must fail quickly if N/A.        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=57>install_user_printer</d>,<d s=58>delete_user_printer</d>,<d s=59>try_user_printer</d> =
+<k>let</k> user_printers = ref ([]:(string*(term-&gt;unit))list) <k>in</k>
+(<k>fun</k> pr -&gt; <a href="#L271">user_printers</a> := <a href="#L272">pr</a>::(!<a href="#L271">user_printers</a>)),
+(<k>fun</k> s -&gt; <a href="#L271">user_printers</a> := snd(<a s=60>remove</a> (<k>fun</k> (s',_) -&gt; <a href="#L273">s</a> = <a href="#L273">s'</a>)
+				      (!<a href="#L271">user_printers</a>))),
+(<k>fun</k> tm -&gt; <a s=61>tryfind</a> (<k>fun</k> (_,pr) -&gt; <a href="#L275">pr</a> <a href="#L275">tm</a>) (!<a href="#L271">user_printers</a>));;
+
+
+
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Type to determine how/(what tag) to print                                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>type</k> term_type = Numeral | List | Char_list | Generalized_abstraction |
+Empty | Universal | G_spec | Let | Decimal | Match | Function |
+	  Insert | Cond | Other;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* term -&gt; term_type                                                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <k>rec</k> <d s=62>get_term_type</d> tm = 
+<k>if</k> <a s=63>is_numeral</a> <a href="#L291">tm</a> <k>then</k> Numeral
+<k>else</k> <k>if</k> <a s=64>is_list</a> <a href="#L291">tm</a> <k>then</k>
+<k>begin</k>
+<k>try</k> <k>if</k> fst(<a s=26>dest_type</a>(<a s=54>hd</a>(snd(<a s=26>dest_type</a>(<a s=65>type_of</a> <a href="#L291">tm</a>))))) &lt;&gt; <g>"char"</g> 
+<k>then</k> <a s=33>fail</a>()
+<k>else</k> Char_list <k>with</k> Failure _ -&gt; List
+<k>end</k>
+<k>else</k> <k>if</k> <a s=66>is_gabs</a> <a href="#L291">tm</a> <k>then</k> Generalized_abstraction
+<k>else</k> 
+<k>begin</k>
+<k>let</k> hop,args = <a s=44>strip_comb</a> <a href="#L291">tm</a> <k>in</k>
+<k>let</k> s0 = <m c=3>name_of</m> <a href="#L302">hop</a>
+<k>and</k> ty0 = <a s=65>type_of</a> <a href="#L302">hop</a> <k>in</k>
+<k>let</k> s = <a s=15>reverse_interface</a> (<a href="#L303">s0</a>,<a href="#L304">ty0</a>) <k>in</k>
+<k>if</k> <a href="#L305">s</a> = <g>"EMPTY"</g> &amp; <a s=30>is_const</a> <a href="#L291">tm</a> &amp; args = [] <k>then</k> Empty	  
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"UNIV"</g> &amp; !<m c=4>typify_universal_set</m> &amp; <a s=30>is_const</a> <a href="#L291">tm</a> &amp; args = [] 
+<k>then</k> Universal
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"INSERT"</g> &amp; 
+<a s=30>is_const</a> (snd(<a s=68>splitlist</a> (<a s=69>dest_binary</a> <g>"INSERT"</g>) <a href="#L291">tm</a>))  &amp; 
+fst(
+    <a s=31>dest_const</a> (
+		snd(
+		    <a s=68>splitlist</a> (
+			       <a s=69>dest_binary</a> <g>"INSERT"</g>) <a href="#L291">tm</a>))) = <g>"EMPTY"</g> <k>then</k> Insert
+<k>else</k> <k>if</k> (<a href="#L305">s</a> = <g>"GSPEC"</g>) &amp;
+fst(<a s=31>dest_const</a> (
+		(<a s=53>rator</a> <a s=70>o</a> 
+		       fst <a s=70>o</a> <a s=29>dest_comb</a> <a s=70>o</a> 
+		       fst <a s=70>o</a> <a s=29>dest_comb</a> <a s=70>o</a> 
+		       snd <a s=70>o</a> <a s=49>strip_exists</a> 
+		       <a s=70>o</a> <a s=50>body</a> <a s=70>o</a> <a s=52>rand</a>)<a href="#L291">tm</a> )) = <g>"SETSPEC"</g> <k>then</k> G_spec
+<k>else</k> <k>if</k> <a s=71>is_let</a> <a href="#L291">tm</a> <k>then</k> Let
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"DECIMAL"</g> &amp;
+(<a s=36>power_of_10</a> ((<a s=72>dest_numeral</a> <a s=70>o</a> <a s=54>hd</a> <a s=70>o</a> <a s=55>tl</a>)args)) <k>then</k> Decimal
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"_MATCH"</g> &amp;
+<a s=45>length</a> args = 2 <k>then</k> Match
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"_FUNCTION"</g> &amp;
+<a s=45>length</a> args = 1 <k>then</k> Function 
+<k>else</k> <k>if</k> <a href="#L305">s</a> = <g>"COND"</g> &amp; <a s=45>length</a> args = 3 <k>then</k> Cond
+<k>else</k> Other
+<k>end</k>;;
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Printer for terms.                                                        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+<k>let</k> <d s=73>pp_print_term</d> = 
+<k>fun</k> fmt -&gt; 
+<k>let</k> <k>rec</k> print_subterm prec tm =
+<k>try</k> <m c=5>try_user_printer</m> <a href="#L340">tm</a> <k>with</k> Failure _ -&gt;
+<k>let</k> hop,args = <a s=44>strip_comb</a> <a href="#L340">tm</a> <k>in</k>
+<k>let</k> s0 = <m c=3>name_of</m> <a href="#L342">hop</a>
+<k>and</k> ty0 = <a s=65>type_of</a> <a href="#L342">hop</a> <k>in</k>
+<k>let</k> s = <a s=15>reverse_interface</a> (<a href="#L343">s0</a>,<a href="#L344">ty0</a>) <k>in</k>
+<k>match</k> <a s=62>get_term_type</a> <a href="#L340">tm</a> <k>with</k>
+| Numeral -&gt;
+		  <k>begin</k>
+		    open_tag <g>"span class=\"Numeral\""</g>;
+		    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> (<a s=75>string_of_num</a>(<a s=72>dest_numeral</a> <a href="#L340">tm</a>));
+		    close_tag();
+		  <k>end</k>;
+	      |Char_list -&gt;
+<k>begin</k>
+open_tag <g>"span class=\"Char_list\""</g>;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> (
+		     <g>"\""</g> ^ String.escaped (<a s=76>implode</a> (<a s=27>map</a> (
+							  String.make 1 <a s=70>o</a> 
+								      Char.chr <a s=70>o</a> 
+								      <a s=43>code_of_term</a> ) 
+							 (<a s=77>dest_list</a> <a href="#L340">tm</a>) )) ^ <g>"\""</g>);
+close_tag();
+<k>end</k>;
+|List -&gt;
+		 <k>begin</k>
+		   open_tag <g>"span class=\"List\""</g>;
+		   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"["</g>;
+		   print_term_sequence <g>"; "</g> 0 (<a s=77>dest_list</a> <a href="#L340">tm</a>);
+		   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"]"</g>;
+		   close_tag();
+		 <k>end</k>;
+	      |Generalized_abstraction -&gt;
+<k>begin</k>
+open_tag <g>"span class=\"Generalized_abstraction\""</g>;
+print_binder <a href="#L340">prec</a> <a href="#L340">tm</a>;
+close_tag();
+<k>end</k>
+|Empty -&gt; 
+		 <k>begin</k>
+		   open_tag <g>"span class=\"Empty\""</g>;
+		   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"{}"</g>;
+		   close_tag();
+		 <k>end</k>
+	      |Universal -&gt; 
+<k>begin</k>
+<k>let</k> ty = fst(<a s=78>dest_fun_ty</a>(<a s=65>type_of</a> <a href="#L340">tm</a>)) <k>in</k>
+<k>begin</k>
+open_tag <g>"span class=\"Universal\""</g>;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"(:"</g>;
+<m c=6>pp_print_type</m> <a href="#L339">fmt</a> <a href="#L386">ty</a>;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>;
+close_tag();
+<k>end</k>
+<k>end</k>;
+|Insert -&gt;
+		 <k>begin</k>
+		   open_tag <g>"span class=\"Insert\""</g>;
+		   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"{"</g>;
+		   print_term_sequence <g>", "</g> 14 (
+		     fst(
+		       <a s=68>splitlist</a> (<a s=69>dest_binary</a> <g>"INSERT"</g>) <a href="#L340">tm</a>));
+		   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"}"</g>;
+		   close_tag();
+		 <k>end</k>;
+	      |G_spec -&gt;
+<k>begin</k>
+
+<k>let</k> evs,bod = <a s=49>strip_exists</a>(<a s=50>body</a>(<a s=52>rand</a> <a href="#L340">tm</a>)) <k>in</k>
+<k>let</k> bod1,fabs = <a s=29>dest_comb</a> bod <k>in</k>
+<k>let</k> bod2,babs = <a s=29>dest_comb</a> <a href="#L409">bod1</a> <k>in</k>
+<c>(* let c = rator bod2 in*)</c>
+
+<c>(* (let fvs = frees fabs and bvs = frees babs in
+	if not(!print_unambiguous_comprehensions) &amp;
+	set_eq evs
+	(if (length fvs &lt;= 1 or bvs = []) then fvs
+	    else intersect fvs bvs)
+	then ()
+	else (print_term_sequence "," 14 evs;
+				  pp_print_string fmt " | ")); 
+   *)</c>
+open_tag <g>"span class=\"G_spec\""</g>;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"{"</g>;
+<a href="#L340">print_subterm</a> 0 fabs;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" | "</g>;
+<a href="#L340">print_subterm</a> 0 babs;
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"}"</g>;
+close_tag();
+<k>end</k>;
+|Let -&gt; 
+		 <k>begin</k>
+		   open_tag <g>"span class=\"Let\""</g>;
+		   <k>let</k> eqs,bod = <a s=80>dest_let</a> <a href="#L340">tm</a> <k>in</k>
+		     (<k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> pp_open_hvbox <a href="#L339">fmt</a> 0
+		      <k>else</k> (pp_open_hvbox <a href="#L339">fmt</a> 1; <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>);
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"let "</g>;
+		      <a href="#L340">print_subterm</a> 0 (<a s=81>mk_eq</a>(<a s=54>hd</a> <a href="#L433">eqs</a>));
+		      <a s=82>do_list</a> (<k>fun</k> (v,t) -&gt; pp_print_break <a href="#L339">fmt</a> 1 0;
+				 <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"and "</g>;
+				 <a href="#L340">print_subterm</a> 0 (<a s=81>mk_eq</a>(<a href="#L438">v</a>,<a href="#L438">t</a>)))
+			(<a s=55>tl</a> <a href="#L433">eqs</a>);
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" in"</g>;
+		      pp_print_break <a href="#L339">fmt</a> 1 0;
+		      <a href="#L340">print_subterm</a> 0 bod;
+		      <k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>;
+		      pp_close_box <a href="#L339">fmt</a> ());
+		     close_tag();
+		 <k>end</k>;
+	      |Decimal -&gt;
+<k>begin</k>
+open_tag <g>"span class=\"Decimal\""</g>;
+<k>let</k> n_num = <a s=72>dest_numeral</a> (<a s=54>hd</a> args)
+<k>and</k> n_den = <a s=72>dest_numeral</a> (<a s=54>hd</a>(<a s=55>tl</a> args)) <k>in</k>
+<k>let</k> s_num = <a s=75>string_of_num</a>(<a s=83>quo_num</a> <a href="#L452">n_num</a> <a href="#L453">n_den</a>) <k>in</k>
+<k>let</k> s_den = <a s=76>implode</a>(
+		    <a s=55>tl</a>(<a s=84>explode</a>(<a s=75>string_of_num</a>
+			       (<a href="#L453">n_den</a> <a s=85>+/</a> (<a s=86>mod_num</a> <a href="#L452">n_num</a> <a href="#L453">n_den</a>))))) <k>in</k>
+<m c=0>pp_print_string</m> <a href="#L339">fmt</a>(
+		    <g>"#"</g>^<a href="#L454">s_num</a>^(<k>if</k> <a href="#L453">n_den</a> = <a s=39>num</a> 1 <k>then</k> <g>""</g> <k>else</k> <g>"."</g>)^<a href="#L455">s_den</a>);
+close_tag();
+<k>end</k>;
+|Match -&gt;
+		 <k>begin</k>
+		   
+		   open_tag <g>"span class=\"Match\""</g>;
+		   <k>let</k> cls = <a s=56>dest_clauses</a>(<a s=54>hd</a>(<a s=55>tl</a> args)) <k>in</k>
+		     (<k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>;
+		      pp_open_hvbox <a href="#L339">fmt</a> 0;
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"match "</g>;
+		      <a href="#L340">print_subterm</a> 0 (<a s=54>hd</a> args);
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" with"</g>;
+		      pp_print_break <a href="#L339">fmt</a> 1 2;
+		      print_clauses <a href="#L466">cls</a>;
+		      pp_close_box <a href="#L339">fmt</a> ();
+		      <k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>);
+		     close_tag();
+		 <k>end</k>
+	      |Function -&gt;
+<k>begin</k>
+open_tag <g>"span class=\"Function\""</g>;
+<k>let</k> cls = <a s=56>dest_clauses</a>(<a s=54>hd</a> args) <k>in</k>
+(<k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>;
+    pp_open_hvbox <a href="#L339">fmt</a> 0;
+    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"function"</g>;
+    pp_print_break <a href="#L339">fmt</a> 1 2;
+    print_clauses <a href="#L481">cls</a>;
+    pp_close_box <a href="#L339">fmt</a> ();
+    <k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>);
+close_tag();
+<k>end</k>
+|Cond -&gt;
+		 <k>begin</k>
+		   open_tag <g>"span class=\"Cond\""</g>;
+		   
+		   (<k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>;
+		    pp_open_hvbox <a href="#L339">fmt</a> (-1);
+		    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"if "</g>;
+		    <a href="#L340">print_subterm</a> 0 (<a s=54>hd</a> args);
+		    pp_print_break <a href="#L339">fmt</a> 0 0;
+		    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" then "</g>;
+		    <a href="#L340">print_subterm</a> 0 (<a s=54>hd</a>(<a s=55>tl</a> args));
+		    pp_print_break <a href="#L339">fmt</a> 0 0;
+		    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" else "</g>;
+		    <a href="#L340">print_subterm</a> 0 (<a s=54>hd</a>(<a s=55>tl</a>(<a s=55>tl</a> args)));
+		    pp_close_box <a href="#L339">fmt</a> ();
+		    <k>if</k> <a href="#L340">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>);
+		   close_tag();
+		 <k>end</k>
+	      |_ -&gt;
+<k>begin</k>
+<k>if</k> <a s=87>is_prefix</a> <a href="#L345">s</a> &amp; <a s=45>length</a> args = 1 <k>then</k>
+(<k>if</k> <a href="#L340">prec</a> = 1000 <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g> <k>else</k> ();
+    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <a href="#L345">s</a>;
+    (<k>if</k> <a s=88>isalnum</a> <a href="#L345">s</a> <k>or</k>
+	<a href="#L345">s</a> = <g>"--"</g> &amp;
+	<a s=45>length</a> args = 1 &amp;
+	(<k>try</k> <k>let</k> l,r = <a s=29>dest_comb</a>(<a s=54>hd</a> args) <k>in</k>
+	     <k>let</k> s0 = <m c=3>name_of</m> <a href="#L517">l</a> <k>in</k>
+	     <a href="#L518">s0</a> = <g>"--"</g> <k>or</k>
+	     <a s=89>mem</a> (fst(<a s=31>dest_const</a> <a href="#L517">l</a>)) [<g>"real_of_num"</g>; <g>"int_of_num"</g>]
+	     <k>with</k> Failure _ -&gt; <k>false</k>) <k>or</k>
+	     <a href="#L345">s</a> = <g>"~"</g> &amp; <a s=45>length</a> args = 1 &amp; <a s=90>is_neg</a>(<a s=54>hd</a> args)
+	     <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g> <k>else</k> ());
+    <a href="#L340">print_subterm</a> 999 (<a s=54>hd</a> args);
+    <k>if</k> <a href="#L340">prec</a> = 1000 <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g> <k>else</k> ())
+<k>else</k> <k>if</k> <a s=91>parses_as_binder</a> <a href="#L345">s</a> &amp; <a s=45>length</a> args = 1 &amp; <a s=66>is_gabs</a> (<a s=54>hd</a> args) <k>then</k>
+print_binder <a href="#L340">prec</a> <a href="#L340">tm</a>
+<k>else</k> <k>if</k> <a s=18>can</a> <a s=35>get_infix_status</a> <a href="#L345">s</a> &amp; <a s=45>length</a> args = 2 <k>then</k>
+<k>let</k> bargs =
+<k>if</k> <a s=34>is_right_assoc</a> <a href="#L345">s</a> <k>then</k>
+<k>let</k> tms,tmt = <a s=68>splitlist</a> (<a s=28>dest_binary'</a> <a href="#L342">hop</a>) <a href="#L340">tm</a> <k>in</k> <a href="#L531">tms</a>@[tmt]
+<k>else</k>
+<k>let</k> tmt,tms = <a s=92>rev_splitlist</a> (<a s=28>dest_binary'</a> <a href="#L342">hop</a>) <a href="#L340">tm</a> <k>in</k> <a href="#L533">tmt</a>::<a href="#L531">tms</a> <k>in</k>
+<k>let</k> newprec = fst(<a s=35>get_infix_status</a> <a href="#L345">s</a>) <k>in</k>
+(<k>if</k> <a href="#L534">newprec</a> &lt;= <a href="#L340">prec</a> <k>then</k>
+    (pp_open_hvbox <a href="#L339">fmt</a> 1; <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>)
+		   <k>else</k> pp_open_hvbox <a href="#L339">fmt</a> 0;
+		   <a href="#L340">print_subterm</a> <a href="#L534">newprec</a> (<a s=54>hd</a> <a href="#L529">bargs</a>);
+		   <a s=82>do_list</a> (<k>fun</k> x -&gt; <k>if</k> <a s=89>mem</a> <a href="#L345">s</a> (!<m c=7>unspaced_binops</m>) <k>then</k> ()
+				<k>else</k> <k>if</k> <a s=89>mem</a> <a href="#L345">s</a> (!<m c=8>prebroken_binops</m>)
+				<k>then</k> pp_print_break <a href="#L339">fmt</a> 1 0
+				<k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g>;
+				<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <a href="#L345">s</a>;
+				<k>if</k> <a s=89>mem</a> <a href="#L345">s</a> (!<m c=7>unspaced_binops</m>)
+				<k>then</k> pp_print_break <a href="#L339">fmt</a> 0 0
+				<k>else</k> <k>if</k> <a s=89>mem</a> <a href="#L345">s</a> (!<m c=8>prebroken_binops</m>)
+				<k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g>
+				<k>else</k> pp_print_break <a href="#L339">fmt</a> 1 0;
+				<a href="#L340">print_subterm</a> <a href="#L534">newprec</a> <a href="#L539">x</a>) (<a s=55>tl</a> <a href="#L529">bargs</a>);
+				<k>if</k> <a href="#L534">newprec</a> &lt;= <a href="#L340">prec</a> <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g> <k>else</k> ();
+				pp_close_box <a href="#L339">fmt</a> ())
+    <k>else</k> <k>if</k> (<a s=30>is_const</a> <a href="#L342">hop</a> <k>or</k> <a s=95>is_var</a> <a href="#L342">hop</a>) &amp; args = [] <k>then</k>
+    <k>let</k> s' = <k>if</k> <a s=91>parses_as_binder</a> <a href="#L345">s</a> <k>or</k> <a s=18>can</a> <a s=35>get_infix_status</a> <a href="#L345">s</a> <k>or</k> <a s=87>is_prefix</a> <a href="#L345">s</a>
+    <k>then</k> <g>"("</g>^<a href="#L345">s</a>^<g>")"</g> <k>else</k> <a href="#L345">s</a> <k>in</k>
+    <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <a href="#L553">s'</a>
+    <k>else</k>
+    <k>let</k> l,r = <a s=29>dest_comb</a> <a href="#L340">tm</a> <k>in</k>
+    (pp_open_hvbox <a href="#L339">fmt</a> 0;
+		   <k>if</k> <a href="#L340">prec</a> = 1000 <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g> <k>else</k> ();
+		   <a href="#L340">print_subterm</a> 999 <a href="#L557">l</a>;
+		   (<k>if</k> <k>try</k> <a s=89>mem</a> (fst(<a s=31>dest_const</a> <a href="#L557">l</a>)) [<g>"real_of_num"</g>; <g>"int_of_num"</g>]
+		       <k>with</k> Failure _ -&gt; <k>false</k>
+		       <k>then</k> () <k>else</k> pp_print_space <a href="#L339">fmt</a> ());
+		   <a href="#L340">print_subterm</a> 1000 <a s=32>r</a>;
+		   <k>if</k> <a href="#L340">prec</a> = 1000 <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g> <k>else</k> ();
+		   pp_close_box <a href="#L339">fmt</a> ())
+    
+    <k>end</k>
+    
+    
+
+    <c>(* Code is safe down here *)</c>
+    
+
+
+    
+    <k>and</k>   print_term_sequence sep prec tms =
+    <k>if</k> <a href="#L577">tms</a> = [] <k>then</k> () <k>else</k>
+    (<a href="#L340">print_subterm</a> <a href="#L577">prec</a> (<a s=54>hd</a> <a href="#L577">tms</a>);
+		   <k>let</k> ttms = <a s=55>tl</a> <a href="#L577">tms</a> <k>in</k>
+		   <k>if</k> <a href="#L580">ttms</a> = [] <k>then</k> ()
+		   <k>else</k> (<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <a href="#L577">sep</a>; print_term_sequence <a href="#L577">sep</a> <a href="#L577">prec</a> <a href="#L580">ttms</a>))
+					 
+					 
+					 <k>and</k>   print_clauses cls =
+					 <k>match</k> <a href="#L585">cls</a> <k>with</k>
+					 [c] -&gt; print_clause <a href="#L587">c</a>
+					 | c::cs -&gt; (print_clause <a href="#L588">c</a>;
+		      pp_print_break <a href="#L339">fmt</a> 1 0;
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"| "</g>;
+		      print_clauses <a href="#L588">cs</a>)
+	      
+      <k>and</k>   print_binder prec tm =
+	<k>let</k> absf = <a s=66>is_gabs</a> <a href="#L593">tm</a> <k>in</k>
+	<k>let</k> s = <k>if</k> <a href="#L594">absf</a> <k>then</k> <g>"\\"</g> <k>else</k> <m c=3>name_of</m>(<a s=53>rator</a> <a href="#L593">tm</a>) <k>in</k>
+	<k>let</k> <k>rec</k> collectvs tm =
+		   <k>if</k> <a href="#L594">absf</a> <k>then</k>
+		     <k>if</k> <a s=96>is_abs</a> <a href="#L596">tm</a> <k>then</k>
+		       <k>let</k> v,t = <a s=97>dest_abs</a> <a href="#L596">tm</a> <k>in</k>
+		       <k>let</k> vs,bod = <a href="#L596">collectvs</a> t <k>in</k> (<k>false</k>,<a href="#L599">v</a>)::<a href="#L600">vs</a>,bod
+		     <k>else</k> <k>if</k> <a s=66>is_gabs</a> <a href="#L596">tm</a> <k>then</k>
+		       <k>let</k> v,t = <a s=98>dest_gabs</a> <a href="#L596">tm</a> <k>in</k>
+		       <k>let</k> vs,bod = <a href="#L596">collectvs</a> t <k>in</k> (<k>true</k>,<a href="#L602">v</a>)::<a href="#L603">vs</a>,bod
+		     <k>else</k> [],<a href="#L596">tm</a>
+		   <k>else</k> <k>if</k> <a s=99>is_comb</a> <a href="#L596">tm</a> &amp; <m c=3>name_of</m>(<a s=53>rator</a> <a href="#L596">tm</a>) = <a href="#L595">s</a> <k>then</k>
+		     <k>if</k> <a s=96>is_abs</a>(<a s=52>rand</a> <a href="#L596">tm</a>) <k>then</k>
+		       <k>let</k> v,t = <a s=97>dest_abs</a>(<a s=52>rand</a> <a href="#L596">tm</a>) <k>in</k>
+		       <k>let</k> vs,bod = <a href="#L596">collectvs</a> t <k>in</k> (<k>false</k>,<a href="#L607">v</a>)::<a href="#L608">vs</a>,bod
+		     <k>else</k> <k>if</k> <a s=66>is_gabs</a>(<a s=52>rand</a> <a href="#L596">tm</a>) <k>then</k>
+		       <k>let</k> v,t = <a s=98>dest_gabs</a>(<a s=52>rand</a> <a href="#L596">tm</a>) <k>in</k>
+		       <k>let</k> vs,bod = <a href="#L596">collectvs</a> t <k>in</k> (<k>true</k>,<a href="#L610">v</a>)::<a href="#L611">vs</a>,bod
+		     <k>else</k> [],<a href="#L596">tm</a>
+		   <k>else</k> [],<a href="#L596">tm</a> <k>in</k>
+	<k>let</k> vs,bod = <a href="#L596">collectvs</a> <a href="#L593">tm</a> <k>in</k>
+	  <k>begin</k>
+	    open_tag <g>"span class=\"binder\""</g>;
+	    (<k>if</k> <a href="#L593">prec</a> = 0 <k>then</k> pp_open_hvbox <a href="#L339">fmt</a> 4
+	    <k>else</k> (pp_open_hvbox <a href="#L339">fmt</a> 5; <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g>));
+	   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <a href="#L595">s</a>;
+	   (<k>if</k> <a s=88>isalnum</a> <a href="#L595">s</a> <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g> <k>else</k> ());
+	   <a s=82>do_list</a> (<k>fun</k> (b,x) -&gt;
+		      (<k>if</k> <a href="#L621">b</a> <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g> <k>else</k> ());
+		      <a href="#L340">print_subterm</a> 0 <a href="#L621">x</a>;
+		      (<k>if</k> <a href="#L621">b</a> <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g> <k>else</k> ());
+		      <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g>) (<a s=100>butlast</a> <a href="#L614">vs</a>);
+	   (<k>if</k> fst(<a s=101>last</a> <a href="#L614">vs</a>) <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"("</g> <k>else</k> ());
+	   <a href="#L340">print_subterm</a> 0 (snd(<a s=101>last</a> <a href="#L614">vs</a>));
+	   (<k>if</k> fst(<a s=101>last</a> <a href="#L614">vs</a>) <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g> <k>else</k> ());
+	   <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>"."</g>;
+	   (<k>if</k> <a s=45>length</a> <a href="#L614">vs</a> = 1 <k>then</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" "</g>
+	    <k>else</k> pp_print_space <a href="#L339">fmt</a> ());
+	   <a href="#L340">print_subterm</a> 0 bod;
+	   (<k>if</k> <a href="#L593">prec</a> = 0 <k>then</k> () <k>else</k> <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>")"</g>);
+	   pp_close_box <a href="#L339">fmt</a> ();
+	   close_tag();
+	  <k>end</k>;
+	    
+      <k>and</k> print_clause cl =
+	<k>match</k> <a href="#L638">cl</a> <k>with</k>
+	    [p;g;r] -&gt; (<a href="#L340">print_subterm</a> 1 <a href="#L640">p</a>;
+			<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" when "</g>;
+			<a href="#L340">print_subterm</a> 1 <a href="#L640">g</a>;
+			<m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" -&gt; "</g>;
+			<a href="#L340">print_subterm</a> 1 <a href="#L640">r</a>)
+		   | [p;r] -&gt; (<a href="#L340">print_subterm</a> 1 <a href="#L645">p</a>;
+			       <m c=0>pp_print_string</m> <a href="#L339">fmt</a> <g>" -&gt; "</g>;
+			       <a href="#L340">print_subterm</a> 1 <a href="#L645">r</a>)
+      <k>in</k> <a href="#L340">print_subterm</a> 0;;
+  
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Print term with quotes.                                                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=102>pp_print_qterm</d> fmt tm =
+<a s=2>new_output_functions</a> <a s=0>output_functions</a>;
+open_tag <g>"HTML"</g>;
+open_tag <g>"HEAD"</g>;
+open_tag <g>"TITLE"</g>;
+close_tag ();
+open_tag <g>"style type=\"text/css\""</g>;
+pp_print_as <a href="#L654">fmt</a> 0 <g>".real {color:teal; background-color:white; font-weight:bold; text-align:center;} .num {color:fuchsia; background-color:white; font-weight:bold; text-align:center;} .int {color:olive; background-color:white; font-weight:bold; text-align:center;}"</g>;
+close_tag();
+close_tag();
+open_tag <g>"BODY"</g>;
+open_tag <g>"TT"</g>;
+<m c=9>pp_print_term</m> <a href="#L654">fmt</a> <a href="#L654">tm</a>;
+close_tag();
+close_tag();
+close_tag();
+<a s=3>restore_output_functions</a> <a s=0>output_functions</a>;;
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Printer for theorems.                                                     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=104>pp_print_thm</d> fmt th =
+<k>let</k> asl,tm = <a s=105>dest_thm</a> <a href="#L677">th</a> <k>in</k>
+(<k>if</k> not (<a href="#L678">asl</a> = []) <k>then</k>
+    (<k>if</k> !<m c=10>print_all_thm</m> <k>then</k>
+      (<m c=9>pp_print_term</m> <a href="#L677">fmt</a> (<a s=54>hd</a> <a href="#L678">asl</a>);
+		     <a s=82>do_list</a> (<k>fun</k> x -&gt; <m c=0>pp_print_string</m> <a href="#L677">fmt</a> <g>","</g>;
+				  pp_print_space <a href="#L677">fmt</a> ();
+				  <m c=9>pp_print_term</m> <a href="#L677">fmt</a> <a href="#L682">x</a>)
+		     (<a s=55>tl</a> <a href="#L678">asl</a>))
+      <k>else</k> <m c=0>pp_print_string</m> <a href="#L677">fmt</a> <g>"..."</g>;
+      pp_print_space <a href="#L677">fmt</a> ())
+    <k>else</k> ();
+    pp_open_hbox <a href="#L677">fmt</a>();
+
+    <m c=0>pp_print_string</m> <a href="#L677">fmt</a> <g>"|- "</g>;
+    <m c=9>pp_print_term</m> <a href="#L677">fmt</a> tm;
+    pp_close_box <a href="#L677">fmt</a> ());;
+
+<k>let</k> <d s=107>pp_print_thm'</d> = <m c=11>pp_print_thm</m>;;
+<k>let</k> <d s=109>pp_print_thm</d> fmt tm = 
+<a s=2>new_output_functions</a> <a s=0>output_functions</a>;
+open_tag <g>"HTML"</g>;
+open_tag <g>"HEAD"</g>;
+open_tag <g>"TITLE"</g>;
+close_tag();
+open_tag <g>"style type=\"text/css\""</g>;
+pp_print_as <a href="#L696">fmt</a> 0 <g>".real {color:teal; background-color:white; font-weight:bold; text-align:center;} .num {color:fuchsia; background-color:white; font-weight:bold; text-align:center;} .int {color:olive; background-color:white; font-weight:bold; text-align:center;}"</g>;
+close_tag();
+close_tag();
+open_tag <g>"BODY"</g>;
+open_tag <g>"TT"</g>;
+<m c=11>pp_print_thm</m> <a href="#L696">fmt</a> <a href="#L696">tm</a>;
+close_tag();
+close_tag();
+close_tag();
+<a s=3>restore_output_functions</a> <a s=0>output_functions</a>;;
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Print on standard output.                                                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=110>print_type</d> = <m c=6>pp_print_type</m> std_formatter;;
+<k>let</k> <d s=111>print_qtype</d> = <m c=12>pp_print_qtype</m> std_formatter;;
+<k>let</k> <d s=113>print_term</d> = <m c=9>pp_print_term</m> std_formatter;;
+<k>let</k> <d s=114>print_qterm</d> = <m c=13>pp_print_qterm</m> std_formatter;;
+<k>let</k> <d s=116>print_thm</d> = <m c=11>pp_print_thm</m> std_formatter;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Install all the printers.                                                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+#install_printer <m c=14>print_qtype</m>;;
+#install_printer <m c=15>print_qterm</m>;;
+#install_printer <m c=16>print_thm</m>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Conversions to string.                                                    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=120>print_to_string</d> printer =
+<k>let</k> sbuff = ref <g>""</g> <k>in</k>
+<k>let</k> output s m n = <a href="#L738">sbuff</a> := (!<a href="#L738">sbuff</a>)^(String.sub <a href="#L739">s</a> <a href="#L739">m</a> <a href="#L739">n</a>) <k>and</k> flush() = () <k>in</k>
+<k>let</k> fmt = make_formatter <a href="#L739">output</a> <a href="#L739">flush</a> <k>in</k>
+ignore(pp_set_max_boxes <a href="#L740">fmt</a> 100);
+<k>fun</k> i -&gt; ignore(<a href="#L737">printer</a> <a href="#L740">fmt</a> <a href="#L742">i</a>);
+ignore(pp_print_flush <a href="#L740">fmt</a> ());
+<k>let</k> s = !<a href="#L738">sbuff</a> <k>in</k> <a href="#L738">sbuff</a> := <g>""</g>; <a href="#L744">s</a>;;
+
+<k>let</k> <d s=121>string_of_type</d> = <m c=17>print_to_string</m> <m c=6>pp_print_type</m>;;
+<k>let</k> <d s=123>string_of_term</d> = <m c=17>print_to_string</m> <m c=9>pp_print_term</m>;;
+<k>let</k> <d s=124>string_of_thm</d> = <m c=17>print_to_string</m> <m c=11>pp_print_thm</m>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Print types                                                               *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=125>print_typed_var</d> tm =
+<k>let</k> s,ty = <a s=126>dest_var</a> <a href="#L754">tm</a> <k>in</k>
+<k>begin</k>
+open_tag(<g>"span class=\""</g>^(<m c=18>string_of_type</m> ty)^<g>"\""</g>);
+<m c=1>print_string</m>(<a href="#L755">s</a>);
+close_tag();
+<k>end</k> <k>in</k>
+<m c=19>install_user_printer</m>(<g>"print_typed_var"</g>, <a s=125>print_typed_var</a>);;
+set_mark_tags <k>true</k>;;
+
+<k>let</k> <d s=6>pp_print_string</d> = <a s=4>pp_print_string'</a>;;
+<k>let</k> <d s=9>print_string</d> = <a s=7>print_string'</a>;;
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[81,""],[506,"../../../../../../hol-light/printer.ml.html"],[493,"../../../../../../hol-light/lib.ml.html"],[463,"../../../../../../hol-light/basics.ml.html"],[477,"../../../../../../hol-light/fusion.ml.html"],[517,"../../../../../../hol-light/tactics.ml.html"],[464,"../../../../../../hol-light/bignum_zarith.ml.html"],[502,"../../../../../../hol-light/nums.ml.html"]];window.HOLDOC_SYMBOLS=[[0,9,0],[0,10,1],[0,18,2],[0,19,3],[0,21,4],[0,23,6],[0,764,43],[0,22,5],[0,121,7],[0,765,44],[0,127,8],[0,133,9],[0,145,10],[0,151,11],[0,156,12],[0,161,13],[1,115,25],[2,235,41],[2,93,19],[3,196,21],[1,99,23],[0,171,14],[0,180,15],[0,180,16],[2,128,25],[4,159,8],[4,154,7],[2,48,12],[0,200,17],[4,285,30],[4,247,21],[4,282,29],[5,936,120],[2,10,0],[0,212,18],[1,85,21],[0,220,19],[6,23,7],[6,134,40],[6,154,47],[6,122,34],[6,130,38],[0,228,20],[0,237,21],[3,106,12],[2,210,37],[2,118,23],[2,70,16],[0,248,22],[3,336,47],[3,98,9],[1,160,32],[4,410,41],[4,405,40],[2,38,10],[2,43,11],[0,260,23],[0,270,24],[0,270,25],[0,270,26],[2,247,44],[2,240,42],[0,291,27],[7,242,29],[3,360,58],[4,234,19],[3,400,61],[1,139,29],[2,150,28],[3,121,15],[2,28,7],[3,439,66],[3,366,59],[0,338,28],[1,271,56],[6,88,28],[2,373,65],[3,356,57],[3,75,5],[1,214,48],[3,430,65],[4,657,72],[2,336,61],[6,79,25],[2,375,66],[6,126,36],[6,53,20],[1,78,17],[1,18,6],[2,274,48],[3,342,51],[1,71,13],[2,156,29],[1,121,26],[1,127,27],[4,245,20],[4,249,22],[4,288,31],[3,390,60],[4,251,23],[2,61,14],[2,55,13],[0,654,29],[1,288,58],[0,677,30],[4,488,50],[1,145,30],[0,695,31],[1,697,62],[0,696,32],[0,719,33],[0,720,34],[1,214,49],[0,721,35],[0,722,36],[1,686,60],[0,723,37],[1,725,65],[1,727,67],[1,728,68],[0,737,38],[0,746,39],[1,734,69],[0,747,40],[0,748,41],[0,754,42],[4,279,28],[1,748,70],[1,269,52]];window.HOLDOC_SETS=[[5,6],[8,9],[14,16],[21,51],[12,67],[59,74],[22,79],[10,93],[11,94],[73,103],[13,106],[104,108,109],[23,112],[102,115],[111,117],[114,118],[116,119],[120,122],[121,127],[57,128]];</script>
+<script src="../../../../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/trig/cos_eval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/trig/cos_eval.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/trig/cos_eval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (76)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Cos_eval">Cos_eval</a></li>
+<li class="k-value"><a href="#L40" title="Cos_eval.two_pi_array">two_pi_array</a></li>
+<li class="k-value"><a href="#L50" title="Cos_eval.pi32_array">pi32_array</a></li>
+<li class="k-value"><a href="#L63" title="Cos_eval.neg_pi_array">neg_pi_array</a></li>
+<li class="k-value"><a href="#L67" title="Cos_eval.neg_pi_le_pi_lo_array">neg_pi_le_pi_lo_array</a></li>
+<li class="k-value"><a href="#L77" title="Cos_eval.two_pi_high">two_pi_high</a></li>
+<li class="k-value"><a href="#L77" title="Cos_eval.two_pi_low">two_pi_low</a></li>
+<li class="k-value"><a href="#L91" title="Cos_eval.f_pi">f_pi</a></li>
+<li class="k-value"><a href="#L92" title="Cos_eval.f_2_pi">f_2_pi</a></li>
+<li class="k-value"><a href="#L93" title="Cos_eval.f_pi_2">f_pi_2</a></li>
+<li class="k-value"><a href="#L96" title="Cos_eval.th_rule">th_rule</a></li>
+<li class="k-value"><a href="#L97" title="Cos_eval.case_rule">case_rule</a></li>
+<li class="k-theorem"><a href="#L101" title="Cos_eval.cos_minus_pi">cos_minus_pi</a></li>
+<li class="k-theorem"><a href="#L106" title="Cos_eval.cos_pi_minus">cos_pi_minus</a></li>
+<li class="k-theorem"><a href="#L110" title="Cos_eval.cos_2pi_minus">cos_2pi_minus</a></li>
+<li class="k-theorem"><a href="#L115" title="Cos_eval.cos_full_interval">cos_full_interval</a></li>
+<li class="k-value"><a href="#L118" title="Cos_eval.cos_case_neg1">cos_case_neg1</a></li>
+<li class="k-theorem"><a href="#L122" title="Cos_eval.cos_reduction_0_pi_1">cos_reduction_0_pi_1</a></li>
+<li class="k-value"><a href="#L139" title="Cos_eval.cos_case0">cos_case0</a></li>
+<li class="k-theorem"><a href="#L142" title="Cos_eval.cos_reduction_0_pi_2">cos_reduction_0_pi_2</a></li>
+<li class="k-value"><a href="#L171" title="Cos_eval.cos_case1">cos_case1</a></li>
+<li class="k-theorem"><a href="#L174" title="Cos_eval.cos_reduction_0_pi_2a">cos_reduction_0_pi_2a</a></li>
+<li class="k-value"><a href="#L204" title="Cos_eval.cos_case2">cos_case2</a></li>
+<li class="k-theorem"><a href="#L207" title="Cos_eval.cos_reduction_0_pi_2b">cos_reduction_0_pi_2b</a></li>
+<li class="k-value"><a href="#L231" title="Cos_eval.cos_case3">cos_case3</a></li>
+<li class="k-theorem"><a href="#L234" title="Cos_eval.cos_reduction_neg_pi_0_1">cos_reduction_neg_pi_0_1</a></li>
+<li class="k-value"><a href="#L252" title="Cos_eval.cos_case4">cos_case4</a></li>
+<li class="k-theorem"><a href="#L255" title="Cos_eval.cos_reduction_neg_pi_0_2">cos_reduction_neg_pi_0_2</a></li>
+<li class="k-value"><a href="#L274" title="Cos_eval.cos_case5">cos_case5</a></li>
+<li class="k-theorem"><a href="#L277" title="Cos_eval.cos_reduction_neg_pi_0_2a">cos_reduction_neg_pi_0_2a</a></li>
+<li class="k-value"><a href="#L295" title="Cos_eval.cos_case6">cos_case6</a></li>
+<li class="k-theorem"><a href="#L298" title="Cos_eval.cos_reduction_neg_pi_0_2b">cos_reduction_neg_pi_0_2b</a></li>
+<li class="k-value"><a href="#L316" title="Cos_eval.cos_case7">cos_case7</a></li>
+<li class="k-value"><a href="#L322" title="Cos_eval.cos_high_trivial">cos_high_trivial</a></li>
+<li class="k-value"><a href="#L326" title="Cos_eval.cos_low_trivial">cos_low_trivial</a></li>
+<li class="k-value"><a href="#L330" title="Cos_eval.interval_neg_pi_0">interval_neg_pi_0</a></li>
+<li class="k-value"><a href="#L335" title="Cos_eval.reduction_high_neg">reduction_high_neg</a></li>
+<li class="k-value"><a href="#L339" title="Cos_eval.reduction_low_neg">reduction_low_neg</a></li>
+<li class="k-value"><a href="#L343" title="Cos_eval.reduction_high_0_pi">reduction_high_0_pi</a></li>
+<li class="k-value"><a href="#L355" title="Cos_eval.reduction_low_0_pi">reduction_low_0_pi</a></li>
+<li class="k-value"><a href="#L367" title="Cos_eval.reduction_high_pi_2pi_1">reduction_high_pi_2pi_1</a></li>
+<li class="k-value"><a href="#L382" title="Cos_eval.reduction_low_pi_2pi_1">reduction_low_pi_2pi_1</a></li>
+<li class="k-value"><a href="#L397" title="Cos_eval.reduction_high_pi_2pi_2">reduction_high_pi_2pi_2</a></li>
+<li class="k-value"><a href="#L413" title="Cos_eval.reduction_low_pi_2pi_2">reduction_low_pi_2pi_2</a></li>
+<li class="k-value"><a href="#L434" title="Cos_eval.reduction_zero_th">reduction_zero_th</a></li>
+<li class="k-value"><a href="#L438" title="Cos_eval.reduction_neg_th">reduction_neg_th</a></li>
+<li class="k-value"><a href="#L460" title="Cos_eval.reduction_pos_th">reduction_pos_th</a></li>
+<li class="k-value"><a href="#L482" title="Cos_eval.a_neg_pi_correction">a_neg_pi_correction</a></li>
+<li class="k-value"><a href="#L491" title="Cos_eval.a_pi_correction1">a_pi_correction1</a></li>
+<li class="k-value"><a href="#L491" title="Cos_eval.a_pi_correction2">a_pi_correction2</a></li>
+<li class="k-value"><a href="#L497" title="Cos_eval.ab_sum1_correction">ab_sum1_correction</a></li>
+<li class="k-value"><a href="#L504" title="Cos_eval.ab_sum2_correction">ab_sum2_correction</a></li>
+<li class="k-value"><a href="#L510" title="Cos_eval.ab_sum3_correction">ab_sum3_correction</a></li>
+<li class="k-value"><a href="#L518" title="Cos_eval.ab_sum4_correction">ab_sum4_correction</a></li>
+<li class="k-value"><a href="#L524" title="Cos_eval.a_b_correction">a_b_correction</a></li>
+<li class="k-value"><a href="#L531" title="Cos_eval.a1_case1">a1_case1</a></li>
+<li class="k-value"><a href="#L534" title="Cos_eval.a1_case2">a1_case2</a></li>
+<li class="k-value"><a href="#L537" title="Cos_eval.b1_interval_0_pi_1">b1_interval_0_pi_1</a></li>
+<li class="k-value"><a href="#L541" title="Cos_eval.b1_interval_0_pi_2">b1_interval_0_pi_2</a></li>
+<li class="k-value"><a href="#L546" title="Cos_eval.b1_interval_pi_2pi">b1_interval_pi_2pi</a></li>
+<li class="k-value"><a href="#L551" title="Cos_eval.b1_interval_neg_pi_0">b1_interval_neg_pi_0</a></li>
+<li class="k-value"><a href="#L563" title="Cos_eval.eval_high_0_pi">eval_high_0_pi</a></li>
+<li class="k-value"><a href="#L589" title="Cos_eval.eval_low_0_pi">eval_low_0_pi</a></li>
+<li class="k-value"><a href="#L615" title="Cos_eval.eval_high_neg_pi_0">eval_high_neg_pi_0</a></li>
+<li class="k-value"><a href="#L626" title="Cos_eval.eval_low_neg_pi_0">eval_low_neg_pi_0</a></li>
+<li class="k-value"><a href="#L637" title="Cos_eval.eval_high_pi_2pi">eval_high_pi_2pi</a></li>
+<li class="k-value"><a href="#L677" title="Cos_eval.eval_low_pi_2pi">eval_low_pi_2pi</a></li>
+<li class="k-value"><a href="#L724" title="Cos_eval.get_i">get_i</a></li>
+<li class="k-value"><a href="#L736" title="Cos_eval.reduction_zero">reduction_zero</a></li>
+<li class="k-value"><a href="#L741" title="Cos_eval.reduction_neg">reduction_neg</a></li>
+<li class="k-value"><a href="#L764" title="Cos_eval.reduction_pos">reduction_pos</a></li>
+<li class="k-value"><a href="#L786" title="Cos_eval.correct_neg_pi">correct_neg_pi</a></li>
+<li class="k-value"><a href="#L799" title="Cos_eval.correct_pi">correct_pi</a></li>
+<li class="k-value"><a href="#L816" title="Cos_eval.correct_ab_sum">correct_ab_sum</a></li>
+<li class="k-value"><a href="#L857" title="Cos_eval.correct_ab">correct_ab</a></li>
+<li class="k-value"><a href="#L880" title="Cos_eval.float_interval_cos">float_interval_cos</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li><li><a href="../arith/interval_arith.hl.html">Formal_ineqs/arith/interval_arith.hl</a></li><li><a href="atn_eval.hl.html">Formal_ineqs/trig/atn_eval.hl</a></li><li><a href="cos_bounds_eval.hl.html">Formal_ineqs/trig/cos_bounds_eval.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../arith/eval_interval.hl.html">HOL Light: Formal_ineqs/arith/eval_interval.hl</a></li><li><a href="sin_eval.hl.html">HOL Light: Formal_ineqs/trig/sin_eval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="1250"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Formal interval evaluation of functions: cos                               *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="../misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+<a s=0>needs</a> <a href="../arith/interval_arith.hl.html"><g>"Formal_ineqs/arith/interval_arith.hl"</g></a>;;
+<a s=0>needs</a> <a href="atn_eval.hl.html"><g>"Formal_ineqs/trig/atn_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="cos_bounds_eval.hl.html"><g>"Formal_ineqs/trig/cos_bounds_eval.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Cos_eval_sig =
+  <k>sig</k>
+    <k>val</k> float_interval_cos : int -&gt; thm -&gt; thm
+  <k>end</k>;;
+
+<k>module</k> <d s=1>Cos_eval</d> : Cos_eval_sig = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Float_theory</a>;;
+<k>open</k> <a s=4>Interval_arith</a>;;
+<k>open</k> <a s=5>More_float</a>;;
+<k>open</k> <a s=6>Arith_float</a>;;
+<k>open</k> <a s=7>Atn_eval</a>;;
+<k>open</k> <a s=8>Cos_bounds_eval</a>;;
+<k>open</k> <a s=9>Misc_vars</a>;;
+
+<a s=10>prioritize_real</a>();;
+
+
+<c>(* Interval approximations of 2 * pi:                                  *)</c>
+<c>(* (|- interval_arith (&amp;2 * pi) (lo, hi), |- hi - lo &lt;= t, (lo, hi))   *)</c>
+<k>let</k> <d s=11>two_pi_array</d> = 
+  <k>let</k> n = Array.length <a s=12>pi_approx_array</a> <k>in</k>
+  <k>let</k> pi = pi_approx_array.(<a href="#L41">n</a> - 1) <k>in</k>
+  <k>let</k> two_pi = <a s=13>float_interval_mul</a> <a href="#L41">n</a> <a s=14>two_interval</a> <a href="#L42">pi</a> <k>in</k>
+    Array.init (<a href="#L41">n</a> - 1) (<k>fun</k> i -&gt; 
+			  <k>let</k> th = <a s=15>float_interval_round</a> <a href="#L44">i</a> <a href="#L43">two_pi</a> <k>in</k>
+			  <k>let</k> _, bounds = <a s=16>dest_interval_arith</a> (<a s=17>concl</a> <a href="#L45">th</a>) <k>in</k>
+			  <k>let</k> lo_tm, hi_tm = <a s=18>dest_pair</a> bounds <k>in</k>
+			    <a href="#L45">th</a>, <a s=19>float_sub_hi</a> <a href="#L44">i</a> hi_tm <a href="#L47">lo_tm</a>, (<a href="#L47">lo_tm</a>, hi_tm));;
+
+<k>let</k> <d s=20>pi32_array</d> =
+  <k>let</k> n = Array.length <a s=12>pi_approx_array</a> <k>in</k>
+  <k>let</k> pi = pi_approx_array.(<a href="#L51">n</a> - 1) <k>in</k>
+  <k>let</k> three = <a s=21>mk_float_interval_small_num</a> 3 <k>in</k>
+  <k>let</k> pi32 = <a s=22>float_interval_div</a> <a href="#L51">n</a> (<a s=13>float_interval_mul</a> <a href="#L51">n</a> <a href="#L53">three</a> <a href="#L52">pi</a>) <a s=14>two_interval</a> <k>in</k>
+    Array.init (<a href="#L51">n</a> - 1) (<k>fun</k> i -&gt; 
+			  <k>let</k> th = <a s=15>float_interval_round</a> <a href="#L55">i</a> <a href="#L54">pi32</a> <k>in</k>
+			  <k>let</k> _, bounds = <a s=16>dest_interval_arith</a> (<a s=17>concl</a> <a href="#L56">th</a>) <k>in</k>
+			  <k>let</k> lo_tm, hi_tm = <a s=18>dest_pair</a> bounds <k>in</k>
+			    <a href="#L56">th</a>, (<a href="#L58">lo_tm</a>, hi_tm));;
+
+
+<c>(* Interval approximations of -pi *)</c>
+<k>let</k> <d s=23>neg_pi_array</d> =
+  <k>let</k> n = Array.length <a s=12>pi_approx_array</a> <k>in</k>
+  Array.init <a href="#L64">n</a> (<k>fun</k> i -&gt; <a s=24>float_interval_neg</a> pi_approx_array.(<a href="#L65">i</a>));;
+
+<k>let</k> <d s=25>neg_pi_le_pi_lo_array</d> =
+  <k>let</k> th = <a s=26>prove</a>(<t>`(<m c=0>&amp;</m>0 <m c=1>&lt;=</m> lo &lt;=&gt; <a s=32>T</a>) <a s=33>==&gt;</a> <m c=2>--</m><a s=36>pi</a> <m c=1>&lt;=</m> lo`</t>, <a s=37>MP_TAC</a> <a s=38>PI_POS_LE</a> <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>) <k>in</k>
+  <k>let</k> n = Array.length <a s=12>pi_approx_array</a> <k>in</k>
+    Array.init <a href="#L69">n</a> (<k>fun</k> i -&gt;
+		    <k>let</k> lo = (<a s=42>rand</a> <a s=43>o</a> <a s=44>rator</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) pi_approx_array.(<a href="#L70">i</a>) <k>in</k>
+		    <k>let</k> lo_ge0 = <a s=45>float_ge0</a> <a href="#L71">lo</a> <k>in</k>
+		      <a s=46>MATCH_MP</a> <a href="#L68">th</a> <a href="#L72">lo_ge0</a>);;
+
+
+<c>(* Theorems of the form: |- &amp;2 * pi &lt;= high, |- &amp;0 &lt;= low *)</c>
+<k>let</k> <d s=47>two_pi_high</d>, <d s=48>two_pi_low</d> =
+  <k>let</k> interval_pos = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (float_num <a s=50>F</a> n e, f) 
+			   <a s=33>==&gt;</a> x <m c=1>&lt;=</m> f <a s=51>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;=</m> (float_num <a s=50>F</a> n e)`</t>,
+			   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> 
+			     <a s=37>MP_TAC</a> (<a s=54>SPECL</a>[<t>`n:num`</t>; <t>`e:num`</t>] <a s=55>FLOAT_F_POS</a>) <a s=39>THEN</a>
+			     <m c=3>REAL_ARITH_TAC</m>) <k>in</k>
+  <k>let</k> two_pi_list = Array.to_list <a s=11>two_pi_array</a> <k>in</k>
+  <k>let</k> ths1 = <a s=56>map</a> (<k>fun</k> (th,_,_) -&gt; <a s=57>CONJUNCTS</a> (<a s=46>MATCH_MP</a> <a href="#L78">interval_pos</a> <a href="#L84">th</a>)) <a href="#L83">two_pi_list</a> <k>in</k>
+  <k>let</k> list1, list2 = <a s=58>unzip</a> (<a s=56>map</a> <a s=59>pair_of_list</a> <a href="#L84">ths1</a>) <k>in</k>
+    Array.of_list <a href="#L85">list1</a>, Array.of_list list2;;
+
+  
+<c>(**********)</c>				   
+
+<k>let</k> <d s=60>f_pi</d> = 3.14159265358979323846 <k>and</k>
+    <d s=61>f_2_pi</d> = 6.28318530717958647693 <k>and</k>
+    <d s=62>f_pi_2</d> = 1.57079632679489661923;;
+
+
+<k>let</k> <d s=63>th_rule</d> = <a s=64>UNDISCH_ALL</a> <a s=43>o</a> <a s=65>PURE_REWRITE_RULE</a>[<a s=66>GSYM</a> <a s=67>IMP_IMP</a>] <a s=43>o</a> <a s=68>SPEC_ALL</a>;;
+<k>let</k> <d s=69>case_rule</d> = <a s=65>PURE_REWRITE_RULE</a>[<a s=70>NOT_CLAUSES</a>; <a s=66>GSYM</a> <a s=71>float1_eq</a>; <a s=72>FLOAT_NEG</a>] <a s=43>o</a> <m c=4>th_rule</m>;;
+
+<c>(* cos cases *)</c>
+
+<k>let</k> <d s=75>cos_minus_pi</d> = <a s=26>prove</a>(<t>`<a s=76>!</a><v>x</v>. <a s=77>cos</a> (<v>x</v> <m c=5>-</m> <a s=36>pi</a>) = <m c=2>--</m> <a s=77>cos</a> <v>x</v>`</t>,
+			 <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> (<a s=83>SPEC</a> <t>`x <m c=5>-</m> <a s=36>pi</a>`</t> <a s=84>COS_PERIODIC</a>)] <a s=39>THEN</a>
+			   <a s=52>REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`a <m c=5>-</m> b <m c=7>+</m> <m c=0>&amp;</m>2 <m c=8>*</m> b = a <m c=7>+</m> b`</t>] <a s=39>THEN</a>
+			   <a s=52>REWRITE_TAC</a>[<a s=94>COS_PERIODIC_PI</a>]);;
+
+<k>let</k> <d s=95>cos_pi_minus</d> = <a s=26>prove</a>(<t>`<a s=76>!</a><v>x</v>. <a s=77>cos</a> (<a s=36>pi</a> <m c=5>-</m> <v>x</v>) = <m c=2>--</m> <a s=77>cos</a> <v>x</v>`</t>,
+			 <a s=82>ONCE_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`a <m c=5>-</m> b = <m c=2>--</m>(b <m c=5>-</m> a)`</t>] <a s=39>THEN</a>
+			   <a s=52>REWRITE_TAC</a>[<a s=96>COS_NEG</a>; <a s=75>cos_minus_pi</a>]);;
+
+<k>let</k> <d s=97>cos_2pi_minus</d> = <a s=26>prove</a>(<t>`<a s=77>cos</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=5>-</m> x) = <a s=77>cos</a> x`</t>,
+			  <a s=52>REWRITE_TAC</a>[<a s=98>COS_EQ</a>] <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<m c=0>&amp;</m>1`</t> <a s=39>THEN</a>
+			    <a s=52>REWRITE_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<c>(* -1 *)</c>
+<k>let</k> <d s=101>cos_full_interval</d> = <a s=26>prove</a>(<t>`<a s=76>!</a><v>x</v>. <a s=49>interval_arith</a> (<a s=77>cos</a> <v>x</v>) (<m c=2>--</m> <m c=0>&amp;</m>1, <m c=0>&amp;</m>1)`</t>,
+			      <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>; <a s=102>COS_BOUNDS</a>]);;
+
+<k>let</k> <d s=103>cos_case_neg1</d> = <m c=9>case_rule</m> <a s=101>cos_full_interval</a>;;
+
+  
+<c>(* 0 *)</c>
+<k>let</k> <d s=105>cos_reduction_0_pi_1</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				   (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+				    <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				   <a s=49>interval_arith</a> a1 (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+				   b1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a>
+				   <a s=77>cos</a> a1 <m c=1>&lt;=</m> high <a s=51>/\</a> low <m c=1>&lt;=</m> <a s=77>cos</a> b1
+				   <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (low, high)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=53>interval_arith</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=110>APPROX_INTERVAL</a> <a s=39>THEN</a>
+     <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> b1`</t> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> a1`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <a s=77>cos</a> (x <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> k)`</t> (<k>fun</k> th -&gt; <a s=52>REWRITE_TAC</a>[<a href="#L132">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=98>COS_EQ</a>] <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<m c=2>--</m>k:<a s=114>real</a>`</t> <a s=39>THEN</a> <a s=115>ASM_SIMP_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a>
+	 <m c=3>REAL_ARITH_TAC</m>;
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=117>CONJ_TAC</a> <a s=39>THEN</a> <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=121>cos_case0</d> = <m c=9>case_rule</m> <a s=105>cos_reduction_0_pi_1</a>;;
+
+<c>(* 1 *)</c>
+<k>let</k> <d s=122>cos_reduction_0_pi_2</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				   (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+				    <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				   <a s=49>interval_arith</a> a1 (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+				   b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <a s=51>/\</a>
+				   <a s=77>cos</a> a1 <m c=1>&lt;=</m> high1 <a s=51>/\</a> <a s=77>cos</a> b1 <m c=1>&lt;=</m> high2 <a s=51>/\</a>
+				   max high1 high2 = high
+				       <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (<m c=2>--</m> <m c=0>&amp;</m>1, high)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>; <a s=102>COS_BOUNDS</a>] <a s=39>THEN</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`max (<a s=77>cos</a> a1) (<a s=77>cos</a> b1)`</t> <a s=39>THEN</a>
+     <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [ <a s=116>ALL_TAC</a>; <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m> ] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=124>REAL_LE_MAX</a>] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <a s=77>cos</a> (x <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> k)`</t> (<k>fun</k> th -&gt; <a s=52>REWRITE_TAC</a>[<a href="#L154">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=98>COS_EQ</a>] <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<m c=2>--</m>k:<a s=114>real</a>`</t> <a s=39>THEN</a> <a s=115>ASM_SIMP_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a>
+	 <m c=3>REAL_ARITH_TAC</m>;
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=125>ASM_CASES_TAC</a> <t>`x <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> k <m c=1>&lt;=</m> <a s=36>pi</a>`</t> <a s=113>THENL</a> [
+       <a s=126>DISJ1_TAC</a> <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>;
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=127>DISJ2_TAC</a> <a s=39>THEN</a>
+     <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=75>cos_minus_pi</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=129>cos_case1</d> = <m c=9>case_rule</m> <a s=122>cos_reduction_0_pi_2</a>;;
+
+<c>(* 2 *)</c>
+<k>let</k> <d s=130>cos_reduction_0_pi_2a</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				    (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+				     <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				    <a s=49>interval_arith</a> a1 (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+				    a1 <m c=7>+</m> b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <a s=51>/\</a>
+				    <a s=77>cos</a> a1 <m c=1>&lt;=</m> high
+				    <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (<m c=2>--</m> <m c=0>&amp;</m>1, high)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=122>cos_reduction_0_pi_2</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a:<a s=114>real</a>`</t>; <t>`b:<a s=114>real</a>`</t>; <t>`a1:<a s=114>real</a>`</t>; <t>`b1:<a s=114>real</a>`</t>; <t>`high:<a s=114>real</a>`</t>; <t>`high:<a s=114>real</a>`</t>] <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[<a s=133>REAL_MAX_ACI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[];
+       <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>;
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> a1`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=125>ASM_CASES_TAC</a> <t>`b1 <m c=1>&lt;=</m> <a s=36>pi</a>`</t> <a s=113>THENL</a> [
+       <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>;
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=75>cos_minus_pi</a>] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> (a1 <m c=5>-</m> <a s=36>pi</a>) = <a s=77>cos</a> (<a s=36>pi</a> <m c=5>-</m> a1)`</t> (<k>fun</k> th -&gt; <a s=52>REWRITE_TAC</a>[<a href="#L197">th</a>]) <a s=113>THENL</a> [
+       <a s=82>ONCE_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`a1 <m c=5>-</m> <a s=36>pi</a> = <m c=2>--</m>(<a s=36>pi</a> <m c=5>-</m> a1)`</t>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=96>COS_NEG</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=134>cos_case2</d> = <m c=9>case_rule</m> <a s=130>cos_reduction_0_pi_2a</a>;;
+
+<c>(* 3 *)</c>
+<k>let</k> <d s=135>cos_reduction_0_pi_2b</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				    (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+				     <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				    <a s=49>interval_arith</a> a1 (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+				    b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <a s=51>/\</a> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=1>&lt;=</m> a1 <m c=7>+</m> b1 <a s=51>/\</a>
+				    <a s=77>cos</a> b1 <m c=1>&lt;=</m> high
+				    <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (<m c=2>--</m> <m c=0>&amp;</m>1, high)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=122>cos_reduction_0_pi_2</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a:<a s=114>real</a>`</t>; <t>`b:<a s=114>real</a>`</t>; <t>`a1:<a s=114>real</a>`</t>; <t>`b1:<a s=114>real</a>`</t>; <t>`high:<a s=114>real</a>`</t>; <t>`high:<a s=114>real</a>`</t>] <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[<a s=133>REAL_MAX_ACI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> b1`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=75>cos_minus_pi</a>] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> (a1 <m c=5>-</m> <a s=36>pi</a>) = <a s=77>cos</a> (<a s=36>pi</a> <m c=5>-</m> a1)`</t> (<k>fun</k> th -&gt; <a s=52>REWRITE_TAC</a>[<a href="#L224">th</a>]) <a s=113>THENL</a> [
+       <a s=82>ONCE_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`a1 <m c=5>-</m> <a s=36>pi</a> = <m c=2>--</m>(<a s=36>pi</a> <m c=5>-</m> a1)`</t>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=96>COS_NEG</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=136>cos_case3</d> = <m c=9>case_rule</m> <a s=135>cos_reduction_0_pi_2b</a>;;
+     
+<c>(* 4 *)</c>
+<k>let</k> <d s=137>cos_reduction_neg_pi_0_1</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				       (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+					<a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				       <a s=49>interval_arith</a> a1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0) <a s=51>/\</a>
+				       (b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>0 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a>
+				       low <m c=1>&lt;=</m> <a s=77>cos</a> a1 <a s=51>/\</a> <a s=77>cos</a> b1 <m c=1>&lt;=</m> high
+				       <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (low, high)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=138>INTERVAL_NEG_EQ</a>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=105>cos_reduction_0_pi_1</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`a1 <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b1 <m c=7>+</m> <a s=36>pi</a>`</t>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=39>THEN</a> <a s=139>TRY</a> (<a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>) <a s=39>THEN</a>
+     <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+     ]);;
+
+<k>let</k> <d s=141>cos_case4</d> = <m c=9>case_rule</m> <a s=137>cos_reduction_neg_pi_0_1</a>;;
+
+<c>(* 5 (not used in computations) *)</c>
+<k>let</k> <d s=142>cos_reduction_neg_pi_0_2</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+				       (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+					<a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+				       <a s=49>interval_arith</a> a1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0) <a s=51>/\</a>
+				       b1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a>
+				       low1 <m c=1>&lt;=</m> <a s=77>cos</a> a1 <a s=51>/\</a> low2 <m c=1>&lt;=</m> <a s=77>cos</a> b1 <a s=51>/\</a>
+				       min low1 low2 = low
+				       <a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (low, <m c=0>&amp;</m>1)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=138>INTERVAL_NEG_EQ</a>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=122>cos_reduction_0_pi_2</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`a1 <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b1 <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`<m c=2>--</m>low1`</t>; <t>`<m c=2>--</m>low2`</t>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=39>THEN</a> <a s=139>TRY</a> (<a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>) <a s=39>THEN</a>
+     <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+     ]);;
+
+<k>let</k> <d s=143>cos_case5</d> = <m c=9>case_rule</m> <a s=142>cos_reduction_neg_pi_0_2</a>;;
+
+<c>(* 6 *)</c>     
+<k>let</k> <d s=144>cos_reduction_neg_pi_0_2a</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+					(<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+					 <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+					<a s=49>interval_arith</a> a1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0) <a s=51>/\</a>
+					b2 = <m c=2>--</m>b1 <a s=51>/\</a> (a1 <m c=1>&lt;=</m> b2 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a>
+					low <m c=1>&lt;=</m> <a s=77>cos</a> a1
+					<a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (low, <m c=0>&amp;</m>1)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=138>INTERVAL_NEG_EQ</a>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=130>cos_reduction_0_pi_2a</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b1 <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`a1 <m c=7>+</m> <a s=36>pi</a>`</t>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=39>THEN</a> <a s=139>TRY</a> (<a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>) <a s=39>THEN</a>
+     <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+     ]);;
+
+<k>let</k> <d s=145>cos_case6</d> = <m c=9>case_rule</m> <a s=144>cos_reduction_neg_pi_0_2a</a>;;
+
+<c>(* 7 *)</c>
+<k>let</k> <d s=146>cos_reduction_neg_pi_0_2b</d> = <a s=26>prove</a>(<t>`<a s=49>interval_arith</a> x (a,b) <a s=51>/\</a>
+					(<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> 
+					 <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1) <a s=51>/\</a>
+					<a s=49>interval_arith</a> a1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0) <a s=51>/\</a>
+					b1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a> b2 = <m c=2>--</m>b1 <a s=51>/\</a> (a1 <m c=1>&lt;=</m> b2 &lt;=&gt; <a s=50>F</a>) <a s=51>/\</a>
+					low <m c=1>&lt;=</m> <a s=77>cos</a> b1
+					<a s=33>==&gt;</a> <a s=49>interval_arith</a> (<a s=77>cos</a> x) (low, <m c=0>&amp;</m>1)`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=82>ONCE_REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=138>INTERVAL_NEG_EQ</a>] <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> (<a s=131>GEN_ALL</a> <a s=135>cos_reduction_0_pi_2b</a>) <a s=39>THEN</a>
+     <a s=132>MAP_EVERY</a> <a s=99>EXISTS_TAC</a> [<t>`a <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`a1 <m c=7>+</m> <a s=36>pi</a>`</t>; <t>`b1 <m c=7>+</m> <a s=36>pi</a>`</t>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=94>COS_PERIODIC_PI</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> <a s=117>CONJ_TAC</a> <a s=39>THEN</a> <a s=139>TRY</a> (<a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>) <a s=39>THEN</a>
+     <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a> <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+       <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(a <m c=7>+</m> <a s=36>pi</a>) <m c=7>+</m> b = (a <m c=7>+</m> b) <m c=7>+</m> <a s=36>pi</a>`</t>; <a s=140>REAL_LE_RADD</a>];
+     ]);;
+
+<k>let</k> <d s=147>cos_case7</d> = <m c=9>case_rule</m> <a s=146>cos_reduction_neg_pi_0_2b</a>;;
+
+<c>(* ---------------------------- *)</c>
+<c>(* Reduction to [0, pi / 2]     *)</c>
+<c>(* ---------------------------- *)</c>
+
+<k>let</k> <d s=148>cos_high_trivial</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=77>cos</a> x <m c=1>&lt;=</m> <m c=0>&amp;</m>1`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=102>COS_BOUNDS</a>]);;
+
+<k>let</k> <d s=149>cos_low_trivial</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<m c=2>--</m> <m c=0>&amp;</m>1 <m c=1>&lt;=</m> <a s=77>cos</a> x`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=102>COS_BOUNDS</a>]);;
+
+<k>let</k> <d s=150>interval_neg_pi_0</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0) <a s=51>/\</a> y = <m c=2>--</m>x
+      <a s=33>==&gt;</a> <a s=49>interval_arith</a> y (<m c=0>&amp;</m>0, <a s=36>pi</a>)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=151>reduction_high_neg</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`y = <m c=2>--</m>x <a s=51>/\</a> <a s=77>cos</a> y <m c=1>&lt;=</m> high <a s=33>==&gt;</a> <a s=77>cos</a> x <m c=1>&lt;=</m> high`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[<a s=96>COS_NEG</a>]);;
+
+<k>let</k> <d s=152>reduction_low_neg</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`y = <m c=2>--</m>x <a s=51>/\</a> low <m c=1>&lt;=</m> <a s=77>cos</a> y <a s=33>==&gt;</a> low <m c=1>&lt;=</m> <a s=77>cos</a> x`</t>,
+   <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[<a s=96>COS_NEG</a>]);;
+
+<k>let</k> <d s=153>reduction_high_0_pi</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> <a s=36>pi</a> (lo, hi) <a s=51>/\</a>
+     hi <m c=5>-</m> x <m c=1>&lt;=</m> t <a s=51>/\</a> t <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a>
+     r <m c=1>&lt;=</m> <a s=77>cos</a> t <a s=51>/\</a> high = <m c=2>--</m>r
+	 <a s=33>==&gt;</a> <a s=77>cos</a> x <m c=1>&lt;=</m> high`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<m c=2>--</m><a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[<a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=95>cos_pi_minus</a>] <a s=39>THEN</a> 
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=154>reduction_low_0_pi</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<m c=0>&amp;</m>0, <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> <a s=36>pi</a> (lo, hi) <a s=51>/\</a>
+     t <m c=1>&lt;=</m> lo <m c=5>-</m> x <a s=51>/\</a> (<m c=0>&amp;</m>0 <m c=1>&lt;=</m> t &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a>
+     <a s=77>cos</a> t <m c=1>&lt;=</m> r <a s=51>/\</a> low = <m c=2>--</m>r
+	 <a s=33>==&gt;</a> low <m c=1>&lt;=</m> <a s=77>cos</a> x`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<m c=2>--</m><a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[<a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=52>REWRITE_TAC</a>[<a s=66>GSYM</a> <a s=95>cos_pi_minus</a>] <a s=39>THEN</a> 
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=155>reduction_high_pi_2pi_1</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<a s=36>pi</a>, <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     t <m c=1>&lt;=</m> lo <m c=5>-</m> x <a s=51>/\</a> (<m c=0>&amp;</m>0 <m c=1>&lt;=</m> t &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a>
+     <a s=77>cos</a> t <m c=1>&lt;=</m> r
+     <a s=33>==&gt;</a> <a s=77>cos</a> x <m c=1>&lt;=</m> r`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <a s=77>cos</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=5>-</m> x)`</t> (<k>fun</k> th -&gt; <a s=82>ONCE_REWRITE_TAC</a>[<a href="#L375">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=97>cos_2pi_minus</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=156>reduction_low_pi_2pi_1</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<a s=36>pi</a>, <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     hi <m c=5>-</m> x <m c=1>&lt;=</m> t <a s=51>/\</a> t <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a>
+     r <m c=1>&lt;=</m> <a s=77>cos</a> t
+     <a s=33>==&gt;</a> r <m c=1>&lt;=</m> <a s=77>cos</a> x`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <a s=77>cos</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=5>-</m> x)`</t> (<k>fun</k> th -&gt; <a s=82>ONCE_REWRITE_TAC</a>[<a href="#L390">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=97>cos_2pi_minus</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=157>reduction_high_pi_2pi_2</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<a s=36>pi</a>, <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> <a s=36>pi</a> (lo, hi) <a s=51>/\</a>
+     x <m c=5>-</m> lo <m c=1>&lt;=</m> t <a s=51>/\</a> t <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a>
+     r <m c=1>&lt;=</m> <a s=77>cos</a> t <a s=51>/\</a> high = <m c=2>--</m>r
+     <a s=33>==&gt;</a> <a s=77>cos</a> x <m c=1>&lt;=</m> high`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <m c=2>--</m><a s=77>cos</a> (x <m c=5>-</m> <a s=36>pi</a>)`</t> (<k>fun</k> th -&gt; <a s=82>ONCE_REWRITE_TAC</a>[<a href="#L404">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=75>cos_minus_pi</a>; <a s=158>REAL_NEG_NEG</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[<a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=159>reduction_low_pi_2pi_2</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> x (<a s=36>pi</a>, <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <a s=51>/\</a>
+     <a s=49>interval_arith</a> <a s=36>pi</a> (lo, hi) <a s=51>/\</a>
+     t <m c=1>&lt;=</m> x <m c=5>-</m> hi <a s=51>/\</a> (<m c=0>&amp;</m>0 <m c=1>&lt;=</m> t &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a>
+     <a s=77>cos</a> t <m c=1>&lt;=</m> r <a s=51>/\</a> low = <m c=2>--</m>r
+     <a s=33>==&gt;</a> low <m c=1>&lt;=</m> <a s=77>cos</a> x`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a>
+     <a s=112>SUBGOAL_THEN</a> <t>`<a s=77>cos</a> x = <m c=2>--</m><a s=77>cos</a> (x <m c=5>-</m> <a s=36>pi</a>)`</t> (<k>fun</k> th -&gt; <a s=82>ONCE_REWRITE_TAC</a>[<a href="#L420">th</a>]) <a s=113>THENL</a> [
+       <a s=52>REWRITE_TAC</a>[<a s=75>cos_minus_pi</a>; <a s=158>REAL_NEG_NEG</a>];
+       <a s=116>ALL_TAC</a>
+     ] <a s=39>THEN</a>
+     <a s=111>ASM_REWRITE_TAC</a>[<a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`<a s=77>cos</a> t`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=109>MATCH_MP_TAC</a> <a s=118>COS_MONO_LE</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+
+<c>(* ----------------------------- *)</c>
+<c>(* Reduction theorems            *)</c>
+<c>(* ----------------------------- *)</c>
+
+<k>let</k> <d s=160>reduction_zero_th</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b`</t>,
+   <a s=99>EXISTS_TAC</a> <t>`<m c=0>&amp;</m>0`</t> <a s=39>THEN</a> <a s=52>REWRITE_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=161>reduction_neg_th</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<m c=0>&amp;</m>i = z <a s=51>/\</a> <a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;=</m> lo <a s=51>/\</a>
+    z <m c=8>*</m> hi <m c=1>&lt;=</m> m <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=5>-</m> m <a s=51>/\</a>
+    n <m c=1>&lt;=</m> z <m c=8>*</m> lo <a s=51>/\</a> b <m c=5>-</m> n <m c=1>&lt;=</m> b1
+    <a s=33>==&gt;</a> <a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a> 
+     <a s=99>EXISTS_TAC</a> <t>`<m c=2>--</m> <m c=0>&amp;</m>i`</t> <a s=39>THEN</a> <a s=162>SIMP_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a>
+     <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`a <m c=5>-</m> m:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<a s=163>REAL_LE_LADD</a>; <a s=164>real_sub</a>; <a s=165>REAL_MUL_RNEG</a>; <a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`z <m c=8>*</m> hi:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> z = z <m c=8>*</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>)`</t>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=166>REAL_LE_MUL2</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=37>MP_TAC</a> <a s=38>PI_POS_LE</a> <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>;
+       <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`b <m c=5>-</m> n:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<a s=163>REAL_LE_LADD</a>; <a s=164>real_sub</a>; <a s=165>REAL_MUL_RNEG</a>; <a s=128>REAL_LE_NEG2</a>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`z <m c=8>*</m> lo:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> z = z <m c=8>*</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>)`</t>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=166>REAL_LE_MUL2</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=37>MP_TAC</a> <a s=38>PI_POS_LE</a> <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>
+     ]);;
+
+<k>let</k> <d s=167>reduction_pos_th</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<m c=0>&amp;</m>i = z <a s=51>/\</a> <a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;=</m> lo <a s=51>/\</a>
+    m <m c=1>&lt;=</m> z <m c=8>*</m> lo <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> m <a s=51>/\</a>
+    z <m c=8>*</m> hi <m c=1>&lt;=</m> n <a s=51>/\</a> b <m c=7>+</m> n <m c=1>&lt;=</m> b1
+    <a s=33>==&gt;</a> <a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a> 
+     <a s=99>EXISTS_TAC</a> <t>`<m c=0>&amp;</m>i`</t> <a s=39>THEN</a> <a s=162>SIMP_TAC</a>[<a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a>
+     <a s=117>CONJ_TAC</a> <a s=113>THENL</a> [
+       <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`a <m c=7>+</m> m:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<a s=163>REAL_LE_LADD</a>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`z <m c=8>*</m> lo:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> z = z <m c=8>*</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>)`</t>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=166>REAL_LE_MUL2</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>;
+       <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`b <m c=7>+</m> n:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<a s=163>REAL_LE_LADD</a>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=123>REAL_LE_TRANS</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`z <m c=8>*</m> hi:<a s=114>real</a>`</t> <a s=39>THEN</a>
+	 <a s=111>ASM_REWRITE_TAC</a>[<m c=6>REAL_ARITH</m> <t>`(<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> z = z <m c=8>*</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>)`</t>] <a s=39>THEN</a>
+	 <a s=109>MATCH_MP_TAC</a> <a s=166>REAL_LE_MUL2</a> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+	 <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <a s=37>MP_TAC</a> <a s=38>PI_POS_LE</a> <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>
+     ]);;
+
+<k>let</k> <d s=168>a_neg_pi_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     a2 <m c=1>&lt;=</m> a1 <m c=7>+</m> lo <a s=51>/\</a> b1 <m c=7>+</m> hi <m c=1>&lt;=</m> b2 <a s=51>/\</a>
+     (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1)
+     <a s=33>==&gt;</a> (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a2 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b2)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`k <m c=7>+</m> <m c=0>&amp;</m>1`</t> <a s=39>THEN</a>
+     <a s=115>ASM_SIMP_TAC</a>[<a s=169>INTEGER_ADD_EQ</a>; <a s=100>INTEGER_CLOSED</a>] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=170>a_pi_correction1</d>, <d s=171>a_pi_correction2</d> = (<a s=59>pair_of_list</a> <a s=43>o</a> <a s=57>CONJUNCTS</a> <a s=43>o</a> <m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> <a s=36>pi</a> (lo, hi) <a s=51>/\</a>
+     (a1 <m c=1>&lt;=</m> lo &lt;=&gt; <a s=50>F</a>)
+     <a s=33>==&gt;</a> lo <m c=1>&lt;=</m> a1 <a s=51>/\</a> lo <m c=1>&lt;=</m> <a s=36>pi</a>`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=172>ab_sum1_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     m <m c=1>&lt;=</m> a1 <m c=7>+</m> b1 <a s=51>/\</a> (lo <m c=1>&lt;=</m> m &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a> hi <m c=5>-</m> lo <m c=1>&lt;=</m> t <a s=51>/\</a>
+     b1 <m c=7>+</m> t <m c=1>&lt;=</m> b2
+     <a s=33>==&gt;</a> b1 <m c=1>&lt;=</m> b2 <a s=51>/\</a> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=1>&lt;=</m> a1 <m c=7>+</m> b2`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=173>ab_sum2_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     a1 <m c=7>+</m> b1 <m c=1>&lt;=</m> n <a s=51>/\</a> (n <m c=1>&lt;=</m> lo &lt;=&gt; <a s=32>T</a>)
+     <a s=33>==&gt;</a> a1 <m c=7>+</m> b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=174>ab_sum3_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a> hi <m c=5>-</m> lo <m c=1>&lt;=</m> t <a s=51>/\</a>
+     m <m c=1>&lt;=</m> a1 <m c=7>+</m> b1 <a s=51>/\</a> a1 <m c=7>+</m> b1 <m c=1>&lt;=</m> n <a s=51>/\</a> n <m c=5>-</m> m <m c=1>&lt;=</m> r <a s=51>/\</a>
+     (n <m c=1>&lt;=</m> lo &lt;=&gt; <a s=50>F</a>) <a s=51>/\</a> r <m c=7>+</m> t <m c=1>&lt;=</m> z <a s=51>/\</a>
+     b1 <m c=7>+</m> z <m c=1>&lt;=</m> b2
+     <a s=33>==&gt;</a> b1 <m c=1>&lt;=</m> b2 <a s=51>/\</a> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=1>&lt;=</m> a1 <m c=7>+</m> b2`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+     
+<k>let</k> <d s=175>ab_sum4_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<a s=49>interval_arith</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) (lo, hi) <a s=51>/\</a>
+     m <m c=1>&lt;=</m> a1 <m c=7>+</m> b1 <a s=51>/\</a> (hi <m c=1>&lt;=</m> m &lt;=&gt; <a s=32>T</a>)
+     <a s=33>==&gt;</a> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=1>&lt;=</m> a1 <m c=7>+</m> b1`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+     
+<k>let</k> <d s=176>a_b_correction</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`a2 <m c=1>&lt;=</m> a1 <a s=51>/\</a> b1 <m c=1>&lt;=</m> b2 <a s=51>/\</a>
+     (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a1 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b1)
+   <a s=33>==&gt;</a> (<a s=106>?</a><v>k</v>. <a s=107>integer</a> <v>k</v> <a s=51>/\</a> a2 <m c=1>&lt;=</m> a <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <a s=51>/\</a> b <m c=7>+</m> (<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>) <m c=8>*</m> <v>k</v> <m c=1>&lt;=</m> b2)`</t>,
+   <a s=119>REPEAT</a> <a s=108>STRIP_TAC</a> <a s=39>THEN</a> <a s=99>EXISTS_TAC</a> <t>`k:<a s=114>real</a>`</t> <a s=39>THEN</a> <a s=111>ASM_REWRITE_TAC</a>[] <a s=39>THEN</a>
+     <a s=119>REPEAT</a> (<a s=120>POP_ASSUM</a> <a s=37>MP_TAC</a>) <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=177>a1_case1</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)(<t>`(<m c=0>&amp;</m>0 <m c=1>&lt;=</m> a1 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a> a1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=33>==&gt;</a> <a s=49>interval_arith</a> a1 (<m c=0>&amp;</m>0, <a s=36>pi</a>)`</t>,
+				 <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=178>a1_case2</d> = (<m c=4>th_rule</m> <a s=43>o</a> <a s=26>prove</a>)(<t>`(<m c=0>&amp;</m>0 <m c=1>&lt;=</m> a1 &lt;=&gt; <a s=50>F</a>) <a s=51>/\</a> <m c=2>--</m><a s=36>pi</a> <m c=1>&lt;=</m> a1 <a s=33>==&gt;</a> <a s=49>interval_arith</a> a1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0)`</t>,
+				 <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=179>b1_interval_0_pi_1</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`(<m c=0>&amp;</m>0 <m c=1>&lt;=</m> b1 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a> b1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=33>==&gt;</a> <a s=49>interval_arith</a> b1 (<m c=0>&amp;</m>0, <a s=36>pi</a>)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>]);;
+
+<k>let</k> <d s=180>b1_interval_0_pi_2</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`b1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a> (<m c=0>&amp;</m>0 <m c=1>&lt;=</m> a1 &lt;=&gt; <a s=50>F</a>) <a s=51>/\</a> b2 = <m c=2>--</m>b1 <a s=51>/\</a> (a1 <m c=1>&lt;=</m> b2 &lt;=&gt; <a s=50>F</a>)
+       <a s=33>==&gt;</a> <a s=49>interval_arith</a> b1 (<m c=0>&amp;</m>0, <a s=36>pi</a>)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=181>b1_interval_pi_2pi</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`<m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a> <m c=1>&lt;=</m> a1 <m c=7>+</m> b1 <a s=51>/\</a> a1 <m c=1>&lt;=</m> <a s=36>pi</a> <a s=51>/\</a> b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>
+     <a s=33>==&gt;</a> <a s=49>interval_arith</a> b1 (<a s=36>pi</a>, <m c=0>&amp;</m>2 <m c=8>*</m> <a s=36>pi</a>)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=182>b1_interval_neg_pi_0</d> = (<m c=9>case_rule</m> <a s=43>o</a> <a s=26>prove</a>)
+  (<t>`(b1 <m c=1>&lt;=</m> <m c=0>&amp;</m>0 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a> (a1 <m c=1>&lt;=</m> b1 &lt;=&gt; <a s=32>T</a>) <a s=51>/\</a> <m c=2>--</m><a s=36>pi</a> <m c=1>&lt;=</m> a1
+     <a s=33>==&gt;</a> <a s=49>interval_arith</a> b1 (<m c=2>--</m><a s=36>pi</a>, <m c=0>&amp;</m>0)`</t>,
+   <a s=52>REWRITE_TAC</a>[<a s=53>interval_arith</a>] <a s=39>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Reduction procedures           *)</c>
+<c>(* ------------------------------ *)</c>
+
+<c>(* Upper bound for x in [0, pi] *)</c>
+<k>let</k> <d s=183>eval_high_0_pi</d> pp x_0_pi x_tm =
+  <k>let</k> pi2_th = pi2_approx_array.(<a href="#L563">pp</a>) <k>in</k>
+  <k>let</k> flag, ge_pi2 = <a s=184>float_prove_ge_interval</a> <a href="#L563">x_tm</a> <a href="#L564">pi2_th</a> <k>in</k>
+    <k>if</k> not <a href="#L565">flag</a> <k>then</k>
+      <a s=185>float_cos_high_raw</a> <a href="#L563">pp</a> <a href="#L563">x_tm</a>
+    <k>else</k>
+      <k>let</k> pi_th = pi_approx_array.(<a href="#L563">pp</a>) <k>in</k>
+      <k>let</k> bounds = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L569">pi_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=186>dest_comb</a> <a href="#L570">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=42>rand</a> <a href="#L571">ltm</a> <k>in</k>
+      <k>let</k> hi_sub_x = <a s=19>float_sub_hi</a> <a href="#L563">pp</a> hi_tm <a href="#L563">x_tm</a> <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L573">hi_sub_x</a>) <k>in</k>
+      <k>let</k> flag, t_le_pi = <a s=187>float_prove_le_interval</a> <a href="#L574">t_tm</a> <a href="#L569">pi_th</a> <k>in</k>
+	<k>if</k> not <a href="#L575">flag</a> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L563">x_tm</a>, <a s=189>x_var_real</a>] <m c=10>cos_high_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=191>float_cos_low_raw</a> <a href="#L563">pp</a> <a href="#L574">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L579">cos_t</a>)) <k>in</k>
+	  <k>let</k> high_eq = <a s=192>float_neg</a> <a href="#L580">r_tm</a> <k>in</k>
+	  <k>let</k> high_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L581">high_eq</a>)) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L563">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L582">high_tm</a>, <a s=193>high_var_real</a>;
+			 <a href="#L572">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L580">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L574">t_tm</a>, <a s=197>t_var_real</a>] <a s=153>reduction_high_0_pi</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L581">high_eq</a>; <a href="#L569">pi_th</a>; <a href="#L563">x_0_pi</a>; <a href="#L579">cos_t</a>; t_le_pi; <a href="#L573">hi_sub_x</a>] <a href="#L583">th0</a>;;
+
+<c>(* Lower bound for x in [0, pi] *)</c>
+<k>let</k> <d s=200>eval_low_0_pi</d> pp x_0_pi x_tm =
+  <k>let</k> pi2_th = pi2_approx_array.(<a href="#L589">pp</a>) <k>in</k>
+  <k>let</k> flag, ge_pi2 = <a s=184>float_prove_ge_interval</a> <a href="#L589">x_tm</a> <a href="#L590">pi2_th</a> <k>in</k>
+    <k>if</k> not <a href="#L591">flag</a> <k>then</k>
+      <a s=191>float_cos_low_raw</a> <a href="#L589">pp</a> <a href="#L589">x_tm</a>
+    <k>else</k>
+      <k>let</k> pi_th = pi_approx_array.(<a href="#L589">pp</a>) <k>in</k>
+      <k>let</k> bounds = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L595">pi_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=186>dest_comb</a> <a href="#L596">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=42>rand</a> <a href="#L597">ltm</a> <k>in</k>
+      <k>let</k> lo_sub_x = <a s=201>float_sub_lo</a> <a href="#L589">pp</a> <a href="#L598">lo_tm</a> <a href="#L589">x_tm</a> <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L599">lo_sub_x</a>)) <k>in</k>
+      <k>let</k> t_ge0 = <a s=45>float_ge0</a> <a href="#L600">t_tm</a> <k>in</k>
+	<k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L601">t_ge0</a> = <g>"F"</g> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L589">x_tm</a>, <a s=189>x_var_real</a>] <m c=11>cos_low_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=185>float_cos_high_raw</a> <a href="#L589">pp</a> <a href="#L600">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L605">cos_t</a>) <k>in</k>
+	  <k>let</k> low_eq = <a s=192>float_neg</a> <a href="#L606">r_tm</a> <k>in</k>
+	  <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L607">low_eq</a>)) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L589">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L608">low_tm</a>, <a s=204>low_var_real</a>;
+			 <a href="#L598">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L606">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L600">t_tm</a>, <a s=197>t_var_real</a>] <a s=154>reduction_low_0_pi</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L607">low_eq</a>; <a href="#L595">pi_th</a>; <a href="#L589">x_0_pi</a>; <a href="#L605">cos_t</a>; <a href="#L601">t_ge0</a>; <a href="#L599">lo_sub_x</a>] <a href="#L609">th0</a>;;
+
+<c>(* Upper bound for x in [-pi, 0] *)</c>
+<k>let</k> <d s=205>eval_high_neg_pi_0</d> pp x_neg_pi_0 x_tm =
+  <k>let</k> y_neg_x = <a s=192>float_neg</a> <a href="#L615">x_tm</a> <k>in</k>
+  <k>let</k> y_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L616">y_neg_x</a>)) <k>in</k>
+  <k>let</k> y_th0 = <a s=188>INST</a>[<a href="#L615">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L617">y_tm</a>, <a s=206>y_var_real</a>] <a s=150>interval_neg_pi_0</a> <k>in</k>
+  <k>let</k> y_int_th = <a s=199>MY_PROVE_HYP</a> <a href="#L616">y_neg_x</a> (<a s=199>MY_PROVE_HYP</a> <a href="#L615">x_neg_pi_0</a> <a href="#L618">y_th0</a>) <k>in</k>
+  <k>let</k> cos_y = <a s=183>eval_high_0_pi</a> <a href="#L615">pp</a> <a href="#L619">y_int_th</a> <a href="#L617">y_tm</a> <k>in</k>
+  <k>let</k> high_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L620">cos_y</a>) <k>in</k>
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L615">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L617">y_tm</a>, <a s=206>y_var_real</a>; <a href="#L621">high_tm</a>, <a s=193>high_var_real</a>] <a s=151>reduction_high_neg</a> <k>in</k>
+    <a s=199>MY_PROVE_HYP</a> <a href="#L616">y_neg_x</a> (<a s=199>MY_PROVE_HYP</a> <a href="#L620">cos_y</a> <a href="#L622">th0</a>);;
+
+<c>(* Lower bound for x in [-pi, 0] *)</c>
+<k>let</k> <d s=207>eval_low_neg_pi_0</d> pp x_neg_pi_0 x_tm =
+  <k>let</k> y_neg_x = <a s=192>float_neg</a> <a href="#L626">x_tm</a> <k>in</k>
+  <k>let</k> y_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L627">y_neg_x</a>)) <k>in</k>
+  <k>let</k> y_th0 = <a s=188>INST</a>[<a href="#L626">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L628">y_tm</a>, <a s=206>y_var_real</a>] <a s=150>interval_neg_pi_0</a> <k>in</k>
+  <k>let</k> y_int_th = <a s=199>MY_PROVE_HYP</a> <a href="#L627">y_neg_x</a> (<a s=199>MY_PROVE_HYP</a> <a href="#L626">x_neg_pi_0</a> <a href="#L629">y_th0</a>) <k>in</k>
+  <k>let</k> cos_y = <a s=200>eval_low_0_pi</a> <a href="#L626">pp</a> <a href="#L630">y_int_th</a> <a href="#L628">y_tm</a> <k>in</k>
+  <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L631">cos_y</a>)) <k>in</k>
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L626">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L628">y_tm</a>, <a s=206>y_var_real</a>; <a href="#L632">low_tm</a>, <a s=204>low_var_real</a>] <a s=152>reduction_low_neg</a> <k>in</k>
+    <a s=199>MY_PROVE_HYP</a> <a href="#L627">y_neg_x</a> (<a s=199>MY_PROVE_HYP</a> <a href="#L631">cos_y</a> <a href="#L633">th0</a>);;
+
+<c>(* Upper bound for x in [pi, 2 * pi] *)</c>
+<k>let</k> <d s=208>eval_high_pi_2pi</d> pp x_pi_2pi x_tm =
+  <k>let</k> _, (pi32_lo, _) = pi32_array.(<a href="#L637">pp</a>) <k>in</k>
+  <k>let</k> flag, le_pi32 = <a s=209>float_prove_le</a> <a href="#L637">x_tm</a> pi32_lo <k>in</k>
+    <k>if</k> <a href="#L639">flag</a> <k>then</k>
+      <c>(* x in [pi, 3/2 * pi] ==&gt; consider (x - pi) *)</c>
+      <k>let</k> pi_th = pi_approx_array.(<a href="#L637">pp</a>) <k>in</k>
+      <k>let</k> bounds = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L642">pi_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=186>dest_comb</a> <a href="#L643">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=42>rand</a> <a href="#L644">ltm</a> <k>in</k>
+      <k>let</k> x_sub_lo = <a s=19>float_sub_hi</a> <a href="#L637">pp</a> <a href="#L637">x_tm</a> <a href="#L645">lo_tm</a> <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L646">x_sub_lo</a>) <k>in</k>
+      <k>let</k> flag, t_le_pi = <a s=187>float_prove_le_interval</a> <a href="#L647">t_tm</a> <a href="#L642">pi_th</a> <k>in</k>
+	<k>if</k> not <a href="#L648">flag</a> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L637">x_tm</a>, <a s=189>x_var_real</a>] <m c=10>cos_high_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=191>float_cos_low_raw</a> <a href="#L637">pp</a> <a href="#L647">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L652">cos_t</a>)) <k>in</k>
+	  <k>let</k> high_eq = <a s=192>float_neg</a> <a href="#L653">r_tm</a> <k>in</k>
+	  <k>let</k> high_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L654">high_eq</a>)) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L637">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L655">high_tm</a>, <a s=193>high_var_real</a>;
+			 <a href="#L645">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L653">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L647">t_tm</a>, <a s=197>t_var_real</a>] <a s=157>reduction_high_pi_2pi_2</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L654">high_eq</a>; <a href="#L642">pi_th</a>; <a href="#L637">x_pi_2pi</a>; <a href="#L652">cos_t</a>; t_le_pi; <a href="#L646">x_sub_lo</a>] <a href="#L656">th0</a>
+    <k>else</k>
+      <c>(* x in [3/2 * pi, pi] ==&gt; consider (2 * pi - x) *)</c>
+      <k>let</k> two_pi, _, (lo_tm, hi_tm) = two_pi_array.(<a href="#L637">pp</a>) <k>in</k>
+      <k>let</k> lo_sub_x = <a s=201>float_sub_lo</a> <a href="#L637">pp</a> <a href="#L645">lo_tm</a> <a href="#L637">x_tm</a> <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L663">lo_sub_x</a>)) <k>in</k>
+      <k>let</k> t_ge0 = <a s=45>float_ge0</a> <a href="#L664">t_tm</a> <k>in</k>
+	<k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L665">t_ge0</a> = <g>"F"</g> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L637">x_tm</a>, <a s=189>x_var_real</a>] <m c=10>cos_high_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=185>float_cos_high_raw</a> <a href="#L637">pp</a> <a href="#L664">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L669">cos_t</a>) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L637">x_tm</a>, <a s=189>x_var_real</a>; 
+			 <a href="#L645">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L670">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L664">t_tm</a>, <a s=197>t_var_real</a>] <a s=155>reduction_high_pi_2pi_1</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L665">t_ge0</a>; <a href="#L637">x_pi_2pi</a>; <a href="#L662">two_pi</a>; <a href="#L663">lo_sub_x</a>; <a href="#L669">cos_t</a>] <a href="#L671">th0</a>;;
+
+<c>(* Lower bound for x in [pi, 2 * pi] *)</c>
+<k>let</k> <d s=210>eval_low_pi_2pi</d> pp x_pi_2pi x_tm =
+  <k>let</k> _, (pi32_lo, _) = pi32_array.(<a href="#L677">pp</a>) <k>in</k>
+  <k>let</k> flag, le_pi32 = <a s=209>float_prove_le</a> <a href="#L677">x_tm</a> pi32_lo <k>in</k>
+    <k>if</k> <a href="#L679">flag</a> <k>then</k>
+      <c>(* x in [pi, 3/2 * pi] ==&gt; consider (x - pi) *)</c>
+      <k>let</k> pi_th = pi_approx_array.(<a href="#L677">pp</a>) <k>in</k>
+      <k>let</k> bounds = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L682">pi_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=186>dest_comb</a> <a href="#L683">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=42>rand</a> <a href="#L684">ltm</a> <k>in</k>
+      <k>let</k> x_sub_hi = <a s=201>float_sub_lo</a> <a href="#L677">pp</a> <a href="#L677">x_tm</a> hi_tm <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L686">x_sub_hi</a>)) <k>in</k>
+      <k>let</k> t_ge0 = <a s=45>float_ge0</a> <a href="#L687">t_tm</a> <k>in</k>
+	<k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L688">t_ge0</a> = <g>"F"</g> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L677">x_tm</a>, <a s=189>x_var_real</a>] <m c=11>cos_low_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=185>float_cos_high_raw</a> <a href="#L677">pp</a> <a href="#L687">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L692">cos_t</a>) <k>in</k>
+	  <k>let</k> low_eq = <a s=192>float_neg</a> <a href="#L693">r_tm</a> <k>in</k>
+	  <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L694">low_eq</a>)) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L677">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L695">low_tm</a>, <a s=204>low_var_real</a>;
+			 <a href="#L685">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L693">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L687">t_tm</a>, <a s=197>t_var_real</a>] <a s=159>reduction_low_pi_2pi_2</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L694">low_eq</a>; <a href="#L682">pi_th</a>; <a href="#L677">x_pi_2pi</a>; <a href="#L692">cos_t</a>; <a href="#L688">t_ge0</a>; <a href="#L686">x_sub_hi</a>] <a href="#L696">th0</a>
+    <k>else</k>
+      <c>(* x in [3/2 * pi, pi] ==&gt; consider (2 * pi - x) *)</c>
+      <k>let</k> two_pi, _, (lo_tm, hi_tm) = two_pi_array.(<a href="#L677">pp</a>) <k>in</k>
+      <k>let</k> pi_th = pi_approx_array.(<a href="#L677">pp</a>) <k>in</k>
+      <k>let</k> hi_sub_x = <a s=19>float_sub_hi</a> <a href="#L677">pp</a> hi_tm <a href="#L677">x_tm</a> <k>in</k>
+      <k>let</k> t_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L704">hi_sub_x</a>) <k>in</k>
+      <k>let</k> flag, t_le_pi = <a s=187>float_prove_le_interval</a> <a href="#L705">t_tm</a> <a href="#L703">pi_th</a> <k>in</k>
+	<k>if</k> not <a href="#L706">flag</a> <k>then</k>
+	  <a s=188>INST</a>[<a href="#L677">x_tm</a>, <a s=189>x_var_real</a>] <m c=11>cos_low_trivial</m>
+	<k>else</k>
+	  <k>let</k> cos_t = <a s=191>float_cos_low_raw</a> <a href="#L677">pp</a> <a href="#L705">t_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L710">cos_t</a>)) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L677">x_tm</a>, <a s=189>x_var_real</a>; 
+			 <a href="#L685">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+			 <a href="#L711">r_tm</a>, <a s=196>r_var_real</a>; <a href="#L705">t_tm</a>, <a s=197>t_var_real</a>] <a s=156>reduction_low_pi_2pi_1</a> <k>in</k>
+	    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [t_le_pi; <a href="#L677">x_pi_2pi</a>; <a href="#L702">two_pi</a>; <a href="#L704">hi_sub_x</a>; <a href="#L710">cos_t</a>] <a href="#L712">th0</a>;;
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Interval reduction             *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>exception</k> Correction_failed;;
+
+<k>let</k> <d s=211>get_i</d> f_tm =
+  <k>let</k> x = <a s=212>float_of_float_tm</a> <a href="#L724">f_tm</a> <k>in</k>
+  <k>let</k> k0 = -int_of_float (<a href="#L725">x</a> /. <a s=61>f_2_pi</a>) <k>in</k>
+  <k>let</k> y = <a href="#L725">x</a> +. float_of_int <a href="#L726">k0</a> *. <a s=61>f_2_pi</a> <k>in</k>
+    <k>if</k> <a href="#L727">y</a> &lt; -.<a s=60>f_pi</a> <k>then</k> <a href="#L726">k0</a> + 1
+    <k>else</k> <k>if</k> <a href="#L727">y</a> &gt; <a s=60>f_pi</a> <k>then</k> <a href="#L726">k0</a> - 1 
+    <k>else</k> <a href="#L726">k0</a>;;
+
+<c>(* i = 0 *)</c>
+<c>(* a = f_tm *)</c>
+
+<c>(* i = 0 *)</c>
+<k>let</k> <d s=213>reduction_zero</d> a_tm b_tm =
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L736">a_tm</a>, <a s=214>a_var_real</a>; <a href="#L736">b_tm</a>, <a s=215>b_var_real</a>] <a s=160>reduction_zero_th</a> <k>in</k>
+    <a href="#L736">a_tm</a>, <a href="#L736">b_tm</a>, <a href="#L737">th0</a>;;
+
+<c>(* i &lt; 0 *)</c>
+<k>let</k> <d s=216>reduction_neg</d> pp i a_tm b_tm =
+  <k>let</k> i_eq_th, i_num_tm = <a s=217>float_eq_th_of_num</a> (<a s=218>Num</a>.<a s=219>num_of_int</a> (-<a href="#L741">i</a>)) <k>in</k>
+  <k>let</k> z_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L742">i_eq_th</a>) <k>in</k>
+  <k>let</k> two_pi_th, _, (lo_tm, hi_tm) = two_pi_array.(<a href="#L741">pp</a>) <k>in</k>
+  <k>let</k> lo_ge0_th = two_pi_low.(<a href="#L741">pp</a>) <k>in</k>
+  <k>let</k> z_hi_th = <a s=220>float_mul_hi</a> <a href="#L741">pp</a> <a href="#L743">z_tm</a> hi_tm <k>in</k>
+  <k>let</k> z_lo_th = <a s=221>float_mul_lo</a> <a href="#L741">pp</a> <a href="#L743">z_tm</a> lo_tm <k>in</k>
+  <k>let</k> m_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L746">z_hi_th</a>) <k>in</k>
+  <k>let</k> n_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L747">z_lo_th</a>)) <k>in</k>
+  <k>let</k> a_sub_m_th = <a s=201>float_sub_lo</a> <a href="#L741">pp</a> <a href="#L741">a_tm</a> <a href="#L748">m_tm</a> <k>in</k>
+  <k>let</k> b_sub_n_th = <a s=19>float_sub_hi</a> <a href="#L741">pp</a> <a href="#L741">b_tm</a> <a href="#L749">n_tm</a> <k>in</k>
+  <k>let</k> a1_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L750">a_sub_m_th</a>)) <k>in</k>
+  <k>let</k> b1_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L751">b_sub_n_th</a>) <k>in</k>
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L743">z_tm</a>, <a s=222>z_var_real</a>; i_num_tm, <a s=223>i_var_num</a>;
+		 lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+		 <a href="#L741">a_tm</a>, <a s=214>a_var_real</a>; <a href="#L752">a1_tm</a>, <a s=224>a1_var_real</a>;
+		 <a href="#L741">b_tm</a>, <a s=215>b_var_real</a>; <a href="#L753">b1_tm</a>, <a s=225>b1_var_real</a>;
+		 <a href="#L748">m_tm</a>, <m c=12>m_var_real</m>; <a href="#L749">n_tm</a>, <m c=13>n_var_real</m>] <a s=161>reduction_neg_th</a> <k>in</k>
+  <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L742">i_eq_th</a>; <a href="#L744">two_pi_th</a>; <a href="#L745">lo_ge0_th</a>; 
+				 <a href="#L746">z_hi_th</a>; <a href="#L747">z_lo_th</a>; <a href="#L750">a_sub_m_th</a>; <a href="#L751">b_sub_n_th</a>] <a href="#L754">th0</a> <k>in</k>
+    <a href="#L752">a1_tm</a>, <a href="#L753">b1_tm</a>, <a href="#L759">th1</a>;;
+
+<c>(* i &gt; 0 *)</c>
+<k>let</k> <d s=230>reduction_pos</d> pp i a_tm b_tm =
+  <k>let</k> i_eq_th, i_num_tm = <a s=217>float_eq_th_of_num</a> (<a s=218>Num</a>.<a s=219>num_of_int</a> <a href="#L764">i</a>) <k>in</k>
+  <k>let</k> z_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L765">i_eq_th</a>) <k>in</k>
+  <k>let</k> two_pi_th, _, (lo_tm, hi_tm) = two_pi_array.(<a href="#L764">pp</a>) <k>in</k>
+  <k>let</k> lo_ge0_th = two_pi_low.(<a href="#L764">pp</a>) <k>in</k>
+  <k>let</k> z_lo_th = <a s=221>float_mul_lo</a> <a href="#L764">pp</a> <a href="#L766">z_tm</a> lo_tm <k>in</k>
+  <k>let</k> z_hi_th = <a s=220>float_mul_hi</a> <a href="#L764">pp</a> <a href="#L766">z_tm</a> hi_tm <k>in</k>
+  <k>let</k> m_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L769">z_lo_th</a>)) <k>in</k>
+  <k>let</k> n_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L770">z_hi_th</a>) <k>in</k>
+  <k>let</k> a_add_m_th = <a s=231>float_add_lo</a> <a href="#L764">pp</a> <a href="#L764">a_tm</a> <a href="#L771">m_tm</a> <k>in</k>
+  <k>let</k> b_add_n_th = <a s=232>float_add_hi</a> <a href="#L764">pp</a> <a href="#L764">b_tm</a> <a href="#L772">n_tm</a> <k>in</k>
+  <k>let</k> a1_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L773">a_add_m_th</a>)) <k>in</k>
+  <k>let</k> b1_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L774">b_add_n_th</a>) <k>in</k>
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L766">z_tm</a>, <a s=222>z_var_real</a>; i_num_tm, <a s=223>i_var_num</a>;
+		 lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>;
+		 <a href="#L764">a_tm</a>, <a s=214>a_var_real</a>; <a href="#L775">a1_tm</a>, <a s=224>a1_var_real</a>;
+		 <a href="#L764">b_tm</a>, <a s=215>b_var_real</a>; <a href="#L776">b1_tm</a>, <a s=225>b1_var_real</a>;
+		 <a href="#L771">m_tm</a>, <m c=12>m_var_real</m>; <a href="#L772">n_tm</a>, <m c=13>n_var_real</m>] <a s=167>reduction_pos_th</a> <k>in</k>
+  <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L765">i_eq_th</a>; <a href="#L767">two_pi_th</a>; <a href="#L768">lo_ge0_th</a>; 
+				 <a href="#L770">z_hi_th</a>; <a href="#L769">z_lo_th</a>; <a href="#L773">a_add_m_th</a>; <a href="#L774">b_add_n_th</a>] <a href="#L777">th0</a> <k>in</k>
+    <a href="#L775">a1_tm</a>, <a href="#L776">b1_tm</a>, <a href="#L782">th1</a>;;
+
+<k>let</k> <d s=233>correct_neg_pi</d> pp red_th a_tm b_tm a1_tm b1_tm =
+  <k>let</k> two_pi_th, _, (lo_tm, hi_tm) = two_pi_array.(<a href="#L786">pp</a>) <k>in</k>
+  <k>let</k> a1_add_lo_th = <a s=231>float_add_lo</a> <a href="#L786">pp</a> <a href="#L786">a1_tm</a> lo_tm <k>and</k>
+      b1_add_hi_th = <a s=232>float_add_hi</a> <a href="#L786">pp</a> <a href="#L786">b1_tm</a> hi_tm <k>in</k>
+  <k>let</k> a2_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L788">a1_add_lo_th</a>)) <k>and</k>
+      b2_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L789">b1_add_hi_th</a>) <k>in</k>
+  <k>let</k> th0 = <a s=188>INST</a>[<a href="#L786">a1_tm</a>, <a s=224>a1_var_real</a>; <a href="#L786">b1_tm</a>, <a s=225>b1_var_real</a>;
+		 <a href="#L786">a_tm</a>, <a s=214>a_var_real</a>; <a href="#L786">b_tm</a>, <a s=215>b_var_real</a>;
+		 <a href="#L790">a2_tm</a>, <a s=234>a2_var_real</a>; <a href="#L791">b2_tm</a>, <a s=235>b2_var_real</a>;
+		 lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>] <a s=168>a_neg_pi_correction</a> <k>in</k>
+  <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L786">red_th</a>; <a href="#L787">two_pi_th</a>; <a href="#L788">a1_add_lo_th</a>; <a href="#L789">b1_add_hi_th</a>] <a href="#L792">th0</a> <k>in</k>
+    <a href="#L790">a2_tm</a>, <a href="#L791">b2_tm</a>, <a href="#L796">th1</a>;;
+
+<k>let</k> <d s=236>correct_pi</d> pp a1_tm neg_pi_le_a1_th =
+  <k>let</k> pi_th = pi_approx_array.(<a href="#L799">pp</a>) <k>in</k>
+  <k>let</k> flag, le_th = <a s=187>float_prove_le_interval</a> <a href="#L799">a1_tm</a> <a href="#L800">pi_th</a> <k>in</k>
+    <k>if</k> <a href="#L801">flag</a> <k>then</k>
+      [], <a href="#L799">a1_tm</a>, <a href="#L799">neg_pi_le_a1_th</a>, le_th
+    <k>else</k>
+      <k>let</k> bounds = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L800">pi_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=186>dest_comb</a> <a href="#L805">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=42>rand</a> <a href="#L806">ltm</a> <k>in</k>
+      <k>let</k> inst = <a s=188>INST</a>[<a href="#L807">lo_tm</a>, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>; <a href="#L799">a1_tm</a>, <a s=224>a1_var_real</a>] <k>in</k>
+      <k>let</k> prove_hyp = <a s=199>MY_PROVE_HYP</a> <a href="#L800">pi_th</a> <a s=43>o</a> <a s=199>MY_PROVE_HYP</a> le_th <k>in</k>
+      <k>let</k> th1 = <a href="#L809">prove_hyp</a> (<a href="#L808">inst</a> <a s=170>a_pi_correction1</a>) <k>and</k>
+	  th2 = <a href="#L809">prove_hyp</a> (<a href="#L808">inst</a> <a s=171>a_pi_correction2</a>) <k>in</k>
+	[<a href="#L810">th1</a>], <a href="#L807">lo_tm</a>, neg_pi_le_pi_lo_array.(<a href="#L799">pp</a>), <a href="#L811">th2</a>;;
+
+<c>(* TODO: use ab_sum1_correction to increase b and another result (similar to ab_sum3_correction)
+   to decrease a *)</c>
+<k>let</k> <d s=237>correct_ab_sum</d> pp a1_tm b1_tm =
+  <k>let</k> two_pi_th, sub_th, (lo_tm, hi_tm) = two_pi_array.(<a href="#L816">pp</a>) <k>in</k>
+  <k>let</k> a1_add_b1_hi = <a s=232>float_add_hi</a> <a href="#L816">pp</a> <a href="#L816">a1_tm</a> <a href="#L816">b1_tm</a> <k>in</k>
+  <k>let</k> n_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L818">a1_add_b1_hi</a>) <k>in</k>
+  <k>let</k> flag, n_le_th = <a s=209>float_prove_le</a> <a href="#L819">n_tm</a> lo_tm <k>in</k>
+    <k>if</k> <a href="#L820">flag</a> <k>then</k>
+      <c>(* a1 + b1 &lt;= 2 pi *)</c>
+      <k>let</k> th0 = <a s=188>INST</a>[lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>; <a href="#L819">n_tm</a>, <m c=13>n_var_real</m>;
+		     <a href="#L816">a1_tm</a>, <a s=224>a1_var_real</a>; <a href="#L816">b1_tm</a>, <a s=225>b1_var_real</a>] <a s=173>ab_sum2_correction</a> <k>in</k>
+      <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L817">two_pi_th</a>; <a href="#L818">a1_add_b1_hi</a>; n_le_th] <a href="#L823">th0</a> <k>in</k>
+	-1, [], <a href="#L816">b1_tm</a>, <a href="#L825">th1</a>
+    <k>else</k>
+      <k>let</k> a1_add_b1_lo = <a s=231>float_add_lo</a> <a href="#L816">pp</a> <a href="#L816">a1_tm</a> <a href="#L816">b1_tm</a> <k>in</k>
+      <k>let</k> m_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L828">a1_add_b1_lo</a>)) <k>in</k>
+      <k>let</k> flag, m_ge_th = <a s=209>float_prove_le</a> hi_tm <a href="#L829">m_tm</a> <k>in</k>
+	<k>if</k> <a href="#L830">flag</a> <k>then</k>
+	  <c>(* a1 + b1 &gt;= 2 pi *)</c>
+	  <k>let</k> th0 = <a s=188>INST</a>[lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>; <a href="#L829">m_tm</a>, <m c=12>m_var_real</m>;
+			 <a href="#L816">a1_tm</a>, <a s=224>a1_var_real</a>; <a href="#L816">b1_tm</a>, <a s=225>b1_var_real</a>] <a s=175>ab_sum4_correction</a> <k>in</k>
+	  <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L817">two_pi_th</a>; <a href="#L828">a1_add_b1_lo</a>; m_ge_th] <a href="#L833">th0</a> <k>in</k>
+	    1, [], <a href="#L816">b1_tm</a>, <a href="#L835">th1</a>
+	<k>else</k>
+	  <c>(* Find b2 &gt;= b1 such that a1 + b2 &gt;= 2 pi *)</c>
+	  <k>let</k> t_tm = <a s=42>rand</a> (<a s=17>concl</a> sub_th) <k>in</k>
+	  <k>let</k> n_sub_m = <a s=19>float_sub_hi</a> <a href="#L816">pp</a> <a href="#L819">n_tm</a> <a href="#L829">m_tm</a> <k>in</k>
+	  <k>let</k> r_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L840">n_sub_m</a>) <k>in</k>
+	  <k>let</k> r_add_t = <a s=232>float_add_hi</a> <a href="#L816">pp</a> <a href="#L841">r_tm</a> <a href="#L839">t_tm</a> <k>in</k>
+	  <k>let</k> z_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L842">r_add_t</a>) <k>in</k>
+	  <k>let</k> b1_add_z = <a s=232>float_add_hi</a> <a href="#L816">pp</a> <a href="#L816">b1_tm</a> <a href="#L843">z_tm</a> <k>in</k>
+	  <k>let</k> b2_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L844">b1_add_z</a>) <k>in</k>
+	  <k>let</k> th0 = <a s=188>INST</a>[lo_tm, <a s=194>lo_var_real</a>; hi_tm, <a s=195>hi_var_real</a>; 
+			 <a href="#L819">n_tm</a>, <m c=13>n_var_real</m>; <a href="#L829">m_tm</a>, <m c=12>m_var_real</m>;
+			 <a href="#L816">a1_tm</a>, <a s=224>a1_var_real</a>; <a href="#L816">b1_tm</a>, <a s=225>b1_var_real</a>;
+			 <a href="#L839">t_tm</a>, <a s=197>t_var_real</a>; <a href="#L841">r_tm</a>, <a s=196>r_var_real</a>;
+			 <a href="#L843">z_tm</a>, <a s=222>z_var_real</a>; <a href="#L845">b2_tm</a>, <a s=235>b2_var_real</a>] <a s=174>ab_sum3_correction</a> <k>in</k>
+	  <k>let</k> th1 = <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L817">two_pi_th</a>; <a href="#L818">a1_add_b1_hi</a>; <a href="#L828">a1_add_b1_lo</a>;
+					 sub_th; <a href="#L840">n_sub_m</a>; <a href="#L842">r_add_t</a>; <a href="#L844">b1_add_z</a>; n_le_th] <a href="#L846">th0</a> <k>in</k>
+	  <k>let</k> b1_le_b2, ge_2pi = <a s=59>pair_of_list</a> (<a s=57>CONJUNCTS</a> <a href="#L851">th1</a>) <k>in</k>
+	    1, [<a href="#L853">b1_le_b2</a>], <a href="#L845">b2_tm</a>, ge_2pi;;
+
+
+<k>let</k> <d s=238>correct_ab</d> =
+  <k>let</k> le_refl = <a s=68>SPEC_ALL</a> <a s=239>REAL_LE_REFL</a> <k>in</k>
+    <k>fun</k> red_th a_tm b_tm a1_tm b1_tm a1_le0 b1_le0 -&gt;
+      <k>if</k> <a href="#L859">a1_le0</a> = [] &amp;&amp; <a href="#L859">b1_le0</a> = [] <k>then</k> <a href="#L859">red_th</a> <k>else</k>
+	<k>let</k> a2_le_a1 =
+	  <k>match</k> <a href="#L859">a1_le0</a> <k>with</k>
+	    | le_th :: _ -&gt; <a href="#L863">le_th</a>
+	    | [] -&gt; <a s=188>INST</a>[<a href="#L859">a1_tm</a>, <a s=189>x_var_real</a>] <a href="#L858">le_refl</a> <k>in</k>
+	<k>let</k> b1_le_b2 =
+	  <k>match</k> <a href="#L859">b1_le0</a> <k>with</k>
+	    | le_th :: _ -&gt; <a href="#L867">le_th</a>
+	    | [] -&gt; <a s=188>INST</a>[<a href="#L859">b1_tm</a>, <a s=189>x_var_real</a>] <a href="#L858">le_refl</a> <k>in</k>
+	<k>let</k> a2_tm, a1_tm = <a s=240>dest_binary</a> <g>"real_le"</g> (<a s=17>concl</a> <a href="#L861">a2_le_a1</a>) <k>and</k>
+	    b1_tm, b2_tm = <a s=240>dest_binary</a> <g>"real_le"</g> (<a s=17>concl</a> <a href="#L865">b1_le_b2</a>) <k>in</k>
+	<k>let</k> th0 = <a s=188>INST</a>[<a href="#L859">a1_tm</a>, <a s=224>a1_var_real</a>; <a href="#L870">b1_tm</a>, <a s=225>b1_var_real</a>;
+		       <a href="#L869">a2_tm</a>, <a s=234>a2_var_real</a>; b2_tm, <a s=235>b2_var_real</a>;
+		       <a href="#L859">a_tm</a>, <a s=214>a_var_real</a>; <a href="#L859">b_tm</a>, <a s=215>b_var_real</a>] <a s=176>a_b_correction</a> <k>in</k>
+	  <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L859">red_th</a>; <a href="#L861">a2_le_a1</a>; <a href="#L865">b1_le_b2</a>] <a href="#L871">th0</a>;;
+
+<c>(* ----------------------------------- *)</c>
+<c>(* The main evaluation function        *)</c>
+<c>(* ----------------------------------- *)</c>
+
+<k>let</k> <d s=241>float_interval_cos</d> pp x_th =
+  <k>let</k> x_tm, bounds = <a s=16>dest_interval_arith</a> (<a s=17>concl</a> <a href="#L880">x_th</a>) <k>in</k>
+  <k>let</k> ltm, b_tm = <a s=186>dest_comb</a> bounds <k>in</k>
+  <k>let</k> a_tm = <a s=42>rand</a> <a href="#L882">ltm</a> <k>in</k>
+    <k>try</k>
+      <c>(* Reduce the interval of x *)</c>
+      <k>let</k> i = <a s=211>get_i</a> <a href="#L883">a_tm</a> <k>in</k>
+      <k>let</k> a1_tm, b1_tm, red_th = 
+	<k>if</k> <a href="#L886">i</a> = 0 <k>then</k> <a s=213>reduction_zero</a> <a href="#L883">a_tm</a> b_tm 
+	<k>else</k> <k>if</k> <a href="#L886">i</a> &lt; 0 <k>then</k> <a s=216>reduction_neg</a> <a href="#L880">pp</a> <a href="#L886">i</a> <a href="#L883">a_tm</a> b_tm
+	<k>else</k> <a s=230>reduction_pos</a> <a href="#L880">pp</a> <a href="#L886">i</a> <a href="#L883">a_tm</a> b_tm <k>in</k>
+	
+      <c>(* Prove -pi &lt;= a1; otherwise correct the value of a1 *)</c>
+      <k>let</k> neg_pi_th = neg_pi_array.(<a href="#L880">pp</a>) <k>in</k>
+      <k>let</k> flag, le_th = <a s=184>float_prove_ge_interval</a> <a href="#L887">a1_tm</a> <a href="#L893">neg_pi_th</a> <k>in</k>
+      <k>let</k> a1_tm, b1_tm, red_th, neg_pi_le_a1_th =
+	<k>if</k> <a href="#L894">flag</a> <k>then</k>
+	  <a href="#L887">a1_tm</a>, <a href="#L895">b1_tm</a>, <a href="#L895">red_th</a>, le_th
+      <k>else</k>
+	<k>let</k> a1_tm', b1_tm', red_th' = <a s=233>correct_neg_pi</a> <a href="#L880">pp</a> <a href="#L895">red_th</a> <a href="#L883">a_tm</a> b_tm <a href="#L887">a1_tm</a> <a href="#L895">b1_tm</a> <k>in</k>
+	<k>let</k> flag, le_th = <a s=184>float_prove_ge_interval</a> <a href="#L899">a1_tm'</a> <a href="#L893">neg_pi_th</a> <k>in</k>
+	<k>let</k> _ = <k>if</k> not <a href="#L900">flag</a> <k>then</k> raise Correction_failed <k>in</k>
+	  <a href="#L899">a1_tm'</a>, b1_tm', red_th', le_th <k>in</k>
+	
+      <c>(* Make sure that a1 &lt;= pi *)</c>
+      <k>let</k> a1_le0, a1_tm, neg_pi_le_a1_th, a1_le_pi_th = <a s=236>correct_pi</a> <a href="#L880">pp</a> <a href="#L905">a1_tm</a> <a href="#L905">neg_pi_le_a1_th</a> <k>in</k>
+      <k>let</k> a1_0_th = <a s=45>float_ge0</a> <a href="#L895">a1_tm</a> <k>in</k>
+      <k>let</k> a1_case, a1_case_th =
+	<k>let</k> inst = <a s=199>MY_PROVE_HYP</a> <a href="#L906">a1_0_th</a> <a s=43>o</a> <a s=188>INST</a>[<a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>] <k>in</k>
+	  <k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L906">a1_0_th</a> = <g>"T"</g> <k>then</k>
+	    1, <a s=199>MY_PROVE_HYP</a> a1_le_pi_th (<a href="#L908">inst</a> <a s=177>a1_case1</a>)
+	  <k>else</k>
+	  -1, <a s=199>MY_PROVE_HYP</a> neg_pi_le_a1_th (<a href="#L908">inst</a> <a s=178>a1_case2</a>) <k>in</k>
+	
+	<c>(* Consider cases: 1) a1 in [0, pi], 2) a1 in [-pi, 0] *)</c>
+	<k>if</k> <a href="#L907">a1_case</a> &gt; 0 <k>then</k>
+	  <c>(* a1 in [0, pi] *)</c>
+	  <k>let</k> ab_sum_case, b1_le0, b1_tm, ab_sum_th = <a s=237>correct_ab_sum</a> <a href="#L880">pp</a> <a href="#L895">a1_tm</a> <a href="#L917">b1_tm</a> <k>in</k>
+	  <k>let</k> red_th = <a s=238>correct_ab</a> red_th <a href="#L883">a_tm</a> b_tm <a href="#L895">a1_tm</a> b1_tm <a href="#L905">a1_le0</a> b1_le0 <k>in</k>
+	  <k>let</k> inst_tms = [<a href="#L881">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L883">a_tm</a>, <a s=214>a_var_real</a>; b_tm, <a s=215>b_var_real</a>; 
+			  <a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>; b1_tm, <a s=225>b1_var_real</a>] <k>in</k>
+	  <k>let</k> flag_b_pi, b_le_pi = <a s=187>float_prove_le_interval</a> b1_tm pi_approx_array.(<a href="#L880">pp</a>) <k>in</k>
+	  <k>let</k> two_pi_th, _, _ = two_pi_array.(<a href="#L880">pp</a>) <k>in</k>
+	  <k>let</k> flag_b_2pi, b_le_2pi = <a s=187>float_prove_le_interval</a> b1_tm <a href="#L922">two_pi_th</a> <k>in</k>
+	    <k>if</k> <a href="#L921">flag_b_pi</a> <k>then</k>
+	      <c>(* b1 in [0, pi] *)</c>
+	      <k>let</k> b1_ge0 = <a s=45>float_ge0</a> b1_tm <k>in</k>
+	      <k>let</k> b1_int = 
+		<k>let</k> th0 = <a s=188>INST</a>[b1_tm, <a s=225>b1_var_real</a>] <a s=179>b1_interval_0_pi_1</a> <k>in</k>
+		  <a s=199>MY_PROVE_HYP</a> <a href="#L926">b1_ge0</a> (<a s=199>MY_PROVE_HYP</a> b_le_pi <a href="#L928">th0</a>) <k>in</k>
+	      <k>let</k> cos_b1 = <a s=200>eval_low_0_pi</a> <a href="#L880">pp</a> <a href="#L927">b1_int</a> b1_tm <k>and</k>
+		  cos_a1 = <a s=183>eval_high_0_pi</a> <a href="#L880">pp</a> a1_case_th <a href="#L895">a1_tm</a> <k>in</k>
+	      <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L930">cos_b1</a>)) <k>and</k>
+		  high_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L931">cos_a1</a>) <k>in</k>
+	      <k>let</k> th0 = <a s=188>INST</a> ([<a href="#L932">low_tm</a>, <a s=204>low_var_real</a>; <a href="#L933">high_tm</a>, <a s=193>high_var_real</a>] @ <a href="#L919">inst_tms</a>) <a s=121>cos_case0</a> <k>in</k>
+		<a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; b_le_pi; <a href="#L880">x_th</a>; <a href="#L930">cos_b1</a>; <a href="#L931">cos_a1</a>] <a href="#L934">th0</a>
+	    <k>else</k> <k>if</k> <a href="#L917">ab_sum_case</a> &lt; 0 <k>then</k>
+	      <c>(* a1 + b1 &lt;= 2 * pi *)</c>
+	      <k>let</k> cos_a1 = <a s=183>eval_high_0_pi</a> <a href="#L880">pp</a> a1_case_th <a href="#L895">a1_tm</a> <k>in</k>
+	      <k>let</k> high_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L938">cos_a1</a>) <k>in</k>
+	      <k>let</k> th0 = <a s=188>INST</a> ([<a href="#L939">high_tm</a>, <a s=193>high_var_real</a>] @ <a href="#L919">inst_tms</a>) <a s=134>cos_case2</a> <k>in</k>
+	      <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; ab_sum_th; <a href="#L880">x_th</a>; <a href="#L938">cos_a1</a>] <a href="#L940">th0</a>
+	    <k>else</k> <k>if</k> <a href="#L917">ab_sum_case</a> &gt; 0 &amp;&amp; <a href="#L923">flag_b_2pi</a> <k>then</k>
+	      <c>(* a1 + b1 &gt;= 2 * pi /\ b1 &lt;= 2 * pi ==&gt; b1 in [pi, 2 * pi] *)</c>
+	      <k>let</k> b1_int =
+		<k>let</k> th0 = <a s=188>INST</a>[b1_tm, <a s=225>b1_var_real</a>; <a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>] <a s=181>b1_interval_pi_2pi</a> <k>in</k>
+		  <a s=199>MY_PROVE_HYP</a> ab_sum_th (<a s=199>MY_PROVE_HYP</a> a1_le_pi_th (<a s=199>MY_PROVE_HYP</a> b_le_2pi <a href="#L945">th0</a>)) <k>in</k>
+	      <k>let</k> cos_b1 = <a s=208>eval_high_pi_2pi</a> <a href="#L880">pp</a> <a href="#L944">b1_int</a> b1_tm <k>in</k>
+	      <k>let</k> high_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L947">cos_b1</a>) <k>in</k>
+	      <k>let</k> th0 = <a s=188>INST</a> ([<a href="#L948">high_tm</a>, <a s=193>high_var_real</a>] @ <a href="#L919">inst_tms</a>) <a s=136>cos_case3</a> <k>in</k>
+		<a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; b_le_2pi; ab_sum_th; <a href="#L880">x_th</a>; <a href="#L947">cos_b1</a>] <a href="#L949">th0</a>
+	    <k>else</k>
+	      <a s=188>INST</a>[<a href="#L881">x_tm</a>, <a s=189>x_var_real</a>] <a s=103>cos_case_neg1</a>
+	<k>else</k>
+	  <c>(* a1 in [-pi, 0] *)</c>
+	  <k>let</k> inst_tms = [<a href="#L881">x_tm</a>, <a s=189>x_var_real</a>; <a href="#L883">a_tm</a>, <a s=214>a_var_real</a>; b_tm, <a s=215>b_var_real</a>; 
+			  <a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>; b1_tm, <a s=225>b1_var_real</a>] <k>in</k>
+	  <k>let</k> b1_0 = <a s=242>float_le0</a> b1_tm <k>in</k>
+	    <k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L957">b1_0</a> = <g>"T"</g> <k>then</k>
+	      <c>(* b1 &lt;= 0 ==&gt; b1 in [-pi, 0] *)</c>
+	      <k>let</k> b1_int =
+		<k>let</k> th0 = <a s=188>INST</a>[b1_tm, <a s=225>b1_var_real</a>; <a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>] <a s=182>b1_interval_neg_pi_0</a> <k>in</k>
+		<k>let</k> a1_le_b1 = <a s=243>float_le</a> <a href="#L895">a1_tm</a> b1_tm <k>in</k>
+		  <a s=199>MY_PROVE_HYP</a> <a href="#L962">a1_le_b1</a> (<a s=199>MY_PROVE_HYP</a> <a href="#L957">b1_0</a> (<a s=199>MY_PROVE_HYP</a> neg_pi_le_a1_th <a href="#L961">th0</a>)) <k>in</k>
+	      <k>let</k> cos_a1 = <a s=207>eval_low_neg_pi_0</a> <a href="#L880">pp</a> a1_case_th <a href="#L895">a1_tm</a> <k>and</k>
+		  cos_b1 = <a s=205>eval_high_neg_pi_0</a> <a href="#L880">pp</a> <a href="#L960">b1_int</a> b1_tm <k>in</k>
+	      <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L964">cos_a1</a>)) <k>and</k>
+		  high_tm = <a s=42>rand</a> (<a s=17>concl</a> <a href="#L965">cos_b1</a>) <k>in</k>
+	      <k>let</k> th0 = <a s=188>INST</a> ([<a href="#L966">low_tm</a>, <a s=204>low_var_real</a>; <a href="#L967">high_tm</a>, <a s=193>high_var_real</a>] @ <a href="#L955">inst_tms</a>) <a s=141>cos_case4</a> <k>in</k>
+		<a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; <a href="#L957">b1_0</a>; <a href="#L880">x_th</a>; <a href="#L964">cos_a1</a>; <a href="#L965">cos_b1</a>] <a href="#L968">th0</a>
+	    <k>else</k>
+	      <c>(* b1 &gt;= 0 *)</c>
+	      <k>let</k> neg_b_eq = <a s=192>float_neg</a> b1_tm <k>in</k>
+	      <k>let</k> b2_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L972">neg_b_eq</a>)) <k>in</k>
+	      <k>let</k> ab_cmp = <a s=243>float_le</a> <a href="#L895">a1_tm</a> <a href="#L973">b2_tm</a> <k>in</k>
+		<k>if</k> (fst <a s=43>o</a> <a s=202>dest_const</a> <a s=43>o</a> <a s=42>rand</a> <a s=43>o</a> <a s=17>concl</a>) <a href="#L974">ab_cmp</a> = <g>"T"</g> <k>then</k>
+		  <c>(* a1 &lt;= --b1 *)</c>
+		  <k>let</k> cos_a1 = <a s=207>eval_low_neg_pi_0</a> <a href="#L880">pp</a> a1_case_th <a href="#L895">a1_tm</a> <k>in</k>
+		  <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L977">cos_a1</a>)) <k>in</k>
+		  <k>let</k> th0 =  <a s=188>INST</a> ([<a href="#L973">b2_tm</a>, <a s=235>b2_var_real</a>; <a href="#L978">low_tm</a>, <a s=204>low_var_real</a>] @ <a href="#L955">inst_tms</a>) <a s=145>cos_case6</a> <k>in</k>
+		    <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; <a href="#L972">neg_b_eq</a>; <a href="#L974">ab_cmp</a>; <a href="#L880">x_th</a>; <a href="#L977">cos_a1</a>] <a href="#L979">th0</a>
+		<k>else</k>
+		  <c>(* a1 &gt;= --b1 *)</c>
+		  <k>let</k> flag_b_pi, b_le_pi = <a s=187>float_prove_le_interval</a> b1_tm pi_approx_array.(<a href="#L880">pp</a>) <k>in</k>
+		    <k>if</k> <a href="#L983">flag_b_pi</a> <k>then</k>
+		      <c>(* b1 &lt;= pi ==&gt; b1 in [0, pi] *)</c>
+		      <k>let</k> b1_int =
+			<k>let</k> th0 = <a s=188>INST</a>[b1_tm, <a s=225>b1_var_real</a>; <a href="#L895">a1_tm</a>, <a s=224>a1_var_real</a>; 
+				       <a href="#L973">b2_tm</a>, <a s=235>b2_var_real</a>] <a s=180>b1_interval_0_pi_2</a> <k>in</k>
+			  <a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [b_le_pi; <a href="#L906">a1_0_th</a>; <a href="#L972">neg_b_eq</a>; <a href="#L974">ab_cmp</a>] <a href="#L987">th0</a> <k>in</k>
+		      <k>let</k> cos_b1 = <a s=200>eval_low_0_pi</a> <a href="#L880">pp</a> <a href="#L986">b1_int</a> b1_tm <k>in</k>
+		      <k>let</k> low_tm = <a s=42>rand</a> (<a s=44>rator</a> (<a s=17>concl</a> <a href="#L990">cos_b1</a>)) <k>in</k>
+		      <k>let</k> th0 =  <a s=188>INST</a> ([<a href="#L973">b2_tm</a>, <a s=235>b2_var_real</a>; <a href="#L991">low_tm</a>, <a s=204>low_var_real</a>] @ <a href="#L955">inst_tms</a>) <a s=147>cos_case7</a> <k>in</k>
+			<a s=198>itlist</a> <a s=199>MY_PROVE_HYP</a> [<a href="#L918">red_th</a>; a1_case_th; <a href="#L972">neg_b_eq</a>; <a href="#L974">ab_cmp</a>; b_le_pi; <a href="#L880">x_th</a>; <a href="#L990">cos_b1</a>] <a href="#L992">th0</a>
+		  <k>else</k>
+		    <a s=188>INST</a>[<a href="#L881">x_tm</a>, <a s=189>x_var_real</a>] <a s=103>cos_case_neg1</a>
+    <k>with</k> Correction_failed -&gt; 
+      <k>let</k> _ = <a s=244>warn</a> <k>true</k> (Printf.sprintf <g>"float_interval_cos: reduction failed (%s, %s)"</g>
+			   (<a s=245>string_of_term</a> <a href="#L883">a_tm</a>) (<a s=245>string_of_term</a> b_tm)) <k>in</k>
+	<a s=188>INST</a>[<a href="#L881">x_tm</a>, <a s=189>x_var_real</a>] <a s=103>cos_case_neg1</a>;;
+
+
+<k>end</k>;;
+
+
+<c>(*
+(************)
+
+let x_int = float_interval_mul 10 (mk_float_interval_small_num 33) pi_approx_array.(10);;
+float_interval_cos 5 x_int;;
+
+let y_int = (ASSUME o mk_interval `x:real` o mk_pair) (mk_float (-100) 0, mk_float (-99) 0);;
+float_interval_cos 5 y_int;;
+
+test 100 (float_interval_cos 10) x_int;;
+
+(************)
+
+let a_tm = mk_float (int_of_float (-.(f_pi +. f_2_pi +. 0.0001) *. 10. ** 10.)) (-10);;
+let b_tm = mk_float (-9) 0;;
+
+let a_tm = mk_float (int_of_float ((f_pi +. f_2_pi +. 0.0001) *. 10. ** 10.)) (-10);;
+let b_tm = mk_float 10 0;;
+
+let a_tm = mk_float (int_of_float ((-.f_pi /. 2.0 +. f_2_pi +. 0.0001) *. 10. ** 10.)) (-10);;
+let b_tm = mk_float 10 0;;
+
+let a_tm = mk_float (int_of_float ((-.f_pi) *. 10. ** 10.)) (-10);;
+let b_tm = a_tm;;
+
+let a_tm = mk_float 1 0;;
+let b_tm = mk_float (int_of_float ((f_2_pi -. 1.0) *. 10. ** 10.)) (-10);;
+
+
+let pp = 5;;
+
+reduce_cos 10 a_tm b_tm;;
+test 1000 (reduce_cos 10 a_tm) b_tm;;
+
+(**************)
+
+let x_tm = mk_float 62 (-1);;
+let a_th = (INST[x_tm, x_var_real] o ASSUME) `interval_arith x (&amp;0, pi)`;;
+let b_th = (INST[x_tm, x_var_real] o ASSUME) `interval_arith x (--pi, &amp;0)`;;
+let c_th = (INST[x_tm, x_var_real] o ASSUME) `interval_arith x (pi, &amp;2 * pi)`;;
+
+eval_low_pi_2pi 10 c_th x_tm;;
+
+eval_high_0_pi 5 a_th x_tm;;
+eval_high_pi_2pi 5 c_th x_tm;;
+
+
+
+
+
+float_cos_high_raw 2 x_tm;;
+
+eval_low_0_pi 6 a_th x_tm;;
+
+eval_high_neg_pi_0 4 b_th x_tm;;
+eval_low_neg_pi_0 3 b_th x_tm;;
+
+eval_low_0_pi 3 a_th x_tm;;
+eval_high_0_pi 4 a_th x_tm;;
+
+float_neg (mk_float 1 0);;
+      
+      
+
+;;
+        
+
+(**************)
+
+
+let i = get_i a_tm;;
+let a1_tm, b1_tm, red_th = 
+  if i = 0 then reduction_zero a_tm b_tm 
+  else if i &lt; 0 then reduction_neg pp i a_tm b_tm
+  else reduction_pos pp i a_tm b_tm;;
+(* Prove -pi &lt;= a1; otherwise correct the value of a1 *)
+let neg_pi_th = neg_pi_array.(pp);;
+let flag, le_th = float_prove_ge_interval a1_tm neg_pi_th;;
+let a1_tm, b1_tm, red_th, neg_pi_le_a1_th =
+  if flag then
+    a1_tm, b1_tm, red_th, le_th
+  else
+    let a1_tm', b1_tm', red_th' = correct_neg_pi pp red_th a_tm b_tm a1_tm b1_tm in
+    let flag, le_th = float_prove_ge_interval a1_tm' neg_pi_th in
+    let _ = if not flag then raise Correction_failed in
+      a1_tm', b1_tm', red_th', le_th;;
+
+let a1_le0, a1_tm, neg_pi_le_a1_th, a1_le_pi_th = correct_pi pp a1_tm neg_pi_le_a1_th;;
+let a1_0_th = float_ge0 a1_tm;;
+let a1_case, a1_case_th =
+  let inst = MY_PROVE_HYP a1_0_th o INST[a1_tm, a1_var_real] in
+    if (fst o dest_const o rand o concl) a1_0_th = "T" then
+      1, MY_PROVE_HYP a1_le_pi_th (inst a1_case1)
+    else
+      -1, MY_PROVE_HYP neg_pi_le_a1_th (inst a1_case2);;
+
+(* a1_case &gt; 0 *)
+let ab_sum_case, b1_le0, b1_tm, ab_sum_th = correct_ab_sum pp a1_tm b1_tm;;
+let red_th = correct_ab red_th a_tm b_tm a1_tm b1_tm a1_le0 b1_le0 in
+let inst_tms = INST[a_tm, a_var_real; b_tm, b_var_real; a1_tm, a1_var_real; b1_tm, b1_var_real] in
+let flag_b_pi, b_le_pi = float_prove_le_interval b1_tm pi_approx_array.(pp) in
+let flag_b_2pi, b_le_2pi = float_prove_le_interval b1_tm two_pi_th in
+  if flag_b_pi then
+    let th0 = inst_tms cos_case0 in
+      0, itlist MY_PROVE_HYP [red_th; a1_case_th; b_le_pi] th0
+  else if ab_sum_case &lt; 0 then
+    let th0 = inst_tms cos_case2 in
+      2, itlist MY_PROVE_HYP [red_th; a1_case_th; ab_sum_th] th0
+  else if ab_sum_case &gt; 0 &amp;&amp; flag_b_2pi then
+    let th0 = inst_tms cos_case3 in
+      3, itlist MY_PROVE_HYP [red_th; a1_case_th; b_le_2pi; ab_sum_th] th0
+  else
+    -1, cos_case_neg1;;
+
+(* a1_case &lt; 0 *)
+      else
+	let inst_tms = [a_tm, a_var_real; b_tm, b_var_real; a1_tm, a1_var_real; b1_tm, b1_var_real] in
+	let b1_0 = float_le0 b1_tm in
+	  if (fst o dest_const o rand o concl) b1_0 = "T" then
+	    let th0 = INST inst_tms cos_case4 in
+	      4, itlist MY_PROVE_HYP [red_th; a1_case_th; b1_0] th0
+	  else
+	    let neg_b_eq = float_neg b1_tm in
+	    let neg_b_tm = rand (rator (concl neg_b_eq)) in
+	    let ab_cmp = float_le a1_tm neg_b_tm in
+	      if (fst o dest_const o rand o concl) ab_cmp = "T" then
+		let th0 =  INST ((neg_b_tm, b2_var_real) :: inst_tms) cos_case6 in
+		  6, itlist MY_PROVE_HYP [red_th; a1_case_th; neg_b_eq; ab_cmp] th0
+	      else
+		let flag_b_pi, b_le_pi = float_prove_le_interval b1_tm pi_approx_array.(pp) in
+		  if flag_b_pi then
+		    let th0 =  INST ((neg_b_tm, b2_var_real) :: inst_tms) cos_case7 in
+		      7, itlist MY_PROVE_HYP [red_th; a1_case_th; neg_b_eq; ab_cmp; b_le_pi] th0
+		  else
+		    -1, cos_case_neg1
+  with Correction_failed -&gt; 
+    let _ = warn true (Printf.sprintf "cos_reduction: reduction failed (%s, %s)"
+			 (string_of_term a_tm) (string_of_term b_tm)) in
+      -1, cos_case_neg1;;
+
+
+
+
+let two_pi_th, sub_th, (lo_tm, hi_tm) = two_pi_array.(pp);;
+let a1_add_b1_hi = float_add_hi pp a1_tm b1_tm;;
+let n_tm = rand (concl a1_add_b1_hi);;
+let flag, n_le_th = float_prove_le n_tm lo_tm;;
+    if flag then
+      let th0 = INST[lo_tm, lo_var_real; hi_tm, hi_var_real; n_tm, n_var_real;
+		     a1_tm, a1_var_real; b1_tm, b1_var_real] ab_sum2_correction in
+      let th1 = itlist MY_PROVE_HYP [two_pi_th; a1_add_b1_hi; n_le_th] th0 in
+	-1, [], b1_tm, th1
+    else
+      let t_tm = rand (concl sub_th) in
+      let a1_add_b1_lo = float_add_lo pp a1_tm b1_tm in
+      let m_tm = rand (rator (concl a1_add_b1_lo)) in
+      let n_sub_m = float_sub_hi pp n_tm m_tm in
+      let r_tm = rand (concl n_sub_m) in
+      let r_add_t = float_add_hi pp r_tm t_tm in
+      let z_tm = rand (concl r_add_t) in
+      let b1_add_z = float_add_hi pp b1_tm z_tm in
+      let b2_tm = rand (concl b1_add_z) in
+      let th0 = INST[lo_tm, lo_var_real; hi_tm, hi_var_real; 
+		     n_tm, n_var_real; m_tm, m_var_real;
+		     a1_tm, a1_var_real; b1_tm, b1_var_real;
+		     t_tm, t_var_real; r_tm, r_var_real;
+		     z_tm, z_var_real; b2_tm, b2_var_real] ab_sum3_correction in
+      let th1 = itlist MY_PROVE_HYP [two_pi_th; a1_add_b1_hi; a1_add_b1_lo;
+				     sub_th; n_sub_m; r_add_t; b1_add_z; n_le_th] th0 in
+      let b1_le_b2, ge_2pi = pair_of_list (CONJUNCTS th1) in
+	1, [b1_le_b2], b2_tm, ge_2pi;;
+
+
+let reduce_cos pp a_tm b_tm =
+  try
+    let i = get_i a_tm in
+    let a1_tm, b1_tm, red_th = 
+      if i = 0 then reduction_zero a_tm b_tm 
+      else if i &lt; 0 then reduction_neg pp i a_tm b_tm
+      else reduction_pos pp i a_tm b_tm in
+      (* Prove -pi &lt;= a1; otherwise correct the value of a1 *)
+    let neg_pi_th = neg_pi_array.(pp) in
+    let flag, le_th = float_prove_ge_interval a1_tm neg_pi_th in
+    let a1_tm, b1_tm, red_th, neg_pi_le_a1_th =
+      if flag then
+	a1_tm, b1_tm, red_th, le_th
+      else
+	let a1_tm', b1_tm', red_th' = correct_neg_pi pp red_th a_tm b_tm a1_tm b1_tm in
+	let flag, le_th = float_prove_ge_interval a1_tm' neg_pi_th in
+	let _ = if not flag then raise Correction_failed in
+	  a1_tm', b1_tm', red_th', le_th in
+
+    let a1_le0, a1_tm, neg_pi_le_a1_th, a1_le_pi_th = correct_pi pp a1_tm neg_pi_le_a1_th in
+    let a1_0_th = float_ge0 a1_tm in
+    let a1_case, a1_case_th =
+      let inst = MY_PROVE_HYP a1_0_th o INST[a1_tm, a1_var_real] in
+	if (fst o dest_const o rand o concl) a1_0_th = "T" then
+	  1, MY_PROVE_HYP a1_le_pi_th (inst a1_case1)
+	else
+	  -1, MY_PROVE_HYP neg_pi_le_a1_th (inst a1_case2) in
+
+      if a1_case &gt; 0 then
+	let ab_sum_case, b1_le0, b1_tm, ab_sum_th = correct_ab_sum pp a1_tm b1_tm in
+	let red_th = correct_ab red_th a_tm b_tm a1_tm b1_tm a1_le0 b1_le0 in
+	let inst_tms = INST[a_tm, a_var_real; b_tm, b_var_real; a1_tm, a1_var_real; b1_tm, b1_var_real] in
+	let flag_b_pi, b_le_pi = float_prove_le_interval b1_tm pi_approx_array.(pp) in
+	let two_pi_th, _, _ = two_pi_array.(pp) in
+	let flag_b_2pi, b_le_2pi = float_prove_le_interval b1_tm two_pi_th in
+	  if flag_b_pi then
+	    let th0 = inst_tms cos_case0 in
+	      0, itlist MY_PROVE_HYP [red_th; a1_case_th; b_le_pi] th0
+	  else if ab_sum_case &lt; 0 then
+	    let th0 = inst_tms cos_case2 in
+	      2, itlist MY_PROVE_HYP [red_th; a1_case_th; ab_sum_th] th0
+	  else if ab_sum_case &gt; 0 &amp;&amp; flag_b_2pi then
+	    let th0 = inst_tms cos_case3 in
+	      3, itlist MY_PROVE_HYP [red_th; a1_case_th; b_le_2pi; ab_sum_th] th0
+	  else
+	    -1, cos_case_neg1
+      else
+	let inst_tms = [a_tm, a_var_real; b_tm, b_var_real; a1_tm, a1_var_real; b1_tm, b1_var_real] in
+	let b1_0 = float_le0 b1_tm in
+	  if (fst o dest_const o rand o concl) b1_0 = "T" then
+	    let th0 = INST inst_tms cos_case4 in
+	      4, itlist MY_PROVE_HYP [red_th; a1_case_th; b1_0] th0
+	  else
+	    let neg_b_eq = float_neg b1_tm in
+	    let neg_b_tm = rand (rator (concl neg_b_eq)) in
+	    let ab_cmp = float_le a1_tm neg_b_tm in
+	      if (fst o dest_const o rand o concl) ab_cmp = "T" then
+		let th0 =  INST ((neg_b_tm, b2_var_real) :: inst_tms) cos_case6 in
+		  6, itlist MY_PROVE_HYP [red_th; a1_case_th; neg_b_eq; ab_cmp] th0
+	      else
+		let flag_b_pi, b_le_pi = float_prove_le_interval b1_tm pi_approx_array.(pp) in
+		  if flag_b_pi then
+		    let th0 =  INST ((neg_b_tm, b2_var_real) :: inst_tms) cos_case7 in
+		      7, itlist MY_PROVE_HYP [red_th; a1_case_th; neg_b_eq; ab_cmp; b_le_pi] th0
+		  else
+		    -1, cos_case_neg1
+  with Correction_failed -&gt; 
+    let _ = warn true (Printf.sprintf "cos_reduction: reduction failed (%s, %s)"
+			 (string_of_term a_tm) (string_of_term b_tm)) in
+      -1, cos_case_neg1;;
+
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[412,""],[399,"../misc/misc_functions.hl.html"],[372,"../arith/float_theory.hl.html"],[373,"../arith/interval_arith.hl.html"],[374,"../arith/more_float.hl.html"],[367,"../arith/arith_float.hl.html"],[410,"atn_eval.hl.html"],[411,"cos_bounds_eval.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[477,"../../fusion.ml.html"],[503,"../../pair.ml.html"],[517,"../../tactics.ml.html"],[490,"../../int.ml.html"],[462,"../../arith.ml.html"],[453,"../../Multivariate/metric.ml.html"],[465,"../../bool.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[468,"../../calc_rat.ml.html"],[508,"../../real.ml.html"],[493,"../../lib.ml.html"],[474,"../../drule.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[471,"../../class.ml.html"],[509,"../../realarith.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[430,"../../Library/floor.ml.html"],[466,"../../calc_int.ml.html"],[464,"../../bignum_zarith.ml.html"],[463,"../../basics.ml.html"],[506,"../../printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,24,0],[2,15,0],[3,18,0],[4,15,0],[5,16,0],[6,99,0],[7,25,0],[8,22,0],[9,13,0],[10,1757,225],[1,40,1],[7,473,29],[6,3611,324],[5,123,19],[6,3051,295],[4,63,14],[11,492,52],[12,119,24],[6,2773,274],[1,50,2],[6,2992,291],[6,3975,340],[1,63,3],[6,3145,308],[1,67,4],[13,907,115],[14,87,568],[10,397,242],[14,75,564],[15,274,273],[16,44795,2797],[17,77,67],[17,159,69],[14,95,569],[18,2656,1252],[19,1182,781],[13,446,58],[19,1197,172],[13,134,8],[20,566,41],[21,101,13],[11,410,41],[22,28,7],[11,405,40],[6,2553,258],[23,501,17],[1,77,5],[1,77,6],[4,22,17],[17,426,73],[17,98,68],[24,666,55],[4,21,1],[17,263,32],[3,67,14],[22,48,12],[17,152,16],[22,318,59],[2,43,6],[1,91,7],[1,92,8],[1,93,9],[1,96,10],[17,200,23],[24,642,45],[25,373,43],[26,95,15],[17,277,34],[1,97,11],[27,188,21],[5,99,7],[3,61,11],[7,42,1],[8,37,1],[1,101,12],[17,244,70],[19,621,779],[14,122,571],[10,1764,255],[15,842,281],[18,2662,1254],[24,670,57],[17,249,31],[19,1261,185],[20,557,40],[28,536,31],[28,690,33],[14,105,570],[15,49,270],[18,2659,1253],[14,130,572],[15,146,271],[29,54,373],[19,1253,183],[1,106,13],[19,756,106],[1,110,14],[19,1873,252],[13,474,64],[30,23,2],[1,115,15],[19,785,113],[1,118,16],[8,38,2],[1,122,17],[17,326,71],[14,21,563],[13,688,89],[13,582,73],[4,43,10],[24,675,59],[13,705,92],[13,134,9],[29,1556,379],[24,738,76],[13,177,14],[13,538,67],[19,3367,381],[13,183,16],[13,259,34],[1,139,18],[1,142,19],[10,1723,215],[21,533,118],[27,165,18],[13,544,68],[13,550,69],[31,134,19],[1,171,20],[1,174,21],[17,316,39],[13,192,19],[21,573,128],[1,204,22],[1,207,23],[1,231,24],[1,234,25],[4,51,12],[13,180,15],[21,199,37],[1,252,26],[1,255,27],[1,274,28],[1,277,29],[1,295,30],[1,298,31],[1,316,32],[1,322,33],[1,326,34],[1,330,35],[1,335,36],[1,339,37],[1,343,38],[1,355,39],[1,367,40],[1,382,41],[1,397,42],[31,94,12],[1,413,43],[1,434,44],[1,438,45],[24,732,73],[21,195,36],[10,1763,226],[31,99,13],[21,962,194],[1,460,46],[1,482,47],[30,127,19],[1,491,48],[1,491,49],[1,497,50],[1,504,51],[1,510,52],[1,518,53],[1,524,54],[1,531,55],[1,534,56],[1,537,57],[1,541,58],[1,546,59],[1,551,60],[1,563,61],[6,2894,282],[8,140,12],[11,285,30],[6,2876,281],[11,563,61],[9,66,29],[8,40,3],[8,166,13],[5,191,30],[9,99,62],[9,100,63],[9,101,64],[9,81,44],[9,110,73],[22,118,23],[2,28,4],[1,589,62],[6,2752,273],[11,282,29],[8,44,4],[9,98,61],[1,615,63],[9,67,30],[1,626,64],[1,637,65],[6,2852,279],[1,677,66],[1,724,67],[5,42,3],[1,736,68],[9,70,33],[9,71,34],[1,741,69],[5,90,5],[32,9,0],[32,12,3],[6,2647,268],[6,2626,267],[9,68,31],[9,62,27],[9,72,35],[9,74,37],[9,79,42],[6,4035,346],[9,80,43],[6,4034,345],[1,764,70],[6,2710,271],[6,2731,272],[1,786,71],[9,73,36],[9,75,38],[1,799,72],[1,816,73],[1,857,74],[10,1723,213],[33,121,15],[1,880,75],[6,2544,257],[6,2593,264],[22,443,81],[34,749,71]];window.HOLDOC_SETS=[[27,28],[29,30,31],[34,35],[40,41],[63,73,74],[78,79,80,81],[85,86,87],[88,89,90],[91,92,93],[69,104],[148,190],[149,203],[226,227],[228,229]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

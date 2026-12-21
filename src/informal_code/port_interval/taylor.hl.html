@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/taylor.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/taylor.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/taylor.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (37)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Taylor">Taylor</a></li>
+<li class="k-value"><a href="#L25" title="Taylor.m6_sum">m6_sum</a></li>
+<li class="k-value"><a href="#L31" title="Taylor.center_form">center_form</a></li>
+<li class="k-value"><a href="#L40" title="Taylor.make_taylor_interval">make_taylor_interval</a></li>
+<li class="k-value"><a href="#L42" title="Taylor.ti_add">ti_add</a></li>
+<li class="k-value"><a href="#L46" title="Taylor.ti_scale">ti_scale</a></li>
+<li class="k-value"><a href="#L49" title="Taylor.taylor_error">taylor_error</a></li>
+<li class="k-value"><a href="#L56" title="Taylor.upper_bound">upper_bound</a></li>
+<li class="k-value"><a href="#L62" title="Taylor.lower_bound">lower_bound</a></li>
+<li class="k-value"><a href="#L68" title="Taylor.upper_partial">upper_partial</a></li>
+<li class="k-value"><a href="#L74" title="Taylor.lower_partial">lower_partial</a></li>
+<li class="k-value"><a href="#L88" title="Taylor.make_primitiveA">make_primitiveA</a></li>
+<li class="k-value"><a href="#L90" title="Taylor.unitA">unitA</a></li>
+<li class="k-value"><a href="#L97" title="Taylor.evalf4A">evalf4A</a></li>
+<li class="k-value"><a href="#L104" title="Taylor.line_estimateA">line_estimateA</a></li>
+<li class="k-value"><a href="#L113" title="Taylor.mk_primitiveU">mk_primitiveU</a></li>
+<li class="k-value"><a href="#L117" title="Taylor.line_estimateU">line_estimateU</a></li>
+<li class="k-value"><a href="#L123" title="Taylor.evalf4U">evalf4U</a></li>
+<li class="k-value"><a href="#L145" title="Taylor.unit">unit</a></li>
+<li class="k-value"><a href="#L147" title="Taylor.x1">x1</a></li>
+<li class="k-value"><a href="#L148" title="Taylor.x2">x2</a></li>
+<li class="k-value"><a href="#L149" title="Taylor.x3">x3</a></li>
+<li class="k-value"><a href="#L150" title="Taylor.x4">x4</a></li>
+<li class="k-value"><a href="#L151" title="Taylor.x5">x5</a></li>
+<li class="k-value"><a href="#L152" title="Taylor.x6">x6</a></li>
+<li class="k-value"><a href="#L154" title="Taylor.x1x2">x1x2</a></li>
+<li class="k-value"><a href="#L168" title="Taylor.rotate2">rotate2</a></li>
+<li class="k-value"><a href="#L169" title="Taylor.rotate3">rotate3</a></li>
+<li class="k-value"><a href="#L170" title="Taylor.rotate4">rotate4</a></li>
+<li class="k-value"><a href="#L171" title="Taylor.rotate5">rotate5</a></li>
+<li class="k-value"><a href="#L172" title="Taylor.rotate6">rotate6</a></li>
+<li class="k-value"><a href="#L174" title="Taylor.tf_product">tf_product</a></li>
+<li class="k-value"><a href="#L192" title="Taylor.eval_composite">eval_composite</a></li>
+<li class="k-value"><a href="#L247" title="Taylor.evalf4">evalf4</a></li>
+<li class="k-value"><a href="#L258" title="Taylor.evalf">evalf</a></li>
+<li class="k-value"><a href="#L262" title="Taylor.line_estimate_composite">line_estimate_composite</a></li>
+<li class="k-value"><a href="#L275" title="Taylor.line_estimate">line_estimate</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="286"></pre><pre class="src"><c>(* port of taylor functions, taylor interval *)</c>
+
+<c>(*
+The first part of the file implements basic operations on type taylor_interval.
+
+Then a type tfunction is defined that represents a twice continuously
+differentiable function of six variables.  It can be evaluated, which
+is the taylor_interval data associated with it.
+
+Sometimes a tfunction f is used to represent an inequality f &lt; 0.
+(See recurse.hl.
+*)</c>
+
+
+<k>module</k> <d s=0>Taylor</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Interval</a>;;
+<k>open</k> <a s=2>Univariate</a>;;
+<k>open</k> <a s=3>Line_interval</a>;;
+
+
+<c>(* general utilities *)</c>
+
+
+<k>let</k> <d s=4>m6_sum</d> =
+  <k>let</k> ( + ) = <a s=5>iadd</a> <k>in</k>
+    <k>fun</k> dd1 dd2 -&gt;
+      <k>let</k> r6_sum (x,y) = <a s=6>table</a> (<k>fun</k> i -&gt; <a s=7>mth</a> <a href="#L28">x</a> <a href="#L28">i</a> + <a s=7>mth</a> <a href="#L28">y</a> <a href="#L28">i</a>)  <k>in</k>
+	<a s=8>map</a> <a href="#L28">r6_sum</a> (<a s=9>zip</a> <a href="#L27">dd1</a> <a href="#L27">dd2</a>);;
+
+<k>let</k> <d s=10>center_form</d>(x,z) =
+  <k>let</k> ( + ) , ( - ), ( / ) = <a s=11>up</a>(); <a s=12>upadd</a>,<a s=13>upsub</a>,<a s=14>updiv</a> <k>in</k>
+  <k>let</k> y = <a s=6>table</a> (<k>fun</k> i -&gt; <k>if</k> (<a s=7>mth</a> <a href="#L31">x</a> <a href="#L33">i</a>=<a s=7>mth</a> <a href="#L31">z</a> <a href="#L33">i</a>) <k>then</k> <a s=7>mth</a> <a href="#L31">x</a> <a href="#L33">i</a> <k>else</k> (<a s=7>mth</a> <a href="#L31">x</a> <a href="#L33">i</a> + <a s=7>mth</a> <a href="#L31">z</a> <a href="#L33">i</a>)/ 2.0)  <k>in</k>
+  <k>let</k> w = <a s=6>table</a> (<k>fun</k> i -&gt; max (<a s=7>mth</a> <a href="#L31">z</a> <a href="#L34">i</a> - <a s=7>mth</a> <a href="#L33">y</a> <a href="#L34">i</a>) (<a s=7>mth</a> <a href="#L33">y</a> <a href="#L34">i</a> - <a s=7>mth</a> <a href="#L31">x</a> <a href="#L34">i</a>))  <k>in</k>
+  <k>let</k> _ = (<a s=15>minl</a> <a href="#L34">w</a> &gt;= 0.0) <k>or</k> failwith <g>"centerform"</g> <k>in</k>
+     (<a href="#L33">y</a>,<a href="#L34">w</a>);;
+
+<c>(* start with taylor interval operations *)</c>
+
+<k>let</k> <d s=16>make_taylor_interval</d> (l1,w1,dd1) = {l = <a href="#L40">l1</a>; w = <a href="#L40">w1</a>; dd=<a href="#L40">dd1</a>;};;
+
+<k>let</k> <d s=17>ti_add</d> (ti1,ti2) =
+  <k>let</k> _ = (ti1.w = ti2.w) <k>or</k> failwith (<g>"width mismatch in ti"</g>) <k>in</k>
+   <a s=16>make_taylor_interval</a>( <a s=18>ladd</a> ti1.l ti2.l,ti1.w, <a s=4>m6_sum</a> ti1.dd ti2.dd);;
+
+<k>let</k> <d s=19>ti_scale</d> (ti,t) =
+   <a s=16>make_taylor_interval</a>( <a s=20>smul</a> ti.l <a href="#L46">t</a>,ti.w,  <a s=21>table2</a> (<k>fun</k> i j -&gt;  <a s=22>imul</a> (<a s=23>mth2</a> ti.dd <a href="#L47">i</a> <a href="#L47">j</a>) <a href="#L46">t</a>));;
+
+<k>let</k> <d s=24>taylor_error</d> ti =
+  <k>let</k> ( + ), ( * ) , ( / )= <a s=11>up</a>(); <a s=12>upadd</a>, <a s=25>upmul</a>, <a s=14>updiv</a> <k>in</k>
+  <k>let</k> dot_abs_row r = List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L51">a</a> + <a href="#L51">b</a> * <a s=26>iabs</a> <a href="#L51">c</a>) 0.0 ti.w <a href="#L51">r</a> <k>in</k>
+  <k>let</k> dots = <a s=8>map</a> <a href="#L51">dot_abs_row</a> (ti.dd) <k>in</k>
+    (List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L53">a</a> + <a href="#L53">b</a> * <a href="#L53">c</a>) 0.0 ti.w <a href="#L52">dots</a>) / 2.0;;
+<c>(*  (end_itlist ( + ) p) / 2.0 ;; *)</c>
+
+<k>let</k> <d s=27>upper_bound</d> ti = 
+  <k>let</k> e = <a s=24>taylor_error</a> <a href="#L56">ti</a> <k>in</k>
+  <k>let</k> ( + ), ( * ) = <a s=11>up</a>(); <a s=12>upadd</a>, <a s=25>upmul</a> <k>in</k>
+  <k>let</k> t = ti.l.f.hi + <a href="#L57">e</a> <k>in</k>
+    <a href="#L59">t</a> + List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L60">a</a> + <a href="#L60">b</a> * <a s=26>iabs</a> <a href="#L60">c</a>) 0.0 ti.w ti.l.df;;
+
+<k>let</k> <d s=28>lower_bound</d> ti = 
+  <k>let</k> e = <a s=24>taylor_error</a> <a href="#L62">ti</a> <k>in</k>
+  <k>let</k> ( + ), ( * ),(- ) = <a s=29>down</a>(); <a s=30>downadd</a>,<a s=31>downmul</a>,<a s=32>downsub</a> <k>in</k>
+  <k>let</k> t = ti.l.f.lo - <a href="#L63">e</a> <k>in</k>
+    <a href="#L65">t</a> + List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L66">a</a> + ( ~-. <a href="#L66">b</a>) * <a s=26>iabs</a> <a href="#L66">c</a>) 0.0 ti.w ti.l.df;;
+
+<k>let</k> <d s=33>upper_partial</d> ti i = 
+  <k>let</k> ( + ), ( * ) =   <a s=11>up</a>(); <a s=12>upadd</a>,<a s=25>upmul</a> <k>in</k>
+    <k>let</k> err = List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L70">a</a> + <a href="#L70">b</a>*(max c.hi (~-. (c.lo)))) 
+      0.0 ti.w (<a s=7>mth</a> ti.dd <a href="#L68">i</a>) <k>in</k>
+      <a href="#L70">err</a> + <a s=1>Interval</a>.<a s=34>sup</a> ( <a s=7>mth</a> ti.l.df <a href="#L68">i</a>);;
+
+<k>let</k> <d s=35>lower_partial</d> ti i = 
+  <k>let</k> ( + ), ( * ), ( - ) = <a s=29>down</a>();<a s=30>downadd</a>,<a s=31>downmul</a>,<a s=32>downsub</a> <k>in</k>
+    <k>let</k> err = List.fold_left2 (<k>fun</k> a b c -&gt; <a href="#L76">a</a> + <a href="#L76">b</a> * min c.lo (~-. (c.hi))) 
+      0.0 ti.w (<a s=7>mth</a> ti.dd <a href="#L74">i</a>) <k>in</k>
+      <a s=1>Interval</a>.<a s=36>inf</a> ( <a s=7>mth</a> ti.l.df <a href="#L74">i</a>) + <a href="#L76">err</a>;;
+
+
+<c>(* primitive A *)</c>
+
+<k>type</k> primitiveA = {
+  hfn : float list -&gt; line;
+  second : float list -&gt; float list -&gt; interval list list;
+};;
+
+<k>let</k> <d s=37>make_primitiveA</d> (h1,s1) = {hfn = <a href="#L88">h1</a>; second = <a href="#L88">s1</a>; };;
+
+<k>let</k> <d s=38>unitA</d> = 
+  <k>let</k> zero2 = <a s=21>table2</a> (<k>fun</k> i j -&gt; <a s=39>zero</a>) <k>in</k>
+    <a s=37>make_primitiveA</a> (
+      (<k>fun</k> y -&gt; <a s=40>line_unit</a>),
+      (<k>fun</k> x z -&gt; <a href="#L91">zero2</a>)
+);;
+
+<k>let</k> <d s=41>evalf4A</d> pA w x y z =
+  <a s=16>make_taylor_interval</a>(
+    pA.hfn <a href="#L97">y</a>,
+    <a href="#L97">w</a>,
+    pA.second <a href="#L97">x</a> <a href="#L97">z</a>
+  );;
+
+<k>let</k> <d s=42>line_estimateA</d> pA y = pA.hfn <a href="#L104">y</a>;;
+
+<c>(* primitive U *)</c>
+
+<k>type</k> primitiveU = {
+  slot: int;
+  uv: univariate;
+};;
+
+<k>let</k> <d s=43>mk_primitiveU</d> s1 uv1 = 
+  <k>let</k> _ = (<a href="#L113">s1</a> &lt; 6) <k>or</k> failwith (Printf.sprintf <g>"slot %d"</g> <a href="#L113">s1</a>) <k>in</k>
+    { slot = <a href="#L113">s1</a>; uv = <a href="#L113">uv1</a>; };;
+
+<k>let</k> <d s=44>line_estimateU</d> p y = 
+  <k>let</k> y0 = <a s=7>mth</a> <a href="#L117">y</a> p.slot <k>in</k>
+  <k>let</k> t = <a s=45>mk_interval</a>(<a href="#L118">y0</a>,<a href="#L118">y0</a>) <k>in</k>
+  <k>let</k> d = <a s=6>table</a> (<k>fun</k> i -&gt; <k>if</k> (<a href="#L120">i</a>=p.slot) <k>then</k> <a s=46>eval</a> p.uv <a href="#L119">t</a> 1 <k>else</k> <a s=39>zero</a>)  <k>in</k>
+    <a s=47>mk_line</a> (    <a s=46>eval</a> p.uv <a href="#L119">t</a> 0,    <a href="#L120">d</a>  );;
+
+<k>let</k> <d s=48>evalf4U</d> =
+  <k>let</k> row0 = <a s=6>table</a> (<k>fun</k> i -&gt; <a s=39>zero</a>)  <k>in</k>
+    <k>fun</k> p w x y z -&gt;
+      <k>let</k> t = <a s=45>mk_interval</a>(<a s=7>mth</a> <a href="#L125">x</a> p.slot,<a s=7>mth</a> <a href="#L125">z</a> p.slot) <k>in</k>
+      <k>let</k> row_slot = <a s=6>table</a>  (<k>fun</k> i -&gt; <k>if</k> (<a href="#L127">i</a>=p.slot) <k>then</k> <a s=46>eval</a> p.uv <a href="#L126">t</a> 2 <k>else</k> <a s=39>zero</a>)  <k>in</k>
+      <k>let</k> dd = <a s=6>table</a> (<k>fun</k> i -&gt; <k>if</k> (<a href="#L128">i</a>=p.slot) <k>then</k> <a href="#L127">row_slot</a> <k>else</k> <a href="#L124">row0</a>)  <k>in</k>
+      <a s=16>make_taylor_interval</a>(
+	<a s=44>line_estimateU</a> <a href="#L125">p</a> <a href="#L125">y</a>,
+	<a href="#L125">w</a>,
+	<a href="#L128">dd</a>
+      );;
+
+<k>type</k> tfunction = 
+  |  Prim_a <k>of</k> primitiveA
+  |  Uni <k>of</k> primitiveU
+  |  Plus <k>of</k> tfunction * tfunction
+  |  Scale <k>of</k> tfunction * interval
+  |  Uni_compose <k>of</k> univariate * tfunction
+  |  Composite <k>of</k> tfunction *  <c>(* F(g1,g2,g3,g4,g5,g6) *)</c>
+       tfunction *tfunction *tfunction *
+       tfunction *tfunction *tfunction ;;
+
+<k>let</k> <d s=49>unit</d> = Prim_a <a s=38>unitA</a>;;
+
+<k>let</k> <d s=50>x1</d> = Uni (<a s=43>mk_primitiveU</a> 0 <a s=51>ux1</a>);;
+<k>let</k> <d s=52>x2</d> = Uni (<a s=43>mk_primitiveU</a> 1 <a s=51>ux1</a>);;
+<k>let</k> <d s=53>x3</d> = Uni (<a s=43>mk_primitiveU</a> 2 <a s=51>ux1</a>);;
+<k>let</k> <d s=54>x4</d> = Uni (<a s=43>mk_primitiveU</a> 3 <a s=51>ux1</a>);;
+<k>let</k> <d s=55>x5</d> = Uni (<a s=43>mk_primitiveU</a> 4 <a s=51>ux1</a>);;
+<k>let</k> <d s=56>x6</d> = Uni (<a s=43>mk_primitiveU</a> 5 <a s=51>ux1</a>);;
+
+<k>let</k> <d s=57>x1x2</d> = 
+  <k>let</k> tab2 = <a s=21>table2</a> (<k>fun</k> i j -&gt; <k>if</k> (<a href="#L155">i</a>+<a href="#L155">j</a>=1) <k>then</k> <m c=0>one</m> <k>else</k> <a s=39>zero</a>) <k>in</k>
+    Prim_a (<a s=37>make_primitiveA</a>(
+		     (<k>fun</k> y -&gt; 
+			<k>let</k> u1 = <a s=7>mth</a> <a href="#L157">y</a> 0 <k>in</k> 
+			<k>let</k> u2 = <a s=7>mth</a> <a href="#L157">y</a> 1 <k>in</k>
+			<k>let</k> x1 = <a s=45>mk_interval</a>(<a href="#L158">u1</a>,<a href="#L158">u1</a>) <k>in</k>
+			<k>let</k> x2 = <a s=45>mk_interval</a>(<a href="#L159">u2</a>,<a href="#L159">u2</a>) <k>in</k>
+			  <a s=47>mk_line</a>(
+			    <a s=22>imul</a> <a href="#L160">x1</a> <a href="#L161">x2</a>,
+			    <a s=6>table</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L164">i</a>=0 <k>then</k> <a href="#L161">x2</a> <k>else</k> <k>if</k> <a href="#L164">i</a>=1 <k>then</k> <a href="#L160">x1</a> <k>else</k> <a s=39>zero</a>)
+			  )),
+		     (<k>fun</k> x z -&gt; <a href="#L155">tab2</a>)));;
+
+<k>let</k> <d s=60>rotate2</d> f = Composite(<a href="#L168">f</a>,<a s=52>x2</a>,<a s=53>x3</a>,<a s=50>x1</a>,<a s=55>x5</a>,<a s=56>x6</a>,<a s=54>x4</a>);;
+<k>let</k> <d s=61>rotate3</d> f = Composite(<a href="#L169">f</a>,<a s=53>x3</a>,<a s=50>x1</a>,<a s=52>x2</a>,<a s=56>x6</a>,<a s=54>x4</a>,<a s=55>x5</a>);;
+<k>let</k> <d s=62>rotate4</d> f = Composite(<a href="#L170">f</a>,<a s=54>x4</a>,<a s=52>x2</a>,<a s=56>x6</a>,<a s=50>x1</a>,<a s=55>x5</a>,<a s=53>x3</a>);;
+<k>let</k> <d s=63>rotate5</d> f = Composite(<a href="#L171">f</a>,<a s=55>x5</a>,<a s=53>x3</a>,<a s=54>x4</a>,<a s=52>x2</a>,<a s=56>x6</a>,<a s=50>x1</a>);;
+<k>let</k> <d s=64>rotate6</d> f = Composite(<a href="#L172">f</a>,<a s=56>x6</a>,<a s=50>x1</a>,<a s=55>x5</a>,<a s=53>x3</a>,<a s=54>x4</a>,<a s=52>x2</a>);;
+
+<k>let</k> <d s=65>tf_product</d> tf1 tf2 = Composite(<a s=57>x1x2</a>,<a href="#L174">tf1</a>,<a href="#L174">tf2</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>);;
+  
+
+<c>(* This is one of the most difficult functions in the interval code.
+   It uses the chain rule to compute the second partial derivatives with
+   respect to x(i) x(j), of a function composition
+
+   F(x1,...,x6) = f(g1(x1,...x6),g2(x1,...x6),...,g6(x1,...x6)).
+
+   (F i j) = sum {k m} (f k m) (gk i) (gm j)     + sum {r} (f r) (gr i j).
+
+   Fast performance of this function is very important, especially
+   when many of the functions g* are constant.
+   There is a bit of imperative programming here, in computing the sums.
+
+   Note that ( + ) and ( * ) have different types in various subsections.
+*)</c>
+
+<k>let</k> <d s=66>eval_composite</d> =
+  <k>let</k> rest = () <k>in</k>
+  <k>let</k>  sparse_table h f = <a s=67>filter</a> <a href="#L194">h</a> (List.flatten (<a s=21>table2</a> <a href="#L194">f</a>)) <k>in</k>
+    <k>fun</k> hdr p1 p2 p3 p4 p5 p6 w -&gt;
+      <k>let</k> p = [<a href="#L195">p1</a>;<a href="#L195">p2</a>;<a href="#L195">p3</a>;<a href="#L195">p4</a>;<a href="#L195">p5</a>;<a href="#L195">p6</a>] <k>in</k>
+	<c>(* wide and narrow ranges of p *)</c>
+      <k>let</k> (aw,bw) = <a s=8>map</a> (<a s=28>lower_bound</a>) <a href="#L196">p</a>, <a s=8>map</a> (<a s=27>upper_bound</a>) <a href="#L196">p</a>  <k>in</k> 
+      <k>let</k> (a,b) = <a s=8>map</a> (<k>fun</k> p -&gt; p.l.f.lo) <a href="#L196">p</a>, <a s=8>map</a> (<k>fun</k> p -&gt; p.l.f.hi) <a href="#L196">p</a> <k>in</k> 
+	<c>(* wide and narrow widths from a to b *)</c>
+      <k>let</k> (u,wu,wf) = 
+	<k>let</k> ( + ),( - ),( / ) = <a s=11>up</a>();<a s=12>upadd</a>,<a s=13>upsub</a>,<a s=14>updiv</a> <k>in</k>
+	<k>let</k> u = <a s=6>table</a> (<k>fun</k> i -&gt; (<a s=7>mth</a> <a href="#L199">a</a> <a href="#L203">i</a> + <a s=7>mth</a> <a href="#L199">b</a> <a href="#L203">i</a>) / 2.0)  <k>in</k>
+	<k>let</k> wu = <a s=6>table</a> (<k>fun</k> i -&gt; max (<a s=7>mth</a> <a href="#L198">bw</a> <a href="#L204">i</a> - <a s=7>mth</a> <a href="#L203">u</a> <a href="#L204">i</a>) (<a s=7>mth</a> <a href="#L203">u</a> <a href="#L204">i</a> - <a s=7>mth</a> <a href="#L198">aw</a> <a href="#L204">i</a>))  <k>in</k>
+	<k>let</k> wf = <a s=6>table</a> (<k>fun</k> i -&gt; max (<a s=7>mth</a> <a href="#L199">b</a> <a href="#L205">i</a> - <a s=7>mth</a> <a href="#L203">u</a> <a href="#L205">i</a>) (<a s=7>mth</a> <a href="#L203">u</a> <a href="#L205">i</a> - <a s=7>mth</a> <a href="#L199">a</a> <a href="#L205">i</a>))  <k>in</k>
+	  (<a href="#L203">u</a>,<a href="#L204">wu</a>,<a href="#L205">wf</a>) <k>in</k>
+      <k>let</k> (fu:taylor_interval) = <a href="#L195">hdr</a> <a href="#L201">wu</a> <a href="#L198">aw</a> <a href="#L201">u</a> <a href="#L198">bw</a> <k>in</k>
+      <k>let</k> fpy = 
+	<k>let</k> t = <a s=16>make_taylor_interval</a>(fu.l,<a href="#L201">wf</a>,fu.dd) <k>in</k>
+	  <a s=47>mk_line</a> (
+	    <a s=45>mk_interval</a>(<a s=28>lower_bound</a> <a href="#L209">t</a>, <a s=27>upper_bound</a> <a href="#L209">t</a>),
+	    <a s=6>table</a> (<k>fun</k> i -&gt; <a s=45>mk_interval</a>(<a s=35>lower_partial</a> <a href="#L209">t</a> <a href="#L212">i</a>,<a s=33>upper_partial</a> <a href="#L209">t</a> <a href="#L212">i</a>))  ) <k>in</k>
+	<c>(* use chain rule imperatively to compute narrow first derivative *)</c>
+      <k>let</k> df_tmp = Array.create 6 <a s=39>zero</a> <k>in</k>
+      <k>let</k> ( + ) = <a s=5>iadd</a> <k>in</k>
+      <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+      <k>let</k> _ = <k>for</k> j=0 <k>to</k> 5 <k>do</k> 
+	<k>let</k> dfj = <a s=7>mth</a> fpy.df <a href="#L217">j</a> <k>in</k>
+	  <k>if</k> <a s=68>is_zero</a> <a href="#L218">dfj</a> <k>then</k> <a href="#L193">rest</a> 
+	  <k>else</k> <k>for</k> i=0 <k>to</k> 5 <k>do</k>
+	    <k>let</k> r = <a s=7>mth</a> (<a s=7>mth</a> <a href="#L196">p</a> <a href="#L217">j</a>).l.df <a href="#L220">i</a> <k>in</k>
+	      <k>if</k> (<a s=68>is_zero</a> <a href="#L221">r</a>) <k>then</k> <a href="#L193">rest</a> <k>else</k> df_tmp.(<a href="#L220">i</a>) &lt;- df_tmp.(<a href="#L220">i</a>) + <a href="#L218">dfj</a> * <a href="#L221">r</a>;
+	  <k>done</k>;
+      <k>done</k> <k>in</k>
+      <k>let</k> lin = <a s=47>mk_line</a> (	fpy.f, Array.to_list <a href="#L214">df_tmp</a> ) <k>in</k>
+	<c>(* second derivative init *)</c>
+      <k>let</k> fW_partial = <a s=6>table</a> (<k>fun</k> i -&gt; <a s=45>mk_interval</a>(<a s=35>lower_partial</a> <a href="#L207">fu</a> <a href="#L227">i</a>,<a s=33>upper_partial</a> <a href="#L207">fu</a> <a href="#L227">i</a>)) <k>in</k>
+      <k>let</k> pW_partial = <a href="#L194">sparse_table</a> (<k>fun</k> (_,_,z) -&gt;not (<a s=68>is_zero</a> <a href="#L228">z</a>))  
+	(<k>fun</k> k i -&gt; (<a href="#L229">k</a>,<a href="#L229">i</a>,(<a s=45>mk_interval</a>(<a s=35>lower_partial</a> (<a s=7>mth</a> <a href="#L196">p</a> <a href="#L229">k</a>) <a href="#L229">i</a>,<a s=33>upper_partial</a> (<a s=7>mth</a> <a href="#L196">p</a> <a href="#L229">k</a>) <a href="#L229">i</a>)))) <k>in</k>
+	<c>(* chain rule 4-nested loop!, but flattened with sparse table *)</c>
+      <k>let</k> dcw = Array.make_matrix 6 6 <a s=39>zero</a> <k>in</k> 
+      <k>let</k> _ = <k>for</k> i=0 <k>to</k> 5 <k>do</k> <k>for</k> j=0 <k>to</k> 5 <k>do</k> <k>for</k> k=0 <k>to</k> 5 <k>do</k>
+	<k>if</k> (<a s=68>is_zero</a> (<a s=23>mth2</a> (<a s=7>mth</a> <a href="#L196">p</a> <a href="#L232">k</a>).dd <a href="#L232">i</a> <a href="#L232">j</a>)) <k>then</k> <a href="#L193">rest</a> 
+	<k>else</k> dcw.(<a href="#L232">i</a>).(<a href="#L232">j</a>) &lt;- dcw.(<a href="#L232">i</a>).(<a href="#L232">j</a>) + <a s=7>mth</a> <a href="#L227">fW_partial</a> <a href="#L232">k</a> * <a s=23>mth2</a> ((<a s=7>mth</a> <a href="#L196">p</a> <a href="#L232">k</a>).dd) <a href="#L232">i</a> <a href="#L232">j</a> ;
+      <k>done</k>; <k>done</k>; <k>done</k> <k>in</k>
+      <k>let</k> len = List.length <a href="#L228">pW_partial</a> <k>in</k>
+      <k>let</k> _ = <k>for</k> ki = 0 <k>to</k> <a href="#L236">len</a>-1 <k>do</k> 
+	<k>let</k> (k,i,rki) = List.nth <a href="#L228">pW_partial</a> <a href="#L237">ki</a> <k>in</k>
+	  <k>for</k> mj=0 <k>to</k> <a href="#L236">len</a>-1 <k>do</k>
+	    <k>let</k> (m,j,rmj) = List.nth <a href="#L228">pW_partial</a> <a href="#L239">mj</a> <k>in</k>
+	      <a s=69>Report</a>.<a s=70>report</a> (Printf.sprintf <g>"k i m j rki rmj fuddkm = %d %d %d %d %f %f %f"</g> <a href="#L238">k</a> <a href="#L238">i</a> <a href="#L240">m</a> <a href="#L240">j</a> rki.lo rmj.lo (<a s=23>mth2</a> fu.dd <a href="#L238">k</a> <a href="#L240">m</a>).lo);
+	      dcw.(<a href="#L238">i</a>).(<a href="#L240">j</a>) &lt;- dcw.(<a href="#L238">i</a>).(<a href="#L240">j</a>) +  <a s=23>mth2</a> fu.dd <a href="#L238">k</a> <a href="#L240">m</a> * <a href="#L238">rki</a> * <a href="#L240">rmj</a>; <c>(* innermost loop *)</c>
+	  <k>done</k>; <k>done</k> <k>in</k>
+      <k>let</k> dcw_list =  <a s=8>map</a> Array.to_list (Array.to_list <a href="#L231">dcw</a>) <k>in</k>
+	<a s=16>make_taylor_interval</a>(<a href="#L225">lin</a>,<a href="#L195">w</a>,<a href="#L244">dcw_list</a>);;
+
+<k>let</k> <k>rec</k> <d s=71>evalf4</d> tf w x y z = <k>match</k> <a href="#L247">tf</a> <k>with</k>
+  | Prim_a p -&gt; <a s=41>evalf4A</a> <a href="#L248">p</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>
+  | Uni p -&gt; <a s=48>evalf4U</a> <a href="#L249">p</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>
+  | Plus (tf1,tf2) -&gt; <a s=17>ti_add</a>(<a s=71>evalf4</a> <a href="#L250">tf1</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>, <a s=71>evalf4</a> <a href="#L250">tf2</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>)
+  | Composite(h,g1,g2,g3,g4,g5,g6) -&gt;
+      <k>let</k> [p1;p2;p3;p4;p5;p6] = <a s=8>map</a> (<k>fun</k> t-&gt; <a s=71>evalf4</a> <a href="#L252">t</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>) [<a href="#L251">g1</a>;<a href="#L251">g2</a>;<a href="#L251">g3</a>;<a href="#L251">g4</a>;<a href="#L251">g5</a>;<a href="#L251">g6</a>] <k>in</k>
+	<a s=66>eval_composite</a> (<a s=71>evalf4</a> <a href="#L251">h</a>) <a href="#L252">p1</a> <a href="#L252">p2</a> <a href="#L252">p3</a> <a href="#L252">p4</a> <a href="#L252">p5</a> <a href="#L252">p6</a> <a href="#L247">w</a>
+  | Scale (tf,t) -&gt; <a s=19>ti_scale</a> ((<a s=71>evalf4</a> <a href="#L254">tf</a> <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>),<a href="#L254">t</a>)
+  | Uni_compose (uf,tf) -&gt; 
+      <a s=71>evalf4</a> (Composite(Uni (<a s=43>mk_primitiveU</a> 0 <a href="#L255">uf</a>),<a href="#L255">tf</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>)) <a href="#L247">w</a> <a href="#L247">x</a> <a href="#L247">y</a> <a href="#L247">z</a>;;
+
+<k>let</k> <d s=72>evalf</d> tf x z = 
+  <k>let</k> (y,w) = <a s=10>center_form</a> (<a href="#L258">x</a>,<a href="#L258">z</a>) <k>in</k>
+    <a s=71>evalf4</a> <a href="#L258">tf</a> <a href="#L259">w</a> <a href="#L258">x</a> <a href="#L259">y</a> <a href="#L258">z</a>;;
+
+<k>let</k> <d s=73>line_estimate_composite</d> =
+  <k>let</k> ( + ) = <a s=5>iadd</a> <k>in</k>
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+    <k>fun</k> h p1 p2 p3 p4 p5 p6 -&gt;
+      <k>let</k> p =  [<a href="#L265">p1</a>;<a href="#L265">p2</a>;<a href="#L265">p3</a>;<a href="#L265">p4</a>;<a href="#L265">p5</a>;<a href="#L265">p6</a>] <k>in</k>
+      <k>let</k> (a,b) = <a s=8>map</a> (<k>fun</k> p -&gt; p.f.lo) <a href="#L266">p</a>, <a s=8>map</a> (<k>fun</k> p -&gt; p.f.hi) <a href="#L266">p</a> <k>in</k> 
+      <k>let</k> fN = <a s=72>evalf</a> <a href="#L265">h</a> <a href="#L267">a</a> <a href="#L267">b</a> <k>in</k>
+      <k>let</k> fN_partial = <a s=6>table</a> (<k>fun</k> i -&gt; <a s=45>mk_interval</a>(<a s=35>lower_partial</a> <a href="#L268">fN</a> <a href="#L269">i</a>,<a s=33>upper_partial</a> <a href="#L268">fN</a> <a href="#L269">i</a>)) <k>in</k>
+      <k>let</k> pN_partial =<a s=21>table2</a>(<k>fun</k> i j-&gt; (<a s=7>mth</a> (<a s=7>mth</a> <a href="#L266">p</a> <a href="#L270">i</a>).df <a href="#L270">j</a>)) <k>in</k>
+      <k>let</k> cN_partial2 = <a s=21>table2</a> (<k>fun</k> i j -&gt; <a s=7>mth</a> <a href="#L269">fN_partial</a> <a href="#L271">j</a> * <a s=23>mth2</a> <a href="#L270">pN_partial</a> <a href="#L271">j</a> <a href="#L271">i</a>) <k>in</k>
+      <k>let</k> cN_partial = <a s=8>map</a> (<a s=74>end_itlist</a> ( + )) <a href="#L271">cN_partial2</a> <k>in</k>
+	<a s=47>mk_line</a> ( fN.l.f, <a href="#L272">cN_partial</a> );;
+
+<k>let</k> <k>rec</k> <d s=75>line_estimate</d> tf y = <k>match</k> <a href="#L275">tf</a> <k>with</k>
+  | Prim_a p -&gt; <a s=42>line_estimateA</a> <a href="#L276">p</a> <a href="#L275">y</a>
+  | Uni p -&gt; <a s=44>line_estimateU</a> <a href="#L277">p</a> <a href="#L275">y</a>
+  | Plus (p,q) -&gt; <a s=18>ladd</a> (<a s=75>line_estimate</a> <a href="#L278">p</a> <a href="#L275">y</a>) (<a s=75>line_estimate</a> <a href="#L278">q</a> <a href="#L275">y</a>)
+  | Scale (p,t) -&gt; <a s=20>smul</a> (<a s=75>line_estimate</a> <a href="#L279">p</a> <a href="#L275">y</a>) <a href="#L279">t</a>
+  | Uni_compose (uf,tf) -&gt; 
+      <a s=75>line_estimate</a> (Composite(Uni { slot=0; uv=<a href="#L280">uf</a>; },<a href="#L280">tf</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>,<a s=49>unit</a>)) <a href="#L275">y</a>
+  | Composite(h,g1,g2,g3,g4,g5,g6) -&gt;
+      <k>let</k> [p1;p2;p3;p4;p5;p6] = <a s=8>map</a> (<k>fun</k> t-&gt; <a s=75>line_estimate</a> <a href="#L283">t</a> <a href="#L275">y</a>) [<a href="#L282">g1</a>;<a href="#L282">g2</a>;<a href="#L282">g3</a>;<a href="#L282">g4</a>;<a href="#L282">g5</a>;<a href="#L282">g6</a>] <k>in</k>
+	<a s=73>line_estimate_composite</a> <a href="#L282">h</a> <a href="#L283">p1</a> <a href="#L283">p2</a> <a href="#L283">p3</a> <a href="#L283">p4</a> <a href="#L283">p5</a> <a href="#L283">p6</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[73,""],[69,"interval.hl.html"],[75,"univariate.hl.html"],[70,"line_interval.hl.html"],[493,"../../../hol-light/lib.ml.html"],[520,"../../../hol-light/trivia.ml.html"],[72,"report.hl.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,16,0],[2,15,0],[3,12,0],[0,25,1],[1,104,36],[3,21,2],[3,28,5],[4,48,12],[4,312,58],[0,31,2],[1,77,22],[1,80,25],[1,83,28],[1,82,27],[3,35,8],[0,40,3],[0,42,4],[3,70,16],[0,46,5],[3,55,14],[3,23,3],[1,138,39],[3,31,6],[0,49,6],[1,81,26],[1,52,17],[0,56,7],[0,62,8],[1,78,23],[1,84,29],[1,85,30],[1,87,32],[0,68,9],[1,48,15],[0,74,10],[1,50,16],[0,88,11],[0,90,12],[1,26,3],[3,47,12],[0,97,13],[0,104,14],[0,113,15],[0,117,16],[1,19,1],[2,19,1],[3,41,10],[0,123,17],[0,145,18],[0,147,19],[2,30,4],[0,148,20],[0,149,21],[0,150,22],[0,151,23],[0,152,24],[0,154,25],[5,60,9],[1,27,4],[0,168,26],[0,169,27],[0,170,28],[0,171,29],[0,172,30],[0,174,31],[0,192,32],[4,215,38],[1,31,7],[6,7,0],[6,25,9],[0,247,33],[0,258,34],[0,262,35],[4,128,25],[0,275,36]];window.HOLDOC_SETS=[[58,59]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

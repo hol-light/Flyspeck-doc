@@ -1,0 +1,1 @@
+HOLDOC.shard("mf",[["MFKLVDK","Aueaheh.MFKLVDK","value","src/text_formalization/local/AUEAHEH.hl.html#L2201","text_formalization/local/AUEAHEH.hl"],["MFKLVDK_concl","Appendix.MFKLVDK_concl","term","src/text_formalization/local/appendix.hl.html#L1441","text_formalization/local/appendix.hl"]]);

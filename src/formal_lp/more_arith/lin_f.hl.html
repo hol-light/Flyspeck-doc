@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/more_arith/lin_f.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/more_arith/lin_f.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/more_arith/lin_f.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="Linear_function">Linear_function</a></li>
+<li class="k-constant"><a href="#L8" title="lin_f">lin_f</a></li>
+<li class="k-definition"><a href="#L8" title="Linear_function.lin_f">lin_f</a></li>
+<li class="k-theorem"><a href="#L19" title="Linear_function.LIN_F_CONS">LIN_F_CONS</a></li>
+<li class="k-theorem"><a href="#L23" title="Linear_function.LIN_F_EMPTY">LIN_F_EMPTY</a></li>
+<li class="k-theorem"><a href="#L27" title="Linear_function.LIN_F_APPEND">LIN_F_APPEND</a></li>
+<li class="k-theorem"><a href="#L40" title="Linear_function.LIN_F_SUM_HD">LIN_F_SUM_HD</a></li>
+<li class="k-theorem"><a href="#L45" title="Linear_function.LIN_F_SUM_HD_ZERO">LIN_F_SUM_HD_ZERO</a></li>
+<li class="k-theorem"><a href="#L51" title="Linear_function.LIN_F_SUM_EMPTY1">LIN_F_SUM_EMPTY1</a></li>
+<li class="k-theorem"><a href="#L54" title="Linear_function.LIN_F_SUM_EMPTY2">LIN_F_SUM_EMPTY2</a></li>
+<li class="k-theorem"><a href="#L57" title="Linear_function.LIN_F_SUM_MOVE1">LIN_F_SUM_MOVE1</a></li>
+<li class="k-theorem"><a href="#L60" title="Linear_function.LIN_F_SUM_MOVE2">LIN_F_SUM_MOVE2</a></li>
+<li class="k-theorem"><a href="#L64" title="Linear_function.LIN_F_ADD_SINGLE">LIN_F_ADD_SINGLE</a></li>
+<li class="k-theorem"><a href="#L68" title="Linear_function.LIN_F_ADD_SING_RCANCEL">LIN_F_ADD_SING_RCANCEL</a></li>
+<li class="k-theorem"><a href="#L72" title="Linear_function.LIN_F_ADD_SING_LCANCEL">LIN_F_ADD_SING_LCANCEL</a></li>
+<li class="k-theorem"><a href="#L79" title="Linear_function.LIN_F_MUL">LIN_F_MUL</a></li>
+<li class="k-theorem"><a href="#L89" title="Linear_function.LIN_F_MUL_HD">LIN_F_MUL_HD</a></li>
+<li class="k-theorem"><a href="#L97" title="Linear_function.LIN_F_MUL_EMPTY">LIN_F_MUL_EMPTY</a></li>
+<li class="k-theorem"><a href="#L102" title="Linear_function.TO_LIN_F0">TO_LIN_F0</a></li>
+<li class="k-theorem"><a href="#L104" title="Linear_function.TO_LIN_F1">TO_LIN_F1</a></li>
+<li class="k-theorem"><a href="#L107" title="Linear_function.TO_LIN_F">TO_LIN_F</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../hypermap/computations/informal_computations.hl.html">formal_lp/hypermap/computations/informal_computations.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="arith_int.hl.html">formal_lp/more_arith/arith_int.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="prove_lp.hl.html">formal_lp/more_arith/prove_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="112"></pre><pre class="src"><k>module</k> <d s=0>Linear_function</d> = <k>struct</k>
+
+<c>(********************)</c>
+<c>(* Main definitions *)</c>
+<c>(********************)</c>
+
+<c>(* A linear function *)</c>
+<k>let</k> <d s=1>lin_f</d> = <m c=0>new_definition</m> <t>`<d s=5>lin_f</d> terms =
+  <a s=6>ITLIST</a> (\<v>tm</v> <v>x</v>. (<a s=7>FST</a> <v>tm</v>) <m c=1>*</m> (<a s=11>SND</a> <v>tm</v>) <m c=2>+</m> <v>x</v>) terms (<m c=3>&amp;</m>0)`</t>;;
+
+<c>(* Example:  let x = `lin_f [&amp;1, x:real; &amp;2, y:real]`;; *)</c>
+
+
+<c>(**********************)</c>
+<c>(* Theorems for lin_f *)</c>
+<c>(**********************)</c>
+
+<c>(* Basic properties of lin_f *)</c>
+<k>let</k> <d s=17>LIN_F_CONS</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>h</v> <v>t</v>. <a s=5>lin_f</a> (CONS <v>h</v> <v>t</v>) = (<a s=7>FST</a> <v>h</v> <m c=1>*</m> <a s=11>SND</a> <v>h</v>) <m c=2>+</m> <a s=5>lin_f</a> <v>t</v>`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=1>lin_f</a>; <a s=23>ITLIST</a>]);;
+
+
+<k>let</k> <d s=24>LIN_F_EMPTY</d> = <m c=4>prove</m>(<t>`<a s=5>lin_f</a> [] = <m c=3>&amp;</m>0`</t>,
+                        <a s=22>REWRITE_TAC</a>[<a s=1>lin_f</a>; <a s=23>ITLIST</a>]);;
+
+
+<k>let</k> <d s=25>LIN_F_APPEND</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>t1</v> <v>t2</v>. <a s=5>lin_f</a> (<a s=26>APPEND</a> <v>t1</v> <v>t2</v>) = <a s=5>lin_f</a> <v>t1</v> <m c=2>+</m> <a s=5>lin_f</a> <v>t2</v>`</t>,
+   <a s=27>LIST_INDUCT_TAC</a> <a s=28>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=29>APPEND</a>] <a s=30>THENL</a>
+     [
+       <a s=22>REWRITE_TAC</a>[<a s=24>LIN_F_EMPTY</a>; <a s=31>REAL_ADD_LID</a>];
+       <a s=32>ALL_TAC</a>
+     ] <a s=28>THEN</a>
+
+     <a s=33>GEN_TAC</a> <a s=28>THEN</a>
+     <a s=34>ASM_REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=35>REAL_ADD_ASSOC</a>]);;
+
+
+<c>(* Sum of two lin_f *)</c>
+
+<k>let</k> <d s=36>LIN_F_SUM_HD</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>v</v> <v>c1</v> <v>t1</v> <v>c2</v> <v>t2</v> <v>c</v>. <v>c1</v> <m c=2>+</m> <v>c2</v> = <v>c</v> <a s=37>==&gt;</a>
+    <a s=5>lin_f</a> (CONS (<v>c1</v>,<v>v</v>) <v>t1</v>) <m c=2>+</m> <a s=5>lin_f</a> (CONS (<v>c2</v>,<v>v</v>) <v>t2</v>) = <a s=5>lin_f</a> [<v>c</v>,<v>v</v>] <m c=2>+</m> (<a s=5>lin_f</a> <v>t1</v> <m c=2>+</m> <a s=5>lin_f</a> <v>t2</v>)`</t>,
+   <a s=38>REPEAT</a> <a s=33>GEN_TAC</a> <a s=28>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a>
+     <a s=39>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=40>SYM</a> <a href="#L43">th</a>]) <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=43>LIN_F_SUM_HD_ZERO</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>v</v> <v>c1</v> <v>t1</v> <v>c2</v> <v>t2</v>. <v>c1</v> <m c=2>+</m> <v>c2</v> = <m c=3>&amp;</m>0 <a s=37>==&gt;</a>
+    <a s=5>lin_f</a> (CONS (<v>c1</v>,<v>v</v>) <v>t1</v>) <m c=2>+</m> <a s=5>lin_f</a> (CONS (<v>c2</v>,<v>v</v>) <v>t2</v>) = <a s=5>lin_f</a> <v>t1</v> <m c=2>+</m> <a s=5>lin_f</a> <v>t2</v>`</t>,
+   <a s=38>REPEAT</a> <a s=33>GEN_TAC</a> <a s=28>THEN</a> <a s=39>DISCH_THEN</a> (<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>MATCH_MP</a> <a s=36>LIN_F_SUM_HD</a>) <a s=28>THEN</a>
+     <a s=39>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a href="#L48">th</a>; <a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>]) <a s=28>THEN</a>
+     <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=47>LIN_F_SUM_EMPTY1</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>x</v>. <a s=5>lin_f</a> [] <m c=2>+</m> <a s=5>lin_f</a> <v>x</v> = <a s=5>lin_f</a> <v>x</v>`</t>,
+                             <a s=22>REWRITE_TAC</a>[<a s=24>LIN_F_EMPTY</a>; <a s=31>REAL_ADD_LID</a>]);;
+
+<k>let</k> <d s=48>LIN_F_SUM_EMPTY2</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>x</v>. <a s=5>lin_f</a> <v>x</v> <m c=2>+</m> <a s=5>lin_f</a> [] = <a s=5>lin_f</a> <v>x</v>`</t>,
+                             <a s=22>REWRITE_TAC</a>[<a s=24>LIN_F_EMPTY</a>; <a s=49>REAL_ADD_RID</a>]);;
+
+<k>let</k> <d s=50>LIN_F_SUM_MOVE1</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>h</v> <v>t</v> <v>x</v>. <a s=5>lin_f</a> (CONS <v>h</v> <v>t</v>) <m c=2>+</m> <a s=5>lin_f</a> <v>x</v> = <a s=5>lin_f</a> [<v>h</v>] <m c=2>+</m> (<a s=5>lin_f</a> <v>t</v> <m c=2>+</m> <a s=5>lin_f</a> <v>x</v>)`</t>,
+   <a s=38>REPEAT</a> <a s=33>GEN_TAC</a> <a s=28>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=51>LIN_F_SUM_MOVE2</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>h</v> <v>t</v> <v>x</v>. <a s=5>lin_f</a> <v>x</v> <m c=2>+</m> <a s=5>lin_f</a> (CONS <v>h</v> <v>t</v>) = <a s=5>lin_f</a> [<v>h</v>] <m c=2>+</m> (<a s=5>lin_f</a> <v>x</v> <m c=2>+</m> <a s=5>lin_f</a> <v>t</v>)`</t>,
+   <a s=38>REPEAT</a> <a s=33>GEN_TAC</a> <a s=28>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=52>LIN_F_ADD_SINGLE</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>h</v> <v>t</v>. <a s=5>lin_f</a> [<v>h</v>] <m c=2>+</m> <a s=5>lin_f</a> <v>t</v> = <a s=5>lin_f</a> (CONS <v>h</v> <v>t</v>)`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=53>LIN_F_ADD_SING_RCANCEL</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>c</v> <v>v</v> <v>t</v>. <v>c</v> <m c=1>*</m> <v>v</v> <m c=2>+</m> <a s=5>lin_f</a> (CONS (<m c=6>--</m><v>c</v>, <v>v</v>) <v>t</v>)
+                                       = <a s=5>lin_f</a> <v>t</v>`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=56>LIN_F_ADD_SING_LCANCEL</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>c</v> <v>v</v> <v>t</v>. <m c=6>--</m><v>c</v> <m c=1>*</m> <v>v</v> <m c=2>+</m> <a s=5>lin_f</a> (CONS (<v>c</v>, <v>v</v>) <v>t</v>)
+                                         = <a s=5>lin_f</a> <v>t</v>`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<c>(* Multiplication of lin_f *)</c>
+
+<k>let</k> <d s=57>LIN_F_MUL</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>v</v> <v>t</v>. <v>v</v> <m c=1>*</m> <a s=5>lin_f</a> <v>t</v> = <a s=5>lin_f</a> (<a s=58>MAP</a> (\<v>tm</v>. <v>v</v> <m c=1>*</m> <a s=7>FST</a> <v>tm</v>, <a s=11>SND</a> <v>tm</v>) <v>t</v>)`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=1>lin_f</a>] <a s=28>THEN</a> <a s=33>GEN_TAC</a> <a s=28>THEN</a> <a s=27>LIST_INDUCT_TAC</a> <a s=30>THENL</a>
+     [
+       <a s=22>REWRITE_TAC</a>[<a s=23>ITLIST</a>; <a s=59>MAP</a>; <a s=60>REAL_MUL_RZERO</a>];
+       <a s=32>ALL_TAC</a>
+     ] <a s=28>THEN</a>
+     <a s=22>REWRITE_TAC</a>[<a s=23>ITLIST</a>; <a s=59>MAP</a>] <a s=28>THEN</a>
+     <a s=34>ASM_REWRITE_TAC</a>[<a s=61>REAL_ADD_LDISTRIB</a>; <a s=62>REAL_MUL_ASSOC</a>]);;
+
+
+<k>let</k> <d s=63>LIN_F_MUL_HD</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>x</v> <v>c</v> <v>v</v> <v>t</v> <v>c1</v>. <v>x</v> <m c=1>*</m> <v>c</v> = <v>c1</v> <a s=37>==&gt;</a>
+    <v>x</v> <m c=1>*</m> <a s=5>lin_f</a> (CONS (<v>c</v>,<v>v</v>) <v>t</v>) = <a s=5>lin_f</a> [<v>c1</v>, <v>v</v>] <m c=2>+</m> <v>x</v> <m c=1>*</m> <a s=5>lin_f</a> <v>t</v>`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>; <a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a>
+     <a s=38>REPEAT</a> <a s=64>STRIP_TAC</a> <a s=28>THEN</a>
+     <a s=34>ASM_REWRITE_TAC</a>[<m c=7>REAL_ARITH</m> <t>`x <m c=1>*</m> (c <m c=1>*</m> v <m c=2>+</m> a) = (x <m c=1>*</m> c) <m c=1>*</m> v <m c=2>+</m> x <m c=1>*</m> a:<a s=70>real</a>`</t>] <a s=28>THEN</a>
+     <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=71>LIN_F_MUL_EMPTY</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>x</v>. <v>x</v> <m c=1>*</m> <a s=5>lin_f</a> [] = <a s=5>lin_f</a> []`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=24>LIN_F_EMPTY</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<c>(* Theorems for converting sums into lin_f *)</c>
+<k>let</k> <d s=72>TO_LIN_F0</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>x</v>. <v>x</v> = <v>x</v> <m c=2>+</m> <a s=5>lin_f</a> []`</t>, <a s=22>REWRITE_TAC</a>[<a s=24>LIN_F_EMPTY</a>; <a s=49>REAL_ADD_RID</a>]);;
+
+<k>let</k> <d s=73>TO_LIN_F1</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>a</v> <v>x</v>. <v>a</v> <m c=1>*</m> <v>x</v> = <a s=5>lin_f</a> [<v>a</v>, <v>x</v>]`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=1>lin_f</a>; <a s=23>ITLIST</a>; <a s=49>REAL_ADD_RID</a>]);;
+
+<k>let</k> <d s=74>TO_LIN_F</d> = <m c=4>prove</m>(<t>`<a s=21>!</a><v>c</v> <v>v</v> <v>x</v> <v>t</v>. (<v>c</v> <m c=1>*</m> <v>v</v> <m c=2>+</m> <v>x</v>) <m c=2>+</m> <a s=5>lin_f</a> <v>t</v> = <v>x</v> <m c=2>+</m> <a s=5>lin_f</a> (CONS (<v>c</v>, <v>v</v>) <v>t</v>) <a s=75>/\</a>
+    <v>c</v> <m c=1>*</m> <v>v</v> <m c=2>+</m> <a s=5>lin_f</a> <v>t</v> = <a s=5>lin_f</a> (CONS (<v>c</v>, <v>v</v>) <v>t</v>)`</t>,
+   <a s=22>REWRITE_TAC</a>[<a s=17>LIN_F_CONS</a>] <a s=28>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[52,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[494,"../../../hol-light/lists.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../hol-light/realax.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../../text_formalization/build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[493,"../../../hol-light/lib.ml.html"],[466,"../../../hol-light/calc_int.ml.html"],[509,"../../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,8,1],[1,575,19],[2,150,27],[3,254,42],[0,8,20],[4,74,161],[2,68,70],[5,130,572],[6,146,271],[7,54,373],[2,71,71],[5,105,570],[6,49,270],[8,2659,1253],[5,87,568],[9,397,242],[0,19,2],[10,907,115],[3,150,22],[11,4,0],[12,244,70],[13,666,55],[4,73,13],[0,23,3],[0,27,4],[4,35,151],[4,17,0],[10,134,8],[4,34,3],[10,134,9],[9,1720,207],[10,177,14],[10,518,65],[13,675,59],[9,1720,206],[0,40,5],[12,159,69],[10,183,16],[10,639,79],[14,66,7],[15,566,41],[16,101,13],[0,45,6],[10,446,58],[17,28,7],[1,501,17],[0,51,7],[0,54,8],[18,116,16],[0,57,9],[0,60,10],[0,64,11],[0,68,12],[5,95,569],[8,2656,1252],[0,72,13],[0,79,14],[4,47,154],[4,46,6],[18,86,10],[9,1722,212],[9,1721,210],[0,89,15],[10,688,89],[15,557,40],[19,536,31],[19,690,33],[3,155,27],[11,9,5],[7,1556,379],[0,97,16],[0,102,17],[0,104,18],[0,107,19],[12,98,68]];window.HOLDOC_SETS=[[2,3,4],[8,9,10],[12,13,14],[15,16],[18,19,20],[41,42],[54,55],[65,66,67,68,69]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

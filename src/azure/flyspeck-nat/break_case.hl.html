@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/break_case.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/break_case.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/break_case.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (11)</summary><ul class="outline"><li class="k-value"><a href="#L2" title="LET_THM">LET_THM</a></li>
+<li class="k-theorem"><a href="#L3" title="pair_eq">pair_eq</a></li>
+<li class="k-value"><a href="#L5" title="EL_EXPLICIT">EL_EXPLICIT</a></li>
+<li class="k-value"><a href="#L19" title="subat_rules">subat_rules</a></li>
+<li class="k-value"><a href="#L30" title="subat_nil">subat_nil</a></li>
+<li class="k-value"><a href="#L38" title="subat_explicit">subat_explicit</a></li>
+<li class="k-value"><a href="#L56" title="bisect_left_frac">bisect_left_frac</a></li>
+<li class="k-value"><a href="#L70" title="bisect_right_frac">bisect_right_frac</a></li>
+<li class="k-value"><a href="#L85" title="ineq6m">ineq6m</a></li>
+<li class="k-value"><a href="#L96" title="ineq9m">ineq9m</a></li>
+<li class="k-value"><a href="#L117" title="ineqm_conv">ineqm_conv</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../native_verifier.hl.html">azure/native_verifier.hl</a></li><li><a href="../sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="129"></pre><pre class="src">
+<k>let</k> <d s=0>LET_THM</d> = <a s=1>CONJ</a> <a s=2>LET_DEF</a> <a s=3>LET_END_DEF</a>;;
+<k>let</k> <d s=4>pair_eq</d> = <a s=5>prove</a>(<t>`<a s=6>!</a><v>p</v>. <v>p</v> = <a s=7>FST</a> <v>p</v>, <a s=8>SND</a> <v>p</v>`</t>, <a s=9>REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=10>EL_EXPLICIT</d> = <a s=11>prove_by_refinement</a>(
+  <t>`<a s=6>!</a><v>h</v> <v>t</v>. <a s=12>EL</a> 0 (CONS (<v>h</v>:a) <v>t</v>) = <v>h</v> <a s=13>/\</a>
+   <a s=12>EL</a> 1 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 0 <v>t</v> <a s=13>/\</a>
+   <a s=12>EL</a> 2 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 1 <v>t</v> <a s=13>/\</a>
+   <a s=12>EL</a> 3 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 2 <v>t</v> <a s=13>/\</a>
+   <a s=12>EL</a> 4 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 3 <v>t</v> <a s=13>/\</a>
+   <a s=12>EL</a> 5 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 4 <v>t</v> <a s=13>/\</a>
+   <a s=12>EL</a> 6 (CONS <v>h</v> <v>t</v>) = <a s=12>EL</a> 5 <v>t</v>`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=9>REWRITE_TAC</a>[<a s=14>EL</a>;<a s=15>HD</a>;<a s=16>TL</a>;<a s=17>ARITH_RULE</a> <t>`6 = <a s=18>SUC</a> 5 <a s=13>/\</a> 5 = <a s=18>SUC</a> 4 <a s=13>/\</a> 4 = <a s=18>SUC</a> 3 <a s=13>/\</a> 3 = <a s=18>SUC</a> 2 <a s=13>/\</a> 2 = <a s=18>SUC</a> 1 <a s=13>/\</a> 1 = <a s=18>SUC</a> 0`</t>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=19>subat_rules</d> = <a s=11>prove_by_refinement</a>(
+  <t>`(<a s=6>!</a><v>i</v> (<v>y</v>:A). <a s=20>subat</a> <v>i</v> <v>y</v> [] = []) <a s=13>/\</a>
+    (<a s=6>!</a><v>x</v> <v>xs</v> (<v>y</v>:A). <a s=20>subat</a> 0 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>y</v> :: <v>xs</v>) <a s=13>/\</a>
+    (<a s=6>!</a><v>i</v> <v>x</v> <v>xs</v> (<v>y</v>:A). <a s=20>subat</a> (<a s=18>SUC</a> <v>i</v>) <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> <v>i</v>) <v>y</v> <v>xs</v>)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=21>ONCE_REWRITE_TAC</a>[<a s=22>subat</a>];
+  <a s=9>REWRITE_TAC</a>[<a s=17>ARITH_RULE</a> <t>`<a s=23>~</a>(<a s=18>SUC</a> i = 0)`</t>;<a s=17>ARITH_RULE</a> <t>`<a s=18>SUC</a> i <m c=0>-</m> 1 = i`</t>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=28>subat_nil</d> = <a s=11>prove_by_refinement</a>(
+  <t>`(<a s=6>!</a><v>i</v> (<v>y</v>:A). <a s=20>subat</a> <v>i</v> <v>y</v> [] = [])`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=29>MESON_TAC</a>[<a s=19>subat_rules</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=30>subat_explicit</d> = <a s=11>prove_by_refinement</a>(
+  <t>`(<a s=6>!</a><v>i</v> <v>x</v> <v>xs</v> (<v>y</v>:A).
+      <a s=20>subat</a> 9 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 8 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 8 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 7 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 7 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 6 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 6 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 5 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 5 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 4 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 4 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 3 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 3 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 2 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 2 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 1 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 1 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>x</v> :: (<a s=20>subat</a> 0 <v>y</v> <v>xs</v>) <a s=13>/\</a>
+      <a s=20>subat</a> 0 <v>y</v> (<v>x</v>::<v>xs</v>) = <v>y</v> :: <v>xs</v>)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+    <a s=9>REWRITE_TAC</a>[<a s=17>ARITH_RULE</a> <t>`9 = <a s=18>SUC</a> 8 <a s=13>/\</a> 8 = <a s=18>SUC</a> 7 <a s=13>/\</a> 7 = <a s=18>SUC</a> 6 <a s=13>/\</a> 6 = <a s=18>SUC</a> 5 <a s=13>/\</a> 5 = <a s=18>SUC</a> 4 <a s=13>/\</a> 4 = <a s=18>SUC</a> 3 <a s=13>/\</a> 3 = <a s=18>SUC</a> 2 <a s=13>/\</a> 2 = <a s=18>SUC</a> 1 <a s=13>/\</a> 1 = <a s=18>SUC</a> 0`</t>;<a s=19>subat_rules</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=31>bisect_left_frac</d> = <a s=11>prove_by_refinement</a>(
+  <t>`<a s=6>!</a><v>d</v> <v>i</v>. bisect_left <v>i</v> <v>d</v> = frac_left <v>i</v> (#0.5) <v>d</v>`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=9>REWRITE_TAC</a>[<a s=32>bisect_left</a>;<a s=33>frac_left</a>;<a s=0>LET_THM</a>];
+  <a s=34>LIST_INDUCT_TAC</a> <a s=35>THEN</a> <a s=9>REWRITE_TAC</a>[<a s=22>subat</a>;<a s=36>LAMBDA_PAIR</a>];
+  <a s=37>REPEAT</a> <a s=38>STRIP_TAC</a>;
+  <a s=39>COND_CASES_TAC</a> <a s=35>THEN</a> <a s=40>ASM_REWRITE_TAC</a>[<a s=14>EL</a>;<a s=15>HD</a>;<a s=16>TL</a>;<a s=41>pathL</a>;<a s=42>CONS_11</a>];
+  <a s=43>GEN_REWRITE_TAC</a> (<a s=44>LAND_CONV</a> <a s=45>o</a> <a s=46>RAND_CONV</a>) [<a s=4>pair_eq</a>] <a s=35>THEN</a>  <a s=40>ASM_REWRITE_TAC</a>[<a s=41>pathL</a>; <a s=47>PAIR_EQ</a>] <a s=35>THEN</a> <a s=48>ARITH_TAC</a>;
+  <a s=49>MP_TAC</a> (<a s=50>SPEC</a> <t>`i:num`</t> <a s=51>num_CASES</a>) <a s=35>THEN</a> <a s=40>ASM_REWRITE_TAC</a>[] <a s=35>THEN</a> <a s=38>STRIP_TAC</a>;
+  <a s=40>ASM_REWRITE_TAC</a>[<a s=17>ARITH_RULE</a> <t>`<a s=18>SUC</a> n <m c=0>-</m> 1 = n`</t>; <a s=14>EL</a>; <a s=16>TL</a>; <a s=36>LAMBDA_PAIR</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=52>bisect_right_frac</d> = <a s=11>prove_by_refinement</a>(
+  <t>`<a s=6>!</a><v>d</v> <v>i</v>. bisect_right <v>i</v> <v>d</v> = frac_right <v>i</v> (#0.5) <v>d</v>`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=9>REWRITE_TAC</a>[<a s=53>bisect_right</a>;<a s=54>frac_right</a>;<a s=0>LET_THM</a>];
+  <a s=34>LIST_INDUCT_TAC</a> <a s=35>THEN</a> <a s=9>REWRITE_TAC</a>[<a s=22>subat</a>;<a s=36>LAMBDA_PAIR</a>];
+  <a s=37>REPEAT</a> <a s=38>STRIP_TAC</a>;
+  <a s=39>COND_CASES_TAC</a> <a s=35>THEN</a> <a s=40>ASM_REWRITE_TAC</a>[<a s=14>EL</a>;<a s=15>HD</a>;<a s=16>TL</a>;<a s=55>pathR</a>;<a s=42>CONS_11</a>];
+  <a s=43>GEN_REWRITE_TAC</a> (<a s=44>LAND_CONV</a> <a s=45>o</a> <a s=46>RAND_CONV</a>) [<a s=4>pair_eq</a>] <a s=35>THEN</a>  <a s=40>ASM_REWRITE_TAC</a>[<a s=55>pathR</a>; <a s=47>PAIR_EQ</a>] <a s=35>THEN</a> <a s=48>ARITH_TAC</a>;
+  <a s=49>MP_TAC</a> (<a s=50>SPEC</a> <t>`i:num`</t> <a s=51>num_CASES</a>) <a s=35>THEN</a> <a s=40>ASM_REWRITE_TAC</a>[] <a s=35>THEN</a> <a s=38>STRIP_TAC</a>;
+  <a s=40>ASM_REWRITE_TAC</a>[<a s=17>ARITH_RULE</a> <t>`<a s=18>SUC</a> n <m c=0>-</m> 1 = n`</t>; <a s=14>EL</a>; <a s=16>TL</a>; <a s=36>LAMBDA_PAIR</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+
+<k>let</k> <d s=56>ineq6m</d> = <a s=11>prove_by_refinement</a>(
+  <t>`<a s=6>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>a1</v> <v>a2</v> <v>a3</v> <v>a4</v> <v>a5</v> <v>a6</v> <v>b1</v> <v>b2</v> <v>b3</v> <v>b4</v> <v>b5</v> <v>b6</v> <v>f</v>.
+    ineqm [<v>x1</v>;<v>x2</v>;<v>x3</v>;<v>x4</v>;<v>x5</v>;<v>x6</v>] [(<v>a1</v>,<v>b1</v>);(<v>a2</v>,<v>b2</v>);(<v>a3</v>,<v>b3</v>);(<v>a4</v>,<v>b4</v>);(<v>a5</v>,<v>b5</v>);(<v>a6</v>,<v>b6</v>)] <v>f</v> = 
+    <a s=57>ineq</a> [(<v>a1</v>,<v>x1</v>,<v>b1</v>);(<v>a2</v>,<v>x2</v>,<v>b2</v>);(<v>a3</v>,<v>x3</v>,<v>b3</v>);(<v>a4</v>,<v>x4</v>,<v>b4</v>);(<v>a5</v>,<v>x5</v>,<v>b5</v>);(<v>a6</v>,<v>x6</v>,<v>b6</v>)] <v>f</v>`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=9>REWRITE_TAC</a>[<a s=58>ineqm</a>];
+  <a s=9>REWRITE_TAC</a>[<a s=59>MAP2</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=60>ineq9m</d> = <a s=11>prove_by_refinement</a>(
+  <t>`<a s=6>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v> <v>a1</v> <v>a2</v> <v>a3</v> <v>a4</v> <v>a5</v> <v>a6</v> <v>a7</v> <v>a8</v> <v>a9</v> <v>b1</v> <v>b2</v> <v>b3</v> <v>b4</v> <v>b5</v> <v>b6</v> <v>b7</v> <v>b8</v> <v>b9</v> <v>f</v>.
+    ineqm [<v>x1</v>;<v>x2</v>;<v>x3</v>;<v>x4</v>;<v>x5</v>;<v>x6</v>;<v>x7</v>;<v>x8</v>;<v>x9</v>] [(<v>a1</v>,<v>b1</v>);(<v>a2</v>,<v>b2</v>);(<v>a3</v>,<v>b3</v>);(<v>a4</v>,<v>b4</v>);(<v>a5</v>,<v>b5</v>);(<v>a6</v>,<v>b6</v>);
+			      (<v>a7</v>,<v>b7</v>);(<v>a8</v>,<v>b8</v>);(<v>a9</v>,<v>b9</v>)] <v>f</v> = 
+    <a s=57>ineq</a> [(<v>a1</v>,<v>x1</v>,<v>b1</v>);(<v>a2</v>,<v>x2</v>,<v>b2</v>);(<v>a3</v>,<v>x3</v>,<v>b3</v>);(<v>a4</v>,<v>x4</v>,<v>b4</v>);(<v>a5</v>,<v>x5</v>,<v>b5</v>);(<v>a6</v>,<v>x6</v>,<v>b6</v>);
+	 (<v>a7</v>,<v>x7</v>,<v>b7</v>);(<v>a8</v>,<v>x8</v>,<v>b8</v>);(<v>a9</v>,<v>x9</v>,<v>b9</v>)] <v>f</v>`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=9>REWRITE_TAC</a>[<a s=58>ineqm</a>];
+  <a s=9>REWRITE_TAC</a>[<a s=59>MAP2</a>]
+  ]);;
+  <c>(* }}} *)</c>
+
+
+<c>(* Very slow on large terms
+let ineq_conv = 
+  (REWRITE_CONV [frac_left; frac_right; bisect_left_frac; bisect_right_frac;
+		 subat_explicit; LET_THM; LAMBDA_PAIR; EL_EXPLICIT] 
+     THENC REAL_RAT_REDUCE_CONV THENC REWRITE_CONV[ineq6m; ineq9m]) ;;
+*)</c>
+
+<k>let</k> <k>rec</k> <d s=61>ineqm_conv</d> =
+  <k>let</k> conv0 = <a s=62>REWRITE_CONV</a>[<a s=33>frac_left</a>; <a s=54>frac_right</a>; <a s=31>bisect_left_frac</a>; 
+			   <a s=52>bisect_right_frac</a>; <a s=30>subat_explicit</a>; 
+			   <a s=0>LET_THM</a>; <a s=36>LAMBDA_PAIR</a>; <a s=10>EL_EXPLICIT</a>] <a s=63>THENC</a> <a s=64>REAL_RAT_REDUCE_CONV</a> <k>in</k>
+    <k>fun</k> tm -&gt;
+      <k>try</k>
+	<k>let</k> path0 = <a s=65>find_path</a> <a s=66>is_list</a> <a href="#L121">tm</a> <k>in</k>
+	  <k>if</k> String.length <a href="#L123">path0</a> &lt;= 2 <k>then</k> <a s=62>REWRITE_CONV</a>[<a s=56>ineq6m</a>; <a s=60>ineq9m</a>] <a href="#L121">tm</a>
+	  <k>else</k>
+	    <k>let</k> path1 = String.sub <a href="#L123">path0</a> 0 (String.length <a href="#L123">path0</a> - 1) <k>in</k>
+	      (<a s=67>PATH_CONV</a> <a href="#L126">path1</a> <a href="#L118">conv0</a> <a s=63>THENC</a> <a s=61>ineqm_conv</a>) <a href="#L121">tm</a>
+      <k>with</k> Failure _ -&gt;
+	<a s=68>ALL_CONV</a> <a href="#L121">tm</a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[0,""],[465,"../../../hol-light/bool.ml.html"],[503,"../../../hol-light/pair.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[514,"../../../hol-light/simp.ml.html"],[4,"prove_by_refinement.hl.html"],[494,"../../../hol-light/lists.ml.html"],[490,"../../../hol-light/int.ml.html"],[502,"../../../hol-light/nums.ml.html"],[1,"definitions.hl.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[498,"../../../hol-light/meson.ml.html"],[471,"../../../hol-light/class.ml.html"],[475,"../../../hol-light/equal.ml.html"],[493,"../../../hol-light/lib.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[463,"../../../hol-light/basics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,2,0],[1,103,12],[2,17,0],[2,20,1],[0,3,1],[3,907,115],[1,244,70],[2,68,70],[2,71,71],[4,666,55],[0,5,2],[5,62,0],[6,104,165],[1,98,68],[6,103,19],[6,28,1],[6,31,2],[7,2159,492],[8,69,36],[0,19,3],[9,29,207],[4,670,57],[9,28,6],[1,429,74],[7,122,571],[10,1764,255],[11,842,281],[12,2662,1254],[0,30,4],[13,981,71],[0,38,5],[0,56,6],[9,32,7],[9,38,9],[6,17,0],[3,134,8],[2,362,36],[3,183,16],[3,688,89],[14,405,56],[4,675,59],[9,21,3],[6,178,36],[4,662,53],[15,145,23],[16,28,7],[15,139,22],[2,73,16],[7,2190,493],[3,446,58],[1,249,31],[8,177,23],[0,70,7],[9,35,8],[9,43,10],[9,23,4],[0,85,8],[9,18,204],[9,25,5],[6,98,18],[0,96,9],[0,117,10],[4,627,41],[15,101,14],[17,425,26],[18,488,71],[18,360,58],[15,306,37],[15,95,13]];window.HOLDOC_SETS=[[24,25,26,27]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/tame/JGTDEBU.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/tame/JGTDEBU.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/tame/JGTDEBU.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (13)</summary><ul class="outline"><li class="k-module"><a href="#L14" title="Jgtdebu">Jgtdebu</a></li>
+<li class="k-theorem"><a href="#L23" title="Jgtdebu.contravening_imp_conforming">contravening_imp_conforming</a></li>
+<li class="k-theorem"><a href="#L49" title="Jgtdebu.JGTDEBU1">JGTDEBU1</a></li>
+<li class="k-theorem"><a href="#L61" title="Jgtdebu.JGTDEBU2">JGTDEBU2</a></li>
+<li class="k-theorem"><a href="#L69" title="Jgtdebu.JGTDEBU3">JGTDEBU3</a></li>
+<li class="k-theorem"><a href="#L81" title="Jgtdebu.JGTDEBU4">JGTDEBU4</a></li>
+<li class="k-theorem"><a href="#L93" title="Jgtdebu.JGTDEBU5">JGTDEBU5</a></li>
+<li class="k-theorem"><a href="#L101" title="Jgtdebu.JGTDEBU6">JGTDEBU6</a></li>
+<li class="k-theorem"><a href="#L109" title="Jgtdebu.JGTDEBU7">JGTDEBU7</a></li>
+<li class="k-theorem"><a href="#L117" title="Jgtdebu.CONTRAVENING_HAS_SIZE_lemma">CONTRAVENING_HAS_SIZE_lemma</a></li>
+<li class="k-theorem"><a href="#L133" title="Jgtdebu.JGTDEBU8">JGTDEBU8</a></li>
+<li class="k-theorem"><a href="#L215" title="Jgtdebu.JGTDEBU10">JGTDEBU10</a></li>
+<li class="k-theorem"><a href="#L241" title="Jgtdebu.JGTDEBU11">JGTDEBU11</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="tame_general.hl.html">text_formalization/tame/tame_general.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../fan/hypermap_iso-compiled.hl.html">fan/hypermap_iso-compiled.hl</a></li><li><a href="tame_general.hl.html">tame/tame_general.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="tame_opposite.hl.html">text_formalization/tame/tame_opposite.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="256"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Tame Hypermap                                                     *)</c>
+<c>(* Author: Alexey Solovyev                                                    *)</c>
+<c>(* Date: 2013-01-22                                                           *)</c>
+<c>(* JGTDEBU: general properties of a contravening packing                      *)</c>
+<c>(* ========================================================================== *)</c>
+
+<m c=0>needs</m> <a href="../fan/hypermap_iso-compiled.hl.html"><g>"fan/hypermap_iso-compiled.hl"</g></a>;;
+<m c=0>needs</m> <a href="tame_general.hl.html"><g>"tame/tame_general.hl"</g></a>;;
+
+
+<k>module</k> <d s=2>Jgtdebu</d> = <k>struct</k>
+
+<a s=3>parse_as_infix</a>(<g>"iso"</g>,(24,<g>"right"</g>));;
+<k>open</k> <a s=4>Tame_defs</a>;;
+<k>open</k> <a s=5>Fan_defs</a>;;
+<k>open</k> <a s=6>Hypermap_iso</a>;;
+<k>open</k> <a s=7>Hypermap_and_fan</a>;;
+<k>open</k> <a s=8>Tame_general</a>;;
+
+<k>let</k> <d s=9>contravening_imp_conforming</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+					  <a s=16>conforming_fan</a> (<a s=17>vec</a> 0,<v>V</v>,ESTD <v>V</v>)`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=22>Conforming</a>.<a s=23>PIIJBJK</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=8>Tame_general</a>.<a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> 
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[<a s=30>Planarity</a>.<a s=31>fan80</a>] <a s=20>THEN</a>
+     <a s=32>CONJ_TAC</a> <a s=20>THEN</a> <a s=18>REPEAT</a> <a s=33>GEN_TAC</a> <a s=20>THEN</a> <a s=18>REPEAT</a> <a s=29>DISCH_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=21>MATCH_MP_TAC</a> (<m c=2>ARITH_RULE</m> <t>`a <m c=3>&gt;=</m> 3 <a s=15>==&gt;</a> a <m c=4>&gt;</m> 1`</t>) <a s=20>THEN</a>
+	 <a s=21>MATCH_MP_TAC</a> <a s=44>SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3</a> <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[<a s=46>CONTRAVENING_IMP_SURROUNDED</a>];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <a s=48>SUBGOAL_THEN</a> <t>`v,u <a s=49>IN</a> <m c=5>dart_of_fan</m> (V,ESTD V)`</t> <a s=52>ASSUME_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=53>REWRITE_TAC</a>[<m c=6>dart_of_fan</m>; <a s=56>IN_UNION</a>; <a s=57>IN_ELIM_THM</a>] <a s=20>THEN</a> <a s=58>DISJ2_TAC</a> <a s=20>THEN</a>
+	 <m c=7>EXISTS_TAC</m> <t>`v:<a s=26>real</a>^3`</t> <a s=20>THEN</a> <m c=7>EXISTS_TAC</m> <t>`u:<a s=26>real</a>^3`</t> <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=61>GSYM</a> <a s=62>CONTRAVENING_IMP_AZIM_DART_EQ_AZIM</a>; <a s=63>AZIM_DART_POS</a>] <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=64>CONTRAVENING_IMP_FULLY_SURROUNDED</a>) <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=65>fully_surrounded</a>]);;
+
+
+<c>(* 1 *)</c>
+<k>let</k> <d s=66>JGTDEBU1</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> 
+		     <a s=15>==&gt;</a> <a s=67>planar_hypermap</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>, ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=8>Tame_general</a>.<a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> 
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD V`</t>] <m c=9>fan_hypermaps_iso</m>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=76>MATCH_MP</a> <m c=10>iso_planar</m>) <a s=20>THEN</a> 
+     <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=53>REWRITE_TAC</a>[<a s=61>GSYM</a> <a href="#L56">th</a>]) <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=22>Conforming</a>.<a s=79>GGRLKHP</a>; <a s=9>contravening_imp_conforming</a>]);;
+
+
+<c>(* 2 *)</c>
+<k>let</k> <d s=80>JGTDEBU2</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+		       <a s=81>plain_hypermap</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=82>PLAIN_HYPERMAP_OF_FAN</a> <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=27>CONTRAVENING_FAN</a>]);;
+
+	 
+<c>(* 3 *)</c>
+<k>let</k> <d s=83>JGTDEBU3</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> 
+		     <a s=15>==&gt;</a> <a s=84>connected_hypermap</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>, ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=8>Tame_general</a>.<a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> 
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD V`</t>] <m c=9>fan_hypermaps_iso</m>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=76>MATCH_MP</a> <m c=11>iso_connected</m>) <a s=20>THEN</a> 
+     <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=53>REWRITE_TAC</a>[<a s=61>GSYM</a> <a href="#L76">th</a>]) <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=22>Conforming</a>.<a s=87>WGVWSKE</a>; <a s=9>contravening_imp_conforming</a>]);;
+
+
+<c>(* 4 *)</c>
+<k>let</k> <d s=88>JGTDEBU4</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a> 
+       <a s=89>simple_hypermap</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>, ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=8>Tame_general</a>.<a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> 
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD V`</t>] <m c=9>fan_hypermaps_iso</m>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=76>MATCH_MP</a> <m c=12>iso_simple</m>) <a s=20>THEN</a> 
+     <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=53>REWRITE_TAC</a>[<a s=61>GSYM</a> <a href="#L88">th</a>]) <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=22>Conforming</a>.<a s=92>SRPRNPL</a>; <a s=9>contravening_imp_conforming</a>]);;
+
+
+<c>(* 5 *)</c>
+<k>let</k> <d s=93>JGTDEBU5</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+		       <m c=13>is_edge_nondegenerate</m> (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=96>HYPERMAP_OF_FAN_EDGE_NONDEGENERATE</a> <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=27>CONTRAVENING_FAN</a>; <a s=64>CONTRAVENING_IMP_FULLY_SURROUNDED</a>]);;
+
+
+<c>(* 6 *)</c>
+<k>let</k> <d s=97>JGTDEBU6</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+		       <a s=98>no_loops</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=99>HYPERMAP_OF_FAN_NO_LOOPS</a> <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=27>CONTRAVENING_FAN</a>]);;
+
+
+<c>(* 7 *)</c>
+<k>let</k> <d s=100>JGTDEBU7</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>.  <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+		       <m c=14>is_no_double_joins</m> (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=103>HYPERMAP_OF_FAN_NO_DOUBLE_JOINTS</a> <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=27>CONTRAVENING_FAN</a>]);;
+
+
+<c>(* number_of_faces  (hypermap_of_fan (V, ESTD V)) &gt;= 3 *)</c>
+<k>let</k> <d s=104>CONTRAVENING_HAS_SIZE_lemma</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a> <a s=105>?</a><v>n</v>. <v>n</v> <m c=4>&gt;</m> 0 <a s=106>/\</a> <v>V</v> <a s=107>HAS_SIZE</a> <v>n</v>`</t>,
+   <a s=33>GEN_TAC</a> <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=108>LABEL_TAC</a> <g>"A"</g>) <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=109>SPEC_ALL</a> <a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=110>REMOVE_THEN</a> <g>"A"</g> <a s=24>MP_TAC</a> <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=111>contravening</a>] <a s=20>THEN</a>
+     <a s=112>REPLICATE_TAC</a> 4 (<a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>) <a s=24>MP_TAC</a>)) <a s=20>THEN</a>
+     <a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> <a s=52>ASSUME_TAC</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>)) <a s=20>THEN</a>
+     <m c=7>EXISTS_TAC</m> <t>`<a s=114>CARD</a> (V:<a s=26>real</a>^3-&gt;bool)`</t> <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<m c=2>ARITH_RULE</m> <t>`a = 13 <a s=115>\/</a> a = 14 <a s=115>\/</a> a = 15 <a s=15>==&gt;</a> a <m c=4>&gt;</m> 0`</t>] <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=116>HAS_SIZE</a>] <a s=20>THEN</a>
+     <a s=117>REMOVE_ASSUM</a> <a s=20>THEN</a> <a s=118>POP_ASSUM</a> <a s=24>MP_TAC</a> <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=5>Fan_defs</a>.<a s=119>FAN</a>; <a s=5>Fan_defs</a>.<a s=120>fan1</a>] <a s=20>THEN</a>
+     <a s=121>SIMP_TAC</a>[]);;
+     
+
+<c>(* 8 *)</c>
+<k>let</k> <d s=122>JGTDEBU8</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a>
+		       <a s=123>number_of_faces</a> (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>)) <m c=3>&gt;=</m> 3`</t>,
+   <a s=33>GEN_TAC</a> <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=108>LABEL_TAC</a> <g>"A"</g>) <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=88>JGTDEBU4</a>) <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=109>SPEC_ALL</a> <a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=124>USE_THEN</a> <g>"A"</g> <a s=24>MP_TAC</a> <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=111>contravening</a>] <a s=20>THEN</a>
+     <a s=112>REPLICATE_TAC</a> 5 (<a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>) <a s=24>MP_TAC</a>)) <a s=20>THEN</a>
+     <a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> <a s=52>ASSUME_TAC</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>)) <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=125>Hypermap</a>.<a s=126>number_of_faces</a>] <a s=20>THEN</a>
+     <a s=48>SUBGOAL_THEN</a> <t>`<a s=105>?</a><v>v</v>:<a s=26>real</a>^3. <v>v</v> <a s=49>IN</a> V`</t> <a s=24>MP_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`V:<a s=26>real</a>^3-&gt;bool`</t> <a s=104>CONTRAVENING_HAS_SIZE_lemma</a>) <a s=20>THEN</a>
+	 <a s=28>ASM_REWRITE_TAC</a>[<m c=2>ARITH_RULE</m> <t>`n <m c=4>&gt;</m> 0 &lt;=&gt; <a s=127>~</a>(n = 0)`</t>] <a s=20>THEN</a>
+	 <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+	 <a s=24>MP_TAC</a> (<a s=25>SPEC</a> <t>`n:num`</t> <a s=128>num_CASES</a>) <a s=20>THEN</a>
+	 <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a>
+	 <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+	 <a s=129>FIRST_X_ASSUM</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=130>check</a> (<a s=131>is_binary</a> <g>"HAS_SIZE"</g> <a s=75>o</a> <a s=132>concl</a>)) <a s=20>THEN</a>
+	 <a s=28>ASM_REWRITE_TAC</a>[<a s=133>HAS_SIZE_CLAUSES</a>] <a s=20>THEN</a>
+	 <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+	 <m c=7>EXISTS_TAC</m> <t>`a:<a s=26>real</a>^3`</t> <a s=20>THEN</a>
+	 <a s=118>POP_ASSUM</a> <a s=24>MP_TAC</a> <a s=20>THEN</a>
+	 <a s=121>SIMP_TAC</a>[<a s=134>INSERT</a>; <a s=135>EXTENSION</a>; <a s=57>IN_ELIM_THM</a>];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD (V:<a s=26>real</a>^3-&gt;bool)`</t>; <t>`v:<a s=26>real</a>^3`</t>] <a s=136>DART_EXISTS</a>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a>
+     <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <m c=15>ABBREV_TAC</m> <t>`H = <m c=8>hypermap_of_fan</m> (V,ESTD V)`</t> <a s=20>THEN</a> 
+     <a s=48>SUBGOAL_THEN</a> <t>`v,w <a s=49>IN</a> <m c=16>dart1_of_fan</m> (V:<a s=26>real</a>^3-&gt;bool,ESTD V)`</t> <a s=52>ASSUME_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=21>MATCH_MP_TAC</a> <a s=142>SURROUNDED_IMP_IN_DART1_OF_FAN</a> <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <m c=15>ABBREV_TAC</m> <t>`A = {<a s=143>face</a> H y | y | y <a s=49>IN</a> <a s=144>dart</a> H <a s=106>/\</a> <a s=145>T</a> <a s=106>/\</a> y <a s=49>IN</a> <a s=146>node</a> H (v:<a s=26>real</a>^3,w:<a s=26>real</a>^3)}`</t> <a s=20>THEN</a>
+     <a s=48>SUBGOAL_THEN</a> <t>`A <a s=147>SUBSET</a> <a s=148>face_set</a> (H:(<a s=26>real</a>^3#<a s=26>real</a>^3)hypermap)`</t> <a s=52>ASSUME_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=149>EXPAND_TAC</a> <g>"A"</g> <a s=20>THEN</a>
+	 <a s=53>REWRITE_TAC</a>[<a s=150>SUBSET</a>; <a s=57>IN_ELIM_THM</a>] <a s=20>THEN</a>
+	 <a s=33>GEN_TAC</a> <a s=20>THEN</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+	 <a s=28>ASM_REWRITE_TAC</a>[<a s=61>GSYM</a> <a s=125>Hypermap</a>.<a s=151>lemma_in_face_set</a>] <a s=20>THEN</a>
+	 <a s=149>EXPAND_TAC</a> <g>"H"</g> <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[<a s=125>Hypermap</a>.<a s=152>dart</a>; <a s=153>HYPERMAP_OF_FAN</a>];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <a s=154>ONCE_REWRITE_TAC</a>[<a s=155>GE</a>] <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=156>LE_TRANS</a> <a s=20>THEN</a>
+     <m c=7>EXISTS_TAC</m> <t>`<a s=114>CARD</a> (A:(<a s=26>real</a>^3#<a s=26>real</a>^3-&gt;bool)-&gt;bool)`</t> <a s=20>THEN</a>
+     <a s=32>CONJ_TAC</a> <a s=34>THENL</a>
+     [
+       <a s=149>EXPAND_TAC</a> <g>"A"</g> <a s=20>THEN</a>
+	 <a s=24>MP_TAC</a> (<a s=157>ISPECL</a> [<t>`H:(<a s=26>real</a>^3#<a s=26>real</a>^3)hypermap`</t>; <t>`v:<a s=26>real</a>^3,w:<a s=26>real</a>^3`</t>; <t>`(\x:<a s=26>real</a>^3#<a s=26>real</a>^3. <a s=145>T</a>)`</t>] <a s=158>SIMPLE_HYPERMAP_lemma</a>) <a s=20>THEN</a>
+	 <a s=117>REMOVE_ASSUM</a> <a s=20>THEN</a> <a s=117>REMOVE_ASSUM</a> <a s=20>THEN</a>
+	 <a s=28>ASM_REWRITE_TAC</a>[<a s=159>ETA_AX</a>] <a s=20>THEN</a>
+	 <a s=149>EXPAND_TAC</a> <g>"H"</g> <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[<a s=125>Hypermap</a>.<a s=152>dart</a>; <a s=153>HYPERMAP_OF_FAN</a>] <a s=20>THEN</a>
+	 <a s=121>SIMP_TAC</a>[<a s=158>SIMPLE_HYPERMAP_lemma</a>] <a s=20>THEN</a>
+	 <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>) <a s=20>THEN</a>
+	 <a s=48>SUBGOAL_THEN</a> <t>`{y:<a s=26>real</a>^3#<a s=26>real</a>^3 | y <a s=49>IN</a> <a s=146>node</a> H (v,w)} = <a s=146>node</a> H (v,w)`</t> <a s=24>MP_TAC</a> <a s=34>THENL</a>
+	 [
+	   <a s=53>REWRITE_TAC</a>[<a s=135>EXTENSION</a>; <a s=57>IN_ELIM_THM</a>];
+	   <a s=47>ALL_TAC</a>
+	 ] <a s=20>THEN</a>
+	 <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=53>REWRITE_TAC</a>[<a href="#L199">th</a>]) <a s=20>THEN</a>
+	 <a s=53>REWRITE_TAC</a>[<a s=61>GSYM</a> <a s=155>GE</a>] <a s=20>THEN</a>
+	 <a s=149>EXPAND_TAC</a> <g>"H"</g> <a s=20>THEN</a>
+	 <a s=21>MATCH_MP_TAC</a> <a s=160>SURROUNDED_IMP_CARD_NODE_GE_3</a> <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+
+
+     <a s=21>MATCH_MP_TAC</a> <a s=161>CARD_SUBSET</a> <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[<a s=125>Hypermap</a>.<a s=162>FINITE_HYPERMAP_ORBITS</a>]
+		    );;
+ 
+
+<c>(* 10 *)</c>
+<c>(* tame_10  (hypermap_of_fan (V, ESTD V)) *)</c>
+<k>let</k> <d s=163>JGTDEBU10</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a> tame_10 (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=33>GEN_TAC</a> <a s=20>THEN</a> <a s=74>DISCH_THEN</a> (<a s=108>LABEL_TAC</a> <g>"A"</g>) <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=109>SPEC_ALL</a> <a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=110>REMOVE_THEN</a> <g>"A"</g> <a s=24>MP_TAC</a> <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=111>contravening</a>; <a s=164>tame_10</a>; <a s=125>Hypermap</a>.<a s=165>number_of_nodes</a>] <a s=20>THEN</a>
+     <a s=112>REPLICATE_TAC</a> 4 (<a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>) <a s=24>MP_TAC</a>)) <a s=20>THEN</a>
+     <a s=74>DISCH_THEN</a> (<a s=113>CONJUNCTS_THEN2</a> <a s=52>ASSUME_TAC</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>)) <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD V`</t>] <a s=166>NODE_SET_AS_IMAGE</a>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a>
+     <a s=48>SUBGOAL_THEN</a> <t>`<a s=114>CARD</a>(<a s=167>IMAGE</a> (f:<a s=26>real</a>^3 -&gt; ((<a s=26>real</a>^3#<a s=26>real</a>^3) -&gt; bool)) V) = <a s=114>CARD</a> V`</t> (<k>fun</k> th -&gt; <a s=53>REWRITE_TAC</a>[<a href="#L224">th</a>]) <a s=34>THENL</a>
+     [
+       <a s=21>MATCH_MP_TAC</a> <a s=168>CARD_IMAGE_INJ</a> <a s=20>THEN</a>
+	 <a s=129>FIRST_X_ASSUM</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=130>check</a> (<k>fun</k> th -&gt; <a s=169>rand</a> (<a s=132>concl</a> <a href="#L227">th</a>) = <t>`(<a s=17>vec</a> 0:<a s=26>real</a>^3,V:<a s=26>real</a>^3-&gt;bool,ESTD V)`</t>)) <a s=20>THEN</a>
+	 <a s=53>REWRITE_TAC</a>[<a s=5>Fan_defs</a>.<a s=119>FAN</a>; <a s=5>Fan_defs</a>.<a s=120>fan1</a>] <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[] <a s=20>THEN</a>
+	 <a s=74>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=47>ALL_TAC</a>) <a s=20>THEN</a>
+	 <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+	 <a s=129>FIRST_X_ASSUM</a> (<a s=24>MP_TAC</a> <a s=75>o</a> <a s=70>SPECL</a> [<t>`x:<a s=26>real</a>^3`</t>; <t>`y:<a s=26>real</a>^3`</t>]) <a s=20>THEN</a>
+	 <a s=45>ASM_SIMP_TAC</a>[];
+       <a s=47>ALL_TAC</a>
+     ] <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[<a s=170>IN_INSERT</a>; <a s=171>NOT_IN_EMPTY</a>]);;
+     
+
+<c>(* 11 *)</c>
+<c>(* tame_11a  (hypermap_of_fan (V, ESTD V)) *)</c>
+<k>let</k> <d s=172>JGTDEBU11</d> = <m c=1>prove</m>(<t>`<a s=13>!</a><v>V</v>. <a s=14>contravening</a> <v>V</v> <a s=15>==&gt;</a> tame_11a (<m c=8>hypermap_of_fan</m> (<v>V</v>,ESTD <v>V</v>))`</t>,
+   <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=109>SPEC_ALL</a> <a s=27>CONTRAVENING_FAN</a>) <a s=20>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=53>REWRITE_TAC</a>[<a s=173>tame_11a</a>] <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[<a s=125>Hypermap</a>.<a s=152>dart</a>; <a s=153>HYPERMAP_OF_FAN</a>] <a s=20>THEN</a>
+     <a s=18>REPEAT</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD (V:<a s=26>real</a>^3-&gt;bool)`</t>; <t>`x:<a s=26>real</a>^3#<a s=26>real</a>^3`</t>] <a s=174>IN_DART_OF_FAN</a>) <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[] <a s=20>THEN</a> <a s=19>STRIP_TAC</a> <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=70>SPECL</a> [<t>`V:<a s=26>real</a>^3-&gt;bool`</t>; <t>`ESTD (V:<a s=26>real</a>^3-&gt;bool)`</t>; <t>`v:<a s=26>real</a>^3`</t>; <t>`w:<a s=26>real</a>^3`</t>] <a s=142>SURROUNDED_IMP_IN_DART1_OF_FAN</a>) <a s=20>THEN</a>
+     <a s=24>MP_TAC</a> (<a s=109>SPEC_ALL</a> <a s=46>CONTRAVENING_IMP_SURROUNDED</a>) <a s=20>THEN</a>
+     <a s=45>ASM_SIMP_TAC</a>[] <a s=20>THEN</a> <a s=18>REPEAT</a> <a s=29>DISCH_TAC</a> <a s=20>THEN</a>
+     <a s=21>MATCH_MP_TAC</a> <a s=160>SURROUNDED_IMP_CARD_NODE_GE_3</a> <a s=20>THEN</a>
+     <a s=28>ASM_REWRITE_TAC</a>[]);;
+	 
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../build/strictbuild.hl.html"],[315,""],[506,"../../../hol-light/printer.ml.html"],[352,"tame_defs.hl.html"],[97,"../fan/fan_defs.hl.html"],[100,"../fan/hypermap_iso-compiled.hl.html"],[99,"../fan/hypermap_and_fan.hl.html"],[354,"tame_general.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[94,"../fan/Conforming.hl.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[101,"../fan/planarity.hl.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[513,"../../../hol-light/sets.ml.html"],[475,"../../../hol-light/equal.ml.html"],[130,"../hypermap/hypermap.hl.html"],[493,"../../../hol-light/lib.ml.html"],[474,"../../../hol-light/drule.ml.html"],[502,"../../../hol-light/nums.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[98,"../fan/fan_misc.hl.html"],[471,"../../../hol-light/class.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,14,0],[3,85,20],[4,18,0],[5,18,0],[6,4,0],[7,18,0],[8,21,0],[2,23,1],[9,907,115],[1,150,22],[10,4,0],[11,244,70],[4,249,114],[11,159,69],[12,44,244],[13,87,1241],[9,183,16],[9,688,89],[9,134,8],[9,582,73],[12,10,0],[12,14195,218],[9,446,58],[11,249,31],[14,1556,379],[8,247,15],[15,675,59],[9,432,57],[16,17,0],[16,1338,28],[9,538,67],[9,518,65],[9,134,9],[17,2159,492],[1,156,28],[10,10,6],[17,81,566],[18,1770,257],[19,282,275],[17,84,567],[18,1773,258],[19,285,276],[7,2155,101],[15,738,76],[8,262,16],[9,177,14],[9,705,92],[20,39,680],[5,93,55],[4,209,108],[9,249,32],[15,666,55],[5,92,12],[4,208,41],[20,182,31],[20,63,4],[9,550,69],[9,474,64],[1,256,44],[21,373,43],[8,391,25],[7,2627,113],[8,266,17],[5,260,38],[2,49,2],[22,182,719],[5,129,62],[4,231,111],[11,263,32],[6,1092,195],[6,1147,203],[6,1167,220],[9,639,79],[23,28,7],[24,501,17],[6,870,139],[6,923,180],[12,17007,239],[2,61,3],[22,180,718],[7,1360,73],[2,69,4],[22,1000,733],[6,877,140],[6,924,181],[12,16858,236],[2,81,5],[22,186,720],[6,863,138],[6,922,179],[12,371,15],[2,93,6],[22,198,723],[4,30,105],[7,2495,110],[2,101,7],[7,2488,119],[7,2520,111],[2,109,8],[7,2490,120],[22,10647,786],[7,2570,112],[2,117,9],[11,326,71],[11,98,68],[20,2119,707],[9,244,31],[11,277,34],[9,291,41],[4,248,51],[9,204,22],[9,620,75],[20,2017,706],[11,373,72],[20,2118,319],[7,23,1],[9,259,34],[5,55,6],[5,36,2],[15,732,73],[2,133,10],[22,173,716],[9,285,40],[22,19,0],[22,173,38],[11,429,74],[25,177,23],[9,698,91],[23,95,20],[26,116,14],[27,492,52],[20,2210,327],[20,105,13],[20,45,1],[7,542,31],[15,748,79],[1,255,43],[5,89,54],[28,26,13],[4,206,107],[7,2232,102],[22,126,702],[22,95,696],[11,77,67],[22,124,701],[20,117,692],[22,167,713],[15,766,80],[20,116,15],[22,2727,288],[22,95,14],[7,478,27],[15,670,57],[19,281,47],[19,372,64],[11,294,36],[7,1852,93],[29,16,0],[7,2255,103],[20,2286,330],[22,3970,332],[2,215,11],[4,160,30],[22,171,37],[7,1697,91],[20,145,698],[20,2406,343],[27,410,41],[20,202,36],[20,174,29],[2,241,12],[4,164,31],[7,680,43]];window.HOLDOC_SETS=[[0,1],[10,11,12],[35,36,37],[38,39,40],[41,42,43],[50,51],[54,55],[59,60],[68,69],[71,72,73],[77,78],[85,86],[90,91],[94,95],[101,102],[137,138],[139,140,141]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("iu",[["IUNBUIG","Iunbuig.IUNBUIG","value","src/text_formalization/local/IUNBUIG.hl.html#L1496","text_formalization/local/IUNBUIG.hl"],["Iunbuig","Iunbuig","module","src/text_formalization/local/IUNBUIG.hl.html#L10","text_formalization/local/IUNBUIG.hl"]]);

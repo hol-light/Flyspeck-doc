@@ -1,0 +1,1 @@
+HOLDOC.shard("wm",[["WMLNYMD","Wmlnymd.WMLNYMD","value","src/text_formalization/tame/WMLNYMD.hl.html#L1513","text_formalization/tame/WMLNYMD.hl"],["Wmlnymd","Wmlnymd","module","src/text_formalization/tame/WMLNYMD.hl.html#L15","text_formalization/tame/WMLNYMD.hl"]]);

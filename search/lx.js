@@ -1,0 +1,1 @@
+HOLDOC.shard("lx",[["LXDEYBO","Oxl_2012.LXDEYBO","value","src/text_formalization/packing/OXLZLEZ2.hl.html#L403","text_formalization/packing/OXLZLEZ2.hl"],["LXDEYBO_concl","Oxl_def.LXDEYBO_concl","term","src/text_formalization/packing/OXLZLEZ1.hl.html#L142","text_formalization/packing/OXLZLEZ1.hl"]]);

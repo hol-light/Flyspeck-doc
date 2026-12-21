@@ -1,0 +1,1 @@
+HOLDOC.shard("ht",[["htmax","Check_completeness.htmax","value","src/informal_code/check_completeness.hl.html#L363","informal_code/check_completeness.hl"],["htmin","Check_completeness.htmin","value","src/informal_code/check_completeness.hl.html#L365","informal_code/check_completeness.hl"]]);

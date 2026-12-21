@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/parse_ext_override_interface.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/parse_ext_override_interface.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/parse_ext_override_interface.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (8)</summary><ul class="outline"><li class="k-module"><a href="#L10" title="Parse_ext_override_interface">Parse_ext_override_interface</a></li>
+<li class="k-value"><a href="#L49" title="Parse_ext_override_interface.unambiguous_interface">unambiguous_interface</a></li>
+<li class="k-value"><a href="#L115" title="Parse_ext_override_interface.ambiguous_interface">ambiguous_interface</a></li>
+<li class="k-value"><a href="#L157" title="Parse_ext_override_interface.get_priority">get_priority</a></li>
+<li class="k-value"><a href="#L157" title="Parse_ext_override_interface.pop_priority">pop_priority</a></li>
+<li class="k-value"><a href="#L157" title="Parse_ext_override_interface.prioritize_int">prioritize_int</a></li>
+<li class="k-value"><a href="#L157" title="Parse_ext_override_interface.prioritize_num">prioritize_num</a></li>
+<li class="k-value"><a href="#L157" title="Parse_ext_override_interface.prioritize_real">prioritize_real</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="hash_term.hl.html">text_formalization/jordan/hash_term.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="goal_printer.hl.html">text_formalization/jordan/goal_printer.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../packing/UPFZBZM_support_lemmas.hl.html">text_formalization/packing/UPFZBZM_support_lemmas.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="213"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>module</k> <d s=0>Parse_ext_override_interface</d> = <k>struct</k>
+
+<c>(*
+
+        As a new user of HOL-light, I have had a difficult time distinguishing
+        between the different uses of overloaded operators such as
+        (+), ( * ), (abs) (&amp;), and so forth.
+
+        Their interpretation is context dependent, according to which of
+        prioritize_num, prioritize_int, and prioritize_real was most
+        recently called.
+
+        This file removes all ambiguities in notation.
+        Following the usage of CAML, we append a dot to operations on real
+        numbers so that addition is (+.), etc.
+
+        In the same way, we remove ambiguities between natural numbers and
+        integers by appending a character.  We have chosen to use
+        the character `|` for natural number operations 
+        and the character `:` for integer operations.
+
+        The character `&amp;` continues to denote the embedding of 
+        natural numbers into the integers or reals.
+
+        HOL-light parsing does not permit an operator mixing alphanumeric
+        characters with symbols.  Thus, we were not able to use (abs.)
+        and (abs:) for the absolute value.  Instead we adapt the usual notation
+        |x| for absolute value and write it in prefix notation ||: and
+        ||. for the integer and real absolute value functions respectively.
+
+        In deference to HOL-light notation, we use ** for the exponential
+        function.  There are three versions: ( **| ), ( **: ), and ( **. ).
+
+*)</c>
+
+<c>(* natural number operations *)</c>
+
+
+
+<k>let</k> <d s=1>unambiguous_interface</d>() = 
+<a s=2>parse_as_infix</a>(<g>"+|"</g>,(16,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"-|"</g>,(18,<g>"left"</g>));
+<a s=2>parse_as_infix</a>(<g>"*|"</g>,(20,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"**|"</g>,(24,<g>"left"</g>)); <c>(* EXP *)</c>
+<a s=2>parse_as_infix</a>(<g>"/|"</g>,(22,<g>"right"</g>)); <c>(* DIV *)</c>
+<a s=2>parse_as_infix</a>(<g>"%|"</g>,(22,<g>"left"</g>));  <c>(* MOD *)</c>
+<a s=2>parse_as_infix</a>(<g>"&lt;|"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&lt;=|"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;|"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;=|"</g>,(12,<g>"right"</g>));
+<a s=3>override_interface</a>(<g>"+|"</g>,<t>`(<m c=0>+</m>):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"-|"</g>,<t>`(<m c=1>-</m>):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"*|"</g>,<t>`( <m c=2>*</m> ):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"**|"</g>,<t>`(<a s=14>EXP</a>):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"/|"</g>,<t>`(DIV):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"%|"</g>,<t>`(MOD):num-&gt;(num-&gt;num)`</t>);
+<a s=3>override_interface</a>(<g>"&lt;|"</g>,<t>`(<m c=3>&lt;</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=3>override_interface</a>(<g>"&lt;=|"</g>,<t>`(<m c=4>&lt;=</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=3>override_interface</a>(<g>"&gt;|"</g>,<t>`(<m c=5>&gt;</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=3>override_interface</a>(<g>"&gt;=|"</g>,<t>`(<m c=6>&gt;=</m>):num-&gt;(num-&gt;bool)`</t>);
+<c>(* integer operations *)</c>
+<a s=2>parse_as_infix</a>(<g>"+:"</g>,(16,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"-:"</g>,(18,<g>"left"</g>));
+<a s=2>parse_as_infix</a>(<g>"*:"</g>,(20,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"**:"</g>,(24,<g>"left"</g>)); 
+<a s=2>parse_as_infix</a>(<g>"&lt;:"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&lt;=:"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;:"</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;=:"</g>,(12,<g>"right"</g>));
+<a s=3>override_interface</a>(<g>"+:"</g>,<t>`int_add:int-&gt;int-&gt;int`</t>);
+<a s=3>override_interface</a>(<g>"-:"</g>,<t>`int_sub:int-&gt;int-&gt;int`</t>);
+<a s=3>override_interface</a>(<g>"*:"</g>,<t>`int_mul:int-&gt;int-&gt;int`</t>);
+<a s=3>override_interface</a>(<g>"**:"</g>,<t>`int_pow:int-&gt;num-&gt;int`</t>);
+<c>(* boolean *)</c>
+<a s=3>override_interface</a>(<g>"&lt;:"</g>,<t>`int_lt:int-&gt;int-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&lt;=:"</g>,<t>`int_le:int-&gt;int-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&gt;:"</g>,<t>`int_gt:int-&gt;int-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&gt;=:"</g>,<t>`int_ge:int-&gt;int-&gt;bool`</t>);
+<c>(* unary *)</c>
+<a s=3>override_interface</a>(<g>"--:"</g>,<t>`int_neg:int-&gt;int`</t>);
+<a s=3>override_interface</a>(<g>"&amp;:"</g>,<t>`int_of_num:num-&gt;int`</t>);
+<a s=3>override_interface</a>(<g>"||:"</g>,<t>`int_abs:int-&gt;int`</t>);
+<c>(* real number operations *)</c>
+<a s=2>parse_as_infix</a>(<g>"+."</g>,(16,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"-."</g>,(18,<g>"left"</g>));
+<a s=2>parse_as_infix</a>(<g>"*."</g>,(20,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"**."</g>,(24,<g>"left"</g>)); 
+<a s=2>parse_as_infix</a>(<g>"&lt;."</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&lt;=."</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;."</g>,(12,<g>"right"</g>));
+<a s=2>parse_as_infix</a>(<g>"&gt;=."</g>,(12,<g>"right"</g>));
+<a s=3>override_interface</a>(<g>"+."</g>,<t>`real_add:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=3>override_interface</a>(<g>"-."</g>,<t>`real_sub:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=3>override_interface</a>(<g>"*."</g>,<t>`real_mul:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=3>override_interface</a>(<g>"**."</g>,<t>`real_pow:<a s=27>real</a>-&gt;num-&gt;<a s=27>real</a>`</t>);
+<c>(* boolean *)</c>
+<a s=3>override_interface</a>(<g>"&lt;."</g>,<t>`real_lt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&lt;=."</g>,<t>`real_le:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&gt;."</g>,<t>`real_gt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=3>override_interface</a>(<g>"&gt;=."</g>,<t>`real_ge:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<c>(* unary *)</c>
+<a s=3>override_interface</a>(<g>"--."</g>,<t>`real_neg:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=3>override_interface</a>(<g>"&amp;."</g>,<t>`real_of_num:num-&gt;<a s=27>real</a>`</t>);
+<a s=3>override_interface</a>(<g>"||."</g>,<t>`real_abs:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);;
+
+<k>let</k> <d s=28>ambiguous_interface</d>() = 
+<a s=29>reduce_interface</a>(<g>"+|"</g>,<t>`(<m c=0>+</m>):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"-|"</g>,<t>`(<m c=1>-</m>):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"*|"</g>,<t>`( <m c=2>*</m> ):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"**|"</g>,<t>`(<a s=14>EXP</a>):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"/|"</g>,<t>`(DIV):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"%|"</g>,<t>`(MOD):num-&gt;(num-&gt;num)`</t>);
+<a s=29>reduce_interface</a>(<g>"&lt;|"</g>,<t>`(<m c=3>&lt;</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=29>reduce_interface</a>(<g>"&lt;=|"</g>,<t>`(<m c=4>&lt;=</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;|"</g>,<t>`(<m c=5>&gt;</m>):num-&gt;(num-&gt;bool)`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;=|"</g>,<t>`(<m c=6>&gt;=</m>):num-&gt;(num-&gt;bool)`</t>);
+<c>(* integer operations *)</c>
+<a s=29>reduce_interface</a>(<g>"+:"</g>,<t>`int_add:int-&gt;int-&gt;int`</t>);
+<a s=29>reduce_interface</a>(<g>"-:"</g>,<t>`int_sub:int-&gt;int-&gt;int`</t>);
+<a s=29>reduce_interface</a>(<g>"*:"</g>,<t>`int_mul:int-&gt;int-&gt;int`</t>);
+<a s=29>reduce_interface</a>(<g>"**:"</g>,<t>`int_pow:int-&gt;num-&gt;int`</t>);
+<c>(* boolean *)</c>
+<a s=29>reduce_interface</a>(<g>"&lt;:"</g>,<t>`int_lt:int-&gt;int-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&lt;=:"</g>,<t>`int_le:int-&gt;int-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;:"</g>,<t>`int_gt:int-&gt;int-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;=:"</g>,<t>`int_ge:int-&gt;int-&gt;bool`</t>);
+<c>(* unary *)</c>
+<a s=29>reduce_interface</a>(<g>"--:"</g>,<t>`int_neg:int-&gt;int`</t>);
+<a s=29>reduce_interface</a>(<g>"&amp;:"</g>,<t>`int_of_num:num-&gt;int`</t>);
+<a s=29>reduce_interface</a>(<g>"||:"</g>,<t>`int_abs:int-&gt;int`</t>);
+<c>(* real *)</c>
+<a s=29>reduce_interface</a>(<g>"+."</g>,<t>`real_add:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=29>reduce_interface</a>(<g>"-."</g>,<t>`real_sub:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=29>reduce_interface</a>(<g>"*."</g>,<t>`real_mul:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=29>reduce_interface</a>(<g>"**."</g>,<t>`real_pow:<a s=27>real</a>-&gt;num-&gt;<a s=27>real</a>`</t>);
+<c>(* boolean *)</c>
+<a s=29>reduce_interface</a>(<g>"&lt;."</g>,<t>`real_lt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&lt;=."</g>,<t>`real_le:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;."</g>,<t>`real_gt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<a s=29>reduce_interface</a>(<g>"&gt;=."</g>,<t>`real_ge:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+<c>(* unary *)</c>
+<a s=29>reduce_interface</a>(<g>"--."</g>,<t>`real_neg:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+<a s=29>reduce_interface</a>(<g>"&amp;."</g>,<t>`real_of_num:num-&gt;<a s=27>real</a>`</t>);
+<a s=29>reduce_interface</a>(<g>"||."</g>,<t>`real_abs:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);;
+
+<c>(* add to Harrison's priorities the functions pop_priority and get_priority *)</c>
+
+<k>let</k> <d s=30>prioritize_int</d>,<d s=31>prioritize_num</d>,<d s=32>prioritize_real</d>,<d s=33>pop_priority</d>,<d s=34>get_priority</d> = 
+  <k>let</k> v = ref ([]:string list) <k>in</k>
+  <k>let</k> prioritize_int() = 
+  <a href="#L158">v</a>:= <g>"int"</g>::!<a href="#L158">v</a>;
+  <a s=35>overload_interface</a> (<g>"+"</g>,<t>`int_add:int-&gt;int-&gt;int`</t>);
+  <a s=35>overload_interface</a> (<g>"-"</g>,<t>`int_sub:int-&gt;int-&gt;int`</t>);
+  <a s=35>overload_interface</a> (<g>"*"</g>,<t>`int_mul:int-&gt;int-&gt;int`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;"</g>,<t>`int_lt:int-&gt;int-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;="</g>,<t>`int_le:int-&gt;int-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;"</g>,<t>`int_gt:int-&gt;int-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;="</g>,<t>`int_ge:int-&gt;int-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"--"</g>,<t>`int_neg:int-&gt;int`</t>);
+  <a s=35>overload_interface</a> (<g>"pow"</g>,<t>`int_pow:int-&gt;num-&gt;int`</t>);
+  <a s=35>overload_interface</a> (<g>"abs"</g>,<t>`int_abs:int-&gt;int`</t>);
+  <a s=3>override_interface</a> (<g>"&amp;"</g>,<t>`int_of_num:num-&gt;int`</t>) <k>and</k>
+  prioritize_num() = 
+  <a href="#L158">v</a>:= <g>"num"</g>::!<a href="#L158">v</a>;
+  <a s=35>overload_interface</a> (<g>"+"</g>,<t>`(<m c=0>+</m>):num-&gt;num-&gt;num`</t>);
+  <a s=35>overload_interface</a> (<g>"-"</g>,<t>`(<m c=1>-</m>):num-&gt;num-&gt;num`</t>);
+  <a s=35>overload_interface</a> (<g>"*"</g>,<t>`(<m c=2>*</m>):num-&gt;num-&gt;num`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;"</g>,<t>`(<m c=3>&lt;</m>):num-&gt;num-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;="</g>,<t>`(<m c=4>&lt;=</m>):num-&gt;num-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;"</g>,<t>`(<m c=5>&gt;</m>):num-&gt;num-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;="</g>,<t>`(<m c=6>&gt;=</m>):num-&gt;num-&gt;bool`</t>) <k>and</k>
+  prioritize_real() =
+  <a href="#L158">v</a>:= <g>"real"</g>::!<a href="#L158">v</a>;
+  <a s=35>overload_interface</a> (<g>"+"</g>,<t>`real_add:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"-"</g>,<t>`real_sub:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"*"</g>,<t>`real_mul:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"/"</g>,<t>`real_div:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;"</g>,<t>`real_lt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&lt;="</g>,<t>`real_le:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;"</g>,<t>`real_gt:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"&gt;="</g>,<t>`real_ge:<a s=27>real</a>-&gt;<a s=27>real</a>-&gt;bool`</t>);
+  <a s=35>overload_interface</a> (<g>"--"</g>,<t>`real_neg:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"pow"</g>,<t>`real_pow:<a s=27>real</a>-&gt;num-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"inv"</g>,<t>`real_inv:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=35>overload_interface</a> (<g>"abs"</g>,<t>`real_abs:<a s=27>real</a>-&gt;<a s=27>real</a>`</t>);
+  <a s=3>override_interface</a> (<g>"&amp;"</g>,<t>`real_of_num:num-&gt;<a s=27>real</a>`</t>) <k>and</k>
+  pop_priority() = 
+  <k>if</k> (<a s=36>length</a> !<a href="#L158">v</a> &lt;= 1) <k>then</k> (print_string <g>"priority unchanged\n"</g>) <k>else</k>
+  <k>let</k> (a::b::c) = !<a href="#L158">v</a> <k>in</k>
+  <a href="#L158">v</a>:= (<a href="#L198">b</a>::<a href="#L198">c</a>);
+  print_string (<g>"priority is now "</g>^<a href="#L198">b</a>^<g>"\n"</g>);
+  <k>match</k> <a href="#L198">a</a> <k>with</k>
+    <g>"num"</g> -&gt; <m c=7>prioritize_num</m>() |
+    <g>"int"</g> -&gt; <m c=8>prioritize_int</m>() |
+    <g>"real"</g>-&gt; <m c=9>prioritize_real</m>()|
+    _ -&gt; () <k>and</k>
+  get_priority() = 
+  <k>if</k> (!<a href="#L158">v</a>=[]) <k>then</k> <g>"unknown"</g> <k>else</k>
+  <k>let</k> (a::b) = !<a href="#L158">v</a> <k>in</k> <a href="#L208">a</a>
+  <k>in</k>
+  <a href="#L159">prioritize_int</a>,<a href="#L172">prioritize_num</a>,<a href="#L181">prioritize_real</a>,<a href="#L196">pop_priority</a>,<a href="#L206">get_priority</a>;;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[141,""],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../hol-light/realax.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[0,49,1],[1,85,20],[2,53,7],[3,105,570],[4,49,270],[5,2659,1253],[3,122,571],[6,1764,255],[4,842,281],[5,2662,1254],[3,130,572],[4,146,271],[7,54,373],[4,219,272],[3,78,565],[6,1767,256],[4,278,274],[3,75,564],[4,274,273],[8,44795,2797],[3,84,567],[6,1773,258],[4,285,276],[3,81,566],[6,1770,257],[4,282,275],[7,1556,379],[0,115,2],[2,49,6],[0,157,3],[0,157,4],[0,157,5],[0,157,6],[0,157,7],[2,58,8],[9,210,37],[6,48,0],[3,68,8],[6,1757,225]];window.HOLDOC_SETS=[[4,5,6],[7,8,9,10],[11,12,13],[15,16,17],[18,19,20],[21,22,23],[24,25,26],[31,37],[30,38],[32,39]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

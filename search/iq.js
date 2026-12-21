@@ -1,0 +1,1 @@
+HOLDOC.shard("iq",[["IQCPCGW","Polar_fan.IQCPCGW","definition","src/text_formalization/local/polar_fan.hl.html#L2115","text_formalization/local/polar_fan.hl"],["iqd","Ineq.iqd","value","src/text_formalization/nonlinear/ineq.hl.html#L3453","text_formalization/nonlinear/ineq.hl"]]);

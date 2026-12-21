@@ -1,0 +1,1 @@
+HOLDOC.defs(126,[["module","Theorem_nonlinear_digest","","text_formalization/general/theorem_nonlinear_digest.hl:14"],["value","Theorem_nonlinear_digest.digest_list_extern","","text_formalization/general/theorem_nonlinear_digest.hl:16"]]);

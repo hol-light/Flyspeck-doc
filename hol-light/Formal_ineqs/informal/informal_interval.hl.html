@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_interval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_interval.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_interval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (26)</summary><ul class="outline"><li class="k-module"><a href="#L51" title="Informal_interval">Informal_interval</a></li>
+<li class="k-value"><a href="#L58" title="Informal_interval.print_interval_fmt">print_interval_fmt</a></li>
+<li class="k-value"><a href="#L65" title="Informal_interval.print_interval">print_interval</a></li>
+<li class="k-value"><a href="#L67" title="Informal_interval.mk_interval">mk_interval</a></li>
+<li class="k-value"><a href="#L70" title="Informal_interval.mk_num_interval">mk_num_interval</a></li>
+<li class="k-value"><a href="#L73" title="Informal_interval.mk_small_num_interval">mk_small_num_interval</a></li>
+<li class="k-value"><a href="#L76" title="Informal_interval.zero_float">zero_float</a></li>
+<li class="k-value"><a href="#L77" title="Informal_interval.zero_interval">zero_interval</a></li>
+<li class="k-value"><a href="#L78" title="Informal_interval.one_interval">one_interval</a></li>
+<li class="k-value"><a href="#L79" title="Informal_interval.two_interval">two_interval</a></li>
+<li class="k-value"><a href="#L81" title="Informal_interval.dest_interval">dest_interval</a></li>
+<li class="k-value"><a href="#L83" title="Informal_interval.round_interval">round_interval</a></li>
+<li class="k-value"><a href="#L85" title="Informal_interval.abs_interval">abs_interval</a></li>
+<li class="k-value"><a href="#L99" title="Informal_interval.neg_interval">neg_interval</a></li>
+<li class="k-value"><a href="#L101" title="Informal_interval.iabs_interval">iabs_interval</a></li>
+<li class="k-value"><a href="#L103" title="Informal_interval.add_interval">add_interval</a></li>
+<li class="k-value"><a href="#L106" title="Informal_interval.sub_interval">sub_interval</a></li>
+<li class="k-value"><a href="#L109" title="Informal_interval.sqrt_interval">sqrt_interval</a></li>
+<li class="k-value"><a href="#L116" title="Informal_interval.mul_interval">mul_interval</a></li>
+<li class="k-value"><a href="#L157" title="Informal_interval.div_interval">div_interval</a></li>
+<li class="k-value"><a href="#L187" title="Informal_interval.inv_interval">inv_interval</a></li>
+<li class="k-value"><a href="#L191" title="Informal_interval.pow_interval">pow_interval</a></li>
+<li class="k-value"><a href="#L219" title="Informal_interval.le_interval">le_interval</a></li>
+<li class="k-value"><a href="#L222" title="Informal_interval.ge_interval">ge_interval</a></li>
+<li class="k-value"><a href="#L225" title="Informal_interval.compare_interval">compare_interval</a></li>
+<li class="k-value"><a href="#L231" title="Informal_interval.compare0_interval">compare0_interval</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="informal_float.hl.html">Formal_ineqs/informal/informal_float.hl</a></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="informal_atn.hl.html">HOL Light: Formal_ineqs/informal/informal_atn.hl</a></li><li><a href="informal_exp.hl.html">HOL Light: Formal_ineqs/informal/informal_exp.hl</a></li><li><a href="informal_log.hl.html">HOL Light: Formal_ineqs/informal/informal_log.hl</a></li><li><a href="informal_poly.hl.html">HOL Light: Formal_ineqs/informal/informal_poly.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="254"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: interval arithmetic                        *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_float.hl.html"><g>"Formal_ineqs/informal/informal_float.hl"</g></a>;;
+
+<c>(* Interval arithmetic *)</c>
+
+<k>module</k> <k>type</k> Informal_interval_sig =
+  <k>sig</k>
+    <k>type</k> <a s=1>interval</a>
+    <k>val</k> print_interval_fmt : Format.formatter -&gt; <a s=1>interval</a> -&gt; unit
+    <k>val</k> print_interval : <a s=1>interval</a> -&gt; unit
+    <k>val</k> zero_interval : <a s=1>interval</a>
+    <k>val</k> one_interval : <a s=1>interval</a>
+    <k>val</k> two_interval : <a s=1>interval</a>
+    <k>val</k> <a s=2>mk_interval</a> : <a s=3>Informal_float</a>.ifloat * <a s=3>Informal_float</a>.ifloat -&gt; <a s=1>interval</a>
+    <k>val</k> mk_num_interval : <a s=4>num</a> -&gt; <a s=1>interval</a>
+    <k>val</k> mk_small_num_interval : int -&gt; <a s=1>interval</a>
+    <k>val</k> dest_interval : <a s=1>interval</a> -&gt; <a s=3>Informal_float</a>.ifloat * <a s=3>Informal_float</a>.ifloat
+    <k>val</k> round_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> abs_interval : <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> neg_interval : <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> mul_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> div_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> add_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> sub_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> sqrt_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> inv_interval : int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+    <k>val</k> pow_interval : int -&gt; int -&gt; <a s=1>interval</a> -&gt; <a s=1>interval</a>
+      <c>(* Computes max(-lo, hi) *)</c>
+    <k>val</k> iabs_interval : <a s=1>interval</a> -&gt; <a s=3>Informal_float</a>.ifloat
+      <c>(* Compares a floating-point value and an interval *)</c>
+    <k>val</k> le_interval : <a s=3>Informal_float</a>.ifloat -&gt; <a s=1>interval</a> -&gt; bool
+    <k>val</k> ge_interval : <a s=3>Informal_float</a>.ifloat -&gt; <a s=1>interval</a> -&gt; bool
+    <k>val</k> compare_interval : <a s=3>Informal_float</a>.ifloat -&gt; <a s=1>interval</a> -&gt; int
+      <c>(* Returns -1 if the interval is negative, 1 if it is positive, and
+	 0 if it contains 0 *)</c>
+    <k>val</k> compare0_interval : <a s=1>interval</a> -&gt; int
+  <k>end</k>;;
+
+<k>module</k> <d s=5>Informal_interval</d> : Informal_interval_sig = <k>struct</k>
+
+<k>open</k> <a s=3>Informal_float</a>;;
+
+
+<k>type</k> <a s=1>interval</a> = ifloat * ifloat;;
+
+<k>let</k> <d s=6>print_interval_fmt</d> fmt (lo, hi) =
+  pp_print_string <a href="#L58">fmt</a> <g>"("</g>;
+  <a s=7>print_ifloat_fmt</a> <a href="#L58">fmt</a> <a href="#L58">lo</a>;
+  pp_print_string <a href="#L58">fmt</a> <g>","</g>;
+  <a s=7>print_ifloat_fmt</a> <a href="#L58">fmt</a> <a href="#L58">hi</a>;
+  pp_print_string <a href="#L58">fmt</a> <g>")"</g>;;
+
+<k>let</k> <d s=8>print_interval</d> = <a s=6>print_interval_fmt</a> Format.std_formatter;;
+
+<k>let</k> <d s=9>mk_interval</d> (lo,hi) =
+  <k>if</k> <a s=10>lt_float</a> <a href="#L67">hi</a> <a href="#L67">lo</a> <k>then</k> failwith <g>"mk_interval: hi &lt; lo"</g> <k>else</k> (<a href="#L67">lo</a>,<a href="#L67">hi</a>);;
+
+<k>let</k> <d s=11>mk_num_interval</d> n =
+  <k>let</k> f = <a s=12>mk_num_float</a> <a href="#L70">n</a> <k>in</k> (<a href="#L71">f</a>, <a href="#L71">f</a>);;
+
+<k>let</k> <d s=13>mk_small_num_interval</d> n =
+  <k>let</k> f = <a s=14>mk_small_num_float</a> <a href="#L73">n</a> <k>in</k> (<a href="#L74">f</a>, <a href="#L74">f</a>);;
+
+<k>let</k> <d s=15>zero_float</d> = <a s=14>mk_small_num_float</a> 0;;
+<k>let</k> <d s=16>zero_interval</d> = <a s=13>mk_small_num_interval</a> 0;;
+<k>let</k> <d s=17>one_interval</d> = <a s=13>mk_small_num_interval</a> 1;;
+<k>let</k> <d s=18>two_interval</d> = <a s=13>mk_small_num_interval</a> 2;;
+
+<k>let</k> <d s=19>dest_interval</d> ((lo,hi) : <a s=1>interval</a>) = (<a href="#L81">lo</a>,<a href="#L81">hi</a>);;
+
+<k>let</k> <d s=20>round_interval</d> pp (lo,hi) = (<a s=21>lo_float</a> <a href="#L83">pp</a> <a href="#L83">lo</a>, <a s=22>hi_float</a> <a href="#L83">pp</a> <a href="#L83">hi</a>);;
+
+<k>let</k> <d s=23>abs_interval</d> (lo,hi) =
+  <k>let</k> s1 = <a s=24>sign_float</a> <a href="#L85">lo</a> <k>and</k>
+      s2 = <a s=24>sign_float</a> <a href="#L85">hi</a> <k>in</k>
+    <k>if</k> <a href="#L86">s1</a> = <a href="#L87">s2</a> <k>then</k>
+      <k>if</k> not <a href="#L86">s1</a> <k>then</k>
+	(<a href="#L85">lo</a>,<a href="#L85">hi</a>)
+      <k>else</k>
+	(<a s=25>neg_float</a> <a href="#L85">hi</a>, <a s=25>neg_float</a> <a href="#L85">lo</a>)
+    <k>else</k>
+      <k>if</k> not <a href="#L86">s1</a> <k>then</k>
+	<a s=16>zero_interval</a>
+      <k>else</k>
+	(<a s=15>zero_float</a>, <a s=26>max_float</a> (<a s=25>neg_float</a> <a href="#L85">lo</a>) <a href="#L85">hi</a>);;
+
+<k>let</k> <d s=27>neg_interval</d> (lo,hi) = (<a s=25>neg_float</a> <a href="#L99">hi</a>, <a s=25>neg_float</a> <a href="#L99">lo</a>);;
+
+<k>let</k> <d s=28>iabs_interval</d> (lo,hi) = <a s=26>max_float</a> <a href="#L101">hi</a> (<a s=25>neg_float</a> <a href="#L101">lo</a>);;
+
+<k>let</k> <d s=29>add_interval</d> pp (lo1,hi1) (lo2,hi2) =
+  (<a s=30>add_float_lo</a> <a href="#L103">pp</a> <a href="#L103">lo1</a> <a href="#L103">lo2</a>, <a s=31>add_float_hi</a> <a href="#L103">pp</a> <a href="#L103">hi1</a> <a href="#L103">hi2</a>);;
+
+<k>let</k> <d s=32>sub_interval</d> pp (lo1,hi1) (lo2,hi2) =
+  (<a s=33>sub_float_lo</a> <a href="#L106">pp</a> <a href="#L106">lo1</a> <a href="#L106">hi2</a>, <a s=34>sub_float_hi</a> <a href="#L106">pp</a> <a href="#L106">hi1</a> <a href="#L106">lo2</a>);;
+
+<k>let</k> <d s=35>sqrt_interval</d> pp (lo,hi) =
+  <k>if</k> <a s=24>sign_float</a> <a href="#L109">lo</a> <k>then</k>
+    failwith <g>"sqrt_interval: negative lower bound"</g>
+  <k>else</k>
+    (<a s=36>sqrt_float_lo</a> <a href="#L109">pp</a> <a href="#L109">lo</a>, <a s=37>sqrt_float_hi</a> <a href="#L109">pp</a> <a href="#L109">hi</a>);;
+
+<c>(* mul *)</c>
+<k>let</k> <d s=38>mul_interval</d> pp (l_lo,l_hi) (r_lo,r_hi) = 
+  <k>let</k> s1 = <a s=24>sign_float</a> <a href="#L116">l_lo</a> <k>and</k>
+      s2 = <a s=24>sign_float</a> <a href="#L116">l_hi</a> <k>and</k>
+      s3 = <a s=24>sign_float</a> <a href="#L116">r_lo</a> <k>and</k>
+      s4 = <a s=24>sign_float</a> <a href="#L116">r_hi</a> <k>in</k>
+    <k>if</k> <a href="#L117">s1</a> &lt;&gt; <a href="#L118">s2</a> &amp;&amp; not <a href="#L117">s1</a> <k>then</k>
+      <a s=16>zero_interval</a>
+    <k>else</k> <k>if</k> <a href="#L119">s3</a> &lt;&gt; <a href="#L120">s4</a> &amp;&amp; not <a href="#L119">s3</a> <k>then</k>
+      <a s=16>zero_interval</a>
+    <k>else</k>
+      <k>if</k> <a href="#L117">s1</a> &lt;&gt; <a href="#L118">s2</a> &amp;&amp; <a href="#L119">s3</a> &lt;&gt; <a href="#L120">s4</a> <k>then</k>
+	<k>let</k> lo1, lo2 = <a s=39>mul_float_lo</a> <a href="#L116">pp</a> <a href="#L116">l_lo</a> <a href="#L116">r_hi</a>, <a s=39>mul_float_lo</a> <a href="#L116">pp</a> <a href="#L116">l_hi</a> <a href="#L116">r_lo</a> <k>and</k>
+	    hi1, hi2 = <a s=40>mul_float_hi</a> <a href="#L116">pp</a> <a href="#L116">l_lo</a> <a href="#L116">r_lo</a>, <a s=40>mul_float_hi</a> <a href="#L116">pp</a> <a href="#L116">l_hi</a> <a href="#L116">r_hi</a> <k>in</k>
+	  (<a s=41>min_float</a> <a href="#L127">lo1</a> lo2, <a s=26>max_float</a> <a href="#L128">hi1</a> hi2)
+      <k>else</k>
+	<k>let</k> lo1, lo2, hi1, hi2 =
+	  <k>if</k> <a href="#L117">s1</a> &lt;&gt; <a href="#L118">s2</a> <k>then</k>
+	    <k>if</k> not <a href="#L119">s3</a> <k>then</k>
+	      <a href="#L116">l_lo</a>, <a href="#L116">r_hi</a>, <a href="#L116">l_hi</a>, <a href="#L116">r_hi</a>
+	    <k>else</k>
+	      <a href="#L116">l_hi</a>, <a href="#L116">r_lo</a>, <a href="#L116">l_lo</a>, <a href="#L116">r_lo</a>
+	  <k>else</k>
+	    <k>if</k> <a href="#L119">s3</a> &lt;&gt; <a href="#L120">s4</a> <k>then</k>
+	      <k>if</k> not <a href="#L117">s1</a> <k>then</k>
+		<a href="#L116">l_hi</a>, <a href="#L116">r_lo</a>, <a href="#L116">l_hi</a>, <a href="#L116">r_hi</a>
+	      <k>else</k>
+		<a href="#L116">l_lo</a>, <a href="#L116">r_hi</a>, <a href="#L116">l_lo</a>, <a href="#L116">r_lo</a>
+	    <k>else</k>
+	      <k>if</k> not <a href="#L117">s1</a> <k>then</k>
+		<k>if</k> not <a href="#L119">s3</a> <k>then</k>
+		  <a href="#L116">l_lo</a>, <a href="#L116">r_lo</a>, <a href="#L116">l_hi</a>, <a href="#L116">r_hi</a>
+		<k>else</k>
+		  <a href="#L116">l_hi</a>, <a href="#L116">r_lo</a>, <a href="#L116">l_lo</a>, <a href="#L116">r_hi</a>
+	      <k>else</k>
+		<k>if</k> not <a href="#L119">s3</a> <k>then</k>
+		  <a href="#L116">l_lo</a>, <a href="#L116">r_hi</a>, <a href="#L116">l_hi</a>, <a href="#L116">r_lo</a>
+		<k>else</k>
+		  <a href="#L116">l_hi</a>, <a href="#L116">r_hi</a>, <a href="#L116">l_lo</a>, <a href="#L116">r_lo</a> <k>in</k>
+	  (<a s=39>mul_float_lo</a> <a href="#L116">pp</a> <a href="#L131">lo1</a> lo2, <a s=40>mul_float_hi</a> <a href="#L116">pp</a> <a href="#L128">hi1</a> hi2);;
+
+<c>(* div *)</c>
+<k>let</k> <d s=42>div_interval</d> pp (l_lo,l_hi) (r_lo,r_hi) = 
+  <k>let</k> s1 = <a s=24>sign_float</a> <a href="#L157">l_lo</a> <k>and</k>
+      s2 = <a s=24>sign_float</a> <a href="#L157">l_hi</a> <k>and</k>
+      s3 = <a s=24>sign_float</a> <a href="#L157">r_lo</a> <k>and</k>
+      s4 = <a s=24>sign_float</a> <a href="#L157">r_hi</a> <k>in</k>
+    <k>if</k> <a href="#L158">s1</a> &lt;&gt; <a href="#L159">s2</a> &amp;&amp; not <a href="#L158">s1</a> <k>then</k>
+      <a s=16>zero_interval</a>
+    <k>else</k> <k>if</k> <a href="#L160">s3</a> &lt;&gt; <a href="#L161">s4</a> <k>then</k>
+      failwith <g>"div_interval: division by an interval containing 0"</g>
+    <k>else</k>
+      <k>let</k> lo1, lo2, hi1, hi2 =
+	<k>if</k> <a href="#L158">s1</a> = <a href="#L159">s2</a> <k>then</k>
+	  <k>if</k> not <a href="#L158">s1</a> <k>then</k>
+	    <k>if</k> not <a href="#L160">s3</a> <k>then</k>
+	      <a href="#L157">l_lo</a>, <a href="#L157">r_hi</a>, <a href="#L157">l_hi</a>, <a href="#L157">r_lo</a>
+	    <k>else</k>
+	      <a href="#L157">l_hi</a>, <a href="#L157">r_hi</a>, <a href="#L157">l_lo</a>, <a href="#L157">r_lo</a>
+	  <k>else</k>
+	    <k>if</k> not <a href="#L160">s3</a> <k>then</k>
+	      <a href="#L157">l_lo</a>, <a href="#L157">r_lo</a>, <a href="#L157">l_hi</a>, <a href="#L157">r_hi</a>
+	    <k>else</k>
+	      <a href="#L157">l_hi</a>, <a href="#L157">r_lo</a>, <a href="#L157">l_lo</a>, <a href="#L157">r_hi</a>
+	<k>else</k>
+	  <k>if</k> not <a href="#L160">s3</a> <k>then</k>
+	    <a href="#L157">l_lo</a>, <a href="#L157">r_lo</a>, <a href="#L157">l_hi</a>, <a href="#L157">r_lo</a>
+	  <k>else</k>
+	    <a href="#L157">l_hi</a>, <a href="#L157">r_hi</a>, <a href="#L157">l_lo</a>, <a href="#L157">r_hi</a> <k>in</k>
+	(<a s=43>div_float_lo</a> <a href="#L157">pp</a> <a href="#L167">lo1</a> lo2, <a s=44>div_float_hi</a> <a href="#L157">pp</a> hi1 hi2);;
+
+<c>(* inv *)</c>
+<k>let</k> <d s=45>inv_interval</d> pp int =
+  <a s=42>div_interval</a> <a href="#L187">pp</a> <a s=17>one_interval</a> <a href="#L187">int</a>;;
+
+<c>(* pow *)</c>
+<k>let</k> <d s=46>pow_interval</d> pp n (lo, hi) =
+  <k>match</k> <a href="#L191">n</a> <k>with</k>
+    | 0 -&gt; <a s=17>one_interval</a>
+    | 1 -&gt; (<a href="#L191">lo</a>, <a href="#L191">hi</a>)
+    | _ -&gt;
+	<k>let</k> _ = <k>assert</k> (<a href="#L191">n</a> &gt; 1) <k>in</k>
+	  <k>if</k> (<a href="#L191">n</a> <k>land</k> 1) = 1 <k>then</k>
+	    (<a s=47>pow_float_lo</a> <a href="#L191">pp</a> <a href="#L191">n</a> <a href="#L191">lo</a>, <a s=48>pow_float_hi</a> <a href="#L191">pp</a> <a href="#L191">n</a> <a href="#L191">hi</a>)
+	  <k>else</k>
+	    <k>let</k> s1 = <a s=24>sign_float</a> <a href="#L191">lo</a> <k>and</k>
+		s2 = <a s=24>sign_float</a> <a href="#L191">hi</a> <k>in</k>
+	      <k>if</k> <a href="#L200">s1</a> = <a href="#L201">s2</a> <k>then</k>
+		<k>if</k> not <a href="#L200">s1</a> <k>then</k>
+		  <c>(* FF *)</c>
+		  (<a s=47>pow_float_lo</a> <a href="#L191">pp</a> <a href="#L191">n</a> <a href="#L191">lo</a>, <a s=48>pow_float_hi</a> <a href="#L191">pp</a> <a href="#L191">n</a> <a href="#L191">hi</a>)
+		<k>else</k>
+		  <c>(* TT *)</c>
+		  (<a s=47>pow_float_lo</a> <a href="#L191">pp</a> <a href="#L191">n</a> (<a s=49>abs_float</a> <a href="#L191">hi</a>), <a s=48>pow_float_hi</a> <a href="#L191">pp</a> <a href="#L191">n</a> (<a s=49>abs_float</a> <a href="#L191">lo</a>))
+	      <k>else</k>
+		<k>if</k> not <a href="#L200">s1</a> <k>then</k>
+		  <c>(* FT *)</c>
+		  <a s=16>zero_interval</a>
+		<k>else</k>
+		  <c>(* TF *)</c>
+		  <k>let</k> m = <a s=26>max_float</a> (<a s=49>abs_float</a> <a href="#L191">lo</a>) <a href="#L191">hi</a> <k>in</k>
+		    (<m c=0>float0</m>, <a s=48>pow_float_hi</a> <a href="#L191">pp</a> <a href="#L191">n</a> <a href="#L215">m</a>);;
+
+<c>(* le_interval *)</c>
+<k>let</k> <d s=52>le_interval</d> x (lo, hi) = <a s=53>le_float</a> <a href="#L219">x</a> <a href="#L219">lo</a>;;
+
+<c>(* ge_interval *)</c>
+<k>let</k> <d s=54>ge_interval</d> x (lo, hi) = <a s=53>le_float</a> <a href="#L222">hi</a> <a href="#L222">x</a>;;
+
+<c>(* compare_interval *)</c>
+<k>let</k> <d s=55>compare_interval</d> x (lo, hi) = 
+  <k>if</k> <a s=53>le_float</a> <a href="#L225">x</a> <a href="#L225">lo</a> <k>then</k> -1
+  <k>else</k> <k>if</k> <a s=53>le_float</a> <a href="#L225">hi</a> <a href="#L225">x</a> <k>then</k> 1
+  <k>else</k> 0;;
+
+<c>(* compare0_interval *)</c>
+<k>let</k> <d s=56>compare0_interval</d> (lo, hi) =
+  <k>if</k> <a s=57>gt0_float</a> <a href="#L231">lo</a> <k>then</k> 1
+  <k>else</k> <k>if</k> <a s=58>lt0_float</a> <a href="#L231">hi</a> <k>then</k> -1
+  <k>else</k> 0;;
+
+<k>end</k>;;
+
+<c>(*
+open Informal_float;;
+open Informal_interval;;
+
+#install_printer print_float;;
+#install_printer print_interval;;
+  
+let pp = 3;;
+let n = 41;;
+let mk_test a b = mk_interval (mk_float a 0, mk_float b 0);;
+
+pow_interval pp n (mk_test 1 2);;
+pow_interval pp n (mk_test (-1) 2);;
+pow_interval pp n (mk_test (-3) (-2));;
+pow_interval pp n (mk_test 0 1);;
+pow_interval pp n (mk_test (-2) 1);;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[373,"../arith/interval_arith.hl.html"],[381,"informal_float.hl.html"],[464,"../../bignum_zarith.ml.html"],[382,""],[402,"../taylor/m_taylor.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,9941,1170],[2,67,15],[3,69,0],[4,154,47],[5,51,0],[5,58,1],[3,78,2],[5,65,2],[5,67,3],[3,251,31],[5,70,4],[3,99,5],[5,73,5],[3,101,6],[5,76,6],[5,77,7],[5,78,8],[5,79,9],[5,81,10],[5,83,11],[3,165,19],[3,169,20],[5,85,12],[3,161,17],[3,222,25],[3,277,34],[5,99,13],[5,101,14],[5,103,15],[3,368,43],[3,392,44],[5,106,16],[3,418,45],[3,419,46],[5,109,17],[3,424,47],[3,442,48],[5,116,18],[3,297,37],[3,311,38],[3,274,33],[5,157,19],[3,327,39],[3,342,40],[5,187,20],[5,191,21],[3,513,52],[3,497,51],[3,227,26],[3,103,7],[6,60,6],[5,219,22],[3,261,32],[5,222,23],[5,225,24],[5,231,25],[3,236,28],[3,233,27]];window.HOLDOC_SETS=[[50,51]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

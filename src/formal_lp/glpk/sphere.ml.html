@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/glpk/sphere.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/glpk/sphere.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/glpk/sphere.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (26)</summary><ul class="outline"><li class="k-module"><a href="#L3" title="Sphere_math">Sphere_math</a></li>
+<li class="k-value"><a href="#L5" title="Sphere_math.sqrt">sqrt</a></li>
+<li class="k-value"><a href="#L7" title="Sphere_math.pi">pi</a></li>
+<li class="k-value"><a href="#L8" title="Sphere_math.sqrt2">sqrt2</a></li>
+<li class="k-value"><a href="#L11" title="Sphere_math.sqrt8">sqrt8</a></li>
+<li class="k-value"><a href="#L14" title="Sphere_math.delta_x">delta_x</a></li>
+<li class="k-value"><a href="#L17" title="Sphere_math.delta_y">delta_y</a></li>
+<li class="k-value"><a href="#L20" title="Sphere_math.delta_x4">delta_x4</a></li>
+<li class="k-value"><a href="#L23" title="Sphere_math.delta_x6">delta_x6</a></li>
+<li class="k-value"><a href="#L26" title="Sphere_math.ups_x">ups_x</a></li>
+<li class="k-value"><a href="#L29" title="Sphere_math.eta_x">eta_x</a></li>
+<li class="k-value"><a href="#L32" title="Sphere_math.eta_y">eta_y</a></li>
+<li class="k-value"><a href="#L35" title="Sphere_math.dih_x">dih_x</a></li>
+<li class="k-value"><a href="#L38" title="Sphere_math.dih_y">dih_y</a></li>
+<li class="k-value"><a href="#L41" title="Sphere_math.dih2_y">dih2_y</a></li>
+<li class="k-value"><a href="#L44" title="Sphere_math.dih3_y">dih3_y</a></li>
+<li class="k-value"><a href="#L47" title="Sphere_math.sol_x">sol_x</a></li>
+<li class="k-value"><a href="#L50" title="Sphere_math.sol_y">sol_y</a></li>
+<li class="k-value"><a href="#L53" title="Sphere_math.interp">interp</a></li>
+<li class="k-value"><a href="#L56" title="Sphere_math.ly">ly</a></li>
+<li class="k-value"><a href="#L59" title="Sphere_math.const1">const1</a></li>
+<li class="k-value"><a href="#L62" title="Sphere_math.rho">rho</a></li>
+<li class="k-value"><a href="#L65" title="Sphere_math.rhazim">rhazim</a></li>
+<li class="k-value"><a href="#L68" title="Sphere_math.lnazim">lnazim</a></li>
+<li class="k-value"><a href="#L71" title="Sphere_math.taum">taum</a></li>
+<li class="k-value"><a href="#L74" title="Sphere_math.arclength">arclength</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (5)</summary><ul><li><a href="build_main.hl.html">formal_lp/glpk/build_main.hl</a></li><li><a href="hard_lp.ml.html">formal_lp/glpk/hard_lp.ml</a></li><li><a href="../../informal_code/build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li><li><a href="../../informal_code/build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li><li><a href="../../informal_code/linear_program/build_lp.hl.html">informal_code/linear_program/build_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="76"></pre><pre class="src"><c>(* code automatically generated from Parse_ineq.ocaml_code *)</c>
+
+<k>module</k> <d s=0>Sphere_math</d> = <k>struct</k>
+
+<k>let</k> <d s=1>sqrt</d> = Stdlib.sqrt
+
+<k>let</k> <d s=2>pi</d> = 4.0 *. atan(1.0);;
+<k>let</k>  <d s=3>sqrt2</d>   =  <m c=0>sqrt</m> (2.) ;;
+
+
+<k>let</k>  <d s=5>sqrt8</d>   =  <m c=0>sqrt</m> (8.) ;;
+
+
+<k>let</k>  <d s=6>delta_x</d> (x1) (x2) (x3) (x4) (x5) (x6)  = ((<a href="#L14">x1</a> *. (<a href="#L14">x4</a> *. ((-. <a href="#L14">x1</a>) +. (<a href="#L14">x2</a> +. ((<a href="#L14">x3</a> -.  <a href="#L14">x4</a>) +. (<a href="#L14">x5</a> +. <a href="#L14">x6</a>)))))) +. ((<a href="#L14">x2</a> *. (<a href="#L14">x5</a> *. ((<a href="#L14">x1</a> -.  <a href="#L14">x2</a>) +. (<a href="#L14">x3</a> +. ((<a href="#L14">x4</a> -.  <a href="#L14">x5</a>) +. <a href="#L14">x6</a>))))) +. (((((<a href="#L14">x3</a> *. (<a href="#L14">x6</a> *. (<a href="#L14">x1</a> +. ((<a href="#L14">x2</a> -.  <a href="#L14">x3</a>) +. (<a href="#L14">x4</a> +. (<a href="#L14">x5</a> -.  <a href="#L14">x6</a>)))))) -.  (<a href="#L14">x2</a> *. (<a href="#L14">x3</a> *. <a href="#L14">x4</a>))) -.  (<a href="#L14">x1</a> *. (<a href="#L14">x3</a> *. <a href="#L14">x5</a>))) -.  (<a href="#L14">x1</a> *. (<a href="#L14">x2</a> *. <a href="#L14">x6</a>))) -.  (<a href="#L14">x4</a> *. (<a href="#L14">x5</a> *. <a href="#L14">x6</a>)))));;
+
+
+<k>let</k>  <d s=7>delta_y</d> (y1) (y2) (y3) (y4) (y5) (y6)  =  <m c=1>delta_x</m> ((<a href="#L17">y1</a> *. <a href="#L17">y1</a>)) ((<a href="#L17">y2</a> *. <a href="#L17">y2</a>)) ((<a href="#L17">y3</a> *. <a href="#L17">y3</a>)) ((<a href="#L17">y4</a> *. <a href="#L17">y4</a>)) ((<a href="#L17">y5</a> *. <a href="#L17">y5</a>)) ((<a href="#L17">y6</a> *. <a href="#L17">y6</a>)) ;;
+
+
+<k>let</k>  <d s=9>delta_x4</d> (x1) (x2) (x3) (x4) (x5) (x6)  = ((((-. <a href="#L20">x2</a>) *. <a href="#L20">x3</a>) -.  (<a href="#L20">x1</a> *. <a href="#L20">x4</a>)) +. ((<a href="#L20">x2</a> *. <a href="#L20">x5</a>) +. (((<a href="#L20">x3</a> *. <a href="#L20">x6</a>) -.  (<a href="#L20">x5</a> *. <a href="#L20">x6</a>)) +. (<a href="#L20">x1</a> *. ((-. <a href="#L20">x1</a>) +. (<a href="#L20">x2</a> +. ((<a href="#L20">x3</a> -.  <a href="#L20">x4</a>) +. (<a href="#L20">x5</a> +. <a href="#L20">x6</a>))))))));;
+
+
+<k>let</k>  <d s=10>delta_x6</d> (x1) (x2) (x3) (x4) (x5) (x6)  = ((((-. <a href="#L23">x1</a>) *. <a href="#L23">x2</a>) -.  (<a href="#L23">x3</a> *. <a href="#L23">x6</a>)) +. ((<a href="#L23">x1</a> *. <a href="#L23">x4</a>) +. (((<a href="#L23">x2</a> *. <a href="#L23">x5</a>) -.  (<a href="#L23">x4</a> *. <a href="#L23">x5</a>)) +. (<a href="#L23">x3</a> *. ((-. <a href="#L23">x3</a>) +. (<a href="#L23">x1</a> +. ((<a href="#L23">x2</a> -.  <a href="#L23">x6</a>) +. (<a href="#L23">x4</a> +. <a href="#L23">x5</a>))))))));;
+
+
+<k>let</k>  <d s=11>ups_x</d> (x1) (x2) (x6)  = (((((-. <a href="#L26">x1</a>) *. <a href="#L26">x1</a>) -.  (<a href="#L26">x2</a> *. <a href="#L26">x2</a>)) -.  (<a href="#L26">x6</a> *. <a href="#L26">x6</a>)) +. ((2. *. (<a href="#L26">x1</a> *. <a href="#L26">x6</a>)) +. ((2. *. (<a href="#L26">x1</a> *. <a href="#L26">x2</a>)) +. (2. *. (<a href="#L26">x2</a> *. <a href="#L26">x6</a>)))));;
+
+
+<k>let</k>  <d s=12>eta_x</d> (x1) (x2) (x3)  =  <m c=0>sqrt</m> (((<a href="#L29">x1</a> *. (<a href="#L29">x2</a> *. <a href="#L29">x3</a>)) /.  <a s=11>ups_x</a> (<a href="#L29">x1</a>) (<a href="#L29">x2</a>) (<a href="#L29">x3</a>) )) ;;
+
+
+<k>let</k>  <d s=13>eta_y</d> (y1) (y2) (y3)  =  <a s=12>eta_x</a> ((<a href="#L32">y1</a> *. <a href="#L32">y1</a>)) ((<a href="#L32">y2</a> *. <a href="#L32">y2</a>)) ((<a href="#L32">y3</a> *. <a href="#L32">y3</a>)) ;;
+
+
+<k>let</k>  <d s=14>dih_x</d> (x1) (x2) (x3) (x4) (x5) (x6)  = (( <m c=2>pi</m>   /. 2.) +. atan2 ((-.  <a s=9>delta_x4</a> (<a href="#L35">x1</a>) (<a href="#L35">x2</a>) (<a href="#L35">x3</a>) (<a href="#L35">x4</a>) (<a href="#L35">x5</a>) (<a href="#L35">x6</a>) )) ( <m c=0>sqrt</m> ((4. *. (<a href="#L35">x1</a> *.  <m c=1>delta_x</m> (<a href="#L35">x1</a>) (<a href="#L35">x2</a>) (<a href="#L35">x3</a>) (<a href="#L35">x4</a>) (<a href="#L35">x5</a>) (<a href="#L35">x6</a>) ))) )  );;
+
+
+<k>let</k>  <d s=16>dih_y</d> (y1) (y2) (y3) (y4) (y5) (y6)  =  <a s=14>dih_x</a> ((<a href="#L38">y1</a> *. <a href="#L38">y1</a>)) ((<a href="#L38">y2</a> *. <a href="#L38">y2</a>)) ((<a href="#L38">y3</a> *. <a href="#L38">y3</a>)) ((<a href="#L38">y4</a> *. <a href="#L38">y4</a>)) ((<a href="#L38">y5</a> *. <a href="#L38">y5</a>)) ((<a href="#L38">y6</a> *. <a href="#L38">y6</a>)) ;;
+
+
+<k>let</k>  <d s=17>dih2_y</d> (y1) (y2) (y3) (y4) (y5) (y6)  =  <a s=16>dih_y</a> (<a href="#L41">y2</a>) (<a href="#L41">y1</a>) (<a href="#L41">y3</a>) (<a href="#L41">y5</a>) (<a href="#L41">y4</a>) (<a href="#L41">y6</a>) ;;
+
+
+<k>let</k>  <d s=18>dih3_y</d> (y1) (y2) (y3) (y4) (y5) (y6)  =  <a s=16>dih_y</a> (<a href="#L44">y3</a>) (<a href="#L44">y1</a>) (<a href="#L44">y2</a>) (<a href="#L44">y6</a>) (<a href="#L44">y4</a>) (<a href="#L44">y5</a>) ;;
+
+
+<k>let</k>  <d s=19>sol_x</d> (x1) (x2) (x3) (x4) (x5) (x6)  = ( <a s=14>dih_x</a> (<a href="#L47">x1</a>) (<a href="#L47">x2</a>) (<a href="#L47">x3</a>) (<a href="#L47">x4</a>) (<a href="#L47">x5</a>) (<a href="#L47">x6</a>)  +. ( <a s=14>dih_x</a> (<a href="#L47">x2</a>) (<a href="#L47">x3</a>) (<a href="#L47">x1</a>) (<a href="#L47">x5</a>) (<a href="#L47">x6</a>) (<a href="#L47">x4</a>)  +. ( <a s=14>dih_x</a> (<a href="#L47">x3</a>) (<a href="#L47">x1</a>) (<a href="#L47">x2</a>) (<a href="#L47">x6</a>) (<a href="#L47">x4</a>) (<a href="#L47">x5</a>)  -.   <m c=2>pi</m>  )));;
+
+
+<k>let</k>  <d s=20>sol_y</d> (y1) (y2) (y3) (y4) (y5) (y6)  = ( <a s=16>dih_y</a> (<a href="#L50">y1</a>) (<a href="#L50">y2</a>) (<a href="#L50">y3</a>) (<a href="#L50">y4</a>) (<a href="#L50">y5</a>) (<a href="#L50">y6</a>)  +. ( <a s=16>dih_y</a> (<a href="#L50">y2</a>) (<a href="#L50">y3</a>) (<a href="#L50">y1</a>) (<a href="#L50">y5</a>) (<a href="#L50">y6</a>) (<a href="#L50">y4</a>)  +. ( <a s=16>dih_y</a> (<a href="#L50">y3</a>) (<a href="#L50">y1</a>) (<a href="#L50">y2</a>) (<a href="#L50">y6</a>) (<a href="#L50">y4</a>) (<a href="#L50">y5</a>)  -.   <m c=2>pi</m>  )));;
+
+
+<k>let</k>  <d s=21>interp</d> (x1) (y1) (x2) (y2) (x)  = (<a href="#L53">y1</a> +. ((<a href="#L53">x</a> -.  <a href="#L53">x1</a>) *. ((<a href="#L53">y2</a> -.  <a href="#L53">y1</a>) /. (<a href="#L53">x2</a> -.  <a href="#L53">x1</a>))));;
+
+
+<k>let</k>  <d s=22>ly</d> (y)  =  <a s=21>interp</a> (2.) (1.) (2.52) (0.) (<a href="#L56">y</a>) ;;
+
+
+<k>let</k>  <d s=23>const1</d>   = ( <a s=20>sol_y</a> (2.) (2.) (2.) (2.) (2.) (2.)  /.  <m c=2>pi</m>  );;
+
+
+<k>let</k>  <d s=24>rho</d> (y)  = (1. +. ( <a s=23>const1</a>   -.  ( <a s=23>const1</a>   *.  <a s=22>ly</a> (<a href="#L62">y</a>) )));;
+
+
+<k>let</k>  <d s=25>rhazim</d> (y1) (y2) (y3) (y4) (y5) (y6)  = ( <a s=24>rho</a> (<a href="#L65">y1</a>)  *.  <a s=16>dih_y</a> (<a href="#L65">y1</a>) (<a href="#L65">y2</a>) (<a href="#L65">y3</a>) (<a href="#L65">y4</a>) (<a href="#L65">y5</a>) (<a href="#L65">y6</a>) );;
+
+
+<k>let</k>  <d s=26>lnazim</d> (y1) (y2) (y3) (y4) (y5) (y6)  = ( <a s=22>ly</a> (<a href="#L68">y1</a>)  *.  <a s=16>dih_y</a> (<a href="#L68">y1</a>) (<a href="#L68">y2</a>) (<a href="#L68">y3</a>) (<a href="#L68">y4</a>) (<a href="#L68">y5</a>) (<a href="#L68">y6</a>) );;
+
+
+<k>let</k>  <d s=27>taum</d> (y1) (y2) (y3) (y4) (y5) (y6)  = (( <a s=20>sol_y</a> (<a href="#L71">y1</a>) (<a href="#L71">y2</a>) (<a href="#L71">y3</a>) (<a href="#L71">y4</a>) (<a href="#L71">y5</a>) (<a href="#L71">y6</a>)  *. (1. +.  <a s=23>const1</a>  )) -.  ( <a s=23>const1</a>   *. ( <a s=26>lnazim</a> (<a href="#L71">y1</a>) (<a href="#L71">y2</a>) (<a href="#L71">y3</a>) (<a href="#L71">y4</a>) (<a href="#L71">y5</a>) (<a href="#L71">y6</a>)  +. ( <a s=26>lnazim</a> (<a href="#L71">y2</a>) (<a href="#L71">y3</a>) (<a href="#L71">y1</a>) (<a href="#L71">y5</a>) (<a href="#L71">y6</a>) (<a href="#L71">y4</a>)  +.  <a s=26>lnazim</a> (<a href="#L71">y3</a>) (<a href="#L71">y1</a>) (<a href="#L71">y2</a>) (<a href="#L71">y6</a>) (<a href="#L71">y4</a>) (<a href="#L71">y5</a>) ))));;
+
+
+<k>let</k>  <d s=28>arclength</d> (a) (b) (c)  = (( <m c=2>pi</m>   /. 2.) +. atan2 ((((<a href="#L74">c</a> *. <a href="#L74">c</a>) -.  (<a href="#L74">a</a> *. <a href="#L74">a</a>)) -.  (<a href="#L74">b</a> *. <a href="#L74">b</a>))) ( <m c=0>sqrt</m> ( <a s=11>ups_x</a> ((<a href="#L74">a</a> *. <a href="#L74">a</a>)) ((<a href="#L74">b</a> *. <a href="#L74">b</a>)) ((<a href="#L74">c</a> *. <a href="#L74">c</a>)) ) )  );;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[21,""],[508,"../../../hol-light/real.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"]];window.HOLDOC_SYMBOLS=[[0,3,0],[0,5,1],[0,7,2],[0,8,3],[1,1617,294],[0,11,4],[0,14,5],[0,17,6],[2,4375,244],[0,20,7],[0,23,8],[0,26,9],[0,29,10],[0,32,11],[0,35,12],[3,1181,169],[0,38,13],[0,41,14],[0,44,15],[0,47,16],[0,50,17],[0,53,18],[0,56,19],[0,59,20],[0,62,21],[0,65,22],[0,68,23],[0,71,24],[0,74,25]];window.HOLDOC_SETS=[[1,4],[6,8],[2,15]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

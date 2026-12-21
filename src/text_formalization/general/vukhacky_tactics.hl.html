@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/vukhacky_tactics.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/vukhacky_tactics.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/vukhacky_tactics.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (10)</summary><ul class="outline"><li class="k-module"><a href="#L13" title="Vukhacky_tactics">Vukhacky_tactics</a></li>
+<li class="k-value"><a href="#L15" title="Vukhacky_tactics.UP_ASM_TAC">UP_ASM_TAC</a></li>
+<li class="k-value"><a href="#L17" title="Vukhacky_tactics.DEL_TAC">DEL_TAC</a></li>
+<li class="k-value"><a href="#L19" title="Vukhacky_tactics.SWITCH_TAC">SWITCH_TAC</a></li>
+<li class="k-value"><a href="#L26" title="Vukhacky_tactics.REWRITE_ONLY_TAC">REWRITE_ONLY_TAC</a></li>
+<li class="k-value"><a href="#L27" title="Vukhacky_tactics.REWRITE_WITH">REWRITE_WITH</a></li>
+<li class="k-value"><a href="#L28" title="Vukhacky_tactics.NEW_GOAL">NEW_GOAL</a></li>
+<li class="k-value"><a href="#L30" title="Vukhacky_tactics.KY_CHOOSE_TAC">KY_CHOOSE_TAC</a></li>
+<li class="k-theorem"><a href="#L38" title="Vukhacky_tactics.HAS_REAL_DERIVATIVE_CHAIN2">HAS_REAL_DERIVATIVE_CHAIN2</a></li>
+<li class="k-value"><a href="#L48" title="Vukhacky_tactics.REDUCE_WITH_DIV_Euler_lemma">REDUCE_WITH_DIV_Euler_lemma</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="tactics.hl.html">text_formalization/general/tactics.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../packing/UPFZBZM_support_lemmas.hl.html">text_formalization/packing/UPFZBZM_support_lemmas.hl</a></li><li><a href="../packing/marchal1.hl.html">text_formalization/packing/marchal1.hl</a></li><li><a href="../trigonometry/trig1.hl.html">text_formalization/trigonometry/trig1.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="65"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(*                FLYSPECK - BOOK FORMALIZATION                              *)</c>
+<c>(*               SOME USEFUL TACTICS AND LEMMAS                              *)</c>
+<c>(*                                                                           *)</c>
+<c>(*      Authour : VU KHAC KY                                                 *)</c>
+<c>(*                                                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* ========================================================================= *)</c>
+<c>(*                        SOME TACTICS                                       *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>module</k> <d s=0>Vukhacky_tactics</d> = <k>struct</k> 
+
+<k>let</k> <d s=1>UP_ASM_TAC</d> = <a s=2>FIRST_X_ASSUM</a> <a s=3>MP_TAC</a>;;
+
+<k>let</k> <d s=4>DEL_TAC</d> = <a s=2>FIRST_X_ASSUM</a> <a s=3>MP_TAC</a> <a s=5>THEN</a> <a s=6>MATCH_MP_TAC</a> (<m c=0>MESON</m>[] <t>`a <a s=10>==&gt;</a> b <a s=10>==&gt;</a> a`</t>);;
+
+<k>let</k> <d s=11>SWITCH_TAC</d> = 
+   <a s=2>FIRST_X_ASSUM</a> <a s=3>MP_TAC</a> <a s=5>THEN</a> 
+   <a s=2>FIRST_X_ASSUM</a> <a s=3>MP_TAC</a> <a s=5>THEN</a> 
+   <a s=6>MATCH_MP_TAC</a> (<m c=0>MESON</m>[] <t>`(a <a s=10>==&gt;</a> b <a s=10>==&gt;</a> c) <a s=10>==&gt;</a> (b <a s=10>==&gt;</a> a <a s=10>==&gt;</a> c)`</t>) <a s=5>THEN</a> 
+   <a s=12>DISCH_TAC</a> <a s=5>THEN</a> 
+   <a s=12>DISCH_TAC</a>;;
+
+<k>let</k> <d s=13>REWRITE_ONLY_TAC</d> thm = <a s=14>REWRITE_TAC</a>[<a href="#L26">thm</a>];;
+<k>let</k> <d s=15>REWRITE_WITH</d> thm = <a s=16>SUBGOAL_THEN</a> <a href="#L27">thm</a> <a s=13>REWRITE_ONLY_TAC</a>;;
+<k>let</k> <d s=17>NEW_GOAL</d> s1 = <a s=16>SUBGOAL_THEN</a> <a href="#L28">s1</a> <a s=18>ASSUME_TAC</a>;;
+
+<k>let</k> <d s=19>KY_CHOOSE_TAC</d> thm s = 
+<a s=20>UNDISCH_TAC</a> <a href="#L30">thm</a> <a s=5>THEN</a> <a s=21>DISCH_THEN</a> (<a s=22>LABEL_TAC</a> <g>"temp_ky"</g>) <a s=5>THEN</a> 
+(<a s=23>USE_THEN</a> <g>"temp_ky"</g> (<a s=3>MP_TAC</a> <a s=24>o</a> <a s=25>SPEC</a> <a href="#L30">s</a>)) <a s=5>THEN</a> <a s=12>DISCH_TAC</a>;;
+
+<c>(* ========================================================================= *)</c>
+<c>(*                        SOME LEMMAS                                        *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>let</k> <d s=26>HAS_REAL_DERIVATIVE_CHAIN2</d> = <m c=1>prove</m>
+  (<t>`<a s=30>!</a><v>P</v> <v>f</v> <v>g</v> <v>x</v> <v>s</v>.
+         (<a s=30>!</a><v>x</v>. <v>P</v> <v>x</v> <a s=10>==&gt;</a> (<v>g</v> <a s=31>has_real_derivative</a> g' <v>x</v>) (<a s=32>atreal</a> <v>x</v>))
+         <a s=10>==&gt;</a> (<v>f</v> <a s=31>has_real_derivative</a> f') (<a s=32>atreal</a> <v>x</v> <a s=33>within</a> <v>s</v>) <a s=34>/\</a> <v>P</v> (<v>f</v> <v>x</v>)
+         <a s=10>==&gt;</a> ((\<v>x</v>. <v>g</v> (<v>f</v> <v>x</v>)) <a s=31>has_real_derivative</a> f' <m c=2>*</m> g' (<v>f</v> <v>x</v>))
+             (<a s=32>atreal</a> <v>x</v> <a s=33>within</a> <v>s</v>)`</t>,
+   <a s=38>REPEAT</a> <a s=39>GEN_TAC</a> <a s=5>THEN</a> 
+   <a s=3>MP_TAC</a> <a s=40>HAS_REAL_DERIVATIVE_CHAIN</a> <a s=5>THEN</a>
+   <a s=41>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=42>REDUCE_WITH_DIV_Euler_lemma</d> = <m c=3>prove_by_refinement</m> (
+ <t>`<a s=30>!</a><v>x</v> <v>y</v> <v>z</v> . <a s=45>~</a> (<v>y</v> = <m c=4>&amp;</m>0) <a s=34>/\</a> <a s=45>~</a> (<v>z</v> = <m c=4>&amp;</m>0) <a s=10>==&gt;</a> <v>x</v> <m c=2>*</m> <v>y</v> <m c=5>/</m> (<v>z</v> <m c=2>*</m> <v>y</v>) = <v>x</v> <m c=5>/</m> <v>z</v>`</t>,
+ [(<a s=38>REPEAT</a> <a s=50>STRIP_TAC</a>);
+ (<a s=6>MATCH_MP_TAC</a> <a s=51>REAL_EQ_LCANCEL_IMP</a>);
+ (<m c=6>EXISTS_TAC</m> <t>`z:<a s=54>real</a>`</t>);
+ (<a s=55>ASM_REWRITE_TAC</a>[]);
+ (<a s=14>REWRITE_TAC</a>[<m c=7>REAL_ARITH</m> <t>`a <m c=2>*</m> b <m c=2>*</m> (c:<a s=54>real</a>) = (a <m c=2>*</m> c) <m c=2>*</m> b`</t>]);
+ (<a s=16>SUBGOAL_THEN</a> <t>`z <m c=2>*</m> x <m c=5>/</m> z = x`</t> <a s=18>ASSUME_TAC</a>);
+ (<a s=6>MATCH_MP_TAC</a> <a s=61>REAL_DIV_LMUL</a>);
+ (<a s=55>ASM_REWRITE_TAC</a>[]);
+ (<a s=62>PURE_ONCE_ASM_REWRITE_TAC</a>[]);
+ (<a s=6>MATCH_MP_TAC</a> (<m c=0>MESON</m>[<a s=63>REAL_MUL_LID</a>] <t>`a = <m c=4>&amp;</m>1 <a s=10>==&gt;</a> a <m c=2>*</m> b = b`</t>));
+ (<a s=14>REWRITE_TAC</a>[<m c=7>REAL_ARITH</m> <t>`a <m c=2>*</m> b <m c=5>/</m> c = (a <m c=2>*</m> b) <m c=5>/</m> c`</t>]);
+ (<a s=6>MATCH_MP_TAC</a> <a s=64>REAL_DIV_REFL</a>);
+ (<a s=14>REWRITE_TAC</a>[<a s=65>REAL_ENTIRE</a>; <m c=0>MESON</m>[] <t>`<a s=45>~</a>(a <a s=66>\/</a> b) &lt;=&gt; <a s=45>~</a>a <a s=34>/\</a> <a s=45>~</a>b`</t>]);
+ (<a s=55>ASM_REWRITE_TAC</a>[])]);;
+ 
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[129,""],[517,"../../../hol-light/tactics.ml.html"],[498,"../../../hol-light/meson.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[514,"../../../hol-light/simp.ml.html"],[493,"../../../hol-light/lib.ml.html"],[457,"../../../hol-light/Multivariate/realanalysis.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[510,"../../../hol-light/realax.ml.html"],[508,"../../../hol-light/real.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[509,"../../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,13,0],[0,15,1],[1,698,91],[1,446,58],[0,17,2],[1,134,8],[1,582,73],[2,987,72],[3,153,25],[4,7,3],[5,159,69],[0,19,3],[1,432,57],[0,26,4],[6,666,55],[0,27,5],[1,705,92],[0,28,6],[1,249,32],[0,30,7],[1,458,60],[1,639,79],[1,244,31],[1,285,40],[7,28,7],[5,249,31],[0,38,8],[1,907,115],[3,150,22],[4,4,0],[5,244,70],[8,2810,1420],[8,1391,1416],[9,10781,2710],[5,98,68],[10,130,572],[11,146,271],[12,54,373],[1,183,16],[1,518,65],[8,3494,433],[2,981,71],[0,48,9],[3,151,23],[4,5,1],[5,429,74],[10,87,568],[13,397,242],[13,1783,261],[12,62,375],[1,688,89],[14,1156,222],[1,474,64],[3,256,44],[12,1556,379],[6,675,59],[15,557,40],[16,536,31],[16,690,33],[3,155,27],[4,9,5],[14,755,158],[6,678,60],[13,1721,211],[14,747,156],[16,96,19],[5,373,72]];window.HOLDOC_SETS=[[7,8,9],[27,28,29],[35,36,37],[43,44],[46,47],[48,49],[52,53],[56,57,58,59,60]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

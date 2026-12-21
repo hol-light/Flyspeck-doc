@@ -1,0 +1,1 @@
+HOLDOC.defs(347,[["module","Mqmsmab","","text_formalization/tame/ssreflect/MQMSMAB-compiled.hl:7"],["value","Mqmsmab.MQMSMAB","","text_formalization/tame/ssreflect/MQMSMAB-compiled.hl:29"],["value","Mqmsmab.MQMSMAB","","text_formalization/tame/ssreflect/MQMSMAB-compiled.hl:85"]]);

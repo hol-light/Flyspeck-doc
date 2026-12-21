@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/types.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/types.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/types.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="46"></pre><pre class="src">
+
+<k>exception</k> Unstable;;  <c>(* generally thrown when there is a divide by zero *)</c>
+
+<k>exception</k> Fatal;;  <c>(* generally indicates an uncorrected bug *)</c>
+
+<c>(* represents a closed interval [lo,hi] of the real line *)</c>
+
+<k>type</k> interval = {
+  lo : float;
+  hi : float;
+};;
+
+<c>(* represents a function u:real-&gt;real, its derivative du, and 2nd derivative *)</c>
+
+<k>type</k> univariate = {
+  u : interval -&gt; interval;
+  du : interval -&gt; interval;
+  ddu : interval -&gt; interval;
+};;
+
+<c>(* represents the value f of function of six variables at some point y.
+   and the value df of its six partial derivatives, evaluated at the same point y.
+   The length of the list df should always be 6.
+*)</c>
+
+<k>type</k> line = {
+  f : interval;
+  df : (interval) list;
+};;
+
+<c>(*
+  represents approximation data for a function f on a rectangular domain [x,z].
+  l gives the value and partial derivatives of f at some point y in the domain.
+  dd gives interval bounds on the second derivatives over the entire domain.
+  w i is an upper bound on widths (z i - y i) and (y i - x i).
+*)</c>
+
+<k>type</k> taylor_interval = {
+  l : line;
+  w : float list;
+  dd : interval list list;
+};;
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[];window.HOLDOC_SYMBOLS=[];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

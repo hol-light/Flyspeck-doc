@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/serialization.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/serialization.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/serialization.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (45)</summary><ul class="outline"><li class="k-value"><a href="#L31" title="nub">nub</a></li>
+<li class="k-value"><a href="#L39" title="mk_vartypen">mk_vartypen</a></li>
+<li class="k-value"><a href="#L41" title="canonize_tyl">canonize_tyl</a></li>
+<li class="k-value"><a href="#L47" title="canonize_varty_in_thm">canonize_varty_in_thm</a></li>
+<li class="k-value"><a href="#L54" title="canonize_frees_in_thm">canonize_frees_in_thm</a></li>
+<li class="k-value"><a href="#L61" title="mk_b_var">mk_b_var</a></li>
+<li class="k-value"><a href="#L66" title="canonize_bound">canonize_bound</a></li>
+<li class="k-value"><a href="#L77" title="DISCH_ALL_ALT">DISCH_ALL_ALT</a></li>
+<li class="k-value"><a href="#L82" title="canonize_thm">canonize_thm</a></li>
+<li class="k-value"><a href="#L102" title="get_type_constants_rec">get_type_constants_rec</a></li>
+<li class="k-value"><a href="#L108" title="get_type_constants">get_type_constants</a></li>
+<li class="k-value"><a href="#L110" title="type_constants_in_term_rec">type_constants_in_term_rec</a></li>
+<li class="k-value"><a href="#L117" title="type_constants_in_term">type_constants_in_term</a></li>
+<li class="k-value"><a href="#L119" title="type_constants_in_thm">type_constants_in_thm</a></li>
+<li class="k-value"><a href="#L124" title="get_term_constants_rec">get_term_constants_rec</a></li>
+<li class="k-value"><a href="#L134" title="get_term_constants">get_term_constants</a></li>
+<li class="k-value"><a href="#L136" title="get_term_constants_in_thm">get_term_constants_in_thm</a></li>
+<li class="k-value"><a href="#L141" title="table_stray_typ">table_stray_typ</a></li>
+<li class="k-value"><a href="#L158" title="process_inductive_term">process_inductive_term</a></li>
+<li class="k-value"><a href="#L176" title="process_table_typed_term">process_table_typed_term</a></li>
+<li class="k-value"><a href="#L188" title="process_table_def_term">process_table_def_term</a></li>
+<li class="k-value"><a href="#L197" title="bool_ty">bool_ty</a></li>
+<li class="k-value"><a href="#L199" title="deserial">deserial</a></li>
+<li class="k-value"><a href="#L201" title="deserial_var">deserial_var</a></li>
+<li class="k-value"><a href="#L203" title="is_deserial">is_deserial</a></li>
+<li class="k-value"><a href="#L207" title="is_deserial_axiom">is_deserial_axiom</a></li>
+<li class="k-value"><a href="#L214" title="buf">buf</a></li>
+<li class="k-value"><a href="#L216" title="addb">addb</a></li>
+<li class="k-value"><a href="#L218" title="addbs">addbs</a></li>
+<li class="k-value"><a href="#L222" title="serialize_typb">serialize_typb</a></li>
+<li class="k-value"><a href="#L228" title="serialize_termb">serialize_termb</a></li>
+<li class="k-value"><a href="#L234" title="serialize_thm">serialize_thm</a></li>
+<li class="k-value"><a href="#L241" title="simple_digest_thm">simple_digest_thm</a></li>
+<li class="k-value"><a href="#L248" title="example1">example1</a></li>
+<li class="k-value"><a href="#L257" title="get_simple_table_typ">get_simple_table_typ</a></li>
+<li class="k-value"><a href="#L291" title="get_simple_table_term">get_simple_table_term</a></li>
+<li class="k-value"><a href="#L337" title="assocs">assocs</a></li>
+<li class="k-value"><a href="#L340" title="hash2">hash2</a></li>
+<li class="k-value"><a href="#L344" title="get_history_thm_rec2">get_history_thm_rec2</a></li>
+<li class="k-value"><a href="#L363" title="get_history_thm1">get_history_thm1</a></li>
+<li class="k-value"><a href="#L375" title="full_digest_thm">full_digest_thm</a></li>
+<li class="k-value"><a href="#L397" title="digest_thms">digest_thms</a></li>
+<li class="k-value"><a href="#L416" title="save_stringarray">save_stringarray</a></li>
+<li class="k-value"><a href="#L426" title="digest_file">digest_file</a></li>
+<li class="k-value"><a href="#L428" title="save_all">save_all</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../native_verifier.hl.html">azure/native_verifier.hl</a></li><li><a href="../sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="534"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* HOL LIGHT general library                                                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2013-09-11                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(* save theorems out to disk and reload *)</c>
+
+<c>(* needs "general/prove_by_refinement.hl";; *)</c>
+
+<c>(* #load "str.cma";; *)</c>
+
+<c>(*
+module Serialization = struct
+*)</c>
+
+<c>(* state manager should reset new_type_abbrev and the_implicit_types. *)</c>
+
+<c>(*
+module  String_compare : Set.OrderedType with type t = string = struct
+  type t = string;;
+  let  compare (t1:string) (t2:string) = Stdlib.compare (t1) (t2);;
+end;;
+
+module St = Set.Make(String_compare);;
+*)</c>
+
+<k>let</k> <k>rec</k> <d s=0>nub</d> = <k>function</k> <c>(* from lpproc.ml *)</c>
+  | [] -&gt; []
+  | x::xs -&gt; <a href="#L33">x</a>::<a s=1>filter</a> ((&lt;&gt;) <a href="#L33">x</a>) (<a s=0>nub</a> <a href="#L33">xs</a>);;
+
+<c>(* ********************************************************************** *)</c>
+<c>(* canonizing types and terms *)</c>
+<c>(* ********************************************************************** *)</c>
+
+<k>let</k> <d s=2>mk_vartypen</d> n = <a s=3>map</a> (<k>fun</k> i -&gt; <a s=4>mk_vartype</a> (<g>"A"</g>^(string_of_int <a href="#L39">i</a>))) (0<a s=5>--</a> (<a href="#L39">n</a>-1));;
+
+<k>let</k> <d s=6>canonize_tyl</d> tyl =
+  <k>let</k> tys = <a s=3>map</a> <a s=7>tyvars</a> <a href="#L41">tyl</a> <k>in</k>
+  <k>let</k> tys' = <a s=0>nub</a> (List.flatten <a href="#L42">tys</a>) <k>in</k>
+  <k>let</k> ntys = <a s=2>mk_vartypen</a> (List.length <a href="#L43">tys'</a>) <k>in</k>
+    <a s=8>zip</a> <a href="#L44">ntys</a> <a href="#L43">tys'</a>;;
+
+<k>let</k> <d s=9>canonize_varty_in_thm</d> th =
+  <k>let</k> (a1,a2) = <a s=10>dest_thm</a> <a href="#L47">th</a> <k>in</k>
+  <k>let</k> a = <a href="#L48">a2</a>::<a href="#L48">a1</a> <k>in</k>
+  <k>let</k> tyl = List.flatten (<a s=3>map</a> <a s=11>type_vars_in_term</a> <a href="#L49">a</a>) <k>in</k>
+  <k>let</k> ctyl = <a s=6>canonize_tyl</a> <a href="#L50">tyl</a> <k>in</k>
+    <a s=12>INST_TYPE</a> <a href="#L51">ctyl</a> <a href="#L47">th</a>;;
+
+<k>let</k> <d s=13>canonize_frees_in_thm</d> th =
+  <k>let</k> vl = <a s=14>thm_frees</a> <a href="#L54">th</a> <k>in</k>
+  <k>let</k> n = List.length <a href="#L55">vl</a> <k>in</k>
+  <k>let</k> sl = <a s=3>map</a> (<k>fun</k> i -&gt; (<g>"x"</g>^(string_of_int <a href="#L57">i</a>))) (0<a s=5>--</a> (<a href="#L56">n</a>-1)) <k>in</k>
+  <k>let</k> xl = <a s=3>map</a> (<k>fun</k> (s,v) -&gt; <a s=15>mk_var</a> (<a href="#L58">s</a>,snd(<a s=16>dest_var</a> <a href="#L58">v</a>))) (<a s=8>zip</a> <a href="#L57">sl</a> <a href="#L55">vl</a>) <k>in</k>
+    <a s=17>INST</a> (<a s=8>zip</a> <a href="#L58">xl</a> <a href="#L55">vl</a>) <a href="#L54">th</a>;;
+
+<k>let</k> <d s=18>mk_b_var</d> base (i, v) =
+  <k>let</k> (_,ty) = <a s=16>dest_var</a> <a href="#L61">v</a> <k>in</k>
+  <k>let</k> b = <a s=15>mk_var</a>(<a href="#L61">base</a>^(string_of_int <a href="#L61">i</a>),<a href="#L62">ty</a>) <k>in</k>
+    <a href="#L63">b</a>;;
+
+<k>let</k> <k>rec</k> <d s=19>canonize_bound</d> base (i,t) =
+  <k>match</k> <a href="#L66">t</a> <k>with</k>
+    | Abs(v,bod) -&gt;
+	<k>let</k> (j,b') = <a s=19>canonize_bound</a> <a href="#L66">base</a> (<a href="#L66">i</a>,<a href="#L68">bod</a>) <k>in</k>
+	  (<a href="#L69">j</a>+1,<a s=20>alpha</a> (<a s=18>mk_b_var</a> <a href="#L66">base</a> (<a href="#L69">j</a>,<a href="#L68">v</a>)) (<a s=21>mk_abs</a>(<a href="#L68">v</a>,<a href="#L69">b'</a>)))
+    | Comb(u,v) -&gt;
+	<k>let</k> (j,u') = <a s=19>canonize_bound</a> <a href="#L66">base</a> (<a href="#L66">i</a>,<a href="#L71">u</a>) <k>in</k>
+	<k>let</k> (j',v') = <a s=19>canonize_bound</a> <a href="#L66">base</a> (<a href="#L72">j</a>,<a href="#L71">v</a>) <k>in</k>
+	  <k>if</k> (<a href="#L66">i</a>=<a href="#L73">j'</a>) <k>then</k> (<a href="#L66">i</a>,<a href="#L66">t</a>) <k>else</k> (<a href="#L73">j'</a>,<a s=22>mk_comb</a> (<a href="#L72">u'</a>,<a href="#L73">v'</a>))
+    | _ -&gt; (<a href="#L66">i</a>,<a href="#L66">t</a>);;
+
+<k>let</k> <k>rec</k> <d s=23>DISCH_ALL_ALT</d> th =
+  <k>match</k> <a s=24>hyp</a> <a href="#L77">th</a> <k>with</k>
+      [] -&gt; <a href="#L77">th</a>
+    | x::xs -&gt; <a s=23>DISCH_ALL_ALT</a> (<a s=25>DISCH</a> <a href="#L80">x</a> <a href="#L77">th</a>);;
+
+<k>let</k> <d s=26>canonize_thm</d> th =
+  <k>let</k> th1 = <a s=9>canonize_varty_in_thm</a> <a href="#L82">th</a> <k>in</k>
+  <k>let</k> th2 = <a s=13>canonize_frees_in_thm</a> <a href="#L83">th1</a> <k>in</k>
+  <k>let</k> n = List.length (<a s=24>hyp</a> <a href="#L84">th2</a>) <k>in</k>
+  <k>let</k> th3 = <a s=23>DISCH_ALL_ALT</a> <a href="#L84">th2</a> <k>in</k>
+  <k>let</k> vl =  <a s=1>filter</a> (<k>fun</k> v -&gt; v.[0]='b') (<a s=3>map</a> (fst <a s=27>o</a> <a s=16>dest_var</a>) (<a s=28>variables</a> (<a s=29>concl</a> <a href="#L86">th3</a>))) <k>in</k>
+  <k>let</k> split = Str.split (Str.regexp <g>"[^b]+"</g>) <k>in</k>
+  <k>let</k> bl = <a s=3>map</a> (String.length <a s=27>o</a> <a s=30>hd</a> <a s=27>o</a> <a href="#L88">split</a>) <a href="#L87">vl</a> <k>in</k>
+  <k>let</k> m = List.fold_right max <a href="#L89">bl</a> 0 <k>in</k>
+  <k>let</k> base = String.make (<a href="#L90">m</a>+1) 'b' <k>in</k>
+  <k>let</k> t0 = <k>if</k> not(<g>"b"</g>=<a href="#L91">base</a>) <k>then</k> snd (<a s=19>canonize_bound</a> <a href="#L91">base</a> (0,<a s=29>concl</a> <a href="#L86">th3</a>)) <k>else</k> <a s=29>concl</a> <a href="#L86">th3</a> <k>in</k>
+  <k>let</k> (_,t) = <a s=19>canonize_bound</a> <g>"b"</g> (0,<a href="#L92">t0</a>) <k>in</k>
+  <k>let</k> eq = <a s=31>ALPHA</a> (<a s=29>concl</a> <a href="#L86">th3</a>) <a href="#L93">t</a> <k>in</k>
+  <k>let</k> th4 =   <a s=32>EQ_MP</a> <a href="#L94">eq</a> <a href="#L86">th3</a> <k>in</k>
+    <a s=33>funpow</a> <a href="#L85">n</a> <a s=34>UNDISCH</a> <a href="#L95">th4</a>;;
+
+<c>(* ********************************************************************** *)</c>
+<c>(* finding type constants and term constants *)</c>
+<c>(* ********************************************************************** *)</c>
+
+<k>let</k> <k>rec</k> <d s=35>get_type_constants_rec</d> acc ty = <k>match</k> <a href="#L102">ty</a> <k>with</k>
+    | Tyvar s -&gt; []
+    | Tyapp (s,tyl) -&gt;
+	<k>let</k> gyl = List.flatten (<a s=3>map</a> (<a s=35>get_type_constants_rec</a> []) <a href="#L104">tyl</a>) <k>in</k>
+	  <a href="#L104">s</a> :: <a href="#L105">gyl</a> @ <a href="#L102">acc</a>;;
+
+<k>let</k> <d s=36>get_type_constants</d> ty = <a s=0>nub</a> (<a s=35>get_type_constants_rec</a> [] <a href="#L108">ty</a>);;
+
+<k>let</k> <k>rec</k> <d s=37>type_constants_in_term_rec</d> tm acc =
+  <k>match</k> <a href="#L110">tm</a> <k>with</k>
+    | Abs(x,y) -&gt; [<g>"fun"</g>] @ <a s=37>type_constants_in_term_rec</a> <a href="#L112">x</a> [] @ <a s=37>type_constants_in_term_rec</a> <a href="#L112">y</a> [] @ <a href="#L110">acc</a>
+    | Comb(x,y) -&gt; <a s=37>type_constants_in_term_rec</a> <a href="#L113">x</a> [] @ <a s=37>type_constants_in_term_rec</a> <a href="#L113">y</a> [] @ <a href="#L110">acc</a>
+    | Var (_,ty) -&gt; <a s=36>get_type_constants</a> <a href="#L114">ty</a> @ <a href="#L110">acc</a>
+    | Const(s,ty) -&gt; <a s=36>get_type_constants</a> <a href="#L115">ty</a> @ <a href="#L110">acc</a>;;
+
+<k>let</k> <d s=38>type_constants_in_term</d> tm = <a s=0>nub</a>(<a s=37>type_constants_in_term_rec</a> <a href="#L117">tm</a> []);;
+
+<k>let</k> <d s=39>type_constants_in_thm</d> th =
+    <k>let</k> a1,a2 = <a s=10>dest_thm</a> <a href="#L119">th</a> <k>in</k>
+    <k>let</k> al = <a s=3>map</a> <a s=38>type_constants_in_term</a> (a2::<a href="#L120">a1</a>) <k>in</k>
+    <a s=0>nub</a> (List.flatten <a href="#L121">al</a>);;
+
+<k>let</k> <k>rec</k> <d s=40>get_term_constants_rec</d> acc tm = <k>match</k> <a href="#L124">tm</a> <k>with</k>
+  | Var(s,ty) -&gt; <a href="#L124">acc</a>
+    | Const(s,ty) -&gt; <a href="#L126">s</a>::<a href="#L124">acc</a>
+    | Comb(u,v) -&gt; <k>let</k> su = <a s=40>get_term_constants_rec</a> [] <a href="#L127">u</a> <k>in</k>
+      <k>let</k> sv = <a s=40>get_term_constants_rec</a> [] <a href="#L127">v</a> <k>in</k>
+	<a href="#L127">su</a> @ <a href="#L128">sv</a> @ <a href="#L124">acc</a>
+    | Abs(x,y) -&gt; <k>let</k> su = <a s=40>get_term_constants_rec</a> [] <a href="#L130">x</a> <k>in</k>
+      <k>let</k> sv = <a s=40>get_term_constants_rec</a> [] <a href="#L130">y</a> <k>in</k>
+	<a href="#L130">su</a> @ <a href="#L131">sv</a> @ <a href="#L124">acc</a>;;
+
+<k>let</k> <d s=41>get_term_constants</d> tm = <a s=0>nub</a> (<a s=40>get_term_constants_rec</a> [] <a href="#L134">tm</a>);;
+
+<k>let</k> <d s=42>get_term_constants_in_thm</d> th =
+  <k>let</k> a1,a2 = <a s=10>dest_thm</a> <a href="#L136">th</a> <k>in</k>
+  <k>let</k> al = <a s=3>map</a> <a s=41>get_term_constants</a> (a2::<a href="#L137">a1</a>) <k>in</k>
+    <a s=0>nub</a> (List.flatten <a href="#L138">al</a>);;
+
+<k>let</k> <d s=43>table_stray_typ</d> =
+  [(<g>"hreal"</g>,<g>"mk_hreal"</g>,<g>"dest_hreal"</g>), <a s=44>hreal_tybij</a>;
+    (<g>"real"</g>,<g>"mk_real"</g>,<g>"dest_real"</g>) , <a s=45>real_tybij</a>;
+   (<g>"recspace"</g>,<g>"_mk_rec"</g>,<g>"_dest_rec"</g>),  <a s=46>recspace_tydef</a>;
+  (<g>"num"</g>,<g>"mk_num"</g>,<g>"dest_num"</g>), <a s=47>num_tydef</a>;
+ (<g>"nadd"</g>,<g>"mk_nadd"</g>,<g>"dest_nadd"</g>), (<a s=48>nadd_abs</a>,<a s=49>nadd_rep</a>)
+  ];;
+
+<c>(* In: one entry of the_inductive_types, namely the specification string of an
+   inductive type together with that type's induction and recursion theorems.
+   Out: the names involved in the declaration - its constructors, the types
+   named as constructor arguments, and the two bijection constants - each paired
+   with the theorem that accounts for it.  get_simple_table_term builds its
+   table from these, because the history walk behind full_digest_thm needs a
+   theorem for every constant it meets, and what accounts for a constructor is
+   its type's induction and recursion pair rather than a definition of its own.
+*)</c>
+<k>let</k> <d s=50>process_inductive_term</d> : string * (thm * thm) -&gt; (string * thm) list =
+  <k>let</k> split_names = Str.split (Str.regexp <g>"[ |=(),]+"</g>) <k>in</k>
+  <k>let</k> ignores = [<g>"A"</g>;<g>"B"</g>;<g>"bool"</g>] <k>in</k>
+    <k>fun</k> (spec, (induct_th, recursion_th)) -&gt;
+      <k>let</k> names = <a href="#L159">split_names</a> <a href="#L161">spec</a> <k>in</k>
+      <k>let</k> tyname = <a s=30>hd</a> <a href="#L162">names</a> <k>in</k>
+      <k>let</k> others = <a s=51>subtract</a> (<a s=52>tl</a> <a href="#L162">names</a>) <a href="#L160">ignores</a> <k>in</k>
+      <k>let</k> accounting_th = <a s=53>CONJ</a> <a href="#L161">induct_th</a> <a href="#L161">recursion_th</a> <k>in</k>
+      <c>(* The two constants that define_inductive_type creates with
+          new_basic_type_definition - "_mk_"^ty and "_dest_"^ty - are added here
+          too. *)</c>
+      <a s=3>map</a> (<k>fun</k> name -&gt; (<a href="#L169">name</a>, <a href="#L165">accounting_th</a>))
+        ((<g>"_mk_"</g>^<a href="#L163">tyname</a>) :: (<g>"_dest_"</g>^<a href="#L163">tyname</a>) :: <a href="#L164">others</a>);;
+
+<c>(*
+let table_inductive_term = map process_inductive_term !the_inductive_types;;
+*)</c>
+
+<k>let</k> <d s=54>process_table_typed_term</d> tl =
+  <k>let</k> a1 = (<k>fun</k> (_,b,_),(u,v) -&gt; (<a href="#L177">b</a>,<a s=53>CONJ</a> <a href="#L177">u</a> <a href="#L177">v</a>)) <a href="#L176">tl</a> <k>in</k>
+  <k>let</k> a2 = (<k>fun</k> (_,_,c),(u,v) -&gt; (<a href="#L178">c</a>,<a s=53>CONJ</a> <a href="#L178">u</a> <a href="#L178">v</a>)) <a href="#L176">tl</a> <k>in</k>
+    [<a href="#L177">a1</a> ;<a href="#L178">a2</a>];;
+
+<c>(*
+let table_typed_term =
+  map process_inductive_term !the_inductive_types @
+    map process_table_typed_term !the_type_definitions @
+    map process_table_typed_term table_stray_typ;;
+*)</c>
+
+<k>let</k> <d s=55>process_table_def_term</d> =
+  <k>let</k> name d = <k>let</k>
+      (c,_) = <a s=56>dest_const</a> (<a s=57>lhs</a> (<a s=29>concl</a> <a href="#L189">d</a>)) <k>in</k> <a href="#L190">c</a> <k>in</k>
+    <k>fun</k> d -&gt; (<a href="#L189">name</a> <a href="#L191">d</a>,<a href="#L191">d</a>);;
+
+<c>(* ********************************************************************** *)</c>
+<c>(* marker for deserialized theorems *)</c>
+<c>(* ********************************************************************** *)</c>
+
+<k>let</k> <d s=58>bool_ty</d> = <a s=59>Hol</a>.<a s=60>bool_ty</a>;;
+
+<k>let</k> <d s=61>deserial</d> = <g>"deserialization8"</g>;;
+
+<k>let</k> <d s=62>deserial_var</d> = <a s=15>mk_var</a>(<a s=61>deserial</a>,<m c=0>bool_ty</m>);;
+
+<k>let</k> <d s=63>is_deserial</d> t = <a s=64>is_const</a> <a href="#L203">t</a> &amp;&amp; ( <a s=56>dest_const</a> <a href="#L203">t</a> = (<a s=61>deserial</a>,<m c=0>bool_ty</m>));;
+
+<a s=65>is_var</a> <t>`deserialization8`</t> || failwith <g>"deserialization variable already in use"</g>;;
+
+<k>let</k> <d s=66>is_deserial_axiom</d> th =
+  <a s=24>hyp</a> <a href="#L207">th</a> = [] &amp;&amp; <a s=63>is_deserial</a> (<a s=29>concl</a> <a href="#L207">th</a>);;
+
+<c>(* ********************************************************************** *)</c>
+<c>(* serializing and digesting types and terms *)</c>
+<c>(* ********************************************************************** *)</c>
+
+<k>let</k> <d s=67>buf</d> = Buffer.create 8000;;
+
+<k>let</k> <d s=68>addb</d> = Buffer.add_string <a s=67>buf</a>;;
+
+<k>let</k> <k>rec</k> <d s=69>addbs</d> f y = <k>match</k> <a href="#L218">y</a> <k>with</k>
+    [] -&gt; ()
+  | x::xs -&gt;  (<a href="#L218">f</a> <a href="#L220">x</a>); <k>if</k> not(<a href="#L220">xs</a>=[]) <k>then</k> <a s=68>addb</a> <g>";"</g>; <a s=69>addbs</a> <a href="#L218">f</a> <a href="#L220">xs</a> ;;
+
+<k>let</k> <k>rec</k> <d s=70>serialize_typb</d> ty =
+  <k>match</k> <a href="#L222">ty</a> <k>with</k>
+    | Tyvar s -&gt;  <a s=68>addb</a> <g>"Tyvar \""</g>; <a s=68>addb</a> <a href="#L224">s</a>; <a s=68>addb</a> <g>"\""</g>
+    | Tyapp (s,tyl) -&gt; <a s=68>addb</a> <g>"Tyapp(\""</g>; <a s=68>addb</a> <a href="#L225">s</a>; <a s=68>addb</a> <g>"\",["</g>;
+	<a s=69>addbs</a> <a s=70>serialize_typb</a> <a href="#L225">tyl</a>; <a s=68>addb</a> <g>"])"</g>;;
+
+<k>let</k> <k>rec</k> <d s=71>serialize_termb</d> = <k>function</k>
+    | Var(s,ty) -&gt;  <a s=68>addb</a> <g>"Var(\""</g>; <a s=68>addb</a> <a href="#L229">s</a>; <a s=68>addb</a> <g>"\","</g>;  (<a s=70>serialize_typb</a> <a href="#L229">ty</a>); <a s=68>addb</a> <g>")"</g>
+    | Const(s,ty) -&gt; <a s=68>addb</a> <g>"Const(\""</g>; <a s=68>addb</a> <a href="#L230">s</a>; <a s=68>addb</a> <g>"\","</g>;  (<a s=70>serialize_typb</a> <a href="#L230">ty</a>); <a s=68>addb</a> <g>")"</g>
+    | Comb(u,v) -&gt; <a s=68>addb</a> <g>"Comb("</g>; (<a s=71>serialize_termb</a> <a href="#L231">u</a>); <a s=68>addb</a> <g>","</g>; (<a s=71>serialize_termb</a> <a href="#L231">v</a>); <a s=68>addb</a> <g>")"</g>
+    | Abs(x,y) -&gt; <a s=68>addb</a> <g>"Abs("</g>; (<a s=71>serialize_termb</a> <a href="#L232">x</a>); <a s=68>addb</a> <g>","</g>;  (<a s=71>serialize_termb</a> <a href="#L232">y</a>); <a s=68>addb</a> <g>")"</g>  ;;
+
+<k>let</k> <d s=72>serialize_thm</d> th =
+  <k>let</k> _ = Buffer.reset <a s=67>buf</a> <k>in</k>
+  <k>let</k> (h,t) = <a s=10>dest_thm</a> <a href="#L234">th</a> <k>in</k>
+  <k>let</k> h' = <a s=1>filter</a> (not <a s=27>o</a> <a s=63>is_deserial</a>) <a href="#L236">h</a> <k>in</k>
+  <k>let</k> _ = <a s=68>addb</a> <g>"["</g>; <a s=69>addbs</a> <a s=71>serialize_termb</a> <a href="#L237">h'</a>; <a s=68>addb</a> <g>"] |- "</g>; <a s=71>serialize_termb</a> <a href="#L236">t</a> <k>in</k>
+    Buffer.contents <a s=67>buf</a>;;
+
+<k>let</k> <d s=73>simple_digest_thm</d> th =
+  <c>(* let _ = (canonize_thm th = th)  or (report (string_of_thm1 th); failwith "smple") in *)</c>
+    Digest.to_hex (Digest.string (<a s=72>serialize_thm</a> ( <a href="#L241">th</a>)));;
+
+<a s=73>simple_digest_thm</a> (<a s=26>canonize_thm</a> <a s=74>REAL_LE_TRANS</a>) =  <g>"0a27c9abba9dc352b772ca75bf62b7c5"</g> ||
+  failwith <g>"simple_digest_thm error"</g>;;
+
+<k>let</k> <d s=75>example1</d> =
+  <k>let</k> ETA2 = (<a s=26>canonize_thm</a> <a s=76>ETA_AX</a>) <k>in</k>
+    (<a href="#L249">ETA2</a>,<a s=72>serialize_thm</a> <a href="#L249">ETA2</a>,<a s=73>simple_digest_thm</a> <a href="#L249">ETA2</a>);; <c>(* "65bb2b4953a56dda9bee095ce9660e56" *)</c>
+
+
+<c>(* ********************************************************************** *)</c>
+<c>(* history of theorems *)</c>
+<c>(* ********************************************************************** *)</c>
+
+<k>let</k> <d s=77>get_simple_table_typ</d> =
+  <k>let</k> split = Str.split (Str.regexp <g>" +"</g>) <k>in</k>
+  <k>let</k> len_inductive_types = ref 0 <k>in</k>
+  <k>let</k> len_type_definitions = ref 0 <k>in</k>
+  <k>let</k> current_canon = Hashtbl.create 50 <k>in</k>
+  <k>let</k> _ = Hashtbl.clear <a href="#L261">current_canon</a> <k>in</k>
+  <k>let</k> p_can (s,t) = <k>let</k> th = <a s=26>canonize_thm</a> <a href="#L263">t</a> <k>in</k>
+    (<a href="#L263">s</a>,(<a s=73>simple_digest_thm</a> <a href="#L263">th</a>,<a href="#L263">th</a>))  <k>in</k>
+  <k>let</k> p_ind = (<k>fun</k> (s,(u,v)) -&gt; <a s=30>hd</a>(<a href="#L258">split</a> <a href="#L265">s</a>), (<a s=53>CONJ</a> <a href="#L265">u</a> <a href="#L265">v</a>)) <k>in</k>
+  <k>let</k> p_def = (<k>fun</k> (a,_,_),(u,v) -&gt; (<a href="#L266">a</a>, (<a s=53>CONJ</a> <a href="#L266">u</a> <a href="#L266">v</a>))) <k>in</k>
+  <k>let</k> add_ind () =
+    <k>let</k> _ =
+    <a s=33>funpow</a> (List.length !<a s=78>the_inductive_types</a> - !<a href="#L259">len_inductive_types</a>)
+      (<k>function</k> [] -&gt; [] | x::xs -&gt;
+	 <k>let</k> (ty,th) = (<a href="#L263">p_can</a> <a s=27>o</a> <a href="#L265">p_ind</a>) <a href="#L270">x</a> <k>in</k>
+	 <k>let</k> _ = Hashtbl.add <a href="#L261">current_canon</a> <a href="#L271">ty</a> <a href="#L271">th</a> <k>in</k>
+	   <a href="#L270">xs</a>) !<a s=78>the_inductive_types</a> <k>in</k>
+    <k>let</k> _ = <a href="#L259">len_inductive_types</a>:= List.length !<a s=78>the_inductive_types</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> add_def () =
+    <k>let</k> _ = <a s=33>funpow</a> (List.length !<a s=79>the_type_definitions</a> - !<a href="#L260">len_type_definitions</a>)
+      (<k>function</k> [] -&gt; [] | x::xs -&gt;
+	 <k>let</k> (ty,th) = (<a href="#L263">p_can</a> <a s=27>o</a> <a href="#L266">p_def</a>) <a href="#L278">x</a> <k>in</k>
+	 <k>let</k> _ = Hashtbl.add <a href="#L261">current_canon</a> <a href="#L279">ty</a> <a href="#L279">th</a> <k>in</k>
+	   <a href="#L278">xs</a>) !<a s=79>the_type_definitions</a> <k>in</k>
+    <k>let</k> _ = <a href="#L260">len_type_definitions</a>:= List.length !<a s=79>the_type_definitions</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> _ =
+    <k>let</k> xs = <a s=3>map</a> (<a href="#L263">p_can</a> <a s=27>o</a> <a href="#L266">p_def</a>) <a s=43>table_stray_typ</a> <k>in</k>
+      <a s=3>map</a> (<k>fun</k> (ty,th) -&gt; Hashtbl.add <a href="#L261">current_canon</a> <a href="#L286">ty</a> <a href="#L286">th</a>) <a href="#L285">xs</a> <k>in</k>
+    <k>fun</k> sty -&gt; <k>try</k> Hashtbl.find <a href="#L261">current_canon</a> <a href="#L287">sty</a> <k>with</k> Not_found -&gt;
+      <k>let</k> _ = <a href="#L267">add_ind</a>(); <a href="#L276">add_def</a>() <k>in</k>
+	<k>try</k> Hashtbl.find <a href="#L261">current_canon</a> <a href="#L287">sty</a> <k>with</k> Not_found -&gt; failwith (<g>"Missing type: "</g>^<a href="#L287">sty</a>);;
+
+<k>let</k> <d s=80>get_simple_table_term</d> =
+  <k>let</k> len_inductive_types = ref 0 <k>in</k>
+  <k>let</k> len_type_definitions = ref 0 <k>in</k>
+  <k>let</k> len_definitions = ref 0 <k>in</k>
+  <k>let</k> current_canon = Hashtbl.create 2000 <k>in</k>
+  <k>let</k> _ = Hashtbl.clear <a href="#L295">current_canon</a> <k>in</k>
+  <k>let</k> add (ty,th) = Hashtbl.add <a href="#L295">current_canon</a> <a href="#L297">ty</a> <a href="#L297">th</a> <k>in</k>
+  <k>let</k> p_can (s,t) = <k>let</k> th = <a s=26>canonize_thm</a> <a href="#L298">t</a> <k>in</k>
+    (<a href="#L298">s</a>,(<a s=73>simple_digest_thm</a> <a href="#L298">th</a>,<a href="#L298">th</a>))  <k>in</k>
+  <k>let</k> add_ind () =
+    <k>let</k> _ =
+    <a s=33>funpow</a> (List.length !<a s=78>the_inductive_types</a> - !<a href="#L292">len_inductive_types</a>)
+      (<k>function</k> [] -&gt; [] | x::xs -&gt;
+	 <k>let</k> _ = <a s=3>map</a> (<a href="#L297">add</a> <a s=27>o</a> <a href="#L298">p_can</a>) (<a s=50>process_inductive_term</a> <a href="#L303">x</a>) <k>in</k>
+	   <a href="#L303">xs</a>) !<a s=78>the_inductive_types</a> <k>in</k>
+    <k>let</k> _ = <a href="#L292">len_inductive_types</a>:= List.length !<a s=78>the_inductive_types</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> add_table_typed_term ls k =
+    <k>let</k> _ = <a s=33>funpow</a> <a href="#L308">k</a>
+      (<k>function</k> [] -&gt; [] | x::xs -&gt;
+	 <k>let</k> _ = <a s=3>map</a> (<a href="#L297">add</a> <a s=27>o</a> <a href="#L298">p_can</a>) (<a s=54>process_table_typed_term</a> <a href="#L310">x</a>) <k>in</k>
+	   <a href="#L310">xs</a>) <a href="#L308">ls</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> add_typed_term () =
+    <k>let</k> k = List.length !<a s=79>the_type_definitions</a> - !<a href="#L293">len_type_definitions</a> <k>in</k>
+    <k>let</k> _ = <a href="#L308">add_table_typed_term</a> !<a s=79>the_type_definitions</a> <a href="#L315">k</a> <k>in</k>
+    <k>let</k> _ = <k>if</k> (<a href="#L315">k</a>&gt;0) <k>then</k> <a href="#L293">len_type_definitions</a>:= List.length !<a s=79>the_type_definitions</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> add_table_term () =
+    <k>let</k> hd = <a s=59>Hol</a>.<a s=81>definitions</a>() <k>in</k>
+    <k>let</k> n = List.length <a href="#L320">hd</a> <k>in</k>
+    <k>let</k> k = <a href="#L321">n</a> - !<a href="#L294">len_definitions</a> <k>in</k>
+    <k>let</k> _ =
+      <a s=33>funpow</a> <a href="#L322">k</a>
+	(<k>function</k> [] -&gt; [] | x::xs -&gt;
+	   <k>let</k> _ = (<a href="#L297">add</a> <a s=27>o</a> <a href="#L298">p_can</a> <a s=27>o</a> <a s=55>process_table_def_term</a>) <a href="#L325">x</a> <k>in</k>
+	   <a href="#L325">xs</a>) <a href="#L320">hd</a> <k>in</k>
+    <k>let</k> _ = <a href="#L294">len_definitions</a> := <a href="#L321">n</a> <k>in</k>
+      () <k>in</k>
+  <k>let</k> _ = <a href="#L308">add_table_typed_term</a> <a s=43>table_stray_typ</a> (List.length <a s=43>table_stray_typ</a>) <k>in</k>
+  <k>let</k> _ = <a href="#L319">add_table_term</a>(); <a href="#L300">add_ind</a>(); <a href="#L314">add_typed_term</a>();  <k>in</k>
+    <k>fun</k> sty -&gt; <k>try</k> Hashtbl.find <a href="#L295">current_canon</a> <a href="#L332">sty</a> <k>with</k> Not_found -&gt;
+      <k>let</k> _ = <a href="#L319">add_table_term</a>(); <a href="#L300">add_ind</a>(); <a href="#L314">add_typed_term</a>();  <k>in</k>
+	<k>try</k> Hashtbl.find <a href="#L295">current_canon</a> <a href="#L332">sty</a> <k>with</k> Not_found -&gt; failwith (<g>"Missing term: "</g>^<a href="#L332">sty</a>);;
+
+
+<k>let</k> <d s=82>assocs</d> s xl =
+  <k>try</k> <a s=83>assoc</a> <a href="#L337">s</a> <a href="#L337">xl</a> <k>with</k> Failure _ -&gt; failwith <a href="#L337">s</a>;;
+
+<k>let</k> <d s=84>hash2</d> = Hashtbl.create 2000;;
+
+Hashtbl.clear <a s=84>hash2</a>;;
+
+<k>let</k> <k>rec</k> <d s=85>get_history_thm_rec2</d> ty_ignore tm_ignore (d,th)  =
+  <k>try</k> Hashtbl.find <a s=84>hash2</a> <a href="#L344">d</a> <k>with</k>  | Not_found -&gt;
+    <k>let</k> sort_uniq = <a s=86>uniq</a> <a s=27>o</a> (<a s=87>sort</a> (<k>fun</k> a b -&gt; fst <a href="#L346">a</a> &lt; fst <a href="#L346">b</a>)) <k>in</k>
+    <k>let</k> ty = <a s=51>subtract</a> (<a s=39>type_constants_in_thm</a> <a href="#L344">th</a>) <a href="#L344">ty_ignore</a> <k>in</k>
+    <k>let</k> tm = <a s=51>subtract</a> (<a s=42>get_term_constants_in_thm</a> <a href="#L344">th</a>) <a href="#L344">tm_ignore</a> <k>in</k>
+<c>(*    let t1 = map (fun t -&gt; assocs t simple_table_typ) ty in *)</c>
+    <k>let</k> t1 = <a s=3>map</a> <a s=77>get_simple_table_typ</a> <a href="#L347">ty</a> <k>in</k>
+    <k>let</k> t2 = <k>try</k> <a s=3>map</a> <a s=80>get_simple_table_term</a> <a href="#L348">tm</a> <k>with</k>
+	Failure s -&gt; (<a s=88>report</a> (<a s=89>string_of_thm</a> <a href="#L344">th</a>); failwith <a href="#L352">s</a> ) <k>in</k>
+    <k>let</k> t3 = <a s=1>filter</a> (<k>fun</k> t -&gt; not (<a href="#L344">d</a> = fst <a href="#L353">t</a>)) (<a href="#L350">t1</a> @ <a href="#L351">t2</a>) <k>in</k>
+    <k>let</k> ts = <a href="#L346">sort_uniq</a> (<a href="#L353">t3</a>) <k>in</k>
+    <k>let</k> try_history t1 = <k>try</k> <a s=85>get_history_thm_rec2</a> <a href="#L344">ty_ignore</a> <a href="#L344">tm_ignore</a> <a href="#L355">t1</a> <k>with</k>
+	Failure s -&gt; (<a s=88>report</a> (<a s=89>string_of_thm</a> (snd <a href="#L355">t1</a>)); failwith <a href="#L356">s</a>) <k>in</k>
+    <k>let</k> f = List.flatten (<a s=3>map</a> <a href="#L355">try_history</a> <a href="#L354">ts</a>) <k>in</k>
+    <k>let</k> f1 = (<a href="#L344">d</a>,<a href="#L344">th</a>) :: <a href="#L354">ts</a> @ <a href="#L357">f</a> <k>in</k>
+    <k>let</k> f' = <a s=86>uniq</a>  (<a s=87>sort</a> (<k>fun</k> a b -&gt; fst <a href="#L359">a</a> &lt; fst <a href="#L359">b</a>) <a href="#L358">f1</a>) <k>in</k>
+    <k>let</k> _ = Hashtbl.add <a s=84>hash2</a> <a href="#L344">d</a> <a href="#L359">f'</a> <k>in</k>
+      <a href="#L359">f'</a>;;
+
+<k>let</k> <d s=90>get_history_thm1</d> =
+  <k>let</k> ty_ignore = [<g>"bool"</g>;<g>"fun"</g>;<g>"ind"</g>] <k>in</k>
+  <k>let</k> tm_ignore = [<g>"="</g>;<g>"fun"</g>;<g>"@"</g>;<a s=61>deserial</a>] <k>in</k>
+  <k>let</k> mk th = <k>let</k> c = <a s=26>canonize_thm</a> <a href="#L366">th</a> <k>in</k> (<a s=73>simple_digest_thm</a> <a href="#L366">c</a>),<a href="#L366">c</a> <k>in</k>
+  <k>let</k> sort_uniq = <a s=86>uniq</a> <a s=27>o</a> (<a s=87>sort</a> (<k>fun</k> a b -&gt; fst <a href="#L367">a</a> &lt; fst <a href="#L367">b</a>)) <k>in</k>
+  <k>let</k> axiom_reduced = <a s=1>filter</a> (<k>fun</k> t -&gt; not(<a s=66>is_deserial_axiom</a> <a href="#L368">t</a>)  ) (<a s=91>axioms</a>()) <k>in</k>
+  <k>let</k> d_axiom = <a s=3>map</a> <a href="#L366">mk</a> (<a href="#L368">axiom_reduced</a>) <k>in</k>
+  <k>let</k> ax_history = <a href="#L367">sort_uniq</a> (List.flatten
+				(<a s=3>map</a> (<a s=85>get_history_thm_rec2</a> <a href="#L364">ty_ignore</a> <a href="#L365">tm_ignore</a>) <a href="#L369">d_axiom</a>)) <k>in</k>
+    <k>fun</k> th -&gt;
+      <a href="#L367">sort_uniq</a> (<a href="#L370">ax_history</a> @ <a s=85>get_history_thm_rec2</a> <a href="#L364">ty_ignore</a> <a href="#L365">tm_ignore</a> (<a href="#L366">mk</a> <a href="#L372">th</a>));;
+
+<k>let</k> <d s=92>full_digest_thm</d> th =
+  <k>let</k> history =  (<a s=90>get_history_thm1</a>) <a href="#L375">th</a> <k>in</k>
+  <k>let</k> h2 =  (<a s=3>map</a> fst) <a href="#L376">history</a> <k>in</k>
+  <k>let</k> h4 =  (String.concat <g>" "</g> <a s=27>o</a> <a s=0>nub</a> <a s=27>o</a>  (<a s=87>sort</a> (&lt;))) <a href="#L377">h2</a> <k>in</k>
+    Digest.to_hex (Digest.string <a href="#L378">h4</a>);;
+
+<a s=92>full_digest_thm</a> <a s=76>ETA_AX</a> =  <g>"63e9b5b016229a78bb720593f38b0b3e"</g>
+      || failwith <g>"full_digest_thm error"</g>;;
+
+<c>(*
+time full_digest_thm Pack2.PACKING;; (* "ba442e7e51b8bd5ee6903a114aa5eb8d" *)
+time full_digest_thm Pack2.PACKING;; (* "ba442e7e51b8bd5ee6903a114aa5eb8d" *)
+time full_digest_thm Tskajxy_034.TSKAJXY_034;; (* "04971c3d90ed713737c92af7244efeb1" *)
+time (simple_digest_thm o  canonize_thm) Tskajxy_034.TSKAJXY_034;; (* "7313b1f9b0ff0b1a746544267fbd823e" *)
+time full_digest_thm ETA_AX;; (* "63e9b5b016229a78bb720593f38b0b3e" *)
+time full_digest_thm REAL_LE_TRANS;; (* 9e9bbb6556672ce154be3c9e28380e33 *)
+time full_digest_thm Merge_ineq.example1;; (* "6288c02e24ab8dc0fd49b4ee2c1fdc33" *)
+mem "6288c02e24ab8dc0fd49b4ee2c1fdc33" Theorem_digest.digest_list_extern;;
+full_digest_thm Qzyzmjc.QZYZMJC;; (* "ce0814956a89ca0159839762dfd44b7d" *)
+mem "ce0814956a89ca0159839762dfd44b7d" Theorem_digest.digest_list_extern;;
+*)</c>
+
+<k>let</k> <d s=93>digest_thms</d> some_thml =
+  <k>let</k> digests =  <a s=3>map</a>
+		  (<k>fun</k> t -&gt; <k>try</k> <a s=92>full_digest_thm</a> <a href="#L399">t</a>;
+		   <k>with</k>
+		     | Failure s -&gt; (<a s=88>report</a> (<g>"cannot digest: "</g>^(<a s=89>string_of_thm</a> <a href="#L399">t</a>)); <g>""</g>)
+		     | Not_found -&gt; (<a s=88>report</a> (<g>"cannot digest, not found: "</g>^(<a s=89>string_of_thm</a> <a href="#L399">t</a>)); <g>""</g>))
+		  <a href="#L397">some_thml</a> <k>in</k>
+    <a s=1>filter</a> (<k>fun</k> s -&gt; not (<a href="#L404">s</a> = <g>""</g>)) <a href="#L398">digests</a>;;
+
+<c>(*
+let digest_list =
+  let _ = update_database() in
+    time digest_thms (map snd (!theorems));; (* 729 secs, 293 secs. 215 secs. 191 secs. *)
+
+subtract digest_list Theorem_digest.digest_list_extern;;
+subtract Theorem_digest.digest_list_extern digest_list ;;
+
+*)</c>
+
+<k>let</k> <d s=94>save_stringarray</d> filename xs head sep tail =
+  <k>let</k> wrap_str s = <g>"\""</g>^<a href="#L417">s</a>^<g>"\""</g> <k>in</k>
+  <k>let</k> out = Stdlib.output_string <k>in</k>
+  <k>let</k> oc = open_out <a href="#L416">filename</a> <k>in</k>
+  <k>let</k> _ = <a href="#L418">out</a> <a href="#L419">oc</a> <a href="#L416">head</a> <k>in</k>
+  <k>let</k> _ = <k>for</k> i=0 <k>to</k> <a s=95>length</a> <a href="#L416">xs</a> -1 <k>do</k>      <a href="#L418">out</a> <a href="#L419">oc</a> (<a href="#L417">wrap_str</a>(List.nth <a href="#L416">xs</a> <a href="#L421">i</a>) ^ <a href="#L416">sep</a>);  <k>done</k> <k>in</k>
+  <k>let</k> _ = <a href="#L418">out</a> <a href="#L419">oc</a> <a href="#L416">tail</a> <k>in</k>
+  <k>let</k> _ = close_out <a href="#L419">oc</a> <k>in</k>
+    ();;
+
+<k>let</k> <d s=96>digest_file</d> = Filename.temp_file <g>"digest"</g> <g>".hl"</g>;;
+
+<k>let</k> <d s=97>save_all</d> digest_list =
+  <k>let</k> head = <g>"module Theorem_digest = struct\n\n let digest_list_extern = [\n"</g> <k>in</k>
+  <k>let</k> sep = <g>";\n"</g> <k>in</k>
+  <k>let</k> tail = <g>"];;\n\nend;;"</g> <k>in</k>
+    <a s=94>save_stringarray</a> <a s=96>digest_file</a> <a href="#L428">digest_list</a> <a href="#L429">head</a> <a href="#L430">sep</a> <a href="#L431">tail</a>;;
+
+<c>(*
+let load_digest_file() =
+  needs digest_file;;
+*)</c>
+
+<c>(*
+save_all();;
+load_digest_file();;
+digest_list = Theorem_digest.digest_list_extern;;
+List.length digest_list;;
+List.length Theorem_digest.digest_list_extern;;
+let dd1 = subtract Theorem_digest.digest_list_extern digest_list;;
+map (fun t -&gt; assoc t hashes2) dd1;;
+*)</c>
+
+<c>(*
+
+let set_of_string sl =
+  let acc = St.empty in
+    List.fold_right St.add sl acc;;
+
+(* ********************************************************************** *)
+(* deserialization axiom *)
+(* ********************************************************************** *)
+
+(* can't be reloaded *)
+
+(* XX. need to rework to allow theorems with hypotheses. *)
+
+let mk_deserialize_thm =
+  let digest_set = set_of_string Theorem_digest.digest_list_extern in
+  let pseudo_thm = prove (`(\(x:bool). x) T`,MESON_TAC[]) in
+  let abs_rep,rep_abs = Hol.new_basic_type_definition
+    "extern_bool8" ("serialize8","deserialize8") (pseudo_thm) in
+  let rep_abs' = MESON[rep_abs] `~(!r. deserialize8 (serialize8 r) = r)` in
+  let deserialize = new_basic_definition (mk_eq (deserial_var,snd (dest_comb (concl rep_abs')))) in
+  let deserial_thm = UNDISCH (MESON[rep_abs';deserialize] `deserialization8 ==&gt; r`) in
+  let rvar = `r:bool` in
+  let mk_dthm t = INST [(t,rvar)] deserial_thm in
+    fun t -&gt;
+      let th = mk_dthm t in
+      let d = try full_digest_thm th with Not_found -&gt; failwith ("digest failed "^string_of_thm th) in
+      let _ = St.mem d digest_set || failwith ("theorem digest not found "^d) in
+	th;;
+
+let deserialization_axiom =
+  let t = mk_const (deserial,[]) in
+  let ax = axioms() in
+  let found = filter (fun u -&gt; t = concl u &amp;&amp; hyp u = []) ax in
+    fun () -&gt;
+      if (not(found=[])) then hd found else Hol.new_axiom t;;
+
+let use_serialization =
+  try
+    let _ = Sys.getenv "FLYSPECK_SERIALIZATION" in
+      true
+ with Not_found -&gt; false;;
+
+let mk_ser_thm t =
+  let _ = use_serialization || failwith "mk_ser_thm" in
+  let d = deserialization_axiom() in
+    PROVE_HYP d (mk_deserialize_thm t);;
+
+let report_not_found t =
+  if use_serialization then report ("(-:) "^string_of_term t);;
+
+let des_prove (t,tac) =
+  try
+    let th = mk_ser_thm t in
+    let _ = report "(!:)" in
+      th
+  with Failure s -&gt; (report_not_found t ;Hol_pervasives.prove(t,tac));;
+
+let des_prove_by_refinement (t,tacs) =
+    try
+    let th = mk_ser_thm t in
+    let _ = report "(!:)" in
+      th
+  with Failure s -&gt; (report_not_found t ;prove_by_refinement(t,tacs));;
+
+
+(*
+mk_deserialize_thm (concl REAL_LE_TRANS);;
+
+let deserialize_all () =
+  let _ = update_database() in
+  let some_thml = map (snd) (!theorems) in
+  let new_thml =  (map
+		  (fun t -&gt; try mk_deserialize_thm (concl t);
+		   with Failure s -&gt;
+		     report ("cannot deserialize: "^(string_of_thm t)); TRUTH)) some_thml in
+    filter (fun s -&gt; not (s = TRUTH)) new_thml;;
+
+time deserialize_all();;  (* 1237 secs, 1783 secs. 344 secs. *)
+*)
+
+*)</c>
+
+<c>(*
+end;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[5,""],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[463,"../../../hol-light/basics.ml.html"],[465,"../../../hol-light/bool.ml.html"],[475,"../../../hol-light/equal.ml.html"],[510,"../../../hol-light/realax.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[502,"../../../hol-light/nums.ml.html"],[471,"../../../hol-light/class.ml.html"],[506,"../../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,31,0],[1,215,38],[0,39,1],[1,48,12],[2,148,6],[1,188,33],[0,41,2],[2,176,11],[1,312,58],[0,47,3],[2,488,50],[2,329,36],[2,559,60],[0,54,4],[3,238,25],[2,257,24],[2,279,28],[2,563,61],[0,61,5],[0,66,6],[3,184,20],[2,264,26],[2,269,27],[0,77,7],[2,490,51],[4,181,20],[0,82,8],[1,28,7],[3,145,18],[2,492,52],[1,38,10],[5,72,8],[2,545,58],[1,101,21],[4,196,22],[0,102,9],[0,108,10],[0,110,11],[0,117,12],[0,119,13],[0,124,14],[0,134,15],[0,136,16],[0,141,17],[6,1252,105],[6,1693,192],[7,157,22],[8,61,10],[6,260,28],[6,260,29],[0,158,18],[1,288,53],[1,43,11],[4,103,12],[0,176,19],[0,188,20],[2,282,29],[5,24,1],[0,197,21],[2,94,0],[2,195,13],[0,199,22],[0,201,23],[0,203,24],[2,247,21],[2,245,20],[0,207,25],[0,214,26],[0,216,27],[0,218,28],[0,222,29],[0,228,30],[0,234,31],[0,241,32],[6,1723,215],[0,248,33],[9,16,0],[0,257,34],[7,1905,67],[9,119,13],[0,291,35],[2,587,66],[0,337,36],[1,298,56],[0,340,37],[0,344,38],[1,356,63],[1,345,62],[1,436,80],[10,750,72],[0,363,39],[2,573,63],[0,375,40],[0,397,41],[0,416,42],[1,210,37],[0,426,43],[0,428,44]];window.HOLDOC_SETS=[[58,60]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

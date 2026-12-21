@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_sin_cos.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_sin_cos.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_sin_cos.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (30)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Informal_sin_cos">Informal_sin_cos</a></li>
+<li class="k-value"><a href="#L32" title="Informal_sin_cos.fact">fact</a></li>
+<li class="k-value"><a href="#L36" title="Informal_sin_cos.one">one</a></li>
+<li class="k-value"><a href="#L37" title="Informal_sin_cos.neg_one">neg_one</a></li>
+<li class="k-value"><a href="#L39" title="Informal_sin_cos.cos_tables">cos_tables</a></li>
+<li class="k-value"><a href="#L46" title="Informal_sin_cos.x_pow_over_fact">x_pow_over_fact</a></li>
+<li class="k-value"><a href="#L51" title="Informal_sin_cos.n_of_p_cos">n_of_p_cos</a></li>
+<li class="k-value"><a href="#L63" title="Informal_sin_cos.mk_cos_upper">mk_cos_upper</a></li>
+<li class="k-value"><a href="#L67" title="Informal_sin_cos.mk_cos_lower">mk_cos_lower</a></li>
+<li class="k-value"><a href="#L71" title="Informal_sin_cos.cos_high_raw">cos_high_raw</a></li>
+<li class="k-value"><a href="#L85" title="Informal_sin_cos.cos_low_raw">cos_low_raw</a></li>
+<li class="k-value"><a href="#L100" title="Informal_sin_cos.two_pi_array">two_pi_array</a></li>
+<li class="k-value"><a href="#L107" title="Informal_sin_cos.pi32_array">pi32_array</a></li>
+<li class="k-value"><a href="#L116" title="Informal_sin_cos.neg_pi_array">neg_pi_array</a></li>
+<li class="k-value"><a href="#L125" title="Informal_sin_cos.eval_high_0_pi">eval_high_0_pi</a></li>
+<li class="k-value"><a href="#L139" title="Informal_sin_cos.eval_low_0_pi">eval_low_0_pi</a></li>
+<li class="k-value"><a href="#L153" title="Informal_sin_cos.eval_high_neg_pi_0">eval_high_neg_pi_0</a></li>
+<li class="k-value"><a href="#L157" title="Informal_sin_cos.eval_low_neg_pi_0">eval_low_neg_pi_0</a></li>
+<li class="k-value"><a href="#L161" title="Informal_sin_cos.eval_high_pi_2pi">eval_high_pi_2pi</a></li>
+<li class="k-value"><a href="#L181" title="Informal_sin_cos.eval_low_pi_2pi">eval_low_pi_2pi</a></li>
+<li class="k-value"><a href="#L208" title="Informal_sin_cos.get_i">get_i</a></li>
+<li class="k-value"><a href="#L219" title="Informal_sin_cos.reduction_zero">reduction_zero</a></li>
+<li class="k-value"><a href="#L221" title="Informal_sin_cos.reduction_neg">reduction_neg</a></li>
+<li class="k-value"><a href="#L231" title="Informal_sin_cos.reduction_pos">reduction_pos</a></li>
+<li class="k-value"><a href="#L241" title="Informal_sin_cos.correct_neg_pi">correct_neg_pi</a></li>
+<li class="k-value"><a href="#L247" title="Informal_sin_cos.correct_pi">correct_pi</a></li>
+<li class="k-value"><a href="#L254" title="Informal_sin_cos.correct_ab_sum">correct_ab_sum</a></li>
+<li class="k-value"><a href="#L273" title="Informal_sin_cos.cos_interval">cos_interval</a></li>
+<li class="k-value"><a href="#L348" title="Informal_sin_cos.translate_pi2">translate_pi2</a></li>
+<li class="k-value"><a href="#L355" title="Informal_sin_cos.sin_interval">sin_interval</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="informal_poly.hl.html">Formal_ineqs/informal/informal_poly.hl</a></li><li><a href="informal_atn.hl.html">Formal_ineqs/informal/informal_atn.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="informal_eval_interval.hl.html">HOL Light: Formal_ineqs/informal/informal_eval_interval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="418"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: sin, cos                                   *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_poly.hl.html"><g>"Formal_ineqs/informal/informal_poly.hl"</g></a>;;
+<a s=0>needs</a> <a href="informal_atn.hl.html"><g>"Formal_ineqs/informal/informal_atn.hl"</g></a>;;
+
+<c>(* sin, cos *)</c>
+<k>module</k> <k>type</k> Informal_sin_cos_sig =
+  <k>sig</k>
+    <k>val</k> cos_interval : int -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+    <k>val</k> sin_interval : int -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+  <k>end</k>;;
+
+<k>module</k> <d s=2>Informal_sin_cos</d> : Informal_sin_cos_sig = <k>struct</k>
+
+<k>open</k> <a s=3>Num</a>;;
+<k>open</k> <a s=4>Informal_float</a>;;
+<k>open</k> <a s=1>Informal_interval</a>;;
+<k>open</k> <a s=5>Informal_poly</a>;;
+<k>open</k> <a s=6>Informal_atn</a>;;
+
+<k>let</k> <k>rec</k> <d s=7>fact</d> n =
+  <k>if</k> <a s=8>sign_num</a> <a href="#L32">n</a> &lt;= 0 <k>then</k> <a s=3>Num</a>.<a s=9>num_of_int</a> 1 <k>else</k>
+    <a href="#L32">n</a> <a s=10>*/</a> <m c=0>fact</m> (<a href="#L32">n</a> <a s=12>-/</a> <a s=13>num_1</a>);;
+
+<k>let</k> <d s=14>one</d> = <a s=15>mk_small_num_float</a> 1 <k>and</k>
+    <d s=16>neg_one</d> = <a s=17>neg_float</a> (<a s=15>mk_small_num_float</a> 1);;
+
+<k>let</k> <d s=18>cos_tables</d> pp n =
+  <k>let</k> t1 = <a s=19>map</a> (<k>fun</k> i -&gt; <m c=0>fact</m> (<a s=3>Num</a>.<a s=9>num_of_int</a> (4 * <a href="#L40">i</a>))) (0 <a s=20>--</a> (<a href="#L39">n</a> / 2)) <k>and</k>
+      t2 = <a s=19>map</a> (<k>fun</k> i -&gt; <m c=0>fact</m> (<a s=3>Num</a>.<a s=9>num_of_int</a> (4 * <a href="#L41">i</a> + 2))) (0 <a s=20>--</a> ((<a href="#L39">n</a> + 1) / 2 - 1)) <k>in</k>
+  <k>let</k> f n = <a s=21>inv_interval</a> <a href="#L39">pp</a> (<a s=22>mk_num_interval</a> <a href="#L42">n</a>) <k>in</k>
+    <a s=19>map</a> <a href="#L42">f</a> <a href="#L40">t1</a>, <a s=19>map</a> <a href="#L42">f</a> <a href="#L41">t2</a>;;
+
+<c>(* Computes x^k / k! *)</c>
+<k>let</k> <k>rec</k> <d s=23>x_pow_over_fact</d> x k =
+  <k>if</k> <a href="#L46">k</a> &lt;= 0 <k>then</k> 1. <k>else</k>
+    <a href="#L46">x</a> /. (float_of_int <a href="#L46">k</a>) *. <m c=1>x_pow_over_fact</m> <a href="#L46">x</a> (<a href="#L46">k</a> - 1);;
+
+<c>(* Computes i such that x^(2(i + 1))/(2(i + 1))! &lt;= base^(-(p + 1)) and cond(i) *)</c>
+<k>let</k> <d s=25>n_of_p_cos</d> x pp cond = 
+  <k>let</k> t = (float_of_int <a s=26>Informal_nat</a>.<a s=27>arith_base</a>) ** (float_of_int (-<a href="#L51">pp</a> - 1)) <k>in</k>
+  <k>let</k> <k>rec</k> try_i i =
+    <k>let</k> _ = <k>if</k> <a href="#L53">i</a> &gt; 50 <k>then</k> failwith <g>"n_of_p_cos: cannot find i"</g> <k>else</k> () <k>in</k>
+      <k>if</k> <a href="#L51">cond</a> <a href="#L53">i</a> <k>then</k>
+	<k>let</k> r = <m c=1>x_pow_over_fact</m> <a href="#L51">x</a> (2 * (<a href="#L53">i</a> + 1)) <k>in</k>
+	  <k>if</k> <a href="#L56">r</a> &lt;= <a href="#L52">t</a> <k>then</k> <a href="#L53">i</a> <k>else</k> <a href="#L53">try_i</a> (<a href="#L53">i</a> + 1) 
+      <k>else</k>
+	<a href="#L53">try_i</a> (<a href="#L53">i</a> + 1)
+  <k>in</k>
+    <a href="#L53">try_i</a> 0;;
+
+<k>let</k> <d s=28>mk_cos_upper</d> pp =
+  <k>let</k> n = <a s=25>n_of_p_cos</a> (2.0 *. atan 1.0) <a href="#L63">pp</a> (<k>fun</k> i -&gt; <a href="#L64">i</a> <k>land</k> 1 = 0) <k>in</k>
+    <a s=18>cos_tables</a> (<a href="#L63">pp</a> + 1) <a href="#L64">n</a>;;
+
+<k>let</k> <d s=29>mk_cos_lower</d> pp =
+  <k>let</k> n = <a s=25>n_of_p_cos</a> (2.0 *. atan 1.0) <a href="#L67">pp</a> (<k>fun</k> i -&gt; <a href="#L68">i</a> <k>land</k> 1 = 1) <k>in</k>
+    <a s=18>cos_tables</a> (<a href="#L67">pp</a> + 1) <a href="#L68">n</a>;;
+
+<k>let</k> <d s=30>cos_high_raw</d> =
+  <k>let</k> tables = Array.init 21 <a s=28>mk_cos_upper</a> <k>in</k>
+  <k>let</k> one = <a s=15>mk_small_num_float</a> 1 <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = tables.(<a href="#L74">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L74">pp</a> + 1 <k>in</k>
+      <k>let</k> x4_high = <a s=31>eval_pow4_high</a> <a href="#L76">pp</a> <a href="#L74">x</a> <k>in</k>
+      <k>let</k> m, x4_low = <a s=32>eval_pow2_pow4_low</a> <a href="#L76">pp</a> <a href="#L74">x</a> <k>in</k>
+      <k>let</k> a = <a s=33>eval_high_poly_f_pos_pos</a> <a href="#L76">pp</a> <a href="#L75">cs1</a> <a href="#L77">x4_high</a> <k>in</k>
+      <k>let</k> b = <a s=34>eval_low_poly_f_pos_pos</a> <a href="#L76">pp</a> cs2 x4_low <k>in</k>
+      <k>let</k> n = <a s=35>mul_float_lo</a> <a href="#L76">pp</a> <a href="#L78">m</a> <a href="#L80">b</a> <k>in</k>
+      <k>let</k> r = <a s=36>sub_float_hi</a> <a href="#L76">pp</a> <a href="#L79">a</a> <a href="#L81">n</a> <k>in</k>
+	<k>if</k> <a s=37>le_float</a> <a href="#L82">r</a> <a href="#L73">one</a> <k>then</k> <a href="#L82">r</a> <k>else</k> <a href="#L73">one</a>;;
+
+<k>let</k> <d s=38>cos_low_raw</d> =
+  <k>let</k> tables = Array.init 21 <a s=29>mk_cos_lower</a> <k>in</k>
+  <k>let</k> neg_one = <a s=17>neg_float</a> (<a s=15>mk_small_num_float</a> 1) <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> cs1, cs2 = tables.(<a href="#L88">pp</a>) <k>in</k>
+      <k>let</k> pp = <a href="#L88">pp</a> + 1 <k>in</k>
+      <k>let</k> m, x4_high = <a s=39>eval_pow2_pow4_high</a> <a href="#L90">pp</a> <a href="#L88">x</a> <k>in</k>
+      <k>let</k> x4_low = <a s=40>eval_pow4_low</a> <a href="#L90">pp</a> <a href="#L88">x</a> <k>in</k>
+      <k>let</k> a = <a s=34>eval_low_poly_f_pos_pos</a> <a href="#L90">pp</a> <a href="#L89">cs1</a> <a href="#L92">x4_low</a> <k>in</k>
+      <k>let</k> b = <a s=33>eval_high_poly_f_pos_pos</a> <a href="#L90">pp</a> cs2 x4_high <k>in</k>
+      <k>let</k> n = <a s=41>mul_float_hi</a> <a href="#L90">pp</a> <a href="#L91">m</a> <a href="#L94">b</a> <k>in</k>
+      <k>let</k> r = <a s=42>sub_float_lo</a> <a href="#L90">pp</a> <a href="#L93">a</a> <a href="#L95">n</a> <k>in</k>
+	<k>if</k> <a s=37>le_float</a> <a href="#L87">neg_one</a> <a href="#L96">r</a> <k>then</k> <a href="#L96">r</a> <k>else</k> <a href="#L87">neg_one</a>;;
+
+<c>(* 2 * pi *)</c>
+<k>let</k> <d s=43>two_pi_array</d> =
+  <k>let</k> n = Array.length <a s=44>pi_approx_array</a> <k>in</k>
+  <k>let</k> pi = pi_approx_array.(<a href="#L101">n</a> - 1) <k>in</k>
+  <k>let</k> two_pi = <a s=45>mul_interval</a> <a href="#L101">n</a> (<a s=46>mk_small_num_interval</a> 2) <a href="#L102">pi</a> <k>in</k>
+    Array.init (<a href="#L101">n</a> - 1) (<k>fun</k> i -&gt; <k>if</k> <a href="#L104">i</a> = 0 <k>then</k> <a s=47>zero_interval</a> <k>else</k> <a s=48>round_interval</a> <a href="#L104">i</a> <a href="#L103">two_pi</a>);;
+	
+<c>(* (3 * pi) / 2 *)</c>
+<k>let</k> <d s=49>pi32_array</d> =
+  <k>let</k> n = Array.length <a s=44>pi_approx_array</a> <k>in</k>
+  <k>let</k> pi = pi_approx_array.(<a href="#L108">n</a> - 1) <k>in</k>
+  <k>let</k> three = <a s=46>mk_small_num_interval</a> 3 <k>in</k>
+  <k>let</k> two = <a s=46>mk_small_num_interval</a> 2 <k>in</k>
+  <k>let</k> pi32 = <a s=50>div_interval</a> <a href="#L108">n</a> (<a s=45>mul_interval</a> <a href="#L108">n</a> <a href="#L110">three</a> <a href="#L109">pi</a>) <a href="#L111">two</a> <k>in</k>
+    Array.init (<a href="#L108">n</a> - 1) (<k>fun</k> i -&gt; <k>if</k> <a href="#L113">i</a> = 0 <k>then</k> <a s=47>zero_interval</a> <k>else</k> <a s=48>round_interval</a> <a href="#L113">i</a> <a href="#L112">pi32</a>);;
+
+<c>(* -pi *)</c>
+<k>let</k> <d s=51>neg_pi_array</d> = 
+  <k>let</k> n = Array.length <a s=44>pi_approx_array</a> <k>in</k>
+    Array.init <a href="#L117">n</a> (<k>fun</k> i -&gt; <a s=52>neg_interval</a> pi_approx_array.(<a href="#L118">i</a>));;
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Reduction procedures           *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>let</k> <d s=53>eval_high_0_pi</d> pp x =
+  <k>let</k> pi2 = pi2_approx_array.(<a href="#L125">pp</a>) <k>in</k>
+    <k>if</k> not (<a s=54>ge_interval</a> <a href="#L125">x</a> <a href="#L126">pi2</a>) <k>then</k>
+      <a s=30>cos_high_raw</a> <a href="#L125">pp</a> <a href="#L125">x</a>
+    <k>else</k>
+      <k>let</k> pi = pi_approx_array.(<a href="#L125">pp</a>) <k>in</k>
+      <k>let</k> hi = snd (<a s=55>dest_interval</a> <a href="#L130">pi</a>) <k>in</k>
+      <k>let</k> t = <a s=36>sub_float_hi</a> <a href="#L125">pp</a> <a href="#L131">hi</a> <a href="#L125">x</a> <k>in</k>
+	<k>if</k> not (<a s=56>le_interval</a> <a href="#L132">t</a> <a href="#L130">pi</a>) <k>then</k>
+	  <m c=2>one</m>
+	<k>else</k>
+	  <k>let</k> r = <a s=38>cos_low_raw</a> <a href="#L125">pp</a> <a href="#L132">t</a> <k>in</k>
+	    <a s=17>neg_float</a> <a href="#L136">r</a>;;
+
+<k>let</k> <d s=58>eval_low_0_pi</d> pp x =
+  <k>let</k> pi2 = pi2_approx_array.(<a href="#L139">pp</a>) <k>in</k>
+    <k>if</k> not (<a s=54>ge_interval</a> <a href="#L139">x</a> <a href="#L140">pi2</a>) <k>then</k>
+      <a s=38>cos_low_raw</a> <a href="#L139">pp</a> <a href="#L139">x</a>
+    <k>else</k>
+      <k>let</k> pi = pi_approx_array.(<a href="#L139">pp</a>) <k>in</k>
+      <k>let</k> lo = fst (<a s=55>dest_interval</a> <a href="#L144">pi</a>) <k>in</k>
+      <k>let</k> t = <a s=42>sub_float_lo</a> <a href="#L139">pp</a> <a href="#L145">lo</a> <a href="#L139">x</a> <k>in</k>
+	<k>if</k> not (<a s=59>ge0_float</a> <a href="#L146">t</a>) <k>then</k>
+	  <a s=16>neg_one</a>
+	<k>else</k>
+	  <k>let</k> r = <a s=30>cos_high_raw</a> <a href="#L139">pp</a> <a href="#L146">t</a> <k>in</k>
+	    <a s=17>neg_float</a> <a href="#L150">r</a>;;
+
+<k>let</k> <d s=60>eval_high_neg_pi_0</d> pp x =
+  <k>let</k> y = <a s=17>neg_float</a> <a href="#L153">x</a> <k>in</k>
+    <a s=53>eval_high_0_pi</a> <a href="#L153">pp</a> <a href="#L154">y</a>;;
+
+<k>let</k> <d s=61>eval_low_neg_pi_0</d> pp x =
+  <k>let</k> y = <a s=17>neg_float</a> <a href="#L157">x</a> <k>in</k>
+    <a s=58>eval_low_0_pi</a> <a href="#L157">pp</a> <a href="#L158">y</a>;;
+	  
+<k>let</k> <d s=62>eval_high_pi_2pi</d> pp x =
+  <k>let</k> pi32_lo = fst (<a s=55>dest_interval</a> pi32_array.(<a href="#L161">pp</a>)) <k>in</k>
+    <k>if</k> <a s=37>le_float</a> <a href="#L161">x</a> <a href="#L162">pi32_lo</a> <k>then</k>
+      <k>let</k> pi = pi_approx_array.(<a href="#L161">pp</a>) <k>in</k>
+      <k>let</k> lo = fst (<a s=55>dest_interval</a> <a href="#L164">pi</a>) <k>in</k>
+      <k>let</k> t = <a s=36>sub_float_hi</a> <a href="#L161">pp</a> <a href="#L161">x</a> <a href="#L165">lo</a> <k>in</k>
+	<k>if</k> not (<a s=56>le_interval</a> <a href="#L166">t</a> <a href="#L164">pi</a>) <k>then</k>
+	  <m c=2>one</m>
+	<k>else</k>
+	  <k>let</k> r = <a s=38>cos_low_raw</a> <a href="#L161">pp</a> <a href="#L166">t</a> <k>in</k>
+	    <a s=17>neg_float</a> <a href="#L170">r</a>
+    <k>else</k>
+      <k>let</k> two_pi = two_pi_array.(<a href="#L161">pp</a>) <k>in</k>
+      <k>let</k> lo = fst (<a s=55>dest_interval</a> <a href="#L173">two_pi</a>) <k>in</k>
+      <k>let</k> t = <a s=36>sub_float_hi</a> <a href="#L161">pp</a> <a href="#L174">lo</a> <a href="#L161">x</a> <k>in</k>
+	<k>if</k> not (<a s=59>ge0_float</a> <a href="#L175">t</a>) <k>then</k>
+	  <m c=2>one</m>
+	<k>else</k>
+	  <a s=30>cos_high_raw</a> <a href="#L161">pp</a> <a href="#L175">t</a>;;
+
+<k>let</k> <d s=63>eval_low_pi_2pi</d> pp x =
+  <k>let</k> pi = pi_approx_array.(<a href="#L181">pp</a>) <k>in</k>
+  <k>let</k> pi32_lo = fst (<a s=55>dest_interval</a> pi32_array.(<a href="#L181">pp</a>)) <k>in</k>
+    <k>if</k> <a s=37>le_float</a> <a href="#L181">x</a> <a href="#L183">pi32_lo</a> <k>then</k>
+      <k>let</k> hi = snd (<a s=55>dest_interval</a> <a href="#L182">pi</a>) <k>in</k>
+      <k>let</k> t = <a s=42>sub_float_lo</a> <a href="#L181">pp</a> <a href="#L181">x</a> <a href="#L185">hi</a> <k>in</k>
+	<k>if</k> not (<a s=59>ge0_float</a> <a href="#L186">t</a>) <k>then</k>
+	  <a s=16>neg_one</a>
+	<k>else</k>
+	  <k>let</k> r = <a s=30>cos_high_raw</a> <a href="#L181">pp</a> <a href="#L186">t</a> <k>in</k>
+	    <a s=17>neg_float</a> <a href="#L190">r</a>
+    <k>else</k>
+      <k>let</k> two_pi = two_pi_array.(<a href="#L181">pp</a>) <k>in</k>
+      <k>let</k> hi = snd (<a s=55>dest_interval</a> <a href="#L193">two_pi</a>) <k>in</k>
+      <k>let</k> t = <a s=36>sub_float_hi</a> <a href="#L181">pp</a> <a href="#L194">hi</a> <a href="#L181">x</a> <k>in</k>
+	<k>if</k> not (<a s=56>le_interval</a> <a href="#L195">t</a> <a href="#L182">pi</a>) <k>then</k>
+	  <a s=16>neg_one</a>
+	<k>else</k>
+	  <a s=38>cos_low_raw</a> <a href="#L181">pp</a> <a href="#L195">t</a>;;
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Interval reduction             *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>exception</k> Correction_failed;;
+
+<k>let</k> <d s=64>get_i</d> =
+  <k>let</k> f_pi = 3.14159265358979323846 <k>and</k>
+      f_2_pi = 6.28318530717958647693 <k>in</k>
+    <k>fun</k> f -&gt;
+      <k>let</k> x = <a s=65>float_of_ifloat</a> <a href="#L211">f</a> <k>in</k>
+      <k>let</k> k0 = -int_of_float (<a href="#L212">x</a> /. <a href="#L210">f_2_pi</a>) <k>in</k>
+      <k>let</k> y = <a href="#L212">x</a> +. float_of_int <a href="#L213">k0</a> *. <a href="#L210">f_2_pi</a> <k>in</k>
+	<k>if</k> <a href="#L214">y</a> &lt; -.<a href="#L209">f_pi</a> <k>then</k> <a href="#L213">k0</a> + 1
+	<k>else</k> <k>if</k> <a href="#L214">y</a> &gt; <a href="#L209">f_pi</a> <k>then</k> <a href="#L213">k0</a> - 1 
+	<k>else</k> <a href="#L213">k0</a>;;
+
+<k>let</k> <d s=66>reduction_zero</d> a b = <a href="#L219">a</a>, <a href="#L219">b</a>;;
+
+<k>let</k> <d s=67>reduction_neg</d> pp i a b =
+  <k>let</k> _ = <k>assert</k> (<a href="#L221">i</a> &lt; 0) <k>in</k>
+  <k>let</k> z = <a s=15>mk_small_num_float</a> (-<a href="#L221">i</a>) <k>in</k>
+  <k>let</k> lo, hi = <a s=55>dest_interval</a> two_pi_array.(<a href="#L221">pp</a>) <k>in</k>
+  <k>let</k> m = <a s=41>mul_float_hi</a> <a href="#L221">pp</a> <a href="#L223">z</a> hi <k>in</k>
+  <k>let</k> n = <a s=35>mul_float_lo</a> <a href="#L221">pp</a> <a href="#L223">z</a> <a href="#L224">lo</a> <k>in</k>
+  <k>let</k> a1 = <a s=42>sub_float_lo</a> <a href="#L221">pp</a> <a href="#L221">a</a> <a href="#L225">m</a> <k>in</k>
+  <k>let</k> b1 = <a s=36>sub_float_hi</a> <a href="#L221">pp</a> <a href="#L221">b</a> <a href="#L226">n</a> <k>in</k>
+    <a href="#L227">a1</a>, <a href="#L228">b1</a>;;
+
+<k>let</k> <d s=68>reduction_pos</d> pp i a b =
+  <k>let</k> _ = <k>assert</k> (<a href="#L231">i</a> &gt;= 0) <k>in</k>
+  <k>let</k> z = <a s=15>mk_small_num_float</a> <a href="#L231">i</a> <k>in</k>
+  <k>let</k> lo, hi = <a s=55>dest_interval</a> two_pi_array.(<a href="#L231">pp</a>) <k>in</k>
+  <k>let</k> m = <a s=35>mul_float_lo</a> <a href="#L231">pp</a> <a href="#L233">z</a> <a href="#L234">lo</a> <k>in</k>
+  <k>let</k> n = <a s=41>mul_float_hi</a> <a href="#L231">pp</a> <a href="#L233">z</a> hi <k>in</k>
+  <k>let</k> a1 = <a s=69>add_float_lo</a> <a href="#L231">pp</a> <a href="#L231">a</a> <a href="#L235">m</a> <k>in</k>
+  <k>let</k> b1 = <a s=70>add_float_hi</a> <a href="#L231">pp</a> <a href="#L231">b</a> <a href="#L236">n</a> <k>in</k>
+    <a href="#L237">a1</a>, <a href="#L238">b1</a>;;
+
+<k>let</k> <d s=71>correct_neg_pi</d> pp a1 b1 =
+  <k>let</k> lo, hi = <a s=55>dest_interval</a> two_pi_array.(<a href="#L241">pp</a>) <k>in</k>
+  <k>let</k> a2 = <a s=69>add_float_lo</a> <a href="#L241">pp</a> <a href="#L241">a1</a> <a href="#L242">lo</a> <k>in</k>
+  <k>let</k> b2 = <a s=70>add_float_hi</a> <a href="#L241">pp</a> <a href="#L241">b1</a> hi <k>in</k>
+    <a href="#L243">a2</a>, <a href="#L244">b2</a>;;
+
+<k>let</k> <d s=72>correct_pi</d> pp a1 =
+  <k>let</k> pi = pi_approx_array.(<a href="#L247">pp</a>) <k>in</k>
+    <k>if</k> <a s=56>le_interval</a> <a href="#L247">a1</a> <a href="#L248">pi</a> <k>then</k>
+      <a href="#L247">a1</a>
+    <k>else</k>
+      fst (<a s=55>dest_interval</a> <a href="#L248">pi</a>);;
+
+<k>let</k> <d s=73>correct_ab_sum</d> pp a1 b1 =
+  <k>let</k> lo, hi = <a s=55>dest_interval</a> two_pi_array.(<a href="#L254">pp</a>) <k>in</k>
+  <k>let</k> n = <a s=70>add_float_hi</a> <a href="#L254">pp</a> <a href="#L254">a1</a> <a href="#L254">b1</a> <k>in</k>
+    <k>if</k> <a s=37>le_float</a> <a href="#L256">n</a> <a href="#L255">lo</a> <k>then</k>
+      -1, <a href="#L254">b1</a>
+    <k>else</k>
+      <k>let</k> m = <a s=69>add_float_lo</a> <a href="#L254">pp</a> <a href="#L254">a1</a> <a href="#L254">b1</a> <k>in</k>
+	<k>if</k> <a s=37>le_float</a> hi <a href="#L260">m</a> <k>then</k>
+	  1, <a href="#L254">b1</a>
+	<k>else</k>
+	  <k>let</k> t = <a s=36>sub_float_hi</a> <a href="#L254">pp</a> hi <a href="#L255">lo</a> <k>in</k>
+	  <k>let</k> r = <a s=36>sub_float_hi</a> <a href="#L254">pp</a> <a href="#L256">n</a> <a href="#L260">m</a> <k>in</k>
+	  <k>let</k> z = <a s=70>add_float_hi</a> <a href="#L254">pp</a> <a href="#L265">r</a> <a href="#L264">t</a> <k>in</k>
+	    1, <a s=70>add_float_hi</a> <a href="#L254">pp</a> <a href="#L254">b1</a> <a href="#L266">z</a>;;
+
+<c>(* ----------------------------------- *)</c>
+<c>(* The main evaluation function        *)</c>
+<c>(* ----------------------------------- *)</c>
+
+<k>let</k> <d s=74>cos_interval</d> pp x_int =
+  <k>let</k> a, b = <a s=55>dest_interval</a> <a href="#L273">x_int</a> <k>in</k>
+    <k>try</k>
+      <c>(* Reduce the interval of x *)</c>
+      <k>let</k> i = <a s=64>get_i</a> <a href="#L274">a</a> <k>in</k>
+      <k>let</k> a1, b1 =
+	<k>if</k> <a href="#L277">i</a> = 0 <k>then</k> <a s=66>reduction_zero</a> <a href="#L274">a</a> <a s=75>b</a>
+	<k>else</k> <k>if</k> <a href="#L277">i</a> &lt; 0 <k>then</k> <a s=67>reduction_neg</a> <a href="#L273">pp</a> <a href="#L277">i</a> <a href="#L274">a</a> <a s=75>b</a>
+	<k>else</k> <a s=68>reduction_pos</a> <a href="#L273">pp</a> <a href="#L277">i</a> <a href="#L274">a</a> <a s=75>b</a> <k>in</k>
+
+      <c>(* Correct the value of a1 if a1 &lt; -pi *)</c>
+      <k>let</k> neg_pi = neg_pi_array.(<a href="#L273">pp</a>) <k>in</k>
+      <k>let</k> a1, b1 =
+	<k>if</k> <a s=54>ge_interval</a> <a href="#L278">a1</a> <a href="#L284">neg_pi</a> <k>then</k>
+	  <a href="#L278">a1</a>, <a href="#L285">b1</a>
+	<k>else</k>
+	  <k>let</k> a1', b1' = <a s=71>correct_neg_pi</a> <a href="#L273">pp</a> <a href="#L278">a1</a> <a href="#L285">b1</a> <k>in</k>
+	    <k>if</k> not (<a s=54>ge_interval</a> <a href="#L289">a1'</a> <a href="#L284">neg_pi</a>) <k>then</k>
+	      raise Correction_failed
+	    <k>else</k>
+	      <a href="#L289">a1'</a>, b1' <k>in</k>
+
+      <c>(* Make sure that a1 &lt;= pi *)</c>
+      <k>let</k> a1 = <a s=72>correct_pi</a> <a href="#L273">pp</a> <a href="#L285">a1</a> <k>in</k>
+      <k>let</k> a1_case = <k>if</k> <a s=59>ge0_float</a> <a href="#L296">a1</a> <k>then</k> 1 <k>else</k> -1 <k>in</k>
+	<k>if</k> <a href="#L297">a1_case</a> &gt; 0 <k>then</k>
+	  <c>(* a1 in [0, pi] *)</c>
+	  <k>let</k> ab_sum_case, b1 = <a s=73>correct_ab_sum</a> <a href="#L273">pp</a> <a href="#L296">a1</a> <a href="#L300">b1</a> <k>in</k>
+	  <k>let</k> flag_b_pi = <a s=56>le_interval</a> b1 pi_approx_array.(<a href="#L273">pp</a>) <k>in</k>
+	  <k>let</k> flag_b_2pi = <a s=56>le_interval</a> b1 two_pi_array.(<a href="#L273">pp</a>) <k>in</k>
+	    <k>if</k> <a href="#L301">flag_b_pi</a> <k>then</k>
+	      <c>(* b1 in [0, pi] *)</c>
+	      <k>let</k> low = <a s=58>eval_low_0_pi</a> <a href="#L273">pp</a> b1 <k>and</k>
+		  high = <a s=53>eval_high_0_pi</a> <a href="#L273">pp</a> <a href="#L296">a1</a> <k>in</k>
+		<m c=3>mk_interval</m> (<a href="#L305">low</a>, <a href="#L306">high</a>)
+	    <k>else</k> <k>if</k> <a href="#L300">ab_sum_case</a> &lt; 0 <k>then</k>
+	      <c>(* a1 + b1 &lt;= 2 * pi *)</c>
+	      <k>let</k> high = <a s=53>eval_high_0_pi</a> <a href="#L273">pp</a> <a href="#L296">a1</a> <k>in</k>
+		<m c=3>mk_interval</m> (<a s=16>neg_one</a>, <a href="#L310">high</a>)
+	    <k>else</k> <k>if</k> <a href="#L300">ab_sum_case</a> &gt; 0 &amp;&amp; <a href="#L302">flag_b_2pi</a> <k>then</k>
+	      <c>(* a1 + b1 &gt;= 2 * pi /\ b1 &lt;= 2 * pi *)</c>
+	      <k>let</k> high = <a s=62>eval_high_pi_2pi</a> <a href="#L273">pp</a> b1 <k>in</k>
+		<m c=3>mk_interval</m> (<a s=16>neg_one</a>, <a href="#L314">high</a>)
+	    <k>else</k>
+	      <m c=3>mk_interval</m> (<a s=16>neg_one</a>, <m c=2>one</m>)
+	<k>else</k>
+	  <c>(* a1 in [-pi, 0] *)</c>
+	  <k>if</k> <a s=78>le0_float</a> b1 <k>then</k>
+	    <c>(* b1 &lt;= 0 *)</c>
+	    <k>let</k> low = <a s=61>eval_low_neg_pi_0</a> <a href="#L273">pp</a> <a href="#L296">a1</a> <k>and</k>
+		high = <a s=60>eval_high_neg_pi_0</a> <a href="#L273">pp</a> b1 <k>in</k>
+	      <m c=3>mk_interval</m> (<a href="#L322">low</a>, <a href="#L323">high</a>)
+	  <k>else</k>
+	    <c>(* b1 &gt;= 0 *)</c>
+	    <k>let</k> b2 = <a s=17>neg_float</a> b1 <k>in</k>
+	      <k>if</k> <a s=37>le_float</a> <a href="#L296">a1</a> <a href="#L327">b2</a> <k>then</k>
+		<c>(* a1 &lt;= -b1 *)</c>
+		<k>let</k> low = <a s=61>eval_low_neg_pi_0</a> <a href="#L273">pp</a> <a href="#L296">a1</a> <k>in</k>
+		  <m c=3>mk_interval</m> (<a href="#L330">low</a>, <m c=2>one</m>)
+	      <k>else</k>
+		<c>(* a1 &gt;= -b1 *)</c>
+		<k>if</k> <a s=56>le_interval</a> b1 pi_approx_array.(<a href="#L273">pp</a>) <k>then</k>
+		  <c>(* b1 &lt;= pi *)</c>
+		  <k>let</k> low = <a s=58>eval_low_0_pi</a> <a href="#L273">pp</a> b1 <k>in</k>
+		    <m c=3>mk_interval</m> (<a href="#L336">low</a>, <m c=2>one</m>)
+		<k>else</k>
+		  <m c=3>mk_interval</m> (<a s=16>neg_one</a>, <m c=2>one</m>)
+    <k>with</k> Correction_failed -&gt; 
+      <k>let</k> _ = <a s=79>warn</a> <k>true</k> (Printf.sprintf <g>"cos_interval: reduction failed"</g>) <k>in</k>
+	<m c=3>mk_interval</m> (<a s=16>neg_one</a>, <m c=2>one</m>);;
+
+<c>(* ---------------------------- *)</c>
+<c>(* sin evaluation               *)</c>
+<c>(* ---------------------------- *)</c>
+
+<k>let</k> <d s=80>translate_pi2</d> pp x_int =
+  <k>let</k> a, b = <a s=55>dest_interval</a> <a href="#L348">x_int</a> <k>in</k>
+  <k>let</k> lo, hi = <a s=55>dest_interval</a> pi2_approx_array.(<a href="#L348">pp</a>) <k>in</k>
+  <k>let</k> a1 = <a s=42>sub_float_lo</a> <a href="#L348">pp</a> <a href="#L349">a</a> hi <k>in</k>
+  <k>let</k> b1 = <a s=36>sub_float_hi</a> <a href="#L348">pp</a> <a s=75>b</a> <a href="#L350">lo</a> <k>in</k>
+    <m c=3>mk_interval</m> (<a href="#L351">a1</a>, <a href="#L352">b1</a>);;
+
+<k>let</k> <d s=81>sin_interval</d> pp x_int =
+  <k>let</k> x_pi2 = <a s=80>translate_pi2</a> <a href="#L355">pp</a> <a href="#L355">x_int</a> <k>in</k>
+    <a s=74>cos_interval</a> <a href="#L355">pp</a> <a href="#L356">x_pi2</a>;;
+
+<k>end</k>;;
+
+
+<c>(*
+(*****)
+
+open Informal_float;;
+open Informal_interval;;
+
+let pp = 8;;
+
+let n = -10000;;
+
+let a = 3 and
+    b = 5;;
+
+let x = mk_interval (mk_float (Num.num_of_int a) 0, mk_float (Num.num_of_int b) 0);;
+let y = mk_interval (mk_float (Num.num_of_int (-a)) 0, mk_float (Num.num_of_int b) 0);;
+let z = mk_interval (mk_float (Num.num_of_int (-b)) 0, mk_float (Num.num_of_int a) 0);;
+let u = mk_interval (mk_float (Num.num_of_int (-3)) 0, mk_float (Num.num_of_int (-2)) 0);;
+
+abs_interval x;;
+abs_interval y;;
+abs_interval z;;
+abs_interval u;;
+
+let x = mk_interval (mk_float (Num.num_of_int a) 0, mk_float (Num.num_of_int b) 0);;
+let x_th = (ASSUME o Interval_arith.mk_interval `x:real` o mk_pair)
+  (More_float.mk_float a 0, More_float.mk_float b 0);;
+
+
+Sin_eval.float_interval_sin pp x_th;;
+sin_interval pp x;;
+
+Sin_eval.float_interval_sin 10 Float_atn.pi_approx_array.(10);;
+sin_interval 10 pi_approx_array.(10);;
+
+
+Cos_bounds_eval.float_cos_high_raw pp x_tm;;
+cos_high_raw pp x;;
+
+Cos_bounds_eval.float_cos_low_raw pp x_tm;;
+cos_low_raw pp x;;
+
+
+let t1, t2 = cos_tables 3 3;;
+
+#install_printer print_ifloat;;
+#install_printer print_interval;;
+t1;;
+t2;;
+
+
+let dest i =
+  let lo, hi = dest_interval i in
+    dest_float lo, dest_float hi;;
+
+map dest t1;;
+map dest t2;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[382,"informal_interval.hl.html"],[388,""],[464,"../../bignum_zarith.ml.html"],[381,"informal_float.hl.html"],[386,"informal_poly.hl.html"],[378,"informal_atn.hl.html"],[493,"../../lib.ml.html"],[385,"informal_nat.hl.html"],[520,"../../trivia.ml.html"],[517,"../../tactics.ml.html"],[373,"../arith/interval_arith.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,51,0],[2,24,0],[3,9,0],[4,69,0],[5,31,0],[6,27,0],[2,32,1],[3,75,23],[3,12,3],[3,132,39],[6,62,5],[3,128,37],[7,396,69],[2,36,2],[4,101,6],[2,37,3],[4,222,25],[2,39,4],[7,48,12],[7,188,33],[1,187,20],[1,70,4],[2,46,5],[6,73,7],[2,51,6],[8,56,0],[8,63,1],[2,63,7],[2,67,8],[2,71,9],[5,91,6],[5,103,9],[5,44,2],[5,65,3],[4,297,37],[4,419,46],[4,261,32],[2,85,10],[5,99,8],[5,95,7],[4,311,38],[4,418,45],[2,100,11],[6,165,16],[1,116,18],[1,73,5],[1,77,7],[1,83,11],[2,107,12],[1,157,19],[2,116,13],[1,99,13],[2,125,14],[1,222,23],[1,81,10],[1,219,22],[9,60,9],[2,139,15],[4,245,30],[2,153,16],[2,157,17],[2,161,18],[2,181,19],[2,208,20],[4,119,15],[2,219,21],[2,221,22],[2,231,23],[4,368,43],[4,392,44],[2,241,24],[2,247,25],[2,254,26],[2,273,27],[10,982,124],[1,67,3],[11,67,15],[4,242,29],[7,443,81],[2,348,28],[2,355,29]];window.HOLDOC_SETS=[[7,11],[23,24],[14,57],[76,77]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

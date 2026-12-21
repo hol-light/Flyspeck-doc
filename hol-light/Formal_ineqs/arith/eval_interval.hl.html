@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/arith/eval_interval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/arith/eval_interval.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/arith/eval_interval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (14)</summary><ul class="outline"><li class="k-module"><a href="#L25" title="Eval_interval">Eval_interval</a></li>
+<li class="k-value"><a href="#L42" title="Eval_interval.mk_float_interval_decimal">mk_float_interval_decimal</a></li>
+<li class="k-value"><a href="#L54" title="Eval_interval.unary_interval_operations">unary_interval_operations</a></li>
+<li class="k-value"><a href="#L75" title="Eval_interval.binary_interval_operations">binary_interval_operations</a></li>
+<li class="k-value"><a href="#L86" title="Eval_interval.interval_constants">interval_constants</a></li>
+<li class="k-value"><a href="#L108" title="Eval_interval.eval_interval_fun">eval_interval_fun</a></li>
+<li class="k-value"><a href="#L126" title="Eval_interval.eval_constants">eval_constants</a></li>
+<li class="k-value"><a href="#L160" title="Eval_interval.build_interval_fun">build_interval_fun</a></li>
+<li class="k-value"><a href="#L203" title="Eval_interval.replace_subexpr">replace_subexpr</a></li>
+<li class="k-value"><a href="#L225" title="Eval_interval.is_leaf">is_leaf</a></li>
+<li class="k-value"><a href="#L232" title="Eval_interval.find_and_replace_all">find_and_replace_all</a></li>
+<li class="k-value"><a href="#L262" title="Eval_interval.eval_interval_fun_list">eval_interval_fun_list</a></li>
+<li class="k-value"><a href="#L276" title="Eval_interval.interval_to_float_interval">interval_to_float_interval</a></li>
+<li class="k-value"><a href="#L298" title="Eval_interval.add_constant_interval">add_constant_interval</a></li></ul></details>
+<details open><summary>Loads (11)</summary><ul><li><a href="float_pow.hl.html">Formal_ineqs/arith/float_pow.hl</a></li><li><a href="more_float.hl.html">Formal_ineqs/arith/more_float.hl</a></li><li><a href="../trig/exp_eval.hl.html">Formal_ineqs/trig/exp_eval.hl</a></li><li><a href="../trig/log_eval.hl.html">Formal_ineqs/trig/log_eval.hl</a></li><li><a href="../trig/atn_eval.hl.html">Formal_ineqs/trig/atn_eval.hl</a></li><li><a href="../trig/asn_acs_eval.hl.html">Formal_ineqs/trig/asn_acs_eval.hl</a></li><li><a href="../trig/cos_eval.hl.html">Formal_ineqs/trig/cos_eval.hl</a></li><li><a href="../trig/sin_eval.hl.html">Formal_ineqs/trig/sin_eval.hl</a></li><li><a href="../trig/matan_eval.hl.html">Formal_ineqs/trig/matan_eval.hl</a></li><li><a href="../misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../taylor/m_taylor.hl.html">HOL Light: Formal_ineqs/taylor/m_taylor.hl</a></li><li><a href="../verifier/m_verifier_build.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_build.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="305"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Formal interval evaluation of arithmetic expressions                       *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="float_pow.hl.html"><g>"Formal_ineqs/arith/float_pow.hl"</g></a>;;
+<a s=0>needs</a> <a href="more_float.hl.html"><g>"Formal_ineqs/arith/more_float.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/exp_eval.hl.html"><g>"Formal_ineqs/trig/exp_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/log_eval.hl.html"><g>"Formal_ineqs/trig/log_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/atn_eval.hl.html"><g>"Formal_ineqs/trig/atn_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/asn_acs_eval.hl.html"><g>"Formal_ineqs/trig/asn_acs_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/cos_eval.hl.html"><g>"Formal_ineqs/trig/cos_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/sin_eval.hl.html"><g>"Formal_ineqs/trig/sin_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../trig/matan_eval.hl.html"><g>"Formal_ineqs/trig/matan_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+
+<k>module</k> <d s=1>Eval_interval</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Interval_arith</a>;;
+<k>open</k> <a s=4>Arith_float</a>;;
+<k>open</k> <a s=5>Float_pow</a>;;
+<k>open</k> <a s=6>Exp_eval</a>;;
+<k>open</k> <a s=7>Log_eval</a>;;
+<k>open</k> <a s=8>Atn_eval</a>;;
+<k>open</k> <a s=9>Asn_acs_eval</a>;;
+<k>open</k> <a s=10>Cos_eval</a>;;
+<k>open</k> <a s=11>Sin_eval</a>;;
+<k>open</k> <a s=12>Matan_eval</a>;;
+<k>open</k> <a s=13>More_float</a>;;
+<k>open</k> <a s=14>Misc_vars</a>;;
+
+<c>(* Creates an interval approximation of the given decimal term *)</c>
+<k>let</k> <d s=15>mk_float_interval_decimal</d> =
+  <k>let</k> DECIMAL' = <a s=16>SPEC_ALL</a> <a s=17>DECIMAL</a> <k>in</k>
+    <k>fun</k> pp decimal_tm -&gt;
+      <k>let</k> n_tm, d_tm = <a s=18>dest_binary</a> <g>"DECIMAL"</g> <a href="#L44">decimal_tm</a> <k>in</k>
+      <k>let</k> n, d = <a s=19>dest_numeral</a> <a href="#L45">n_tm</a>, <a s=19>dest_numeral</a> d_tm <k>in</k>
+      <k>let</k> n_int, d_int = <a s=20>mk_float_interval_num</a> <a href="#L46">n</a>, <a s=20>mk_float_interval_num</a> d <k>in</k>
+      <k>let</k> int = <a s=21>float_interval_div</a> <a href="#L44">pp</a> <a href="#L47">n_int</a> d_int <k>in</k>
+      <k>let</k> eq_th = <a s=22>INST</a>[<a href="#L45">n_tm</a>, <a s=23>x_var_num</a>; d_tm, <a s=24>y_var_num</a>] <a href="#L43">DECIMAL'</a> <k>in</k>
+	<a s=25>norm_interval</a> <a href="#L48">int</a> <a href="#L49">eq_th</a>;;
+
+
+<c>(* Unary interval operations *)</c>
+<k>let</k> <d s=26>unary_interval_operations</d> = 
+  <k>let</k> table = Hashtbl.create 10 <k>in</k>
+  <k>let</k> add = Hashtbl.add <k>in</k>
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<m c=0>--</m>`</t> (<k>fun</k> pp -&gt; <a s=29>float_interval_neg</a>);
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<m c=1>abs</m>`</t> (<k>fun</k> pp -&gt; <a s=32>float_interval_abs</a>);
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=33>inv</a>`</t> <a s=34>float_interval_inv</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=35>sqrt</a>`</t> <a s=36>float_interval_sqrt</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=37>exp</a>`</t> <a s=38>float_interval_exp</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=39>log</a>`</t> <a s=40>float_interval_log</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=41>atn</a>`</t> <a s=42>float_interval_atn</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=43>acs</a>`</t> <a s=44>float_interval_acs</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=45>asn</a>`</t> <a s=46>float_interval_asn</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=47>sin</a>`</t> <a s=48>float_interval_sin</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=49>cos</a>`</t> <a s=50>float_interval_cos</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<m c=2>matan</m>`</t> <a s=53>float_interval_matan</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=54>dmatan</a>`</t> <a s=55>float_interval_dmatan</a>;
+    <a href="#L56">add</a> <a href="#L55">table</a> <t>`<a s=56>ddmatan</a>`</t> <a s=57>float_interval_ddmatan</a>;
+    <a href="#L55">table</a>;;
+
+
+<c>(* Binary interval operations *)</c>
+<k>let</k> <d s=58>binary_interval_operations</d> = 
+  <k>let</k> table = Hashtbl.create 10 <k>in</k>
+  <k>let</k> add = Hashtbl.add <k>in</k>
+    <a href="#L77">add</a> <a href="#L76">table</a> <t>`<m c=3>+</m>`</t> <a s=62>float_interval_add</a>;
+    <a href="#L77">add</a> <a href="#L76">table</a> <t>`<m c=4>-</m>`</t> <a s=67>float_interval_sub</a>;
+    <a href="#L77">add</a> <a href="#L76">table</a> <t>`<m c=5>*</m>`</t> <a s=71>float_interval_mul</a>;
+    <a href="#L77">add</a> <a href="#L76">table</a> <t>`<m c=6>/</m>`</t> <a s=21>float_interval_div</a>;
+    <a href="#L76">table</a>;;
+
+
+<c>(* Interval approximations of constants *)</c>
+<k>let</k> <d s=74>interval_constants</d> =
+  <k>let</k> table = Hashtbl.create 10 <k>in</k>
+  <k>let</k> add = Hashtbl.add <k>in</k>
+    <a href="#L88">add</a> <a href="#L87">table</a> <t>`<a s=75>pi</a>`</t> (<k>fun</k> pp -&gt; pi_approx_array.(<a href="#L89">pp</a>));
+    <a href="#L87">table</a>;;
+
+
+
+<c>(* Type of an interval function *)</c>
+<k>type</k> interval_fun =
+  | Int_ref <k>of</k> int
+  | Int_var <k>of</k> term
+  | Int_const <k>of</k> thm
+  | Int_decimal_const <k>of</k> term
+  | Int_named_const <k>of</k> term
+  | Int_pow <k>of</k> int * interval_fun
+  | Int_unary <k>of</k> term * interval_fun
+  | Int_binary <k>of</k> term * interval_fun * interval_fun;;
+
+
+<c>(* Evaluates the given interval function at the point
+   defined by the given list of variables *)</c>
+<k>let</k> <d s=76>eval_interval_fun</d> pp ifun vars refs =
+  <k>let</k> u_find = Hashtbl.find <a s=26>unary_interval_operations</a> <k>and</k>
+      b_find = Hashtbl.find <a s=58>binary_interval_operations</a> <k>and</k>
+      c_find = Hashtbl.find <a s=74>interval_constants</a> <k>in</k>
+  <k>let</k> <k>rec</k> rec_eval f =
+    <k>match</k> <a href="#L112">f</a> <k>with</k>
+      | Int_ref i -&gt; List.nth <a href="#L108">refs</a> <a href="#L114">i</a>
+      | Int_var tm -&gt; <a s=77>assoc</a> <a href="#L115">tm</a> <a href="#L108">vars</a>
+      | Int_const th -&gt; <a href="#L116">th</a>
+      | Int_decimal_const tm -&gt; <m c=7>mk_float_interval_decimal</m> <a href="#L108">pp</a> <a href="#L117">tm</a>
+      | Int_named_const tm -&gt; <a href="#L111">c_find</a> <a href="#L118">tm</a> <a href="#L108">pp</a>
+      | Int_pow (n,f1) -&gt; <a s=79>float_interval_pow</a> <a href="#L108">pp</a> <a href="#L119">n</a> (<a href="#L112">rec_eval</a> <a href="#L119">f1</a>)
+      | Int_unary (tm,f1) -&gt; <a href="#L109">u_find</a> <a href="#L120">tm</a> <a href="#L108">pp</a> (<a href="#L112">rec_eval</a> <a href="#L120">f1</a>)
+      | Int_binary (tm,f1,f2) -&gt; <a href="#L110">b_find</a> <a href="#L121">tm</a> <a href="#L108">pp</a> (<a href="#L112">rec_eval</a> <a href="#L121">f1</a>) (<a href="#L112">rec_eval</a> <a href="#L121">f2</a>) <k>in</k>
+    <a href="#L112">rec_eval</a> <a href="#L108">ifun</a>;;
+
+
+<c>(* Evaluates all sub-expressions involving constants in the given interval function *)</c>
+<k>let</k> <d s=80>eval_constants</d> pp ifun =
+  <k>let</k> u_find = Hashtbl.find <a s=26>unary_interval_operations</a> <k>and</k>
+      b_find = Hashtbl.find <a s=58>binary_interval_operations</a> <k>and</k>
+      c_find = Hashtbl.find <a s=74>interval_constants</a> <k>in</k>
+  <k>let</k> <k>rec</k> rec_eval f =
+    <k>match</k> <a href="#L130">f</a> <k>with</k>
+      | Int_decimal_const tm -&gt; Int_const (<m c=7>mk_float_interval_decimal</m> <a href="#L126">pp</a> <a href="#L132">tm</a>)
+      | Int_named_const tm -&gt; Int_const (<a href="#L129">c_find</a> <a href="#L133">tm</a> <a href="#L126">pp</a>)
+      | Int_pow (n,f1) -&gt; 
+	  (<k>let</k> f1_val = <a href="#L130">rec_eval</a> <a href="#L134">f1</a> <k>in</k>
+	     <k>match</k> <a href="#L135">f1_val</a> <k>with</k>
+	       | Int_const th -&gt; <a href="#L137">Int_const</a> (<a s=79>float_interval_pow</a> <a href="#L126">pp</a> <a href="#L134">n</a> <a href="#L137">th</a>)
+	       | _ -&gt; <a href="#L134">Int_pow</a> (<a href="#L134">n</a>,<a href="#L135">f1_val</a>))
+      | Int_unary (tm,f1) -&gt;
+	  (<k>let</k> f1_val = <a href="#L130">rec_eval</a> <a href="#L139">f1</a> <k>in</k>
+	     <k>match</k> <a href="#L140">f1_val</a> <k>with</k>
+	       | Int_const th -&gt; <a href="#L142">Int_const</a> (<a href="#L127">u_find</a> <a href="#L139">tm</a> <a href="#L126">pp</a> <a href="#L142">th</a>)
+	       | _ -&gt; <a href="#L139">Int_unary</a> (<a href="#L139">tm</a>, <a href="#L140">f1_val</a>))
+      | Int_binary (tm,f1,f2) -&gt;
+	  (<k>let</k> f1_val, f2_val = <a href="#L130">rec_eval</a> <a href="#L144">f1</a>, <a href="#L130">rec_eval</a> <a href="#L144">f2</a> <k>in</k>
+	     <k>match</k> <a href="#L145">f1_val</a> <k>with</k>
+	       | Int_const th1 -&gt;
+		   (<k>match</k> f2_val <k>with</k>
+		      | Int_const th2 -&gt; <a href="#L149">Int_const</a> (<a href="#L128">b_find</a> <a href="#L144">tm</a> <a href="#L126">pp</a> <a href="#L147">th1</a> <a href="#L149">th2</a>)
+		      | _ -&gt; <a href="#L144">Int_binary</a> (<a href="#L144">tm</a>, <a href="#L145">f1_val</a>, f2_val))
+	       | _ -&gt; <a href="#L144">Int_binary</a> (<a href="#L144">tm</a>, <a href="#L145">f1_val</a>, f2_val))
+	  | _ -&gt; <a href="#L130">f</a> <k>in</k>
+    <a href="#L130">rec_eval</a> <a href="#L126">ifun</a>;;
+
+
+
+<c>(**************************************)</c>
+
+<c>(* Builds an interval function from the given term *)</c>
+<k>let</k> <k>rec</k> <d s=81>build_interval_fun</d> expr_tm =
+  <k>if</k> <a s=82>is_const</a> <a href="#L160">expr_tm</a> <k>then</k>
+    <c>(* Constant *)</c>
+    Int_named_const <a href="#L160">expr_tm</a>
+  <k>else</k> <k>if</k> <a s=83>is_var</a> <a href="#L160">expr_tm</a> <k>then</k>
+    <c>(* Variable *)</c>
+    Int_var <a href="#L160">expr_tm</a>
+  <k>else</k>
+    <k>let</k> ltm, r_tm = <a s=84>dest_comb</a> <a href="#L160">expr_tm</a> <k>in</k>
+      <c>(* Unary operations *)</c>
+      <k>if</k> <a s=82>is_const</a> <a href="#L168">ltm</a> <k>then</k>
+	<c>(* &amp; *)</c>
+	<k>if</k> <a href="#L168">ltm</a> = <a s=85>amp_op_real</a> <k>then</k>
+	  <k>let</k> n = <a s=19>dest_numeral</a> r_tm <k>in</k>
+	    Int_const (<a s=20>mk_float_interval_num</a> <a href="#L173">n</a>)
+	<k>else</k> 
+	  <k>let</k> r_fun = <a s=81>build_interval_fun</a> r_tm <k>in</k>
+	    Int_unary (<a href="#L168">ltm</a>, <a href="#L176">r_fun</a>)
+      <k>else</k>
+	<c>(* Binary operations *)</c>
+	<k>let</k> op, l_tm = <a s=84>dest_comb</a> <a href="#L168">ltm</a> <k>in</k>
+	<k>let</k> name = (fst <a s=86>o</a> <a s=87>dest_const</a>) <a href="#L180">op</a> <k>in</k>
+	  <k>if</k> <a href="#L181">name</a> = <g>"DECIMAL"</g> <k>then</k>
+	    <c>(* DECIMAL *)</c>
+	    Int_decimal_const <a href="#L160">expr_tm</a>
+	  <k>else</k> <k>if</k> <a href="#L181">name</a> = <g>"real_pow"</g> <k>then</k>
+	    <c>(* pow *)</c>
+	    <k>let</k> n = <a s=88>dest_small_numeral</a> r_tm <k>in</k>
+	      Int_pow (<a href="#L187">n</a>, <a s=81>build_interval_fun</a> l_tm)
+	  <k>else</k> <k>if</k> <a href="#L181">name</a> = <g>"$"</g> <k>then</k>
+	    <c>(* $ *)</c>
+	    Int_var <a href="#L160">expr_tm</a>
+	  <k>else</k>
+	    <k>let</k> lhs = <a s=81>build_interval_fun</a> l_tm <k>and</k>
+		rhs = <a s=81>build_interval_fun</a> r_tm <k>in</k>
+	      Int_binary (<a href="#L180">op</a>, <a href="#L193">lhs</a>, <a href="#L194">rhs</a>);;
+
+
+<c>(********************************)</c>
+
+<c>(* Replaces the given subexpression with the given reference index
+   in all interval functions in the list.
+   Returns the number of replaces and a new list of interval functions *)</c>
+<k>let</k> <d s=89>replace_subexpr</d> expr expr_index f_list =
+  <k>let</k> <k>rec</k> replace f =
+    <k>if</k> <a href="#L204">f</a> = <a href="#L203">expr</a> <k>then</k>
+      1, Int_ref <a href="#L203">expr_index</a>
+    <k>else</k>
+      <k>match</k> <a href="#L204">f</a> <k>with</k>
+	| Int_pow (k, f1) -&gt;
+	    <k>let</k> c, f1' = <a href="#L204">replace</a> <a href="#L209">f1</a> <k>in</k>
+	      <a href="#L210">c</a>, <a href="#L209">Int_pow</a> (<a href="#L209">k</a>, f1')
+	| Int_unary (tm, f1) -&gt;
+	    <k>let</k> c, f1' = <a href="#L204">replace</a> <a href="#L212">f1</a> <k>in</k>
+	      <a href="#L213">c</a>, <a href="#L212">Int_unary</a> (<a href="#L212">tm</a>, f1')
+	| Int_binary (tm, f1, f2) -&gt;
+	    <k>let</k> c1, f1' = <a href="#L204">replace</a> <a href="#L215">f1</a> <k>in</k>
+	    <k>let</k> c2, f2' = <a href="#L204">replace</a> <a href="#L215">f2</a> <k>in</k>
+	      <a href="#L216">c1</a> + <a href="#L217">c2</a>, <a href="#L215">Int_binary</a> (<a href="#L215">tm</a>, f1', f2')
+	| _ -&gt; 0, <a href="#L204">f</a> <k>in</k>
+  <k>let</k> cs, fs = <a s=90>unzip</a> (<a s=91>map</a> <a href="#L204">replace</a> <a href="#L203">f_list</a>) <k>in</k>
+    <a s=92>itlist</a> (+) <a href="#L220">cs</a> 0, fs;;
+
+
+		
+<k>let</k> <d s=93>is_leaf</d> f =
+  <k>match</k> <a href="#L225">f</a> <k>with</k>
+    | Int_pow _ -&gt; <k>false</k>
+    | Int_unary _ -&gt; <k>false</k>
+    | Int_binary _ -&gt; <k>false</k>
+    | _ -&gt; <k>true</k>;;
+
+<k>let</k> <d s=94>find_and_replace_all</d> f_list acc =
+  <k>let</k> <k>rec</k> find_and_replace f i f_list =
+    <k>if</k> <a s=93>is_leaf</a> <a href="#L233">f</a> <k>then</k>
+      <a href="#L233">f</a>, (0, <a href="#L233">f_list</a>)
+    <k>else</k>
+      <k>let</k> expr, (c, fs) =
+	<k>match</k> <a href="#L233">f</a> <k>with</k>
+	  | Int_pow (k, f1) -&gt; <a href="#L233">find_and_replace</a> <a href="#L239">f1</a> <a href="#L233">i</a> <a href="#L233">f_list</a>
+	  | Int_unary (tm, f1) -&gt; <a href="#L233">find_and_replace</a> <a href="#L240">f1</a> <a href="#L233">i</a> <a href="#L233">f_list</a>
+	  | Int_binary (tm, f1, f2) -&gt;
+	      <k>let</k> expr, (c1, fs) = <a href="#L233">find_and_replace</a> <a href="#L241">f1</a> <a href="#L233">i</a> <a href="#L233">f_list</a> <k>in</k>
+		<k>if</k> c1 &gt; 1 <k>then</k> <a href="#L242">expr</a>, (c1, <a href="#L237">fs</a>) <k>else</k> <a href="#L233">find_and_replace</a> <a href="#L241">f2</a> <a href="#L233">i</a> <a href="#L233">f_list</a>
+	  | _ -&gt; <a href="#L233">f</a>, (0, <a href="#L233">f_list</a>) <k>in</k>
+	<k>if</k> c &gt; 1 <k>then</k> <a href="#L237">expr</a>, (c, fs) <k>else</k> <a href="#L233">f</a>, <a s=89>replace_subexpr</a> <a href="#L233">f</a> <a href="#L233">i</a> <a href="#L233">f_list</a> <k>in</k>
+    
+  <k>let</k> <k>rec</k> iterate fs acc =
+    <k>let</k> i = <a s=95>length</a> <a href="#L247">acc</a> <k>in</k>
+    <k>let</k> expr, (c, fs') = <a href="#L233">find_and_replace</a> (<a s=96>hd</a> <a href="#L247">fs</a>) <a href="#L248">i</a> <a href="#L247">fs</a> <k>in</k>
+      <k>if</k> c &gt; 1 <k>then</k> <a href="#L247">iterate</a> fs' (<a href="#L247">acc</a> @ [<a href="#L249">expr</a>]) <k>else</k> <a href="#L247">fs</a>, <a href="#L247">acc</a> <k>in</k>
+
+  <k>let</k> <k>rec</k> iterate_all f_list ref_acc f_acc =
+    <k>match</k> <a href="#L252">f_list</a> <k>with</k>
+      | [] -&gt; <a href="#L252">f_acc</a>, <a href="#L252">ref_acc</a>
+      | f :: fs -&gt;
+	  <k>let</k> fs', acc' = <a href="#L247">iterate</a> <a href="#L252">f_list</a> <a href="#L252">ref_acc</a> <k>in</k>
+	    <a href="#L252">iterate_all</a> (<a s=97>tl</a> <a href="#L256">fs'</a>) acc' (<a href="#L252">f_acc</a> @ [<a s=96>hd</a> <a href="#L256">fs'</a>]) <k>in</k>
+
+    <a href="#L252">iterate_all</a> <a href="#L232">f_list</a> <a href="#L232">acc</a> [];;
+
+
+<k>let</k> <d s=98>eval_interval_fun_list</d> pp (f_list, refs) vars =
+  <k>let</k> <k>rec</k> eval_refs refs acc =
+    <k>match</k> <a href="#L263">refs</a> <k>with</k>
+      | [] -&gt; <a href="#L263">acc</a>
+      | r :: rs -&gt;
+	  <k>let</k> v = <a s=76>eval_interval_fun</a> <a href="#L262">pp</a> <a href="#L266">r</a> <a href="#L262">vars</a> <a href="#L263">acc</a> <k>in</k>
+	    <a href="#L263">eval_refs</a> <a href="#L266">rs</a> (<a href="#L263">acc</a> @ [<a href="#L267">v</a>]) <k>in</k>
+  <k>let</k> rs = <a href="#L263">eval_refs</a> <a href="#L262">refs</a> [] <k>in</k>
+    <a s=91>map</a> (<k>fun</k> f -&gt; <a s=76>eval_interval_fun</a> <a href="#L262">pp</a> <a href="#L270">f</a> <a href="#L262">vars</a> <a href="#L269">rs</a>) <a href="#L262">f_list</a>;;
+
+
+<c>(***************************************)</c>
+
+<c>(* Approximate the bounds of the given interval with floating point numbers *)</c>
+<k>let</k> <d s=99>interval_to_float_interval</d> =
+  <k>let</k> th = (<a s=100>UNDISCH_ALL</a> <a s=86>o</a> <a s=101>prove</a>)(<t>`<a s=102>interval_arith</a> x (lo, hi) <a s=103>==&gt;</a> 
+				   <a s=102>interval_arith</a> lo (a, y) <a s=103>==&gt;</a>
+				   <a s=102>interval_arith</a> hi (z, b)
+				   <a s=103>==&gt;</a> <a s=102>interval_arith</a> x (a, b)`</t>,
+				 <a s=104>REWRITE_TAC</a>[<a s=105>interval_arith</a>] <a s=106>THEN</a> <m c=8>REAL_ARITH_TAC</m>) <k>in</k>
+    <k>fun</k> pp int_th -&gt;
+      <k>let</k> x_tm, bounds = <a s=109>dest_interval_arith</a> (<a s=110>concl</a> <a href="#L282">int_th</a>) <k>in</k>
+      <k>let</k> lo, hi = <a s=111>dest_pair</a> bounds <k>in</k>
+      <k>let</k> f_lo = <a s=81>build_interval_fun</a> <a href="#L284">lo</a> <k>and</k>
+	  f_hi = <a s=81>build_interval_fun</a> hi <k>in</k>
+      <k>let</k> th_lo = <a s=76>eval_interval_fun</a> <a href="#L282">pp</a> <a href="#L285">f_lo</a> [] [] <k>and</k>
+	  th_hi = <a s=76>eval_interval_fun</a> <a href="#L282">pp</a> <a href="#L286">f_hi</a> [] [] <k>in</k>
+      <k>let</k> a_tm, y_tm = (<a s=111>dest_pair</a> <a s=86>o</a> <a s=112>rand</a> <a s=86>o</a> <a s=110>concl</a>) <a href="#L287">th_lo</a> <k>and</k>
+	  z_tm, b_tm = (<a s=111>dest_pair</a> <a s=86>o</a> <a s=112>rand</a> <a s=86>o</a> <a s=110>concl</a>) <a href="#L288">th_hi</a> <k>in</k>
+      <k>let</k> th1 = <a s=22>INST</a>[<a href="#L283">x_tm</a>, <a s=113>x_var_real</a>; <a href="#L284">lo</a>, <a s=114>lo_var_real</a>; hi, <a s=115>hi_var_real</a>;
+		     <a href="#L289">a_tm</a>, <a s=116>a_var_real</a>; y_tm, <a s=117>y_var_real</a>;
+		     <a href="#L290">z_tm</a>, <a s=118>z_var_real</a>; b_tm, <a s=119>b_var_real</a>] <a href="#L277">th</a> <k>in</k>
+	(<a s=120>MY_PROVE_HYP</a> <a href="#L282">int_th</a> <a s=86>o</a> <a s=120>MY_PROVE_HYP</a> <a href="#L287">th_lo</a> <a s=86>o</a> <a s=120>MY_PROVE_HYP</a> <a href="#L288">th_hi</a>) <a href="#L291">th1</a>;;
+		     
+
+<c>(* Adds a new constant approximation to the table of constants *)</c>
+<k>let</k> <d s=121>add_constant_interval</d> int_th =
+  <k>let</k> c_tm, _ = <a s=109>dest_interval_arith</a> (<a s=110>concl</a> <a href="#L298">int_th</a>) <k>in</k>
+  <k>let</k> _ = <a s=122>assert_msg</a> (<a s=82>is_const</a> <a href="#L299">c_tm</a>, <g>"add_constant_interval: not a constant"</g>) <k>in</k>
+  <k>let</k> th = <a s=99>interval_to_float_interval</a> 20 <a href="#L298">int_th</a> <k>in</k>
+  <k>let</k> approx_array = Array.init 20 (<k>fun</k> i -&gt; <a s=123>float_interval_round</a> <a href="#L302">i</a> <a href="#L301">th</a>) <k>in</k>
+    Hashtbl.add <a s=74>interval_constants</a> <a href="#L299">c_tm</a> (<k>fun</k> pp -&gt; approx_array.(<a href="#L303">pp</a>));;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[370,""],[399,"../misc/misc_functions.hl.html"],[373,"interval_arith.hl.html"],[367,"arith_float.hl.html"],[371,"float_pow.hl.html"],[413,"../trig/exp_eval.hl.html"],[415,"../trig/log_eval.hl.html"],[410,"../trig/atn_eval.hl.html"],[408,"../trig/asn_acs_eval.hl.html"],[412,"../trig/cos_eval.hl.html"],[422,"../trig/sin_eval.hl.html"],[417,"../trig/matan_eval.hl.html"],[374,"more_float.hl.html"],[400,"../misc/misc_vars.hl.html"],[465,"../../bool.ml.html"],[468,"../../calc_rat.ml.html"],[463,"../../basics.ml.html"],[477,"../../fusion.ml.html"],[490,"../../int.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[510,"../../realax.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[508,"../../real.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[1,"../../../src/azure/flyspeck-nat/definitions.hl.html"],[416,"../trig/matan.hl.html"],[462,"../../arith.ml.html"],[493,"../../lib.ml.html"],[502,"../../nums.ml.html"],[517,"../../tactics.ml.html"],[514,"../../simp.ml.html"],[503,"../../pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,25,0],[2,15,0],[3,15,0],[4,99,0],[5,25,0],[6,24,0],[7,24,0],[8,25,0],[9,27,0],[10,24,0],[11,24,0],[12,25,0],[13,16,0],[14,13,0],[1,42,1],[15,277,34],[16,16,0],[17,121,15],[17,366,59],[4,3002,292],[4,3975,340],[18,563,61],[14,60,25],[14,61,26],[13,386,52],[1,54,2],[19,95,569],[20,2656,1252],[4,3145,308],[19,142,573],[21,1776,259],[4,3093,301],[22,58,374],[13,346,46],[23,1618,335],[4,4136,355],[24,451,777],[6,402,29],[24,954,780],[7,191,10],[24,4381,790],[8,456,28],[24,5306,794],[9,380,18],[24,5211,793],[9,363,17],[24,619,778],[11,78,6],[24,621,779],[10,880,75],[25,725,311],[26,23,21],[12,239,18],[26,30,22],[12,303,19],[26,32,23],[12,374,21],[1,75,3],[19,105,570],[27,49,270],[20,2659,1253],[4,4052,349],[19,122,571],[21,1764,255],[27,842,281],[20,2662,1254],[4,4064,350],[19,130,572],[27,146,271],[22,54,373],[4,3611,324],[21,1783,261],[22,62,375],[1,86,4],[24,1182,781],[1,108,5],[28,298,56],[12,39,1],[5,446,37],[1,126,6],[1,160,7],[18,247,21],[18,245,20],[18,285,30],[14,168,120],[28,28,7],[18,282,29],[29,240,28],[1,203,8],[28,318,59],[28,48,12],[28,118,23],[1,225,9],[1,232,10],[28,210,37],[28,38,10],[28,43,11],[1,262,11],[1,276,12],[15,200,23],[30,907,115],[3,22,17],[15,159,69],[31,666,55],[3,21,1],[30,134,8],[16,566,41],[23,101,13],[3,63,14],[18,492,52],[32,119,24],[18,410,41],[14,66,29],[14,100,63],[14,101,64],[14,70,33],[14,67,30],[14,68,31],[14,71,34],[2,28,4],[1,298,13],[2,57,8],[4,3051,295]];window.HOLDOC_SETS=[[27,28],[30,31],[51,52],[59,60,61],[63,64,65,66],[68,69,70],[72,73],[15,78],[107,108]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

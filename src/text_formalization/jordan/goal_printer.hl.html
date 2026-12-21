@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/goal_printer.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/goal_printer.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/goal_printer.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (9)</summary><ul class="outline"><li class="k-module"><a href="#L14" title="Goal_printer">Goal_printer</a></li>
+<li class="k-value"><a href="#L56" title="Goal_printer.print_hyp">print_hyp</a></li>
+<li class="k-value"><a href="#L67" title="Goal_printer.print_hyps">print_hyps</a></li>
+<li class="k-value"><a href="#L72" title="Goal_printer.print_goal_hashed">print_goal_hashed</a></li>
+<li class="k-value"><a href="#L79" title="Goal_printer.print_goalstate_hashed">print_goalstate_hashed</a></li>
+<li class="k-value"><a href="#L89" title="Goal_printer.print_goalstack_hashed">print_goalstack_hashed</a></li>
+<li class="k-value"><a href="#L130" title="Goal_printer.print_rev_goal">print_rev_goal</a></li>
+<li class="k-value"><a href="#L135" title="Goal_printer.print_rev_goalstate">print_rev_goalstate</a></li>
+<li class="k-value"><a href="#L146" title="Goal_printer.print_rev_goalstack">print_rev_goalstack</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="parse_ext_override_interface.hl.html">text_formalization/jordan/parse_ext_override_interface.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="real_ext.hl.html">text_formalization/jordan/real_ext.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="160"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* needs tactics_fix.ml;; 
+   tactics_refine.ml ;; 
+   lib_ext.ml *)</c>
+
+<k>module</k> <d s=0>Goal_printer</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Refinement</a>;;
+<k>open</k> <a s=2>Hash_term</a>;;
+<k>open</k> <a s=3>Lib_ext</a>;;
+<c>(* This file is in severe need of a rewrite! *)</c>
+
+<a s=4>Parse_ext_override_interface</a>.<a s=5>unambiguous_interface</a>();;
+<a s=4>Parse_ext_override_interface</a>.<a s=6>prioritize_real</a>();;
+
+<c>(*
+
+   To restore HOL-light defaults, type
+   #install_printer print_goal;;
+   #install_printer print_goalstack;;
+
+*)</c>
+
+
+<c>(* To install:
+#install_printer Goal_printer.print_goal_hashed;;
+#install_printer Goal_printer.print_goalstack_hashed;;
+
+   To install printer that reverses the assumption list, but no hashing:
+
+   #install_printer Goal_printer.print_rev_goal;;
+   #install_printer Goal_printer.print_rev_goalstack;;
+
+*)</c>
+
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* A printer for goals etc.                                                  *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+
+
+
+<c>(* had (rev asl) in this method.  I don't want to reverse the list *)</c>
+
+
+<k>let</k> <d s=7>print_hyp</d> n (s,th) =
+  open_hbox();
+  print_string <g>" "</g>;
+  print_as 4 (string_of_int (<a s=8>hash_of_term</a> (<a s=9>concl</a> <a href="#L56">th</a>)));
+  print_string <g>" ["</g>;
+  <a s=10>print_qterm</a> (<a s=9>concl</a> <a href="#L56">th</a>);
+  print_string <g>"]"</g>;
+  (<k>if</k> not (<a href="#L56">s</a> = <g>""</g>) <k>then</k> (print_string (<g>" ("</g>^<a href="#L56">s</a>^<g>")"</g>)) <k>else</k> ());
+  close_box();
+  print_newline();;
+
+<k>let</k> <k>rec</k> <d s=11>print_hyps</d> n asl =
+  <k>if</k> <a href="#L67">asl</a> = [] <k>then</k> () <k>else</k>
+  (<a s=7>print_hyp</a> <a href="#L67">n</a> (<a s=12>hd</a> <a href="#L67">asl</a>);
+   <a s=11>print_hyps</a> (<a href="#L67">n</a> + 1) (<a s=13>tl</a> <a href="#L67">asl</a>));;
+
+<k>let</k> (<d s=14>print_goal_hashed</d>:goal-&gt;unit) =
+  <k>fun</k> gl -&gt;
+    <k>let</k> (asl,w)= <a s=15>dest_goal</a> <a href="#L73">gl</a> <k>in</k>
+      print_newline();
+      <k>if</k> <a href="#L74">asl</a> &lt;&gt; [] <k>then</k> (<a s=11>print_hyps</a> 0 (<a href="#L74">asl</a>); print_newline()) <k>else</k> ();
+      <a s=10>print_qterm</a> <a href="#L74">w</a>; print_newline();;
+
+<k>let</k> (<d s=16>print_goalstate_hashed</d>:int-&gt;goalstate-&gt;unit) =
+  <k>fun</k> k gs -&gt; <k>let</k> (_,gl,_) = <a href="#L80">gs</a> <k>in</k>
+              <k>let</k> n = <a s=17>length</a> <a href="#L80">gl</a> <k>in</k>
+              <k>let</k> s = <k>if</k> <a href="#L81">n</a> = 0 <k>then</k> <g>"No subgoals"</g> <k>else</k>
+                        (string_of_int <a href="#L80">k</a>)^<g>" subgoal"</g>^(<k>if</k> <a href="#L80">k</a> &gt; 1 <k>then</k> <g>"s"</g> <k>else</k> <g>""</g>)
+                     ^<g>" ("</g>^(string_of_int <a href="#L81">n</a>)^<g>" total)"</g> <k>in</k>
+              print_string <a href="#L82">s</a>; print_newline();
+              <k>if</k> <a href="#L80">gl</a> = [] <k>then</k> () <k>else</k>
+              <a s=18>do_list</a> (<a s=14>print_goal_hashed</a> <a s=19>o</a> <a s=20>C</a> <a s=21>el</a> <a href="#L80">gl</a>) (<a s=22>rev</a>(0<a s=23>--</a>(<a href="#L80">k</a>-1)));;
+
+<k>let</k> (<d s=24>print_goalstack_hashed</d>:goalstack-&gt;unit) =
+  <k>fun</k> l -&gt;
+    <k>if</k> <a href="#L90">l</a> = [] <k>then</k> print_string <g>"Empty goalstack"</g>
+    <k>else</k> <k>if</k> <a s=13>tl</a> <a href="#L90">l</a> = [] <k>then</k>
+      <k>let</k> (_,gl,_ <k>as</k> gs) = <a s=12>hd</a> <a href="#L90">l</a> <k>in</k>
+      <a s=16>print_goalstate_hashed</a> 1 <a href="#L93">gs</a>
+    <k>else</k>
+      <k>let</k> (_,gl,_ <k>as</k> gs) = <a s=12>hd</a> <a href="#L90">l</a>
+      <k>and</k> (_,gl0,_) = <a s=12>hd</a>(<a s=13>tl</a> <a href="#L90">l</a>) <k>in</k>
+      <k>let</k> p = <a s=17>length</a> <a href="#L96">gl</a> - <a s=17>length</a> <a href="#L97">gl0</a> <k>in</k>
+      <k>let</k> p' = <k>if</k> <a href="#L98">p</a> &lt; 1 <k>then</k> 1 <k>else</k> <a href="#L98">p</a> + 1 <k>in</k>
+      <a s=16>print_goalstate_hashed</a> <a href="#L99">p'</a> <a href="#L96">gs</a>;;
+
+
+
+<c>(* To install printers:
+#install_printer print_rev_goal;;
+#install_printer print_rev_goalstack;;
+*)</c>
+
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* A printer that reverses the assumption list *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(*
+
+   Objective version of HOL-light uses (rev asl) in the method print_goal.
+   This means that the numbers printed next to the assumptions
+   are the reverse of the numbering in the list.
+
+   I want it the opposite way.
+   This reverses the numbering on the assumption list,
+   so that the printed numbers match the list order.
+
+   To restore HOL-light defaults, type
+   #install_printer print_goal;;
+   #install_printer print_goalstack;;
+
+*)</c>
+
+<k>let</k> (<d s=25>print_rev_goal</d>:goal-&gt;unit) =
+  <k>fun</k> gl -&gt; 
+    <k>let</k> (asl,w) = <a s=15>dest_goal</a> <a href="#L131">gl</a> <k>in</k>
+      <a s=26>print_goal</a> (<a s=27>mk_goal</a>(<a s=22>rev</a> <a href="#L132">asl</a>,<a href="#L132">w</a>));;
+
+<k>let</k> (<d s=28>print_rev_goalstate</d>:int-&gt;goalstate-&gt;unit) =
+  <k>fun</k> k gs -&gt; <k>let</k> (_,gl,_) = <a href="#L136">gs</a> <k>in</k>
+              <k>let</k> n = <a s=17>length</a> <a href="#L136">gl</a> <k>in</k>
+              <k>let</k> s = <k>if</k> <a href="#L137">n</a> = 0 <k>then</k> <g>"No subgoals"</g> <k>else</k>
+                        (string_of_int <a href="#L136">k</a>)^<g>" subgoal"</g>^(<k>if</k> <a href="#L136">k</a> &gt; 1 <k>then</k> <g>"s"</g> <k>else</k> <g>""</g>)
+                     ^<g>" ("</g>^(string_of_int <a href="#L137">n</a>)^<g>" total)"</g> <k>in</k>
+              print_string <a href="#L138">s</a>; print_newline();
+              <k>if</k> <a href="#L136">gl</a> = [] <k>then</k> () <k>else</k>
+              <a s=18>do_list</a> (<a s=25>print_rev_goal</a> <a s=19>o</a> <a s=20>C</a> <a s=21>el</a> <a href="#L136">gl</a>) (<a s=22>rev</a>(0<a s=23>--</a>(<a href="#L136">k</a>-1)));;
+
+
+<k>let</k> (<d s=29>print_rev_goalstack</d>:goalstack-&gt;unit) =
+  <k>fun</k> l -&gt;
+    <k>if</k> <a href="#L147">l</a> = [] <k>then</k> print_string <g>"Empty goalstack"</g>
+    <k>else</k> <k>if</k> <a s=13>tl</a> <a href="#L147">l</a> = [] <k>then</k>
+      <k>let</k> (_,gl,_ <k>as</k> gs) = <a s=12>hd</a> <a href="#L147">l</a> <k>in</k>
+      <a s=28>print_rev_goalstate</a> 1 <a href="#L150">gs</a>
+    <k>else</k>
+      <k>let</k> (_,gl,_ <k>as</k> gs) = <a s=12>hd</a> <a href="#L147">l</a>
+      <k>and</k> (_,gl0,_) = <a s=12>hd</a>(<a s=13>tl</a> <a href="#L147">l</a>) <k>in</k>
+      <k>let</k> p = <a s=17>length</a> <a href="#L153">gl</a> - <a s=17>length</a> <a href="#L154">gl0</a> <k>in</k>
+      <k>let</k> p' = <k>if</k> <a href="#L155">p</a> &lt; 1 <k>then</k> 1 <k>else</k> <a href="#L155">p</a> + 1 <k>in</k>
+      <a s=28>print_rev_goalstate</a> <a href="#L156">p'</a> <a href="#L153">gs</a>;;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[133,""],[144,"refinement.hl.html"],[134,"hash_term.hl.html"],[135,"lib_ext.hl.html"],[141,"parse_ext_override_interface.hl.html"],[477,"../../../hol-light/fusion.ml.html"],[506,"../../../hol-light/printer.ml.html"],[493,"../../../hol-light/lib.ml.html"],[91,"../build/strictbuild.hl.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,14,0],[1,12,0],[2,11,0],[3,10,0],[4,10,0],[4,49,1],[4,157,5],[0,56,1],[2,70,11],[5,492,52],[6,727,67],[0,67,2],[7,38,10],[7,43,11],[0,72,3],[8,243,38],[0,79,4],[7,210,37],[7,336,61],[7,28,7],[7,24,5],[7,67,15],[7,70,16],[7,188,33],[0,89,5],[0,130,6],[9,841,106],[8,246,41],[0,135,7],[0,146,8]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

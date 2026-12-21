@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/verifier/m_verifier_build.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/verifier/m_verifier_build.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/verifier/m_verifier_build.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-module"><a href="#L21" title="M_verifier_build">M_verifier_build</a></li>
+<li class="k-value"><a href="#L52" title="M_verifier_build.mk_verification_functions_poly">mk_verification_functions_poly</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../arith/eval_interval.hl.html">Formal_ineqs/arith/eval_interval.hl</a></li><li><a href="../arith/more_float.hl.html">Formal_ineqs/arith/more_float.hl</a></li><li><a href="../taylor/m_taylor.hl.html">Formal_ineqs/taylor/m_taylor.hl</a></li><li><a href="../informal/informal_verifier.hl.html">Formal_ineqs/informal/informal_verifier.hl</a></li><li><a href="../verifier_options.hl.html">Formal_ineqs/verifier_options.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="m_verifier.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier.hl</a></li><li><a href="m_verifier_main.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_main.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="108"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Auxiliary formal verification functions                                    *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="../arith/eval_interval.hl.html"><g>"Formal_ineqs/arith/eval_interval.hl"</g></a>;;
+<a s=0>needs</a> <a href="../arith/more_float.hl.html"><g>"Formal_ineqs/arith/more_float.hl"</g></a>;;
+<a s=0>needs</a> <a href="../taylor/m_taylor.hl.html"><g>"Formal_ineqs/taylor/m_taylor.hl"</g></a>;;
+<a s=0>needs</a> <a href="../informal/informal_verifier.hl.html"><g>"Formal_ineqs/informal/informal_verifier.hl"</g></a>;;
+<a s=0>needs</a> <a href="../verifier_options.hl.html"><g>"Formal_ineqs/verifier_options.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+
+
+<k>module</k> <d s=1>M_verifier_build</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Interval_arith</a>;;
+<k>open</k> <a s=3>Taylor_interval</a>;;
+<k>open</k> <a s=4>Multivariate_taylor</a>;;
+
+<k>open</k> <a s=5>More_float</a>;;
+<k>open</k> <a s=6>Eval_interval</a>;;
+<k>open</k> <a s=7>M_taylor</a>;;
+
+<k>open</k> <a s=8>Misc_vars</a>;;
+<k>open</k> <a s=9>Verifier_options</a>;;
+
+<k>type</k> verification_funs =
+{
+  <c>(* p_lin -&gt; p_second -&gt; domain_th -&gt; taylor_th *)</c>
+  taylor : int -&gt; int -&gt; thm -&gt; thm;
+  <c>(* pp -&gt; lo -&gt; hi -&gt; interval_th *)</c>
+  f : int -&gt; term -&gt; term -&gt; thm;
+  <c>(* i -&gt; pp -&gt; lo -&gt; hi -&gt; interval_th *)</c>
+  df : int -&gt; int -&gt; term -&gt; term -&gt; thm;
+  <c>(* i -&gt; j -&gt; pp -&gt; lo -&gt; hi -&gt; interval_th *)</c>
+  ddf : int -&gt; int -&gt; int -&gt; term -&gt; term -&gt; thm;
+  <c>(* lo -&gt; hi -&gt; diff2_th *)</c>
+  diff2_f : term -&gt; term -&gt; thm;
+};;
+
+
+<c>(**********************************)</c>  
+<c>(* mk_verification_functions *)</c>
+
+<k>let</k> <d s=10>mk_verification_functions_poly</d> pp0 poly_tm =
+  <k>let</k> x_tm, body_tm = <a s=11>dest_abs</a> <a href="#L52">poly_tm</a> <k>in</k>
+  <k>let</k> new_f = <a href="#L52">poly_tm</a> <k>in</k>
+  <k>let</k> n = <a s=12>get_dim</a> <a href="#L53">x_tm</a> <k>in</k>
+
+  <k>let</k> _ = !<a s=13>info_print_level</a> &lt;= 1 || (<a s=14>report0</a> (sprintf <g>"Computing partial derivatives (%d)..."</g> <a href="#L55">n</a>); <k>true</k>) <k>in</k>
+  <k>let</k> partials = <a s=15>map</a> (<k>fun</k> i -&gt; 
+			<k>let</k> _ = !<a s=13>info_print_level</a> &lt;= 1 || (<a s=14>report0</a> (sprintf <g>" %d"</g> <a href="#L58">i</a>); <k>true</k>) <k>in</k>
+			  <a s=16>gen_partial_poly</a> <a href="#L58">i</a> <a href="#L54">new_f</a>) (1<a s=17>--</a><a href="#L55">n</a>) <k>in</k>
+  <k>let</k> get_partial i eq_th = 
+    <k>let</k> partial_i = <a s=16>gen_partial_poly</a> <a href="#L61">i</a> (<a s=18>rand</a> (<a s=19>concl</a> <a href="#L61">eq_th</a>)) <k>in</k>
+    <k>let</k> pi = (<a s=20>rator</a> <a s=21>o</a> <a s=22>lhand</a> <a s=21>o</a> <a s=19>concl</a>) <a href="#L62">partial_i</a> <k>in</k>
+      <a s=23>REWRITE_RULE</a>[<a s=24>GSYM</a> <a s=25>partial2</a>] (<a s=26>TRANS</a> (<a s=27>AP_TERM</a> <a href="#L63">pi</a> <a href="#L61">eq_th</a>) <a href="#L62">partial_i</a>) <k>in</k>
+  <k>let</k> partials2 = <a s=15>map</a> (<k>fun</k> j -&gt; 
+			 <k>let</k> th = List.nth <a href="#L58">partials</a> (<a href="#L65">j</a> - 1) <k>in</k>
+			   <a s=15>map</a> (<k>fun</k> i -&gt; 
+				  <k>let</k> _ = !<a s=13>info_print_level</a> &lt;= 1 || (<a s=14>report0</a> (sprintf <g>" %d,%d"</g> <a href="#L65">j</a> <a href="#L67">i</a>); <k>true</k>) <k>in</k>
+				    <a href="#L61">get_partial</a> <a href="#L67">i</a> <a href="#L66">th</a>) (1<a s=17>--</a><a href="#L65">j</a>)) (1<a s=17>--</a><a href="#L55">n</a>) <k>in</k>
+
+  <k>let</k> _ = !<a s=13>info_print_level</a> &lt;= 1 || (<a s=14>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+
+  <k>let</k> diff_th = <a s=28>gen_diff_poly</a> <a href="#L54">new_f</a> <k>in</k>
+  <k>let</k> lin_th = <a s=29>gen_lin_approx_poly_thm</a> <a href="#L54">new_f</a> <a href="#L73">diff_th</a> <a href="#L58">partials</a> <k>in</k>
+  <k>let</k> diff2_th = <a s=30>gen_diff2c_domain_poly</a> <a href="#L54">new_f</a> <k>in</k>
+  <k>let</k> second_th = <a s=31>gen_second_bounded_poly_thm</a> <a href="#L54">new_f</a> <a href="#L65">partials2</a> <k>in</k>
+
+  <k>let</k> replace_numeral i th =
+    <k>let</k> num_eq = (<a s=23>REWRITE_RULE</a>[<a s=32>Arith_num</a>.<a s=33>NUM_THM</a>] <a s=21>o</a> <a s=34>Arith_nat</a>.<a s=35>NUMERAL_TO_NUM_CONV</a>) 
+      (<a s=36>mk_small_numeral</a> <a href="#L78">i</a>) <k>in</k>
+      <a s=37>GEN_REWRITE_RULE</a> (<a s=38>LAND_CONV</a> <a s=21>o</a> <a s=39>RATOR_CONV</a> <a s=21>o</a> <a s=40>DEPTH_CONV</a>) [<a href="#L79">num_eq</a>] <a href="#L78">th</a> <k>in</k>
+
+  <k>let</k> eval0 = <a s=41>mk_eval_function</a> <a href="#L52">pp0</a> <a href="#L54">new_f</a> <k>in</k>
+  <k>let</k> eval1 = <a s=15>map</a> (<k>fun</k> i -&gt; 
+		     <k>let</k> d_th = List.nth <a href="#L58">partials</a> (<a href="#L84">i</a> - 1) <k>in</k>
+		     <k>let</k> eq_th = <a href="#L78">replace_numeral</a> <a href="#L84">i</a> <a href="#L85">d_th</a> <k>in</k>
+		       <a s=42>mk_eval_function_eq</a> <a href="#L52">pp0</a> <a href="#L86">eq_th</a>) (1<a s=17>--</a><a href="#L55">n</a>) <k>in</k>
+
+  <k>let</k> eval2 = <a s=15>map</a> (<k>fun</k> i -&gt;
+		     <a s=15>map</a> (<k>fun</k> j -&gt;
+			    <k>let</k> d2_th = List.nth (List.nth <a href="#L65">partials2</a> (<a href="#L89">i</a> - 1)) (<a href="#L90">j</a> - 1) <k>in</k>
+			    <k>let</k> eq_th' = <a href="#L78">replace_numeral</a> <a href="#L89">i</a> <a href="#L91">d2_th</a> <k>in</k>
+			    <k>let</k> eq_th = <a href="#L78">replace_numeral</a> <a href="#L90">j</a> <a href="#L92">eq_th'</a> <k>in</k>
+			      <a s=42>mk_eval_function_eq</a> <a href="#L52">pp0</a> <a href="#L93">eq_th</a>) (1<a s=17>--</a><a href="#L89">i</a>)) (1<a s=17>--</a><a href="#L55">n</a>) <k>in</k>
+
+  <k>let</k> diff2_f = <a s=43>eval_diff2_poly</a> <a href="#L75">diff2_th</a> <k>in</k>
+  <k>let</k> eval_f = <a s=44>eval_m_taylor</a> <a href="#L52">pp0</a> <a href="#L75">diff2_th</a> <a href="#L74">lin_th</a> <a href="#L76">second_th</a> <k>in</k>
+    {taylor = <a href="#L97">eval_f</a>;
+     f = <a href="#L83">eval0</a>;
+     df = (<k>fun</k> i -&gt; List.nth <a href="#L84">eval1</a> (<a href="#L100">i</a> - 1));
+     ddf = (<k>fun</k> i j -&gt; List.nth (List.nth <a href="#L89">eval2</a> (<a href="#L101">j</a> - 1)) (<a href="#L101">i</a> - 1));
+     <a href="#L96">diff2_f</a> = <a href="#L96">diff2_f</a>;
+    }, <a s=45>Informal_verifier</a>.<a s=46>mk_verification_functions_poly</a> <a href="#L52">pp0</a> <a href="#L54">new_f</a> <a href="#L58">partials</a> <a href="#L65">partials2</a>;;
+
+
+	
+  
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[425,""],[373,"../arith/interval_arith.hl.html"],[406,"../taylor/theory/taylor_interval-compiled.hl.html"],[405,"../taylor/theory/multivariate_taylor-compiled.hl.html"],[374,"../arith/more_float.hl.html"],[370,"../arith/eval_interval.hl.html"],[402,"../taylor/m_taylor.hl.html"],[400,"../misc/misc_vars.hl.html"],[427,"../verifier_options.hl.html"],[477,"../../fusion.ml.html"],[493,"../../lib.ml.html"],[475,"../../equal.ml.html"],[514,"../../simp.ml.html"],[369,"../arith/arith_num.hl.html"],[368,"../arith/arith_nat.hl.html"],[502,"../../nums.ml.html"],[390,"../informal/informal_verifier.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,21,0],[2,15,0],[3,8,0],[4,6,0],[5,16,0],[6,25,0],[7,24,0],[8,13,0],[9,13,0],[1,52,1],[10,288,31],[7,315,41],[9,22,2],[9,15,1],[11,48,12],[7,451,52],[11,188,33],[10,410,41],[10,492,52],[10,405,40],[11,28,7],[12,22,0],[13,644,46],[12,373,43],[4,954,148],[10,501,54],[12,57,5],[7,434,49],[7,547,58],[7,392,47],[7,648,65],[14,74,0],[14,101,12],[15,17,0],[15,24,3],[16,238,27],[13,640,44],[12,145,23],[12,133,21],[12,215,32],[7,834,72],[7,795,71],[7,520,54],[7,747,69],[17,18,0],[17,80,9]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

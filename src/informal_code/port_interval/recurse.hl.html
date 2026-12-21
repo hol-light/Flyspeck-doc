@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/recurse.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/recurse.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/recurse.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L22" title="Recurse">Recurse</a></li>
+<li class="k-value"><a href="#L51" title="Recurse.return">return</a></li>
+<li class="k-value"><a href="#L56" title="Recurse.string_of_domain">string_of_domain</a></li>
+<li class="k-value"><a href="#L60" title="Recurse.string3">string3</a></li>
+<li class="k-value"><a href="#L62" title="Recurse.boolify">boolify</a></li>
+<li class="k-value"><a href="#L64" title="Recurse.report_current">report_current</a></li>
+<li class="k-value"><a href="#L66" title="Recurse.report_error">report_error</a></li>
+<li class="k-value"><a href="#L68" title="Recurse.report_fatal">report_fatal</a></li>
+<li class="k-value"><a href="#L72" title="Recurse.periodic_count">periodic_count</a></li>
+<li class="k-value"><a href="#L78" title="Recurse.check_limit">check_limit</a></li>
+<li class="k-value"><a href="#L83" title="Recurse.sgn">sgn</a></li>
+<li class="k-value"><a href="#L85" title="Recurse.same_sgn">same_sgn</a></li>
+<li class="k-value"><a href="#L100" title="Recurse.set_targets">set_targets</a></li>
+<li class="k-value"><a href="#L124" title="Recurse.delete_false">delete_false</a></li>
+<li class="k-value"><a href="#L158" title="Recurse.has_monotone">has_monotone</a></li>
+<li class="k-value"><a href="#L177" title="Recurse.going_strong">going_strong</a></li>
+<li class="k-value"><a href="#L193" title="Recurse.guess_optimal_corners">guess_optimal_corners</a></li>
+<li class="k-value"><a href="#L201" title="Recurse.drop_numerically_false">drop_numerically_false</a></li>
+<li class="k-value"><a href="#L214" title="Recurse.keep_numerically_true">keep_numerically_true</a></li>
+<li class="k-value"><a href="#L240" title="Recurse.verify_cell">verify_cell</a></li>
+<li class="k-value"><a href="#L257" title="Recurse.recursive_verifier">recursive_verifier</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="types.hl.html">../informal_code/port_interval/types.hl</a></li><li><a href="report.hl.html">../informal_code/port_interval/report.hl</a></li><li><a href="interval.hl.html">../informal_code/port_interval/interval.hl</a></li><li><a href="univariate.hl.html">../informal_code/port_interval/univariate.hl</a></li><li><a href="line_interval.hl.html">../informal_code/port_interval/line_interval.hl</a></li><li><a href="taylor.hl.html">../informal_code/port_interval/taylor.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="274"></pre><pre class="src"><c>(* port of recurse.cc *)</c>
+
+<c>(*
+This is the code that verifies a disjunct of nonlinear inequalities.
+The are given as a list   (tf:tfunction list).  If tf = [f1;....;fk], then
+the list represents the inequality (f1 &lt; 0 \/ f2 &lt; 0 .... fk &lt; 0).
+
+The end user should only need to define a cell option,
+and then call recursive_verifier, which recursively bisects the domain
+until a partition of the domain is found on which verifier_cell gives
+a pass on each piece of the partition.
+
+*)</c>
+
+flyspeck_needs <a href="types.hl.html"><g>"../informal_code/port_interval/types.hl"</g></a>;;
+flyspeck_needs <a href="report.hl.html"><g>"../informal_code/port_interval/report.hl"</g></a>;;
+flyspeck_needs <a href="interval.hl.html"><g>"../informal_code/port_interval/interval.hl"</g></a>;;
+flyspeck_needs <a href="univariate.hl.html"><g>"../informal_code/port_interval/univariate.hl"</g></a>;;
+flyspeck_needs <a href="line_interval.hl.html"><g>"../informal_code/port_interval/line_interval.hl"</g></a>;;
+flyspeck_needs <a href="taylor.hl.html"><g>"../informal_code/port_interval/taylor.hl"</g></a>;;
+
+<k>module</k> <d s=0>Recurse</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Interval</a>;;
+<k>open</k> <a s=2>Univariate</a>;;
+<k>open</k> <a s=3>Line_interval</a>;;
+<k>open</k> <a s=4>Taylor</a>;;
+
+<k>type</k> cellOption = {
+  only_check_deriv1_negative : bool;
+  is_using_dihmax : bool;
+  is_using_bigface126 : bool;
+  width_cutoff : float;
+  allow_sharp : bool;
+  allow_derivatives : bool;
+  <k>mutable</k> iteration_count : int;
+  iteration_limit : int;
+  recursion_depth : int;
+};;
+
+<c>(* cell verification is complex, and we use exceptions to
+    exit as soon as the status has been determined.   *)</c>
+
+<k>type</k>  cell_status = 
+  | Cell_pass 
+  | Cell_counterexample 
+  | Cell_inconclusive <k>of</k> (float list * float list * float list * float list * tfunction list);;
+
+<k>exception</k> Return <k>of</k>  cell_status;;
+
+<k>let</k> <d s=5>return</d> c = raise (Return <a href="#L51">c</a>);;
+
+
+<c>(* error checking and reporting functions *)</c>
+
+<k>let</k> <d s=6>string_of_domain</d> x =
+  <k>let</k> n = <a s=7>mth</a> <k>in</k>
+  Printf.sprintf <g>"{%f, %f, %f, %f, %f, %f}"</g> (<a href="#L57">n</a> <a href="#L56">x</a> 0) (<a href="#L57">n</a> <a href="#L56">x</a> 1) (<a href="#L57">n</a> <a href="#L56">x</a> 2) (<a href="#L57">n</a> <a href="#L56">x</a> 3) (<a href="#L57">n</a> <a href="#L56">x</a> 4) (<a href="#L57">n</a> <a href="#L56">x</a> 5);;
+
+<k>let</k> <d s=8>string3</d> (x,z,s) =  (<a s=6>string_of_domain</a> <a href="#L60">x</a> ^<g>"\n"</g>^ <a s=6>string_of_domain</a> <a href="#L60">z</a> ^ <g>"\n"</g> ^ <a href="#L60">s</a>);;
+
+<k>let</k> <d s=9>boolify</d> _ = <k>true</k>;;
+
+<k>let</k> <d s=10>report_current</d> = <a s=9>boolify</a> <a s=11>o</a> <a s=12>Report</a>.<a s=13>report_timed</a> <a s=11>o</a> <a s=8>string3</a>;;
+
+<k>let</k> <d s=14>report_error</d> = <a s=9>boolify</a> <a s=11>o</a> <a s=12>Report</a>.<a s=15>report_error</a> <a s=11>o</a> <a s=8>string3</a>;;
+
+<k>let</k> <d s=16>report_fatal</d> = <a s=9>boolify</a> <a s=11>o</a> <a s=12>Report</a>.<a s=17>report_fatal</a> <a s=11>o</a> <a s=8>string3</a>;;
+
+<c>(* let t = [0.1;0.2;0.3;0.4;0.5;0.6] in report_error (t,t,"ok");; *)</c>
+
+<k>let</k> <d s=18>periodic_count</d> = 
+  <k>let</k> end_count = ref 0 <k>in</k>
+    <k>fun</k> () -&gt;
+      <k>let</k> _ = <a href="#L73">end_count</a> := !<a href="#L73">end_count</a> + 1 <k>in</k>
+	(0 = ( !<a href="#L73">end_count</a> <k>mod</k> 80000));;
+
+<k>let</k> <d s=19>check_limit</d> opt depth = 
+  <k>let</k> _ = opt.iteration_count &lt;- opt.iteration_count + 1 <k>in</k>
+   ( opt.iteration_count &lt; opt.iteration_limit <k>or</k> opt.iteration_limit = 0 ) &amp;&amp;
+     (<a href="#L78">depth</a> &lt; opt.recursion_depth);;
+
+<k>let</k> <d s=20>sgn</d> x = <k>if</k> (x.lo &gt; 0.0) <k>then</k> 1 <k>else</k> <k>if</k> (x.hi &lt; 0.0) <k>then</k> -1 <k>else</k> 0;;
+
+<k>let</k> <k>rec</k> <d s=21>same_sgn</d> x y = (<a href="#L85">x</a> = []) <k>or</k> (<a s=20>sgn</a> (<a s=22>hd</a> <a href="#L85">x</a>) = <a s=20>sgn</a> (<a s=22>hd</a> <a href="#L85">y</a>) &amp;&amp; <a s=21>same_sgn</a> (<a s=23>tl</a> <a href="#L85">x</a>) (<a s=23>tl</a> <a href="#L85">y</a>));;
+
+
+<c>(* a bit tricky because unstable exceptions are common early on,
+    and evaluations are very expensive. 
+   We don't want a single unstable disjunct to ruin everything.
+
+   When boxes are small, then we throw away unstable disjuncts and continue w/o them.
+   When the boxes are still big, we return inconclusive to force a bisection.
+
+   Starting with this procedure, we can throw an exception to return early,
+   as soon as we are able to determine the cell_status.  All these exceptions
+   get caught at the last line of verify_cell.
+*)</c>
+
+<k>let</k> <k>rec</k> <d s=24>set_targets</d> (x,z,x0,z0,tf,tis,opt,maxwidth,has_unstable) =
+    <k>try</k> (
+      <k>if</k> (<a href="#L100">tf</a> = []) <k>then</k>
+	<k>let</k> _ = not(<a href="#L100">has_unstable</a>) <k>or</k> <a s=5>return</a> (Cell_inconclusive (<a href="#L100">x</a>,<a href="#L100">z</a>,<a href="#L100">x0</a>,<a href="#L100">z0</a>,<a s=25>map</a> snd <a href="#L100">tis</a>)) <k>in</k>
+	  List.rev <a href="#L100">tis</a>
+      <k>else</k> (
+	<k>let</k> target = <a s=26>evalf</a> (<a s=22>hd</a> <a href="#L100">tf</a>)  <a href="#L100">x</a> <a href="#L100">z</a> <k>in</k>
+
+	<k>let</k> _ =  not( opt.only_check_deriv1_negative) <k>or</k> <a s=5>return</a>
+	  (<k>if</k> <a s=27>upper_partial</a> <a href="#L106">target</a> 0 &lt; 0.0 <k>then</k>   Cell_pass
+	   <k>else</k> <k>if</k>  <a s=28>lower_partial</a> <a href="#L106">target</a> 0 &gt; 0.0 <k>then</k> Cell_counterexample
+	   <k>else</k> Cell_inconclusive(<a href="#L100">x</a>,<a href="#L100">z</a>,<a href="#L100">x0</a>,<a href="#L100">z0</a>,<a href="#L100">tf</a>)) <k>in</k>
+	  
+	<k>let</k> _ =  <a s=29>upper_bound</a> <a href="#L106">target</a> &gt;= 0.0 <k>or</k> <a s=5>return</a> Cell_pass <k>in</k>
+	  
+	  <a s=24>set_targets</a>(<a href="#L100">x</a>,<a href="#L100">z</a>,<a href="#L100">x0</a>,<a href="#L100">z0</a>,<a s=23>tl</a> <a href="#L100">tf</a>,(<a href="#L106">target</a>,<a s=22>hd</a> <a href="#L100">tf</a>)::<a href="#L100">tis</a>,<a href="#L100">opt</a>,<a href="#L100">maxwidth</a>,<a href="#L100">has_unstable</a>));	
+    )
+    <k>with</k> Unstable -&gt; (
+      <k>if</k> (2.0 *. <a href="#L100">maxwidth</a> &gt; opt.width_cutoff) 
+      <k>then</k> <a s=24>set_targets</a>(<a href="#L100">x</a>,<a href="#L100">z</a>,<a href="#L100">x0</a>,<a href="#L100">z0</a>,<a s=23>tl</a> <a href="#L100">tf</a>,<a href="#L100">tis</a>,<a href="#L100">opt</a>,<a href="#L100">maxwidth</a>,<k>true</k>)  <c>(* proclaim unstable *)</c>
+      <k>else</k> <a s=24>set_targets</a>(<a href="#L100">x</a>,<a href="#L100">z</a>,<a href="#L100">x0</a>,<a href="#L100">z0</a>,<a s=23>tl</a> <a href="#L100">tf</a>,<a href="#L100">tis</a>,<a href="#L100">opt</a>,<a href="#L100">maxwidth</a>,<a href="#L100">has_unstable</a>) <c>(* drop silently *)</c>;
+    );
+;;
+
+<k>let</k> <k>rec</k> <d s=30>delete_false</d> acc tis =
+  <k>if</k> (<a href="#L124">tis</a>=[]) <k>then</k> List.rev <a href="#L124">acc</a> 
+  <k>else</k> <k>if</k> (<a s=31>lower_bound</a> (fst (<a s=22>hd</a> <a href="#L124">tis</a>)) &gt; 0.0) <k>then</k> <a s=30>delete_false</a> <a href="#L124">acc</a> (<a s=23>tl</a> <a href="#L124">tis</a>) 
+  <k>else</k> <a s=30>delete_false</a> (<a s=22>hd</a> <a href="#L124">tis</a>::<a href="#L124">acc</a>) (<a s=23>tl</a> <a href="#L124">tis</a>);;
+
+<c>(* If the function is monotone, then we can push the calculation to the boundary.
+    There is a theorem that justifies the return Cell_pass steps. Here's a sketch.
+     We are doing a verification on a large box x0 z0 and 
+   x z represents on of many cells in the box.
+   Suppose that there is a counterexample in the large box x0 z0.
+   The set of c/e is a compact set.
+   Write the inequalities as f1 &lt; 0 \/ ... \/ fk &lt; 0.
+   So at a c/e all f1 &gt;= 0 &amp;&amp; ... &amp;&amp; fk &gt;=0.
+   Pick out a particular counterexample by maximizing f1+...+fk over the
+   set of c/e's, then among this set pick a c/e with largest y1 coordinate,
+   then lexicographically continuing until the largest y6 coordinate.
+   This fixes a particular point y in the domain x0 z0.
+
+   I claim that has_monotone will detect y, so that if the inequality is false,
+   we find out about it.
+
+   In the partition of x0 z0 (of which x z is one rectangle), pick the rectangle
+   containing y
+   whose lower endpoint x1 is as large as possible, then continue lexicographically
+   through to x6.
+
+   I claim that has_monotone will detect y, when it comes to this box x z.
+   This is clear by construction.  If we have monotonic increasing, then y is at the
+   right edge of the box.  By construction the box x z is the rightmost containing y
+   so the box x z meets the right edge of the large containing box x0 z0.
+   Thus, it is enough to recursively search over the right edge of the box. Etc.
+
+ *)</c>
+
+<k>let</k> <k>rec</k> <d s=32>has_monotone</d> tis x z x0 z0 is found  = <k>match</k> <a href="#L158">is</a> <k>with</k>
+  | [] -&gt; (<a href="#L158">x</a>,<a href="#L158">z</a>,<a href="#L158">x0</a>,<a href="#L158">z0</a>,<a href="#L158">found</a>)
+  | j::js <k>when</k> (<a s=7>mth</a> <a href="#L158">x</a> j &gt;= <a s=7>mth</a> <a href="#L158">z</a> j) -&gt;
+      <a s=32>has_monotone</a> <a href="#L158">tis</a> <a href="#L158">x</a> <a href="#L158">z</a> <a href="#L158">x0</a> <a href="#L158">z0</a> <a href="#L160">js</a> <a href="#L158">found</a>
+  | j::js -&gt; 
+    <k>let</k> allpos = List.fold_left (<k>fun</k> a ti -&gt; <a href="#L163">a</a> &amp;&amp; <a s=28>lower_partial</a> (fst <a href="#L163">ti</a>) <a href="#L162">j</a> &gt;= 0.0) <k>true</k> <a href="#L158">tis</a> <k>in</k>
+    <k>let</k> allneg = List.fold_left (<k>fun</k> a ti -&gt; <a href="#L164">a</a> &amp;&amp; <a s=27>upper_partial</a> (fst <a href="#L164">ti</a>) <a href="#L162">j</a> &lt; 0.0) <k>true</k> <a href="#L158">tis</a> <k>in</k>
+    <k>if</k> (<a href="#L163">allpos</a>) <k>then</k>
+      <k>let</k> _ = (<a s=7>mth</a> <a href="#L158">z</a> <a href="#L162">j</a> &gt;= <a s=7>mth</a> <a href="#L158">z0</a> <a href="#L162">j</a>) <k>or</k> <a s=5>return</a> Cell_pass <k>in</k>
+      <k>let</k> setj u = <a s=33>table</a> (<k>fun</k> i -&gt; (<k>if</k> <a href="#L167">i</a>=<a href="#L162">j</a> <k>then</k> <a s=7>mth</a> <a href="#L158">z</a> <a href="#L162">j</a> <k>else</k> <a s=7>mth</a> <a href="#L167">u</a> <a href="#L167">i</a>))  <k>in</k>
+	<a s=32>has_monotone</a> <a href="#L158">tis</a>  (<a href="#L167">setj</a> <a href="#L158">x</a>) (<a href="#L167">setj</a> <a href="#L158">z</a>) (<a href="#L167">setj</a> <a href="#L158">x0</a>) (<a href="#L167">setj</a> <a href="#L158">z0</a>) <a href="#L162">js</a> <k>true</k>
+    <k>else</k> <k>if</k> (<a href="#L164">allneg</a>) <k>then</k>
+      <k>let</k> _ = (<a s=7>mth</a> <a href="#L158">x</a> <a href="#L162">j</a> &lt;= <a s=7>mth</a> <a href="#L158">x0</a> <a href="#L162">j</a>) <k>or</k>  <a s=5>return</a> Cell_pass <k>in</k>
+      <k>let</k> setj u = <a s=33>table</a> (<k>fun</k> i -&gt; (<k>if</k> <a href="#L171">i</a>=<a href="#L162">j</a> <k>then</k> <a s=7>mth</a> <a href="#L158">x</a> <a href="#L162">j</a> <k>else</k> <a s=7>mth</a> <a href="#L171">u</a> <a href="#L171">i</a>))  <k>in</k>
+	<a s=32>has_monotone</a> <a href="#L158">tis</a>  (<a href="#L171">setj</a> <a href="#L158">x</a>) (<a href="#L171">setj</a> <a href="#L158">z</a>) (<a href="#L171">setj</a> <a href="#L158">x0</a>) (<a href="#L171">setj</a> <a href="#L158">z0</a>) <a href="#L162">js</a> <k>true</k>
+    <k>else</k> <a s=32>has_monotone</a> <a href="#L158">tis</a> <a href="#L158">x</a> <a href="#L158">z</a> <a href="#L158">x0</a> <a href="#L158">z0</a> <a href="#L162">js</a> <a href="#L158">found</a>;;
+
+<c>(* loop as long as monotonicity keeps making progress.  *)</c>
+
+<k>let</k> <k>rec</k> <d s=34>going_strong</d>(x,z,x0,z0,tf,opt) =
+  <k>let</k> (y,w) = <a s=35>center_form</a> (<a href="#L177">x</a>,<a href="#L177">z</a>) <k>in</k>
+  <k>let</k> maxwidth = <a s=36>maxl</a> <a href="#L178">w</a> <k>in</k>
+  <k>let</k> tis = <a s=24>set_targets</a>(<a href="#L177">x</a>,<a href="#L177">z</a>,<a href="#L177">x0</a>,<a href="#L177">z0</a>,<a href="#L177">tf</a>,[],<a href="#L177">opt</a>,<a href="#L179">maxwidth</a>,<k>false</k>) <k>in</k>
+  <k>let</k> epsilon_width = 1.0e-8 <k>in</k>
+  <k>let</k> _ = (<a href="#L179">maxwidth</a> &gt;= <a href="#L181">epsilon_width</a>) <k>or</k> <a s=5>return</a>
+	(<k>if</k> (opt.allow_sharp) <k>then</k> (<a s=12>Report</a>.<a s=37>inc_corner_count</a>(); Cell_pass) 
+				   <k>else</k> Cell_counterexample) <k>in</k>
+  <k>let</k> tis = <a s=30>delete_false</a> [] <a href="#L180">tis</a> <k>in</k>
+  <k>let</k> _ = (List.length <a href="#L185">tis</a> &gt; 0) <k>or</k> <a s=5>return</a> Cell_counterexample <k>in</k>
+  <k>let</k> (x0,z0) = <k>if</k> (List.length <a href="#L185">tis</a> &lt; List.length <a href="#L177">tf</a>) <k>then</k> (<a href="#L177">x</a>,<a href="#L177">z</a>)  <k>else</k> (<a href="#L177">x0</a>,<a href="#L177">z0</a>) <k>in</k>
+  <k>let</k> (x,z,x0,z0,strong) = 
+    <k>if</k> (opt.allow_derivatives) <k>then</k> <a s=32>has_monotone</a> <a href="#L185">tis</a>  <a href="#L177">x</a> <a href="#L177">z</a> <a href="#L187">x0</a> <a href="#L187">z0</a> <a s=38>iter6</a> <k>false</k> 
+    <k>else</k> (<a href="#L177">x</a>,<a href="#L177">z</a>,<a href="#L187">x0</a>,<a href="#L187">z0</a>,<k>false</k>) <k>in</k>
+    <k>if</k> (<a href="#L188">strong</a>) <k>then</k> <a s=34>going_strong</a>(<a href="#L188">x</a>,<a href="#L188">z</a>,<a href="#L188">x0</a>,<a href="#L188">z0</a>,<a s=25>map</a> snd <a href="#L185">tis</a>,<a href="#L177">opt</a>) <k>else</k> (<a href="#L188">x</a>,<a href="#L188">z</a>,<a href="#L188">x0</a>,<a href="#L188">z0</a>,<a href="#L179">maxwidth</a>,<a href="#L185">tis</a>);;
+
+<k>let</k> <d s=39>guess_optimal_corners</d> (x,z,ti,tf) = 
+  <k>let</k> mixedsign = List.fold_left (<k>fun</k> a i -&gt; <a href="#L194">a</a> <k>or</k> (<a s=20>sgn</a>(<a s=7>mth</a> ti.l.df <a href="#L194">i</a>)=0)) <k>false</k> <a s=38>iter6</a> <k>in</k>
+  <k>let</k> yyn = <a s=33>table</a> (<k>fun</k> i-&gt; <a s=7>mth</a> (<k>if</k> <a s=20>sgn</a> (<a s=7>mth</a>  ti.l.df <a href="#L195">i</a>) &gt;0 <k>then</k> <a href="#L193">x</a> <k>else</k> <a href="#L193">z</a>) <a href="#L195">i</a>)  <k>in</k>
+  <k>let</k> yyu = <a s=33>table</a> (<k>fun</k> i-&gt; <a s=7>mth</a> (<k>if</k> <a s=20>sgn</a> (<a s=7>mth</a>  ti.l.df <a href="#L196">i</a>) &gt;0 <k>then</k> <a href="#L193">z</a> <k>else</k> <a href="#L193">x</a>) <a href="#L196">i</a>)  <k>in</k>
+  <k>let</k> cn = <a s=40>line_estimate</a> <a href="#L193">tf</a> <a href="#L195">yyn</a> <k>in</k>
+  <k>let</k> cu = <a s=40>line_estimate</a> <a href="#L193">tf</a> <a href="#L196">yyu</a> <k>in</k>
+    (<a href="#L194">mixedsign</a>,<a href="#L195">yyn</a>,<a href="#L196">yyu</a>,<a href="#L197">cn</a>,<a href="#L198">cu</a>);;
+
+<k>let</k> <k>rec</k> <d s=41>drop_numerically_false</d> acc (x,z,x0,z0,tis) =
+    <k>match</k> <a href="#L201">tis</a> <k>with</k> 
+      | [] -&gt; (<a href="#L201">x0</a>,<a href="#L201">z0</a>,List.rev <a href="#L201">tis</a>)
+      | (ti,tf) :: tiss -&gt; 
+	  <k>if</k> (ti.l.f.lo &lt;= 0.0) <k>then</k> <a s=41>drop_numerically_false</a> ((<a href="#L204">ti</a>,<a href="#L204">tf</a>)::<a href="#L201">acc</a>) (<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L201">x0</a>,<a href="#L201">z0</a>,<a href="#L204">tiss</a>)
+	  <k>else</k> 
+	    <k>let</k> (mixedsign,yyn,yyu,cn,cu)= <a s=39>guess_optimal_corners</a>(<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L204">ti</a>,<a href="#L204">tf</a>) <k>in</k>
+	      <k>if</k> (<a href="#L207">mixedsign</a>) <k>then</k> <a s=41>drop_numerically_false</a> ((<a href="#L204">ti</a>,<a href="#L204">tf</a>)::<a href="#L201">acc</a>) (<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L201">x0</a>,<a href="#L201">z0</a>,<a href="#L204">tiss</a>)
+	      <k>else</k> <k>if</k> (min cn.f.lo cu.f.lo &gt; 0.0 &amp;&amp; 
+			 <a s=21>same_sgn</a> ti.l.df cn.df &amp;&amp; <a s=21>same_sgn</a> ti.l.df cu.df) 
+	      <k>then</k> <a s=41>drop_numerically_false</a> <a href="#L201">acc</a> (<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L204">tiss</a>)
+	      <k>else</k> <a s=41>drop_numerically_false</a> ((<a href="#L204">ti</a>,<a href="#L204">tf</a>)::<a href="#L201">acc</a>) (<a href="#L201">x</a>,<a href="#L201">z</a>,<a href="#L201">x0</a>,<a href="#L201">z0</a>,<a href="#L204">tiss</a>);;
+
+<k>let</k> <k>rec</k> <d s=42>keep_numerically_true</d> best (x,z,x0,z0,tis,evalue) = <k>match</k> <a href="#L214">tis</a> <k>with</k>
+  | [] -&gt; 
+       <k>if</k> (<a href="#L214">evalue</a> &lt; 0.0 &amp;&amp; List.length <a href="#L214">best</a> &gt;0) <k>then</k> (<a href="#L214">x</a>,<a href="#L214">z</a>,<a href="#L214">best</a>)
+       <k>else</k> (<a href="#L214">x0</a>,<a href="#L214">z0</a>,<a href="#L214">tis</a>)
+  | (ti,tf)::tiss -&gt;
+      <k>if</k> (ti.l.f.hi &gt; 0.0) <k>then</k> <a s=42>keep_numerically_true</a> <a href="#L214">best</a> (<a href="#L214">x</a>,<a href="#L214">z</a>,<a href="#L214">x0</a>,<a href="#L214">z0</a>,<a href="#L218">tiss</a>,<a href="#L214">evalue</a>)
+      <k>else</k>
+	<k>let</k> (mixedsign,yyn,yyu,cn,cu) = <a s=39>guess_optimal_corners</a>(<a href="#L214">x</a>,<a href="#L214">z</a>,<a href="#L218">ti</a>,<a href="#L218">tf</a>) <k>in</k>
+	<k>let</k> evalue' = max cn.f.hi cu.f.hi  <k>in</k>
+	  <k>if</k> ((<a href="#L222">evalue'</a> &lt; <a href="#L214">evalue</a>) &amp;&amp;
+		<a s=21>same_sgn</a> ti.l.df cn.df &amp;&amp; <a s=21>same_sgn</a> ti.l.df cu.df &amp;&amp; not(<a href="#L221">mixedsign</a>)) <k>then</k>
+	    <a s=42>keep_numerically_true</a> [(<a href="#L218">ti</a>,<a href="#L218">tf</a>)] (<a href="#L214">x</a>,<a href="#L214">z</a>,<a href="#L214">x0</a>,<a href="#L214">z0</a>,<a href="#L218">tiss</a>,<a href="#L222">evalue'</a>)
+	  <k>else</k> <a s=42>keep_numerically_true</a> <a href="#L214">best</a> (<a href="#L214">x</a>,<a href="#L214">z</a>,<a href="#L214">x0</a>,<a href="#L214">z0</a>,<a href="#L218">tiss</a>,<a href="#L214">evalue</a>);;    
+
+<c>(*
+This procedure is mostly guided by heuristics that don't require formal
+verification. In particular, no justification is required for tossing out inequalities
+(since they appear as disjuncts, we can choose which one to prove).
+
+Formal verification is required whenever a Cell_passes is issued,
+and whenever the domain (x,z) is restricted.
+
+The record (x0,z0) of the current outer boundary must be restricted to (x,z)
+whenever an inequality is tossed out.
+*)</c>
+
+<k>let</k> <k>rec</k> <d s=43>verify_cell</d> (x,z,x0,z0,tf,opt) =
+  <k>try</k> (
+  <k>let</k> _ = not(<a s=18>periodic_count</a> ()) <k>or</k> <a s=10>report_current</a> (<a href="#L240">x</a>,<a href="#L240">z</a>,<g>"periodic report"</g>) <k>in</k>
+  <k>let</k> _ = not(opt.only_check_deriv1_negative) <k>or</k> (List.length <a href="#L240">tf</a> &lt;= 1) <k>or</k> 
+	     failwith <g>"verify_cell: incompatible options"</g> <k>in</k>
+	<c>(* XX skip the implementation of rad2, delta126, delta135, for now. *)</c>
+  <k>let</k> (x,z,x0,z0,maxwidth,tis) = <a s=34>going_strong</a>(<a href="#L240">x</a>,<a href="#L240">z</a>,<a href="#L240">x0</a>,<a href="#L240">z0</a>,<a href="#L240">tf</a>,<a href="#L240">opt</a>) <k>in</k>
+  <k>let</k> (x0,z0,tis) =   <k>if</k> (<a href="#L246">maxwidth</a> &lt; opt.width_cutoff &amp;&amp; opt.allow_derivatives)  
+  <k>then</k>  <a s=41>drop_numerically_false</a> [] (<a href="#L246">x</a>,<a href="#L246">z</a>,<a href="#L246">x0</a>,<a href="#L246">z0</a>,<a href="#L246">tis</a>)   <k>else</k> (<a href="#L246">x0</a>,<a href="#L246">z0</a>,<a href="#L246">tis</a>) <k>in</k>
+  <k>let</k> _ = (List.length <a href="#L247">tis</a> &gt;0) <k>or</k> <a s=5>return</a> Cell_counterexample <k>in</k>
+  <k>let</k> (x0,z0,tis) = 
+    <k>if</k> ((<a href="#L246">maxwidth</a>&lt;opt.width_cutoff)&amp;&amp;(List.length <a href="#L247">tis</a> &gt;1) &amp;&amp; opt.allow_derivatives) 
+    <k>then</k> <a s=42>keep_numerically_true</a> [] (<a href="#L246">x</a>,<a href="#L246">z</a>,<a href="#L247">x0</a>,<a href="#L247">z0</a>,<a href="#L247">tis</a>,0.0) <k>else</k> (<a href="#L247">x0</a>,<a href="#L247">z0</a>,<a href="#L247">tis</a>) <k>in</k>
+    Cell_inconclusive (<a href="#L246">x</a>,<a href="#L246">z</a>,<a href="#L250">x0</a>,<a href="#L250">z0</a>,<a s=25>map</a> snd <a href="#L250">tis</a>);
+  )
+  <k>with</k> Return c -&gt; <a href="#L255">c</a>;;
+
+<k>let</k> <k>rec</k> <d s=44>recursive_verifier</d> (depth,x,z,x0,z0,tf,opt) = 
+  <k>let</k> _ = <a s=19>check_limit</a> <a href="#L257">opt</a> <a href="#L257">depth</a> <k>or</k> <a s=16>report_fatal</a>(<a href="#L257">x</a>,<a href="#L257">z</a>,Printf.sprintf <g>"depth %d"</g> <a href="#L257">depth</a>) <k>in</k>
+    <k>match</k> <a s=43>verify_cell</a>(<a href="#L257">x</a>,<a href="#L257">z</a>,<a href="#L257">x0</a>,<a href="#L257">z0</a>,<a href="#L257">tf</a>,<a href="#L257">opt</a>)  <k>with</k>
+      | Cell_counterexample -&gt; <k>false</k>
+      | Cell_pass -&gt; <k>true</k>
+      | Cell_inconclusive(x,z,x0,z0,tf) -&gt;
+	  (<k>let</k> ( <a s=45>++</a> ), ( / ) = <a s=46>up</a>(); <a s=47>upadd</a>, <a s=48>updiv</a> <k>in</k>
+	   <k>let</k> w2 = List.map2 <a s=49>upsub</a> <a href="#L262">z</a> <a href="#L262">x</a> <k>in</k> 
+	   <k>let</k> maxwidth2 = <a s=36>maxl</a> <a href="#L264">w2</a> <k>in</k>
+	   <k>let</k> j_wide =  <k>try</k>( <a s=50>find</a> (<k>fun</k> i -&gt; <a s=7>mth</a> <a href="#L264">w2</a> <a href="#L266">i</a> = <a href="#L265">maxwidth2</a>) <a s=38>iter6</a>) <k>with</k>
+	     | _ -&gt; failwith <g>"recursive_verifier find"</g> <k>in</k>
+	   <k>let</k> yj = (<a s=7>mth</a> <a href="#L262">x</a> <a href="#L266">j_wide</a> <a s=45>++</a>  <a s=7>mth</a> <a href="#L262">z</a> <a href="#L266">j_wide</a>) / 2.0 <k>in</k>
+	   <k>let</k> delta b v =<a s=33>table</a> (<k>fun</k> i-&gt; <k>if</k> (<a href="#L269">i</a>=<a href="#L266">j_wide</a> &amp;&amp; <a href="#L269">b</a>) <k>then</k> <a href="#L268">yj</a> <k>else</k> <a s=7>mth</a> <a href="#L269">v</a> <a href="#L269">i</a>) <k>in</k>
+           <a s=44>recursive_verifier</a>(<a href="#L257">depth</a>+1, <a href="#L269">delta</a> <k>false</k> <a href="#L262">x</a> ,<a href="#L269">delta</a> <k>true</k> <a href="#L262">z</a> ,<a href="#L262">x0</a>,<a href="#L262">z0</a>,<a href="#L262">tf</a>,<a href="#L257">opt</a>) &amp;&amp;
+           <a s=44>recursive_verifier</a>(<a href="#L257">depth</a>+1, <a href="#L269">delta</a> <k>true</k> <a href="#L262">x</a> ,<a href="#L269">delta</a> <k>false</k> <a href="#L262">z</a> ,<a href="#L262">x0</a>,<a href="#L262">z0</a>,<a href="#L262">tf</a>,<a href="#L257">opt</a>));;
+
+
+ <k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[71,""],[69,"interval.hl.html"],[75,"univariate.hl.html"],[70,"line_interval.hl.html"],[73,"taylor.hl.html"],[493,"../../../hol-light/lib.ml.html"],[72,"report.hl.html"],[504,"../../../hol-light/parser.ml.html"]];window.HOLDOC_SYMBOLS=[[0,22,0],[1,16,0],[2,15,0],[3,12,0],[4,15,0],[0,51,1],[0,56,2],[3,28,5],[0,60,3],[0,62,4],[0,64,5],[5,28,7],[6,7,0],[6,28,10],[0,66,6],[6,30,11],[0,68,7],[6,37,12],[0,72,8],[0,78,9],[0,83,10],[0,85,11],[5,38,10],[5,43,11],[0,100,12],[5,48,12],[4,258,34],[4,68,9],[4,74,10],[4,56,7],[0,124,13],[4,62,8],[0,158,14],[3,21,2],[0,177,15],[4,31,2],[3,33,7],[6,16,7],[3,19,1],[0,193,16],[4,275,36],[0,201,17],[0,214,18],[0,240,19],[0,257,20],[7,29,1],[1,77,22],[1,80,25],[1,82,27],[1,83,28],[5,235,41]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_verifier.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_verifier.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_verifier.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (17)</summary><ul class="outline"><li class="k-module"><a href="#L18" title="Informal_verifier">Informal_verifier</a></li>
+<li class="k-value"><a href="#L41" title="Informal_verifier.m_subset_interval">m_subset_interval</a></li>
+<li class="k-value"><a href="#L46" title="Informal_verifier.m_taylor_cell_pass">m_taylor_cell_pass</a></li>
+<li class="k-value"><a href="#L51" title="Informal_verifier.m_taylor_cell_pass0">m_taylor_cell_pass0</a></li>
+<li class="k-value"><a href="#L55" title="Informal_verifier.m_cell_pass_subdomain">m_cell_pass_subdomain</a></li>
+<li class="k-value"><a href="#L61" title="Informal_verifier.m_incr_pass">m_incr_pass</a></li>
+<li class="k-value"><a href="#L66" title="Informal_verifier.m_decr_pass">m_decr_pass</a></li>
+<li class="k-value"><a href="#L71" title="Informal_verifier.m_mono_pass_gen">m_mono_pass_gen</a></li>
+<li class="k-value"><a href="#L75" title="Informal_verifier.m_convex_pass">m_convex_pass</a></li>
+<li class="k-value"><a href="#L80" title="Informal_verifier.mk_verification_functions_poly">mk_verification_functions_poly</a></li>
+<li class="k-value"><a href="#L98" title="Informal_verifier.split_domain">split_domain</a></li>
+<li class="k-value"><a href="#L107" title="Informal_verifier.restrict_domain">restrict_domain</a></li>
+<li class="k-value"><a href="#L121" title="Informal_verifier.merge_indices">merge_indices</a></li>
+<li class="k-value"><a href="#L124" title="Informal_verifier.take_all">take_all</a></li>
+<li class="k-value"><a href="#L131" title="Informal_verifier.m_verify_raw">m_verify_raw</a></li>
+<li class="k-value"><a href="#L282" title="Informal_verifier.m_verify_raw0">m_verify_raw0</a></li>
+<li class="k-value"><a href="#L287" title="Informal_verifier.m_verify_list">m_verify_list</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="informal_taylor.hl.html">Formal_ineqs/informal/informal_taylor.hl</a></li><li><a href="../verifier/certificate.hl.html">Formal_ineqs/verifier/certificate.hl</a></li><li><a href="../verifier_options.hl.html">Formal_ineqs/verifier_options.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../verifier/m_verifier_build.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_build.hl</a></li><li><a href="../verifier/m_verifier_main.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_main.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="338"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal verification procedures                                           *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_taylor.hl.html"><g>"Formal_ineqs/informal/informal_taylor.hl"</g></a>;;
+<a s=0>needs</a> <a href="../verifier/certificate.hl.html"><g>"Formal_ineqs/verifier/certificate.hl"</g></a>;;
+<a s=0>needs</a> <a href="../verifier_options.hl.html"><g>"Formal_ineqs/verifier_options.hl"</g></a>;;
+
+<k>module</k> <d s=1>Informal_verifier</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Informal_float</a>;;
+<k>open</k> <a s=3>Informal_interval</a>;;
+<k>open</k> <a s=4>Informal_taylor</a>;;
+<k>open</k> <a s=5>Certificate</a>;;
+<k>open</k> <a s=6>Verifier_options</a>;;
+
+
+<k>type</k> verification_funs =
+{
+  <c>(* p_lin -&gt; p_second -&gt; dom -&gt; ti *)</c>
+  taylor : int -&gt; int -&gt; <a s=7>m_cell_domain</a> -&gt; <a s=8>m_taylor_interval</a>;
+  <c>(* pp -&gt; xx -&gt; zz -&gt; interval *)</c>
+  f : int -&gt; ifloat list -&gt; ifloat list -&gt; <a s=9>interval</a>;
+  <c>(* j -&gt; pp -&gt; xx -&gt; zz -&gt; interval *)</c>
+  df : int -&gt; int -&gt; ifloat list -&gt; ifloat list -&gt; <a s=9>interval</a>;
+  <c>(* i j -&gt; pp -&gt; xx -&gt; zz -&gt; interval *)</c>
+  ddf : int -&gt; int -&gt; int -&gt; ifloat list -&gt; ifloat list -&gt; <a s=9>interval</a>;
+};;
+
+
+<c>(* m_subset_interval *)</c>
+<k>let</k> <d s=10>m_subset_interval</d> a b c d =
+  <k>let</k> prove_le l1 l2 = <a s=11>itlist2</a> (<k>fun</k> x y r -&gt; <a s=12>le_float</a> <a href="#L42">x</a> <a href="#L42">y</a> &amp;&amp; <a href="#L42">r</a>) <a href="#L42">l1</a> <a href="#L42">l2</a> <k>true</k> <k>in</k>
+    <a href="#L42">prove_le</a> <a href="#L41">a</a> <a href="#L41">c</a> &amp;&amp; <a href="#L42">prove_le</a> <a href="#L41">d</a> <a href="#L41">b</a>;;
+
+<c>(* m_taylor_cell_pass *)</c>
+<k>let</k> <d s=13>m_taylor_cell_pass</d> pp ti =
+  <k>let</k> upper = <m c=0>eval_m_taylor_upper_bound</m> <a href="#L46">pp</a> <a href="#L46">ti</a> <k>in</k>
+    <a s=16>lt0_float</a> <a href="#L47">upper</a>;;
+
+<c>(* m_taylor_cell_pass0 *)</c>
+<k>let</k> <d s=17>m_taylor_cell_pass0</d> int =
+  (<a s=16>lt0_float</a> <a s=18>o</a> snd <a s=18>o</a> <a s=19>dest_interval</a>) <a href="#L51">int</a>;;
+
+<c>(* m_cell_pass_subdomain *)</c>
+<k>let</k> <d s=20>m_cell_pass_subdomain</d> domain2 pass_domain =
+  <k>let</k> a, b = pass_domain.lo, pass_domain. hi <k>in</k>
+  <k>let</k> c, d = domain2.lo, domain2.hi <k>in</k>
+    <m c=1>m_subset_interval</m> <a href="#L56">a</a> <a s=22>b</a> <a href="#L57">c</a> d;;
+
+<c>(* m_incr_pass *)</c>
+<k>let</k> <d s=23>m_incr_pass</d> pp j ti =
+  <k>let</k> partial_bound = <m c=2>eval_m_taylor_partial_lower</m> <a href="#L61">pp</a> <a href="#L61">j</a> <a href="#L61">ti</a> <k>in</k>
+    <a s=26>ge0_float</a> <a href="#L62">partial_bound</a>;;
+
+<c>(* m_decr_pass *)</c>
+<k>let</k> <d s=27>m_decr_pass</d> pp j ti =
+  <k>let</k> partial_bound = <m c=3>eval_m_taylor_partial_upper</m> <a href="#L66">pp</a> <a href="#L66">j</a> <a href="#L66">ti</a> <k>in</k>
+    <a s=30>le0_float</a> <a href="#L67">partial_bound</a>;;
+
+<c>(* m_mono_pass_gen *)</c>
+<k>let</k> <d s=31>m_mono_pass_gen</d> decr_flag bound =
+  (<k>if</k> <a href="#L71">decr_flag</a> <k>then</k> <a s=30>le0_float</a> <k>else</k> <a s=26>ge0_float</a>) <a href="#L71">bound</a>;;
+
+<c>(* m_convex_pass *)</c>
+<k>let</k> <d s=32>m_convex_pass</d> int =
+  (<a s=26>ge0_float</a> <a s=18>o</a> fst <a s=18>o</a> <a s=19>dest_interval</a>) <a href="#L75">int</a>;;
+
+
+<c>(* mk_verification_functions *)</c>
+<k>let</k> <d s=33>mk_verification_functions_poly</d> pp0 f partials partials2 =
+  <k>let</k> n = <a s=34>length</a> <a href="#L80">partials</a> <k>in</k>
+  <k>let</k> taylor = <m c=4>eval_m_taylor</m> <a href="#L80">pp0</a> <a href="#L80">f</a> <a href="#L80">partials</a> <a href="#L80">partials2</a> <k>in</k>
+  <k>let</k> eval0 = <m c=5>mk_eval_function</m> <a href="#L80">pp0</a> <a href="#L80">f</a> <k>in</k>
+  <k>let</k> eval1 = <a s=39>map</a> (<k>fun</k> i -&gt; <m c=5>mk_eval_function</m> <a href="#L80">pp0</a> ((<a s=40>rand</a> <a s=18>o</a> <a s=41>concl</a> <a s=18>o</a> List.nth <a href="#L80">partials</a>) (<a href="#L84">i</a> - 1))) (1<a s=42>--</a><a href="#L81">n</a>) <k>in</k>
+  <k>let</k> eval2 = <a s=39>map</a> (<k>fun</k> i -&gt;
+		     <a s=39>map</a> (<k>fun</k> j -&gt; 
+			    <k>let</k> d2 = List.nth (List.nth <a href="#L80">partials2</a> (<a href="#L85">i</a> - 1)) (<a href="#L86">j</a> - 1) <k>in</k>
+			      <m c=5>mk_eval_function</m> <a href="#L80">pp0</a> ((<a s=40>rand</a> <a s=18>o</a> <a s=41>concl</a>) <a href="#L87">d2</a>)) (1<a s=42>--</a><a href="#L85">i</a>)) (1<a s=42>--</a><a href="#L81">n</a>) <k>in</k>
+    {
+      <a href="#L82">taylor</a> = <a href="#L82">taylor</a>;
+      <a href="#L80">f</a> = <a href="#L83">eval0</a>;
+      df = (<k>fun</k> i -&gt; List.nth <a href="#L84">eval1</a> (<a href="#L92">i</a> - 1));
+      ddf = (<k>fun</k> i j -&gt; List.nth (List.nth <a href="#L85">eval2</a> (<a href="#L93">j</a> - 1)) (<a href="#L93">i</a> - 1));
+    };;
+
+
+<c>(* split_domain *)</c>
+<k>let</k> <d s=43>split_domain</d> pp j domain = 
+  <k>let</k> n = <a s=34>length</a> domain.w <k>in</k>
+  <k>let</k> t = List.nth domain.y (<a href="#L98">j</a> - 1) <k>in</k>
+  <k>let</k> vv = <a s=39>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L101">i</a> = <a href="#L98">j</a> <k>then</k> <a href="#L100">t</a> <k>else</k> List.nth domain.hi (<a href="#L101">i</a> - 1)) (1<a s=42>--</a><a href="#L99">n</a>) <k>in</k>
+  <k>let</k> uu = <a s=39>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L102">i</a> = <a href="#L98">j</a> <k>then</k> <a href="#L100">t</a> <k>else</k> List.nth domain.lo (<a href="#L102">i</a> - 1)) (1<a s=42>--</a><a href="#L99">n</a>) <k>in</k>
+    <m c=6>mk_m_center_domain</m> <a href="#L98">pp</a> domain.lo <a href="#L101">vv</a>, <m c=6>mk_m_center_domain</m> <a href="#L98">pp</a> <a href="#L102">uu</a> domain.hi;;
+  
+
+<c>(* restrict_domain *)</c>
+<k>let</k> <d s=46>restrict_domain</d> j left_flag domain =
+  <k>let</k> replace list j v = <a s=39>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L108">i</a> = <a href="#L108">j</a> <k>then</k> <a href="#L108">v</a> <k>else</k> List.nth <a href="#L108">list</a> (<a href="#L108">i</a> - 1)) (1<a s=42>--</a><a s=34>length</a> <a href="#L108">list</a>) <k>in</k>
+  <k>let</k> t = List.nth (<k>if</k> <a href="#L107">left_flag</a> <k>then</k> domain.lo <k>else</k> domain.hi) (<a href="#L107">j</a> - 1) <k>in</k>
+  <k>let</k> lo = <k>if</k> <a href="#L107">left_flag</a> <k>then</k> domain.lo <k>else</k> <a href="#L108">replace</a> domain.lo <a href="#L107">j</a> <a href="#L109">t</a> <k>in</k>
+  <k>let</k> hi = <k>if</k> <a href="#L107">left_flag</a> <k>then</k> <a href="#L108">replace</a> domain.hi <a href="#L107">j</a> <a href="#L109">t</a> <k>else</k> domain.hi <k>in</k>
+  <k>let</k> w = <a href="#L108">replace</a> domain.w <a href="#L107">j</a> <a s=47>float_0</a> <k>in</k>
+  <k>let</k> y = <a href="#L108">replace</a> domain.y <a href="#L107">j</a> <a href="#L109">t</a> <k>in</k>
+    {<a href="#L110">lo</a> = <a href="#L110">lo</a>; <a href="#L111">hi</a> = <a href="#L111">hi</a>; <a href="#L112">w</a> = <a href="#L112">w</a>; <a href="#L113">y</a> = <a href="#L113">y</a>};;
+
+
+<c>(*****************************)</c>
+<c>(* aux list functions *)</c>
+
+<c>(* Merges lists of indices. Input lists must be sorted *)</c>
+<k>let</k> <d s=48>merge_indices</d> l1 l2 = <a s=49>uniq</a> (<a s=50>merge</a> (&lt;) <a href="#L121">l1</a> <a href="#L121">l2</a>);;
+
+<c>(* Returns all elements at the given indices *)</c>
+<k>let</k> <d s=51>take_all</d> l inds = <a s=39>map</a> (List.nth <a href="#L124">l</a>) <a href="#L124">inds</a>;;
+
+
+<c>(*****************************)</c>
+<c>(* m_verify_raw *)</c>
+
+<c>(* Constructs a p_result_tree from the given result_tree *)</c>
+<k>let</k> <d s=52>m_verify_raw</d> (report_start, total_size) p_split p_min p_max fs_list certificate domain0 ref_list =
+  <k>let</k> r_size = <a s=53>result_size</a> <a href="#L131">certificate</a> <k>in</k>
+  <k>let</k> r_size2 = float_of_int (<k>if</k> <a href="#L131">total_size</a> &gt; 0 <k>then</k> <a href="#L131">total_size</a> <k>else</k> (<k>if</k> <a href="#L132">r_size</a> &gt; 0 <k>then</k> <a href="#L132">r_size</a> <k>else</k> 1)) <k>in</k>
+  <k>let</k> k = ref 0 <k>in</k>
+  <k>let</k> kk = ref <a href="#L131">report_start</a> <k>in</k>
+  <k>let</k> last_report = ref (int_of_float (float_of_int !<a href="#L135">kk</a> /. <a href="#L133">r_size2</a> *. 100.0)) <k>in</k>
+  <k>let</k> ps = <a href="#L131">p_min</a> <a s=42>--</a> <a href="#L131">p_max</a> <k>in</k>
+
+  <c>(* finds an optimal precision value *)</c>
+  <k>let</k> <k>rec</k> find_p p_fun p_list =
+    <k>match</k> <a href="#L140">p_list</a> <k>with</k>
+      | [] -&gt; failwith <g>"find_p: no good p found"</g>
+      | p :: ps -&gt; 
+	  <k>let</k> _ = <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k>
+	    <a s=55>report</a> (sprintf <g>"Testing p = %d (other: %d)"</g> <a href="#L143">p</a> (<a s=34>length</a> <a href="#L143">ps</a>))
+	  <k>else</k> () <k>in</k>
+	  <k>let</k> flag =  
+	    (<k>try</k> <a href="#L140">p_fun</a> <a href="#L143">p</a> 
+	     <k>with</k> 
+	       | Failure msg -&gt; 
+		   <k>let</k> _ = <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k> 
+		     <a s=55>report</a> (sprintf <g>"Failure at p = %d: %s"</g> <a href="#L143">p</a> <a href="#L150">msg</a>)
+		   <k>else</k> () <k>in</k>
+		     <k>false</k> 
+	       | Division_by_zero -&gt; 
+		   <k>let</k> _ = <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k>
+		     <a s=55>report</a> (sprintf <g>"Failure at p = %d: Division_by_zero"</g> <a href="#L143">p</a>)
+		   <k>else</k> () <k>in</k>
+		     <k>false</k>) <k>in</k>
+	    <k>if</k> <a href="#L147">flag</a> <k>then</k> 
+	      <k>let</k> _ = <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k> <a s=55>report</a> (sprintf <g>"p = %d"</g> <a href="#L143">p</a>) <k>else</k> () <k>in</k> <a href="#L143">p</a>
+	    <k>else</k> <a href="#L140">find_p</a> <a href="#L140">p_fun</a> <a href="#L143">ps</a> <k>in</k>
+
+  <c>(* pass_test *)</c>
+  <k>let</k> pass_test domain (j,f0_flag) pp =
+    <k>let</k> fs = List.nth <a href="#L131">fs_list</a> <a href="#L165">j</a> <k>in</k>
+      <k>if</k> <a href="#L165">f0_flag</a> <k>then</k>
+	<m c=7>m_taylor_cell_pass0</m> (fs.f <a href="#L165">pp</a> domain.lo domain.hi)
+      <k>else</k>
+	<m c=8>m_taylor_cell_pass</m> <a href="#L165">pp</a> (fs.taylor <a href="#L165">pp</a> <a href="#L165">pp</a> <a href="#L165">domain</a>) <k>in</k>
+
+  <c>(* glue_test *)</c>
+  <k>let</k> glue_test domain i convex_flag inds pp =
+    <k>let</k> fss = <a s=51>take_all</a> <a href="#L131">fs_list</a> <a href="#L173">inds</a> <k>in</k>
+      <k>if</k> <a href="#L173">convex_flag</a> <k>then</k>
+	<a s=58>forall</a> (<k>fun</k> fs -&gt; <m c=9>m_convex_pass</m> (fs.ddf (<a href="#L173">i</a> + 1) (<a href="#L173">i</a> + 1) <a href="#L173">pp</a> domain.lo domain.hi)) <a href="#L174">fss</a>
+      <k>else</k>
+	<k>true</k> <k>in</k>
+
+  <c>(* mono_test *)</c>
+  <k>let</k> mono_test mono domain domains inds pp =
+    <k>let</k> fss = <a s=51>take_all</a> <a href="#L131">fs_list</a> <a href="#L181">inds</a> <k>in</k>
+    <k>let</k> xx, zz = domain.lo, domain.hi <k>in</k>
+    <k>let</k> taylors = <a s=39>map</a> (<k>fun</k> fs -&gt; fs.taylor <a href="#L181">pp</a> <a href="#L181">pp</a> <a href="#L181">domain</a>) <a href="#L182">fss</a> <k>in</k>
+    <k>let</k> gen_mono m =
+      <k>if</k> m.df0_flag <k>then</k>
+	<k>if</k> m.decr_flag <k>then</k>
+	  <a s=39>map</a> (<k>fun</k> fs -&gt; (snd <a s=18>o</a> <a s=19>dest_interval</a>) (fs.df m.variable <a href="#L181">pp</a> <a href="#L183">xx</a> zz)) <a href="#L182">fss</a>
+	<k>else</k>
+	  <a s=39>map</a> (<k>fun</k> fs -&gt; (fst <a s=18>o</a> <a s=19>dest_interval</a>) (fs.df m.variable <a href="#L181">pp</a> <a href="#L183">xx</a> zz)) <a href="#L182">fss</a>
+      <k>else</k>
+	<k>if</k> m.decr_flag <k>then</k>
+	  <a s=39>map</a> (<m c=3>eval_m_taylor_partial_upper</m> <a href="#L181">pp</a> m.variable) <a href="#L184">taylors</a>
+	<k>else</k>
+	  <a s=39>map</a> (<m c=2>eval_m_taylor_partial_lower</m> <a href="#L181">pp</a> m.variable) <a href="#L184">taylors</a> <k>in</k>
+    <k>let</k> monos = <a s=39>map</a> <a href="#L185">gen_mono</a> <a href="#L181">mono</a> <k>in</k>
+      <a s=60>rev_itlist</a> (<k>fun</k> (m, bounds) pass -&gt; 
+		    <k>let</k> flag = m.decr_flag <k>in</k>
+		      <a s=58>forall</a> (<m c=10>m_mono_pass_gen</m> <a href="#L198">flag</a>) <a href="#L197">bounds</a> &amp;&amp; <a href="#L197">pass</a>) (<a s=62>rev</a> (<a s=63>zip</a> <a href="#L181">mono</a> <a href="#L196">monos</a>)) <k>true</k> <k>in</k>
+
+  <c>(* mk_domains *)</c>
+  <k>let</k> <k>rec</k> mk_domains mono dom0 acc =
+    <k>match</k> <a href="#L202">mono</a> <k>with</k>
+      | [] -&gt; <a s=62>rev</a> <a href="#L202">acc</a>
+      | m :: ms -&gt;
+	  <k>let</k> j, flag = m.variable, m.decr_flag <k>in</k>
+	  <k>let</k> dom = <m c=11>restrict_domain</m> <a href="#L206">j</a> <a href="#L147">flag</a> <a href="#L202">dom0</a> <k>in</k>
+	    <a href="#L202">mk_domains</a> <a href="#L205">ms</a> <a href="#L207">dom</a> (<a href="#L207">dom</a> :: <a href="#L202">acc</a>) <k>in</k>
+
+  <c>(* rec_verify *)</c>
+  <k>let</k> <k>rec</k> rec_verify domain certificate =
+    <k>match</k> <a href="#L211">certificate</a> <k>with</k>
+      | Result_mono (mono, r1) -&gt;
+	  <k>let</k> _ = 
+	    <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k>
+	      <k>let</k> mono_strs = 
+		<a s=39>map</a> (<k>fun</k> m -&gt; sprintf <g>"%s%d (%b)"</g> (<k>if</k> m.decr_flag <k>then</k> <g>"-"</g> <k>else</k> <g>""</g>) 
+		       m.variable m.df0_flag) <a href="#L213">mono</a> <k>in</k>
+		<a s=55>report</a> (sprintf <g>"Mono: [%s]"</g> (String.concat <g>";"</g> <a href="#L216">mono_strs</a>))
+	    <k>else</k> () <k>in</k>
+	  <k>let</k> domains = <a href="#L202">mk_domains</a> <a href="#L213">mono</a> <a href="#L211">domain</a> [] <k>in</k>
+	  <k>let</k> tree1, inds = <a href="#L211">rec_verify</a> (<a s=65>last</a> <a href="#L221">domains</a>) <a href="#L213">r1</a> <k>in</k>
+	    (<k>try</k>
+	       <k>let</k> pp = <a href="#L140">find_p</a> (<a href="#L181">mono_test</a> <a href="#L213">mono</a> <a href="#L211">domain</a> <a href="#L221">domains</a> inds) <a href="#L137">ps</a> <k>in</k>
+		 P_result_mono ({<a href="#L224">pp</a> = <a href="#L224">pp</a>}, <a href="#L213">mono</a>, <a href="#L222">tree1</a>), inds
+	     <k>with</k> Failure _ -&gt; failwith <g>"mono: failed"</g>)
+
+      | Result_pass (j, f0_flag) -&gt; 
+	  <k>let</k> _ = <a href="#L134">k</a> := !<a href="#L134">k</a> + 1; <a href="#L135">kk</a> := !<a href="#L135">kk</a> + 1 <k>in</k>
+	  <k>let</k> _ = 
+	    <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k>
+	      <a s=55>report</a> (sprintf <g>"Verifying: %d/%d (f0_flag = %b)"</g> !<a href="#L134">k</a> <a href="#L132">r_size</a> <a href="#L228">f0_flag</a>)
+	    <k>else</k> () <k>in</k>
+		<k>let</k> _ = !<a s=54>info_print_level</a> &lt;&gt; 1 ||
+			(<k>let</k> r = int_of_float (float_of_int !<a href="#L135">kk</a> /. <a href="#L133">r_size2</a> *. 100.0) <k>in</k>
+			<k>let</k> _ = <k>if</k> <a href="#L235">r</a> &lt;&gt; !<a href="#L136">last_report</a> <k>then</k> (<a href="#L136">last_report</a> := <a href="#L235">r</a>; <a s=66>report0</a> (sprintf <g>"%d "</g> <a href="#L235">r</a>)) <k>else</k> () <k>in</k> <k>true</k>) <k>in</k>
+
+	    (<k>try</k>
+	       <k>let</k> pp = <a href="#L140">find_p</a> (<a href="#L165">pass_test</a> <a href="#L211">domain</a> (<a href="#L228">j</a>, <a href="#L228">f0_flag</a>)) <a href="#L137">ps</a> <k>in</k>
+		 P_result_pass ({<a href="#L239">pp</a> = <a href="#L239">pp</a>}, <a href="#L228">j</a>, <a href="#L228">f0_flag</a>), [<a href="#L228">j</a>]
+	     <k>with</k> Failure msg -&gt; failwith (<g>"pass: failed: "</g> ^ <a href="#L241">msg</a>))
+
+      | Result_glue (i, convex_flag, r1, r2) -&gt;
+	  <k>let</k> domain1, domain2 =
+	    <k>if</k> <a href="#L243">convex_flag</a> <k>then</k>
+	      <k>let</k> d1 = <m c=11>restrict_domain</m> (<a href="#L243">i</a> + 1) <k>true</k> <a href="#L211">domain</a> <k>in</k>
+	      <k>let</k> d2 = <m c=11>restrict_domain</m> (<a href="#L243">i</a> + 1) <k>false</k> <a href="#L211">domain</a> <k>in</k>
+		<a href="#L246">d1</a>, <a href="#L247">d2</a>
+	    <k>else</k>
+	      <m c=12>split_domain</m> <a href="#L131">p_split</a> (<a href="#L243">i</a> + 1) <a href="#L211">domain</a> <k>in</k>
+	  <k>let</k> tree1, inds1 = <a href="#L211">rec_verify</a> <a href="#L244">domain1</a> <a href="#L243">r1</a> <k>in</k>
+	  <k>let</k> tree2, inds2 = <a href="#L211">rec_verify</a> domain2 <a href="#L243">r2</a> <k>in</k>
+	  <k>let</k> inds = <a s=48>merge_indices</a> inds1 inds2 <k>in</k>
+	    (<k>try</k>
+	       <k>let</k> pp = <a href="#L140">find_p</a> (<a href="#L173">glue_test</a> <a href="#L211">domain</a> <a href="#L243">i</a> <a href="#L243">convex_flag</a> <a href="#L253">inds</a>) <a href="#L137">ps</a> <k>in</k>
+		 P_result_glue ({<a href="#L255">pp</a> = <a href="#L255">pp</a>}, <a href="#L243">i</a>, <a href="#L243">convex_flag</a>, <a href="#L251">tree1</a>, <a href="#L252">tree2</a>), <a href="#L253">inds</a>
+	     <k>with</k> Failure _ -&gt; failwith <g>"glue: failed"</g>)
+
+      | Result_pass_ref i -&gt;
+	  <k>let</k> _ = <k>if</k> !<a s=54>info_print_level</a> &gt;= 2 <k>then</k> <a s=55>report</a> (sprintf <g>"Ref: %d"</g> <a href="#L259">i</a>) <k>else</k> () <k>in</k>
+	  <k>let</k> pass_flag, inds =
+	    <k>if</k> <a href="#L259">i</a> &gt; 0 <k>then</k>
+	      <k>let</k> _, inds = List.nth <a href="#L131">ref_list</a> (<a href="#L259">i</a> - 1) <k>in</k>
+		<k>true</k>, <a href="#L261">inds</a>
+	    <k>else</k>
+	      <k>let</k> pass_domain, inds = List.nth <a href="#L131">ref_list</a> (-<a href="#L259">i</a> - 1) <k>in</k>
+		<m c=13>m_cell_pass_subdomain</m> <a href="#L211">domain</a> <a href="#L266">pass_domain</a>, <a href="#L261">inds</a> <k>in</k>
+	    <k>if</k> not <a href="#L261">pass_flag</a> <k>then</k>
+	      failwith <g>"ref: failed"</g>
+	    <k>else</k>
+	      P_result_ref <a href="#L259">i</a>, <a href="#L253">inds</a>
+
+      | _ -&gt; failwith <g>"False result"</g> <k>in</k>
+    
+    <a href="#L211">rec_verify</a> <a href="#L131">domain0</a> <a href="#L131">certificate</a>;;
+
+
+
+<c>(*****************)</c>
+
+<c>(* m_verify_raw0 *)</c>
+<k>let</k> <d s=69>m_verify_raw0</d> p_split p_min p_max fs_list certificate xx zz =
+  <m c=14>m_verify_raw</m> (0, 0) <a href="#L282">p_split</a> <a href="#L282">p_min</a> <a href="#L282">p_max</a> <a href="#L282">fs_list</a> <a href="#L282">certificate</a> (<m c=6>mk_m_center_domain</m> <a href="#L282">p_split</a> <a href="#L282">xx</a> <a href="#L282">zz</a>) [];;
+
+	    
+<c>(* m_verify_list *)</c>
+<k>let</k> <d s=71>m_verify_list</d> p_split p_min p_max fs_list certificate_list xx zz =
+  <k>let</k> domain_hash = Hashtbl.create (<a s=34>length</a> <a href="#L287">certificate_list</a> * 10) <k>in</k>
+  <k>let</k> mem, find, add = Hashtbl.mem <a href="#L288">domain_hash</a>, 
+    Hashtbl.find <a href="#L288">domain_hash</a>, Hashtbl.add <a href="#L288">domain_hash</a> <k>in</k>
+
+  <k>let</k> get_m_cell_domain pp domain0 path =
+    <k>let</k> <k>rec</k> get_rec domain path hash =
+      <k>match</k> <a href="#L293">path</a> <k>with</k>
+	| [] -&gt; <a href="#L293">domain</a>
+	| (s, j) :: ps -&gt;
+	    <k>let</k> hash' = <a href="#L293">hash</a>^<a href="#L296">s</a>^(string_of_int <a href="#L296">j</a>) <k>in</k>
+	      <k>if</k> <a href="#L289">mem</a> <a href="#L297">hash'</a> <k>then</k> 
+		<a href="#L293">get_rec</a> (<a s=72>find</a> <a href="#L297">hash'</a>) <a href="#L296">ps</a> <a href="#L297">hash'</a>
+	      <k>else</k>
+		<k>if</k> <a href="#L296">s</a> = <g>"l"</g> || <a href="#L296">s</a> = <g>"r"</g> <k>then</k>
+		  <k>let</k> domain1, domain2 = <m c=12>split_domain</m> <a href="#L292">pp</a> <a href="#L296">j</a> <a href="#L293">domain</a> <k>in</k>
+		  <k>let</k> hash1 = <a href="#L293">hash</a>^<g>"l"</g>^(string_of_int <a href="#L296">j</a>) <k>and</k>
+		      hash2 = <a href="#L293">hash</a>^<g>"r"</g>^(string_of_int <a href="#L296">j</a>) <k>in</k>
+		  <k>let</k> _ = add <a href="#L303">hash1</a> <a href="#L302">domain1</a>; add <a href="#L304">hash2</a> domain2 <k>in</k>
+		    <k>if</k> <a href="#L296">s</a> = <g>"l"</g> <k>then</k>
+		      <a href="#L293">get_rec</a> <a href="#L302">domain1</a> <a href="#L296">ps</a> <a href="#L297">hash'</a>
+		    <k>else</k>
+		      <a href="#L293">get_rec</a> domain2 <a href="#L296">ps</a> <a href="#L297">hash'</a>
+		<k>else</k>
+		  <k>let</k> l_flag = (<a href="#L296">s</a> = <g>"ml"</g>) <k>in</k>
+		  <k>let</k> domain' = <m c=11>restrict_domain</m> <a href="#L296">j</a> <a href="#L311">l_flag</a> <a href="#L293">domain</a> <k>in</k>
+		  <k>let</k> _ = add <a href="#L297">hash'</a> <a href="#L312">domain'</a> <k>in</k>
+		    <a href="#L293">get_rec</a> <a href="#L312">domain'</a> <a href="#L296">ps</a> <a href="#L297">hash'</a> <k>in</k>
+      <a href="#L293">get_rec</a> <a href="#L292">domain0</a> <a href="#L292">path</a> <g>""</g> <k>in</k>
+
+  <k>let</k> domain0 = <m c=6>mk_m_center_domain</m> <a href="#L287">p_split</a> <a href="#L287">xx</a> <a href="#L287">zz</a> <k>in</k>
+  <k>let</k> size = <a s=34>length</a> <a href="#L287">certificate_list</a> <k>in</k>
+  <k>let</k> k = ref 0 <k>in</k>
+  <k>let</k> kk = ref 0 <k>in</k>
+  <k>let</k> total_size = <a s=73>end_itlist</a> (+) (<a s=39>map</a> (<a s=53>result_size</a> <a s=18>o</a> snd) <a href="#L287">certificate_list</a>) <k>in</k>
+  
+  <k>let</k> <k>rec</k> rec_verify certificate_list dom_list tree_list =
+    <k>match</k> <a href="#L323">certificate_list</a> <k>with</k>
+      | [] -&gt; <a s=62>rev</a> <a href="#L323">tree_list</a>
+      | (path, certificate) :: cs -&gt;
+	  <k>let</k> _ = <a href="#L319">k</a> := !<a href="#L319">k</a> + 1 <k>in</k>
+	  <k>let</k> _ = !<a s=54>info_print_level</a> &lt; 2 || (<a s=55>report</a> (sprintf <g>"List: %d/%d"</g> !<a href="#L319">k</a> <a href="#L318">size</a>); <k>true</k>) <k>in</k>
+	  <k>let</k> domain = <a href="#L292">get_m_cell_domain</a> <a href="#L287">p_split</a> <a href="#L317">domain0</a> <a href="#L326">path</a> <k>in</k>
+	  <k>let</k> tree, inds = <m c=14>m_verify_raw</m> (!<a href="#L320">kk</a>, <a href="#L321">total_size</a>) <a href="#L287">p_split</a> <a href="#L287">p_min</a> <a href="#L287">p_max</a> <a href="#L287">fs_list</a> <a href="#L326">certificate</a> <a href="#L329">domain</a> <a href="#L323">dom_list</a> <k>in</k>
+	  <k>let</k> _ = <a href="#L320">kk</a> := !<a href="#L320">kk</a> + <a s=53>result_size</a> <a href="#L326">certificate</a> <k>in</k>
+	    <a href="#L323">rec_verify</a> <a href="#L326">cs</a> (<a href="#L323">dom_list</a> @ [<a href="#L329">domain</a>, inds]) ((<a href="#L326">path</a>, <a href="#L330">tree</a>) :: <a href="#L323">tree_list</a>) <k>in</k>
+    <a href="#L323">rec_verify</a> <a href="#L287">certificate_list</a> [] [];;
+
+<k>end</k>;;
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[390,""],[381,"informal_float.hl.html"],[382,"informal_interval.hl.html"],[389,"informal_taylor.hl.html"],[423,"../verifier/certificate.hl.html"],[427,"../verifier_options.hl.html"],[405,"../taylor/theory/multivariate_taylor-compiled.hl.html"],[460,"../../Multivariate/vectors.ml.html"],[493,"../../lib.ml.html"],[402,"../taylor/m_taylor.hl.html"],[424,"../verifier/m_verifier.hl.html"],[517,"../../tactics.ml.html"],[477,"../../fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,18,0],[2,69,0],[3,51,0],[4,18,0],[5,15,0],[6,13,0],[7,1349,167],[7,3007,538],[8,9941,1170],[1,41,1],[9,134,26],[2,261,32],[1,46,2],[4,141,11],[10,1261,90],[2,233,27],[1,51,3],[9,28,7],[3,81,10],[1,55,4],[11,129,11],[12,982,124],[1,61,5],[4,191,15],[10,1490,103],[2,245,30],[1,66,6],[4,178,14],[10,1487,102],[2,242,29],[1,71,7],[1,75,8],[1,80,9],[9,210,37],[4,87,7],[10,747,69],[4,113,8],[10,834,72],[9,48,12],[13,410,41],[13,492,52],[9,188,33],[1,98,10],[4,67,6],[10,250,37],[1,107,11],[4,51,1],[1,121,12],[9,356,63],[9,506,89],[1,124,13],[1,131,14],[5,55,1],[6,22,2],[9,436,80],[11,335,31],[11,297,29],[9,194,34],[11,1180,78],[9,123,24],[11,1105,75],[9,70,16],[9,312,58],[11,1227,80],[9,55,13],[6,15,1],[11,1210,79],[11,374,35],[1,282,15],[11,1246,81],[1,287,16],[9,235,41],[9,128,25]];window.HOLDOC_SETS=[[14,15],[10,21],[24,25],[28,29],[35,36],[37,38],[44,45],[17,56],[13,57],[32,59],[31,61],[46,64],[43,67],[20,68],[52,70]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

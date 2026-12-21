@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/native_verifier.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">azure/native_verifier.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/native_verifier.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-value"><a href="#L54" title="env_or">env_or</a></li>
+<li class="k-value"><a href="#L56" title="data_file">data_file</a></li>
+<li class="k-value"><a href="#L57" title="first_case">first_case</a></li>
+<li class="k-value"><a href="#L58" title="last_case">last_case</a></li>
+<li class="k-value"><a href="#L64" title="verify_flyspeck_ineq">verify_flyspeck_ineq</a></li>
+<li class="k-value"><a href="#L88" title="verify">verify</a></li>
+<li class="k-value"><a href="#L108" title="verify_all">verify_all</a></li></ul></details>
+<details open><summary>Loads (9)</summary><ul><li><a href="../../hol-light/Formal_ineqs/arith_options.hl.html">Formal_ineqs/arith_options.hl</a></li><li><a href="../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html">Formal_ineqs/verifier/m_verifier_main.hl</a></li><li><a href="../../hol-light/Formal_ineqs/verifier_options.hl.html">Formal_ineqs/verifier_options.hl</a></li><li><a href="flyspeck-nat/prove_by_refinement.hl.html">flyspeck-nat/prove_by_refinement.hl</a></li><li><a href="flyspeck-nat/definitions.hl.html">flyspeck-nat/definitions.hl</a></li><li><a href="flyspeck-nat/serialization.hl.html">flyspeck-nat/serialization.hl</a></li><li><a href="flyspeck-nat/break_case.hl.html">flyspeck-nat/break_case.hl</a></li><li><a href="flyspeck-nat/hminus.hl.html">flyspeck-nat/hminus.hl</a></li><li><a href="flyspeck-nat/ineq_data.hl.html">flyspeck-nat/ineq_data.hl</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="122"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Verification of the Flyspeck nonlinear inequalities, and of the md5 digest  *)</c>
+<c>(* of each resulting theorem, against the HOL Light in HOLLIGHT_DIR.          *)</c>
+<c>(*                                                                          *)</c>
+<c>(* The inequalities come from a data file in the format of azure/ineqs.txt;   *)</c>
+<c>(* which cases to do, and where to read them from, are taken from the         *)</c>
+<c>(* environment so that the same file works under the toplevel and as a        *)</c>
+<c>(* natively compiled binary:                                                 *)</c>
+<c>(*                                                                          *)</c>
+<c>(*   FLYSPECK_INEQS  data file          (default "ineqs.txt")                 *)</c>
+<c>(*   FLYSPECK_FIRST  first case, 0 based (default 0)                         *)</c>
+<c>(*   FLYSPECK_LAST   last case                                               *)</c>
+<c>(*                                                                          *)</c>
+<c>(* Interpreted, from this directory:                                         *)</c>
+<c>(*                                                                          *)</c>
+<c>(*   FLYSPECK_LAST=2 LINE_EDITOR=env $HOLLIGHT_DIR/hol.sh                     *)</c>
+<c>(*     &lt;&lt;&lt; 'loadt "native_verifier.hl";;'                                     *)</c>
+<c>(*                                                                          *)</c>
+<c>(* Compiled: "make", which inlines the loads with                            *)</c>
+<c>(* "hol.sh inline-load" and then compiles and links the result.  Only literal *)</c>
+<c>(* needs/loadt statements on a line of their own are inlined, so the loads     *)</c>
+<c>(* below are written that way.                                               *)</c>
+<c>(*                                                                          *)</c>
+<c>(* One line of the output per case has the shape azure/README.md expects:      *)</c>
+<c>(*                                                                          *)</c>
+<c>(*   Hash  &lt;n&gt;,(&lt;name&gt;): &lt;md5&gt;                                               *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* The base of natural number arithmetic has to be set before the verification
+   libraries build their arithmetic tables. *)</c>
+
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/arith_options.hl.html"><g>"Formal_ineqs/arith_options.hl"</g></a>;;
+<a s=1>Arith_options</a>.<a s=2>base</a> := 200;;
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"><g>"Formal_ineqs/verifier/m_verifier_main.hl"</g></a>;;
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/verifier_options.hl.html"><g>"Formal_ineqs/verifier_options.hl"</g></a>;;
+<a s=3>Verifier_options</a>.<a s=4>info_print_level</a> := 1;;
+
+<c>(* The flyspeck-nat sources load into this one flat scope, in dependency
+   order, and reach each other's names unqualified. *)</c>
+
+<a s=5>loadt</a> <a href="flyspeck-nat/prove_by_refinement.hl.html"><g>"flyspeck-nat/prove_by_refinement.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/definitions.hl.html"><g>"flyspeck-nat/definitions.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/serialization.hl.html"><g>"flyspeck-nat/serialization.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/break_case.hl.html"><g>"flyspeck-nat/break_case.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/hminus.hl.html"><g>"flyspeck-nat/hminus.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/ineq_data.hl.html"><g>"flyspeck-nat/ineq_data.hl"</g></a>;;
+
+<k>open</k> <a s=6>M_verifier_main</a>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Configuration.                                                            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=7>env_or</d> k d = <k>try</k> Sys.getenv <a href="#L54">k</a> <k>with</k> Not_found -&gt; <a href="#L54">d</a>;;
+
+<k>let</k> <d s=8>data_file</d> = <a s=7>env_or</a> <g>"FLYSPECK_INEQS"</g> <g>"ineqs.txt"</g>;;
+<k>let</k> <d s=9>first_case</d> = int_of_string (<a s=7>env_or</a> <g>"FLYSPECK_FIRST"</g> <g>"0"</g>);;
+<k>let</k> <d s=10>last_case</d> = int_of_string (<a s=7>env_or</a> <g>"FLYSPECK_LAST"</g> <g>"0"</g>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Verification of one inequality.                                           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=11>verify_flyspeck_ineq</d> pp ineq_tm =
+  <k>let</k> conv = <a s=12>REWRITE_CONV</a>[<m c=0>TAUT</m> <t>`(P <a s=15>==&gt;</a> Q) &lt;=&gt; (<a s=16>~</a>P <a s=17>\/</a> Q)`</t>;
+                          <m c=1>REAL_ARITH</m> <t>`<a s=16>~</a>(a <m c=2>&gt;</m> b:<a s=24>real</a>) &lt;=&gt; a <m c=3>&lt;=</m> b`</t>;
+                          <m c=1>REAL_ARITH</m> <t>`<a s=16>~</a>(a <m c=4>&lt;</m> b:<a s=24>real</a>) &lt;=&gt; b <m c=3>&lt;=</m> a`</t>;
+                          <m c=1>REAL_ARITH</m> <t>`<a s=16>~</a>(a <m c=5>&gt;=</m> b:<a s=24>real</a>) &lt;=&gt; a <m c=4>&lt;</m> b`</t>;
+                          <m c=1>REAL_ARITH</m> <t>`<a s=16>~</a>(a <m c=3>&lt;=</m> b:<a s=24>real</a>) &lt;=&gt; b <m c=4>&lt;</m> a`</t>]
+                <a s=34>THENC</a> <a s=12>REWRITE_CONV</a> ([<a s=35>ineq</a>; <a s=36>IMP_IMP</a>;
+                                     <a s=37>REAL_MUL_LZERO</a>; <a s=38>REAL_MUL_RZERO</a>] @
+                                      <a s=39>flyspeck_defs</a>)
+                <a s=34>THENC</a> <a s=40>DEPTH_CONV</a> <a s=41>let_CONV</a> <k>in</k>
+  <k>let</k> eq_th = <a href="#L65">conv</a> <a href="#L64">ineq_tm</a> <k>in</k>
+  <k>let</k> ineq_tm1 = (<a s=42>rand</a> <a s=43>o</a> <a s=44>concl</a>) <a href="#L74">eq_th</a> <k>in</k>
+  <k>let</k> th, time = <a s=45>verify_ineq</a> {<a s=46>default_params</a> <k>with</k> eps = 1e-10} <a href="#L64">pp</a> <a href="#L75">ineq_tm1</a> <k>in</k>
+  <k>let</k> th2 =
+    <k>try</k>
+      <k>let</k> th1 = <a s=47>SPEC_ALL</a> <a href="#L76">th</a> <k>in</k>
+      <k>let</k> imp_tm = <a s=48>mk_imp</a> (<a s=44>concl</a> th1, <a href="#L75">ineq_tm1</a>) <k>in</k>
+      <k>let</k> imp_th = <m c=0>TAUT</m> imp_tm <k>in</k>
+        <a s=49>MP</a> <a href="#L81">imp_th</a> th1
+    <k>with</k> _ -&gt;
+      <k>let</k> _ = print_endline <g>"WARNING: INEXACT"</g> <k>in</k>
+        <a s=47>SPEC_ALL</a> <a href="#L76">th</a> <k>in</k>
+    <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <a href="#L74">eq_th</a>] th2, <a s=52>time</a>;;
+
+<k>let</k> <d s=53>verify</d> (case, id, eq_th) =
+  <k>let</k> _ = print_endline (Printf.sprintf <g>"Verifying: %d: %s"</g> <a href="#L88">case</a> <a href="#L88">id</a>) <k>in</k>
+    <k>try</k>
+      <k>let</k> ineq = (<a s=42>rand</a> <a s=43>o</a> <a s=44>concl</a>) <a href="#L88">eq_th</a> <k>in</k>
+      <k>let</k> th0, time = <a s=11>verify_flyspeck_ineq</a> 6 <a href="#L91">ineq</a> <k>in</k>
+      <k>let</k> th = (<a s=47>SPEC_ALL</a> <a s=43>o</a> <a s=50>REWRITE_RULE</a>[<a s=51>GSYM</a> <a href="#L88">eq_th</a>]) <a href="#L92">th0</a> <k>in</k>
+      <k>let</k> th_str = <a s=54>string_of_thm</a> <a href="#L93">th</a> <k>in</k>
+      <k>let</k> hash = <a s=55>full_digest_thm</a> <a href="#L93">th</a> <k>in</k>
+      <k>let</k> str = Printf.sprintf <g>"\nTheorem %s: %s\nTime %s: %f\nHash %s: %s\n"</g>
+        <a href="#L88">id</a> <a href="#L94">th_str</a> <a href="#L88">id</a> time.total_time <a href="#L88">id</a> <a href="#L95">hash</a> <k>in</k>
+        print_endline <a href="#L96">str</a>;
+        Gc.compact()
+    <k>with</k>
+      | Failure msg -&gt; print_endline (Printf.sprintf <g>"FAILURE %s: %s"</g> <a href="#L88">id</a> <a href="#L101">msg</a>)
+      | _ -&gt; print_endline (Printf.sprintf <g>"ERROR %s"</g> <a href="#L88">id</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Main.                                                                     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=56>verify_all</d> () =
+  <k>let</k> _ = print_endline
+    (Printf.sprintf <g>"Verifying cases: %d -- %d of %s"</g>
+       <a s=9>first_case</a> <a s=10>last_case</a> <a s=8>data_file</a>) <k>in</k>
+  <k>let</k> cases = <a s=57>get_ineqs</a> <a s=8>data_file</a> <a s=9>first_case</a> <a s=10>last_case</a> <k>in</k>
+  <k>let</k> _ = print_endline <g>"Cases loaded"</g> <k>in</k>
+  <k>let</k> cases_eq_ths = <a s=58>map</a> (<k>fun</k> (i, id, tm) -&gt;
+                            <a href="#L114">i</a>, <a href="#L114">id</a>, <a s=59>ineqm_conv</a> <a href="#L114">tm</a>) <a href="#L112">cases</a> <k>in</k>
+  <k>let</k> _ = print_endline <g>"Cases processed"</g> <k>in</k>
+  <k>let</k> _ = <a s=58>map</a> <a s=53>verify</a> <a href="#L114">cases_eq_ths</a> <k>in</k>
+    print_endline
+      (Printf.sprintf <g>"Verification of cases %d -- %d finished"</g>
+         <a s=9>first_case</a> <a s=10>last_case</a>);;
+
+<a s=56>verify_all</a>();;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol-light/hol_loader.ml.html"],[376,"../../hol-light/Formal_ineqs/arith_options.hl.html"],[427,"../../hol-light/Formal_ineqs/verifier_options.hl.html"],[426,"../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"],[8,""],[514,"../../hol-light/simp.ml.html"],[471,"../../hol-light/class.ml.html"],[465,"../../hol-light/bool.ml.html"],[468,"../../hol-light/calc_rat.ml.html"],[509,"../../hol-light/realarith.ml.html"],[490,"../../hol-light/int.ml.html"],[510,"../../hol-light/realax.ml.html"],[462,"../../hol-light/arith.ml.html"],[441,"../../hol-light/Multivariate/complex_algebra.ml.html"],[453,"../../hol-light/Multivariate/metric.ml.html"],[475,"../../hol-light/equal.ml.html"],[1,"flyspeck-nat/definitions.hl.html"],[519,"../../hol-light/theorems.ml.html"],[466,"../../hol-light/calc_int.ml.html"],[503,"../../hol-light/pair.ml.html"],[477,"../../hol-light/fusion.ml.html"],[493,"../../hol-light/lib.ml.html"],[506,"../../hol-light/printer.ml.html"],[5,"flyspeck-nat/serialization.hl.html"],[3,"flyspeck-nat/ineq_data.hl.html"],[0,"flyspeck-nat/break_case.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,13,0],[1,17,1],[2,13,0],[2,22,2],[0,113,11],[3,23,0],[4,54,0],[4,56,1],[4,57,2],[4,58,3],[4,64,4],[5,627,41],[6,171,19],[6,371,52],[7,159,69],[7,429,74],[7,373,72],[8,557,40],[9,536,31],[9,690,33],[10,84,567],[11,1773,258],[12,285,276],[13,1556,379],[10,75,564],[12,274,273],[14,44795,2797],[10,78,565],[11,1767,256],[12,278,274],[10,81,566],[11,1770,257],[12,282,275],[15,101,14],[16,17,2],[17,95,15],[18,90,11],[18,86,10],[16,1313,203],[15,215,32],[19,486,57],[20,410,41],[21,28,7],[20,492,52],[3,720,20],[3,66,1],[7,277,34],[7,161,18],[7,163,19],[5,644,46],[15,373,43],[21,464,85],[4,88,5],[22,750,72],[23,375,40],[4,108,6],[24,26,1],[21,48,12],[25,117,10]];window.HOLDOC_SETS=[[13,14],[18,19,20],[21,22,23],[25,26,27],[28,29,30],[31,32,33]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

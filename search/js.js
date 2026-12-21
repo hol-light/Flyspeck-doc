@@ -1,0 +1,1 @@
+HOLDOC.shard("js",[["JSP_BOUNDS","Oxlzlez.JSP_BOUNDS","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L8230","text_formalization/packing/OXLZLEZ3.hl"],["JSPEVYT_EXPLICIT","Oxlzlez.JSPEVYT_EXPLICIT","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L3810","text_formalization/packing/OXLZLEZ3.hl"]]);

@@ -1,0 +1,1 @@
+HOLDOC.shard("bc",[["BC_DEL_FOR","Collect_geom.BC_DEL_FOR","theorem","src/text_formalization/leg/collect_geom.hl.html#L649","text_formalization/leg/collect_geom.hl"],["bcs","bcs","value","hol-light/Multivariate/flyspeck.ml.html#L6956","HOL Light: Multivariate/flyspeck.ml"]]);

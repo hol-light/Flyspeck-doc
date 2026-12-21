@@ -1,0 +1,1 @@
+HOLDOC.defs(127,[["module","Theorem_oxl_digest","","text_formalization/general/theorem_oxl_digest.hl:7"],["value","Theorem_oxl_digest.digest_list_extern","","text_formalization/general/theorem_oxl_digest.hl:9"]]);

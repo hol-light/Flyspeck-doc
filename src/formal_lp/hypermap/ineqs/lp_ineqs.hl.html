@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/ineqs/lp_ineqs.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/ineqs/lp_ineqs.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/ineqs/lp_ineqs.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (19)</summary><ul class="outline"><li class="k-module"><a href="#L9" title="Lp_ineqs">Lp_ineqs</a></li>
+<li class="k-value"><a href="#L27" title="Lp_ineqs.add_raw_ineq">add_raw_ineq</a></li>
+<li class="k-value"><a href="#L27" title="Lp_ineqs.find_raw_ineq">find_raw_ineq</a></li>
+<li class="k-value"><a href="#L27" title="Lp_ineqs.raw_ineq_list">raw_ineq_list</a></li>
+<li class="k-value"><a href="#L36" title="Lp_ineqs.lp_ineqs_def">lp_ineqs_def</a></li>
+<li class="k-value"><a href="#L55" title="Lp_ineqs.add_lp_ineqs_hyp">add_lp_ineqs_hyp</a></li>
+<li class="k-value"><a href="#L67" title="Lp_ineqs.add_lp_hyp">add_lp_hyp</a></li>
+<li class="k-value"><a href="#L80" title="Lp_ineqs.parse_lp_ineq">parse_lp_ineq</a></li>
+<li class="k-value"><a href="#L89" title="Lp_ineqs.add_lp_ineq_str">add_lp_ineq_str</a></li>
+<li class="k-value"><a href="#L97" title="Lp_ineqs.mk_lp_ineq">mk_lp_ineq</a></li>
+<li class="k-value"><a href="#L130" title="Lp_ineqs.add_lp_ineq_th">add_lp_ineq_th</a></li>
+<li class="k-value"><a href="#L134" title="Lp_ineqs.gen_raw_ineq_data_str">gen_raw_ineq_data_str</a></li>
+<li class="k-value"><a href="#L138" title="Lp_ineqs.gen_raw_ineq_data">gen_raw_ineq_data</a></li>
+<li class="k-value"><a href="#L146" title="Lp_ineqs.generate_ineq0">generate_ineq0</a></li>
+<li class="k-value"><a href="#L156" title="Lp_ineqs.generate_ineq1">generate_ineq1</a></li>
+<li class="k-value"><a href="#L223" title="Lp_ineqs.generate_ineq">generate_ineq</a></li>
+<li class="k-value"><a href="#L225" title="Lp_ineqs.add_lp_list_ineq">add_lp_list_ineq</a></li>
+<li class="k-value"><a href="#L225" title="Lp_ineqs.find_ineq">find_ineq</a></li>
+<li class="k-value"><a href="#L300" title="Lp_ineqs.process_raw_ineqs">process_raw_ineqs</a></li></ul></details>
+<details open><summary>Loads (8)</summary><ul><li><a href="lp_approx_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_approx_ineqs.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="lp_gen_ineqs.hl.html">../formal_lp/hypermap/ineqs/lp_gen_ineqs.hl</a></li><li><a href="lp_approx_ineqs.hl.html">../formal_lp/hypermap/ineqs/lp_approx_ineqs.hl</a></li><li><a href="lp_ineqs_defs.hl.html">../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl</a></li><li><a href="lp_ineqs_proofs-compiled.hl.html">../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl</a></li><li><a href="lp_ineqs_proofs2-compiled.hl.html">../formal_lp/hypermap/ineqs/lp_ineqs_proofs2-compiled.hl</a></li><li><a href="lp_main_estimate-compiled.hl.html">../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl</a></li><li><a href="../arith_link.hl.html">../formal_lp/hypermap/arith_link.hl</a></li></ul></details>
+<details><summary>Loaded by (5)</summary><ul><li><a href="lp_body_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_body_ineqs.hl</a></li><li><a href="lp_head_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_head_ineqs.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="lp_head_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_head_ineqs.hl</a></li><li><a href="../main/prove_flyspeck_lp.hl.html">formal_lp/hypermap/main/prove_flyspeck_lp.hl</a></li><li><a href="../../../text_formalization/general/the_kepler_conjecture.hl.html">text_formalization/general/the_kepler_conjecture.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="320"></pre><pre class="src"><m c=0>needs</m> <a href="lp_gen_ineqs.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_gen_ineqs.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_approx_ineqs.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_approx_ineqs.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_ineqs_defs.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_ineqs_proofs-compiled.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_ineqs_proofs2-compiled.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_ineqs_proofs2-compiled.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_main_estimate-compiled.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl"</g></a>;;
+<m c=0>needs</m> <a href="../arith_link.hl.html"><g>"../formal_lp/hypermap/arith_link.hl"</g></a>;;
+
+<k>module</k> <d s=2>Lp_ineqs</d> = <k>struct</k>
+
+<k>open</k> <a s=3>Lp_ineqs_proofs</a>;;
+
+<k>type</k> raw_lp_ineq = {
+  <a s=4>name</a> : string;
+  tm : term;
+  proof: thm option;
+  std_only: bool;
+};;
+
+
+<k>type</k> lp_ineq = {
+  ineq_th : thm;
+  pair_flag : bool;
+};;
+
+
+<k>let</k> <d s=5>raw_ineq_list</d>, <d s=6>add_raw_ineq</d>, <d s=7>find_raw_ineq</d> = 
+  <k>let</k> table = ref [] <k>in</k>
+    (<k>fun</k> () -&gt; !<a href="#L28">table</a>),
+  (<k>fun</k> name std tm th -&gt; 
+     <a href="#L28">table</a> := {<a href="#L30">name</a> = <a href="#L30">name</a>; <a href="#L30">tm</a> = <a href="#L30">tm</a>; proof = <a href="#L30">th</a>; std_only = <a href="#L30">std</a>} :: !<a href="#L28">table</a>),
+  (<k>fun</k> std_flag name -&gt; <a s=8>find</a> (<k>fun</k> x -&gt; x.name = <a href="#L32">name</a> &amp;&amp; x.std_only = <a href="#L32">std_flag</a>) !<a href="#L28">table</a>);;
+
+
+<c>(* Combine all nonlinear inequalities related to linear programs into one definition *)</c>
+<k>let</k> <d s=9>lp_ineqs_def</d> =
+  <k>let</k> check_lp_tags =
+    <k>let</k> <k>rec</k> check tags =
+      <k>match</k> <a href="#L38">tags</a> <k>with</k>
+	| Lp :: _ -&gt; <k>true</k>
+	| Tablelp :: _ -&gt; <k>true</k>
+	| Lp_aux _ :: _ -&gt; <k>true</k>
+	| h :: t -&gt; <a href="#L38">check</a> <a href="#L43">t</a>
+	| [] -&gt; <k>false</k> <k>in</k>
+      <k>fun</k> ineq -&gt; <a href="#L38">check</a> ineq.tags <k>in</k>
+  <k>let</k> ineq_ids = [<g>"6170936724"</g>] <k>in</k>
+  <k>let</k> lp_ineqs = <a s=10>filter</a> (<k>fun</k> ineq -&gt; 
+	not (<a s=11>mem</a> ineq.idv <a s=12>Tame_lemmas</a>.<a s=13>deprecated_quads</a>) &amp;&amp;
+	(<a href="#L37">check_lp_tags</a> <a href="#L47">ineq</a> || <a s=11>mem</a> ineq.idv <a href="#L46">ineq_ids</a>)) !<a s=14>Ineq</a>.<a s=15>ineqs</a> <k>in</k>
+  <k>let</k> lp_tms = <a s=16>setify</a> (<a s=17>map</a> (<k>fun</k> t -&gt; t.ineq) <a href="#L47">lp_ineqs</a>) <k>in</k>
+  <k>let</k> lp_tm = <a s=18>end_itlist</a> (<a s=19>curry</a> <a s=20>mk_conj</a>) <a href="#L50">lp_tms</a> <k>in</k>
+    <m c=1>new_definition</m> (<a s=24>mk_eq</a> (<t>`lp_ineqs:bool`</t>, <a href="#L51">lp_tm</a>));;
+
+
+<k>let</k> <d s=25>add_lp_ineqs_hyp</d> =
+  <k>let</k> imp_th = (<a s=26>UNDISCH</a> <a s=27>o</a> <a s=28>MATCH_MP</a> <a s=29>EQ_IMP</a>) <a s=9>lp_ineqs_def</a> <k>in</k>
+  <k>let</k> ths0 = <a s=30>CONJUNCTS</a> <a href="#L56">imp_th</a> <k>in</k>
+  <k>let</k> quad_th0 = (<a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=32>REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>] <a s=27>o</a> 
+		    <a s=28>MATCH_MP</a> <a s=29>EQ_IMP</a> <a s=27>o</a> <a s=35>SYM</a>) <a s=36>Lp_details</a>.<a s=37>quad_nonlinear</a> <k>in</k>
+  <k>let</k> quad_th = <a s=38>itlist</a> <a s=39>PROVE_HYP</a> <a href="#L57">ths0</a> <a href="#L58">quad_th0</a> <k>in</k>
+  <k>let</k> ths = <a href="#L60">quad_th</a> :: <a href="#L57">ths0</a> <k>in</k>
+    <k>fun</k> th -&gt;
+      <a s=38>itlist</a> <a s=39>PROVE_HYP</a> <a href="#L61">ths</a> <a href="#L62">th</a>;;
+
+
+<c>(* Replaces all general hypotheses with lp_cond *)</c>
+<k>let</k> <d s=40>add_lp_hyp</d> =
+  <k>let</k> lp_fan_ths = (<a s=30>CONJUNCTS</a> <a s=27>o</a> <a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=28>MATCH_MP</a> <a s=29>EQ_IMP</a> <a s=27>o</a> <a s=41>SPEC_ALL</a>) <a s=3>Lp_ineqs_proofs</a>.<a s=42>lp_fan</a> <k>in</k>
+  <k>let</k> lp_cond_ths = (<a s=30>CONJUNCTS</a> <a s=27>o</a> <a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=28>MATCH_MP</a> <a s=29>EQ_IMP</a> <a s=27>o</a> <a s=41>SPEC_ALL</a> <a s=27>o</a> <a s=43>INST_TYPE</a>[<t>`:num`</t>, <a s=44>aty</a>]) <a s=3>Lp_ineqs_proofs</a>.<a s=45>lp_cond</a> <k>in</k>
+  <k>let</k> lp_main_estimate_ths = (<a s=30>CONJUNCTS</a> <a s=27>o</a> <a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=28>MATCH_MP</a> <a s=29>EQ_IMP</a> <a s=27>o</a> <a s=41>SPEC_ALL</a>) <a s=46>Lp_main_estimate</a>.<a s=47>lp_main_estimate</a> <k>in</k>
+    <k>fun</k> lp_ineq_flag th -&gt;
+      <k>let</k> th' = (<a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=41>SPEC_ALL</a>) <a href="#L71">th</a> <k>in</k>
+      <k>let</k> th0 = <k>if</k> (not <a href="#L71">lp_ineq_flag</a>) || <a s=48>is_forall</a> (<a s=49>concl</a> <a href="#L72">th'</a>) || <a s=50>is_binary</a> <g>"ALL"</g> (<a s=49>concl</a> <a href="#L72">th'</a>) <k>then</k> <a href="#L72">th'</a> <k>else</k> <a href="#L71">th</a> <k>in</k>
+      <k>let</k> th1 = <a s=38>itlist</a> <a s=39>PROVE_HYP</a> <a href="#L68">lp_fan_ths</a> <a href="#L73">th0</a> <k>in</k>
+      <k>let</k> th2 = <a s=38>itlist</a> <a s=39>PROVE_HYP</a> <a href="#L69">lp_cond_ths</a> <a href="#L74">th1</a> <k>in</k>
+	  <k>let</k> th3 = <a s=38>itlist</a> <a s=39>PROVE_HYP</a> <a href="#L70">lp_main_estimate_ths</a> <a href="#L75">th2</a> <k>in</k>
+		<a s=25>add_lp_ineqs_hyp</a> <a href="#L76">th3</a>;;
+
+
+<k>let</k> <d s=51>parse_lp_ineq</d> s type_hints =
+  <k>let</k> hints = <a s=17>map</a> (<k>fun</k> var, ty -&gt; <a href="#L81">var</a>, <a s=52>pretype_of_type</a> <a href="#L81">ty</a>) <a href="#L80">type_hints</a> <k>in</k>
+  <k>let</k> ptm, l = (<a s=53>parse_preterm</a> <a s=27>o</a> <a s=54>lex</a> <a s=27>o</a> <a s=55>explode</a>) <a href="#L80">s</a> <k>in</k>
+    <k>if</k> <a s=56>l</a> = [] <k>then</k>
+      (<a s=57>term_of_preterm</a> <a s=27>o</a> <a s=58>retypecheck</a> <a href="#L81">hints</a>) <a href="#L82">ptm</a>
+    <k>else</k>
+      failwith <g>"Unparsed input following term"</g>;;
+
+
+<k>let</k> <d s=59>add_lp_ineq_str</d> (name, std_flag, s_tm, th) =
+  <k>let</k> tm = <a s=51>parse_lp_ineq</a> <a href="#L89">s_tm</a> [<g>"H"</g>, <t>`:(A)hypermap`</t>; <g>"V"</g>, <t>`:C-&gt;bool`</t>; <g>"node_mod"</g>, <t>`:A-&gt;C`</t>] <k>in</k>
+  <k>let</k> proof = <k>match</k> <a href="#L89">th</a> <k>with</k>
+    | None -&gt; <a href="#L92">None</a>
+    | Some th -&gt; <a href="#L93">Some</a> (<a s=60>PURE_REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>] (<a s=40>add_lp_hyp</a> <k>true</k> <a href="#L93">th</a>)) <k>in</k>
+    <a s=6>add_raw_ineq</a> <a href="#L89">name</a> <a href="#L89">std_flag</a> <a href="#L90">tm</a> <a href="#L91">proof</a>;;
+
+
+<k>let</k> <d s=61>mk_lp_ineq</d> =
+  <k>let</k> subst_list = [
+    <t>`<a s=62>dart</a> (H:(<a s=63>real</a>^3#<a s=63>real</a>^3)hypermap)`</t>, <t>`<m c=2>dart_of_fan</m> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`H:(<a s=63>real</a>^3#<a s=63>real</a>^3)hypermap`</t>, <t>`<m c=3>hypermap_of_fan</m> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`<a s=68>face_map</a> (H:(<a s=63>real</a>^3#<a s=63>real</a>^3)hypermap)`</t>, <t>`<a s=69>f_fan_pair_ext</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`azim_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=70>azim_dart</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`azim2_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=71>azim2_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`azim3_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=72>azim3_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`rhazim_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=73>rhazim_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`rhazim2_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=74>rhazim2_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`rhazim3_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=75>rhazim3_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`sol_mod:(<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;bool)-&gt;<a s=63>real</a>`</t>, <t>`<a s=76>sol_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`tau_mod:(<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;bool)-&gt;<a s=63>real</a>`</t>, <t>`<a s=77>tau_fan</a> (V:<a s=63>real</a>^3-&gt;bool,E)`</t>;
+    <t>`y1_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=78>y1_fan</a>`</t>;
+    <t>`y2_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=79>y2_fan</a>`</t>;
+    <t>`y3_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=80>y3_fan</a> (V,E)`</t>;
+    <t>`y4_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=81>y4_fan</a> (V,E)`</t>;
+    <t>`y5_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=82>y5_fan</a> (V,E)`</t>;
+    <t>`y6_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=83>y6_fan</a>`</t>;
+    <t>`y7_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=84>y7_fan</a> (V,E)`</t>;
+    <t>`y8_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=85>y8_fan</a> (V,E)`</t>;
+    <t>`y9_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=86>y9_fan</a> (V,E)`</t>;
+    <t>`y4'_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=87>y4'_fan</a> (V,E)`</t>;
+    <t>`ye_mod:<a s=63>real</a>^3#<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=88>ye_fan</a>`</t>;
+    <t>`yn_mod:<a s=63>real</a>^3-&gt;<a s=63>real</a>`</t>, <t>`<a s=89>yn_fan</a>`</t>;
+  ] <k>in</k>
+    <k>fun</k> ineq_th -&gt;
+      <k>let</k> proof = <a s=60>PURE_REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>] (<a s=40>add_lp_hyp</a> <k>true</k> <a href="#L123">ineq_th</a>) <k>in</k>
+      <k>let</k> tm0 = <a s=49>concl</a> <a href="#L124">proof</a> <k>in</k>
+      <k>let</k> tm1 = <a s=90>subst</a> <a href="#L98">subst_list</a> <a href="#L125">tm0</a> <k>in</k>
+	<a href="#L126">tm1</a>, <a href="#L124">proof</a>;;
+
+
+<k>let</k> <d s=91>add_lp_ineq_th</d> (name, std_flag, ineq_th) =
+  <k>let</k> tm1, proof = <a s=61>mk_lp_ineq</a> <a href="#L130">ineq_th</a> <k>in</k>
+    <a s=6>add_raw_ineq</a> <a href="#L130">name</a> <a href="#L130">std_flag</a> <a href="#L131">tm1</a> (Some proof);;
+
+<k>let</k> <d s=92>gen_raw_ineq_data_str</d> name std_flag str =
+  <k>let</k> tm = <a s=51>parse_lp_ineq</a> <a href="#L134">str</a> [<g>"H"</g>, <t>`:(A)hypermap`</t>; <g>"V"</g>, <t>`:C-&gt;bool`</t>; <g>"node_mod"</g>, <t>`:A-&gt;C`</t>] <k>in</k>
+    {<a href="#L134">name</a> = <a href="#L134">name</a>; <a href="#L135">tm</a> = <a href="#L135">tm</a>; proof = None; std_only = <a href="#L134">std_flag</a>};;
+
+<k>let</k> <d s=93>gen_raw_ineq_data</d> name std_flag ineq_th =
+  <k>let</k> tm1, proof = <a s=61>mk_lp_ineq</a> <a href="#L138">ineq_th</a> <k>in</k>
+    {<a href="#L138">name</a> = <a href="#L138">name</a>; tm = <a href="#L139">tm1</a>; proof = Some proof; std_only = <a href="#L138">std_flag</a>};;
+
+<c>(******************************)</c>
+
+
+<c>(* Generates a general form of an inequality *)</c>
+<k>let</k> <d s=94>generate_ineq0</d> ineq =
+  <k>let</k> th0 = <a s=95>Lp_gen_ineqs</a>.<a s=96>generate_ineq</a> ineq.tm <k>in</k>
+  <k>let</k> th1 = <a s=40>add_lp_hyp</a> <k>true</k> <a href="#L147">th0</a> <k>in</k>
+  <k>let</k> proof = 
+    <k>match</k> ineq.proof <k>with</k>
+      | Some th -&gt; <a href="#L151">th</a>
+      | None -&gt; <a s=97>TRUTH</a> <k>in</k>
+    <a s=39>PROVE_HYP</a> <a href="#L149">proof</a> <a href="#L148">th1</a>;;
+
+
+<k>let</k> <d s=98>generate_ineq1</d> =
+  <k>let</k> power_th = <m c=4>prove</m>(<t>`<a s=102>!</a><v>f</v> (<v>x</v>:A). (<v>f</v> <m c=5>POWER</m> 2) <v>x</v> = <v>f</v> (<v>f</v> <v>x</v>) <a s=105>/\</a> (<v>f</v> <m c=5>POWER</m> 3) <v>x</v> = <v>f</v> (<v>f</v> (<v>f</v> <v>x</v>))`</t>,
+		       <a s=106>REWRITE_TAC</a>[<a s=107>Hypermap</a>.<a s=108>POWER_2</a>; <a s=107>Hypermap</a>.<a s=109>THREE</a>; <a s=107>Hypermap</a>.<a s=110>POWER</a>; <a s=111>o_THM</a>]) <k>in</k>
+
+  <k>let</k> mk_list_th th =
+    <k>let</k> tm, proof = <a s=61>mk_lp_ineq</a> <a href="#L160">th</a> <k>in</k>
+      <a s=94>generate_ineq0</a> {<a s=4>name</a> = <g>"tmp"</g>; std_only = <k>false</k>; <a href="#L161">tm</a> = <a href="#L161">tm</a>; proof = Some proof} <k>in</k>
+
+  <k>let</k> strip_ALL th =
+    <k>let</k> ltm, set_tm = <a s=112>dest_comb</a> (<a s=49>concl</a> <a href="#L164">th</a>) <k>in</k>
+    <k>let</k> p_tm = <a s=113>rand</a> <a href="#L165">ltm</a> <k>in</k>
+    <k>let</k> var_tm, _ = <a s=114>dest_abs</a> <a href="#L166">p_tm</a> <k>in</k>
+    <k>let</k> th1 = (<a s=115>BETA_RULE</a> <a s=27>o</a> <a s=116>SPEC</a> <a href="#L167">var_tm</a> <a s=27>o</a> <a s=60>PURE_REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=117>ALL_MEM</a>]) <a href="#L164">th</a> <k>in</k>
+    <k>let</k> mem_tm = (fst <a s=27>o</a> <a s=118>dest_imp</a> <a s=27>o</a> <a s=49>concl</a>) <a href="#L168">th1</a> <k>in</k>
+      <a s=26>UNDISCH</a> <a href="#L168">th1</a>, (<a href="#L167">var_tm</a>, <a href="#L169">mem_tm</a>) <k>in</k>
+
+  <k>let</k> th_rule = (<a s=31>UNDISCH_ALL</a> <a s=27>o</a> <a s=43>INST_TYPE</a> [<t>`:num`</t>, <a s=44>aty</a>; <t>`:num`</t>, <t>`:D`</t>; <t>`:<a s=63>real</a>^3`</t>, <t>`:C`</t>] <a s=27>o</a> 
+		   <a s=41>SPEC_ALL</a> <a s=27>o</a> <a s=32>REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>; <a s=119>RIGHT_IMP_FORALL_THM</a>]) <k>in</k>
+
+  <k>let</k> def_ths = 
+    <k>let</k> defs =
+      <a s=17>map</a> (fst <a s=27>o</a> <a href="#L164">strip_ALL</a> <a s=27>o</a> <a href="#L160">mk_list_th</a>)
+	[<m c=6>y1_def</m>; <m c=7>y2_def</m>; <m c=8>y3_def</m>; <m c=9>y4_def</m>; <m c=10>y5_def</m>; <m c=11>y6_def</m>; <m c=12>y9_def</m>] <k>in</k>
+    <k>let</k> r = (fst <a s=27>o</a> <a href="#L164">strip_ALL</a> <a s=27>o</a> <a s=40>add_lp_hyp</a> <k>true</k> <a s=27>o</a> <a s=32>REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>]) <k>in</k>
+    <k>let</k> extra_defs = <a s=17>map</a> <a href="#L179">r</a>
+      [
+	<m c=13>y8_list_def</m>; <m c=14>y4'_list_def</m>; <m c=15>y4'_list_f_def</m>; 
+	<m c=16>y4'_list_inv_f_def</m>; <m c=17>y4'_list_ff_def</m>; <m c=18>y4'_list_fff_def</m>;
+      ] <k>in</k>
+      <a href="#L180">extra_defs</a> @ <a href="#L176">defs</a> <k>in</k>
+
+  <k>let</k> mem_ths =
+    [
+      <t>`<a s=153>MEM</a> (d:num#num) (<a s=154>list_of_darts3</a> L)`</t>, <a href="#L172">th_rule</a> <a s=155>Lp_gen_theory</a>.<m c=19>list_of_darts3_subset</m>;
+      <t>`<a s=153>MEM</a> (d:num#num) (<a s=158>list_of_darts4</a> L)`</t>, <a href="#L172">th_rule</a> <a s=155>Lp_gen_theory</a>.<m c=20>list_of_darts4_subset</m>;
+      <t>`<a s=153>MEM</a> (d:num#num) (<a s=161>list_of_darts5</a> L)`</t>, <a href="#L172">th_rule</a> <a s=155>Lp_gen_theory</a>.<m c=21>list_of_darts5_subset</m>;
+      <t>`<a s=153>MEM</a> (d:num#num) (<a s=164>list_of_darts6</a> L)`</t>, <a href="#L172">th_rule</a> <a s=155>Lp_gen_theory</a>.<m c=22>list_of_darts6_subset</m>;
+    ] <k>in</k>
+
+  <k>let</k> <k>rec</k> simplify tm =
+    <k>if</k> <a s=167>is_imp</a> <a href="#L195">tm</a> <k>then</k>
+      <k>let</k> ltm, q_tm = <a s=112>dest_comb</a> <a href="#L195">tm</a> <k>in</k>
+      <k>let</k> imp_tm, p_tm = <a s=112>dest_comb</a> <a href="#L197">ltm</a> <k>in</k>
+      <k>let</k> p_tm, q_tm = <a s=118>dest_imp</a> <a href="#L195">tm</a> <k>in</k>
+      <k>let</k> p_th = (<a s=168>PURE_REWRITE_CONV</a> <a href="#L175">def_ths</a> <a s=169>THENC</a> <a s=168>PURE_REWRITE_CONV</a>[<a href="#L157">power_th</a>]) <a href="#L199">p_tm</a> <k>in</k>
+      <k>let</k> q_th = <a href="#L195">simplify</a> q_tm <k>in</k>
+	MK_COMB (<a s=170>AP_TERM</a> <a href="#L198">imp_tm</a> <a href="#L200">p_th</a>, <a href="#L201">q_th</a>)
+    <k>else</k>
+      <a s=171>REFL</a> <a href="#L195">tm</a> <k>in</k>
+
+    <k>fun</k> simplify_all_flag ineq -&gt;
+      <k>let</k> th1 = <a s=94>generate_ineq0</a> <a href="#L206">ineq</a> <k>in</k>
+      <k>let</k> th2, (var_tm, mem_tm) = <a href="#L164">strip_ALL</a> <a href="#L207">th1</a> <k>in</k>
+      <k>let</k> eq_th = 
+	<k>if</k> <a href="#L206">simplify_all_flag</a> <k>then</k>
+	  (<a s=168>PURE_REWRITE_CONV</a> <a href="#L175">def_ths</a> <a s=169>THENC</a> <a s=168>PURE_REWRITE_CONV</a>[<a href="#L157">power_th</a>]) (<a s=49>concl</a> <a href="#L208">th2</a>)
+	<k>else</k>
+	  <a href="#L195">simplify</a> (<a s=49>concl</a> <a href="#L208">th2</a>) <k>in</k>
+      <k>let</k> th3 = <a s=172>EQ_MP</a> <a href="#L209">eq_th</a> <a href="#L208">th2</a> <k>in</k>
+      <k>let</k> th4 =
+	<k>try</k>
+	  <k>let</k> mem_th = <a s=173>assoc</a> <a href="#L169">mem_tm</a> <a href="#L187">mem_ths</a> <k>in</k>
+	    <a s=39>PROVE_HYP</a> <a href="#L217">mem_th</a> <a href="#L214">th3</a>
+	<k>with</k> Failure _ -&gt; <a href="#L214">th3</a> <k>in</k>
+      <k>let</k> th5 = (<a s=174>GEN</a> <a href="#L167">var_tm</a> <a s=27>o</a> <a s=175>DISCH</a> <a href="#L169">mem_tm</a>) <a href="#L215">th4</a> <k>in</k>
+	<a s=60>PURE_REWRITE_RULE</a>[<a s=117>ALL_MEM</a>] <a href="#L220">th5</a>;;
+	
+<k>let</k> <d s=176>generate_ineq</d> = <a s=98>generate_ineq1</a> <k>false</k>;;
+	
+<k>let</k> <d s=177>add_lp_list_ineq</d>, <d s=178>find_ineq</d> =
+  <k>let</k> ineq_table = Array.init 8 (<k>fun</k> i -&gt; Hashtbl.create 10) <k>in</k>
+  <k>let</k> std_ineq_table = Array.init 8 (<k>fun</k> i -&gt; Hashtbl.create 10) <k>in</k>
+  <k>let</k> add std_flag i pair_flag name ineq_th =
+    <k>let</k> table = <k>if</k> <a href="#L228">std_flag</a> <k>then</k> std_ineq_table.(<a href="#L228">i</a>) <k>else</k> ineq_table.(<a href="#L228">i</a>) <k>in</k>
+      Hashtbl.add <a href="#L229">table</a> <a href="#L228">name</a> {<a href="#L228">ineq_th</a> = <a href="#L228">ineq_th</a>; <a href="#L228">pair_flag</a> = <a href="#L228">pair_flag</a>} <k>in</k>
+  <k>let</k> DECIMAL_INT = <m c=4>prove</m>(<t>`<a s=102>!</a><v>n</v>. <a s=179>DECIMAL</a> <v>n</v> 1 = <m c=23>&amp;</m><v>n</v>`</t>, <a s=106>REWRITE_TAC</a>[<a s=182>DECIMAL</a>; <a s=183>REAL_DIV_1</a>]) <k>in</k>
+    
+  <k>let</k> pos_thms =
+    <k>let</k> inst = <a s=184>INST</a>[<t>`V:<a s=63>real</a>^3-&gt;bool,E:(<a s=63>real</a>^3-&gt;bool)-&gt;bool`</t>, <t>`fan:(<a s=63>real</a>^3-&gt;bool)#((<a s=63>real</a>^3-&gt;bool)-&gt;bool)`</t>] <k>in</k>
+      <a s=17>map</a> <a href="#L234">inst</a> <a s=185>Lp_ineqs_def</a>.<a s=186>list_var_pos</a> <k>in</k>
+
+  <k>let</k> <k>rec</k> rewrite_num_conv real_flag tm =
+    <k>match</k> <a href="#L237">tm</a> <k>with</k>
+      | Var _ -&gt; <a s=171>REFL</a> <a href="#L237">tm</a>
+      | Const _ -&gt; <a s=171>REFL</a> <a href="#L237">tm</a>
+      | Abs (v_tm, b_tm) -&gt;
+	  <a s=187>ABS</a> <a href="#L241">v_tm</a> (<a href="#L237">rewrite_num_conv</a> <a href="#L237">real_flag</a> <a href="#L241">b_tm</a>)
+      | Comb (Const (<g>"NUMERAL"</g>, _), _) -&gt;
+	  <a s=188>Arith_nat</a>.<a s=189>NUMERAL_TO_NUM_CONV</a> <a href="#L237">tm</a>
+      | Comb (Const (<g>"real_of_num"</g>, _) <k>as</k> ltm, rtm) -&gt;
+	  <k>if</k> <a href="#L237">real_flag</a> <k>then</k>
+	    <a s=170>AP_TERM</a> <a href="#L245">ltm</a> (<a href="#L237">rewrite_num_conv</a> <a href="#L237">real_flag</a> <a href="#L245">rtm</a>)
+	  <k>else</k>
+	    <a s=171>REFL</a> <a href="#L237">tm</a>
+      | Comb (Comb (Const (<g>"DECIMAL"</g>, _), _), _) -&gt;
+	  <a s=171>REFL</a> <a href="#L237">tm</a>
+      | Comb (ltm, rtm) -&gt;
+	  MK_COMB (<a href="#L237">rewrite_num_conv</a> <a href="#L237">real_flag</a> <a href="#L252">ltm</a>, <a href="#L237">rewrite_num_conv</a> <a href="#L237">real_flag</a> <a href="#L252">rtm</a>) <k>in</k>
+    
+  <k>let</k> rewrite_num ineq_th =
+    <k>let</k> th1 = <a s=60>PURE_REWRITE_RULE</a>[<a href="#L231">DECIMAL_INT</a>] <a href="#L255">ineq_th</a> <k>in</k>
+    <k>let</k> imp_flag = (<a s=167>is_imp</a> <a s=27>o</a> snd <a s=27>o</a> <a s=114>dest_abs</a> <a s=27>o</a> <a s=190>lhand</a> <a s=27>o</a> <a s=49>concl</a>) <a href="#L256">th1</a> <k>in</k>
+      <k>if</k> <a href="#L257">imp_flag</a> <k>then</k>
+	<k>let</k> th2 = <a s=60>PURE_REWRITE_RULE</a>[<a s=34>IMP_IMP</a>] <a href="#L256">th1</a> <k>in</k>
+	<k>let</k> th3 = <a s=191>CONV_RULE</a> ((<a s=192>LAND_CONV</a> <a s=27>o</a> <a s=193>ABS_CONV</a> <a s=27>o</a> <a s=194>RAND_CONV</a>) (<a href="#L237">rewrite_num_conv</a> <k>true</k>)) <a href="#L259">th2</a> <k>in</k>
+	<k>let</k> th4 = <a s=191>CONV_RULE</a> ((<a s=192>LAND_CONV</a> <a s=27>o</a> <a s=193>ABS_CONV</a> <a s=27>o</a> <a s=192>LAND_CONV</a>) (<a href="#L237">rewrite_num_conv</a> <k>false</k>)) <a href="#L260">th3</a> <k>in</k>
+	  <a s=60>PURE_REWRITE_RULE</a>[<a s=33>GSYM</a> <a s=34>IMP_IMP</a>] <a href="#L261">th4</a>
+      <k>else</k>
+	<a s=191>CONV_RULE</a> (<a href="#L237">rewrite_num_conv</a> <k>true</k>) <a href="#L256">th1</a> <k>in</k>
+    
+    <c>(* add_lp_list_ineq *)</c>
+    (<k>fun</k> (name, std_only, list_ineq_th) -&gt;
+       <k>let</k> approx_ths, neg_approx_ths = <a s=195>Lp_approx_ineqs</a>.<a s=196>generate_ineqs</a> <a href="#L233">pos_thms</a> [3;4;5;6;7] <a href="#L267">list_ineq_th</a> <k>in</k>
+       <k>let</k> set_name = (fst <a s=27>o</a> <a s=197>dest_const</a> <a s=27>o</a> <a s=198>rator</a> <a s=27>o</a> <a s=113>rand</a> <a s=27>o</a> <a s=49>concl</a> <a s=27>o</a> <a s=199>hd</a>) <a href="#L268">approx_ths</a> <k>in</k>
+       <k>let</k> pair_flag, approx_ths, neg_approx_ths =
+	 <k>if</k> <a href="#L269">set_name</a> = <g>"list_dart_pairs"</g> <k>then</k>
+	   <k>let</k> r = <a s=60>PURE_REWRITE_RULE</a>[<a s=155>Lp_gen_theory</a>.<a s=200>ALL_list_dart_pairs_split</a>; <a s=201>BETA_THM</a>; <a s=202>FST</a>; <a s=203>SND</a>] <k>in</k>
+	     <k>true</k>, <a s=17>map</a> <a href="#L272">r</a> <a href="#L270">approx_ths</a>, <a s=17>map</a> <a href="#L272">r</a> <a href="#L270">neg_approx_ths</a>
+	 <k>else</k>
+	   <k>false</k>, <a href="#L270">approx_ths</a>, <a href="#L270">neg_approx_ths</a> <k>in</k>
+       <k>let</k> approx_ths = <a s=204>zip</a> (3<a s=205>--</a>7) <a href="#L268">approx_ths</a> <k>in</k>
+       <k>let</k> neg_approx_ths = <k>if</k> (neg_approx_ths = []) <k>then</k> [] <k>else</k> <a s=204>zip</a> (3<a s=205>--</a>7) neg_approx_ths <k>in</k>
+
+       <k>let</k> r = <a href="#L255">rewrite_num</a> <k>in</k>
+	 <k>if</k> <a href="#L267">std_only</a> <k>then</k>
+	   <k>let</k> _ = <a s=17>map</a> (<k>fun</k> (i, t) -&gt; <a href="#L228">add</a> <k>true</k> <a href="#L281">i</a> <a href="#L270">pair_flag</a> <a href="#L267">name</a> (<a href="#L279">r</a> <a href="#L281">t</a>)) <a href="#L276">approx_ths</a> <k>in</k>
+	   <k>let</k> _ = <a s=17>map</a> (<k>fun</k> (i, t) -&gt; <a href="#L228">add</a> <k>true</k> <a href="#L282">i</a> <a href="#L270">pair_flag</a> (<a href="#L267">name</a>^<g>"_neg"</g>) (<a href="#L279">r</a> <a href="#L282">t</a>)) <a href="#L277">neg_approx_ths</a> <k>in</k>
+	     ()
+	 <k>else</k>
+	   <k>let</k> _ = <a s=17>map</a> (<k>fun</k> (i, t) -&gt; <a href="#L228">add</a> <k>false</k> <a href="#L285">i</a> <a href="#L270">pair_flag</a> <a href="#L267">name</a> (<a href="#L279">r</a> <a href="#L285">t</a>)) <a href="#L276">approx_ths</a> <k>in</k>
+	   <k>let</k> _ = <a s=17>map</a> (<k>fun</k> (i, t) -&gt; <a href="#L228">add</a> <k>false</k> <a href="#L286">i</a> <a href="#L270">pair_flag</a> (<a href="#L267">name</a>^<g>"_neg"</g>) (<a href="#L279">r</a> <a href="#L286">t</a>)) <a href="#L277">neg_approx_ths</a> <k>in</k>
+	     ()),
+  
+  <c>(* find_ineq *)</c>
+  (<k>fun</k> std_flag precision name -&gt; 
+     <k>if</k> <a href="#L290">std_flag</a> <k>then</k>
+       <k>try</k>
+	 Hashtbl.find std_ineq_table.(<a href="#L290">precision</a>) <a href="#L290">name</a>
+       <k>with</k> Not_found -&gt; Hashtbl.find ineq_table.(<a href="#L290">precision</a>) <a href="#L290">name</a>
+     <k>else</k>
+       Hashtbl.find ineq_table.(<a href="#L290">precision</a>) <a href="#L290">name</a>);;
+
+
+<c>(* Generates all list inequalities from raw inequalities *)</c>
+<k>let</k> <d s=206>process_raw_ineqs</d> =
+  <k>let</k> report s =
+    Format.print_string <a href="#L301">s</a>; Format.print_newline(); Format.print_flush() <k>in</k>
+  <k>let</k> counter = ref 0 <k>and</k>
+      total = ref 0 <k>in</k>
+
+  <k>let</k> process_ineq ineq =
+    <k>let</k> _ = <a href="#L303">counter</a> := !<a href="#L303">counter</a> + 1 <k>in</k>
+    <k>let</k> _ = <a href="#L301">report</a> (sprintf <g>"Processing: %s (%d / %d)"</g> ineq.name !<a href="#L303">counter</a> !<a href="#L304">total</a>) <k>in</k>
+    <k>let</k> th = <a s=176>generate_ineq</a> <a href="#L306">ineq</a> <k>in</k>
+      <a s=177>add_lp_list_ineq</a> (ineq.name, ineq.std_only, <a href="#L309">th</a>) <k>in</k>
+    
+    <k>fun</k> () -&gt; 
+      <k>let</k> ineqs = <a s=5>raw_ineq_list</a>() <k>in</k>
+      <k>let</k> _ = <a href="#L303">counter</a> := 0 <k>in</k>
+      <k>let</k> _ = <a href="#L304">total</a> := <a s=207>length</a> <a href="#L313">ineqs</a> <k>in</k>
+      <k>let</k> _ = <a s=17>map</a> <a href="#L306">process_ineq</a> (<a s=5>raw_ineq_list</a>()) <k>in</k>
+	();;
+
+<k>end</k>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[91,"../../../text_formalization/build/strictbuild.hl.html"],[33,""],[35,"lp_ineqs_proofs-compiled.hl.html"],[479,"../../../../hol-light/help.ml.html"],[493,"../../../../hol-light/lib.ml.html"],[350,"../../../text_formalization/tame/ssreflect/tame_lemmas-compiled.hl.html"],[232,"../../../text_formalization/nonlinear/ineq.hl.html"],[465,"../../../../hol-light/bool.ml.html"],[474,"../../../../hol-light/drule.ml.html"],[503,"../../../../hol-light/pair.ml.html"],[477,"../../../../hol-light/fusion.ml.html"],[519,"../../../../hol-light/theorems.ml.html"],[514,"../../../../hol-light/simp.ml.html"],[475,"../../../../hol-light/equal.ml.html"],[220,"../../../text_formalization/local/lp_details.hl.html"],[38,"lp_main_estimate-compiled.hl.html"],[463,"../../../../hol-light/basics.ml.html"],[505,"../../../../hol-light/preterm.ml.html"],[504,"../../../../hol-light/parser.ml.html"],[42,"../main/test_hard.hl.html"],[130,"../../../text_formalization/hypermap/hypermap.hl.html"],[441,"../../../../hol-light/Multivariate/complex_algebra.ml.html"],[97,"../../../text_formalization/fan/fan_defs.hl.html"],[352,"../../../text_formalization/tame/tame_defs.hl.html"],[34,"lp_ineqs_defs.hl.html"],[30,"lp_gen_ineqs.hl.html"],[517,"../../../../hol-light/tactics.ml.html"],[92,"../../../text_formalization/build/use_serialization.hl.html"],[96,"../../../text_formalization/fan/fan.hl.html"],[520,"../../../../hol-light/trivia.ml.html"],[494,"../../../../hol-light/lists.ml.html"],[44,"../ssreflect/list_hypermap-compiled.hl.html"],[31,"lp_gen_theory-compiled.hl.html"],[468,"../../../../hol-light/calc_rat.ml.html"],[490,"../../../../hol-light/int.ml.html"],[510,"../../../../hol-light/realax.ml.html"],[508,"../../../../hol-light/real.ml.html"],[368,"../../../../hol-light/Formal_ineqs/arith/arith_nat.hl.html"],[27,"lp_approx_ineqs.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,9,0],[3,7,0],[4,102,5],[2,27,1],[2,27,2],[2,27,3],[5,235,41],[2,36,4],[5,215,38],[5,274,48],[6,4,0],[6,6,1],[7,20,0],[7,37,3],[5,367,64],[5,48,12],[5,128,25],[5,16,1],[8,100,10],[9,575,19],[10,150,27],[1,254,42],[11,657,72],[2,55,5],[8,196,22],[5,28,7],[9,501,17],[12,129,21],[8,152,16],[8,200,23],[13,644,46],[14,373,43],[12,95,15],[14,66,7],[15,28,0],[15,71,2],[5,118,23],[8,67,4],[2,67,6],[8,277,34],[3,9,1],[11,559,60],[11,197,14],[3,14,2],[16,6,0],[16,103,11],[17,330,42],[11,492,52],[17,116,14],[2,80,7],[18,121,17],[19,272,22],[19,102,16],[5,375,66],[20,526,73],[18,157,20],[18,157,21],[2,89,8],[13,642,45],[2,97,9],[21,95,696],[22,1556,379],[23,93,55],[24,209,108],[23,129,62],[24,231,111],[21,101,699],[23,138,65],[23,210,70],[25,8,30],[25,9,31],[25,25,44],[25,26,45],[25,27,46],[25,30,47],[25,31,48],[25,16,36],[25,17,37],[25,18,38],[25,19,39],[25,20,40],[25,21,41],[25,36,50],[25,22,42],[25,23,43],[25,34,49],[25,14,35],[25,11,32],[17,160,19],[2,130,10],[2,134,11],[2,138,12],[2,146,13],[26,4,0],[26,184,5],[8,79,6],[2,156,14],[27,907,115],[1,150,22],[28,4,0],[8,244,70],[29,2231,258],[21,37,694],[8,98,68],[13,666,55],[21,19,0],[21,46,6],[21,520,109],[21,36,3],[30,24,2],[11,285,30],[11,410,41],[11,288,31],[14,371,42],[8,249,31],[31,314,62],[17,328,41],[12,325,52],[3,1309,124],[3,1457,143],[3,2659,382],[3,1316,125],[3,1458,144],[3,2660,383],[3,1324,126],[3,1459,145],[3,2661,384],[3,1331,127],[3,1460,146],[3,2662,385],[3,1338,128],[3,1461,147],[3,2663,386],[3,1345,129],[3,1462,148],[3,2664,387],[3,1359,131],[3,1464,150],[3,2666,389],[3,564,56],[3,665,62],[3,579,57],[3,666,63],[3,593,58],[3,667,64],[3,608,59],[3,668,65],[3,627,60],[3,669,66],[3,651,61],[3,670,67],[31,78,162],[32,41,150],[33,4,0],[33,302,52],[33,475,75],[32,43,151],[33,310,53],[33,476,76],[32,45,152],[33,318,54],[33,477,77],[32,47,153],[33,326,55],[33,478,78],[17,327,40],[13,624,40],[14,101,14],[14,57,5],[11,498,53],[11,545,58],[5,298,56],[8,302,37],[8,181,20],[2,223,15],[2,225,16],[2,225,17],[34,17,62],[35,87,568],[36,397,242],[34,16,0],[37,743,155],[11,563,61],[25,1,0],[25,106,29],[11,521,55],[38,17,0],[38,24,3],[14,22,0],[14,344,40],[14,145,23],[14,165,26],[14,139,22],[39,3,0],[39,250,20],[11,282,29],[11,405,40],[5,38,10],[33,37,4],[12,47,6],[10,87,18],[10,91,19],[5,312,58],[5,188,33],[2,300,18],[5,210,37]];window.HOLDOC_SETS=[[0,1],[21,22,23],[64,65],[66,67],[99,100,101],[103,104],[120,121,122],[123,124,125],[126,127,128],[129,130,131],[132,133,134],[135,136,137],[138,139,140],[141,142],[143,144],[145,146],[147,148],[149,150],[151,152],[156,157],[159,160],[162,163],[165,166],[180,181]];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

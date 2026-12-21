@@ -1,0 +1,1 @@
+HOLDOC.shard("zj",[["ZJEWPAP","Collect_geom2.ZJEWPAP","term","src/text_formalization/leg/collect_geom2.hl.html#L1413","text_formalization/leg/collect_geom2.hl"],["ZJEWPAP","Collect_geom2.ZJEWPAP","theorem","src/text_formalization/leg/collect_geom2.hl.html#L1443","text_formalization/leg/collect_geom2.hl"]]);

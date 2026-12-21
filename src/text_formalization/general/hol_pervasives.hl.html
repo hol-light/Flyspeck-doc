@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/hol_pervasives.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/hol_pervasives.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/hol_pervasives.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L19" title="Hol_pervasives">Hol_pervasives</a></li>
+<li class="k-value"><a href="#L21" title="Hol_pervasives.needs">needs</a></li>
+<li class="k-value"><a href="#L27" title="Hol_pervasives.rotate">rotate</a></li>
+<li class="k-value"><a href="#L43" title="Hol_pervasives.e">e</a></li>
+<li class="k-value"><a href="#L45" title="Hol_pervasives.r">r</a></li>
+<li class="k-value"><a href="#L47" title="Hol_pervasives.g">g</a></li>
+<li class="k-value"><a href="#L55" title="Hol_pervasives.b">b</a></li>
+<li class="k-value"><a href="#L61" title="Hol_pervasives.p">p</a></li>
+<li class="k-value"><a href="#L67" title="Hol_pervasives.assoc">assoc</a></li>
+<li class="k-value"><a href="#L69" title="Hol_pervasives.hd">hd</a></li>
+<li class="k-value"><a href="#L71" title="Hol_pervasives.tl">tl</a></li>
+<li class="k-value"><a href="#L73" title="Hol_pervasives.sort">sort</a></li>
+<li class="k-value"><a href="#L75" title="Hol_pervasives.prove">prove</a></li>
+<li class="k-value"><a href="#L77" title="Hol_pervasives.zip">zip</a></li>
+<li class="k-value"><a href="#L79" title="Hol_pervasives.find">find</a></li>
+<li class="k-value"><a href="#L81" title="Hol_pervasives.ISPECL">ISPECL</a></li>
+<li class="k-value"><a href="#L83" title="Hol_pervasives.MESON">MESON</a></li>
+<li class="k-value"><a href="#L85" title="Hol_pervasives.SET_RULE">SET_RULE</a></li>
+<li class="k-value"><a href="#L87" title="Hol_pervasives.REAL_ARITH">REAL_ARITH</a></li>
+<li class="k-value"><a href="#L89" title="Hol_pervasives.ARITH_RULE">ARITH_RULE</a></li>
+<li class="k-value"><a href="#L91" title="Hol_pervasives.REAL_RING">REAL_RING</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../build/build.hl.html">text_formalization/build/build.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../build/strictbuild.hl.html">text_formalization/build/strictbuild.hl</a></li><li><a href="lib.hl.html">text_formalization/general/lib.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="95"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* HOL LIGHT pervasives                                                       *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2012-04-15                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(*
+This module contains things in HOL Light that clash and get overwriten.
+This file needs to be loaded immediately after 
+tactics.ml and lib.ml to get the intended values.
+*)</c>
+
+
+<c>(* from tactics *)</c>
+
+<k>module</k> <d s=0>Hol_pervasives</d> = <k>struct</k> 
+
+<k>let</k> <d s=1>needs</d> s =
+  <k>let</k> s' = <a s=2>file_on_path</a> (!<a s=3>load_path</a>) <a href="#L21">s</a> <k>in</k>
+  <k>let</k> fileid = (Filename.basename <a href="#L22">s'</a>,Digest.file <a href="#L22">s'</a>) <k>in</k>
+  <k>if</k> List.mem <a href="#L23">fileid</a> (!<a s=4>loaded_files</a>)
+  <k>then</k> Format.print_string(<g>"File \""</g>^<a href="#L21">s</a>^<g>"\" already loaded\n"</g>) <k>else</k> <a s=5>loadt</a> <a href="#L21">s</a>;;
+
+<k>let</k> (<d s=6>rotate</d>:int-&gt;refinement) =
+  <k>let</k> rotate_p (meta,sgs,just) =
+    <k>let</k> sgs' = (<m c=0>tl</m> <a href="#L28">sgs</a>)@[<m c=1>hd</m> <a href="#L28">sgs</a>] <k>in</k>
+    <k>let</k> just' i ths =
+      <k>let</k> ths' = (<a s=11>last</a> <a href="#L30">ths</a>)::(<a s=12>butlast</a> <a href="#L30">ths</a>) <k>in</k>
+      <a href="#L28">just</a> <a href="#L30">i</a> <a href="#L31">ths'</a> <k>in</k>
+    (<a href="#L28">meta</a>,<a href="#L29">sgs'</a>,<a href="#L30">just'</a>)
+  <k>and</k> rotate_n (meta,sgs,just) =
+    <k>let</k> sgs' = (<a s=11>last</a> <a href="#L34">sgs</a>)::(<a s=12>butlast</a> <a href="#L34">sgs</a>) <k>in</k>
+    <k>let</k> just' i ths =
+      <k>let</k> ths' = (<m c=0>tl</m> <a href="#L36">ths</a>)@[<m c=1>hd</m> <a href="#L36">ths</a>] <k>in</k>
+      <a href="#L34">just</a> <a href="#L36">i</a> <a href="#L37">ths'</a> <k>in</k>
+    (<a href="#L34">meta</a>,<a href="#L35">sgs'</a>,<a href="#L36">just'</a>) <k>in</k>
+  <k>fun</k> n -&gt; <k>if</k> <a href="#L40">n</a> &gt; 0 <k>then</k> <a s=13>funpow</a> <a href="#L40">n</a> <a href="#L28">rotate_p</a>
+           <k>else</k> <a s=13>funpow</a> (-<a href="#L40">n</a>) <a href="#L34">rotate_n</a>;;
+
+<k>let</k> <d s=14>e</d> tac = <a s=15>refine</a>(<a s=16>by</a>(<a s=17>VALID</a> <a href="#L43">tac</a>));;
+
+<k>let</k> <d s=18>r</d> n = <a s=15>refine</a>(<m c=2>rotate</m> <a href="#L45">n</a>);;
+
+<k>let</k> <d s=20>g</d> t =
+  <k>let</k> fvs = <m c=3>sort</m> (&lt;) (<a s=23>map</a> (fst <a s=24>o</a> <a s=25>dest_var</a>) (<a s=26>frees</a> <a href="#L47">t</a>)) <k>in</k>
+  (<k>if</k> <a href="#L48">fvs</a> &lt;&gt; [] <k>then</k>
+     <k>let</k> errmsg = <a s=27>end_itlist</a> (<k>fun</k> s t -&gt; <a href="#L50">s</a>^<g>", "</g>^<a href="#L50">t</a>) <a href="#L48">fvs</a> <k>in</k>
+     <a s=28>warn</a> <k>true</k> (<g>"Free variables in goal: "</g>^<a href="#L50">errmsg</a>)
+   <k>else</k> ());
+   <a s=29>set_goal</a>([],<a href="#L47">t</a>);;
+
+<k>let</k> <d s=30>b</d>() =
+  <k>let</k> l = !<a s=31>current_goalstack</a> <k>in</k>
+  <k>if</k> <a s=32>length</a> <a href="#L56">l</a> = 1 <k>then</k> failwith <g>"Can't back up any more"</g> <k>else</k>
+  <a s=31>current_goalstack</a> := <m c=0>tl</m> <a href="#L56">l</a>;
+  !<a s=31>current_goalstack</a>;;
+
+<k>let</k> <d s=33>p</d>() =
+  !<a s=31>current_goalstack</a>;;
+
+<c>(* HOL Light lib, in general raises Failure _ 
+   unlike Ocaml List, which raises Not_found.  *)</c>
+
+<k>let</k> <d s=34>assoc</d> = <m c=4>assoc</m>;; 
+
+<k>let</k> <d s=10>hd</d> = <m c=1>hd</m>;;
+
+<k>let</k> <d s=8>tl</d> = <m c=0>tl</m>;;
+
+<k>let</k> <d s=22>sort</d> = <m c=3>sort</m>;;
+
+<k>let</k> <d s=36>prove</d> = <m c=5>prove</m>;;
+
+<k>let</k> <d s=40>zip</d> = <m c=6>zip</m>;;
+
+<k>let</k> <d s=42>find</d> = <m c=7>find</m>;;
+
+<k>let</k> <d s=44>ISPECL</d> = <m c=8>ISPECL</m>;;
+
+<k>let</k> <d s=46>MESON</d> = <m c=9>MESON</m>;;
+
+<k>let</k> <d s=50>SET_RULE</d> = <m c=10>SET_RULE</m>;;
+
+<k>let</k> <d s=54>REAL_ARITH</d> = <m c=11>REAL_ARITH</m>;;
+
+<k>let</k> <d s=60>ARITH_RULE</d> = <m c=12>ARITH_RULE</m>;;
+
+<k>let</k> <d s=64>REAL_RING</d> = <m c=13>REAL_RING</m>;;
+
+<c>(* abs, sqrt, .... *)</c>
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[111,""],[485,"../../../hol-light/hol_loader.ml.html"],[493,"../../../hol-light/lib.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[498,"../../../hol-light/meson.ml.html"],[513,"../../../hol-light/sets.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[490,"../../../hol-light/int.ml.html"]];window.HOLDOC_SYMBOLS=[[0,19,0],[0,21,1],[1,93,8],[1,48,5],[1,91,7],[1,113,11],[0,27,2],[2,43,11],[0,71,10],[2,38,10],[0,69,9],[2,55,13],[2,61,14],[2,101,21],[0,43,3],[3,921,117],[3,852,111],[3,114,7],[0,45,4],[3,873,112],[0,47,5],[2,345,62],[0,73,11],[2,48,12],[2,28,7],[4,279,28],[4,295,32],[2,128,25],[2,443,81],[3,969,122],[0,55,6],[3,919,116],[2,210,37],[0,61,7],[0,67,8],[2,298,56],[0,75,12],[3,907,115],[5,150,22],[6,4,0],[0,77,13],[2,312,58],[0,79,14],[2,235,41],[0,81,15],[7,294,36],[0,83,16],[8,987,72],[5,153,25],[6,7,3],[0,85,17],[9,350,55],[5,154,26],[6,8,4],[0,87,18],[10,557,40],[11,536,31],[11,690,33],[5,155,27],[6,9,5],[0,89,19],[12,2159,492],[5,156,28],[6,10,6],[0,91,20],[10,503,36],[5,152,24],[6,6,2]];window.HOLDOC_SETS=[[7,8],[9,10],[6,19],[21,22],[34,35],[36,37,38,39],[40,41],[42,43],[44,45],[46,47,48,49],[50,51,52,53],[54,55,56,57,58,59],[60,61,62,63],[64,65,66,67]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

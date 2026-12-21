@@ -1,0 +1,1 @@
+HOLDOC.shard("u0",[["U0_NOT_IN_CONVEX_HULL_FROM_ROGERS","Marchal_cells_2_new.U0_NOT_IN_CONVEX_HULL_FROM_ROGERS","value","src/text_formalization/packing/marchal2.hl.html#L1014","text_formalization/packing/marchal2.hl"]]);

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/univariate.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/univariate.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/univariate.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (8)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Univariate">Univariate</a></li>
+<li class="k-value"><a href="#L19" title="Univariate.eval">eval</a></li>
+<li class="k-value"><a href="#L24" title="Univariate.mk_univariate">mk_univariate</a></li>
+<li class="k-value"><a href="#L26" title="Univariate.raise_zero">raise_zero</a></li>
+<li class="k-value"><a href="#L30" title="Univariate.ux1">ux1</a></li>
+<li class="k-value"><a href="#L37" title="Univariate.usqrt">usqrt</a></li>
+<li class="k-value"><a href="#L52" title="Univariate.uinv">uinv</a></li>
+<li class="k-value"><a href="#L69" title="Univariate.uatan">uatan</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="84"></pre><pre class="src"><c>(* port of univariate.cc
+   a univariate represents a function u:real-&gt;real.
+   its first derivative du:real-&gt;real
+   and its second derivative ddu;real-&gt;real.
+
+   For example, if the function is x |-&gt; x,
+   its derivative is x |-&gt; 1,
+   and second derivative is x |-&gt; 0,
+   which is implemented as ux1.
+
+   We give a few other examples, sqrt,  1/x, atan.
+
+ *)</c>
+
+<k>module</k> <d s=0>Univariate</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Interval</a>;;
+
+<k>let</k> <d s=2>eval</d> uni x  = <k>function</k> 
+  | 0 -&gt; uni.u <a href="#L19">x</a>
+  | 1 -&gt; uni.du <a href="#L19">x</a>
+  | _ -&gt; uni.ddu <a href="#L19">x</a>;;
+
+<k>let</k> <d s=3>mk_univariate</d> (u1,du1,ddu1) = { u = <a href="#L24">u1</a>; du = <a href="#L24">du1</a>; ddu = <a href="#L24">ddu1</a>; };;
+
+<k>let</k> <d s=4>raise_zero</d> x = <a s=5>bounded_from_zero</a> <a href="#L26">x</a> <k>or</k>  raise Unstable ;;
+
+<c>(* here are a couple of examples *)</c>
+
+<k>let</k> <d s=6>ux1</d> =
+  <a s=3>mk_univariate</a>(
+    (<k>fun</k> x -&gt; <a href="#L32">x</a>),
+    (<k>fun</k> x -&gt; <m c=0>one</m>),
+    (<k>fun</k> x-&gt; <a s=9>zero</a>)
+  );;
+
+<k>let</k> <d s=10>usqrt</d> = 
+  <k>let</k> ( / ) = <a s=11>idiv</a> <k>in</k>
+  <k>let</k> ( * ) = <a s=12>imul</a> <k>in</k>
+    <a s=3>mk_univariate</a>(
+      <a s=13>isqrt</a>,
+
+      (<k>fun</k> x -&gt; 
+	<k>let</k> _ = <a s=4>raise_zero</a> <a href="#L43">x</a> <k>in</k>
+	  <m c=0>one</m> / (<a s=14>two</a> * <a s=13>isqrt</a> <a href="#L43">x</a>)),
+
+      (<k>fun</k> x -&gt;
+	 <k>let</k> _ = <a s=4>raise_zero</a> <a href="#L47">x</a> <k>in</k>
+	   <a s=15>ineg</a> (<m c=0>one</m> / (<a s=16>four</a> * <a href="#L47">x</a> *  <a s=13>isqrt</a> <a href="#L47">x</a>)))
+);;
+
+<k>let</k> <d s=17>uinv</d> = 
+  <k>let</k> ( / ) = <a s=11>idiv</a> <k>in</k>
+  <k>let</k> ( * ) = <a s=12>imul</a> <k>in</k>
+    <a s=3>mk_univariate</a>(
+      (<k>fun</k> x -&gt;
+	 <k>let</k> _ = <a s=4>raise_zero</a> <a href="#L56">x</a> <k>in</k>
+	   <m c=0>one</m> / <a href="#L56">x</a>),
+
+      (<k>fun</k> x -&gt;
+	 <k>let</k> _ = <a s=4>raise_zero</a> <a href="#L60">x</a> <k>in</k>
+	   <a s=15>ineg</a> (<m c=0>one</m> / ( <a href="#L60">x</a> * <a href="#L60">x</a>))),
+
+      (<k>fun</k> x -&gt;
+	 <k>let</k> _ = <a s=4>raise_zero</a> <a href="#L64">x</a> <k>in</k>
+	    <a s=14>two</a> / ( <a href="#L64">x</a> * <a href="#L64">x</a> * <a href="#L64">x</a>))
+    );;
+
+<k>let</k> <d s=18>uatan</d> = 
+  <k>let</k> ( / ) = <a s=11>idiv</a> <k>in</k>
+  <k>let</k> ( * ) = <a s=12>imul</a> <k>in</k>
+  <k>let</k> ( + ) = <a s=19>iadd</a> <k>in</k>
+    <a s=3>mk_univariate</a>(
+      <a s=20>iatan</a>,
+
+      (<k>fun</k> x -&gt;
+	 <m c=0>one</m> / (<m c=0>one</m> + <a href="#L76">x</a> * <a href="#L76">x</a>)),
+
+      (<k>fun</k> x -&gt;
+	 <k>let</k> t = <m c=0>one</m> + <a href="#L79">x</a> * <a href="#L79">x</a> <k>in</k>
+	   <a s=15>ineg</a> (<a s=14>two</a> * <a href="#L79">x</a>/ (<a href="#L80">t</a> * <a href="#L80">t</a>)))
+    );;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[75,""],[69,"interval.hl.html"],[520,"../../../hol-light/trivia.ml.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,16,0],[0,19,1],[0,24,2],[0,26,3],[1,160,45],[0,30,4],[2,60,9],[1,27,4],[1,26,3],[0,37,5],[1,164,46],[1,138,39],[1,143,41],[1,28,5],[1,102,35],[1,29,6],[0,52,6],[0,69,7],[1,104,36],[1,149,42]];window.HOLDOC_SETS=[[7,8]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

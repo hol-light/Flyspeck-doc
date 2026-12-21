@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/caml/sections.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/caml/sections.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/caml/sections.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (32)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="Sections">Sections</a></li>
+<li class="k-value"><a href="#L5" title="Sections.revert_proof_step">revert_proof_step</a></li>
+<li class="k-value"><a href="#L13" title="Sections.fast_load_flag">fast_load_flag</a></li>
+<li class="k-value"><a href="#L25" title="Sections.empty_section">empty_section</a></li>
+<li class="k-value"><a href="#L27" title="Sections.section_stack">section_stack</a></li>
+<li class="k-value"><a href="#L31" title="Sections.begin_section">begin_section</a></li>
+<li class="k-value"><a href="#L41" title="Sections.end_section">end_section</a></li>
+<li class="k-value"><a href="#L54" title="Sections.end_all_sections">end_all_sections</a></li>
+<li class="k-value"><a href="#L59" title="Sections.current_section_vars">current_section_vars</a></li>
+<li class="k-value"><a href="#L66" title="Sections.current_section_hyps">current_section_hyps</a></li>
+<li class="k-value"><a href="#L73" title="Sections.section_vars">section_vars</a></li>
+<li class="k-value"><a href="#L79" title="Sections.section_types">section_types</a></li>
+<li class="k-value"><a href="#L85" title="Sections.section_hyps">section_hyps</a></li>
+<li class="k-value"><a href="#L91" title="Sections.section_lemmas">section_lemmas</a></li>
+<li class="k-value"><a href="#L97" title="Sections.section_labels">section_labels</a></li>
+<li class="k-value"><a href="#L104" title="Sections.inst_section_vars">inst_section_vars</a></li>
+<li class="k-value"><a href="#L121" title="Sections.inst_section_types">inst_section_types</a></li>
+<li class="k-value"><a href="#L135" title="Sections.check_section_term">check_section_term</a></li>
+<li class="k-value"><a href="#L152" title="Sections.add_section_var">add_section_var</a></li>
+<li class="k-value"><a href="#L167" title="Sections.add_section_type">add_section_type</a></li>
+<li class="k-value"><a href="#L181" title="Sections.add_section_lemma">add_section_lemma</a></li>
+<li class="k-value"><a href="#L195" title="Sections.add_section_hyp">add_section_hyp</a></li>
+<li class="k-value"><a href="#L215" title="Sections.remove_section_var">remove_section_var</a></li>
+<li class="k-value"><a href="#L226" title="Sections.remove_section_type">remove_section_type</a></li>
+<li class="k-value"><a href="#L237" title="Sections.remove_section_lemma">remove_section_lemma</a></li>
+<li class="k-value"><a href="#L248" title="Sections.remove_section_hyp">remove_section_hyp</a></li>
+<li class="k-value"><a href="#L259" title="Sections.prepare_goal_term">prepare_goal_term</a></li>
+<li class="k-value"><a href="#L270" title="Sections.prepare_section_proof">prepare_section_proof</a></li>
+<li class="k-value"><a href="#L286" title="Sections.start_section_proof">start_section_proof</a></li>
+<li class="k-value"><a href="#L293" title="Sections.end_section_proof">end_section_proof</a></li>
+<li class="k-value"><a href="#L300" title="Sections.section_proof">section_proof</a></li>
+<li class="k-value"><a href="#L317" title="Sections.finalize_theorem">finalize_theorem</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="ssreflect.hl.html">jHOLLight/caml/ssreflect.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../Examples/ssrfun-compiled.hl.html">jHOLLight/Examples/ssrfun-compiled.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="327"></pre><pre class="src"><k>module</k> <d s=0>Sections</d> = <k>struct</k>
+
+<c>(* Basic commands for working with the goal stack *)</c>
+<c>(* b() from tactics.ml *)</c>
+<k>let</k> <d s=1>revert_proof_step</d>() = 
+  <k>let</k> l = !<a s=2>current_goalstack</a> <k>in</k>
+    <k>if</k> <a s=3>length</a> <a href="#L6">l</a> = 1 <k>then</k> failwith <g>"Can't back up any more"</g> <k>else</k>
+      <a s=2>current_goalstack</a> := <a s=4>tl</a> <a href="#L6">l</a>;
+    !<a s=2>current_goalstack</a>;;
+
+
+<c>(* A flag for fast proof loading (using mk_thm) *)</c>
+<k>let</k> <d s=5>fast_load_flag</d> = ref <k>false</k>;;
+
+<c>(* Section variables, hypotheses (with labels), implicit types, and auxiliary lemmas *)</c>
+<k>type</k> section_info = 
+{
+  vars : term list;
+  hyps : (string * term) list;
+  <a s=6>types</a> : (string * hol_type) list;
+  lemmas : (string * thm) list;
+};;
+
+
+<k>let</k> <d s=7>empty_section</d> : section_info = {vars = []; hyps = []; <a s=6>types</a> = []; lemmas = []};;
+
+<k>let</k> <d s=8>section_stack</d> = ref ([] : (string * section_info ref) list);;
+
+
+<c>(* Begins a new section *)</c>
+<k>let</k> <d s=9>begin_section</d> name =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a s=10>can</a> (<a s=11>C</a> <a s=12>assoc</a> <a href="#L32">sections</a>) <a href="#L31">name</a> <k>then</k>
+      failwith (<g>"Section "</g> ^ <a href="#L31">name</a> ^ <g>" is already active"</g>)
+    <k>else</k>
+      <k>let</k> sections = (<a href="#L31">name</a>, ref <a s=7>empty_section</a>) :: <a href="#L32">sections</a> <k>in</k>
+      <a s=8>section_stack</a> := <a href="#L36">sections</a>;;
+
+
+<c>(* Ends the active section *)</c>
+<k>let</k> <d s=13>end_section</d> name =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L42">sections</a> = [] <k>then</k>
+      failwith <g>"end_section: No open sections"</g>
+    <k>else</k>
+      <k>let</k> last_name, _ = <a s=14>hd</a> <a href="#L42">sections</a> <k>in</k>
+	<k>if</k> Stdlib.compare <a href="#L46">last_name</a> <a href="#L41">name</a> &lt;&gt; 0 <k>then</k>
+	  failwith (<g>"The last open section is "</g> ^ <a href="#L46">last_name</a>)
+	<k>else</k>
+	  <a s=8>section_stack</a> := <a s=4>tl</a> <a href="#L42">sections</a>;;
+
+
+<c>(* Ends all sections *)</c>
+<k>let</k> <d s=15>end_all_sections</d> () =
+  <a s=8>section_stack</a> := [];;
+
+
+<c>(* Returns all section variables in the current section *)</c>
+<k>let</k> <d s=16>current_section_vars</d> () =
+  <k>if</k> !<a s=8>section_stack</a> = [] <k>then</k> []
+  <k>else</k>
+    !((snd <a s=17>o</a> <a s=14>hd</a>) !<a s=8>section_stack</a>).vars;;
+
+
+<c>(* Returns all hypotheses in the current section *)</c>
+<k>let</k> <d s=18>current_section_hyps</d> () =
+  <k>if</k> !<a s=8>section_stack</a> = [] <k>then</k> []
+  <k>else</k>
+    !((snd <a s=17>o</a> <a s=14>hd</a>) !<a s=8>section_stack</a>).hyps;;
+
+
+<c>(* Returns all section variables from all sections *)</c>
+<k>let</k> <d s=19>section_vars</d> () : term list =
+  <k>let</k> vars = <a s=20>map</a> (<k>fun</k> (_, s) -&gt; !s.vars) !<a s=8>section_stack</a> <k>in</k>
+    List.concat <a href="#L74">vars</a>;;
+
+
+<c>(* Returns all implicit types from all sections *)</c>
+<k>let</k> <d s=21>section_types</d> () : (string * hol_type) list =
+  <k>let</k> types = <a s=20>map</a> (<k>fun</k> (_, s) -&gt; !s.types) !<a s=8>section_stack</a> <k>in</k>
+    List.concat <a href="#L80">types</a>;;
+
+
+<c>(* Returns all hypotheses from all sections *)</c>
+<k>let</k> <d s=22>section_hyps</d> () : (string * term) list =
+  <k>let</k> hyps = <a s=20>map</a> (<k>fun</k> (_, s) -&gt; !s.hyps) !<a s=8>section_stack</a> <k>in</k>
+    List.concat <a href="#L86">hyps</a>;;
+
+
+<c>(* Returns all lemmas from all sections *)</c>
+<k>let</k> <d s=23>section_lemmas</d> () : (string * thm) list =
+  <k>let</k> lemmas = <a s=20>map</a> (<k>fun</k> (_, s) -&gt; !s.lemmas) !<a s=8>section_stack</a> <k>in</k>
+    List.concat <a href="#L92">lemmas</a>;;
+
+
+<c>(* Returns names of all section lemmas and hypotheses *)</c>
+<k>let</k> <d s=24>section_labels</d> () : string list =
+  <k>let</k> hyp_names = <a s=20>map</a> fst (<a s=22>section_hyps</a>()) <k>and</k>
+      lemma_names = <a s=20>map</a> fst (<a s=23>section_lemmas</a>()) <k>in</k>
+    <a href="#L98">hyp_names</a> @ <a href="#L99">lemma_names</a>;;
+
+
+<c>(* Instantiates types of section variables in the term *)</c>
+<k>let</k> <d s=25>inst_section_vars</d> tm =
+  <k>let</k> s_vars = <a s=20>map</a> <a s=26>dest_var</a> (<a s=19>section_vars</a>()) <k>in</k>
+  <k>let</k> find_var (name, ty) =
+    <k>try</k> (<a s=12>assoc</a> <a href="#L106">name</a> <a href="#L105">s_vars</a>, <a href="#L106">ty</a>)
+    <k>with</k> Failure _ -&gt; (<a s=27>bool_ty</a>, <a s=27>bool_ty</a>) <k>in</k>
+  <k>let</k> inst_var (name, ty) tm =
+    <k>let</k> ty_dst, ty_src = <a href="#L106">find_var</a> (<a href="#L109">name</a>, <a href="#L109">ty</a>) <k>in</k>
+      <k>try</k> (<a s=28>inst</a> (<a s=29>type_match</a> ty_src <a href="#L110">ty_dst</a> []) <a href="#L109">tm</a>)
+      <k>with</k> Failure _ -&gt; 
+	failwith (<g>"Section variable "</g> ^ <a href="#L109">name</a> ^ 
+		    <g>" has type "</g> ^ <a s=30>string_of_type</a> <a href="#L110">ty_dst</a>) <k>in</k>
+  <k>let</k> f_vars = <a s=20>map</a> <a s=26>dest_var</a> (<a s=31>frees</a> <a href="#L104">tm</a>) <k>in</k>
+    <a s=32>itlist</a> <a href="#L109">inst_var</a> <a href="#L115">f_vars</a> <a href="#L104">tm</a>;;
+
+
+<c>(* Instantiates implicit types in the given term *)</c>
+<c>(* (free variables and top generalized variables are considered in the term) *)</c>
+<k>let</k> <d s=33>inst_section_types</d> tm = 
+  <k>let</k> s_types = <a s=21>section_types</a>() <k>in</k>
+  <k>let</k> find_type tm =
+    <k>let</k> name, ty = <a s=26>dest_var</a> <a href="#L123">tm</a> <k>in</k>
+    <k>try</k> (<a s=12>assoc</a> <a href="#L124">name</a> <a href="#L122">s_types</a>, ty) <k>with</k> Failure _ -&gt; (<a s=27>bool_ty</a>, <a s=27>bool_ty</a>) <k>in</k>
+  <k>let</k> f_vars = <a s=31>frees</a> <a href="#L121">tm</a> <k>in</k>
+  <k>let</k> g_vars, _ = <a s=34>strip_forall</a> <a href="#L121">tm</a> <k>in</k>
+  <k>let</k> ty_dst, ty_src = <a s=35>unzip</a> (<a s=20>map</a> <a href="#L123">find_type</a> (<a href="#L127">g_vars</a> @ <a href="#L126">f_vars</a>)) <k>in</k>
+  <k>let</k> ty_inst = <a s=36>itlist2</a> <a s=29>type_match</a> ty_src <a href="#L128">ty_dst</a> [] <k>in</k>
+    <a s=28>inst</a> <a href="#L129">ty_inst</a> <a href="#L121">tm</a>;;
+
+
+<c>(* Checks if the term contains any free variables 
+   which are not section variables *)</c>
+<k>let</k> <d s=37>check_section_term</d> tm =
+  <k>let</k> f_vars = <a s=31>frees</a> <a href="#L135">tm</a> <k>in</k>
+  <k>if</k> !<a s=8>section_stack</a> = [] <k>then</k>
+    <k>if</k> <a href="#L136">f_vars</a> &lt;&gt; [] <k>then</k>
+      <k>let</k> str = String.concat <g>", "</g> (<a s=20>map</a> <a s=38>string_of_term</a> <a href="#L136">f_vars</a>) <k>in</k>
+	failwith (<g>"Free variables: "</g> ^ <a href="#L139">str</a>)
+    <k>else</k> ()
+  <k>else</k>
+    <k>let</k> s_vars = <a s=19>section_vars</a>() <k>in</k>
+    <k>let</k> vars = <a s=39>subtract</a> <a href="#L136">f_vars</a> <a href="#L143">s_vars</a> <k>in</k>
+      <k>if</k> <a href="#L144">vars</a> &lt;&gt; [] <k>then</k>
+	<k>let</k> str = String.concat <g>", "</g> (<a s=20>map</a> <a s=38>string_of_term</a> <a href="#L144">vars</a>) <k>in</k>
+	  failwith (<g>"Free variables: "</g> ^ <a href="#L146">str</a>)
+      <k>else</k> ();;
+      
+
+<c>(* Adds the given variable to the active section *)</c>
+<k>let</k> <d s=40>add_section_var</d> var =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L153">sections</a> = [] <k>then</k>
+      failwith <g>"add_section_var: No open sections"</g>
+    <k>else</k>
+      <k>let</k> s_var = <a s=19>section_vars</a>() <k>in</k>
+      <k>let</k> var_name, _ = <a s=26>dest_var</a> <a href="#L152">var</a> <k>in</k>
+	<k>if</k> <a s=10>can</a> (<a s=11>C</a> <a s=12>assoc</a> (<a s=20>map</a> <a s=26>dest_var</a> <a href="#L157">s_var</a>)) <a href="#L158">var_name</a> <k>then</k>
+	  failwith (<g>"A variable with the name "</g>^<a href="#L158">var_name</a>^<g>" is already defined"</g>)
+	<k>else</k>
+	  <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L153">sections</a> <k>in</k>
+	    <a href="#L162">section</a> := {!<a href="#L162">section</a> <k>with</k> vars = var :: !section.vars};;
+
+
+<c>(* Adds the given implicit type to the active section *)</c>
+<k>let</k> <d s=41>add_section_type</d> tm =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L168">sections</a> = [] <k>then</k>
+      failwith <g>"add_section_type: No open sections"</g>
+    <k>else</k>
+      <k>let</k> s_types = <a s=21>section_types</a>() <k>in</k>
+      <k>let</k> var_name, ty = <a s=26>dest_var</a> <a href="#L167">tm</a> <k>in</k>
+	<k>if</k> <a s=10>can</a> (<a s=11>C</a> <a s=12>assoc</a> <a href="#L172">s_types</a>) <a href="#L173">var_name</a> <k>then</k>
+	  failwith (<g>"An implicit type for the variable "</g>^<a href="#L173">var_name</a>^<g>" is already defined"</g>)
+	<k>else</k>
+	  <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L168">sections</a> <k>in</k>
+	    <a href="#L177">section</a> := {!<a href="#L177">section</a> <k>with</k> <a s=6>types</a> = (var_name, ty) :: !section.types};;
+
+<c>(* Adds the given lemma to the active section *)</c>
+<k>let</k> <d s=42>add_section_lemma</d> name th =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L182">sections</a> = [] <k>then</k>
+      failwith <g>"add_section_lemma: No open sections"</g>
+    <k>else</k>
+      <k>let</k> labels = <a s=24>section_labels</a>() <k>in</k>
+	<k>if</k> <a s=43>mem</a> <a href="#L181">name</a> <a href="#L186">labels</a> <k>then</k>
+	  failwith (<g>"A lemma (or hypothesis) with the name "</g> ^ <a href="#L181">name</a> ^ <g>" is already defined"</g>)
+	<k>else</k>
+	  <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L182">sections</a> <k>in</k>
+	    <a href="#L190">section</a> := {!<a href="#L190">section</a> <k>with</k> lemmas = (name, th) :: !section.lemmas};;
+
+
+<c>(* Adds the given hypothesis (term) to the active section *)</c>
+<k>let</k> <d s=44>add_section_hyp</d> label hyp =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L196">sections</a> = [] <k>then</k>
+      failwith <g>"add_section_hyp: No open sections"</g>
+    <k>else</k>
+      <k>let</k> labels = <a s=24>section_labels</a>() <k>in</k>
+	<k>if</k> <a s=43>mem</a> <a href="#L195">label</a> <a href="#L200">labels</a> <k>then</k>
+	  failwith (<g>"A hypothesis (or lemma) with the label "</g> ^ <a href="#L195">label</a> ^ <g>" is already defined"</g>)
+	<k>else</k>
+	  <k>let</k> hyp0 = <a s=25>inst_section_vars</a> <a href="#L195">hyp</a> <k>in</k>
+	  <k>let</k> hyp1 = <a s=33>inst_section_types</a> <a href="#L204">hyp0</a> <k>in</k>
+	  <k>if</k> <a s=45>type_of</a> <a href="#L205">hyp1</a> &lt;&gt; <a s=27>bool_ty</a> <k>then</k>
+	    failwith <g>"A boolean term is expected"</g>
+	  <k>else</k>
+	    <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L196">sections</a> <k>in</k>
+	      <a s=37>check_section_term</a> <a href="#L205">hyp1</a>;
+	      <a href="#L209">section</a> := {!<a href="#L209">section</a> <k>with</k> hyps = (label, hyp1) :: !section.hyps};;
+
+
+<c>(* Removes the given variable from the active section *)</c>
+<k>let</k> <d s=46>remove_section_var</d> var_name =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L216">sections</a> = [] <k>then</k>
+      failwith <g>"remove_section_var: No open sections"</g>
+    <k>else</k>
+      <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L216">sections</a> <k>in</k>
+      <k>let</k> new_vars = <a s=47>filter</a> (<k>fun</k> var -&gt; (fst <a s=17>o</a> <a s=26>dest_var</a>) <a href="#L221">var</a> &lt;&gt; <a href="#L215">var_name</a>) !section.vars <k>in</k>
+	<a href="#L220">section</a> := {!<a href="#L220">section</a> <k>with</k> vars = new_vars};;
+
+
+<c>(* Removes the given implicit type from the active section *)</c>
+<k>let</k> <d s=48>remove_section_type</d> type_name =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L227">sections</a> = [] <k>then</k>
+      failwith <g>"remove_section_type: No open sections"</g>
+    <k>else</k>
+      <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L227">sections</a> <k>in</k>
+      <k>let</k> new_types = <a s=47>filter</a> (<k>fun</k> name, _ -&gt; <a href="#L232">name</a> &lt;&gt; <a href="#L226">type_name</a>) !section.types <k>in</k>
+	<a href="#L231">section</a> := {!<a href="#L231">section</a> <k>with</k> <a s=6>types</a> = new_types};;
+
+
+<c>(* Removes the given lemma from the active section *)</c>
+<k>let</k> <d s=49>remove_section_lemma</d> lemma_name =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L238">sections</a> = [] <k>then</k>
+      failwith <g>"remove_section_lemma: No open sections"</g>
+    <k>else</k>
+      <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L238">sections</a> <k>in</k>
+      <k>let</k> new_lemmas = <a s=47>filter</a> (<k>fun</k> name, _ -&gt; <a href="#L243">name</a> &lt;&gt; <a href="#L237">lemma_name</a>) !section.lemmas <k>in</k>
+	<a href="#L242">section</a> := {!<a href="#L242">section</a> <k>with</k> lemmas = new_lemmas};;
+
+
+<c>(* Removes the given assumption from the active section *)</c>
+<k>let</k> <d s=50>remove_section_hyp</d> label =
+  <k>let</k> sections = !<a s=8>section_stack</a> <k>in</k>
+    <k>if</k> <a href="#L249">sections</a> = [] <k>then</k>
+      failwith <g>"remove_section_hyp: No open sections"</g>
+    <k>else</k>
+      <k>let</k> section = (snd <a s=17>o</a> <a s=14>hd</a>) <a href="#L249">sections</a> <k>in</k>
+      <k>let</k> new_hyps = <a s=47>filter</a> (<k>fun</k> name, _ -&gt; <a href="#L254">name</a> &lt;&gt; <a href="#L248">label</a>) !section.hyps <k>in</k>
+	<a href="#L253">section</a> := {!<a href="#L253">section</a> <k>with</k> hyps = new_hyps};;
+
+
+<c>(* Prepares a goal term *)</c>
+<k>let</k> <d s=51>prepare_goal_term</d> tm =
+  <k>if</k> !<a s=8>section_stack</a> = [] <k>then</k> (<a s=37>check_section_term</a> <a href="#L259">tm</a>; <a href="#L259">tm</a>)
+  <k>else</k>
+    <k>let</k> tm0 = <a s=25>inst_section_vars</a> <a href="#L259">tm</a> <k>in</k>
+    <k>let</k> tm1 = <a s=33>inst_section_types</a> <a href="#L262">tm0</a> <k>in</k>
+    <k>let</k> s_hyps = <a s=20>map</a> snd (<a s=22>section_hyps</a>()) <k>in</k>
+    <k>let</k> r = <a s=32>itlist</a> (<a s=52>curry</a> <a s=53>mk_imp</a>) <a href="#L264">s_hyps</a> <a href="#L263">tm1</a> <k>in</k>
+      <a s=37>check_section_term</a> <a href="#L265">r</a>; <a href="#L265">r</a>;;
+
+
+<c>(* Prepares a goal term and an initial tactic *)</c>
+<k>let</k> <d s=54>prepare_section_proof</d> names tm =
+  <k>let</k> f_vars = <a s=20>map</a> <a s=26>dest_var</a> (<a s=31>frees</a> <a href="#L270">tm</a>) <k>in</k>
+  <k>let</k> find_type var_name = 
+    <k>try</k> <a s=12>assoc</a> <a href="#L272">var_name</a> <a href="#L271">f_vars</a> <k>with</k> Failure _ -&gt; failwith (<g>"Unused variable: "</g> ^ <a href="#L272">var_name</a>) <k>in</k>
+  <k>let</k> g_vars = <a s=20>map</a> (<k>fun</k> name -&gt; <a s=55>mk_var</a> (<a href="#L274">name</a>, <a href="#L272">find_type</a> <a href="#L274">name</a>)) <a href="#L270">names</a> <k>in</k>
+  <k>let</k> g_tm = <a s=56>list_mk_forall</a> (<a href="#L274">g_vars</a>, <a href="#L270">tm</a>) <k>in</k>
+  <k>let</k> tm0 = <a s=51>prepare_goal_term</a> <a href="#L275">g_tm</a> <k>in</k>
+  <k>let</k> hyp_names = <a s=20>map</a> fst (<a s=22>section_hyps</a>()) <k>in</k>
+  <k>let</k> lemmas = <a s=23>section_lemmas</a>() <k>in</k>
+  <k>let</k> gen_tac = <a s=57>REPLICATE_TAC</a> (<a s=3>length</a> <a href="#L274">g_vars</a>) <a s=58>GEN_TAC</a> <k>in</k>
+  <k>let</k> disch_tac = <a s=32>itlist</a> (<k>fun</k> name tac -&gt; <a s=59>DISCH_THEN</a> (<a s=60>LABEL_TAC</a> <a href="#L280">name</a>) <a s=61>THEN</a> <a href="#L280">tac</a>) <a href="#L277">hyp_names</a> <a s=62>ALL_TAC</a> <k>in</k>
+  <k>let</k> assume_tac = <a s=32>itlist</a> (<k>fun</k> (name,lemma) tac -&gt; <a s=60>LABEL_TAC</a> <a href="#L281">name</a> <a href="#L281">lemma</a> <a s=61>THEN</a> <a href="#L281">tac</a>) <a href="#L278">lemmas</a> <a s=62>ALL_TAC</a> <k>in</k>
+    <a href="#L276">tm0</a>, <a href="#L281">assume_tac</a> <a s=61>THEN</a> <a href="#L280">disch_tac</a> <a s=61>THEN</a> <a href="#L279">gen_tac</a>;;
+
+
+<c>(* Starts a proof of the goal using section hypotheses *)</c>
+<k>let</k> <d s=63>start_section_proof</d> names tm =
+  <k>let</k> tm0, tac0 = <a s=54>prepare_section_proof</a> <a href="#L286">names</a> <a href="#L286">tm</a> <k>in</k>
+  <k>let</k> _ = <a s=64>set_goal</a>([], <a href="#L287">tm0</a>) <k>in</k>
+    <a s=65>refine</a> (<a s=66>by</a> (<a s=67>VALID</a> tac0));;
+
+
+<c>(* Returns the final theorem *)</c>
+<k>let</k> <d s=68>end_section_proof</d> () =
+  <k>let</k> th = <a s=69>top_thm</a>() <k>in</k>
+  <k>let</k> hyps = <a s=22>section_hyps</a>() <k>in</k>
+    <a s=32>itlist</a> (<k>fun</k> _ th -&gt; <a s=70>UNDISCH</a> <a href="#L296">th</a>) <a href="#L295">hyps</a> <a href="#L294">th</a>;;
+
+
+<c>(* Proves a lemma using section hypotheses and variables *)</c>
+<k>let</k> <d s=71>section_proof</d> names tm tac_list =
+  <k>let</k> tm0, tac0 = <a s=54>prepare_section_proof</a> <a href="#L300">names</a> <a href="#L300">tm</a> <k>in</k>
+  <k>let</k> gstate = <a s=72>mk_goalstate</a> ([], <a href="#L301">tm0</a>) <k>in</k>
+  <k>let</k> tac_list1 =
+    <k>if</k> !<a s=5>fast_load_flag</a> <k>then</k>
+      [<k>fun</k> g -&gt; <a s=73>ACCEPT_TAC</a>(<m c=0>mk_thm</m>([], snd <a href="#L305">g</a>)) <a href="#L305">g</a>]
+    <k>else</k>
+      <a href="#L300">tac_list</a> <k>in</k>
+  <k>let</k> _, sgs, just = <a s=76>rev_itlist</a> <a s=66>by</a> (tac0 :: <a href="#L303">tac_list1</a>) <a href="#L302">gstate</a> <k>in</k>
+  <k>let</k> th0 =
+    <k>if</k> sgs = [] <k>then</k> just <a s=77>null_inst</a> []
+    <k>else</k> failwith <g>"section_proof: unsolved goals"</g> <k>in</k>
+  <k>let</k> hyps = <a s=22>section_hyps</a>() <k>in</k>
+    <a s=32>itlist</a> (<k>fun</k> _ th -&gt; <a s=70>UNDISCH</a> <a href="#L313">th</a>) <a href="#L312">hyps</a> <a href="#L309">th0</a>;;
+
+    
+<c>(* Discharges all assumptions and generalizes all section variables *)</c>
+<k>let</k> <d s=78>finalize_theorem</d> th =
+  <k>let</k> hyps = <a s=20>map</a> snd (<a s=18>current_section_hyps</a>()) <k>in</k>
+  <k>let</k> th_hyps = <a s=79>hyp</a> <a href="#L317">th</a> <k>in</k>
+  <k>let</k> hyps0 = <a s=80>intersect</a> <a href="#L318">hyps</a> <a href="#L319">th_hyps</a> <k>in</k>
+  <k>let</k> s_vars = <a s=16>current_section_vars</a>() <k>in</k>
+  <k>let</k> th1 = <a s=76>rev_itlist</a> (<k>fun</k> hyp th -&gt; <a s=81>DISCH</a> <a href="#L322">hyp</a> <a href="#L322">th</a>) <a href="#L320">hyps0</a> <a href="#L317">th</a> <k>in</k>
+  <k>let</k> f_vars = <a s=31>frees</a> (<a s=82>concl</a> <a href="#L322">th1</a>) <k>in</k>
+  <k>let</k> vars = <a s=80>intersect</a> <a href="#L323">f_vars</a> <a href="#L321">s_vars</a> <k>in</k>
+    <a s=32>itlist</a> (<k>fun</k> var th -&gt; <a s=83>GEN</a> <a href="#L325">var</a> <a href="#L325">th</a>) <a href="#L324">vars</a> <a href="#L322">th1</a>;;
+    
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[87,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[463,"../../../hol-light/basics.ml.html"],[506,"../../../hol-light/printer.ml.html"],[465,"../../../hol-light/bool.ml.html"],[474,"../../../hol-light/drule.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,5,1],[1,919,116],[2,210,37],[2,43,11],[0,13,2],[3,120,2],[0,25,3],[0,27,4],[0,31,5],[2,93,19],[2,24,5],[2,298,56],[0,41,6],[2,38,10],[0,54,7],[0,59,8],[2,28,7],[0,66,9],[0,73,10],[2,48,12],[0,79,11],[0,85,12],[0,91,13],[0,97,14],[0,104,15],[3,279,28],[3,195,13],[3,377,39],[4,196,21],[5,748,70],[3,295,32],[2,118,23],[0,121,16],[4,332,44],[2,318,59],[2,134,26],[0,135,17],[5,749,71],[2,288,53],[0,152,18],[0,167,19],[0,181,20],[2,274,48],[0,195,21],[3,234,19],[0,215,22],[2,215,38],[0,226,23],[0,237,24],[0,248,25],[0,259,26],[2,16,1],[6,161,18],[0,270,27],[3,257,24],[6,247,30],[1,204,22],[1,518,65],[1,639,79],[1,244,31],[1,134,8],[1,177,14],[0,286,28],[1,969,122],[1,921,117],[1,852,111],[1,114,7],[0,293,29],[1,999,128],[6,196,22],[0,300,30],[1,893,113],[1,337,45],[7,24,0],[8,118,19],[2,123,24],[1,17,0],[0,317,31],[3,490,51],[2,286,52],[6,181,20],[3,492,52],[6,302,37]];window.HOLDOC_SETS=[[74,75]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

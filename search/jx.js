@@ -1,0 +1,1 @@
+HOLDOC.shard("jx",[["JXBJOAB","Tame_list.JXBJOAB","value","src/text_formalization/tame/tame_list.hl.html#L3731","text_formalization/tame/tame_list.hl"],["JXBJOAB_concl","More_tame_concl.JXBJOAB_concl","term","src/text_formalization/tame/more_tame_concl.hl.html#L192","text_formalization/tame/more_tame_concl.hl"]]);

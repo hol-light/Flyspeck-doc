@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/trig/sin_eval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/trig/sin_eval.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/trig/sin_eval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Sin_eval">Sin_eval</a></li>
+<li class="k-value"><a href="#L41" title="Sin_eval.th_rule">th_rule</a></li>
+<li class="k-theorem"><a href="#L43" title="Sin_eval.cos_pi2_eq_sin">cos_pi2_eq_sin</a></li>
+<li class="k-value"><a href="#L46" title="Sin_eval.sin_reduce_th">sin_reduce_th</a></li>
+<li class="k-value"><a href="#L50" title="Sin_eval.translate_interval_const">translate_interval_const</a></li>
+<li class="k-value"><a href="#L58" title="Sin_eval.translate_pi2">translate_pi2</a></li>
+<li class="k-value"><a href="#L78" title="Sin_eval.float_interval_sin">float_interval_sin</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li><li><a href="../arith/interval_arith.hl.html">Formal_ineqs/arith/interval_arith.hl</a></li><li><a href="atn_eval.hl.html">Formal_ineqs/trig/atn_eval.hl</a></li><li><a href="cos_eval.hl.html">Formal_ineqs/trig/cos_eval.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../arith/eval_interval.hl.html">HOL Light: Formal_ineqs/arith/eval_interval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="99"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Formal interval evaluation of functions: sin                               *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="../misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+<a s=0>needs</a> <a href="../arith/interval_arith.hl.html"><g>"Formal_ineqs/arith/interval_arith.hl"</g></a>;;
+<a s=0>needs</a> <a href="atn_eval.hl.html"><g>"Formal_ineqs/trig/atn_eval.hl"</g></a>;;
+<a s=0>needs</a> <a href="cos_eval.hl.html"><g>"Formal_ineqs/trig/cos_eval.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Sin_eval_sig =
+  <k>sig</k>
+    <k>val</k> float_interval_sin : int -&gt; thm -&gt; thm
+  <k>end</k>;;
+
+<k>module</k> <d s=1>Sin_eval</d> : Sin_eval_sig = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Float_theory</a>;;
+<k>open</k> <a s=4>Interval_arith</a>;;
+<k>open</k> <a s=5>More_float</a>;;
+<k>open</k> <a s=6>Arith_float</a>;;
+<k>open</k> <a s=7>Atn_eval</a>;;
+<k>open</k> <a s=8>Cos_eval</a>;;
+<k>open</k> <a s=9>Misc_vars</a>;;
+
+<a s=10>prioritize_real</a>();;
+
+<c>(* TODO: compute sin directly? *)</c>
+
+<c>(* Reduce sin to cos *)</c>
+
+<k>let</k> <d s=11>th_rule</d> = <a s=12>UNDISCH_ALL</a> <a s=13>o</a> <a s=14>PURE_REWRITE_RULE</a>[<a s=15>GSYM</a> <a s=16>IMP_IMP</a>];;
+
+<k>let</k> <d s=17>cos_pi2_eq_sin</d> = <a s=18>prove</a>(<t>`<a s=19>cos</a> (x <m c=0>-</m> <a s=24>pi</a> <m c=1>/</m> <m c=2>&amp;</m>2) = <a s=29>sin</a> x`</t>,
+   <a s=30>REWRITE_TAC</a>[<a s=31>SIN_COS</a>; <m c=3>REAL_ARITH</m> <t>`<a s=24>pi</a> <m c=1>/</m> <m c=2>&amp;</m>2 <m c=0>-</m> x = <m c=4>--</m>(x <m c=0>-</m> <a s=24>pi</a> <m c=1>/</m> <m c=2>&amp;</m>2)`</t>; <a s=37>COS_NEG</a>]);;
+
+<k>let</k> <d s=38>sin_reduce_th</d> = (<m c=5>th_rule</m> <a s=13>o</a> <a s=18>prove</a>)(<t>`<a s=41>interval_arith</a> (<a s=19>cos</a> (x <m c=0>-</m> <a s=24>pi</a> <m c=1>/</m> <m c=2>&amp;</m>2)) (low, high)
+				      <a s=42>==&gt;</a> <a s=41>interval_arith</a> (<a s=29>sin</a> x) (low, high)`</t>,
+				      <a s=30>REWRITE_TAC</a>[<a s=17>cos_pi2_eq_sin</a>]);;
+
+<k>let</k> <d s=43>translate_interval_const</d> = (<m c=5>th_rule</m> <a s=13>o</a> <a s=18>prove</a>)(<t>`<a s=41>interval_arith</a> x (a, b) <a s=44>/\</a>
+						   <a s=41>interval_arith</a> c (lo, hi) <a s=44>/\</a>
+						   a1 <m c=6>&lt;=</m> a <m c=0>-</m> hi <a s=44>/\</a> b <m c=0>-</m> lo <m c=6>&lt;=</m> b1
+						   <a s=42>==&gt;</a> <a s=41>interval_arith</a> (x <m c=0>-</m> c) (a1, b1)`</t>,
+					   <a s=30>REWRITE_TAC</a>[<a s=48>interval_arith</a>] <a s=49>THEN</a> <m c=7>REAL_ARITH_TAC</m>);;
+
+
+<c>(* Transforms |- interval_arith x (a,b) into |- interval_arith (x - pi / &amp;2) (a1, b1) *)</c>
+<k>let</k> <d s=52>translate_pi2</d> =
+  <k>let</k> c_tm = <t>`<a s=24>pi</a> <m c=1>/</m> <m c=2>&amp;</m>2`</t> <k>in</k>
+    <k>fun</k> pp x_th -&gt;
+      <k>let</k> x_tm, bounds = <a s=53>dest_interval_arith</a> (<a s=54>concl</a> <a href="#L60">x_th</a>) <k>in</k>
+      <k>let</k> ltm, b_tm = <a s=55>dest_comb</a> bounds <k>in</k>
+      <k>let</k> a_tm = <a s=56>rand</a> <a href="#L62">ltm</a> <k>in</k>
+      <k>let</k> pi2_th = pi2_approx_array.(<a href="#L60">pp</a>) <k>in</k>
+      <k>let</k> bounds = <a s=56>rand</a> (<a s=54>concl</a> <a href="#L64">pi2_th</a>) <k>in</k>
+      <k>let</k> ltm, hi_tm = <a s=55>dest_comb</a> <a href="#L65">bounds</a> <k>in</k>
+      <k>let</k> lo_tm = <a s=56>rand</a> <a href="#L66">ltm</a> <k>in</k>
+      <k>let</k> a_sub_hi = <a s=57>float_sub_lo</a> <a href="#L60">pp</a> <a href="#L63">a_tm</a> hi_tm <k>and</k>
+	  b_sub_lo = <a s=58>float_sub_hi</a> <a href="#L60">pp</a> b_tm <a href="#L67">lo_tm</a> <k>in</k>
+      <k>let</k> a1_tm = <a s=56>rand</a> (<a s=59>rator</a> (<a s=54>concl</a> <a href="#L68">a_sub_hi</a>)) <k>and</k>
+	  b1_tm = <a s=56>rand</a> (<a s=54>concl</a> <a href="#L69">b_sub_lo</a>) <k>in</k>
+      <k>let</k> th0 = <a s=60>INST</a>[<a href="#L61">x_tm</a>, <a s=61>x_var_real</a>; <a href="#L59">c_tm</a>, <a s=62>c_var_real</a>;
+		     <a href="#L67">lo_tm</a>, <a s=63>lo_var_real</a>; hi_tm, <a s=64>hi_var_real</a>;
+		     <a href="#L63">a_tm</a>, <a s=65>a_var_real</a>; b_tm, <a s=66>b_var_real</a>;
+		     <a href="#L70">a1_tm</a>, <a s=67>a1_var_real</a>; <a href="#L71">b1_tm</a>, <a s=68>b1_var_real</a>] <a s=43>translate_interval_const</a> <k>in</k>
+	<a s=69>itlist</a> <a s=70>MY_PROVE_HYP</a> [<a href="#L64">pi2_th</a>; <a href="#L60">x_th</a>; <a href="#L68">a_sub_hi</a>; <a href="#L69">b_sub_lo</a>] <a href="#L72">th0</a>;;
+
+<k>let</k> <d s=71>float_interval_sin</d> pp x_th =
+  <k>let</k> x_tm, _ = <a s=53>dest_interval_arith</a> (<a s=54>concl</a> <a href="#L78">x_th</a>) <k>in</k>
+  <k>let</k> x_pi2_th = <a s=52>translate_pi2</a> <a href="#L78">pp</a> <a href="#L78">x_th</a> <k>in</k>
+  <k>let</k> cos_x_pi2 = <a s=72>float_interval_cos</a> <a href="#L78">pp</a> <a href="#L80">x_pi2_th</a> <k>in</k>
+  <k>let</k> bounds = <a s=56>rand</a> (<a s=54>concl</a> <a href="#L81">cos_x_pi2</a>) <k>in</k>
+  <k>let</k> ltm, high_tm = <a s=55>dest_comb</a> <a href="#L82">bounds</a> <k>in</k>
+  <k>let</k> low_tm = <a s=56>rand</a> <a href="#L83">ltm</a> <k>in</k>
+  <k>let</k> th0 = <a s=60>INST</a>[<a href="#L79">x_tm</a>, <a s=61>x_var_real</a>; <a href="#L84">low_tm</a>, <a s=73>low_var_real</a>; 
+		 high_tm, <a s=74>high_var_real</a>] <a s=38>sin_reduce_th</a> <k>in</k>
+    <a s=70>MY_PROVE_HYP</a> <a href="#L81">cos_x_pi2</a> <a href="#L85">th0</a>;;
+
+
+<k>end</k>;;			    
+
+
+<c>(*
+let x_int = pi2_approx_array.(10);;
+float_interval_sin 8 x_int;;
+
+test 100 (float_interval_cos 6) x_int;;
+test 100 (float_interval_sin 6) x_int;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[422,""],[399,"../misc/misc_functions.hl.html"],[372,"../arith/float_theory.hl.html"],[373,"../arith/interval_arith.hl.html"],[374,"../arith/more_float.hl.html"],[367,"../arith/arith_float.hl.html"],[410,"atn_eval.hl.html"],[412,"cos_eval.hl.html"],[400,"../misc/misc_vars.hl.html"],[510,"../../realax.ml.html"],[465,"../../bool.ml.html"],[493,"../../lib.ml.html"],[514,"../../simp.ml.html"],[475,"../../equal.ml.html"],[519,"../../theorems.ml.html"],[517,"../../tactics.ml.html"],[459,"../../Multivariate/transcendentals.ml.html"],[490,"../../int.ml.html"],[462,"../../arith.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[441,"../../Multivariate/complex_algebra.ml.html"],[468,"../../calc_rat.ml.html"],[509,"../../realarith.ml.html"],[453,"../../Multivariate/metric.ml.html"],[508,"../../real.ml.html"],[477,"../../fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,24,0],[2,15,0],[3,18,0],[4,15,0],[5,16,0],[6,99,0],[7,25,0],[8,24,0],[9,13,0],[10,1757,225],[1,41,1],[11,200,23],[12,28,7],[13,642,45],[14,373,43],[15,95,15],[1,43,2],[16,907,115],[17,621,779],[18,122,571],[10,1764,255],[19,842,281],[20,2662,1254],[17,1182,781],[10,1783,261],[21,62,375],[18,87,568],[10,397,242],[17,619,778],[13,666,55],[17,1241,180],[22,557,40],[23,536,31],[23,690,33],[18,95,569],[20,2656,1252],[17,756,106],[1,46,3],[7,42,1],[8,96,10],[4,22,17],[11,159,69],[1,50,4],[11,98,68],[18,75,564],[19,274,273],[24,44795,2797],[4,21,1],[16,134,8],[22,566,41],[25,101,13],[1,58,5],[4,63,14],[26,492,52],[26,285,30],[26,410,41],[6,2752,273],[6,2773,274],[26,405,40],[26,563,61],[9,66,29],[9,76,39],[9,100,63],[9,101,64],[9,70,33],[9,71,34],[9,72,35],[9,74,37],[12,118,23],[2,28,4],[1,78,6],[8,880,75],[9,98,61],[9,99,62]];window.HOLDOC_SETS=[[20,21,22,23],[25,26],[27,28],[32,33,34],[35,36],[11,39,40],[45,46,47],[50,51]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

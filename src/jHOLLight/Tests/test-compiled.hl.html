@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/Tests/test-compiled.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/Tests/test-compiled.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/Tests/test-compiled.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="152"></pre><pre class="src"><a s=0>needs</a> <g>"/home/monad/
+
+needs "</g>Tests/test3-compiled.hl<g>";;
+needs "</g>Examples/ssrfun-compiled.hl<g>";;
+prioritize_num();;
+
+(* Lemma test *)
+let test = section_proof ["</g>n<g>"]
+`(n = 2 ==&gt; 3 = 2) ==&gt; (!x. n = x) ==&gt; 3 = 2`
+[
+   (BETA_TAC THEN (move ["</g>eq<g>"]) THEN ((fun arg_tac -&gt;  (conv_thm_tac DISCH_THEN)  (fun fst_arg -&gt; (fun arg_tac -&gt; arg_tac (Arg_term (`2`))) (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)));
+   (((DISCH_THEN (fun snd_th -&gt; (use_arg_then "</g>eq<g>") (thm_tac (match_mp_then snd_th MP_TAC)))) THEN BETA_TAC) THEN (done_tac));
+];;
+
+(* Lemma test *)
+let test = section_proof ["</g>P<g>";"</g>Q<g>"]
+`(Q ==&gt; ~P) ==&gt; Q ==&gt; (P ==&gt; F) /\ (Q &lt;=&gt; T)`
+[
+   (BETA_TAC THEN (move ["</g>hP<g>"]) THEN (move ["</g>hQ<g>"]));
+   ((split_tac) THEN (((fun arg_tac -&gt;(use_arg_then "</g>hQ<g>")(fun tmp_arg1 -&gt; (fun arg_tac -&gt; (use_arg_then "</g>hP<g>") (fun fst_arg -&gt; (use_arg_then "</g>hQ<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg)))(fun tmp_arg2 -&gt; arg_tac (Arg_theorem (CONJ (get_arg_thm tmp_arg1) (get_arg_thm tmp_arg2))))))(thm_tac (new_rewrite [] [])))));
+   (done_tac);
+   (done_tac);
+];;
+open Packing3;;
+open Pack_defs;;
+open Sphere;;
+prioritize_real();;
+
+(* Lemma VORONOI_CLOSED_EQ_LEMMA *)
+let VORONOI_CLOSED_EQ_LEMMA = section_proof []
+`!V u v. packing V /\ u IN V /\ v IN V /\ 
+			voronoi_closed V u = voronoi_closed V v ==&gt; u = v`
+[
+   (((repeat_tactic 1 9 (((use_arg_then "</g>voronoi_closed<g>")(thm_tac (new_rewrite [] []))))) THEN (((use_arg_then "</g><a s=1>EXTENSION</a><g>")(thm_tac (new_rewrite [] []))))) THEN (move ["</g>V<g>"]) THEN (move ["</g>u<g>"]) THEN (move ["</g>v<g>"]));
+   (BETA_TAC THEN (case THEN (move ["</g>pack<g>"])) THEN (case THEN (move ["</g>uV<g>"])) THEN (case THEN (move ["</g>vV<g>"])) THEN (move ["</g>eq<g>"]));
+   (((fun arg_tac -&gt; (use_arg_then "</g>eq<g>") (fun fst_arg -&gt; (use_arg_then "</g>v<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC);
+   ((((use_arg_then "</g><a s=2>IN_ELIM_THM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=3>DIST_REFL</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>DIST_POS_LE<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (simp_tac));
+   (((fun arg_tac -&gt;  (conv_thm_tac DISCH_THEN)  (fun fst_arg -&gt; (use_arg_then "</g>v<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC);
+   ((((use_arg_then "</g>vV<g>") (disch_tac [])) THEN (clear_assumption "</g>vV<g>") THEN BETA_TAC) THEN ((((use_arg_then "</g><a s=4>IN</a><g>")(thm_tac (new_rewrite [] [])))) THEN (move ["</g>Vv<g>"])));
+   (((fun arg_tac -&gt;  (conv_thm_tac DISCH_THEN)  (fun fst_arg -&gt; (use_arg_then "</g>Vv<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC);
+   (((((use_arg_then "</g><a s=3>DIST_REFL</a><g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g>DIST_LE_0<g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g><a s=5>EQ_SYM_EQ</a><g>")(thm_tac (new_rewrite [] []))))) THEN (done_tac));
+];;
+
+(* Lemma rewrite_test *)
+let rewrite_test = section_proof []
+`!x y. ~(y = &amp;0) ==&gt; (y * inv y) * x = x`
+[
+   (BETA_TAC THEN (move ["</g>x<g>"]) THEN (move ["</g>y<g>"]) THEN (move ["</g>yn0<g>"]));
+   (((((use_arg_then "</g><a s=6>REAL_MUL_LID</a><g>")(gsym_then (thm_tac (new_rewrite [2] [(`x`)]))))) THEN (((use_arg_then "</g><a s=7>REAL_EQ_MUL_RCANCEL</a><g>")(thm_tac (new_rewrite [] []))))) THEN (DISJ1_TAC));
+   (((use_arg_then "</g><a s=8>REAL_MUL_RINV</a><g>") (disch_tac [])) THEN (clear_assumption "</g><a s=8>REAL_MUL_RINV</a><g>") THEN (exact_tac));
+];;
+
+(* Lemma ODIGPXU_lemma *)
+let ODIGPXU_lemma = section_proof []
+`!P f f2 p0 p (q : real^N) t s.
+	polyhedron P /\ p0 IN P /\ ~(p0 IN f UNION f2) /\
+	f facet_of P /\ f2 facet_of P /\
+	p IN f /\ q IN f2 /\
+	&amp;0 &lt; t /\ &amp;0 &lt; s /\
+	(&amp;1 - t) % p0 + t % p = (&amp;1 - s) % p0 + s % q ==&gt; s &lt;= t`
+[
+   (BETA_TAC THEN (move ["</g>P<g>"]) THEN (move ["</g>f<g>"]) THEN (move ["</g>f2<g>"]) THEN (move ["</g>p0<g>"]) THEN (move ["</g><m c=0>p</m><g>"]) THEN (move ["</g>q<g>"]) THEN (move ["</g>t<g>"]) THEN (move ["</g>s<g>"]));
+   (BETA_TAC THEN (case THEN (move ["</g>polyP<g>"])) THEN (case THEN (move ["</g>p0P<g>"])) THEN (case THEN (move ["</g>p0_ff2<g>"])) THEN (case THEN (move ["</g>fP<g>"])) THEN (case THEN (move ["</g>f2P<g>"])) THEN (case THEN (move ["</g>pf<g>"])) THEN (case THEN (move ["</g>qf2<g>"])) THEN (case THEN (move ["</g>t0<g>"])) THEN (case THEN (move ["</g>s0<g>"])));
+   (repeat_tactic 1 9 (((fun arg_tac -&gt; arg_tac (Arg_theorem (GEN_ALL VECTOR_SUB_RDISTRIB)))(thm_tac (new_rewrite [] [])))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (VECTOR_ARITH `!a. a - t % (p0 : real^N) + t % p = a - s % p0 + s % q &lt;=&gt;
+	t % (p - p0) = s % (q - p0)`)))(thm_tac (new_rewrite [] []))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (REAL_ARITH `s &lt;= t \/ t &lt; s`))) (disch_tac [])) THEN case THEN (move ["</g>cond<g>"]) THEN ((TRY done_tac)));
+   ((fun arg_tac -&gt; arg_tac (Arg_term (`!(f:real^N-&gt;real^N) x y. (x = y) ==&gt; (f x = f y)`))) (term_tac (have_gen_tac [](move ["</g>ap_term<g>"]))));
+   ((BETA_TAC THEN (simp_tac)) THEN (done_tac));
+   (((DISCH_THEN (fun snd_th -&gt; (fun arg_tac -&gt; (use_arg_then "</g>ap_term<g>") (fun fst_arg -&gt; (fun arg_tac -&gt; arg_tac (Arg_term (`\x:real^N. inv t % x`))) (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac (match_mp_then snd_th MP_TAC)))) THEN BETA_TAC THEN ((TRY done_tac))) THEN (repeat_tactic 1 9 (((use_arg_then "</g>VECTOR_MUL_ASSOC<g>")(thm_tac (new_rewrite [] []))))));
+   ((fun arg_tac -&gt; arg_tac (Arg_term (`~(t = &amp;0)`))) (term_tac (have_gen_tac [](move ["</g>tn0<g>"]))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (REAL_ARITH `&amp;0 &lt; t ==&gt; ~(t = &amp;0)`))) (disch_tac [])) THEN (exact_tac));
+   ((((use_arg_then "</g><a s=11>REAL_MUL_LINV</a><g>")(thm_tac (new_rewrite [] [])))) THEN ((TRY done_tac)) THEN (((use_arg_then "</g>VECTOR_MUL_LID<g>")(thm_tac (new_rewrite [] [])))));
+   ((fun arg_tac -&gt; arg_tac (Arg_term (`inv t * s`))) (term_tac (set_tac "</g><a s=12>r</a><g>")));
+   ((fun arg_tac -&gt; arg_tac (Arg_term (`&amp;1 &lt; r`))) (term_tac (have_gen_tac [](move ["</g>lt_1r<g>"]))));
+   ((((fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (use_arg_then "</g><a s=13>REAL_LT_LMUL_EQ</a><g>") (fun fst_arg -&gt; (fun arg_tac -&gt; arg_tac (Arg_term (`&amp;1`))) (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g><a s=12>r</a><g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>t<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg)))(gsym_then (thm_tac (new_rewrite [] []))))) THEN ((TRY done_tac)) THEN (((use_arg_then "</g>r_def<g>")(gsym_then (thm_tac (new_rewrite [] []))))) THEN (((use_arg_then "</g><a s=14>REAL_MUL_ASSOC</a><g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g><a s=15>REAL_MUL_RID</a><g>")(thm_tac (new_rewrite [] [])))));
+   (((((use_arg_then "</g><a s=8>REAL_MUL_RINV</a><g>")(thm_tac (new_rewrite [] [])))) THEN ((TRY done_tac)) THEN (((use_arg_then "</g><a s=6>REAL_MUL_LID</a><g>")(thm_tac (new_rewrite [] []))))) THEN (done_tac));
+   ((((fun arg_tac -&gt; (fun arg_tac -&gt; (use_arg_then "</g>FACET_OF_POLYHEDRON<g>") (fun fst_arg -&gt; (use_arg_then "</g>P<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>f2<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC) THEN ((((use_arg_then "</g>polyP<g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g>f2P<g>")(thm_tac (new_rewrite [] [])))) THEN (simp_tac)));
+   ((((use_arg_then "</g><a s=16>SUBSET</a><g>")(thm_tac (new_rewrite [] [])))) THEN ALL_TAC THEN (case THEN (move ["</g><a s=17>a</a><g>"])) THEN (case THEN (move ["</g><a s=18>b</a><g>"])) THEN (case THEN (move ["</g>an0<g>"])) THEN (case THEN ((move ["</g>H<g>"]) THEN (move ["</g>f2_eq<g>"]))) THEN (move ["</g>eq2<g>"]));
+   ((fun arg_tac -&gt; arg_tac (Arg_term (`a dot p0 &lt; b`))) (term_tac (have_gen_tac [](move ["</g>dot_lt_b<g>"]))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (REAL_ARITH `!x y. x &lt; y &lt;=&gt; x &lt;= y /\ ~(x = y)`)))(thm_tac (new_rewrite [] []))));
+   ((((fun arg_tac -&gt; (use_arg_then "</g>H<g>") (fun fst_arg -&gt; (use_arg_then "</g>p0<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC) THEN ((((use_arg_then "</g>p0P<g>")(thm_tac (new_rewrite [] [])))) THEN (simp_tac)));
+   (((((use_arg_then "</g><a s=2>IN_ELIM_THM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (simp_tac)) THEN (move ["</g>_<g>"]));
+   (((use_arg_then "</g>p0_ff2<g>") (disch_tac [])) THEN (clear_assumption "</g>p0_ff2<g>") THEN BETA_TAC);
+   (((((use_arg_then "</g><a s=19>CONTRAPOS_THM</a><g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g><a s=20>IN_UNION</a><g>")(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then "</g>f2_eq<g>")(thm_tac (new_rewrite [] []))))) THEN (move ["</g>a_dot_p0<g>"]));
+   (DISJ2_TAC);
+   (((((use_arg_then "</g><a s=21>IN_INTER</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=2>IN_ELIM_THM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (done_tac));
+   (((use_arg_then "</g>eq2<g>") (disch_tac [])) THEN (clear_assumption "</g>eq2<g>") THEN BETA_TAC);
+   ((((fun arg_tac -&gt; arg_tac (Arg_theorem (VECTOR_ARITH `!x. p - p0 = x &lt;=&gt; p = p0 + x : real^N`)))(thm_tac (new_rewrite [] [])))) THEN (move ["</g>p_eq<g>"]));
+   (((fun arg_tac -&gt; (use_arg_then "</g>FACET_OF_IMP_SUBSET<g>") (fun fst_arg -&gt; (use_arg_then "</g>fP<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN BETA_TAC);
+   (((use_arg_then "</g><a s=16>SUBSET</a><g>")(thm_tac (new_rewrite [] []))));
+   (((fun arg_tac -&gt; (fun arg_tac -&gt;  (conv_thm_tac DISCH_THEN)  (fun fst_arg -&gt; (use_arg_then "</g><m c=0>p</m><g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>pf<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC);
+   (((use_arg_then "</g>p_eq<g>")(thm_tac (new_rewrite [] []))));
+   ((DISCH_THEN (fun snd_th -&gt; (use_arg_then "</g>H<g>") (thm_tac (match_mp_then snd_th MP_TAC)))) THEN BETA_TAC);
+   ((((use_arg_then "</g><a s=2>IN_ELIM_THM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>DOT_RADD<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>DOT_RMUL<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>DOT_RSUB<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))));
+   (((use_arg_then "</g>f2_eq<g>") (disch_tac [])) THEN (clear_assumption "</g>f2_eq<g>") THEN BETA_TAC);
+   (((use_arg_then "</g><a s=1>EXTENSION</a><g>")(thm_tac (new_rewrite [] []))));
+   ((((fun arg_tac -&gt;  (conv_thm_tac DISCH_THEN)  (fun fst_arg -&gt; (use_arg_then "</g>q<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (thm_tac MP_TAC)) THEN BETA_TAC) THEN ((((use_arg_then "</g>qf2<g>")(thm_tac (new_rewrite [] [])))) THEN (simp_tac)));
+   ((((use_arg_then "</g><a s=21>IN_INTER</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=2>IN_ELIM_THM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))));
+   (case THEN (move ["</g>_<g>"]) THEN (move ["</g>a_dot_eq<g>"]));
+   (((use_arg_then "</g>a_dot_eq<g>")(thm_tac (new_rewrite [] []))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (REAL_ARITH `!x. x + r * (b - x) &lt;= b &lt;=&gt; (r - &amp;1) * b &lt;= (r - &amp;1) * x`)))(thm_tac (new_rewrite [] []))));
+   ((THENL_FIRST) (((use_arg_then "</g><a s=22>REAL_LE_LMUL_EQ</a><g>")(thm_tac (new_rewrite [] [])))) ((((use_arg_then "</g>lt_1r<g>") (disch_tac [])) THEN (clear_assumption "</g>lt_1r<g>") THEN BETA_TAC) THEN (arith_tac) THEN (done_tac)));
+   ((((use_arg_then "</g>dot_lt_b<g>") (disch_tac [])) THEN (clear_assumption "</g>dot_lt_b<g>") THEN BETA_TAC) THEN (arith_tac) THEN (done_tac));
+];;
+
+(* Section ListTest *)
+begin_section "</g>ListTest<g>";;
+(add_section_var (mk_var ("</g>c<g>", (`:(B)list`))));;
+
+(* Lemma append_nil *)
+let append_nil = section_proof []
+`!a:(B)list. APPEND a [] = a`
+[
+   ((THENL_FIRST) ((((fun arg_tac -&gt; (use_arg_then "</g><a s=23>list_INDUCT</a><g>") (fun fst_arg -&gt; (fun arg_tac -&gt; arg_tac (Arg_type (`:B`))) (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN (DISCH_THEN apply_tac)) THEN (split_tac)) ((((fun arg_tac -&gt; arg_tac (Arg_theorem (CONJUNCT1 APPEND)))(thm_tac (new_rewrite [] [])))) THEN (done_tac)));
+   (BETA_TAC THEN (move ["</g>_<g>"]) THEN (move ["</g>_<g>"]) THEN (move ["</g>IH<g>"]));
+   (((((use_arg_then "</g><a s=24>APPEND</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>IH<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (done_tac));
+];;
+(add_section_hyp "</g>test<g>" (`LENGTH c = 2`));;
+
+(* Lemma test *)
+let test = section_proof []
+`!a (b:(A)list). LENGTH (APPEND a b) = LENGTH a + LENGTH b`
+[
+   (BETA_TAC THEN (move ["</g><a s=17>a</a><g>"]) THEN (move ["</g><a s=18>b</a><g>"]));
+   (((use_arg_then "</g><a s=18>b</a><g>") (disch_tac [])) THEN (clear_assumption "</g><a s=18>b</a><g>") THEN ((use_arg_then "</g><a s=17>a</a><g>") (disch_tac [])) THEN (clear_assumption "</g><a s=17>a</a><g>") THEN BETA_TAC);
+   ((THENL_FIRST) ((THENL) elim [(move ["</g><a s=18>b</a><g>"]); ((move ["</g>h<g>"]) THEN (move ["</g>t<g>"]) THEN (move ["</g>IH<g>"]))]) (((((use_arg_then "</g><a s=24>APPEND</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=25>LENGTH</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=26>ADD</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (done_tac)));
+   ((THENL_FIRST) ((THENL) elim [ALL_TAC; ((move ["</g>h2<g>"]) THEN (move ["</g>t2<g>"]) THEN (move ["</g>_<g>"]))]) (((((use_arg_then "</g>append_nil<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=25>LENGTH</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=27>ADD_0</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (done_tac)));
+   ((((use_arg_then "</g><a s=24>APPEND</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=25>LENGTH</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>IH<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g><a s=25>LENGTH</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))));
+   ((arith_tac) THEN (done_tac));
+];;
+
+(* Finalization of the section ListTest *)
+let append_nil = finalize_theorem append_nil;;
+let test = finalize_theorem test;;
+end_section "</g>ListTest<g>";;
+
+(* Lemma ODIGPXU *)
+let ODIGPXU = section_proof []
+`!P f f2 p0 p (q : real^N) t s.
+	polyhedron P /\ p0 IN P /\ ~(p0 IN f UNION f2) /\
+	f facet_of P /\ f2 facet_of P /\
+	p IN f /\ q IN f2 /\
+	&amp;0 &lt; t /\ &amp;0 &lt; s /\
+	(&amp;1 - t) % p0 + t % p = (&amp;1 - s) % p0 + s % q ==&gt; s = t`
+[
+   (BETA_TAC THEN (move ["</g>P<g>"]) THEN (move ["</g>f<g>"]) THEN (move ["</g>f'<g>"]) THEN (move ["</g>p0<g>"]) THEN (move ["</g><m c=0>p</m><g>"]) THEN (move ["</g>q<g>"]) THEN (move ["</g>t<g>"]) THEN (move ["</g>s<g>"]) THEN (case THEN (move ["</g>polyP<g>"])) THEN (case THEN (move ["</g>p0P<g>"])) THEN (case THEN (move ["</g>p0_ff'<g>"])) THEN (case THEN (move ["</g>fP<g>"])) THEN (case THEN (move ["</g>f'P<g>"])) THEN (case THEN (move ["</g>pf<g>"])) THEN (case THEN (move ["</g>qf'<g>"])) THEN (case THEN (move ["</g>t0<g>"])) THEN (case THEN ((move ["</g>s0<g>"]) THEN (move ["</g>eq<g>"]))));
+   (((fun arg_tac -&gt; arg_tac (Arg_theorem (REAL_ARITH `s &lt;= t /\ t &lt;= s ==&gt; s = (t:real)`))) (disch_tac [])) THEN (DISCH_THEN apply_tac));
+   ((THENL_FIRST) (split_tac) ((((fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (use_arg_then "</g>ODIGPXU_lemma<g>") (fun fst_arg -&gt; (use_arg_then "</g>P<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>f<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>f'<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>p0<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g><m c=0>p</m><g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>q<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>t<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>s<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN (DISCH_THEN apply_tac) THEN ((TRY done_tac))) THEN (done_tac)));
+   (((fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (fun arg_tac -&gt; (use_arg_then "</g>ODIGPXU_lemma<g>") (fun fst_arg -&gt; (use_arg_then "</g>P<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>f'<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>f<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>p0<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>q<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g><m c=0>p</m><g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>s<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (fun fst_arg -&gt; (use_arg_then "</g>t<g>") (fun snd_arg -&gt; combine_args_then arg_tac fst_arg snd_arg))) (disch_tac [])) THEN (DISCH_THEN apply_tac) THEN ((TRY done_tac)));
+   ((((use_arg_then "</g><a s=28>UNION_COMM</a><g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (((use_arg_then "</g>p0_ff'<g>")(fun arg -&gt; ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN ((TRY done_tac)));
+];;
+</g></pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[513,"../../../hol-light/sets.ml.html"],[510,"../../../hol-light/realax.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[508,"../../../hol-light/real.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[504,"../../../hol-light/parser.ml.html"],[471,"../../../hol-light/class.ml.html"],[488,"../../../hol-light/ind_types.ml.html"],[494,"../../../hol-light/lists.ml.html"],[462,"../../../hol-light/arith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,45,1],[1,63,4],[2,61,2],[1,38,0],[3,29,3],[2,1721,211],[4,663,141],[4,729,152],[0,51,6],[5,988,125],[2,1725,220],[5,936,120],[4,880,179],[2,1721,210],[6,116,22],[1,116,15],[7,76,12],[5,982,124],[8,193,23],[1,182,31],[1,190,33],[4,872,177],[9,974,43],[10,34,3],[10,42,5],[11,48,1],[11,52,2],[1,486,83]];window.HOLDOC_SETS=[[9,10]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/nonlinear/sharp.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/nonlinear/sharp.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/nonlinear/sharp.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (13)</summary><ul class="outline"><li class="k-module"><a href="#L11" title="Sharp">Sharp</a></li>
+<li class="k-value"><a href="#L15" title="Sharp.dih_y_2s">dih_y_2s</a></li>
+<li class="k-value"><a href="#L25" title="Sharp.OMKYNLT_3336871894_SHARP">OMKYNLT_3336871894_SHARP</a></li>
+<li class="k-value"><a href="#L46" title="Sharp.gamma4f_delta0">gamma4f_delta0</a></li>
+<li class="k-value"><a href="#L80" title="Sharp.TSKAJXY_RIBCYXU_SHARP">TSKAJXY_RIBCYXU_SHARP</a></li>
+<li class="k-value"><a href="#L106" title="Sharp.atn_sqrt8">atn_sqrt8</a></li>
+<li class="k-value"><a href="#L120" title="Sharp.atn_sqrt2">atn_sqrt2</a></li>
+<li class="k-value"><a href="#L138" title="Sharp.dih_x_844">dih_x_844</a></li>
+<li class="k-value"><a href="#L208" title="Sharp.TSKAJXY_IYOUOBF_SHARP_V2">TSKAJXY_IYOUOBF_SHARP_V2</a></li>
+<li class="k-value"><a href="#L246" title="Sharp.GRKIBMP_B_V2_SHARP">GRKIBMP_B_V2_SHARP</a></li>
+<li class="k-value"><a href="#L261" title="Sharp.acs_atn_alt">acs_atn_alt</a></li>
+<li class="k-value"><a href="#L285" title="Sharp.acs_3_alt">acs_3_alt</a></li>
+<li class="k-value"><a href="#L309" title="Sharp.QZECFIC_WT0_CORNER">QZECFIC_WT0_CORNER</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="429"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(* Chapter: Nonlinear inequalities                                            *)</c>
+<c>(* Author: Thomas Hales                                                       *)</c>
+<c>(* Date: 2013-08-19                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* show exact equality for the nonlinear inequalities that are sharp *)</c>
+
+
+<k>module</k> <d s=0>Sharp</d> = <k>struct</k>
+
+
+
+<k>let</k> <d s=1>dih_y_2s</d> = prove_by_refinement(
+  <t>`dih_y (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) = (sol0 <m c=1>+</m> pi) <a s=6>/</a> <m c=0>&amp;</m>3`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=7>INTRO_TAC</a> Sphere.sol_y [<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>];
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Nonlinear_lemma.sol0_EQ_sol_y;];
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=12>OMKYNLT_3336871894_SHARP</d> = prove_by_refinement(
+  <t>`taum (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>0`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=8>REWRITE_TAC</a>[Sphere.taum];
+  <a s=8>REWRITE_TAC</a>[Sphere.taum;Sphere.lnazim];
+  <a s=8>REWRITE_TAC</a>[arith <t>`c <m c=3>*</m> (l<m c=3>*</m>d <m c=1>+</m> l<m c=3>*</m>d<m c=1>+</m> l<m c=3>*</m>d) = (c <m c=3>*</m>l) <m c=3>*</m> (<m c=0>&amp;</m>3 <m c=3>*</m> d)`</t>];
+  TYPIFY_GOAL_THEN <t>`const1 <m c=3>*</m> ly (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>1 <m c=1>+</m> const1 <m c=4>-</m> rho (<m c=0>&amp;</m>2)`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    BY(<a s=7>INTRO_TAC</a> Sphere.rho [<t>`<m c=0>&amp;</m>2`</t>] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.rho_alt];
+  <a s=7>INTRO_TAC</a> Sphere.sol_y [<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>2`</t>];
+  <a s=19>ONCE_REWRITE_TAC</a>[arith <t>`s = d <m c=1>+</m> d <m c=1>+</m> d <m c=4>-</m> pi &lt;=&gt; <m c=0>&amp;</m>3 <m c=3>*</m> d = s <m c=1>+</m> pi`</t>];
+  <a s=20>DISCH_THEN</a> (unlist <a s=8>REWRITE_TAC</a>);
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Nonlinear_lemma.sol0_EQ_sol_y;];
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.sol0_const1];
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<c>(* not needed. div_sqrt functions used to make nonsharp *)</c>
+
+<k>let</k> <d s=21>gamma4f_delta0</d> = prove_by_refinement(
+  <t>`<a s=22>!</a><v>y1</v> <v>y2</v> <v>y3</v> <v>y4</v> <v>y5</v> <v>y6</v>. ineq [(sqrt8,<v>y1</v>,sqrt8);
+		    (<m c=0>&amp;</m>2,<v>y2</v>,<m c=0>&amp;</m>2);
+		    (<m c=0>&amp;</m>2,<v>y3</v>,<m c=0>&amp;</m>2);
+		    (sqrt8,<v>y4</v>,sqrt8);
+		    (<m c=0>&amp;</m>2,<v>y5</v>,<m c=0>&amp;</m>2);
+		    (<m c=0>&amp;</m>2,<v>y6</v>,<m c=0>&amp;</m>2)]
+ 		    (gamma4f <v>y1</v> <v>y2</v> <v>y3</v> <v>y4</v> <v>y5</v> <v>y6</v> lmfun = <m c=0>&amp;</m>0)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=23>REPEAT</a> WEAKER_STRIP_TAC;
+  <a s=24>MP_TAC</a> <a s=25>TRUTH</a>;
+  <a s=26>PURE_ONCE_REWRITE_TAC</a>[<a s=9>GSYM</a> Nonlin_def.NONLIN];
+  Optimize.BRANCH_TAC;
+  Optimize.X_OF_Y_TAC;
+  <a s=8>REWRITE_TAC</a>[Sphere.ineq];
+  <a s=8>REWRITE_TAC</a>[Sphere.ineq;Nonlin_def.NONLIN];
+  <a s=23>REPEAT</a> <a s=27>STRIP_TAC</a>;
+  <a s=28>SUBGOAL_THEN</a> <t>`x1 = <m c=0>&amp;</m>8 <a s=29>/\</a> x2 = <m c=0>&amp;</m>4 <a s=29>/\</a> x3 = <m c=0>&amp;</m>4 <a s=29>/\</a> x4 = <m c=0>&amp;</m>8 <a s=29>/\</a> x5 = <m c=0>&amp;</m>4 <a s=29>/\</a> x6 = <m c=0>&amp;</m>4`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    <a s=23>REPEAT</a> (<a s=30>POP_ASSUM</a> <a s=24>MP_TAC</a>);
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=23>REPEAT</a> (<a s=30>POP_ASSUM</a> kill);
+  <a s=8>REWRITE_TAC</a>[Sphere.vol_x;Sphere.gchi2_x;Sphere.gchi3_x;Sphere.gchi5_x; Sphere.gchi6_x;Sphere.dih_x;Sphere.dih2_x;Sphere.dih3_x;Sphere.dih4_x; Sphere.dih4_y;Sphere.dih5_x;Sphere.dih5_y;Sphere.dih6_x;Sphere.dih6_y; Sphere.dih_y];
+  <a s=8>REWRITE_TAC</a>[<a s=31>LET_DEF</a>;<a s=32>LET_END_DEF</a>];
+  <a s=28>SUBGOAL_THEN</a> <t>`<a s=33>sqrt</a> (<m c=0>&amp;</m>4) <m c=3>*</m> <a s=33>sqrt</a>(<m c=0>&amp;</m>4) = <m c=0>&amp;</m>4 <a s=29>/\</a> <a s=33>sqrt</a>(<m c=0>&amp;</m>8) <m c=3>*</m><a s=33>sqrt</a> (<m c=0>&amp;</m>8) = <m c=0>&amp;</m>8`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    GMATCH_SIMP_TAC Merge_ineq.sqrtpow2;
+    GMATCH_SIMP_TAC Merge_ineq.sqrtpow2;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.delta_x_eq0;<m c=5>REAL_ARITH</m> <t>`x <m c=3>*</m> <m c=0>&amp;</m>0 = <m c=0>&amp;</m>0 <a s=29>/\</a> <a s=37>--</a> <a s=37>--</a> x = x`</t>;<a s=38>SQRT_0</a>;Nonlinear_lemma.delta_x4_eq64;Nonlinear_lemma.atn2_0y];
+  <a s=24>MP_TAC</a> PI_POS;
+  BY(<a s=39>CONV_TAC</a> <a s=40>REAL_FIELD</a>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=41>TSKAJXY_RIBCYXU_SHARP</d> = prove_by_refinement(
+  <t>`gamma4fgcy (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) lmfun = <m c=0>&amp;</m>0`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=8>REWRITE_TAC</a>[Sphere.gamma4fgcy;Sphere.gamma4f;Sphere.vol_y;Sphere.vol4f;Sphere.y_of_x;arith <t>`(<m c=0>&amp;</m>2 <a s=6>/</a> <m c=0>&amp;</m>2) = <m c=0>&amp;</m>1`</t>;arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> <m c=0>&amp;</m>2 = <m c=0>&amp;</m>4`</t>];
+  <a s=8>REWRITE_TAC</a>[Sphere.vol_x;<a s=1>dih_y_2s</a>];
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Nonlinear_lemma.sol0_EQ_sol_y;];
+  <a s=8>REWRITE_TAC</a>[Sphere.mm1;Sphere.mm2;Sphere.tau0];
+  GMATCH_SIMP_TAC Nonlinear_lemma.lmfun_lfun2;
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.lfun1];
+  TYPIFY_GOAL_THEN <t>`delta_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>4 <m c=6>pow</m> 2 <m c=3>*</m> <m c=0>&amp;</m>8`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.delta_x];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=44>CONJ_TAC</a>;
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.h0] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`<a s=33>sqrt</a> (<m c=0>&amp;</m>4 <m c=6>pow</m> 2 <m c=3>*</m> <m c=0>&amp;</m>8) = <m c=0>&amp;</m>4 <m c=3>*</m> <a s=33>sqrt</a>(<m c=0>&amp;</m>8)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC <a s=47>SQRT_MUL</a>;
+    <a s=8>REWRITE_TAC</a>[<a s=48>POW_2_SQRT_ABS</a>];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt8;<a s=9>GSYM</a> Sphere.sqrt2;Nonlinear_lemma.sqrt8_sqrt2];
+  Calc_derivative.CALC_ID_TAC;
+  <a s=24>MP_TAC</a> Flyspeck_constants.bounds;
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=49>atn_sqrt8</d> = prove_by_refinement(
+  <t>`atn sqrt8 = <m c=0>&amp;</m>2 <m c=3>*</m> atn (sqrt8 <a s=6>/</a> <m c=0>&amp;</m>4)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  TYPIFY <t>`sqrt8 <a s=6>/</a> <m c=0>&amp;</m>4 = halfatn sqrt8`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Taylor_atn.halfatn;Sphere.sqrt8];
+    GMATCH_SIMP_TAC <a s=50>SQRT_POW_2</a>;
+    <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>1 <m c=1>+</m> <m c=0>&amp;</m>8 = <m c=0>&amp;</m>3 <m c=6>pow</m> 2`</t>];
+    <a s=8>REWRITE_TAC</a>[<a s=48>POW_2_SQRT_ABS</a>];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  BY(<a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Taylor_atn.atn_half])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=51>atn_sqrt2</d> = prove_by_refinement(
+  <t>`atn sqrt2 = pi <a s=6>/</a> <m c=0>&amp;</m>2 <m c=4>-</m> atn sqrt8 <a s=6>/</a> <m c=0>&amp;</m>2`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=8>REWRITE_TAC</a>[<a s=49>atn_sqrt8</a>];
+  TYPIFY <t>`sqrt8 <a s=6>/</a> <m c=0>&amp;</m>4 = <m c=0>&amp;</m>1 <a s=6>/</a> sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    Calc_derivative.CALC_ID_TAC;
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    BY(<a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt2;Nonlinear_lemma.sqrt8_sqrt2] <a s=18>THEN</a> <a s=24>MP_TAC</a> Nonlin_def.sqrt2_sqrt2 <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`a = p <m c=4>-</m> (<m c=0>&amp;</m>2 <m c=3>*</m> i) <a s=6>/</a> <m c=0>&amp;</m>2 &lt;=&gt; a <m c=1>+</m> i = p`</t>];
+  <a s=53>MATCH_MP_TAC</a> Merge_ineq.atn_inv;
+  <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+  GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=55>dih_x_844</d> = prove_by_refinement(
+  <t>`dih_x (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = pi <a s=6>/</a> <m c=0>&amp;</m>2 <a s=29>/\</a> dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = (<m c=0>&amp;</m>2 <m c=3>*</m> pi <m c=4>-</m> sol0) <a s=6>/</a> <m c=0>&amp;</m>6 <a s=29>/\</a>
+   dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)  = (<m c=0>&amp;</m>2 <m c=3>*</m> pi <m c=4>-</m> sol0) <a s=6>/</a> <m c=0>&amp;</m>3`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  TYPIFY <t>`<m c=0>&amp;</m>0 <m c=7>&lt;</m> sqrt8`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt8];
+    GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Sphere.dih_x;LET_THM];
+  TYPIFY_GOAL_THEN <t>`delta_x (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>128 <a s=29>/\</a> delta_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>128 <a s=29>/\</a> delta_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>128`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`delta_x4 (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>0`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x4] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`delta_x4 (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>32`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x4] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`delta_x4 (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)  = <a s=37>--</a> <m c=0>&amp;</m>16`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x4] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`<a s=37>--</a> <m c=0>&amp;</m>0 = <m c=0>&amp;</m>0 <a s=29>/\</a> <a s=37>--</a> <a s=37>--</a> x = x`</t>];
+  TYPIFY_GOAL_THEN <t>`<a s=22>!</a><v>x</v> <v>y</v>. <m c=0>&amp;</m>0 <m c=7>&lt;</m> <v>x</v> <a s=60>==&gt;</a> atn2(<v>x</v>,<v>y</v>) = atn(<v>y</v> <a s=6>/</a> <v>x</v>)`</t> (<a s=23>REPEAT</a> <a s=61>o</a> GMATCH_SIMP_TAC);
+    BY(<a s=62>MESON_TAC</a>[Trigonometry1.ATN2_BREAKDOWN]);
+  GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+  <a s=23>REPEAT</a> (GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>);
+  <a s=8>REWRITE_TAC</a>[Collect_geom.REAL_DIV_LZERO;ATN_0];
+  TYPIFY_GOAL_THEN <t>`<m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>8 <m c=3>*</m> <m c=0>&amp;</m>128 <a s=29>/\</a> <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>128 <a s=29>/\</a> pi <a s=6>/</a> <m c=0>&amp;</m>2 <m c=1>+</m> <m c=0>&amp;</m>0 = pi <a s=6>/</a> <m c=0>&amp;</m>2 `</t> (unlist <a s=8>REWRITE_TAC</a>);
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`<a s=33>sqrt</a> (<m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>128) = <m c=0>&amp;</m>16 <m c=3>*</m> sqrt8`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+    TYPIFY <t>`<m c=0>&amp;</m>16 <m c=3>*</m> sqrt8`</t> <a s=64>EXISTS_TAC</a>;
+    <a s=8>REWRITE_TAC</a>[arith <t>`(a <m c=3>*</m> b) <m c=6>pow</m> 2 = a<m c=3>*</m>a <m c=3>*</m> (b <m c=3>*</m> b)`</t>];
+    <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.sqrt8_2];
+    CONJ2_TAC;
+      BY(<m c=2>REAL_ARITH_TAC</m>);
+    GMATCH_SIMP_TAC <a s=65>REAL_LE_MUL</a>;
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt8];
+    GMATCH_SIMP_TAC <a s=66>SQRT_POS_LE</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[ATN_NEG;arith <t>`<a s=37>--</a> x <a s=6>/</a> y = <a s=37>--</a> (x <a s=6>/</a> y)`</t>];
+  TYPIFY <t>`<m c=0>&amp;</m>16 <a s=6>/</a> (<m c=0>&amp;</m>16 <m c=3>*</m> sqrt8) = <m c=0>&amp;</m>1 <a s=6>/</a> sqrt8`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    Calc_derivative.CALC_ID_TAC;
+    BY(ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`<m c=0>&amp;</m>32 <a s=6>/</a> (<m c=0>&amp;</m>16 <m c=3>*</m> sqrt8) = sqrt8 <a s=6>/</a> <m c=0>&amp;</m>4`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    Calc_derivative.CALC_ID_TAC;
+    BY(<a s=24>MP_TAC</a> Nonlinear_lemma.sqrt8_2 <a s=18>THEN</a> ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=24>MP_TAC</a> (<a s=9>GSYM</a> <a s=49>atn_sqrt8</a>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> x = y &lt;=&gt; x = y <a s=6>/</a> <m c=0>&amp;</m>2`</t>];
+  <a s=20>DISCH_THEN</a> <a s=46>SUBST1_TAC</a>;
+  TYPIFY <t>`atn sqrt8 = pi <a s=6>/</a> <m c=0>&amp;</m>2  <m c=4>-</m> atn (<m c=0>&amp;</m>1 <a s=6>/</a> sqrt8)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=53>MATCH_MP_TAC</a> (arith <t>`x <m c=1>+</m> y = c <a s=60>==&gt;</a> x = c <m c=4>-</m> y`</t>);
+    <a s=53>MATCH_MP_TAC</a> Merge_ineq.atn_inv;
+    BY(<a s=67>ASM_REWRITE_TAC</a>[]);
+  TYPIFY <t>`acs(<m c=0>&amp;</m>1 <a s=6>/</a> <m c=0>&amp;</m>3) = pi <a s=6>/</a> <m c=0>&amp;</m>2 <m c=4>-</m> atn (<m c=0>&amp;</m>1 <a s=6>/</a> sqrt8)`</t> ENOUGH_TO_SHOW_TAC;
+    <a s=8>REWRITE_TAC</a>[Sphere.sol0];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  GMATCH_SIMP_TAC ACS_ATN;
+  <a s=44>CONJ_TAC</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=23>REPEAT</a> (<a s=68>AP_TERM_TAC</a> <a s=69>ORELSE</a> <a s=70>AP_THM_TAC</a>);
+  Calc_derivative.CALC_ID_TAC;
+  <a s=44>CONJ_TAC</a>;
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    BY(ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[ (arith <t>`x <m c=4>-</m> <m c=0>&amp;</m>3 <m c=3>*</m> s = <m c=0>&amp;</m>0 &lt;=&gt; s = x <a s=6>/</a> <m c=0>&amp;</m>3`</t>)];
+  GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+  TYPIFY <t>`sqrt8 <a s=6>/</a> <m c=0>&amp;</m>3`</t> <a s=64>EXISTS_TAC</a>;
+  <a s=8>REWRITE_TAC</a>[arith <t>`(sqrt8 <a s=6>/</a> <m c=0>&amp;</m>3) <m c=6>pow</m> 2 = (sqrt8 <m c=3>*</m> sqrt8) <a s=6>/</a> <m c=0>&amp;</m>9`</t>];
+  BY(<a s=24>MP_TAC</a> Nonlinear_lemma.sqrt8_2 <a s=18>THEN</a> ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=71>TSKAJXY_IYOUOBF_SHARP_V2</d> = prove_by_refinement(
+  <t>`gamma4fgcy (sqrt8) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) lmfun = <m c=0>&amp;</m>0`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=8>REWRITE_TAC</a>[Sphere.gamma4fgcy;Sphere.gamma4f;Sphere.vol_y;Sphere.vol4f;Sphere.y_of_x;arith <t>`(<m c=0>&amp;</m>2 <a s=6>/</a> <m c=0>&amp;</m>2) = <m c=0>&amp;</m>1`</t>;arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> <m c=0>&amp;</m>2 = <m c=0>&amp;</m>4`</t>];
+  <a s=8>REWRITE_TAC</a>[Sphere.vol_x;Sphere.sol_y;Sphere.dih_y;LET_THM;arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> <m c=0>&amp;</m>2 = <m c=0>&amp;</m>4`</t>];
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.sqrt8_2;arith <t>`#8.0 = <m c=0>&amp;</m>8`</t>];
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.dih_x_sym];
+  TYPIFY <t>`dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) = dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(<a s=62>MESON_TAC</a>[Nonlinear_lemma.dih_x_sym;Nonlinear_lemma.dih_x_sym2]);
+  <a s=8>REWRITE_TAC</a>[<a s=55>dih_x_844</a>];
+  TYPIFY <t>` delta_x (<m c=0>&amp;</m>8) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) = <m c=0>&amp;</m>128`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`lmfun (sqrt8 <a s=6>/</a> <m c=0>&amp;</m>2) = <m c=0>&amp;</m>0`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC Nonlinear_lemma.hminus_high;
+    BY(<a s=24>MP_TAC</a> Flyspeck_constants.bounds <a s=18>THEN</a> <a s=8>REWRITE_TAC</a>[Sphere.h0] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`lmfun (<m c=0>&amp;</m>1) = <m c=0>&amp;</m>1`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC Nonlinear_lemma.lmfun_lfun2;
+    <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.lfun1];
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.h0] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Sphere.mm1;Sphere.mm2;Sphere.tau0];
+  TYPIFY <t>`<a s=33>sqrt</a>(<m c=0>&amp;</m>128) = <m c=0>&amp;</m>8 <m c=3>*</m> sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+    TYPIFY <t>`<m c=0>&amp;</m>8 <m c=3>*</m> sqrt2`</t> <a s=64>EXISTS_TAC</a>;
+    <a s=8>REWRITE_TAC</a>[arith <t>`(a <m c=3>*</m> b)  <m c=6>pow</m> 2 = (a <m c=3>*</m> a) <m c=3>*</m> (b <m c=3>*</m> b)`</t>;Nonlin_def.sqrt2_sqrt2];
+    GMATCH_SIMP_TAC <a s=65>REAL_LE_MUL</a>;
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+    GMATCH_SIMP_TAC <a s=66>SQRT_POS_LE</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt2;<a s=9>GSYM</a> Sphere.sqrt8;Nonlinear_lemma.sqrt8_sqrt2];
+  Calc_derivative.CALC_ID_TAC;
+  TYPIFY <t>`<a s=72>~</a>(<m c=0>&amp;</m>4 <m c=3>*</m> pi <m c=4>-</m> <m c=0>&amp;</m>20 <m c=3>*</m> sol0 = <m c=0>&amp;</m>0)`</t> ENOUGH_TO_SHOW_TAC;
+    <a s=24>MP_TAC</a> PI_POS;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  BY(<a s=24>MP_TAC</a> Flyspeck_constants.bounds <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=73>GRKIBMP_B_V2_SHARP</d> = prove_by_refinement(
+  <t>`   (y_of_x (gamma2_x1_div_a_v2 (<m c=0>&amp;</m>0)) sqrt8 (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1)  =  <m c=0>&amp;</m>0  )`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=8>REWRITE_TAC</a>[Sphere.y_of_x;Functional_equation.nonf_gamma2_x1_div_a_v2];
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.sqrt8_2;Nonlin_def.gamma2_x_div_azim_v2;arith <t>`#8.0 = <m c=0>&amp;</m>8`</t>];
+  TYPIFY <t>`<a s=33>sqrt</a>(<m c=0>&amp;</m>8) <a s=6>/</a> sqrt8 = <m c=0>&amp;</m>1`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt8];
+    Calc_derivative.CALC_ID_TAC;
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=74>acs_atn_alt</d> = prove_by_refinement(
+  <t>`<a s=22>!</a><v>x</v>. <m c=0>&amp;</m>0 <m c=7>&lt;</m> <v>x</v> <a s=29>/\</a> <v>x</v> <m c=7>&lt;</m> <m c=0>&amp;</m>1 <a s=60>==&gt;</a> acs <v>x</v> = atn (<a s=33>sqrt</a>(<m c=0>&amp;</m>1 <m c=4>-</m> <v>x</v> <m c=6>pow</m> 2) <a s=6>/</a> <v>x</v>)`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=23>REPEAT</a> WEAKER_STRIP_TAC;
+  <a s=8>REWRITE_TAC</a>[ACS_ATN];
+  GMATCH_SIMP_TAC ACS_ATN;
+  <a s=44>CONJ_TAC</a>;
+    BY(ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`p <m c=4>-</m> a = b &lt;=&gt; a <m c=1>+</m> b = p`</t>];
+  TYPIFY <t>`<a s=33>sqrt</a> (<m c=0>&amp;</m>1 <m c=4>-</m> x <m c=6>pow</m> 2) <a s=6>/</a> x = <m c=0>&amp;</m>1 <a s=6>/</a> (x <a s=6>/</a> <a s=33>sqrt</a> (<m c=0>&amp;</m>1 <m c=4>-</m> x <m c=6>pow</m> 2))`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    Calc_derivative.CALC_ID_TAC;
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    <a s=8>REWRITE_TAC</a>[arith <t>`(<m c=0>&amp;</m>0 <m c=8>&lt;=</m> <m c=0>&amp;</m>1 <m c=4>-</m> u &lt;=&gt; u <m c=8>&lt;=</m> <m c=0>&amp;</m>1) <a s=29>/\</a> (<m c=0>&amp;</m>1 <m c=4>-</m> x = <m c=0>&amp;</m>0 &lt;=&gt; x = <m c=0>&amp;</m>1)`</t>];
+    <a s=8>REWRITE_TAC</a>[ABS_SQUARE_EQ_1;ABS_SQUARE_LE_1];
+    BY(ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=53>MATCH_MP_TAC</a> Merge_ineq.atn_inv;
+  GMATCH_SIMP_TAC <a s=77>REAL_LT_DIV</a>;
+  GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+  <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>1 <m c=4>-</m> u &lt;=&gt; u <m c=7>&lt;</m> <m c=0>&amp;</m>1`</t>;ABS_SQUARE_LT_1];
+  BY(ASM_TAC <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=78>acs_3_alt</d> = prove_by_refinement(
+  <t>`acs(<m c=0>&amp;</m>1 <a s=6>/</a> <m c=0>&amp;</m>3) = atn sqrt8`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  GMATCH_SIMP_TAC <a s=74>acs_atn_alt</a>;
+  <a s=44>CONJ_TAC</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=68>AP_TERM_TAC</a>;
+  <a s=8>REWRITE_TAC</a>[Sphere.sqrt8];
+  Calc_derivative.CALC_ID_TAC;
+  <a s=44>CONJ_TAC</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`x <m c=4>-</m> y = <m c=0>&amp;</m>0 &lt;=&gt; y = x`</t>];
+  GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+  TYPIFY <t>`<a s=33>sqrt</a> (<m c=0>&amp;</m>1 <m c=4>-</m> (<m c=0>&amp;</m>1 <a s=6>/</a> <m c=0>&amp;</m>3) <m c=6>pow</m> 2) <m c=3>*</m> <m c=0>&amp;</m>3`</t> <a s=64>EXISTS_TAC</a>;
+  <a s=8>REWRITE_TAC</a>[];
+  GMATCH_SIMP_TAC <a s=65>REAL_LE_MUL</a>;
+  GMATCH_SIMP_TAC <a s=66>SQRT_POS_LE</a>;
+  <a s=8>REWRITE_TAC</a>[arith <t>`(a <m c=3>*</m> b) <m c=6>pow</m> 2 = (a <m c=6>pow</m> 2) <m c=3>*</m> (b <m c=6>pow</m> 2)`</t>];
+  GMATCH_SIMP_TAC <a s=50>SQRT_POW_2</a>;
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=79>QZECFIC_WT0_CORNER</d> = prove_by_refinement(
+  <t>`y_of_x (gamma3f_x_div_sqrtdelta (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1)) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>1) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>0`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  TYPIFY <t>`<a s=33>sqrt</a>(<m c=0>&amp;</m>4) = <m c=0>&amp;</m>2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+    TYPIFY <t>`<m c=0>&amp;</m>2`</t> <a s=64>EXISTS_TAC</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Sphere.y_of_x;Functional_equation.nonf_gamma3f_x_div_sqrtdelta];
+  TYPIFY <t>`lfun (<a s=33>sqrt</a> (<m c=0>&amp;</m>2 <m c=3>*</m> <m c=0>&amp;</m>2) <m c=3>*</m> #0.5) = <m c=0>&amp;</m>1`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC Nonlinear_lemma.sqrtxx;
+    <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> #0.5 = <m c=0>&amp;</m>1`</t>;Nonlinear_lemma.lfun1];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>2 <m c=3>*</m> <m c=0>&amp;</m>2 = <m c=0>&amp;</m>4`</t>];
+  <a s=7>INTRO_TAC</a> Merge_ineq.sol_x_sol_x_sqrtdelta [<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>];
+  <a s=7>INTRO_TAC</a> Merge_ineq.dih_x_dih_x_div_sqrtdelta_posbranch [<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>;<t>`<m c=0>&amp;</m>4`</t>;<t>`<m c=0>&amp;</m>2`</t>];
+  <a s=8>REWRITE_TAC</a>[arith <t>`x <m c=1>+</m> x<m c=1>+</m> x = <m c=0>&amp;</m>3 <m c=3>*</m> x`</t>];
+  TYPIFY <t>`delta_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2)  = <m c=0>&amp;</m>32`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`delta_x4 (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>16`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x4] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`eulerA_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>8 <m c=1>+</m> <m c=0>&amp;</m>6 <m c=3>*</m> sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.eulerA_x];
+    <a s=67>ASM_REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt2];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=67>ASM_REWRITE_TAC</a>[];
+  <a s=80>ANTS_TAC</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=81>DISCH_TAC</a>;
+  TYPIFY <t>`<m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>8 <m c=1>+</m> <m c=0>&amp;</m>6 <m c=3>*</m> sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    <a s=53>MATCH_MP_TAC</a> (arith <t>`<m c=0>&amp;</m>0 <m c=7>&lt;</m> x <a s=29>/\</a> <m c=0>&amp;</m>0 <m c=7>&lt;</m> y <a s=60>==&gt;</a> <m c=0>&amp;</m>0 <m c=7>&lt;</m> x <m c=1>+</m> y`</t>);
+    GMATCH_SIMP_TAC <a s=82>REAL_LT_MUL_EQ</a>;
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+    GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=80>ANTS_TAC</a>;
+    <a s=67>ASM_REWRITE_TAC</a>[];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=81>DISCH_TAC</a>;
+  TYPIFY <t>`<a s=72>~</a>(<a s=33>sqrt</a>(<m c=0>&amp;</m>32) = <m c=0>&amp;</m>0)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`dih_x_div_sqrtdelta_posbranch (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) = dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) <a s=6>/</a> <a s=33>sqrt</a>(<m c=0>&amp;</m>32)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(ASM_TAC <a s=18>THEN</a> <a s=39>CONV_TAC</a> <a s=40>REAL_FIELD</a>);
+  TYPIFY <t>`sol_euler_x_div_sqrtdelta (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) = sol_euler_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) <a s=6>/</a> <a s=33>sqrt</a>(<m c=0>&amp;</m>32)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    BY(ASM_TAC <a s=18>THEN</a> <a s=39>CONV_TAC</a> <a s=40>REAL_FIELD</a>);
+  <a s=83>REPLICATE_TAC</a> 2 (FIRST_X_ASSUM_ST <t>`<a s=33>sqrt</a> x <m c=3>*</m> y`</t> kill);
+  GMATCH_SIMP_TAC (<a s=9>GSYM</a> Merge_ineq.sol_x_sol_euler_x);
+  <a s=67>ASM_REWRITE_TAC</a>[];
+  <a s=44>CONJ_TAC</a>;
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.ups_x] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Sphere.sol_x];
+  <a s=8>REWRITE_TAC</a>[Nonlinear_lemma.dih_x_sym];
+  COMMENT <g>"evaluate dih"</g>;
+  TYPIFY <t>`<a s=22>!</a><v>x</v> <v>y</v>. <m c=0>&amp;</m>0 <m c=7>&lt;</m> <v>x</v> <a s=60>==&gt;</a> atn2(<v>x</v>,<v>y</v>) = atn(<v>y</v> <a s=6>/</a> <v>x</v>)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=59>ASSUME_TAC</a>);
+    BY(<a s=62>MESON_TAC</a>[Trigonometry1.ATN2_BREAKDOWN]);
+  TYPIFY <t>`dih_x (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) = pi <a s=6>/</a> <m c=0>&amp;</m>2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=67>ASM_REWRITE_TAC</a>[Sphere.dih_x;LET_THM];
+    TYPIFY <t>`delta_x4 (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) = <m c=0>&amp;</m>0`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+      BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x4] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+    <a s=8>REWRITE_TAC</a>[arith <t>`<a s=37>--</a> <m c=0>&amp;</m>0 = <m c=0>&amp;</m>0`</t>];
+    <a s=84>FIRST_X_ASSUM</a> GMATCH_SIMP_TAC;
+    <a s=8>REWRITE_TAC</a>[arith <t>`<m c=0>&amp;</m>0 <a s=6>/</a> x = <m c=0>&amp;</m>0`</t>;ATN_0];
+    GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+    BY(<a s=8>REWRITE_TAC</a>[Sphere.delta_x] <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY <t>`dih_x (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>2) = atn sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=67>ASM_REWRITE_TAC</a>[Sphere.dih_x;LET_THM];
+    <a s=84>FIRST_X_ASSUM</a> GMATCH_SIMP_TAC;
+    GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+    <a s=8>REWRITE_TAC</a>[arith <t>`<a s=37>--</a> x <a s=6>/</a> y = <a s=37>--</a> (x <a s=6>/</a>y)`</t>;ATN_NEG];
+    TYPIFY <t>`<m c=0>&amp;</m>16 <a s=6>/</a> <a s=33>sqrt</a>(<m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>4 <m c=3>*</m> <m c=0>&amp;</m>32) = <m c=0>&amp;</m>1 <a s=6>/</a> <a s=33>sqrt</a> (<m c=0>&amp;</m>2)`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+      Calc_derivative.CALC_ID_TAC;
+      GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+      GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+      <a s=8>REWRITE_TAC</a>[arith <t>`x <m c=4>-</m> y = <m c=0>&amp;</m>0 &lt;=&gt; y = x`</t>];
+      GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+      TYPIFY <t>`<m c=0>&amp;</m>16 <m c=3>*</m> <a s=33>sqrt</a> (<m c=0>&amp;</m>2)`</t> <a s=64>EXISTS_TAC</a>;
+      <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt2];
+      TYPIFY <t>`<m c=0>&amp;</m>0 <m c=8>&lt;=</m> sqrt2 <a s=29>/\</a> sqrt2 <m c=3>*</m> sqrt2 = <m c=0>&amp;</m>2`</t> ENOUGH_TO_SHOW_TAC;
+        BY(<m c=2>REAL_ARITH_TAC</m>);
+      <a s=8>REWRITE_TAC</a>[Nonlin_def.sqrt2_sqrt2];
+      <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+      GMATCH_SIMP_TAC <a s=66>SQRT_POS_LE</a>;
+      BY(<m c=2>REAL_ARITH_TAC</m>);
+    <a s=44>CONJ_TAC</a>;
+      BY(<m c=2>REAL_ARITH_TAC</m>);
+    <a s=8>REWRITE_TAC</a>[arith <t>`p <m c=1>+</m> <a s=37>--</a> i  = a &lt;=&gt; a <m c=1>+</m> i = p`</t>];
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+    <a s=53>MATCH_MP_TAC</a> Merge_ineq.atn_inv;
+    GMATCH_SIMP_TAC <a s=54>SQRT_POS_LT</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[<a s=51>atn_sqrt2</a>];
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> <a s=78>acs_3_alt</a>];
+  TYPIFY <t>`acs (<m c=0>&amp;</m>1 <a s=6>/</a> <m c=0>&amp;</m>3) = (sol0 <m c=1>+</m> pi) <a s=6>/</a> <m c=0>&amp;</m>3`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.sol0];
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[Sphere.mm1;Sphere.mm2;Sphere.tau0];
+  TYPIFY <t>`<a s=33>sqrt</a>(<m c=0>&amp;</m>32) = <m c=0>&amp;</m>4 <m c=3>*</m> sqrt2`</t> (<a s=45>C</a> <a s=28>SUBGOAL_THEN</a> <a s=46>SUBST1_TAC</a>);
+    GMATCH_SIMP_TAC <a s=63>SQRT_UNIQUE</a>;
+    TYPIFY <t>`<m c=0>&amp;</m>4 <m c=3>*</m> sqrt2`</t> <a s=64>EXISTS_TAC</a>;
+    <a s=8>REWRITE_TAC</a>[];
+    <a s=44>CONJ_TAC</a>;
+      GMATCH_SIMP_TAC <a s=65>REAL_LE_MUL</a>;
+      <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+      GMATCH_SIMP_TAC <a s=66>SQRT_POS_LE</a>;
+      BY(<m c=2>REAL_ARITH_TAC</m>);
+    BY(<a s=24>MP_TAC</a> Nonlin_def.sqrt2_sqrt2 <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  <a s=8>REWRITE_TAC</a>[<a s=9>GSYM</a> Sphere.sqrt2;<a s=9>GSYM</a> Sphere.sqrt8;Nonlinear_lemma.sqrt8_sqrt2];
+  Calc_derivative.CALC_ID_TAC;
+  TYPIFY_GOAL_THEN <t>`<a s=72>~</a>(<m c=0>&amp;</m>4 <m c=3>*</m> pi <m c=4>-</m> <m c=0>&amp;</m>20 <m c=3>*</m> sol0 = <m c=0>&amp;</m>0)`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    BY(<a s=24>MP_TAC</a> Flyspeck_constants.bounds <a s=18>THEN</a> <m c=2>REAL_ARITH_TAC</m>);
+  TYPIFY_GOAL_THEN <t>`<a s=72>~</a>(sqrt2 = <m c=0>&amp;</m>0)`</t> (unlist <a s=8>REWRITE_TAC</a>);
+    <a s=8>REWRITE_TAC</a>[Sphere.sqrt2];
+    GMATCH_SIMP_TAC <a s=52>SQRT_EQ_0</a>;
+    BY(<m c=2>REAL_ARITH_TAC</m>);
+  <a s=24>MP_TAC</a> PI_POS;
+  BY(<m c=2>REAL_ARITH_TAC</m>)
+  ]);;
+  <c>(* }}} *)</c>
+
+ <k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[242,""],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[465,"../../../hol-light/bool.ml.html"],[503,"../../../hol-light/pair.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[493,"../../../hol-light/lib.ml.html"],[498,"../../../hol-light/meson.ml.html"]];window.HOLDOC_SYMBOLS=[[0,11,0],[0,15,1],[1,87,568],[2,397,242],[1,105,570],[3,49,270],[2,1783,261],[4,418,69],[5,666,55],[6,373,43],[7,566,41],[8,101,13],[0,25,2],[1,130,572],[3,146,271],[1,122,571],[2,1764,255],[3,842,281],[9,134,8],[5,670,57],[9,639,79],[0,46,3],[10,244,70],[9,183,16],[9,446,58],[10,79,6],[5,668,56],[9,688,89],[9,705,92],[10,98,68],[9,259,34],[11,17,0],[11,20,1],[8,1618,335],[7,557,40],[12,536,31],[12,690,33],[1,95,569],[8,1635,297],[9,350,46],[7,645,47],[0,80,4],[1,173,577],[2,1779,260],[9,538,67],[13,24,5],[9,404,53],[8,1795,309],[8,1643,299],[0,106,5],[8,1787,307],[0,120,6],[8,1813,313],[9,582,73],[8,1860,322],[0,138,7],[1,78,565],[2,1767,256],[3,278,274],[9,249,32],[10,159,69],[13,28,7],[14,981,71],[8,1620,295],[9,474,64],[2,1724,218],[8,1783,306],[5,675,59],[9,392,50],[9,167,11],[9,396,51],[0,208,8],[10,429,74],[0,246,9],[0,261,10],[1,75,564],[3,274,273],[8,1160,223],[0,285,11],[0,309,12],[9,762,100],[9,432,57],[8,889,181],[9,204,22],[9,698,91]];window.HOLDOC_SETS=[[2,3],[4,5],[10,11],[13,14],[15,16,17],[34,35,36],[42,43],[56,57,58],[75,76]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

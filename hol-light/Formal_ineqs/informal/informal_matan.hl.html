@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_matan.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_matan.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_matan.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (9)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Informal_matan">Informal_matan</a></li>
+<li class="k-value"><a href="#L32" title="Informal_matan.mk_float_interval_decimal">mk_float_interval_decimal</a></li>
+<li class="k-value"><a href="#L38" title="Informal_matan.interval_neg_02">interval_neg_02</a></li>
+<li class="k-value"><a href="#L39" title="Informal_matan.interval_09">interval_09</a></li>
+<li class="k-value"><a href="#L40" title="Informal_matan.interval_1e8">interval_1e8</a></li>
+<li class="k-value"><a href="#L41" title="Informal_matan.float_1e8">float_1e8</a></li>
+<li class="k-value"><a href="#L46" title="Informal_matan.matan_interval">matan_interval</a></li>
+<li class="k-value"><a href="#L83" title="Informal_matan.dmatan_interval">dmatan_interval</a></li>
+<li class="k-value"><a href="#L123" title="Informal_matan.ddmatan_interval">ddmatan_interval</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="informal_atn.hl.html">Formal_ineqs/informal/informal_atn.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="informal_eval_interval.hl.html">HOL Light: Formal_ineqs/informal/informal_eval_interval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="212"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: matan                                      *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_atn.hl.html"><g>"Formal_ineqs/informal/informal_atn.hl"</g></a>;;
+
+<c>(* matan *)</c>
+<k>module</k> <k>type</k> Informal_matan_sig =
+  <k>sig</k>
+    <k>val</k> matan_interval : int -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+    <k>val</k> dmatan_interval : int -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+    <k>val</k> ddmatan_interval : int -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+  <k>end</k>;;
+
+<k>module</k> <d s=2>Informal_matan</d> : Informal_matan_sig = <k>struct</k>
+
+<k>open</k> <a s=3>Num</a>;;
+<k>open</k> <a s=4>Informal_float</a>;;
+<k>open</k> <a s=1>Informal_interval</a>;;
+<k>open</k> <a s=5>Informal_atn</a>;;
+
+<c>(* Creates an interval approximation of the given decimal term *)</c>
+<k>let</k> <d s=6>mk_float_interval_decimal</d> pp decimal_tm =
+  <k>let</k> n_tm, d_tm = <a s=7>dest_binary</a> <g>"DECIMAL"</g> <a href="#L32">decimal_tm</a> <k>in</k>
+  <k>let</k> n, d = <a s=8>dest_numeral</a> <a href="#L33">n_tm</a>, <a s=8>dest_numeral</a> d_tm <k>in</k>
+  <k>let</k> n_int, d_int = <a s=9>mk_num_interval</a> <a href="#L34">n</a>, <a s=9>mk_num_interval</a> d <k>in</k>
+    <a s=10>div_interval</a> <a href="#L32">pp</a> <a href="#L35">n_int</a> d_int;;
+
+<k>let</k> <d s=11>interval_neg_02</d> = <a s=12>neg_interval</a> (<a s=6>mk_float_interval_decimal</a> 10 <t>`#0.2`</t>);;
+<k>let</k> <d s=13>interval_09</d> = <a s=6>mk_float_interval_decimal</a> 10 <t>`#0.9`</t>;;
+<k>let</k> <d s=14>interval_1e8</d> = <a s=6>mk_float_interval_decimal</a> 10 <t>`#0.00000001`</t>;;
+<k>let</k> <d s=15>float_1e8</d> = fst (<a s=16>dest_interval</a> <a s=14>interval_1e8</a>);;
+
+
+<c>(* matan *)</c>
+
+<k>let</k> <d s=17>matan_interval</d> =
+  <k>let</k> one = <a s=18>mk_small_num_interval</a> 1 <k>and</k>
+      three = <a s=18>mk_small_num_interval</a> 3 <k>and</k>
+      five = <a s=18>mk_small_num_interval</a> 5 <k>and</k>
+      fseven = <a s=19>mk_small_num_float</a> 7 <k>and</k>
+      fone = <a s=19>mk_small_num_float</a> 1 <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> ( * ) = <a s=20>mul_interval</a> <a href="#L52">pp</a> <k>and</k>
+	  ( / ) = <a s=10>div_interval</a> <a href="#L52">pp</a> <k>and</k>
+	  ( + ) = <a s=21>add_interval</a> <a href="#L52">pp</a> <k>and</k>
+	  ( - ) = <a s=22>sub_interval</a> <a href="#L52">pp</a> <k>in</k>
+      <k>let</k> lo, hi = <a s=16>dest_interval</a> <a href="#L52">x</a> <k>in</k>
+      <k>let</k> flag = <a s=23>le_float</a> <a href="#L57">lo</a> <a s=15>float_1e8</a> <k>in</k>
+	<k>if</k> <a href="#L58">flag</a> <k>then</k>
+	  <c>(* Use series *)</c>
+	  <k>let</k> u = <a s=24>iabs_interval</a> <a href="#L52">x</a> <k>in</k>
+	  <k>let</k> flag = <a s=25>le_interval</a> <a href="#L61">u</a> <a s=13>interval_09</a> <k>in</k>
+	    <k>if</k> not <a href="#L62">flag</a> <k>then</k>
+	      failwith <g>"matan_interval: the argument is out of range"</g>
+	    <k>else</k>
+	      <k>let</k> s = (<a href="#L47">one</a> - <a href="#L52">x</a> / <a href="#L48">three</a>) + (<a href="#L52">x</a> * <a href="#L52">x</a>) / <a href="#L49">five</a> <k>in</k>
+	      <k>let</k> u3 = <a s=26>mul_float_hi</a> <a href="#L52">pp</a> <a href="#L61">u</a> (<a s=26>mul_float_hi</a> <a href="#L52">pp</a> <a href="#L61">u</a> <a href="#L61">u</a>) <k>in</k>
+	      <k>let</k> r1 = <a s=27>sub_float_lo</a> <a href="#L52">pp</a> <a href="#L51">fone</a> <a href="#L61">u</a> <k>in</k>
+	      <k>let</k> r2 = <a s=28>mul_float_lo</a> <a href="#L52">pp</a> <a href="#L50">fseven</a> <a href="#L68">r1</a> <k>in</k>
+	      <k>let</k> err = <a s=29>div_float_hi</a> <a href="#L52">pp</a> <a href="#L67">u3</a> <a href="#L69">r2</a> <k>in</k>
+	      <k>let</k> a, b = <a s=16>dest_interval</a> <a href="#L66">s</a> <k>in</k>
+	      <k>let</k> low = <a s=27>sub_float_lo</a> <a href="#L52">pp</a> <a href="#L71">a</a> <a href="#L70">err</a> <k>and</k>
+		  high = <a s=30>add_float_hi</a> <a href="#L52">pp</a> <a s=31>b</a> <a href="#L70">err</a> <k>in</k>
+		<m c=0>mk_interval</m> (<a href="#L72">low</a>, <a href="#L73">high</a>)
+	<k>else</k>
+	  <k>let</k> r = <a s=34>sqrt_interval</a> <a href="#L52">pp</a> <a href="#L52">x</a> <k>in</k>
+	  <k>let</k> r2 = <a s=35>atn_interval</a> <a href="#L52">pp</a> <a href="#L76">r</a> <k>in</k>
+	    <a href="#L77">r2</a> / <a href="#L76">r</a>;;
+
+
+<c>(* dmatan *)</c>
+
+<k>let</k> <d s=36>dmatan_interval</d> =
+  <k>let</k> one = <a s=18>mk_small_num_interval</a> 1 <k>and</k>
+      two = <a s=18>mk_small_num_interval</a> 2 <k>and</k>
+      three = <a s=18>mk_small_num_interval</a> 3 <k>and</k>
+      five = <a s=18>mk_small_num_interval</a> 5 <k>and</k>
+      ftwo = <a s=19>mk_small_num_float</a> 2 <k>and</k>
+      fone = <a s=19>mk_small_num_float</a> 1 <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> ( * ) = <a s=20>mul_interval</a> <a href="#L90">pp</a> <k>and</k>
+	  ( / ) = <a s=10>div_interval</a> <a href="#L90">pp</a> <k>and</k>
+	  ( + ) = <a s=21>add_interval</a> <a href="#L90">pp</a> <k>and</k>
+	  ( - ) = <a s=22>sub_interval</a> <a href="#L90">pp</a> <k>in</k>
+      <k>let</k> lo, hi = <a s=16>dest_interval</a> <a href="#L90">x</a> <k>in</k>
+      <k>let</k> flag = <a s=23>le_float</a> <a href="#L95">lo</a> <a s=15>float_1e8</a> <k>in</k>
+	<k>if</k> <a href="#L96">flag</a> <k>then</k>
+	  <c>(* Use series *)</c>
+	  <k>let</k> u = <a s=24>iabs_interval</a> <a href="#L90">x</a> <k>in</k>
+	  <k>let</k> flag = <a s=25>le_interval</a> <a href="#L99">u</a> <a s=13>interval_09</a> <k>in</k>
+	    <k>if</k> not <a href="#L100">flag</a> <k>then</k>
+	      failwith <g>"dmatan_interval: the argument is out of range"</g>
+	    <k>else</k>
+	      <k>let</k> s = <a href="#L85">two</a> * (<a href="#L90">x</a> / <a href="#L87">five</a>) - <a href="#L84">one</a> / <a href="#L86">three</a> <k>in</k>
+	      <k>let</k> u2 = <a s=26>mul_float_hi</a> <a href="#L90">pp</a> <a href="#L99">u</a> <a href="#L99">u</a> <k>in</k>
+	      <k>let</k> r1 = <a s=27>sub_float_lo</a> <a href="#L90">pp</a> <a href="#L89">fone</a> <a href="#L99">u</a> <k>in</k>
+	      <k>let</k> r2 = <a s=28>mul_float_lo</a> <a href="#L90">pp</a> <a href="#L88">ftwo</a> <a href="#L106">r1</a> <k>in</k>
+	      <k>let</k> err = <a s=29>div_float_hi</a> <a href="#L90">pp</a> <a href="#L105">u2</a> <a href="#L107">r2</a> <k>in</k>
+	      <k>let</k> a, b = <a s=16>dest_interval</a> <a href="#L104">s</a> <k>in</k>
+	      <k>let</k> low = <a s=27>sub_float_lo</a> <a href="#L90">pp</a> <a href="#L109">a</a> <a href="#L108">err</a> <k>and</k>
+		  high = <a s=30>add_float_hi</a> <a href="#L90">pp</a> <a s=31>b</a> <a href="#L108">err</a> <k>in</k>
+		<m c=0>mk_interval</m> (<a href="#L110">low</a>, <a href="#L111">high</a>)
+	<k>else</k>
+	  <k>let</k> r = <a s=34>sqrt_interval</a> <a href="#L90">pp</a> <a href="#L90">x</a> <k>in</k>
+	  <k>let</k> two_x = <a href="#L85">two</a> * <a href="#L90">x</a> <k>in</k>
+	  <k>let</k> s1 = <a s=37>inv_interval</a> <a href="#L90">pp</a> (<a href="#L115">two_x</a> * (<a href="#L90">x</a> + <a href="#L84">one</a>)) <k>in</k>
+	  <k>let</k> s2 = (<a s=35>atn_interval</a> <a href="#L90">pp</a> <a href="#L114">r</a>) / (<a href="#L115">two_x</a> * <a href="#L114">r</a>) <k>in</k>
+	    <a href="#L116">s1</a> - <a href="#L117">s2</a>;;
+
+
+<c>(* ddmatan *)</c>
+
+<k>let</k> <d s=38>ddmatan_interval</d> =
+  <k>let</k> v = <a s=6>mk_float_interval_decimal</a> 20 <t>`#0.65`</t> <k>in</k>
+  <k>let</k> v0 = <a s=18>mk_small_num_interval</a> 1 <k>in</k>
+  <k>let</k> vs = Array.init 20 
+    (<k>fun</k> i -&gt; <k>if</k> <a href="#L127">i</a> = 0 <k>then</k> <a href="#L125">v0</a> <k>else</k> <a s=39>round_interval</a> <a href="#L127">i</a> <a href="#L124">v</a>) <k>in</k>
+    <k>fun</k> pp x -&gt;
+      <k>let</k> lo, _ = <a s=16>dest_interval</a> <a href="#L128">x</a> <k>in</k>
+      <k>let</k> flag = <a s=40>ge_interval</a> <a href="#L129">lo</a> <a s=11>interval_neg_02</a> <k>in</k>
+	<k>if</k> not <a href="#L130">flag</a> <k>then</k>
+	  failwith <g>"ddmatan_interval: the argument is out of range"</g>
+	<k>else</k>
+	  <k>let</k> v = vs.(<a href="#L128">pp</a>) <k>in</k>
+	  <k>let</k> _, b = <a s=16>dest_interval</a> <a href="#L134">v</a> <k>in</k>
+	    <m c=0>mk_interval</m> (<a s=41>neg_float</a> <a s=31>b</a>, <a s=31>b</a>);;
+
+<k>end</k>;;
+
+
+
+<c>(*
+
+(***************************)
+
+let pp = 8;;
+let n = -10000;;
+let a = 3 and
+    b = 5;;
+
+open Informal_interval;;
+open Informal_float;;
+open Informal_matan;;
+open Arith_float;;
+
+#install_printer print_ifloat;;
+#install_printer print_interval;;
+
+let f = Eval_interval.build_interval_fun `&amp;1 + &amp;3`;;
+Eval_interval.eval_interval_fun 3 f [] [];;
+
+let mk_intervals pp a b =
+  let inf_mk tm = 
+    let f = Informal_eval_interval.build_interval_fun tm in
+      Informal_eval_interval.eval_interval_fun pp f [] [] in
+  let mk tm =
+    let f = Eval_interval.build_interval_fun tm in
+      Eval_interval.eval_interval_fun pp f [] [] in
+  let x1 = (fst o dest_interval o inf_mk) a and
+      x2 = (snd o dest_interval o inf_mk) b in
+  let f1 = (fst o dest_pair o rand o concl o mk) a and
+      f2 = (snd o dest_pair o rand o concl o mk) b in
+  let inf_int = mk_interval (x1, x2) in
+  let int = (ASSUME o Interval_arith.mk_interval `x:real` o mk_pair) (f1, f2) in
+    inf_int, int;;
+
+let test_ints1 = map (uncurry (mk_intervals 3)) [
+  `-- #0.5`, ` -- #0.5`;
+  `-- #0.1`, `-- #0.1`;
+  `&amp;0`, `&amp;0`;
+  `#0.00000000000001`, `#0.00000000000001`;
+  `#0.1`, `#0.1`;
+  `#0.9`, `#0.9`;
+  `&amp;10`, `&amp;10`];;
+
+let test_ints2 = map (uncurry (mk_intervals 3)) [
+  `-- #0.5`, ` -- #0.4`;
+  `-- #0.1`, `#0.1`;
+  `&amp;0`, `&amp;1`;
+  `#0.00000000000001`, `#0.2`;
+  `#0.1`, `&amp;1`;
+  `#0.9`, `#1.9`;
+  `&amp;10`, `&amp;100`];;
+
+let check pp (x, x_th) =
+  (Matan_eval.float_interval_matan pp x_th),
+  matan_interval pp x;;
+
+let dcheck pp (x, x_th) =
+  (Matan_eval.float_interval_dmatan pp x_th),
+  dmatan_interval pp x;;
+
+let ddcheck pp (x, x_th) =
+  (Matan_eval.float_interval_ddmatan pp x_th),
+  ddmatan_interval pp x;;
+
+
+ddcheck 3 (List.nth test_ints2 4);;
+  
+  
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[382,"informal_interval.hl.html"],[384,""],[464,"../../bignum_zarith.ml.html"],[381,"informal_float.hl.html"],[378,"informal_atn.hl.html"],[463,"../../basics.ml.html"],[517,"../../tactics.ml.html"],[373,"../arith/interval_arith.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,51,0],[2,24,0],[3,9,0],[4,69,0],[5,27,0],[2,32,1],[6,121,15],[6,366,59],[1,70,4],[1,157,19],[2,38,2],[1,99,13],[2,39,3],[2,40,4],[2,41,5],[1,81,10],[2,46,6],[1,73,5],[4,101,6],[1,116,18],[1,103,15],[1,106,16],[4,261,32],[1,101,14],[1,219,22],[4,311,38],[4,418,45],[4,297,37],[4,342,40],[4,392,44],[7,982,124],[1,67,3],[8,67,15],[1,109,17],[5,158,15],[2,83,7],[1,187,20],[2,123,8],[1,83,11],[1,222,23],[4,222,25]];window.HOLDOC_SETS=[[32,33]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

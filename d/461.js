@@ -1,0 +1,1 @@
+HOLDOC.defs(461,[["value","arith_ss","","HOL Light: Rqe/num_calc_simp.ml:7"],["value","ARITH_SIMP_CONV","","HOL Light: Rqe/num_calc_simp.ml:26"],["value","arith_net","","HOL Light: Rqe/num_calc_simp.ml:28"],["value","ARITH_REWRITE_CONV","","HOL Light: Rqe/num_calc_simp.ml:47"],["value","ARITH_SIMP_TAC","","HOL Light: Rqe/num_calc_simp.ml:50"]]);

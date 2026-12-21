@@ -1,0 +1,1 @@
+HOLDOC.defs(110,[["theorem","IMAGE_DELETE_INJ_COMPAT","|- !f s a. (!x. f(x) = f(a) ==> x = a)\n             ==> (IMAGE f (s DELETE a) = (IMAGE f s) DELETE (f a))","text_formalization/general/hol-library.hl:5"],["theorem","HAS_SIZE_2_EXISTS","|- !s. s HAS_SIZE 2 <=> ?x y. ~(x = y) /\\ !z. z IN s <=> (z = x) \\/ (z = y)","text_formalization/general/hol-library.hl:12"]]);

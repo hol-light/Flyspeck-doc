@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Library/matroids.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Library/matroids.ml</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Library/matroids.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (183)</summary><ul class="outline"><li class="k-value"><a href="#L13" title="matroid_tybij">matroid_tybij</a></li>
+<li class="k-definition"><a href="#L27" title="matroid_set">matroid_set</a></li>
+<li class="k-constant"><a href="#L28" title="matroid_set">matroid_set</a></li>
+<li class="k-definition"><a href="#L30" title="matroid_span">matroid_span</a></li>
+<li class="k-constant"><a href="#L31" title="matroid_span">matroid_span</a></li>
+<li class="k-value"><a href="#L33" title="MATROID_SPAN_MONO">MATROID_SPAN_MONO</a></li>
+<li class="k-value"><a href="#L33" title="MATROID_SPAN_SUBSET">MATROID_SPAN_SUBSET</a></li>
+<li class="k-value"><a href="#L33" title="MATROID_SPAN_SUPERSET">MATROID_SPAN_SUPERSET</a></li>
+<li class="k-value"><a href="#L34" title="MATROID_SPAN_EXCHANGE">MATROID_SPAN_EXCHANGE</a></li>
+<li class="k-value"><a href="#L34" title="MATROID_SPAN_FINITARY">MATROID_SPAN_FINITARY</a></li>
+<li class="k-value"><a href="#L34" title="MATROID_SPAN_SPAN">MATROID_SPAN_SPAN</a></li>
+<li class="k-theorem"><a href="#L41" title="MATROID_SPAN_INC">MATROID_SPAN_INC</a></li>
+<li class="k-theorem"><a href="#L46" title="SUBSET_MATROID_SPAN">SUBSET_MATROID_SPAN</a></li>
+<li class="k-theorem"><a href="#L54" title="MATROID_SPAN_MINIMAL">MATROID_SPAN_MINIMAL</a></li>
+<li class="k-theorem"><a href="#L61" title="MATROID_SPAN_SET">MATROID_SPAN_SET</a></li>
+<li class="k-theorem"><a href="#L66" title="MATROID_SPAN_EQ">MATROID_SPAN_EQ</a></li>
+<li class="k-theorem"><a href="#L73" title="MATROID_SPAN_EQ_SET">MATROID_SPAN_EQ_SET</a></li>
+<li class="k-theorem"><a href="#L80" title="MATROID_SPAN_SUBSET_EQ">MATROID_SPAN_SUBSET_EQ</a></li>
+<li class="k-theorem"><a href="#L87" title="MATROID_SPAN_INTER_SUBSET">MATROID_SPAN_INTER_SUBSET</a></li>
+<li class="k-theorem"><a href="#L95" title="MATROID_SPAN_UNION">MATROID_SPAN_UNION</a></li>
+<li class="k-theorem"><a href="#L108" title="MATROID_SPAN_UNION_LEFT">MATROID_SPAN_UNION_LEFT</a></li>
+<li class="k-theorem"><a href="#L115" title="MATROID_SPAN_UNION_RIGHT">MATROID_SPAN_UNION_RIGHT</a></li>
+<li class="k-theorem"><a href="#L122" title="MATROID_SPAN_UNION_SUBSET">MATROID_SPAN_UNION_SUBSET</a></li>
+<li class="k-theorem"><a href="#L130" title="MATROID_SPAN_EXCHANGE_DELETE">MATROID_SPAN_EXCHANGE_DELETE</a></li>
+<li class="k-theorem"><a href="#L143" title="MATROID_SPAN_UNION_EQ">MATROID_SPAN_UNION_EQ</a></li>
+<li class="k-theorem"><a href="#L154" title="MATROID_SPAN_INSERT_EQ">MATROID_SPAN_INSERT_EQ</a></li>
+<li class="k-theorem"><a href="#L162" title="MATROID_SPAN_DELETE_EQ">MATROID_SPAN_DELETE_EQ</a></li>
+<li class="k-theorem"><a href="#L171" title="MATROID_SPAN_TRANS">MATROID_SPAN_TRANS</a></li>
+<li class="k-theorem"><a href="#L179" title="MATROID_SPAN_FINITARY_GEN">MATROID_SPAN_FINITARY_GEN</a></li>
+<li class="k-theorem"><a href="#L204" title="MATROID_SPAN_FINITARY_MINIMAL">MATROID_SPAN_FINITARY_MINIMAL</a></li>
+<li class="k-definition"><a href="#L227" title="matroid_spanning">matroid_spanning</a></li>
+<li class="k-constant"><a href="#L228" title="matroid_spanning">matroid_spanning</a></li>
+<li class="k-definition"><a href="#L231" title="matroid_independent">matroid_independent</a></li>
+<li class="k-constant"><a href="#L232" title="matroid_independent">matroid_independent</a></li>
+<li class="k-definition"><a href="#L236" title="matroid_basis">matroid_basis</a></li>
+<li class="k-constant"><a href="#L237" title="matroid_basis">matroid_basis</a></li>
+<li class="k-definition"><a href="#L240" title="matroid_dependent">matroid_dependent</a></li>
+<li class="k-constant"><a href="#L241" title="matroid_dependent">matroid_dependent</a></li>
+<li class="k-theorem"><a href="#L244" title="MATROID_SPANNING_IMP_SUBSET">MATROID_SPANNING_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L248" title="MATROID_INDEPENDENT_IMP_SUBSET">MATROID_INDEPENDENT_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L252" title="MATROID_DEPENDENT_IMP_SUBSET">MATROID_DEPENDENT_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L256" title="MATROID_BASIS_IMP_SUBSET">MATROID_BASIS_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L260" title="MATROID_SPANNING_ALT">MATROID_SPANNING_ALT</a></li>
+<li class="k-theorem"><a href="#L267" title="MATROID_SPANNING_SET">MATROID_SPANNING_SET</a></li>
+<li class="k-theorem"><a href="#L272" title="MATROID_INDEPENDENT">MATROID_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L278" title="MATROID_DEPENDENT">MATROID_DEPENDENT</a></li>
+<li class="k-theorem"><a href="#L290" title="MATROID_INDEPENDENT_EMPTY">MATROID_INDEPENDENT_EMPTY</a></li>
+<li class="k-theorem"><a href="#L294" title="MATROID_INDEPENDENT_MONO">MATROID_INDEPENDENT_MONO</a></li>
+<li class="k-theorem"><a href="#L304" title="MATROID_INDEPENDENT_FINITARY">MATROID_INDEPENDENT_FINITARY</a></li>
+<li class="k-theorem"><a href="#L324" title="MATROID_DEPENDENT_FINITARY">MATROID_DEPENDENT_FINITARY</a></li>
+<li class="k-theorem"><a href="#L331" title="MATROID_INDEPENDENT_INSERT">MATROID_INDEPENDENT_INSERT</a></li>
+<li class="k-theorem"><a href="#L362" title="MATROID_SPAN_PSUBSET_INDEPENDENT">MATROID_SPAN_PSUBSET_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L378" title="MATROID_SPAN_PSUBSET_EXPLICIT">MATROID_SPAN_PSUBSET_EXPLICIT</a></li>
+<li class="k-theorem"><a href="#L390" title="MATROID_SPANNING_SUBSET_INDEPENDENT">MATROID_SPANNING_SUBSET_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L402" title="MATROID_SPANNING_PSUBSET_INDEPENDENT">MATROID_SPANNING_PSUBSET_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L412" title="MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN">MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN</a></li>
+<li class="k-theorem"><a href="#L428" title="MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT">MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L442" title="MATROID_BASIS_EQ_MINIMAL_SPANNING">MATROID_BASIS_EQ_MINIMAL_SPANNING</a></li>
+<li class="k-theorem"><a href="#L458" title="MATROID_INDEPENDENT_CHAIN">MATROID_INDEPENDENT_CHAIN</a></li>
+<li class="k-theorem"><a href="#L473" title="MATROID_SPAN_CHAIN">MATROID_SPAN_CHAIN</a></li>
+<li class="k-theorem"><a href="#L492" title="MATROID_INTERMEDIATE_SPAN">MATROID_INTERMEDIATE_SPAN</a></li>
+<li class="k-theorem"><a href="#L522" title="MATROID_INTERMEDIATE_BASIS">MATROID_INTERMEDIATE_BASIS</a></li>
+<li class="k-theorem"><a href="#L531" title="MATROID_INDEPENDENT_EXTENDS_TO_BASIS">MATROID_INDEPENDENT_EXTENDS_TO_BASIS</a></li>
+<li class="k-theorem"><a href="#L539" title="MATROID_BASIS_EXISTS">MATROID_BASIS_EXISTS</a></li>
+<li class="k-theorem"><a href="#L543" title="MATROID_SPANNING_CONTAINS_BASIS">MATROID_SPANNING_CONTAINS_BASIS</a></li>
+<li class="k-theorem"><a href="#L551" title="MATROID_SPAN_DEPENDENCE">MATROID_SPAN_DEPENDENCE</a></li>
+<li class="k-theorem"><a href="#L572" title="MATROID_STEINITZ_EXCHANGE">MATROID_STEINITZ_EXCHANGE</a></li>
+<li class="k-theorem"><a href="#L631" title="MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE">MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a></li>
+<li class="k-theorem"><a href="#L649" title="MATROID_EQ_SPANS_FINITE">MATROID_EQ_SPANS_FINITE</a></li>
+<li class="k-theorem"><a href="#L657" title="MATROID_EQ_SPANS_SIZE">MATROID_EQ_SPANS_SIZE</a></li>
+<li class="k-theorem"><a href="#L666" title="MATROID_BASES_FINITE">MATROID_BASES_FINITE</a></li>
+<li class="k-theorem"><a href="#L672" title="MATROID_BASES_SIZE">MATROID_BASES_SIZE</a></li>
+<li class="k-theorem"><a href="#L679" title="MATROID_INDEPENDENT_CARD_LE_SPAN">MATROID_INDEPENDENT_CARD_LE_SPAN</a></li>
+<li class="k-theorem"><a href="#L736" title="MATROID_INDEPENDENT_CARD_LE_SPANNING">MATROID_INDEPENDENT_CARD_LE_SPANNING</a></li>
+<li class="k-theorem"><a href="#L744" title="MATROID_EQ_SPANS_CARD_EQ">MATROID_EQ_SPANS_CARD_EQ</a></li>
+<li class="k-theorem"><a href="#L753" title="MATROID_BASES_CARD_EQ">MATROID_BASES_CARD_EQ</a></li>
+<li class="k-theorem"><a href="#L759" title="MATROID_INDEPENDENT_SPANNING_FINITE">MATROID_INDEPENDENT_SPANNING_FINITE</a></li>
+<li class="k-theorem"><a href="#L765" title="MATROID_DEPENDENT_FINITARY_MINIMAL">MATROID_DEPENDENT_FINITARY_MINIMAL</a></li>
+<li class="k-theorem"><a href="#L785" title="MATROID_MINIMALLY_DEPENDENT">MATROID_MINIMALLY_DEPENDENT</a></li>
+<li class="k-theorem"><a href="#L812" title="MATROID_MINIMALLY_DEPENDENT_SUBSET">MATROID_MINIMALLY_DEPENDENT_SUBSET</a></li>
+<li class="k-definition"><a href="#L824" title="matroid_subspace">matroid_subspace</a></li>
+<li class="k-constant"><a href="#L825" title="matroid_subspace">matroid_subspace</a></li>
+<li class="k-theorem"><a href="#L828" title="MATROID_SUBSPACE_IMP_SUBSET">MATROID_SUBSPACE_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L832" title="MATROID_SUBSPACE_SET">MATROID_SUBSPACE_SET</a></li>
+<li class="k-theorem"><a href="#L836" title="MATROID_SUBSPACE_SPAN">MATROID_SUBSPACE_SPAN</a></li>
+<li class="k-theorem"><a href="#L842" title="MATROID_SUBSPACE">MATROID_SUBSPACE</a></li>
+<li class="k-theorem"><a href="#L849" title="MATROID_SUBSPACE_INTERS">MATROID_SUBSPACE_INTERS</a></li>
+<li class="k-theorem"><a href="#L860" title="MATROID_SUBSPACE_INTER">MATROID_SUBSPACE_INTER</a></li>
+<li class="k-theorem"><a href="#L867" title="MATROID_SPAN_INTER_SPANS">MATROID_SPAN_INTER_SPANS</a></li>
+<li class="k-theorem"><a href="#L875" title="MATROID_SUBSPACE_CHAIN">MATROID_SUBSPACE_CHAIN</a></li>
+<li class="k-theorem"><a href="#L884" title="MATROID_SPAN_SUBSPACE">MATROID_SPAN_SUBSPACE</a></li>
+<li class="k-theorem"><a href="#L891" title="MATROID_SPAN_EQ_SELF">MATROID_SPAN_EQ_SELF</a></li>
+<li class="k-theorem"><a href="#L897" title="MATROID_SPAN_OF_SUBSPACE">MATROID_SPAN_OF_SUBSPACE</a></li>
+<li class="k-theorem"><a href="#L902" title="MATROID_SPAN_SUBSET_SUBSPACE">MATROID_SPAN_SUBSET_SUBSPACE</a></li>
+<li class="k-definition"><a href="#L911" title="submatroid">submatroid</a></li>
+<li class="k-constant"><a href="#L912" title="submatroid">submatroid</a></li>
+<li class="k-theorem"><a href="#L915" title="SUBMATROID_GEN">SUBMATROID_GEN</a></li>
+<li class="k-theorem"><a href="#L935" title="SUBMATROID">SUBMATROID</a></li>
+<li class="k-theorem"><a href="#L942" title="SUBMATROID_SPAN">SUBMATROID_SPAN</a></li>
+<li class="k-theorem"><a href="#L949" title="SUBMATROID_SUBSET">SUBMATROID_SUBSET</a></li>
+<li class="k-theorem"><a href="#L956" title="SUBMATROID_SET">SUBMATROID_SET</a></li>
+<li class="k-theorem"><a href="#L961" title="MATROID_INDEPENDENT_SUBMATROID">MATROID_INDEPENDENT_SUBMATROID</a></li>
+<li class="k-theorem"><a href="#L969" title="MATROID_SPANNING_SUBMATROID">MATROID_SPANNING_SUBMATROID</a></li>
+<li class="k-theorem"><a href="#L976" title="MATROID_SPANNING_SUBMATROID_SELF">MATROID_SPANNING_SUBMATROID_SELF</a></li>
+<li class="k-theorem"><a href="#L981" title="MATROID_BASIS_SUBMATROID">MATROID_BASIS_SUBMATROID</a></li>
+<li class="k-theorem"><a href="#L992" title="MATROID_SUBSET_CONTAINS_BASIS">MATROID_SUBSET_CONTAINS_BASIS</a></li>
+<li class="k-theorem"><a href="#L1003" title="MATROID_STEINITZ_EXCHANGE_FINITE">MATROID_STEINITZ_EXCHANGE_FINITE</a></li>
+<li class="k-theorem"><a href="#L1031" title="MATROID_STEINITZ_EXCHANGE_ALT">MATROID_STEINITZ_EXCHANGE_ALT</a></li>
+<li class="k-definition"><a href="#L1052" title="matroid_finite_dimensional">matroid_finite_dimensional</a></li>
+<li class="k-constant"><a href="#L1053" title="matroid_finite_dimensional">matroid_finite_dimensional</a></li>
+<li class="k-definition"><a href="#L1056" title="matroid_dimension">matroid_dimension</a></li>
+<li class="k-constant"><a href="#L1057" title="matroid_dimension">matroid_dimension</a></li>
+<li class="k-definition"><a href="#L1060" title="matroid_finite_dim">matroid_finite_dim</a></li>
+<li class="k-constant"><a href="#L1061" title="matroid_finite_dim">matroid_finite_dim</a></li>
+<li class="k-definition"><a href="#L1065" title="matroid_dim">matroid_dim</a></li>
+<li class="k-constant"><a href="#L1066" title="matroid_dim">matroid_dim</a></li>
+<li class="k-theorem"><a href="#L1068" title="MATROID_FINITE_DIM_IMP_SUBSET">MATROID_FINITE_DIM_IMP_SUBSET</a></li>
+<li class="k-theorem"><a href="#L1072" title="MATROID_FINITE_DIM_SET">MATROID_FINITE_DIM_SET</a></li>
+<li class="k-theorem"><a href="#L1077" title="MATROID_DIM_SET">MATROID_DIM_SET</a></li>
+<li class="k-theorem"><a href="#L1082" title="MATROID_FINITE_DIM_SPAN_EQ">MATROID_FINITE_DIM_SPAN_EQ</a></li>
+<li class="k-theorem"><a href="#L1089" title="MATROID_FINITE_DIM_SPAN">MATROID_FINITE_DIM_SPAN</a></li>
+<li class="k-theorem"><a href="#L1096" title="MATROID_DIM_SPAN">MATROID_DIM_SPAN</a></li>
+<li class="k-theorem"><a href="#L1102" title="MATROID_FINITE_DIMENSIONAL">MATROID_FINITE_DIMENSIONAL</a></li>
+<li class="k-theorem"><a href="#L1111" title="MATROID_FINITE_DIMENSIONAL_BASIS">MATROID_FINITE_DIMENSIONAL_BASIS</a></li>
+<li class="k-theorem"><a href="#L1119" title="MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS">MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS</a></li>
+<li class="k-theorem"><a href="#L1128" title="MATROID_FINITE_DIMENSIONAL_ANY">MATROID_FINITE_DIMENSIONAL_ANY</a></li>
+<li class="k-value"><a href="#L1135" title="MATROID_FINITE_DIM">MATROID_FINITE_DIM</a></li>
+<li class="k-value"><a href="#L1135" title="MATROID_FINITE_DIM_BASIS">MATROID_FINITE_DIM_BASIS</a></li>
+<li class="k-value"><a href="#L1135" title="MATROID_FINITE_DIM_SUBSET">MATROID_FINITE_DIM_SUBSET</a></li>
+<li class="k-theorem"><a href="#L1173" title="MATROID_FINITE_DIMENSIONAL_DIM">MATROID_FINITE_DIMENSIONAL_DIM</a></li>
+<li class="k-theorem"><a href="#L1179" title="FINITE_IMP_MATROID_FINITE_DIM">FINITE_IMP_MATROID_FINITE_DIM</a></li>
+<li class="k-theorem"><a href="#L1184" title="MATROID_FINITE_DIM_FINITE">MATROID_FINITE_DIM_FINITE</a></li>
+<li class="k-theorem"><a href="#L1189" title="MATROID_FINITE_DIM_EMPTY">MATROID_FINITE_DIM_EMPTY</a></li>
+<li class="k-theorem"><a href="#L1193" title="MATROID_FINITE_DIM_MONO">MATROID_FINITE_DIM_MONO</a></li>
+<li class="k-theorem"><a href="#L1198" title="MATROID_FINITE_DIM_UNION">MATROID_FINITE_DIM_UNION</a></li>
+<li class="k-theorem"><a href="#L1212" title="MATROID_FINITE_DIM_INSERT">MATROID_FINITE_DIM_INSERT</a></li>
+<li class="k-theorem"><a href="#L1221" title="MATROID_DIMENSION_ALT">MATROID_DIMENSION_ALT</a></li>
+<li class="k-theorem"><a href="#L1228" title="MATROID_DIM_BASIS">MATROID_DIM_BASIS</a></li>
+<li class="k-theorem"><a href="#L1242" title="MATROID_DIM_ALT">MATROID_DIM_ALT</a></li>
+<li class="k-theorem"><a href="#L1254" title="MATROID_DIMENSION_UNIQUE">MATROID_DIMENSION_UNIQUE</a></li>
+<li class="k-theorem"><a href="#L1260" title="MATROID_DIMENSION_EQ_CARD">MATROID_DIMENSION_EQ_CARD</a></li>
+<li class="k-theorem"><a href="#L1265" title="MATROID_BASIS_SMALL_SPANNING">MATROID_BASIS_SMALL_SPANNING</a></li>
+<li class="k-theorem"><a href="#L1275" title="MATROID_DIM_UNIQUE_ALT">MATROID_DIM_UNIQUE_ALT</a></li>
+<li class="k-theorem"><a href="#L1287" title="MATROID_DIM_UNIQUE">MATROID_DIM_UNIQUE</a></li>
+<li class="k-theorem"><a href="#L1295" title="MATROID_SPAN_DIM_EQ">MATROID_SPAN_DIM_EQ</a></li>
+<li class="k-theorem"><a href="#L1303" title="MATROID_SPAN_INSERT_REFL">MATROID_SPAN_INSERT_REFL</a></li>
+<li class="k-theorem"><a href="#L1309" title="MATROID_BASIS_EXISTS_DIMENSION">MATROID_BASIS_EXISTS_DIMENSION</a></li>
+<li class="k-theorem"><a href="#L1316" title="MATROID_BASIS_EXISTS_DIM">MATROID_BASIS_EXISTS_DIM</a></li>
+<li class="k-theorem"><a href="#L1329" title="MATROID_CONTAINS_BASIS_DIM">MATROID_CONTAINS_BASIS_DIM</a></li>
+<li class="k-theorem"><a href="#L1341" title="MATROID_DIM_EQ_CARD_GEN">MATROID_DIM_EQ_CARD_GEN</a></li>
+<li class="k-theorem"><a href="#L1348" title="MATROID_DIM_EQ_CARD">MATROID_DIM_EQ_CARD</a></li>
+<li class="k-theorem"><a href="#L1355" title="MATROID_DIMENSION_LE">MATROID_DIMENSION_LE</a></li>
+<li class="k-theorem"><a href="#L1370" title="MATROID_DIMENSION_FINITE_LE">MATROID_DIMENSION_FINITE_LE</a></li>
+<li class="k-theorem"><a href="#L1377" title="MATROID_DIMENSION_LE_INDEPENDENT_BOUND">MATROID_DIMENSION_LE_INDEPENDENT_BOUND</a></li>
+<li class="k-theorem"><a href="#L1386" title="MATROID_DIM_LE">MATROID_DIM_LE</a></li>
+<li class="k-theorem"><a href="#L1403" title="MATROID_DIM_FINITE_LE">MATROID_DIM_FINITE_LE</a></li>
+<li class="k-theorem"><a href="#L1410" title="MATROID_DIM_LE_CARD_GEN">MATROID_DIM_LE_CARD_GEN</a></li>
+<li class="k-theorem"><a href="#L1417" title="MATROID_DIM_LE_CARD">MATROID_DIM_LE_CARD</a></li>
+<li class="k-theorem"><a href="#L1422" title="MATROID_DIMENSION_GE_FINITE_CARD">MATROID_DIMENSION_GE_FINITE_CARD</a></li>
+<li class="k-theorem"><a href="#L1431" title="MATROID_BASIS_LARGE_INDEPENDENT">MATROID_BASIS_LARGE_INDEPENDENT</a></li>
+<li class="k-theorem"><a href="#L1439" title="MATROID_DIMENSION_GE">MATROID_DIMENSION_GE</a></li>
+<li class="k-theorem"><a href="#L1447" title="MATROID_DIMENSION_GE_CARD">MATROID_DIMENSION_GE_CARD</a></li>
+<li class="k-theorem"><a href="#L1453" title="MATROID_DIM_GE_FINITE_CARD">MATROID_DIM_GE_FINITE_CARD</a></li>
+<li class="k-theorem"><a href="#L1462" title="MATROID_DIM_GE">MATROID_DIM_GE</a></li>
+<li class="k-theorem"><a href="#L1469" title="MATROID_DIM_GE_CARD_GEN">MATROID_DIM_GE_CARD_GEN</a></li>
+<li class="k-theorem"><a href="#L1475" title="MATROID_DIM_GE_CARD">MATROID_DIM_GE_CARD</a></li>
+<li class="k-theorem"><a href="#L1481" title="FINITE_IMP_MATROID_FINITE_DIM_SPAN">FINITE_IMP_MATROID_FINITE_DIM_SPAN</a></li>
+<li class="k-theorem"><a href="#L1487" title="MATROID_INDEPENDENT_IMP_FINITE">MATROID_INDEPENDENT_IMP_FINITE</a></li>
+<li class="k-value"><a href="#L1493" title="MATROID_DIM_EQ_FINITE_CARD_EQ">MATROID_DIM_EQ_FINITE_CARD_EQ</a></li>
+<li class="k-value"><a href="#L1493" title="MATROID_DIM_GE_FINITE_CARD_EQ">MATROID_DIM_GE_FINITE_CARD_EQ</a></li>
+<li class="k-theorem"><a href="#L1518" title="MATROID_DIM_EMPTY">MATROID_DIM_EMPTY</a></li>
+<li class="k-theorem"><a href="#L1525" title="MATROID_DIM_INSERT">MATROID_DIM_INSERT</a></li>
+<li class="k-theorem"><a href="#L1552" title="MATROID_DIM_SUBSET">MATROID_DIM_SUBSET</a></li>
+<li class="k-theorem"><a href="#L1567" title="MATROID_DIM_SUBSET_ALT">MATROID_DIM_SUBSET_ALT</a></li>
+<li class="k-theorem"><a href="#L1574" title="MATROID_DIM_SPAN_SUBSET">MATROID_DIM_SPAN_SUBSET</a></li>
+<li class="k-theorem"><a href="#L1583" title="MATROID_DIM_SPAN_PSUBSET">MATROID_DIM_SPAN_PSUBSET</a></li>
+<li class="k-theorem"><a href="#L1607" title="MATROID_DIM_SPAN_EQ_GEN">MATROID_DIM_SPAN_EQ_GEN</a></li>
+<li class="k-theorem"><a href="#L1615" title="MATROID_DIM_SPAN_EQ">MATROID_DIM_SPAN_EQ</a></li>
+<li class="k-theorem"><a href="#L1623" title="MATROID_DIM_EQ_SPAN">MATROID_DIM_EQ_SPAN</a></li>
+<li class="k-theorem"><a href="#L1630" title="MATROID_CHOOSE_SUBSET">MATROID_CHOOSE_SUBSET</a></li>
+<li class="k-theorem"><a href="#L1643" title="MATROID_CHOOSE_SUBSPACE">MATROID_CHOOSE_SUBSPACE</a></li>
+<li class="k-theorem"><a href="#L1658" title="MATROID_LOWDIM_EXPAND_BASIS">MATROID_LOWDIM_EXPAND_BASIS</a></li>
+<li class="k-theorem"><a href="#L1684" title="MATROID_LOWDIM_EXPAND_DIMENSION">MATROID_LOWDIM_EXPAND_DIMENSION</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="card.ml.html">Library/card.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../Multivariate/vectors.ml.html">HOL Light: Multivariate/vectors.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="1695"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Axiomatic approach to independence. This is matroid-like but without      *)</c>
+<c>(* any finiteness assumptions, closely following Pete Clark's "Field Theory" *)</c>
+<c>(* notes (http://alpha.math.uga.edu/~pete/FieldTheory.pdf), section 11.4.    *)</c>
+<c>(* ========================================================================= *)</c>
+
+<m c=0>needs</m> <a href="card.ml.html"><g>"Library/card.ml"</g></a>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Basic finitary matroid type definition.                                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=2>matroid_tybij</d> =
+  <k>let</k> eth = <m c=1>prove</m>
+   (<t>`<a s=6>?</a><v>m</v>. (<a s=7>!</a><v>s</v>:A-&gt;bool. <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=10>==&gt;</a> <a s=11>SND</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v>) <a s=12>/\</a>
+         (<a s=7>!</a><v>s</v>:A-&gt;bool. <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=11>SND</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+         (<a s=7>!</a><v>s</v> <v>t</v>. <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=10>==&gt;</a> <a s=11>SND</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=11>SND</a> <v>m</v> <v>t</v>) <a s=12>/\</a>
+         (<a s=7>!</a><v>s</v>. <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=10>==&gt;</a> <a s=11>SND</a> <v>m</v> (<a s=11>SND</a> <v>m</v> <v>s</v>) = <a s=11>SND</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+         (<a s=7>!</a><v>s</v> <v>x</v>. <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=11>SND</a> <v>m</v> <v>s</v>
+                <a s=10>==&gt;</a> <a s=6>?</a><v>s'</v>. <a s=14>FINITE</a> <v>s'</v> <a s=12>/\</a> <v>s'</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=11>SND</a> <v>m</v> (<v>s'</v>)) <a s=12>/\</a>
+         (<a s=7>!</a><v>s</v> <v>x</v> <v>y</v>. <v>s</v> <a s=8>SUBSET</a> <a s=9>FST</a> <v>m</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=9>FST</a> <v>m</v> <a s=12>/\</a>
+                  <v>y</v> <a s=13>IN</a> <a s=11>SND</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>) <a s=12>/\</a> <a s=16>~</a>(<v>y</v> <a s=13>IN</a> <a s=11>SND</a> <v>m</v> <v>s</v>)
+                  <a s=10>==&gt;</a> <v>x</v> <a s=13>IN</a> <a s=11>SND</a> <v>m</v> (<v>y</v> <a s=15>INSERT</a> <v>s</v>))`</t>,
+    <m c=2>EXISTS_TAC</m> <t>`({}:A-&gt;bool,(\<v>x</v>:A-&gt;bool. <v>x</v>))`</t> <a s=19>THEN</a> <a s=20>SET_TAC</a>[]) <k>in</k>
+  <a s=21>new_type_definition</a> <g>"matroid"</g> (<g>"matroid"</g>,<g>"dest_matroid"</g>) <a href="#L14">eth</a>;;
+
+<k>let</k> <d s=22>matroid_set</d> = <m c=3>new_definition</m>
+ <t>`<d s=26>matroid_set</d>:A matroid-&gt;A-&gt;bool = \<v>m</v>. <a s=9>FST</a>(dest_matroid <v>m</v>)`</t>;;
+
+<k>let</k> <d s=27>matroid_span</d> = <m c=3>new_definition</m>
+ <t>`<d s=28>matroid_span</d> = \<v>m</v>:A matroid. <a s=11>SND</a>(dest_matroid <v>m</v>)`</t>;;
+
+<k>let</k> [<d s=29>MATROID_SPAN_SUBSET</d>; <d s=30>MATROID_SPAN_SUPERSET</d>; <d s=31>MATROID_SPAN_MONO</d>;
+     <d s=32>MATROID_SPAN_SPAN</d>; <d s=33>MATROID_SPAN_FINITARY</d>; <d s=34>MATROID_SPAN_EXCHANGE</d>] =
+   (<a s=35>map</a> (<a s=36>GEN</a> <t>`m:A matroid`</t>) <a s=37>o</a> <a s=38>CONJUNCTS</a>)
+   (<a s=39>REWRITE_RULE</a>(<a s=40>CONJUNCT1</a> <a s=2>matroid_tybij</a>::
+                 <a s=35>map</a> (<a s=39>REWRITE_RULE</a>[] <a s=37>o</a> <a s=41>ONCE_REWRITE_RULE</a>[<a s=42>FUN_EQ_THM</a>] <a s=37>o</a> <a s=43>SYM</a>)
+                     [<a s=22>matroid_set</a>; <a s=27>matroid_span</a>])
+  (<a s=44>SPEC</a> <t>`dest_matroid(m:A matroid)`</t> (<a s=45>CONJUNCT2</a> <a s=2>matroid_tybij</a>)));;
+
+<k>let</k> <d s=46>MATROID_SPAN_INC</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>x</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <v>s</v> <a s=10>==&gt;</a> <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=48>SUBSET</a>]);;
+
+<k>let</k> <d s=49>SUBSET_MATROID_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> &lt;=&gt;
+             <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=32>MATROID_SPAN_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>;
+            <a s=30>MATROID_SPAN_SUPERSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=51>MATROID_SPAN_MINIMAL</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=49>SUBSET_MATROID_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=52>MATROID_SPAN_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid). <a s=28>matroid_span</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>) = <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=56>SUBSET_REFL</a>; <a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=57>MATROID_SPAN_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v> &lt;=&gt;
+             <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>; <a s=49>SUBSET_MATROID_SPAN</a>]);;
+
+<k>let</k> <d s=59>MATROID_SPAN_EQ_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=26>matroid_set</a> <v>m</v> &lt;=&gt;
+             <a s=26>matroid_set</a> <v>m</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=57>MATROID_SPAN_EQ</a>; <a s=56>SUBSET_REFL</a>; <a s=52>MATROID_SPAN_SET</a>]);;
+
+<k>let</k> <d s=60>MATROID_SPAN_SUBSET_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v> &lt;=&gt;
+             <v>t</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=57>MATROID_SPAN_EQ</a>; <a s=50>SUBSET_TRANS</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=61>MATROID_SPAN_INTER_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=62>INTER</a> <v>t</v>) <a s=8>SUBSET</a>
+            <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=62>INTER</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=63>SUBSET_INTER</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=68>MATROID_SPAN_UNION</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>) =
+            <a s=28>matroid_span</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=69>UNION</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <m c=4>SET_RULE</m>
+   <t>`s <a s=8>SUBSET</a> s' <a s=12>/\</a> t <a s=8>SUBSET</a> t' <a s=10>==&gt;</a> s <a s=69>UNION</a> t <a s=8>SUBSET</a> s' <a s=69>UNION</a> t'`</t>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=77>UNION_SUBSET</a>; <a s=29>MATROID_SPAN_SUBSET</a>;
+               <a s=31>MATROID_SPAN_MONO</a>; <a s=78>SUBSET_UNION</a>]);;
+
+<k>let</k> <d s=79>MATROID_SPAN_UNION_LEFT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>) =
+            <a s=28>matroid_span</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=69>UNION</a> <v>t</v>)`</t>,
+  <a s=80>ASM_SMT_TAC</a>[<a s=68>MATROID_SPAN_UNION</a>; <a s=32>MATROID_SPAN_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=81>MATROID_SPAN_UNION_RIGHT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>) =
+            <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>)`</t>,
+  <a s=80>ASM_SMT_TAC</a>[<a s=68>MATROID_SPAN_UNION</a>; <a s=32>MATROID_SPAN_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=82>MATROID_SPAN_UNION_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=69>UNION</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=8>SUBSET</a>
+            <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=77>UNION_SUBSET</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=83>MATROID_SPAN_EXCHANGE_DELETE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>a</v> <v>b</v> <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>b</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <a s=16>~</a>(<v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=84>DELETE</a> <v>b</v>))
+        <a s=10>==&gt;</a> <v>b</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>a</v> <a s=15>INSERT</a> (<v>s</v> <a s=84>DELETE</a> <v>b</v>))`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=34>MATROID_SPAN_EXCHANGE</a> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=66>MATCH_MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> (<m c=4>SET_RULE</m>
+   <t>`x <a s=13>IN</a> s <a s=10>==&gt;</a> s <a s=8>SUBSET</a> t <a s=10>==&gt;</a> x <a s=13>IN</a> t`</t>)) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=89>MATROID_SPAN_UNION_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>) = <a s=28>matroid_span</a> <v>m</v> <v>t</v> &lt;=&gt;
+             <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`t:A-&gt;bool`</t>; <t>`s <a s=69>UNION</a> t:A-&gt;bool`</t>]
+        <a s=60>MATROID_SPAN_SUBSET_EQ</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=77>UNION_SUBSET</a>; <a s=78>SUBSET_UNION</a>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=93>MATROID_SPAN_INSERT_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>x</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v> <v>s</v> &lt;=&gt;
+             <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=94>ONCE_REWRITE_TAC</a>[<m c=4>SET_RULE</m> <t>`x <a s=15>INSERT</a> s = {x} <a s=69>UNION</a> s`</t>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=54>GSYM</a> <a s=95>SING_SUBSET</a>; <a s=89>MATROID_SPAN_UNION_EQ</a>]);;
+
+<k>let</k> <d s=96>MATROID_SPAN_DELETE_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>x</v>.
+        <v>x</v> <a s=13>IN</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=84>DELETE</a> <v>x</v>) = <a s=28>matroid_span</a> <v>m</v> <v>s</v> &lt;=&gt;
+             <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=84>DELETE</a> <v>x</v>))`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=60>MATROID_SPAN_SUBSET_EQ</a>; <a s=97>DELETE_SUBSET</a>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <m c=4>SET_RULE</m>
+   <t>`x <a s=13>IN</a> s <a s=10>==&gt;</a> (s <a s=8>SUBSET</a> t &lt;=&gt; x <a s=13>IN</a> t <a s=12>/\</a> s <a s=84>DELETE</a> x <a s=8>SUBSET</a> t)`</t>]);;
+
+<k>let</k> <d s=98>MATROID_SPAN_TRANS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>x</v> <v>y</v> <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <v>y</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>)
+        <a s=10>==&gt;</a> <v>y</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=48>SUBSET</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=93>MATROID_SPAN_INSERT_EQ</a>]);;
+
+<k>let</k> <d s=99>MATROID_SPAN_FINITARY_GEN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>k</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=14>FINITE</a> <v>k</v> <a s=12>/\</a> <v>k</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> exists <v>s'</v>. <a s=14>FINITE</a> <v>s'</v> <a s=12>/\</a> <v>s'</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>k</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s'</v>`</t>,
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=101>IMP_CONJ</a>; <a s=102>RIGHT_FORALL_IMP_THM</a>] <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=104>FINITE_INDUCT_STRONG</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=105>EMPTY_SUBSET</a>; <a s=106>INSERT_SUBSET</a>; <a s=107>IMP_IMP</a>; <a s=54>GSYM</a> <a s=108>CONJ_ASSOC</a>] <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=47>MESON_TAC</a>[<a s=109>FINITE_EMPTY</a>; <a s=105>EMPTY_SUBSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=110>MAP_EVERY</a> <a s=111>X_GEN_TAC</a> [<t>`x:A`</t>; <t>`k:A-&gt;bool`</t>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=90>MP_TAC</a> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`t:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`x:A`</t>] <a s=33>MATROID_SPAN_FINITARY</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`u:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`t <a s=69>UNION</a> u:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=116>FINITE_UNION</a>; <a s=77>UNION_SUBSET</a>] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=87>FIRST_X_ASSUM</a>(<a s=66>MATCH_MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> (<m c=4>SET_RULE</m>
+     <t>`x <a s=13>IN</a> s <a s=10>==&gt;</a> s <a s=8>SUBSET</a> t <a s=10>==&gt;</a> x <a s=13>IN</a> t`</t>));
+    <a s=87>FIRST_X_ASSUM</a>(<a s=66>MATCH_MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a>
+     (<a s=39>REWRITE_RULE</a>[<a s=101>IMP_CONJ</a>] <a s=50>SUBSET_TRANS</a>))] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=117>MATROID_SPAN_FINITARY_MINIMAL</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>x</v>.
+         <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+         <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>
+         <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+                 <a s=7>!</a><v>t'</v>. <v>t'</v> <a s=118>PSUBSET</a> <v>t</v> <a s=10>==&gt;</a> <a s=16>~</a>(<v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>t'</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`x:A`</t>] <a s=33>MATROID_SPAN_FINITARY</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`u:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=121>WF_PSUBSET</a>) <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=122>WF</a>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a>
+    <t>`\<v>s</v>. <v>s</v> <a s=8>SUBSET</a> u <a s=12>/\</a> (x:A) <a s=13>IN</a> <a s=28>matroid_span</a> m <v>s</v>`</t>) <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=123>ANTS_TAC</a> <a s=72>THENL</a> [<a s=92>ASM_MESON_TAC</a>[<a s=56>SUBSET_REFL</a>]; <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a>] <a s=19>THEN</a>
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=125>FINITE_SUBSET</a>]; <a s=67>ASM</a> <a s=20>SET_TAC</a>[]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Definitions of linear algebra notions in terms of span.                   *)</c>
+<c>(* We build in the assumption that they are subsets of the overall set.      *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=126>matroid_spanning</d> = <m c=3>new_definition</m>
+ <t>`<d s=127>matroid_spanning</d> (m:A matroid) s &lt;=&gt;
+        s <a s=8>SUBSET</a> <a s=26>matroid_set</a> m <a s=12>/\</a> <a s=28>matroid_span</a> m s = <a s=26>matroid_set</a> m`</t>;;
+
+<k>let</k> <d s=128>matroid_independent</d> = <m c=3>new_definition</m>
+  <t>`<d s=129>matroid_independent</d> (m:A matroid) s &lt;=&gt;
+        s <a s=8>SUBSET</a> <a s=26>matroid_set</a> m <a s=12>/\</a>
+        <a s=7>!</a><v>x</v>. <v>x</v> <a s=13>IN</a> s <a s=10>==&gt;</a> <a s=16>~</a>(<v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> m (s <a s=84>DELETE</a> <v>x</v>))`</t>;;
+
+<k>let</k> <d s=130>matroid_basis</d> = <m c=3>new_definition</m>
+ <t>`<d s=131>matroid_basis</d> (m:A matroid) s &lt;=&gt;
+        <a s=127>matroid_spanning</a> m s <a s=12>/\</a> <a s=129>matroid_independent</a> m s`</t>;;
+
+<k>let</k> <d s=132>matroid_dependent</d> = <a s=133>define</a>
+ <t>`<d s=134>matroid_dependent</d> (m:A matroid) s &lt;=&gt;
+        s <a s=8>SUBSET</a> <a s=26>matroid_set</a> m <a s=12>/\</a> <a s=16>~</a><a s=129>matroid_independent</a> m s`</t>;;
+
+<k>let</k> <d s=135>MATROID_SPANNING_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=126>matroid_spanning</a>]);;
+
+<k>let</k> <d s=136>MATROID_INDEPENDENT_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=128>matroid_independent</a>]);;
+
+<k>let</k> <d s=137>MATROID_DEPENDENT_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=134>matroid_dependent</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=132>matroid_dependent</a>]);;
+
+<k>let</k> <d s=138>MATROID_BASIS_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=131>matroid_basis</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=130>matroid_basis</a>; <a s=126>matroid_spanning</a>]);;
+
+<k>let</k> <d s=139>MATROID_SPANNING_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=26>matroid_set</a> <v>m</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=126>matroid_spanning</a>] <a s=19>THEN</a> <a s=47>MESON_TAC</a>[<a s=59>MATROID_SPAN_EQ_SET</a>]);;
+
+<k>let</k> <d s=140>MATROID_SPANNING_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid).
+        <a s=127>matroid_spanning</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=126>matroid_spanning</a>; <a s=56>SUBSET_REFL</a>; <a s=52>MATROID_SPAN_SET</a>]);;
+
+<k>let</k> <d s=141>MATROID_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=16>~</a><a s=134>matroid_dependent</a> <v>m</v> <v>s</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=132>matroid_dependent</a>; <a s=128>matroid_independent</a>] <a s=19>THEN</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=142>MATROID_DEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=134>matroid_dependent</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=6>?</a><v>x</v>. <v>x</v> <a s=13>IN</a> <v>s</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=84>DELETE</a> <v>x</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=132>matroid_dependent</a>; <a s=128>matroid_independent</a>] <a s=19>THEN</a> <a s=20>SET_TAC</a>[]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Properties of independent sets (which in other formulations could         *)</c>
+<c>(* be the matroid axioms).                                                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=143>MATROID_INDEPENDENT_EMPTY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid. <a s=129>matroid_independent</a> <v>m</v> {}`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=128>matroid_independent</a>; <a s=144>NOT_IN_EMPTY</a>; <a s=105>EMPTY_SUBSET</a>]);;
+
+<k>let</k> <d s=145>MATROID_INDEPENDENT_MONO</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=128>matroid_independent</a>] <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a> <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`x:A`</t>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a>
+   [<t>`m:A matroid`</t>; <t>`s <a s=84>DELETE</a> (x:A)`</t>; <t>`t <a s=84>DELETE</a> (x:A)`</t>] <a s=31>MATROID_SPAN_MONO</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=146>MATROID_INDEPENDENT_FINITARY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=7>!</a><v>t</v>. <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=145>MATROID_INDEPENDENT_MONO</a>; <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>];
+    <a s=85>ASM_REWRITE_TAC</a>[<a s=128>matroid_independent</a>] <a s=19>THEN</a> <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a>
+   [<t>`m:A matroid`</t>; <t>`s <a s=84>DELETE</a> (x:A)`</t>; <t>`x:A`</t>] <a s=33>MATROID_SPAN_FINITARY</a>) <a s=19>THEN</a>
+  <a s=123>ANTS_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=53>REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>]] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`t:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=64>REPEAT</a>(<a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a> <a s=90>MP_TAC</a>)) <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`(x:A) <a s=15>INSERT</a> t`</t>) <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=85>ASM_REWRITE_TAC</a>[<a s=149>FINITE_INSERT</a>] <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[];
+    <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`x:A`</t> <a s=37>o</a> <a s=45>CONJUNCT2</a>)] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=150>IN_INSERT</a>; <a s=151>CONTRAPOS_THM</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=152>EQ_IMP</a> <a s=19>THEN</a> <a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=154>MATROID_DEPENDENT_FINITARY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+         <a s=134>matroid_dependent</a> <v>m</v> <v>s</v> &lt;=&gt;
+         <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+         <a s=6>?</a><v>t</v>. <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=134>matroid_dependent</a> <v>m</v> <v>t</v>`</t>,
+  <a s=155>SMT_TAC</a>[<a s=146>MATROID_INDEPENDENT_FINITARY</a>; <a s=132>matroid_dependent</a>]);;
+
+<k>let</k> <d s=156>MATROID_INDEPENDENT_INSERT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>a</v>.
+        <a s=129>matroid_independent</a> <v>m</v> (<v>a</v> <a s=15>INSERT</a> <v>s</v>) &lt;=&gt;
+        if <v>a</v> <a s=13>IN</a> <v>s</v> then <a s=129>matroid_independent</a> <v>m</v> <v>s</v>
+        else <v>a</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+             <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+             <a s=16>~</a>(<v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=157>COND_CASES_TAC</a> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`a <a s=13>IN</a> s <a s=10>==&gt;</a> a <a s=15>INSERT</a> s = s`</t>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=128>matroid_independent</a>; <a s=106>INSERT_SUBSET</a>; <a s=158>FORALL_IN_INSERT</a>] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(a:A) <a s=13>IN</a> <a s=26>matroid_set</a> m`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`<a s=16>~</a>(a <a s=13>IN</a> s) <a s=10>==&gt;</a> (a <a s=15>INSERT</a> s) <a s=84>DELETE</a> a = s`</t>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`(<a s=16>~</a>p <a s=12>/\</a> q &lt;=&gt; q' <a s=12>/\</a> <a s=16>~</a>p) &lt;=&gt; <a s=16>~</a>p <a s=10>==&gt;</a> (q &lt;=&gt; q')`</t>] <a s=19>THEN</a>
+  <a s=103>DISCH_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a>(<m c=4>SET_RULE</m>
+   <t>`(<a s=7>!</a><v>x</v>. p <v>x</v> <a s=10>==&gt;</a> (q <v>x</v> &lt;=&gt; r <v>x</v>))
+    <a s=10>==&gt;</a> ((<a s=7>!</a><v>x</v>. p <v>x</v> <a s=10>==&gt;</a> <a s=16>~</a>q <v>x</v>) &lt;=&gt; (<a s=7>!</a><v>x</v>. p <v>x</v> <a s=10>==&gt;</a> <a s=16>~</a>r <v>x</v>))`</t>) <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`b:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=86>ALL_TAC</a>;
+    <a s=66>MATCH_MP_TAC</a>(<m c=4>SET_RULE</m> <t>`s <a s=8>SUBSET</a> t <a s=10>==&gt;</a> a <a s=13>IN</a> s <a s=10>==&gt;</a> a <a s=13>IN</a> t`</t>) <a s=19>THEN</a>
+    <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`b:A = a`</t> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`<a s=16>~</a>(a <a s=13>IN</a> s) <a s=10>==&gt;</a> (a <a s=15>INSERT</a> s) <a s=84>DELETE</a> a = s`</t>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m>
+    <t>`<a s=16>~</a>(a <a s=13>IN</a> s) <a s=12>/\</a> <a s=16>~</a>(b = a)
+     <a s=10>==&gt;</a> ((a <a s=15>INSERT</a> s) <a s=84>DELETE</a> b = a <a s=15>INSERT</a> (s <a s=84>DELETE</a> b))`</t>] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s <a s=84>DELETE</a> (b:A)`</t>; <t>`a:A`</t>; <t>`b:A`</t>]
+        <a s=34>MATROID_SPAN_EXCHANGE</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`b <a s=13>IN</a> s <a s=10>==&gt;</a> b <a s=15>INSERT</a> (s <a s=84>DELETE</a> b) = s`</t>] <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=162>MATROID_SPAN_PSUBSET_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=118>PSUBSET</a> <v>t</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=118>PSUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=165>PSUBSET_ALT</a>]) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a>
+   (<a s=119>X_CHOOSE_THEN</a> <t>`x:A`</t> <a s=114>STRIP_ASSUME_TAC</a>)) <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a> (<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`x:A`</t>)  <a s=37>o</a>
+    <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=128>matroid_independent</a>]) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=165>PSUBSET_ALT</a>; <a s=31>MATROID_SPAN_MONO</a>] <a s=19>THEN</a>
+  <a s=103>DISCH_TAC</a> <a s=19>THEN</a> <m c=2>EXISTS_TAC</m> <t>`(x:A)`</t> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=166>SPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t <a s=84>DELETE</a> (x:A)`</t>]
+        <a s=31>MATROID_SPAN_MONO</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=46>MATROID_SPAN_INC</a>]);;
+
+<k>let</k> <d s=167>MATROID_SPAN_PSUBSET_EXPLICIT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=118>PSUBSET</a> <v>t</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>a</v>. <v>a</v> <a s=13>IN</a> <v>t</v> <a s=12>/\</a> <a s=16>~</a>(<v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=162>MATROID_SPAN_PSUBSET_INDEPENDENT</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`t:A-&gt;bool`</t>; <t>`s:A-&gt;bool`</t>]
+    <a s=49>SUBSET_MATROID_SPAN</a>) <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=168>MATROID_SPANNING_SUBSET_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <v>s</v> = <v>t</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=48>SUBSET</a>] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`a:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=128>matroid_independent</a>]) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a> (<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`a:A`</t>)) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`t:A-&gt;bool`</t>; <t>`s <a s=84>DELETE</a> (a:A)`</t>]
+    <a s=31>MATROID_SPAN_MONO</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=169>MATROID_SPANNING_PSUBSET_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=16>~</a>(<v>s</v> <a s=118>PSUBSET</a> <v>t</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=162>MATROID_SPAN_PSUBSET_INDEPENDENT</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a>(<m c=4>SET_RULE</m> <t>`s <a s=8>SUBSET</a> t <a s=10>==&gt;</a> <a s=16>~</a>(t <a s=118>PSUBSET</a> s)`</t>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=126>matroid_spanning</a>; <a s=128>matroid_independent</a>]);;
+
+<k>let</k> <d s=170>MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        (<a s=7>!</a><v>s'</v>. <v>s</v> <a s=118>PSUBSET</a> <v>s'</v> <a s=12>/\</a> <v>s'</v> <a s=8>SUBSET</a> <v>t</v> <a s=10>==&gt;</a> <a s=16>~</a><a s=129>matroid_independent</a> <v>m</v> <v>s'</v>)
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a> <a s=73>ASM_SIMP_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=49>SUBSET_MATROID_SPAN</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=48>SUBSET</a>] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`(x:A) <a s=15>INSERT</a> s`</t>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=156>MATROID_INDEPENDENT_INSERT</a>] <a s=19>THEN</a> <a s=157>COND_CASES_TAC</a> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<m c=4>SET_RULE</m> <t>`s <a s=118>PSUBSET</a> x <a s=15>INSERT</a> s &lt;=&gt; <a s=16>~</a>(x <a s=13>IN</a> s)`</t>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=48>SUBSET</a>; <a s=106>INSERT_SUBSET</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=171>MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <a s=7>!</a><v>s'</v>. <v>s</v> <a s=118>PSUBSET</a> <v>s'</v> <a s=10>==&gt;</a> <a s=16>~</a><a s=129>matroid_independent</a> <v>m</v> <v>s'</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=169>MATROID_SPANNING_PSUBSET_INDEPENDENT</a>; <a s=130>matroid_basis</a>];
+    <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[<a s=130>matroid_basis</a>]] <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=94>ONCE_REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=52>MATROID_SPAN_SET</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=170>MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN</a> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=56>SUBSET_REFL</a>]);;
+
+<k>let</k> <d s=172>MATROID_BASIS_EQ_MINIMAL_SPANNING</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <a s=7>!</a><v>s'</v>. <v>s'</v> <a s=118>PSUBSET</a> <v>s</v> <a s=10>==&gt;</a> <a s=16>~</a><a s=127>matroid_spanning</a> <v>m</v> <v>s'</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=169>MATROID_SPANNING_PSUBSET_INDEPENDENT</a>; <a s=130>matroid_basis</a>];
+    <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[<a s=130>matroid_basis</a>]] <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=135>MATROID_SPANNING_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=128>matroid_independent</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`s <a s=84>DELETE</a> (x:A)`</t>) <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=126>matroid_spanning</a>; <a s=173>NOT_IMP</a>] <a s=19>THEN</a>
+  <a s=64>REPEAT</a>(<a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>]) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=96>MATROID_SPAN_DELETE_EQ</a>; <a s=126>matroid_spanning</a>]);;
+
+<k>let</k> <d s=174>MATROID_INDEPENDENT_CHAIN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>c</v>.
+        (<a s=7>!</a><v>s</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+        (<a s=7>!</a><v>s</v> <v>t</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=12>/\</a> <v>t</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=175>\/</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> (<a s=176>UNIONS</a> <v>c</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`c:(A-&gt;bool)-&gt;bool = {}`</t> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=177>UNIONS_0</a>; <a s=143>MATROID_INDEPENDENT_EMPTY</a>] <a s=19>THEN</a>
+  <a s=94>ONCE_REWRITE_TAC</a>[<a s=146>MATROID_INDEPENDENT_FINITARY</a>] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=128>matroid_independent</a>]) <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[];
+    <a s=111>X_GEN_TAC</a> <t>`s:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`c:(A-&gt;bool)-&gt;bool`</t>; <t>`s:A-&gt;bool`</t>]
+    <a s=179>FINITE_SUBSET_UNIONS_CHAIN</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=145>MATROID_INDEPENDENT_MONO</a>]);;
+
+<k>let</k> <d s=180>MATROID_SPAN_CHAIN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>c</v>.
+        <a s=16>~</a>(<v>c</v> = {}) <a s=12>/\</a>
+        (<a s=7>!</a><v>s</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>) <a s=12>/\</a>
+        (<a s=7>!</a><v>s</v> <v>t</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=12>/\</a> <v>t</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=175>\/</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<a s=176>UNIONS</a> <v>c</v>) = <a s=176>UNIONS</a> {<a s=28>matroid_span</a> <v>m</v> s | s <a s=13>IN</a> <v>c</v>}`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=53>REWRITE_TAC</a>[<a s=48>SUBSET</a>] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`a:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a>;
+    <a s=53>REWRITE_TAC</a>[<a s=181>UNIONS_SUBSET</a>; <a s=182>FORALL_IN_GSPEC</a>] <a s=19>THEN</a>
+    <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a>
+    <a s=67>ASM</a> <a s=20>SET_TAC</a>[]] <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> (<a s=39>REWRITE_RULE</a>[<a s=183>IMP_CONJ_ALT</a>]
+        <a s=33>MATROID_SPAN_FINITARY</a>)) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=181>UNIONS_SUBSET</a>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`t:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`c:(A-&gt;bool)-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+    <a s=179>FINITE_SUBSET_UNIONS_CHAIN</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>]);;
+
+<k>let</k> <d s=184>MATROID_INTERMEDIATE_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>s</v> <a s=8>SUBSET</a> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> (<v>s</v> <a s=69>UNION</a> <v>t</v>) <a s=12>/\</a>
+                <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=185>ISPEC</a> <t>`\<v>u</v>:A-&gt;bool. s <a s=8>SUBSET</a> <v>u</v> <a s=12>/\</a> <v>u</v> <a s=8>SUBSET</a> (s <a s=69>UNION</a> t) <a s=12>/\</a>
+                            <a s=129>matroid_independent</a> m <v>u</v>`</t>
+    <a s=186>ZL_SUBSETS_UNIONS_NONEMPTY</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<m c=2>EXISTS_TAC</m> <t>`s:A-&gt;bool`</t> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+    <a s=111>X_GEN_TAC</a> <t>`c:(A-&gt;bool)-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+    <a s=73>ASM_SIMP_TAC</a>[<a s=174>MATROID_INDEPENDENT_CHAIN</a>; <a s=77>UNION_SUBSET</a>] <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[];
+    <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`b:A-&gt;bool`</t>] <a s=19>THEN</a>
+  <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a> <a s=19>THEN</a>
+  (<a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>]) <a s=72>THENL</a>
+   [<a s=187>TRANS_TAC</a> <a s=50>SUBSET_TRANS</a> <t>`s <a s=69>UNION</a> t:A-&gt;bool`</t> <a s=19>THEN</a>
+    <a s=85>ASM_REWRITE_TAC</a>[<a s=77>UNION_SUBSET</a>] <a s=19>THEN</a> <a s=73>ASM_SIMP_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>];
+    <a s=53>REWRITE_TAC</a>[<a s=48>SUBSET</a>] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+    <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`(x:A) <a s=15>INSERT</a> b`</t>) <a s=19>THEN</a>
+    <a s=85>ASM_REWRITE_TAC</a>[<a s=156>MATROID_INDEPENDENT_INSERT</a>] <a s=19>THEN</a>
+    <a s=157>COND_CASES_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=72>THENL</a>
+     [<a s=92>ASM_MESON_TAC</a>[<a s=46>MATROID_SPAN_INC</a>]; <a s=67>ASM</a> <a s=20>SET_TAC</a>[]]]);;
+
+<k>let</k> <d s=188>MATROID_INTERMEDIATE_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>s</v> <a s=8>SUBSET</a> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> (<v>s</v> <a s=69>UNION</a> <v>t</v>) <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=126>matroid_spanning</a>; <a s=130>matroid_basis</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=184>MATROID_INTERMEDIATE_SPAN</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=128>matroid_independent</a>]);;
+
+<k>let</k> <d s=189>MATROID_INDEPENDENT_EXTENDS_TO_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>s</v> <a s=8>SUBSET</a> <v>b</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`<a s=26>matroid_set</a> m:A-&gt;bool`</t>]
+        <a s=188>MATROID_INTERMEDIATE_BASIS</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=140>MATROID_SPANNING_SET</a>] <a s=19>THEN</a> <a s=47>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=190>MATROID_BASIS_EXISTS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid). <a s=6>?</a><v>b</v>. <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=189>MATROID_INDEPENDENT_EXTENDS_TO_BASIS</a>; <a s=143>MATROID_INDEPENDENT_EMPTY</a>]);;
+
+<k>let</k> <d s=191>MATROID_SPANNING_CONTAINS_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`{}:A-&gt;bool`</t>; <t>`s:A-&gt;bool`</t>]
+        <a s=188>MATROID_INTERMEDIATE_BASIS</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=143>MATROID_INDEPENDENT_EMPTY</a>; <a s=192>UNION_EMPTY</a>] <a s=19>THEN</a> <a s=47>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=193>MATROID_SPAN_DEPENDENCE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>x</v>.
+        <v>x</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> &lt;=&gt;
+             <v>x</v> <a s=13>IN</a> <v>s</v> <a s=175>\/</a>
+             <a s=6>?</a><v>t</v>. <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+                 <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+                 <a s=134>matroid_dependent</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>t</v>))`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=156>MATROID_INDEPENDENT_INSERT</a>; <a s=132>matroid_dependent</a>] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=106>INSERT_SUBSET</a>] <a s=19>THEN</a>
+  <a s=94>ONCE_REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`p <a s=12>/\</a> q <a s=12>/\</a> r &lt;=&gt; <a s=16>~</a>(q <a s=10>==&gt;</a> <a s=16>~</a>(p <a s=12>/\</a> r))`</t>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<m c=6>MESON</m>[] <t>`<a s=16>~</a>(if p then <a s=197>T</a> else <a s=16>~</a>x) &lt;=&gt; <a s=16>~</a>p <a s=12>/\</a> x`</t>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=173>NOT_IMP</a>; <a s=54>GSYM</a> <a s=108>CONJ_ASSOC</a>] <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=103>DISCH_TAC</a>; <a s=92>ASM_MESON_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=46>MATROID_SPAN_INC</a>; <a s=48>SUBSET</a>]] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(x:A) <a s=13>IN</a> s`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`{}:A-&gt;bool`</t>; <t>`s:A-&gt;bool`</t>]
+        <a s=184>MATROID_INTERMEDIATE_SPAN</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=143>MATROID_INDEPENDENT_EMPTY</a>; <a s=105>EMPTY_SUBSET</a>; <a s=192>UNION_EMPTY</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=198>MATROID_STEINITZ_EXCHANGE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+      <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+      <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+      <a s=10>==&gt;</a> <a s=6>?</a><v>t'</v>. <v>t'</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <v>t'</v> <a s=199>HAS_SIZE</a> (<a s=200>CARD</a> <v>s</v>) <a s=12>/\</a>
+               <a s=28>matroid_span</a> <v>m</v> ((<v>t</v> <a s=201>DIFF</a> <v>t'</v>) <a s=69>UNION</a> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=202>GEN_REWRITE_TAC</a> <a s=164>I</a> [<a s=203>SWAP_FORALL_THM</a>] <a s=19>THEN</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=102>RIGHT_FORALL_IMP_THM</a>; <a s=101>IMP_CONJ</a>] <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=104>FINITE_INDUCT_STRONG</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <m c=2>EXISTS_TAC</m> <t>`{}:A-&gt;bool`</t> <a s=19>THEN</a>
+    <a s=53>REWRITE_TAC</a>[<a s=204>HAS_SIZE</a>; <a s=109>FINITE_EMPTY</a>; <a s=105>EMPTY_SUBSET</a>] <a s=19>THEN</a>
+    <a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=20>SET_TAC</a>[];
+    <a s=110>MAP_EVERY</a> <a s=111>X_GEN_TAC</a> [<t>`x:A`</t>; <t>`s:A-&gt;bool`</t>] <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=107>IMP_IMP</a>]] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=106>INSERT_SUBSET</a>] <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=205>check</a> (<a s=206>is_imp</a> <a s=37>o</a> <a s=207>concl</a>)) <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=145>MATROID_INDEPENDENT_MONO</a>; <m c=4>SET_RULE</m> <t>`s <a s=8>SUBSET</a> x <a s=15>INSERT</a> s`</t>];
+    <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`u:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`t <a s=201>DIFF</a> u <a s=69>UNION</a> s:A-&gt;bool`</t>; <t>`x:A`</t>]
+        <a s=117>MATROID_SPAN_FINITARY_MINIMAL</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>];
+    <a s=85>ASM_REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>]] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`v:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=208>DISJ_CASES_THEN</a> <a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> (<m c=4>SET_RULE</m>
+   <t>`v <a s=8>SUBSET</a> t <a s=69>UNION</a> s <a s=10>==&gt;</a> v <a s=8>SUBSET</a> s <a s=175>\/</a> <a s=6>?</a><v>a</v>. <v>a</v> <a s=13>IN</a> v <a s=12>/\</a> <v>a</v> <a s=13>IN</a> t`</t>))
+  <a s=72>THENL</a>
+   [<a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=128>matroid_independent</a>]) <a s=19>THEN</a>
+    <a s=53>REWRITE_TAC</a>[<a s=158>FORALL_IN_INSERT</a>; <a s=106>INSERT_SUBSET</a>] <a s=19>THEN</a>
+    <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`<a s=16>~</a>(x <a s=13>IN</a> s) <a s=10>==&gt;</a> (x <a s=15>INSERT</a> s) <a s=84>DELETE</a> x = s`</t>] <a s=19>THEN</a>
+    <a s=92>ASM_MESON_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=48>SUBSET</a>];
+    <a s=53>REWRITE_TAC</a>[<a s=209>IN_DIFF</a>; <a s=115>LEFT_IMP_EXISTS_THM</a>]] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`y:A`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <m c=2>EXISTS_TAC</m> <t>`(y:A) <a s=15>INSERT</a> u`</t> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=204>HAS_SIZE</a>]) <a s=19>THEN</a>
+  <m c=7>ABBREV_TAC</m> <t>`n = <a s=200>CARD</a>(s:A-&gt;bool)`</t> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=106>INSERT_SUBSET</a>; <a s=204>HAS_SIZE</a>; <a s=212>CARD_CLAUSES</a>; <a s=149>FINITE_INSERT</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a> <a s=72>THENL</a>
+   [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+    <a s=187>TRANS_TAC</a> <a s=50>SUBSET_TRANS</a> <t>`<a s=28>matroid_span</a> (m:A matroid) (t <a s=201>DIFF</a> u <a s=69>UNION</a> s)`</t> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=73>ASM_SIMP_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=50>SUBSET_TRANS</a>
+   <t>`{y:A} <a s=69>UNION</a> (t <a s=201>DIFF</a> (y <a s=15>INSERT</a> u) <a s=69>UNION</a> (x <a s=15>INSERT</a> s))`</t> <a s=19>THEN</a> <a s=71>CONJ_TAC</a>
+  <a s=72>THENL</a> [<a s=20>SET_TAC</a>[]; <a s=94>ONCE_REWRITE_TAC</a>[<a s=77>UNION_SUBSET</a>]] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=86>ALL_TAC</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=30>MATROID_SPAN_SUPERSET</a> <a s=19>THEN</a>
+    <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]] <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=50>SUBSET_TRANS</a> <t>`<a s=28>matroid_span</a> m ((x:A) <a s=15>INSERT</a> (v <a s=84>DELETE</a> y))`</t> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=53>REWRITE_TAC</a>[<a s=95>SING_SUBSET</a>];
+    <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=34>MATROID_SPAN_EXCHANGE</a> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<m c=4>SET_RULE</m> <t>`y <a s=13>IN</a> v <a s=10>==&gt;</a> y <a s=15>INSERT</a> (v <a s=84>DELETE</a> y) = v`</t>] <a s=19>THEN</a>
+  <a s=64>REPEAT</a>(<a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]; <a s=86>ALL_TAC</a>]) <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a> <a s=66>MATCH_MP_TAC</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=200>CARD</a> <v>s</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<m c=5>TAUT</m> <t>`p <a s=12>/\</a> q &lt;=&gt; <a s=16>~</a>(p <a s=10>==&gt;</a> <a s=16>~</a>q)`</t>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<m c=9>ARITH_RULE</m> <t>`<a s=16>~</a>(a <m c=8>&lt;=</m> b) &lt;=&gt; b <m c=10>+</m> 1 <m c=8>&lt;=</m> a`</t>] <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=119>X_CHOOSE_THEN</a> <t>`u:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a>
+    <a s=39>REWRITE_RULE</a>[<a s=204>HAS_SIZE</a>] <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=223>CHOOSE_SUBSET_STRONG</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`u:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=198>MATROID_STEINITZ_EXCHANGE</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=173>NOT_IMP</a>; <a s=204>HAS_SIZE</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=145>MATROID_INDEPENDENT_MONO</a>];
+    <a s=67>ASM</a> <a s=20>SET_TAC</a>[];
+    <a s=92>ASM_MESON_TAC</a>[<a s=125>FINITE_SUBSET</a>; <a s=224>CARD_SUBSET</a>;
+                  <m c=9>ARITH_RULE</m> <t>`m <m c=8>&lt;=</m> n <a s=10>==&gt;</a> <a s=16>~</a>(n <m c=10>+</m> 1 = m)`</t>]]);;
+
+<k>let</k> <d s=225>MATROID_EQ_SPANS_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> (<a s=14>FINITE</a> <v>s</v> &lt;=&gt; <a s=14>FINITE</a> <v>t</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=49>SUBSET_MATROID_SPAN</a>; <a s=56>SUBSET_REFL</a>; <a s=128>matroid_independent</a>;
+            <a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>]);;
+
+<k>let</k> <d s=226>MATROID_EQ_SPANS_SIZE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v> <v>n</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> (<v>s</v> <a s=199>HAS_SIZE</a> <v>n</v> &lt;=&gt; <v>t</v> <a s=199>HAS_SIZE</a> <v>n</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=204>HAS_SIZE</a>] <a s=19>THEN</a>
+  <a s=155>SMT_TAC</a>[<a s=49>SUBSET_MATROID_SPAN</a>; <a s=56>SUBSET_REFL</a>; <a s=128>matroid_independent</a>;
+            <a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>; <a s=227>LE_ANTISYM</a>]);;
+
+<k>let</k> <d s=228>MATROID_BASES_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>t</v> <a s=10>==&gt;</a> (<a s=14>FINITE</a> <v>s</v> &lt;=&gt; <a s=14>FINITE</a> <v>t</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=130>matroid_basis</a>; <a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=225>MATROID_EQ_SPANS_FINITE</a>]);;
+
+<k>let</k> <d s=229>MATROID_BASES_SIZE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v> <v>n</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> (<v>s</v> <a s=199>HAS_SIZE</a> <v>n</v> &lt;=&gt; <v>t</v> <a s=199>HAS_SIZE</a> <v>n</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=130>matroid_basis</a>; <a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=226>MATROID_EQ_SPANS_SIZE</a>]);;
+
+<k>let</k> <d s=230>MATROID_INDEPENDENT_CARD_LE_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <v>s</v> <a s=231>&lt;=_c</a> <v>t</v>`</t>,
+  <k>let</k> lemma = <m c=1>prove</m>
+   (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+          <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+          <a s=232>INFINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+          <a s=28>matroid_span</a> <v>m</v> <v>t</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>
+          <a s=10>==&gt;</a> <v>s</v> <a s=231>&lt;=_c</a> <v>t</v>`</t>,
+    <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+    <a s=233>SUBGOAL_THEN</a>
+     <t>`<a s=7>!</a><v>x</v>:A. <v>x</v> <a s=13>IN</a> t
+            <a s=10>==&gt;</a> <a s=6>?</a><v>k</v>. <a s=14>FINITE</a> <v>k</v> <a s=12>/\</a> <v>k</v> <a s=8>SUBSET</a> s <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> m <v>k</v>`</t>
+    <a s=90>MP_TAC</a> <a s=72>THENL</a>
+     [<a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=33>MATROID_SPAN_FINITARY</a> <a s=19>THEN</a>
+      <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=128>matroid_independent</a>; <a s=48>SUBSET</a>];
+      <a s=53>REWRITE_TAC</a>[<a s=234>RIGHT_IMP_EXISTS_THM</a>; <a s=235>SKOLEM_THM</a>]] <a s=19>THEN</a>
+    <a s=112>DISCH_THEN</a>(<a s=236>X_CHOOSE_TAC</a> <t>`k:A-&gt;A-&gt;bool`</t>) <a s=19>THEN</a>
+    <a s=90>MP_TAC</a>(<a s=91>ISPECL</a>
+     [<t>`m:A matroid`</t>; <t>`<a s=176>UNIONS</a> {(k:A-&gt;A-&gt;bool) x | x <a s=13>IN</a> t}`</t>; <t>`s:A-&gt;bool`</t>]
+          <a s=162>MATROID_SPAN_PSUBSET_INDEPENDENT</a>) <a s=19>THEN</a>
+    <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a>(<m c=4>SET_RULE</m>
+     <t>`t <a s=8>SUBSET</a> s <a s=12>/\</a> (t <a s=8>SUBSET</a> s <a s=10>==&gt;</a> s' <a s=8>SUBSET</a> t' <a s=12>/\</a> (s <a s=8>SUBSET</a> t <a s=10>==&gt;</a> P))
+      <a s=10>==&gt;</a> (t <a s=118>PSUBSET</a> s <a s=10>==&gt;</a> t' <a s=118>PSUBSET</a> s') <a s=10>==&gt;</a> P`</t>) <a s=19>THEN</a>
+    <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+     [<a s=53>REWRITE_TAC</a>[<a s=181>UNIONS_SUBSET</a>; <a s=182>FORALL_IN_GSPEC</a>] <a s=19>THEN</a>
+      <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=48>SUBSET</a>];
+      <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+    <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+     [<a s=87>FIRST_X_ASSUM</a>(<a s=237>SUBST1_TAC</a> <a s=37>o</a> <a s=43>SYM</a>) <a s=19>THEN</a>
+      <a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a> <a s=19>THEN</a>
+      <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=128>matroid_independent</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+      <a s=53>REWRITE_TAC</a>[<a s=48>SUBSET</a>] <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`x:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+      <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`x:A`</t>) <a s=19>THEN</a>
+      <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+      <a s=87>FIRST_X_ASSUM</a>(<a s=66>MATCH_MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> (<m c=4>SET_RULE</m>
+       <t>`x <a s=13>IN</a> t <a s=10>==&gt;</a> t <a s=8>SUBSET</a> s <a s=10>==&gt;</a> x <a s=13>IN</a> s`</t>)) <a s=19>THEN</a>
+      <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a>
+      <a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=128>matroid_independent</a>]) <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[];
+      <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=238>CARD_LE_SUBSET</a>) <a s=19>THEN</a>
+      <a s=66>MATCH_MP_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=183>IMP_CONJ_ALT</a>] <a s=239>CARD_LE_TRANS</a>) <a s=19>THEN</a>
+      <a s=66>MATCH_MP_TAC</a> <a s=240>CARD_LE_UNIONS</a> <a s=19>THEN</a>
+      <a s=73>ASM_SIMP_TAC</a>[<a s=241>SIMPLE_IMAGE</a>; <a s=242>CARD_LE_IMAGE</a>; <a s=243>FORALL_IN_IMAGE</a>] <a s=19>THEN</a>
+      <a s=73>ASM_SIMP_TAC</a>[<a s=244>CARD_LE_FINITE_INFINITE</a>]]) <k>in</k>
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=159>ASM_CASES_TAC</a> <t>`<a s=14>FINITE</a>(t:A-&gt;bool)`</t> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>;
+                  <a s=245>CARD_LE_CARD</a>];
+    <a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=54>GSYM</a> <a s=246>INFINITE</a>])] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=184>MATROID_INTERMEDIATE_SPAN</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`b:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=239>CARD_LE_TRANS</a> <t>`b:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=238>CARD_LE_SUBSET</a>] <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a href="#L684">lemma</a> <a s=19>THEN</a> <a s=92>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=247>MATROID_INDEPENDENT_CARD_LE_SPANNING</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <v>s</v> <a s=231>&lt;=_c</a> <v>t</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=230>MATROID_INDEPENDENT_CARD_LE_SPAN</a> <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=128>matroid_independent</a>]);;
+
+<k>let</k> <d s=248>MATROID_EQ_SPANS_CARD_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <v>s</v> <a s=249>=_c</a> <v>t</v>`</t>,
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=250>CARD_LE_ANTISYM</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=230>MATROID_INDEPENDENT_CARD_LE_SPAN</a>; <a s=128>matroid_independent</a>;
+            <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=251>MATROID_BASES_CARD_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>t</v> <a s=10>==&gt;</a> <v>s</v> <a s=249>=_c</a> <v>t</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=130>matroid_basis</a>; <a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=248>MATROID_EQ_SPANS_CARD_EQ</a>]);;
+
+<k>let</k> <d s=252>MATROID_INDEPENDENT_SPANNING_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> <v>m</v> <v>t</v> <a s=12>/\</a> <a s=14>FINITE</a> <v>t</v>
+        <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=253>CARD_LE_FINITE</a>; <a s=247>MATROID_INDEPENDENT_CARD_LE_SPANNING</a>]);;
+
+<k>let</k> <d s=254>MATROID_DEPENDENT_FINITARY_MINIMAL</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=134>matroid_dependent</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=134>matroid_dependent</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+                forall <v>t'</v>. <v>t'</v> <a s=118>PSUBSET</a> <v>t</v> <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> <v>t'</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>] <a s=154>MATROID_DEPENDENT_FINITARY</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a>
+    <a s=148>ASSUME_TAC</a> (<a s=119>X_CHOOSE_THEN</a> <t>`u:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)) <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=121>WF_PSUBSET</a>) <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=122>WF</a>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a>
+    <t>`\<v>s</v>:A-&gt;bool. <v>s</v> <a s=8>SUBSET</a> u <a s=12>/\</a> <a s=134>matroid_dependent</a> m <v>s</v>`</t>) <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=123>ANTS_TAC</a> <a s=72>THENL</a> [<a s=92>ASM_MESON_TAC</a>[<a s=56>SUBSET_REFL</a>]; <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a>] <a s=19>THEN</a>
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=64>REPEAT</a>(<a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=92>ASM_MESON_TAC</a>[<a s=125>FINITE_SUBSET</a>; <a s=48>SUBSET</a>]; <a s=86>ALL_TAC</a>]) <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`v:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`v:A-&gt;bool`</t>) <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=132>matroid_dependent</a>] <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=255>MATROID_MINIMALLY_DEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        (<a s=7>!</a><v>t</v>. <v>t</v> <a s=118>PSUBSET</a> <v>s</v> <a s=10>==&gt;</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v>)
+        <a s=10>==&gt;</a> (<a s=134>matroid_dependent</a> <v>m</v> <v>s</v> &lt;=&gt;
+             <a s=16>~</a>(<v>s</v> = {}) <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+             <a s=7>!</a><v>a</v>. <v>a</v> <a s=13>IN</a> <v>s</v> <a s=10>==&gt;</a> <v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=84>DELETE</a> <v>a</v>))`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=142>MATROID_DEPENDENT</a>] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a>  <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`s:A-&gt;bool = {}`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[<a s=144>NOT_IN_EMPTY</a>] <a s=19>THEN</a>
+  <a s=147>EQ_TAC</a> <a s=72>THENL</a> [<a s=86>ALL_TAC</a>; <a s=67>ASM</a> <a s=20>SET_TAC</a>[]] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`b:A`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a>  <t>`a:A`</t> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`a:A = b`</t> <a s=72>THENL</a> [<a s=92>ASM_MESON_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a>
+   [<t>`m:A matroid`</t>; <t>`s <a s=201>DIFF</a> {a:A,b}`</t>; <t>`a:A`</t>; <t>`b:A`</t>] <a s=34>MATROID_SPAN_EXCHANGE</a>) <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`s <a s=84>DELETE</a> (a:A)`</t>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=128>matroid_independent</a>; <m c=4>SET_RULE</m>
+    <t>`s <a s=84>DELETE</a> a <a s=118>PSUBSET</a> s &lt;=&gt; a <a s=13>IN</a> s`</t>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a> <t>`b:A`</t> <a s=37>o</a> <a s=45>CONJUNCT2</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=256>IN_DELETE</a>; <m c=4>SET_RULE</m>
+   <t>`a <a s=13>IN</a> s <a s=12>/\</a> b <a s=13>IN</a> s <a s=12>/\</a> <a s=16>~</a>(a = b)
+    <a s=10>==&gt;</a> a <a s=15>INSERT</a> (s <a s=201>DIFF</a> {a, b}) = s <a s=84>DELETE</a> b <a s=12>/\</a>
+        b <a s=15>INSERT</a>  (s <a s=201>DIFF</a> {a, b}) = s <a s=84>DELETE</a> a`</t>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<m c=4>SET_RULE</m> <t>`s <a s=84>DELETE</a> a <a s=84>DELETE</a> b = s <a s=201>DIFF</a> {a,b}`</t>] <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=257>MATROID_MINIMALLY_DEPENDENT_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=134>matroid_dependent</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+                <a s=134>matroid_dependent</a> <v>m</v> <v>t</v> <a s=12>/\</a> <a s=16>~</a>(<v>t</v> = {}) <a s=12>/\</a>
+                <a s=7>!</a><v>a</v>. <v>a</v> <a s=13>IN</a> <v>t</v> <a s=10>==&gt;</a> <v>a</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> (<v>t</v> <a s=84>DELETE</a> <v>a</v>)`</t>,
+  <a s=155>SMT_TAC</a>[<a s=254>MATROID_DEPENDENT_FINITARY_MINIMAL</a>; <a s=255>MATROID_MINIMALLY_DEPENDENT</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Subspaces, i.e. sets closed under the matroid span operation.             *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=258>matroid_subspace</d> = <m c=3>new_definition</m>
+ <t>`<d s=259>matroid_subspace</d> (m:A matroid) s &lt;=&gt;
+        s <a s=8>SUBSET</a> <a s=26>matroid_set</a> m <a s=12>/\</a> <a s=28>matroid_span</a> m s = s`</t>;;
+
+<k>let</k> <d s=260>MATROID_SUBSPACE_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=259>matroid_subspace</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=258>matroid_subspace</a>]);;
+
+<k>let</k> <d s=261>MATROID_SUBSPACE_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid. <a s=259>matroid_subspace</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=258>matroid_subspace</a>; <a s=56>SUBSET_REFL</a>; <a s=52>MATROID_SPAN_SET</a>]);;
+
+<k>let</k> <d s=262>MATROID_SUBSPACE_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=258>matroid_subspace</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=32>MATROID_SPAN_SPAN</a>]);;
+
+<k>let</k> <d s=263>MATROID_SUBSPACE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=259>matroid_subspace</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <v>s</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=258>matroid_subspace</a>; <a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=264>MATROID_SUBSPACE_INTERS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>f</v>.
+        <a s=16>~</a>(<v>f</v> = {}) <a s=12>/\</a> (<a s=7>!</a><v>s</v>. <v>s</v> <a s=13>IN</a> <v>f</v> <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> (<a s=265>INTERS</a> <v>f</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=263>MATROID_SUBSPACE</a>; <a s=266>SUBSET_INTERS</a>] <a s=19>THEN</a>
+  <a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=258>matroid_subspace</a>]) <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=111>X_GEN_TAC</a> <t>`s:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=44>SPEC</a>  <t>`s:A-&gt;bool`</t>) <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a> (<a s=237>SUBST1_TAC</a> <a s=37>o</a> <a s=43>SYM</a>)) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=267>MATROID_SUBSPACE_INTER</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=259>matroid_subspace</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=259>matroid_subspace</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> (<v>s</v> <a s=62>INTER</a> <v>t</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=268>INTERS_2</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=264>MATROID_SUBSPACE_INTERS</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=269>MATROID_SPAN_INTER_SPANS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=62>INTER</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>) =
+            <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=62>INTER</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=155>SMT_TAC</a>[<a s=32>MATROID_SPAN_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=267>MATROID_SUBSPACE_INTER</a>;
+          <a s=258>matroid_subspace</a>]);;
+
+<k>let</k> <d s=270>MATROID_SUBSPACE_CHAIN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>c</v>.
+        <a s=16>~</a>(<v>c</v> = {}) <a s=12>/\</a>
+        (<a s=7>!</a><v>s</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+        (<a s=7>!</a><v>s</v> <v>t</v>. <v>s</v> <a s=13>IN</a> <v>c</v> <a s=12>/\</a> <v>t</v> <a s=13>IN</a> <v>c</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=175>\/</a> <v>t</v> <a s=8>SUBSET</a> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=259>matroid_subspace</a> <v>m</v> (<a s=176>UNIONS</a> <v>c</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=258>matroid_subspace</a>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=180>MATROID_SPAN_CHAIN</a>] <a s=19>THEN</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=271>MATROID_SPAN_SUBSPACE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> <a s=12>/\</a> <a s=259>matroid_subspace</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <v>s</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=51>MATROID_SPAN_MINIMAL</a>; <a s=258>matroid_subspace</a>]);;
+
+<k>let</k> <d s=272>MATROID_SPAN_EQ_SELF</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=28>matroid_span</a> <v>m</v> <v>s</v> = <v>s</v> &lt;=&gt; <a s=259>matroid_subspace</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=258>matroid_subspace</a>]);;
+
+<k>let</k> <d s=273>MATROID_SPAN_OF_SUBSPACE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=259>matroid_subspace</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <v>s</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=258>matroid_subspace</a>]);;
+
+<k>let</k> <d s=274>MATROID_SPAN_SUBSET_SUBSPACE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <a s=259>matroid_subspace</a> <v>m</v> <v>t</v> <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=258>matroid_subspace</a>; <a s=31>MATROID_SPAN_MONO</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Sub-matroids                                                              *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=275>submatroid</d> = <m c=3>new_definition</m>
+ <t>`<d s=276>submatroid</d> (m:A matroid) s =
+        matroid(<a s=28>matroid_span</a> m (<a s=26>matroid_set</a> m <a s=62>INTER</a> s),<a s=28>matroid_span</a> m)`</t>;;
+
+<k>let</k> <d s=277>SUBMATROID_GEN</d> = <m c=1>prove</m>
+ (<t>`(<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool. <a s=26>matroid_set</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) =
+                  <a s=28>matroid_span</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v> <a s=62>INTER</a> <v>s</v>)) <a s=12>/\</a>
+   (<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool. <a s=28>matroid_span</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=278>AND_FORALL_THM</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=202>GEN_REWRITE_TAC</a> (<a s=279>BINOP_CONV</a> <a s=37>o</a> <a s=280>LAND_CONV</a> <a s=37>o</a> <a s=281>ONCE_DEPTH_CONV</a>)
+   [<a s=22>matroid_set</a>; <a s=27>matroid_span</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=282>PAIR_EQ</a>; <a s=275>submatroid</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a>(<a s=45>CONJUNCT2</a> <a s=2>matroid_tybij</a>)] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`<a s=26>matroid_set</a> m <a s=62>INTER</a> s:A-&gt;bool`</t>]
+        <a s=29>MATROID_SPAN_SUBSET</a>) <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=283>INTER_SUBSET</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=72>THENL</a>
+   [<a s=66>MATCH_MP_TAC</a> <a s=51>MATROID_SPAN_MINIMAL</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=30>MATROID_SPAN_SUPERSET</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=32>MATROID_SPAN_SPAN</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=33>MATROID_SPAN_FINITARY</a>;
+    <a s=66>MATCH_MP_TAC</a> <a s=34>MATROID_SPAN_EXCHANGE</a>] <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=284>SUBMATROID</d> = <m c=1>prove</m>
+ (<t>`(<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <a s=259>matroid_subspace</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <a s=26>matroid_set</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) = <v>s</v>) <a s=12>/\</a>
+   (<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool. <a s=28>matroid_span</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=277>SUBMATROID_GEN</a>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=258>matroid_subspace</a>; <m c=4>SET_RULE</m> <t>`s <a s=8>SUBSET</a> u <a s=10>==&gt;</a> u <a s=62>INTER</a> s = s`</t>]);;
+
+<k>let</k> <d s=285>SUBMATROID_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=276>submatroid</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>) = <a s=276>submatroid</a> <v>m</v> <v>s</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=275>submatroid</a>; <a s=32>MATROID_SPAN_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>;
+           <m c=4>SET_RULE</m> <t>`t <a s=8>SUBSET</a> s <a s=10>==&gt;</a> s <a s=62>INTER</a> t = t`</t>]);;
+
+<k>let</k> <d s=286>SUBMATROID_SUBSET</d> = <m c=1>prove</m>
+ (<t>`(<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=26>matroid_set</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+   (<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool. <a s=28>matroid_span</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=285>SUBMATROID_SPAN</a>; <a s=284>SUBMATROID</a>; <a s=262>MATROID_SUBSPACE_SPAN</a>]);;
+
+<k>let</k> <d s=287>SUBMATROID_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid. <a s=276>submatroid</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>) = <v>m</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=275>submatroid</a>; <a s=288>INTER_IDEMPOT</a>; <a s=52>MATROID_SPAN_SET</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=22>matroid_set</a>; <a s=27>matroid_span</a>; <a s=289>PAIR</a>; <a s=40>CONJUNCT1</a> <a s=2>matroid_tybij</a>]);;
+
+<k>let</k> <d s=290>MATROID_INDEPENDENT_SUBMATROID</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=129>matroid_independent</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) <v>b</v> &lt;=&gt;
+             <v>b</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=128>matroid_independent</a>; <a s=286>SUBMATROID_SUBSET</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=291>MATROID_SPANNING_SUBMATROID</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+       <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+       <a s=10>==&gt;</a> (<a s=127>matroid_spanning</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) <v>b</v> &lt;=&gt;
+            <v>b</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=126>matroid_spanning</a>; <a s=286>SUBMATROID_SUBSET</a>]);;
+
+<k>let</k> <d s=292>MATROID_SPANNING_SUBMATROID_SELF</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+       <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=10>==&gt;</a> <a s=127>matroid_spanning</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) <v>s</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=291>MATROID_SPANNING_SUBMATROID</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=293>MATROID_BASIS_SUBMATROID</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+       <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+       <a s=10>==&gt;</a> (<a s=131>matroid_basis</a> (<a s=276>submatroid</a> <v>m</v> <v>s</v>) <v>b</v> &lt;=&gt;
+            <v>b</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+            <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+            <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=130>matroid_basis</a>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=290>MATROID_INDEPENDENT_SUBMATROID</a>; <a s=291>MATROID_SPANNING_SUBMATROID</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=294>MATROID_SUBSET_CONTAINS_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+                <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=292>MATROID_SPANNING_SUBMATROID_SELF</a>) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=191>MATROID_SPANNING_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=293>MATROID_BASIS_SUBMATROID</a>] <a s=19>THEN</a> <a s=47>MESON_TAC</a>[]);;
+
+<k>let</k> <d s=295>MATROID_STEINITZ_EXCHANGE_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t'</v>. <v>t'</v> <a s=199>HAS_SIZE</a> (<a s=200>CARD</a> <v>t</v>) <a s=12>/\</a>
+                 <v>s</v> <a s=8>SUBSET</a> <v>t'</v> <a s=12>/\</a>
+                 <v>t'</v> <a s=8>SUBSET</a> (<v>s</v> <a s=69>UNION</a> <v>t</v>) <a s=12>/\</a>
+                 <a s=28>matroid_span</a> <v>m</v> <v>t'</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`<a s=276>submatroid</a> m (t:A-&gt;bool)`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+        <a s=188>MATROID_INTERMEDIATE_BASIS</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=290>MATROID_INDEPENDENT_SUBMATROID</a>; <a s=284>SUBMATROID</a>; <a s=130>matroid_basis</a>;
+               <a s=291>MATROID_SPANNING_SUBMATROID</a>; <a s=30>MATROID_SPAN_SUPERSET</a>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=166>SPECL</a> [<t>`<a s=200>CARD</a>(t:A-&gt;bool)`</t>; <t>`b:A-&gt;bool`</t>; <t>`s <a s=69>UNION</a> t:A-&gt;bool`</t>]
+        <a s=296>CHOOSE_SUBSET_BETWEEN</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=224>CARD_SUBSET</a>; <a s=78>SUBSET_UNION</a>] <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>];
+    <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`u:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=70>SUBSET_ANTISYM</a> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+     <a s=89>MATROID_SPAN_UNION_EQ</a>) <a s=19>THEN</a>
+    <a s=73>ASM_SIMP_TAC</a>[<a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>] <a s=19>THEN</a>
+    <a s=112>DISCH_THEN</a>(<a s=237>SUBST1_TAC</a> <a s=37>o</a> <a s=43>SYM</a>);
+    <a s=87>FIRST_X_ASSUM</a>(<k>fun</k> th -&gt; <a s=202>GEN_REWRITE_TAC</a> <a s=280>LAND_CONV</a> [<a s=43>SYM</a> <a href="#L1028">th</a>])] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=80>ASM_SMT_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=297>MATROID_STEINITZ_EXCHANGE_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=14>FINITE</a> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t'</v>. <v>t'</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <a s=200>CARD</a>(<v>t'</v>) <m c=10>+</m> <a s=200>CARD</a> <v>s</v> = <a s=200>CARD</a> <v>t</v> <a s=12>/\</a>
+                 <a s=28>matroid_span</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t'</v>) = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:(A)matroid`</t>; <t>`s:A-&gt;bool`</t>;<t>`t:A-&gt;bool`</t>]
+   <a s=198>MATROID_STEINITZ_EXCHANGE</a>) <a s=19>THEN</a>
+  <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>];
+    <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`u:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)] <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`t <a s=201>DIFF</a> u:A-&gt;bool`</t> <a s=19>THEN</a> <a s=94>ONCE_REWRITE_TAC</a>[<a s=298>UNION_COMM</a>] <a s=19>THEN</a>
+  <a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=204>HAS_SIZE</a>]) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=299>SUBSET_DIFF</a>; <a s=300>CARD_DIFF</a>; <a s=301>FINITE_DIFF</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=302>SUB_ADD</a> <a s=19>THEN</a> <a s=92>ASM_MESON_TAC</a>[<a s=224>CARD_SUBSET</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Finite-dimensionality and dimension, both of whole matroid and a subset.  *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=303>matroid_finite_dimensional</d> = <a s=133>define</a>
+ <t>`<d s=304>matroid_finite_dimensional</d> (m:A matroid) &lt;=&gt;
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> m <v>b</v>`</t>;;
+
+<k>let</k> <d s=305>matroid_dimension</d> = <a s=133>define</a>
+ <t>`<d s=306>matroid_dimension</d> (m:A matroid) =
+        @<v>n</v>. <a s=7>!</a><v>b</v>. <a s=131>matroid_basis</a> m <v>b</v> <a s=10>==&gt;</a> <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v>`</t>;;
+
+<k>let</k> <d s=307>matroid_finite_dim</d> = <a s=133>define</a>
+ <t>`<d s=308>matroid_finite_dim</d> (m:A matroid) s &lt;=&gt;
+        s <a s=8>SUBSET</a> <a s=26>matroid_set</a> m <a s=12>/\</a>
+        <a s=304>matroid_finite_dimensional</a>(<a s=276>submatroid</a> m s)`</t>;;
+
+<k>let</k> <d s=309>matroid_dim</d> = <a s=133>define</a>
+ <t>`<d s=310>matroid_dim</d> (m:A matroid) s = <a s=306>matroid_dimension</a>(<a s=276>submatroid</a> m s)`</t>;;
+
+<k>let</k> <d s=311>MATROID_FINITE_DIM_IMP_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>. <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=307>matroid_finite_dim</a>]);;
+
+<k>let</k> <d s=312>MATROID_FINITE_DIM_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid).
+    <a s=308>matroid_finite_dim</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>) = <a s=304>matroid_finite_dimensional</a> <v>m</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=307>matroid_finite_dim</a>; <a s=287>SUBMATROID_SET</a>; <a s=56>SUBSET_REFL</a>]);;
+
+<k>let</k> <d s=313>MATROID_DIM_SET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid).
+      <a s=310>matroid_dim</a> <v>m</v> (<a s=26>matroid_set</a> <v>m</v>) = <a s=306>matroid_dimension</a> <v>m</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=309>matroid_dim</a>; <a s=287>SUBMATROID_SET</a>]);;
+
+<k>let</k> <d s=314>MATROID_FINITE_DIM_SPAN_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=307>matroid_finite_dim</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=285>SUBMATROID_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=315>MATROID_FINITE_DIM_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=308>matroid_finite_dim</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>) &lt;=&gt;
+             <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=314>MATROID_FINITE_DIM_SPAN_EQ</a>]);;
+
+<k>let</k> <d s=316>MATROID_DIM_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>) = <a s=310>matroid_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=309>matroid_dim</a>; <a s=285>SUBMATROID_SPAN</a>]);;
+
+<k>let</k> <d s=317>MATROID_FINITE_DIMENSIONAL</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid).
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> &lt;=&gt;
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a>
+            <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+            <a s=26>matroid_set</a> <v>m</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=303>matroid_finite_dimensional</a>; <a s=126>matroid_spanning</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=59>MATROID_SPAN_EQ_SET</a>]);;
+
+<k>let</k> <d s=318>MATROID_FINITE_DIMENSIONAL_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid).
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> &lt;=&gt;
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=303>matroid_finite_dimensional</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=191>MATROID_SPANNING_CONTAINS_BASIS</a>; <a s=125>FINITE_SUBSET</a>;
+            <a s=130>matroid_basis</a>]);;
+
+<k>let</k> <d s=319>MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a> <a s=127>matroid_spanning</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=191>MATROID_SPANNING_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=178>RULE_ASSUM_TAC</a>(<a s=39>REWRITE_RULE</a>[<a s=318>MATROID_FINITE_DIMENSIONAL_BASIS</a>]) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=228>MATROID_BASES_FINITE</a>]);;
+
+<k>let</k> <d s=320>MATROID_FINITE_DIMENSIONAL_ANY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> (<a s=304>matroid_finite_dimensional</a> (<v>m</v>:A matroid) &lt;=&gt; <a s=14>FINITE</a> <v>b</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=318>MATROID_FINITE_DIMENSIONAL_BASIS</a>; <a s=228>MATROID_BASES_FINITE</a>;
+             <a s=190>MATROID_BASIS_EXISTS</a>]);;
+
+<k>let</k> [<d s=321>MATROID_FINITE_DIM</d>; <d s=322>MATROID_FINITE_DIM_SUBSET</d>; <d s=323>MATROID_FINITE_DIM_BASIS</d>] =
+    (<a s=38>CONJUNCTS</a> <a s=37>o</a> <m c=1>prove</m>)
+ (<t>`(<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>) <a s=12>/\</a>
+   (<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>) <a s=12>/\</a>
+   (<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=6>?</a><v>b</v>. <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a>
+            <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+            <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+            <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=278>AND_FORALL_THM</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a>(<m c=5>TAUT</m>
+   <t>`(s <a s=10>==&gt;</a> r) <a s=12>/\</a> (r <a s=10>==&gt;</a> p) <a s=12>/\</a> (p <a s=10>==&gt;</a> q) <a s=12>/\</a> (q <a s=10>==&gt;</a> s)
+    <a s=10>==&gt;</a> (p &lt;=&gt; q) <a s=12>/\</a> (p &lt;=&gt; r) <a s=12>/\</a> (p &lt;=&gt; s)`</t>) <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=41>ONCE_REWRITE_RULE</a>[<m c=5>TAUT</m> <t>`p <a s=12>/\</a> q &lt;=&gt; <a s=16>~</a>(p <a s=10>==&gt;</a> <a s=16>~</a>q)`</t>]
+    <a s=307>matroid_finite_dim</a>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=303>matroid_finite_dimensional</a>; <a s=286>SUBMATROID_SUBSET</a>;
+           <a s=291>MATROID_SPANNING_SUBMATROID</a>] <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=173>NOT_IMP</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SUBSET_ANTISYM_EQ</a>] <a s=19>THEN</a>
+    <a s=47>MESON_TAC</a>[<a s=51>MATROID_SPAN_MINIMAL</a>; <a s=30>MATROID_SPAN_SUPERSET</a>; <a s=50>SUBSET_TRANS</a>];
+    <a s=47>MESON_TAC</a>[<a s=49>SUBSET_MATROID_SPAN</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=48>SUBSET</a>];
+    <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`c:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a>(<m c=5>TAUT</m> <t>`p <a s=12>/\</a> (p <a s=10>==&gt;</a> q) <a s=10>==&gt;</a> p <a s=12>/\</a> q`</t>) <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>]; <a s=103>DISCH_TAC</a>] <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=294>MATROID_SUBSET_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`b:A-&gt;bool`</t>; <t>`c:A-&gt;bool`</t>]
+        <a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>) <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=324>MATROID_FINITE_DIMENSIONAL_DIM</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=155>SMT_TAC</a>[<a s=321>MATROID_FINITE_DIM</a>; <a s=303>matroid_finite_dimensional</a>; <a s=126>matroid_spanning</a>]);;
+
+<k>let</k> <d s=325>FINITE_IMP_MATROID_FINITE_DIM</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=10>==&gt;</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=321>MATROID_FINITE_DIM</a>] <a s=19>THEN</a> <a s=47>MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=326>MATROID_FINITE_DIM_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <a s=14>FINITE</a> <v>s</v> <a s=10>==&gt;</a> (<a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt; <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=307>matroid_finite_dim</a>; <a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>]);;
+
+<k>let</k> <d s=327>MATROID_FINITE_DIM_EMPTY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid. <a s=308>matroid_finite_dim</a> <v>m</v> {}`</t>,
+  <a s=58>SIMP_TAC</a>[<a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>; <a s=105>EMPTY_SUBSET</a>; <a s=109>FINITE_EMPTY</a>]);;
+
+<k>let</k> <d s=328>MATROID_FINITE_DIM_MONO</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>t</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=10>==&gt;</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=321>MATROID_FINITE_DIM</a>] <a s=19>THEN</a> <a s=20>SET_TAC</a>[]);;
+
+<k>let</k> <d s=329>MATROID_FINITE_DIM_UNION</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <a s=308>matroid_finite_dim</a> <v>m</v> (<v>s</v> <a s=69>UNION</a> <v>t</v>) &lt;=&gt;
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=147>EQ_TAC</a> <a s=72>THENL</a>
+   [<a s=47>MESON_TAC</a>[<a s=328>MATROID_FINITE_DIM_MONO</a>; <a s=78>SUBSET_UNION</a>];
+    <a s=53>REWRITE_TAC</a>[<a s=321>MATROID_FINITE_DIM</a>]] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a>
+   (<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)
+   (<a s=119>X_CHOOSE_THEN</a> <t>`c:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>)) <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`b <a s=69>UNION</a> c:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=77>UNION_SUBSET</a>; <a s=116>FINITE_UNION</a>] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=19>THEN</a>
+  <a s=80>ASM_SMT_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=77>UNION_SUBSET</a>; <a s=50>SUBSET_TRANS</a>; <a s=78>SUBSET_UNION</a>]);;
+
+<k>let</k> <d s=330>MATROID_FINITE_DIM_INSERT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>x</v>:A.
+        <a s=308>matroid_finite_dim</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>) &lt;=&gt;
+        <v>x</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=94>ONCE_REWRITE_TAC</a>[<m c=4>SET_RULE</m><t>`a <a s=15>INSERT</a> s = {a} <a s=69>UNION</a> s`</t>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=329>MATROID_FINITE_DIM_UNION</a>; <a s=326>MATROID_FINITE_DIM_FINITE</a>; <a s=331>FINITE_SING</a>;
+           <a s=95>SING_SUBSET</a>]);;
+
+<k>let</k> <d s=332>MATROID_DIMENSION_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid.
+        <a s=306>matroid_dimension</a> <v>m</v> = @<v>n</v>. <a s=6>?</a><v>b</v>. <a s=131>matroid_basis</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v>`</t>,
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=305>matroid_dimension</a>] <a s=19>THEN</a>
+  <a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=202>GEN_REWRITE_TAC</a> <a s=164>I</a> [<a s=42>FUN_EQ_THM</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=229>MATROID_BASES_SIZE</a>; <a s=190>MATROID_BASIS_EXISTS</a>]);;
+
+<k>let</k> <d s=333>MATROID_DIM_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=310>matroid_dim</a> <v>m</v> <v>s</v> =
+             @<v>n</v>. <a s=6>?</a><v>b</v>. <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+                     <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                     <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+                     <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=309>matroid_dim</a>; <a s=332>MATROID_DIMENSION_ALT</a>] <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=293>MATROID_BASIS_SUBMATROID</a>] <a s=19>THEN</a>
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=202>GEN_REWRITE_TAC</a> <a s=164>I</a> [<a s=42>FUN_EQ_THM</a>] <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=294>MATROID_SUBSET_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=226>MATROID_EQ_SPANS_SIZE</a>; <a s=30>MATROID_SPAN_SUPERSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=334>MATROID_DIM_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> (<a s=310>matroid_dim</a> <v>m</v> <v>s</v> =
+             @<v>n</v>. <a s=6>?</a><v>b</v>. <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+                     <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                     <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                     <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v>)`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=73>ASM_SIMP_TAC</a>[<a s=333>MATROID_DIM_BASIS</a>] <a s=19>THEN</a>
+  <a s=335>REPLICATE_TAC</a> 2 (<a s=153>AP_TERM_TAC</a> <a s=19>THEN</a> <a s=336>ABS_TAC</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=57>MATROID_SPAN_EQ</a>; <a s=51>MATROID_SPAN_MINIMAL</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=337>MATROID_DIMENSION_UNIQUE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v> <v>n</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v> <a s=10>==&gt;</a> <a s=306>matroid_dimension</a> <v>m</v> = <v>n</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=305>matroid_dimension</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=229>MATROID_BASES_SIZE</a>; <a s=204>HAS_SIZE</a>]);;
+
+<k>let</k> <d s=338>MATROID_DIMENSION_EQ_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v>.
+        <a s=131>matroid_basis</a> <v>m</v> <v>b</v> <a s=12>/\</a> <a s=14>FINITE</a> <v>b</v> <a s=10>==&gt;</a> <a s=306>matroid_dimension</a> <v>m</v> = <a s=200>CARD</a> <v>b</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=337>MATROID_DIMENSION_UNIQUE</a>; <a s=204>HAS_SIZE</a>]);;
+
+<k>let</k> <d s=339>MATROID_BASIS_SMALL_SPANNING</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a>
+        <a s=127>matroid_spanning</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+        <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=200>CARD</a> <v>s</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=131>matroid_basis</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=191>MATROID_SPANNING_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=338>MATROID_DIMENSION_EQ_CARD</a>; <a s=125>FINITE_SUBSET</a>; <a s=340>CARD_SUBSET_LE</a>]);;
+
+<k>let</k> <d s=341>MATROID_DIM_UNIQUE_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v> <v>n</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=309>matroid_dim</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=337>MATROID_DIMENSION_UNIQUE</a> <a s=19>THEN</a> <m c=2>EXISTS_TAC</m> <t>`b:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=233>SUBGOAL_THEN</a> <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=148>ASSUME_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=50>SUBSET_TRANS</a>];
+    <a s=73>ASM_SIMP_TAC</a>[<a s=293>MATROID_BASIS_SUBMATROID</a>]] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=342>MATROID_DIM_UNIQUE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v> <v>n</v>.
+        <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <v>n</v>`</t>,
+  <a s=155>SMT_TAC</a>[<a s=341>MATROID_DIM_UNIQUE_ALT</a>; <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>;
+          <a s=57>MATROID_SPAN_EQ</a>; <a s=29>MATROID_SPAN_SUBSET</a>]);;
+
+<k>let</k> <d s=343>MATROID_SPAN_DIM_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <v>t</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <a s=310>matroid_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=316>MATROID_DIM_SPAN</a>]);;
+
+<k>let</k> <d s=344>MATROID_SPAN_INSERT_REFL</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>x</v>:A.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>) = <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=93>MATROID_SPAN_INSERT_EQ</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=48>SUBSET</a>]);;
+
+<k>let</k> <d s=345>MATROID_BASIS_EXISTS_DIMENSION</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> &lt;=&gt;
+        <a s=6>?</a><v>b</v>. <v>b</v> <a s=199>HAS_SIZE</a> <a s=306>matroid_dimension</a> <v>m</v> <a s=12>/\</a> <a s=131>matroid_basis</a> <v>m</v> <v>b</v>`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=318>MATROID_FINITE_DIMENSIONAL_BASIS</a>; <a s=204>HAS_SIZE</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=337>MATROID_DIMENSION_UNIQUE</a>; <a s=204>HAS_SIZE</a>]);;
+
+<k>let</k> <d s=346>MATROID_BASIS_EXISTS_DIM</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=6>?</a><v>b</v>. <v>b</v> <a s=199>HAS_SIZE</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+            <v>b</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+            <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+            <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=307>matroid_finite_dim</a>] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=345>MATROID_BASIS_EXISTS_DIMENSION</a>; <a s=293>MATROID_BASIS_SUBMATROID</a>] <a s=19>THEN</a>
+  <a s=47>MESON_TAC</a>[<a s=309>matroid_dim</a>]);;
+
+<k>let</k> <d s=347>MATROID_CONTAINS_BASIS_DIM</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=6>?</a><v>b</v>. <v>b</v> <a s=199>HAS_SIZE</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+            <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a>
+            <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+            <a s=28>matroid_span</a> <v>m</v> <v>b</v> = <a s=28>matroid_span</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=323>MATROID_FINITE_DIM_BASIS</a>; <a s=204>HAS_SIZE</a>] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=341>MATROID_DIM_UNIQUE_ALT</a>; <a s=204>HAS_SIZE</a>; <a s=48>SUBSET</a>]);;
+
+<k>let</k> <d s=348>MATROID_DIM_EQ_CARD_GEN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <a s=200>CARD</a> <v>b</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=342>MATROID_DIM_UNIQUE</a>; <a s=204>HAS_SIZE</a>]);;
+
+<k>let</k> <d s=349>MATROID_DIM_EQ_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v>.
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>b</v> = <a s=200>CARD</a> <v>b</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=348>MATROID_DIM_EQ_CARD_GEN</a>; <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>;
+            <a s=56>SUBSET_REFL</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=350>MATROID_DIMENSION_LE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v> <v>n</v>.
+        <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=26>matroid_set</a> <v>m</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <v>n</v>
+        <a s=10>==&gt;</a> <a s=306>matroid_dimension</a> <v>m</v> <m c=8>&lt;=</m> <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=294>MATROID_SUBSET_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`c:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=351>LE_TRANS</a> <t>`<a s=200>CARD</a>(c:A-&gt;bool)`</t> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=66>MATCH_MP_TAC</a> <a s=352>EQ_IMP_LE</a>; <a s=92>ASM_MESON_TAC</a>[<a s=224>CARD_SUBSET</a>; <a s=351>LE_TRANS</a>]] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=337>MATROID_DIMENSION_UNIQUE</a> <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`c:A-&gt;bool`</t> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[<a s=130>matroid_basis</a>; <a s=204>HAS_SIZE</a>] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=139>MATROID_SPANNING_ALT</a>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=125>FINITE_SUBSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=353>MATROID_DIMENSION_FINITE_LE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v> <v>n</v>.
+        <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=26>matroid_set</a> <v>m</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <v>n</v>
+        <a s=10>==&gt;</a> <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a> <a s=306>matroid_dimension</a> <v>m</v> <m c=8>&lt;=</m> <v>n</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=350>MATROID_DIMENSION_LE</a>; <a s=317>MATROID_FINITE_DIMENSIONAL</a>]);;
+
+<k>let</k> <d s=354>MATROID_DIMENSION_LE_INDEPENDENT_BOUND</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>n</v>.
+        (<a s=7>!</a><v>s</v>. <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=200>CARD</a> <v>s</v> <m c=8>&lt;=</m> <v>n</v>)
+        <a s=10>==&gt;</a> <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a> <a s=306>matroid_dimension</a> <v>m</v> <m c=8>&lt;=</m> <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=185>ISPEC</a> <t>`m:A matroid`</t> <a s=190>MATROID_BASIS_EXISTS</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=318>MATROID_FINITE_DIMENSIONAL_BASIS</a>; <a s=338>MATROID_DIMENSION_EQ_CARD</a>;
+                <a s=130>matroid_basis</a>]);;
+
+<k>let</k> <d s=355>MATROID_DIM_LE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v> <v>n</v>.
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <v>n</v> <a s=12>/\</a>
+        <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=233>SUBGOAL_THEN</a> <t>`(s:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=148>ASSUME_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=50>SUBSET_TRANS</a>];
+    <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=294>MATROID_SUBSET_CONTAINS_BASIS</a>)] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`c:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`c:A-&gt;bool`</t>; <t>`b:A-&gt;bool`</t>]
+          <a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>) <a s=19>THEN</a>
+  <a s=123>ANTS_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=65>STRIP_TAC</a>] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`c:A-&gt;bool`</t>]
+         <a s=348>MATROID_DIM_EQ_CARD_GEN</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>] <a s=19>THEN</a> <a s=356>ASM_ARITH_TAC</a>);;
+
+<k>let</k> <d s=357>MATROID_DIM_FINITE_LE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v> <v>n</v>.
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <v>n</v> <a s=12>/\</a>
+        <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <v>n</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=355>MATROID_DIM_LE</a>; <a s=321>MATROID_FINITE_DIM</a>]);;
+
+<k>let</k> <d s=358>MATROID_DIM_LE_CARD_GEN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a>
+        <v>b</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>b</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=355>MATROID_DIM_LE</a>; <a s=359>LE_REFL</a>; <a s=204>HAS_SIZE</a>]);;
+
+<k>let</k> <d s=360>MATROID_DIM_LE_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=358>MATROID_DIM_LE_CARD_GEN</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=361>MATROID_DIMENSION_GE_FINITE_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>`</t>,
+  <a s=80>ASM_SMT_TAC</a>[<a s=213>MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE</a>; <a s=130>matroid_basis</a>;
+                <a s=318>MATROID_FINITE_DIMENSIONAL_BASIS</a>; <a s=126>matroid_spanning</a>;
+                <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>; <a s=338>MATROID_DIMENSION_EQ_CARD</a>]);;
+
+<k>let</k> <d s=362>MATROID_BASIS_LARGE_INDEPENDENT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=306>matroid_dimension</a> <v>m</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>s</v>
+        <a s=10>==&gt;</a> <a s=131>matroid_basis</a> <v>m</v> <v>s</v>`</t>,
+  <a s=155>SMT_TAC</a>[<a s=340>CARD_SUBSET_LE</a>; <a s=361>MATROID_DIMENSION_GE_FINITE_CARD</a>;
+          <a s=189>MATROID_INDEPENDENT_EXTENDS_TO_BASIS</a>; <a s=130>matroid_basis</a>]);;
+
+<k>let</k> <d s=363>MATROID_DIMENSION_GE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v> <v>n</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a>
+        <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+        <v>n</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>b</v>
+        <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=361>MATROID_DIMENSION_GE_FINITE_CARD</a>; <a s=351>LE_TRANS</a>]);;
+
+<k>let</k> <d s=364>MATROID_DIMENSION_GE_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>b</v>.
+        <a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v>
+        <a s=10>==&gt;</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=361>MATROID_DIMENSION_GE_FINITE_CARD</a>]);;
+
+<k>let</k> <d s=365>MATROID_DIM_GE_FINITE_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <v>s</v>
+        <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>b</v> <a s=12>/\</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=309>matroid_dim</a>] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=361>MATROID_DIMENSION_GE_FINITE_CARD</a> <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=307>matroid_finite_dim</a>; <a s=290>MATROID_INDEPENDENT_SUBMATROID</a>;
+                <a s=30>MATROID_SPAN_SUPERSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=366>MATROID_DIM_GE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v> <v>n</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+        <v>b</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <v>n</v> <m c=8>&lt;=</m> <a s=200>CARD</a> <v>b</v>
+        <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=365>MATROID_DIM_GE_FINITE_CARD</a>; <a s=351>LE_TRANS</a>]);;
+
+<k>let</k> <d s=367>MATROID_DIM_GE_CARD_GEN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>b</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a> <v>b</v> <a s=8>SUBSET</a> <v>s</v>
+        <a s=10>==&gt;</a> <a s=200>CARD</a> <v>b</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=365>MATROID_DIM_GE_FINITE_CARD</a>; <a s=351>LE_TRANS</a>]);;
+
+<k>let</k> <d s=368>MATROID_DIM_GE_CARD</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=200>CARD</a> <v>s</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=367>MATROID_DIM_GE_CARD_GEN</a>; <a s=56>SUBSET_REFL</a>]);;
+
+<k>let</k> <d s=369>FINITE_IMP_MATROID_FINITE_DIM_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=308>matroid_finite_dim</a> <v>m</v> (<a s=28>matroid_span</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=47>MESON_TAC</a>[<a s=315>MATROID_FINITE_DIM_SPAN</a>; <a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>]);;
+
+<k>let</k> <d s=370>MATROID_INDEPENDENT_IMP_FINITE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=14>FINITE</a> <v>s</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=365>MATROID_DIM_GE_FINITE_CARD</a>; <a s=56>SUBSET_REFL</a>]);;
+
+<k>let</k> <d s=371>MATROID_DIM_EQ_FINITE_CARD_EQ</d>,<d s=372>MATROID_DIM_GE_FINITE_CARD_EQ</d> =
+ (<a s=373>CONJ_PAIR</a> <a s=37>o</a> <m c=1>prove</m>)
+ (<t>`(<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <a s=200>CARD</a> <v>s</v> &lt;=&gt;
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>) <a s=12>/\</a>
+   (<a s=7>!</a><v>m</v> <v>s</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=14>FINITE</a> <v>s</v> <a s=12>/\</a> <a s=200>CARD</a> <v>s</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> &lt;=&gt;
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>s</v>)`</t>,
+  <a s=53>REWRITE_TAC</a>[<a s=278>AND_FORALL_THM</a>] <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a>(<m c=5>TAUT</m>
+   <t>`(p <a s=10>==&gt;</a> q) <a s=12>/\</a> (r <a s=10>==&gt;</a> p) <a s=12>/\</a> (q <a s=10>==&gt;</a> r) <a s=10>==&gt;</a> (p &lt;=&gt; r) <a s=12>/\</a> (q &lt;=&gt; r)`</t>) <a s=19>THEN</a>
+  <a s=58>SIMP_TAC</a>[<a s=359>LE_REFL</a>] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=47>MESON_TAC</a>[<a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>; <a s=370>MATROID_INDEPENDENT_IMP_FINITE</a>;
+              <a s=56>SUBSET_REFL</a>; <a s=349>MATROID_DIM_EQ_CARD</a>];
+    <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=73>ASM_SIMP_TAC</a>[<a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>]] <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`<a s=276>submatroid</a> m (s:A-&gt;bool)`</t>; <t>`s:A-&gt;bool`</t>]
+        <a s=172>MATROID_BASIS_EQ_MINIMAL_SPANNING</a>) <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=293>MATROID_BASIS_SUBMATROID</a>; <a s=291>MATROID_SPANNING_SUBMATROID</a>;
+               <a s=30>MATROID_SPAN_SUPERSET</a>] <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=374>K</a> <a s=86>ALL_TAC</a>) <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`t:A-&gt;bool`</t> <a s=19>THEN</a> <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`t:A-&gt;bool`</t>]
+    <a s=358>MATROID_DIM_LE_CARD_GEN</a>) <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=48>SUBSET</a>; <a s=375>PSUBSET</a>; <a s=125>FINITE_SUBSET</a>;
+                <a s=376>CARD_PSUBSET</a>; <a s=377>NOT_LT</a>; <a s=351>LE_TRANS</a>]);;
+
+<k>let</k> <d s=378>MATROID_DIM_EMPTY</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v>:A matroid. <a s=310>matroid_dim</a> <v>m</v> {} = 0`</t>,
+  <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=342>MATROID_DIM_UNIQUE</a> <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`{}:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=143>MATROID_INDEPENDENT_EMPTY</a>; <a s=204>HAS_SIZE</a>; <a s=379>FINITE_RULES</a>; <a s=212>CARD_CLAUSES</a>;
+              <a s=105>EMPTY_SUBSET</a>]);;
+
+<k>let</k> <d s=380>MATROID_DIM_INSERT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>x</v>:A.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <v>x</v> <a s=13>IN</a> <a s=26>matroid_set</a> <v>m</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> (<v>x</v> <a s=15>INSERT</a> <v>s</v>) =
+            if <v>x</v> <a s=13>IN</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> then <a s=310>matroid_dim</a> <v>m</v> <v>s</v>
+            else <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=10>+</m> 1`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=157>COND_CASES_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=344>MATROID_SPAN_INSERT_REFL</a>; <a s=343>MATROID_SPAN_DIM_EQ</a>;
+                  <a s=106>INSERT_SUBSET</a>; <a s=29>MATROID_SPAN_SUBSET</a>; <a s=48>SUBSET</a>];
+    <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=347>MATROID_CONTAINS_BASIS_DIM</a>])] <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=115>LEFT_IMP_EXISTS_THM</a>; <a s=204>HAS_SIZE</a>] <a s=19>THEN</a>
+  <a s=111>X_GEN_TAC</a> <t>`b:A-&gt;bool`</t> <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=342>MATROID_DIM_UNIQUE</a> <a s=19>THEN</a> <m c=2>EXISTS_TAC</m> <t>`(x:A) <a s=15>INSERT</a> b`</t> <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=204>HAS_SIZE</a>; <a s=149>FINITE_INSERT</a>; <a s=156>MATROID_INDEPENDENT_INSERT</a>] <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=212>CARD_CLAUSES</a>; <a s=106>INSERT_SUBSET</a>] <a s=19>THEN</a>
+  <a s=157>COND_CASES_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=48>SUBSET</a>]; <a s=53>REWRITE_TAC</a>[<a s=381>ADD1</a>]] <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=66>MATCH_MP_TAC</a> <a s=46>MATROID_SPAN_INC</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=50>SUBSET_TRANS</a> <t>`<a s=28>matroid_span</a> m b:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=73>ASM_SIMP_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>];
+    <a s=66>MATCH_MP_TAC</a> <a s=31>MATROID_SPAN_MONO</a> <a s=19>THEN</a> <a s=67>ASM</a> <a s=20>SET_TAC</a>[]]);;
+
+<k>let</k> <d s=382>MATROID_DIM_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=323>MATROID_FINITE_DIM_BASIS</a>]) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a>
+    (<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> (<a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a> <a s=54>GSYM</a>))) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`s:A-&gt;bool`</t>; <t>`b:A-&gt;bool`</t>; <t>`<a s=200>CARD</a>(b:A-&gt;bool)`</t>]
+        <a s=357>MATROID_DIM_FINITE_LE</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`b:A-&gt;bool`</t>] <a s=349>MATROID_DIM_EQ_CARD</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`m:A matroid`</t>; <t>`t:A-&gt;bool`</t>] <a s=316>MATROID_DIM_SPAN</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[<a s=359>LE_REFL</a>] <a s=19>THEN</a>
+  <a s=67>ASM</a> <a s=20>SET_TAC</a>[<a s=316>MATROID_DIM_SPAN</a>; <a s=30>MATROID_SPAN_SUPERSET</a>]);;
+
+<k>let</k> <d s=383>MATROID_DIM_SUBSET_ALT</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=382>MATROID_DIM_SUBSET</a>; <a s=315>MATROID_FINITE_DIM_SPAN</a>; <a s=316>MATROID_DIM_SPAN</a>;
+            <a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>]);;
+
+<k>let</k> <d s=384>MATROID_DIM_SPAN_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=51>MATROID_SPAN_MINIMAL</a>; <a s=316>MATROID_DIM_SPAN</a>; <a s=383>MATROID_DIM_SUBSET_ALT</a>;
+            <a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>]);;
+
+<k>let</k> <d s=385>MATROID_DIM_SPAN_PSUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=118>PSUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=11>&lt;</m> <a s=310>matroid_dim</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=148>ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>) <a s=19>THEN</a>
+  <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=165>PSUBSET_ALT</a>]) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a>
+   (<a s=119>X_CHOOSE_THEN</a> <t>`a:A`</t> <a s=114>STRIP_ASSUME_TAC</a>)) <a s=19>THEN</a>
+  <a s=233>SUBGOAL_THEN</a> <t>`<a s=308>matroid_finite_dim</a> m (s:A-&gt;bool)`</t> <a s=148>ASSUME_TAC</a> <a s=72>THENL</a>
+   [<a s=92>ASM_MESON_TAC</a>[<a s=315>MATROID_FINITE_DIM_SPAN</a>; <a s=328>MATROID_FINITE_DIM_MONO</a>];
+    <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=159>ASM_CASES_TAC</a> <t>`(a:A) <a s=13>IN</a> <a s=26>matroid_set</a> m`</t> <a s=72>THENL</a>
+   [<a s=86>ALL_TAC</a>; <a s=92>ASM_MESON_TAC</a>[<a s=29>MATROID_SPAN_SUBSET</a>; <a s=48>SUBSET</a>]] <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=389>LTE_TRANS</a> <t>`<a s=310>matroid_dim</a> m ((a:A) <a s=15>INSERT</a> s)`</t> <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+   [<a s=73>ASM_SIMP_TAC</a>[<a s=380>MATROID_DIM_INSERT</a>; <m c=9>ARITH_RULE</m> <t>`n <m c=11>&lt;</m> n <m c=10>+</m> 1`</t>]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=187>TRANS_TAC</a> <a s=351>LE_TRANS</a> <t>`<a s=310>matroid_dim</a> m (<a s=28>matroid_span</a> m t:A-&gt;bool)`</t> <a s=19>THEN</a>
+  <a s=71>CONJ_TAC</a> <a s=72>THENL</a> [<a s=86>ALL_TAC</a>; <a s=92>ASM_MESON_TAC</a>[<a s=316>MATROID_DIM_SPAN</a>; <a s=359>LE_REFL</a>]] <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=382>MATROID_DIM_SUBSET</a> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=315>MATROID_FINITE_DIM_SPAN</a>; <a s=106>INSERT_SUBSET</a>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=30>MATROID_SPAN_SUPERSET</a>; <a s=50>SUBSET_TRANS</a>]);;
+
+<k>let</k> <d s=390>MATROID_DIM_SPAN_EQ_GEN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=310>matroid_dim</a> <v>m</v> <v>t</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=385>MATROID_DIM_SPAN_PSUBSET</a>; <a s=375>PSUBSET</a>; <a s=377>NOT_LT</a>]);;
+
+<k>let</k> <d s=391>MATROID_DIM_SPAN_EQ</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a> <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v> <a s=12>/\</a>
+        <a s=310>matroid_dim</a> <v>m</v> <v>s</v> = <a s=310>matroid_dim</a> <v>m</v> <v>t</v>
+        <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=47>MESON_TAC</a>[<a s=385>MATROID_DIM_SPAN_PSUBSET</a>; <a s=375>PSUBSET</a>; <a s=392>LT_REFL</a>]);;
+
+<k>let</k> <d s=393>MATROID_DIM_EQ_SPAN</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> <v>s</v> <v>t</v>:A-&gt;bool.
+     <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>s</v> <a s=8>SUBSET</a> <v>t</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>t</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>
+     <a s=10>==&gt;</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> = <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=66>MATCH_MP_TAC</a> <a s=390>MATROID_DIM_SPAN_EQ_GEN</a> <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=311>MATROID_FINITE_DIM_IMP_SUBSET</a>; <a s=48>SUBSET</a>]);;
+
+<k>let</k> <d s=394>MATROID_CHOOSE_SUBSET</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>n</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        (<a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <v>t</v> <a s=8>SUBSET</a> <v>s</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=199>HAS_SIZE</a> <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a>
+    <a s=294>MATROID_SUBSET_CONTAINS_BASIS</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`n:num`</t>; <t>`b:A-&gt;bool`</t>] <a s=223>CHOOSE_SUBSET_STRONG</a>) <a s=19>THEN</a> <a s=123>ANTS_TAC</a>
+  <a s=72>THENL</a> [<a s=103>DISCH_TAC</a>; <a s=92>ASM_MESON_TAC</a>[<a s=145>MATROID_INDEPENDENT_MONO</a>; <a s=48>SUBSET</a>]] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=54>GSYM</a> <a s=349>MATROID_DIM_EQ_CARD</a>] <a s=19>THEN</a>
+  <a s=92>ASM_MESON_TAC</a>[<a s=323>MATROID_FINITE_DIM_BASIS</a>; <a s=343>MATROID_SPAN_DIM_EQ</a>; <a s=48>SUBSET</a>]);;
+
+<k>let</k> <d s=395>MATROID_CHOOSE_SUBSPACE</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a>(<v>m</v>:A matroid) <v>s</v> <v>n</v>.
+        <v>s</v> <a s=8>SUBSET</a> <a s=26>matroid_set</a> <v>m</v> <a s=12>/\</a>
+        (<a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=310>matroid_dim</a> <v>m</v> <v>s</v>)
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <a s=259>matroid_subspace</a> <v>m</v> <v>t</v> <a s=12>/\</a> <v>t</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=12>/\</a>
+                <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>t</v> = <v>n</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a>
+    <a s=39>REWRITE_RULE</a>[<a s=204>HAS_SIZE</a>] <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=394>MATROID_CHOOSE_SUBSET</a>) <a s=19>THEN</a>
+  <m c=2>EXISTS_TAC</m> <t>`<a s=28>matroid_span</a> m b:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=233>SUBGOAL_THEN</a> <t>`(b:A-&gt;bool) <a s=8>SUBSET</a> <a s=26>matroid_set</a> m`</t> <a s=148>ASSUME_TAC</a> <a s=72>THENL</a>
+   [<a s=67>ASM</a> <a s=20>SET_TAC</a>[]; <a s=86>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=262>MATROID_SUBSPACE_SPAN</a>; <a s=31>MATROID_SPAN_MONO</a>; <a s=349>MATROID_DIM_EQ_CARD</a>;
+   <a s=315>MATROID_FINITE_DIM_SPAN</a>; <a s=316>MATROID_DIM_SPAN</a>; <a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>]);;
+
+<k>let</k> <d s=396>MATROID_LOWDIM_EXPAND_BASIS</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> (<v>s</v>:A-&gt;bool) <v>n</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <v>n</v> <a s=12>/\</a>
+        (<a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>)
+        <a s=10>==&gt;</a> <a s=6>?</a><v>b</v>. <v>b</v> <a s=199>HAS_SIZE</a> <v>n</v> <a s=12>/\</a> <a s=129>matroid_independent</a> <v>m</v> <v>b</v> <a s=12>/\</a>
+                <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>b</v>`</t>,
+  <a s=64>REPEAT</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=113>CONJUNCTS_THEN2</a> <a s=148>ASSUME_TAC</a> <a s=90>MP_TAC</a> <a s=37>o</a>
+    <a s=163>GEN_REWRITE_RULE</a> <a s=164>I</a> [<a s=323>MATROID_FINITE_DIM_BASIS</a>]) <a s=19>THEN</a>
+  <a s=112>DISCH_THEN</a>(<a s=119>X_CHOOSE_THEN</a> <t>`b:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a>) <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=119>X_CHOOSE_THEN</a> <t>`d:A-&gt;bool`</t> <a s=114>STRIP_ASSUME_TAC</a> <a s=37>o</a>
+        <a s=88>MATCH_MP</a> <a s=189>MATROID_INDEPENDENT_EXTENDS_TO_BASIS</a>) <a s=19>THEN</a>
+  <a s=90>MP_TAC</a>(<a s=91>ISPECL</a> [<t>`n:num`</t>; <t>`b:A-&gt;bool`</t>; <t>`d:A-&gt;bool`</t>]
+        <a s=296>CHOOSE_SUBSET_BETWEEN</a>) <a s=19>THEN</a>
+  <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+   [<a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+     [<a s=92>ASM_MESON_TAC</a>[<a s=349>MATROID_DIM_EQ_CARD</a>; <a s=343>MATROID_SPAN_DIM_EQ</a>; <a s=48>SUBSET</a>];
+      <a s=103>DISCH_TAC</a> <a s=19>THEN</a> <a s=87>FIRST_X_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=205>check</a> (<a s=206>is_imp</a> <a s=37>o</a> <a s=207>concl</a>))] <a s=19>THEN</a>
+    <a s=123>ANTS_TAC</a> <a s=72>THENL</a>
+     [<a s=92>ASM_MESON_TAC</a>[<a s=303>matroid_finite_dimensional</a>; <a s=130>matroid_basis</a>];
+      <a s=92>ASM_MESON_TAC</a>[<a s=337>MATROID_DIMENSION_UNIQUE</a>; <a s=204>HAS_SIZE</a>]];
+    <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`c:A-&gt;bool`</t> <a s=19>THEN</a>
+    <a s=65>STRIP_TAC</a> <a s=19>THEN</a> <a s=85>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=71>CONJ_TAC</a> <a s=72>THENL</a>
+     [<a s=92>ASM_MESON_TAC</a>[<a s=130>matroid_basis</a>; <a s=145>MATROID_INDEPENDENT_MONO</a>];
+      <a s=80>ASM_SMT_TAC</a>[<a s=31>MATROID_SPAN_MONO</a>; <a s=48>SUBSET</a>; <a s=138>MATROID_BASIS_IMP_SUBSET</a>]]]);;
+
+<k>let</k> <d s=397>MATROID_LOWDIM_EXPAND_DIMENSION</d> = <m c=1>prove</m>
+ (<t>`<a s=7>!</a><v>m</v> (<v>s</v>:A-&gt;bool) <v>n</v>.
+        <a s=308>matroid_finite_dim</a> <v>m</v> <v>s</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>s</v> <m c=8>&lt;=</m> <v>n</v> <a s=12>/\</a>
+        (<a s=304>matroid_finite_dimensional</a> <v>m</v> <a s=10>==&gt;</a> <v>n</v> <m c=8>&lt;=</m> <a s=306>matroid_dimension</a> <v>m</v>)
+        <a s=10>==&gt;</a> <a s=6>?</a><v>t</v>. <a s=308>matroid_finite_dim</a> <v>m</v> <v>t</v> <a s=12>/\</a> <a s=310>matroid_dim</a> <v>m</v> <v>t</v> = <v>n</v> <a s=12>/\</a>
+                <a s=28>matroid_span</a> <v>m</v> <v>s</v> <a s=8>SUBSET</a> <a s=28>matroid_span</a> <v>m</v> <v>t</v>`</t>,
+  <a s=64>REPEAT</a> <a s=100>GEN_TAC</a> <a s=19>THEN</a> <a s=103>DISCH_TAC</a> <a s=19>THEN</a>
+  <a s=120>FIRST_ASSUM</a>(<a s=90>MP_TAC</a> <a s=37>o</a> <a s=88>MATCH_MP</a> <a s=396>MATROID_LOWDIM_EXPAND_BASIS</a>) <a s=19>THEN</a>
+  <a s=66>MATCH_MP_TAC</a> <a s=124>MONO_EXISTS</a> <a s=19>THEN</a> <a s=111>X_GEN_TAC</a> <t>`t:A-&gt;bool`</t> <a s=19>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=204>HAS_SIZE</a>] <a s=19>THEN</a> <a s=65>STRIP_TAC</a> <a s=19>THEN</a>
+  <a s=73>ASM_SIMP_TAC</a>[<a s=349>MATROID_DIM_EQ_CARD</a>; <a s=325>FINITE_IMP_MATROID_FINITE_DIM</a>;
+               <a s=136>MATROID_INDEPENDENT_IMP_SUBSET</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../hol_loader.ml.html"],[91,"../../src/text_formalization/build/strictbuild.hl.html"],[434,""],[517,"../tactics.ml.html"],[92,"../../src/text_formalization/build/use_serialization.hl.html"],[465,"../bool.ml.html"],[513,"../sets.ml.html"],[503,"../pair.ml.html"],[471,"../class.ml.html"],[474,"../drule.ml.html"],[493,"../lib.ml.html"],[514,"../simp.ml.html"],[475,"../equal.ml.html"],[498,"../meson.ml.html"],[515,"../smt.ml.html"],[519,"../theorems.ml.html"],[521,"../wf.ml.html"],[473,"../define.ml.html"],[439,"wo.ml.html"],[463,"../basics.ml.html"],[477,"../fusion.ml.html"],[490,"../int.ml.html"],[462,"../arith.ml.html"],[453,"../Multivariate/metric.ml.html"],[460,"../Multivariate/vectors.ml.html"],[429,"card.ml.html"],[510,"../realax.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,13,0],[3,907,115],[1,150,22],[4,4,0],[5,326,71],[5,244,70],[6,117,692],[7,68,70],[5,159,69],[7,71,71],[5,98,68],[6,39,680],[6,134,696],[6,81,684],[5,429,74],[3,474,64],[1,256,44],[3,134,8],[6,334,54],[8,121,14],[2,27,1],[9,575,19],[7,150,27],[1,254,42],[2,28,171],[2,30,2],[2,31,172],[2,33,3],[2,33,4],[2,33,5],[2,34,6],[2,34,7],[2,34,8],[10,48,12],[5,302,37],[10,28,7],[5,152,16],[11,644,46],[5,124,13],[11,648,48],[8,35,3],[12,66,7],[5,249,31],[5,136,14],[2,41,9],[13,981,71],[6,116,15],[2,46,10],[6,398,63],[2,54,11],[2,61,12],[11,666,55],[12,373,43],[6,410,66],[6,402,64],[2,66,13],[11,732,73],[2,73,14],[2,80,15],[2,87,16],[6,97,688],[6,591,102],[3,183,16],[3,688,89],[3,582,73],[3,319,43],[2,95,17],[6,91,686],[6,406,65],[3,538,67],[3,134,9],[11,738,76],[6,350,55],[1,154,26],[4,8,4],[6,513,89],[6,490,84],[2,108,18],[14,1875,62],[2,115,19],[2,122,20],[2,130,21],[6,110,691],[11,675,59],[3,177,14],[3,698,91],[9,501,17],[2,143,22],[3,446,58],[5,294,36],[13,979,70],[2,154,23],[11,670,57],[6,430,71],[2,162,24],[6,798,144],[2,171,25],[2,179,26],[3,518,65],[15,91,14],[15,329,53],[3,432,57],[6,1274,230],[6,414,67],[6,742,133],[15,95,15],[15,59,8],[6,1414,248],[3,192,19],[3,472,62],[3,639,79],[3,620,75],[3,671,85],[15,333,54],[6,1450,252],[2,204,27],[6,120,693],[3,642,80],[3,273,38],[6,4837,602],[16,18,0],[3,762,100],[15,366,63],[6,1418,249],[2,227,28],[2,228,173],[2,231,29],[2,232,174],[2,236,30],[2,237,175],[2,240,31],[17,960,40],[2,241,176],[2,244,32],[2,248,33],[2,252,34],[2,256,35],[2,260,36],[2,267,37],[2,272,38],[2,278,39],[2,290,40],[6,174,29],[2,294,41],[2,304,42],[3,451,59],[3,249,32],[6,1461,254],[6,202,36],[8,193,23],[15,129,21],[3,392,50],[2,324,43],[14,1873,61],[2,331,44],[8,405,56],[6,233,41],[8,165,18],[8,171,19],[8,371,52],[2,362,45],[11,640,44],[10,20,3],[6,470,80],[5,263,32],[2,378,46],[2,390,47],[2,402,48],[2,412,49],[2,428,50],[2,442,51],[8,191,22],[2,458,52],[5,373,72],[6,94,687],[6,841,153],[3,276,39],[6,1817,294],[2,473,53],[6,876,161],[6,261,47],[15,97,16],[2,492,54],[5,286,35],[18,1626,156],[3,603,74],[2,522,55],[2,531,56],[2,539,57],[2,543,58],[6,499,86],[2,551,59],[13,987,72],[1,153,25],[4,7,3],[5,77,67],[2,572,60],[6,2119,707],[6,2017,706],[6,103,690],[11,662,53],[15,233,34],[6,2118,319],[10,95,20],[19,327,40],[20,492,52],[3,636,78],[6,198,35],[11,748,79],[1,255,43],[6,2019,308],[2,631,61],[21,75,564],[22,274,273],[23,44795,2797],[21,2159,492],[1,156,28],[4,10,6],[21,105,570],[22,49,270],[24,2659,1253],[6,2544,357],[6,2286,330],[2,649,62],[2,657,63],[22,350,60],[2,666,64],[2,672,65],[2,679,66],[6,4849,721],[6,138,697],[3,705,92],[8,302,39],[8,418,57],[3,473,63],[3,404,53],[25,337,45],[25,142,16],[25,1324,136],[6,1041,194],[25,454,64],[6,253,45],[25,396,56],[25,419,59],[6,137,22],[2,736,67],[2,744,68],[6,4857,723],[25,221,30],[2,753,69],[2,759,70],[25,375,51],[2,765,71],[2,785,72],[6,206,37],[2,812,73],[2,824,74],[2,825,177],[2,828,75],[2,832,76],[2,836,77],[2,842,78],[2,849,79],[6,100,689],[6,938,174],[2,860,80],[6,930,172],[2,867,81],[2,875,82],[2,884,83],[2,891,84],[2,897,85],[2,902,86],[2,911,87],[2,912,178],[2,915,88],[15,249,37],[12,195,29],[12,145,23],[12,214,31],[7,73,16],[6,572,98],[2,935,89],[2,942,90],[2,949,91],[2,956,92],[6,564,96],[7,95,20],[2,961,93],[2,969,94],[2,976,95],[2,981,96],[2,992,97],[2,1003,98],[6,2572,360],[2,1031,99],[6,486,83],[6,666,117],[6,2069,312],[6,1715,285],[22,882,140],[2,1052,100],[2,1053,179],[2,1056,101],[2,1057,180],[2,1060,102],[2,1061,181],[2,1065,103],[2,1066,182],[2,1068,104],[2,1072,105],[2,1077,106],[2,1082,107],[2,1089,108],[2,1096,109],[2,1102,110],[2,1111,111],[2,1119,112],[2,1128,113],[2,1135,114],[2,1135,115],[2,1135,116],[2,1173,117],[2,1179,118],[2,1184,119],[2,1189,120],[2,1193,121],[2,1198,122],[2,1212,123],[6,1469,255],[2,1221,124],[2,1228,125],[2,1242,126],[3,204,22],[3,371,48],[2,1254,127],[2,1260,128],[2,1265,129],[6,2302,331],[2,1275,130],[2,1287,131],[2,1295,132],[2,1303,133],[2,1309,134],[2,1316,135],[2,1329,136],[2,1341,137],[2,1348,138],[2,1355,139],[22,372,64],[22,451,77],[2,1370,140],[2,1377,141],[2,1386,142],[21,2192,494],[2,1403,143],[2,1410,144],[22,334,57],[2,1417,145],[2,1422,146],[2,1431,147],[2,1439,148],[2,1447,149],[2,1453,150],[2,1462,151],[2,1469,152],[2,1475,153],[2,1481,154],[2,1487,155],[2,1493,156],[2,1493,157],[5,148,15],[10,22,4],[6,119,16],[6,2316,334],[22,440,75],[2,1518,158],[6,132,19],[2,1525,159],[22,137,19],[2,1552,160],[2,1567,161],[2,1574,162],[2,1583,163],[21,78,565],[26,1767,256],[22,278,274],[22,387,67],[2,1607,164],[2,1615,165],[22,338,58],[2,1623,166],[2,1630,167],[2,1643,168],[2,1658,169],[2,1684,170]];window.HOLDOC_SETS=[[0,1],[3,4,5],[17,18],[23,24,25],[74,75,76],[160,161],[194,195,196],[210,211],[214,215,216],[217,218,219],[220,221,222],[386,387,388]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

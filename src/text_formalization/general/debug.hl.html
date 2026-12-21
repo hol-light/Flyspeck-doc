@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/debug.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/debug.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/debug.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (17)</summary><ul class="outline"><li class="k-module"><a href="#L12" title="Debug">Debug</a></li>
+<li class="k-value"><a href="#L16" title="Debug.silent">silent</a></li>
+<li class="k-value"><a href="#L18" title="Debug.print_mtm">print_mtm</a></li>
+<li class="k-value"><a href="#L21" title="Debug.print_m">print_m</a></li>
+<li class="k-value"><a href="#L24" title="Debug.parse_error_msg">parse_error_msg</a></li>
+<li class="k-value"><a href="#L26" title="Debug.verbose_1">verbose_1</a></li>
+<li class="k-value"><a href="#L30" title="Debug.verbose_thm">verbose_thm</a></li>
+<li class="k-value"><a href="#L34" title="Debug.verbose">verbose</a></li>
+<li class="k-value"><a href="#L38" title="Debug.very_verbose_1">very_verbose_1</a></li>
+<li class="k-value"><a href="#L41" title="Debug.very_verbose">very_verbose</a></li>
+<li class="k-value"><a href="#L48" title="Debug.conflicts">conflicts</a></li>
+<li class="k-value"><a href="#L55" title="Debug.find_subterms">find_subterms</a></li>
+<li class="k-value"><a href="#L74" title="Debug.parse_fail">parse_fail</a></li>
+<li class="k-value"><a href="#L82" title="Debug.parse_type_verbose">parse_type_verbose</a></li>
+<li class="k-value"><a href="#L89" title="Debug.parse_term_verbose">parse_term_verbose</a></li>
+<li class="k-value"><a href="#L100" title="Debug.quotexpander_verbose">quotexpander_verbose</a></li>
+<li class="k-value"><a href="#L115" title="Debug.restore_parsing">restore_parsing</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="121"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: General                                                      *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-13                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* verbose error messages on definitions and theorems and parsing. *)</c>
+
+
+<k>module</k> <d s=0>Debug</d> = <k>struct</k>
+
+  <k>open</k> Parser_verbose;;
+
+  <k>let</k> <d s=1>silent</d>= ref <k>false</k>;;
+
+  <k>let</k> <d s=2>print_mtm</d> m s = <k>if</k> !<a s=1>silent</a> <k>then</k> () <k>else</k> 
+   (print_string (<g>"\n"</g>^<a href="#L18">m</a>^<g>"\n"</g>); <a s=3>print_term</a> <a href="#L18">s</a>; print_string <g>"\n"</g>);;
+
+ <k>let</k> <d s=4>print_m</d> f m s = <k>if</k> !<a s=1>silent</a> <k>then</k> () <k>else</k> 
+   (print_string (<g>"\n"</g>^<a href="#L21">m</a>^<g>"\n"</g>); <a href="#L21">f</a> <a href="#L21">s</a>; print_string <g>"\n"</g>;);;
+
+ <k>let</k> <d s=5>parse_error_msg</d> msg r s = <k>if</k> !<a s=1>silent</a> <k>then</k> failwith <a href="#L24">msg</a> <k>else</k> (print_string (<g>"Parse error, cannot create "</g>^<a href="#L24">r</a>^<g>" from  \""</g>^<a href="#L24">s</a>^<g>"\"\n"</g>); failwith <a href="#L24">msg</a>);;
+
+  <k>let</k> <d s=6>verbose_1</d> p s = 
+    <k>try</k> <a href="#L26">p</a> <a href="#L26">s</a> <k>with</k> Failure msg -&gt;
+    <a s=2>print_mtm</a> <g>"Error while processing_1 "</g> <a href="#L26">s</a>; failwith <a href="#L27">msg</a>;;
+
+  <k>let</k> <d s=7>verbose_thm</d> p r s = 
+    <k>try</k> <a href="#L30">p</a> <a href="#L30">r</a> <a href="#L30">s</a> <k>with</k> Failure msg -&gt;
+    <a s=4>print_m</a> <a s=8>print_thm</a> <g>"Error while processing_1_thm "</g> <a href="#L30">s</a>; failwith <a href="#L31">msg</a>;;
+
+  <k>let</k> <d s=9>verbose</d> p (s,t) =
+    <k>try</k> <a href="#L34">p</a> (<a href="#L34">s</a>,<a href="#L34">t</a>) <k>with</k> Failure msg -&gt; 
+     <a s=2>print_mtm</a> <g>"Error while processing "</g> <a href="#L34">s</a>; failwith <a href="#L35">msg</a>;;
+
+  <k>let</k> <d s=10>very_verbose_1</d> p s = 
+    <a s=2>print_mtm</a> <g>"VERBOSE MODE (1 argument)"</g> <a href="#L38">s</a>; <a href="#L38">p</a> <a href="#L38">s</a>;;
+
+  <k>let</k> <d s=11>very_verbose</d> p (s,t) = 
+    <a s=2>print_mtm</a> <g>"VERBOSE MODE"</g> <a href="#L41">s</a>;  <a href="#L41">p</a> (<a href="#L41">s</a>,<a href="#L41">t</a>);;
+
+<c>(*
+Type and Term parsing 
+*)</c>
+
+ <k>let</k> <d s=12>conflicts</d> s1 s2 = 
+   <k>let</k> v1 = <a s=13>map</a> <a s=14>dest_var</a> (<a s=15>frees</a> <a href="#L48">s1</a>) <k>in</k>
+   <k>let</k> v2 = <a s=13>map</a> <a s=14>dest_var</a> (<a s=15>frees</a> <a href="#L48">s2</a>) <k>in</k>
+   <k>let</k> ss = <a s=16>intersect</a> (<a s=13>map</a> fst <a href="#L49">v1</a>) (<a s=13>map</a> fst <a href="#L50">v2</a>) <k>in</k>
+   <k>let</k> f s = <a s=17>mk_type</a> (<g>"prod"</g>, [<a s=18>assoc</a> <a href="#L52">s</a> <a href="#L49">v1</a>;<a s=18>assoc</a> <a href="#L52">s</a> <a href="#L50">v2</a>]) <k>in</k>
+     <a s=13>map</a> (<k>fun</k> s -&gt; (<g>"clash"</g>,<a s=19>mk_var</a> (<a href="#L53">s</a>,<a s=20>aty</a>),<a href="#L52">f</a> <a href="#L53">s</a>)) <a href="#L51">ss</a>;;
+
+<k>let</k> <k>rec</k> <d s=21>find_subterms</d> ptm =
+  <k>let</k> r = <a s=22>term_of_preterm</a> <a s=23>o</a> (<a s=24>retypecheck</a>[]) <k>in</k>
+   <k>let</k> m s p = (<a href="#L57">s</a>,<a href="#L56">r</a> <a href="#L57">p</a>,<a s=25>type_of</a> (<a href="#L56">r</a> <a href="#L57">p</a>)) <k>in</k> 
+  <k>match</k> <a href="#L55">ptm</a> <k>with</k>
+    |Varp (s,ty) -&gt; (<k>try</k> (<k>let</k> _ = <a href="#L56">r</a> <a href="#L55">ptm</a> <k>in</k> []) <k>with</k> Failure _ -&gt; 
+        failwith (<g>"variable typing error: "</g>^<a href="#L59">s</a>))
+    | Constp (s,pty) -&gt; (<k>try</k> <k>let</k> _ = <a href="#L56">r</a> <a href="#L55">ptm</a> <k>in</k> []
+	<k>with</k> Failure _ -&gt; failwith (<g>"constant typing error: "</g>^<a href="#L61">s</a>))
+    | Combp (s,t) -&gt; (<k>try</k> <k>let</k> _ = <a href="#L56">r</a> <a href="#L55">ptm</a> <k>in</k> [] <k>with</k> Failure _ -&gt;
+			<k>if</k> (<a s=26>can</a> <a href="#L56">r</a> <a href="#L63">s</a>) &amp;&amp; (<a s=26>can</a> <a href="#L56">r</a> <a href="#L63">t</a>) <k>then</k> ([<a href="#L57">m</a> <g>"function head"</g> <a href="#L63">s</a>; <a href="#L57">m</a> <g>"function arg"</g> <a href="#L63">t</a>] @ <a s=12>conflicts</a> (<a href="#L56">r</a> <a href="#L63">s</a>) (<a href="#L56">r</a> <a href="#L63">t</a>))
+			  <k>else</k>  <k>if</k> (<a s=26>can</a> <a href="#L56">r</a> <a href="#L63">s</a>) <k>then</k> <a s=21>find_subterms</a> <a href="#L63">t</a> <k>else</k> <a s=21>find_subterms</a> <a href="#L63">s</a>)
+    | Absp (s,t) -&gt; (<k>try</k> <k>let</k> _ = <a href="#L56">r</a> <a href="#L55">ptm</a> <k>in</k> [] <k>with</k> Failure _ -&gt;
+             <k>if</k> (<a s=26>can</a> <a href="#L56">r</a> <a href="#L66">s</a>) &amp;&amp; (<a s=26>can</a> <a href="#L56">r</a> <a href="#L66">t</a>) <k>then</k> [<a href="#L57">m</a> <g>"absvar"</g> <a href="#L66">s</a>; <a href="#L57">m</a> <g>"absbody"</g> <a href="#L66">t</a>] 
+			  <k>else</k>  <k>if</k> (<a s=26>can</a> <a href="#L56">r</a> <a href="#L66">s</a>) <k>then</k> <a s=21>find_subterms</a> <a href="#L66">t</a> <k>else</k> <a s=21>find_subterms</a> <a href="#L66">s</a>)
+    | Typing (s,_) -&gt; (<k>try</k> <k>let</k> _ = <a href="#L56">r</a> <a href="#L55">ptm</a> <k>in</k> [] <k>with</k> Failure _ -&gt; 
+             <k>if</k> (<a s=26>can</a> <a href="#L56">r</a> <a href="#L69">s</a>) <k>then</k> [<a href="#L57">m</a> <g>"user type constraint on term"</g> <a href="#L69">s</a>] <k>else</k> <a s=21>find_subterms</a> <a href="#L69">s</a>);;
+
+<k>exception</k> Term_of_preterm_error <k>of</k> (string * term * hol_type) list;;
+
+<k>let</k> <d s=27>parse_fail</d> ptm =    <k>let</k> flag = !<a s=28>type_invention_warning</a> <k>in</k>
+   <k>let</k> r = (<a s=28>type_invention_warning</a> := <k>false</k>; <a s=21>find_subterms</a> <a href="#L74">ptm</a>) <k>in</k> 
+   <k>let</k> _ = <a s=28>type_invention_warning</a> := <a href="#L74">flag</a> <k>in</k>
+   raise (Term_of_preterm_error <a href="#L75">r</a>);;
+
+
+
+
+<k>let</k> <d s=29>parse_type_verbose</d> s =
+  <k>let</k> (pty,l) = <k>try</k> ((parse_pretype_verbose <a s=23>o</a> <a s=30>lex</a> <a s=23>o</a> <a s=31>explode</a>) <a href="#L82">s</a>) <k>with</k> 
+    Failure msg -&gt; <a s=5>parse_error_msg</a> <a href="#L84">msg</a> <g>"pretype"</g> <a href="#L82">s</a> <k>in</k> 
+  <k>if</k> <a href="#L83">l</a> = [] <k>then</k> <k>try</k> (<a s=32>type_of_pretype</a> <a href="#L83">pty</a>) <k>with</k>
+      Failure msg -&gt; <a s=5>parse_error_msg</a> <a href="#L86">msg</a> <g>"type"</g> <a href="#L82">s</a>
+  <k>else</k> failwith (<g>"Unparsed input "</g>^(string_of_lexcodel <a href="#L83">l</a>)^<g>" following type in string "</g>^<a href="#L82">s</a>);;
+
+<k>let</k> <d s=33>parse_term_verbose</d> s =
+  <k>let</k> lexstream = <k>try</k> <a s=30>lex</a> ( <a s=31>explode</a> <a href="#L89">s</a>) <k>with</k>
+    Failure msg -&gt; <a s=5>parse_error_msg</a> <a href="#L91">msg</a> <g>"lex stream"</g> <a href="#L89">s</a> <k>in</k>
+  <k>let</k> ptm,l = <k>try</k> (parse_preterm_verbose <a href="#L90">lexstream</a>) <k>with</k>
+    | Failure msg -&gt;  <a s=5>parse_error_msg</a> <a href="#L93">msg</a> <g>"preterm "</g> <a href="#L89">s</a> 
+    | Noparse -&gt; <a s=5>parse_error_msg</a> <g>"preterm"</g> <g>" preterm "</g> (string_of_lexcodel (<a s=30>lex</a> (<a s=31>explode</a> <a href="#L89">s</a>))) <k>in</k>
+  <k>if</k> l = [] <k>then</k>
+   <k>try</k> (<a s=22>term_of_preterm</a> <a s=23>o</a> (<a s=24>retypecheck</a> [])) <a href="#L92">ptm</a> 
+   <k>with</k> Failure msg -&gt; (<a s=34>report</a> <a href="#L97">msg</a>; <a s=34>report</a> (<g>"bad input: "</g>^<a href="#L89">s</a>); <a s=27>parse_fail</a> <a href="#L92">ptm</a>)
+  <k>else</k> failwith (<g>"Trailing junk "</g>^(string_of_lexcodel l)^<g>" following preterm in string "</g>^<a href="#L89">s</a>);;
+
+ <k>let</k> <d s=35>quotexpander_verbose</d> s =
+   <k>if</k> String.sub <a href="#L100">s</a> 0 1 = <g>":"</g> <k>then</k>
+    <g>"Debug.parse_type_verbose \""</g>^
+    (String.escaped (String.sub <a href="#L100">s</a> 1 (String.length <a href="#L100">s</a> - 1)))^<g>"\""</g>
+  <k>else</k> <g>"Debug.parse_term_verbose \""</g>^(String.escaped <a href="#L100">s</a>)^<g>"\""</g>;;
+
+unset_jrh_lexer
+
+ <k>let</k> set_verbose_parsing() =
+   Quotation.add <g>"tot"</g> (Quotation.ExStr (<k>fun</k> x -&gt; <a s=35>quotexpander_verbose</a>));;
+
+<c>(* In recent HOL Light versions the default quotation expander moved out of
+   system.ml and into the camlp5 syntax extension pa_j.ml, so it is now only
+   reachable as Pa_j.quotexpander. *)</c>
+
+ <k>let</k> <d s=36>restore_parsing</d>() =
+      Quotation.add <g>"tot"</g> (Quotation.ExStr (<k>fun</k> x -&gt; Pa_j.quotexpander));;
+ 
+set_jrh_lexer
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[105,""],[506,"../../../hol-light/printer.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[504,"../../../hol-light/parser.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[0,16,1],[0,18,2],[1,726,66],[0,21,3],[0,24,4],[0,26,5],[0,30,6],[1,728,68],[0,34,7],[0,38,8],[0,41,9],[0,48,10],[2,48,12],[3,279,28],[3,295,32],[2,286,52],[3,141,5],[2,298,56],[3,257,24],[3,197,14],[0,55,11],[4,157,20],[2,28,7],[4,157,21],[3,234,19],[2,93,19],[0,74,12],[4,25,1],[0,82,13],[5,102,16],[2,375,66],[4,157,19],[0,89,14],[2,436,80],[0,100,15],[0,115,16]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

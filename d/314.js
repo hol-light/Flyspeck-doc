@@ -1,0 +1,1 @@
+HOLDOC.defs(314,[["module","Jcajydu","","text_formalization/tame/JCAJYDU.hl:15"],["value","Jcajydu.JCAJYDU1","","text_formalization/tame/JCAJYDU.hl:23"],["value","Jcajydu.JCAJYDU","","text_formalization/tame/JCAJYDU.hl:51"]]);

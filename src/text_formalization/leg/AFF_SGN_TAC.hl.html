@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/leg/AFF_SGN_TAC.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/leg/AFF_SGN_TAC.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/leg/AFF_SGN_TAC.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-module"><a href="#L27" title="Aff_sgn_tac">Aff_sgn_tac</a></li>
+<li class="k-value"><a href="#L30" title="Aff_sgn_tac.AFF_SGN_TAC">AFF_SGN_TAC</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="geomdetail.hl.html">text_formalization/leg/geomdetail.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="affprops.hl.html">text_formalization/leg/affprops.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="affprops.hl.html">text_formalization/leg/affprops.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="50"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Tactic: AFF_SGN_TAC                                                       *)</c>
+<c>(* Chapter: LEG                                                               *)</c>
+<c>(* Author: John Harrison, with minor edits by T. Hales                        *)</c>
+<c>(* Date: 2010-02-07                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>module</k> <k>type</k> Aff_sgn_tac_type = <k>sig</k>
+  <k>val</k> AFF_SGN_TAC : tactic
+<k>end</k>;;
+
+<c>(*
+
+  This is Harrison's 2009 workshop AFF_GE_TAC tactic, slightly adapted
+  to handle signs other than GE.
+
+  The tactic is documented at
+  http://weyl.math.pitt.edu/hanoi2009/uploads/HOLLight/affsign_small.ml
+  Examples appear at the indicated URL.
+
+  It proves conv0, aff_gt, aff_ge, and aff_lt formulas in special cases.
+
+*)</c>
+
+<k>module</k> <d s=0>Aff_sgn_tac</d> : Aff_sgn_tac_type = <k>struct</k>
+
+
+<k>let</k> <d s=1>AFF_SGN_TAC</d> = 
+    <a s=2>REWRITE_TAC</a>[<a s=3>DISJOINT_INSERT</a>; <a s=4>DISJOINT_EMPTY</a>] <a s=5>THEN</a>
+ <a s=2>REWRITE_TAC</a>[<a s=6>IN_INSERT</a>; <a s=7>NOT_IN_EMPTY</a>; <a s=8>DE_MORGAN_THM</a>] <a s=5>THEN</a>
+ <a s=9>REPEAT</a> <a s=10>STRIP_TAC</a> <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[<a s=11>aff_ge_def</a>; <a s=12>sgn_ge</a>; <a s=13>aff_gt_def</a>;<a s=14>sgn_gt</a>;<a s=15>conv0</a>;<a s=16>aff_lt_def</a>;<a s=17>sgn_lt</a>;<a s=18>AFFSIGN_ALT</a>] <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[<m c=0>SET_RULE</m> <t>`(x <a s=22>INSERT</a> s) <a s=23>UNION</a> t = x <a s=22>INSERT</a> (s <a s=23>UNION</a> t)`</t>] <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[<a s=24>UNION_EMPTY</a>] <a s=5>THEN</a>
+  <a s=25>SIMP_TAC</a>[<a s=26>FINITE_INSERT</a>; <a s=27>FINITE_UNION</a>; <a s=28>AFFINE_HULL_FINITE_STEP_GEN</a>;
+           <a s=29>FINITE_EMPTY</a>; <a s=30>RIGHT_EXISTS_AND_THM</a>; 
+           <a s=31>REAL_LE_ADD</a>; <a s=32>REAL_LT_ADD</a>;
+           <m c=1>REAL_ARITH</m> <t>`a <m c=2>&lt;</m> <m c=3>&amp;</m>0 <a s=43>/\</a> b <m c=2>&lt;</m> <m c=3>&amp;</m>0 <a s=44>==&gt;</a> a<m c=4>+</m> b<m c=2>&lt;</m> <m c=3>&amp;</m>0`</t>;
+           <m c=1>REAL_ARITH</m> <t>`<m c=3>&amp;</m>0 <m c=2>&lt;</m> a<m c=5>/</m> <m c=3>&amp;</m>2 &lt;=&gt; <m c=3>&amp;</m>0 <m c=2>&lt;</m> a`</t>; <m c=1>REAL_ARITH</m> <t>`<m c=3>&amp;</m>0 <m c=6>&lt;=</m> a <m c=5>/</m> <m c=3>&amp;</m>2 &lt;=&gt; <m c=3>&amp;</m>0 <m c=6>&lt;=</m> a`</t>;
+           <m c=1>REAL_ARITH</m> <t>`a<m c=5>/</m> <m c=3>&amp;</m>2 <m c=2>&lt;</m> <m c=3>&amp;</m>0 &lt;=&gt; a <m c=2>&lt;</m> <m c=3>&amp;</m>0`</t>] <a s=5>THEN</a>
+  <a s=53>ASM_REWRITE_TAC</a>[<a s=6>IN_INSERT</a>; <a s=7>NOT_IN_EMPTY</a>; <a s=54>real_ge</a>;<a s=55>real_gt</a>] <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[<m c=1>REAL_ARITH</m> <t>`x <m c=7>-</m> y:<a s=60>real</a> = z &lt;=&gt; x = y <m c=4>+</m> z`</t>;
+              <a s=61>VECTOR_ARITH</a> <t>`x <m c=7>-</m> y:<a s=60>real</a>^N = z &lt;=&gt; x = y <m c=4>+</m> z`</t>] <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[<a s=62>RIGHT_AND_EXISTS_THM</a>; <a s=63>REAL_ADD_RID</a>; <a s=64>VECTOR_ADD_RID</a>] <a s=5>THEN</a>
+  <a s=65>ONCE_REWRITE_TAC</a>[<m c=1>REAL_ARITH</m> <t>`<m c=3>&amp;</m>1 = x &lt;=&gt; x = <m c=3>&amp;</m>1`</t>] <a s=5>THEN</a>
+  <a s=2>REWRITE_TAC</a>[] <a s=5>THEN</a> <a s=66>SET_TAC</a>[];;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[147,""],[514,"../../../hol-light/simp.ml.html"],[513,"../../../hol-light/sets.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[471,"../../../hol-light/class.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[443,"../../../hol-light/Multivariate/convex.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[465,"../../../hol-light/bool.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[466,"../../../hol-light/calc_int.ml.html"]];window.HOLDOC_SYMBOLS=[[0,27,0],[0,30,1],[1,666,55],[2,738,132],[2,625,108],[3,134,8],[2,202,36],[2,174,29],[4,185,20],[3,183,16],[3,688,89],[5,701,47],[5,696,43],[5,700,46],[5,695,42],[5,1787,137],[5,702,48],[5,697,44],[5,713,51],[2,350,55],[6,154,26],[7,8,4],[2,81,684],[2,91,686],[2,499,86],[1,732,73],[2,1461,254],[2,1450,252],[8,539,51],[2,1414,248],[9,289,45],[10,40,6],[10,92,18],[11,557,40],[10,536,31],[10,690,33],[6,155,27],[7,9,5],[12,78,565],[13,1767,256],[14,278,274],[12,87,568],[13,397,242],[15,98,68],[15,159,69],[12,105,570],[14,49,270],[16,2659,1253],[13,1783,261],[17,62,375],[12,75,564],[14,274,273],[18,44795,2797],[1,675,59],[13,1769,228],[13,1772,229],[12,122,571],[13,1764,255],[14,842,281],[16,2662,1254],[17,1556,379],[16,138,20],[9,301,48],[19,116,16],[16,196,29],[1,670,57],[2,334,54]];window.HOLDOC_SETS=[[19,20,21],[33,34,35,36,37],[38,39,40],[41,42],[45,46,47],[48,49],[50,51,52],[56,57,58,59]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_nat.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_nat.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_nat.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (26)</summary><ul class="outline"><li class="k-module"><a href="#L56" title="Informal_nat">Informal_nat</a></li>
+<li class="k-value"><a href="#L63" title="Informal_nat.arith_base">arith_base</a></li>
+<li class="k-value"><a href="#L65" title="Informal_nat.mk_nat">mk_nat</a></li>
+<li class="k-value"><a href="#L69" title="Informal_nat.mk_small_nat">mk_small_nat</a></li>
+<li class="k-value"><a href="#L72" title="Informal_nat.dest_nat">dest_nat</a></li>
+<li class="k-value"><a href="#L74" title="Informal_nat.eq_nat">eq_nat</a></li>
+<li class="k-value"><a href="#L76" title="Informal_nat.suc_nat">suc_nat</a></li>
+<li class="k-value"><a href="#L78" title="Informal_nat.pre_nat">pre_nat</a></li>
+<li class="k-value"><a href="#L82" title="Informal_nat.eq0_nat">eq0_nat</a></li>
+<li class="k-value"><a href="#L84" title="Informal_nat.gt0_nat">gt0_nat</a></li>
+<li class="k-value"><a href="#L86" title="Informal_nat.lt_nat">lt_nat</a></li>
+<li class="k-value"><a href="#L88" title="Informal_nat.le_nat">le_nat</a></li>
+<li class="k-value"><a href="#L90" title="Informal_nat.add_nat">add_nat</a></li>
+<li class="k-value"><a href="#L92" title="Informal_nat.sub_nat">sub_nat</a></li>
+<li class="k-value"><a href="#L96" title="Informal_nat.sub_and_le_nat">sub_and_le_nat</a></li>
+<li class="k-value"><a href="#L100" title="Informal_nat.mul_nat">mul_nat</a></li>
+<li class="k-value"><a href="#L102" title="Informal_nat.div_nat">div_nat</a></li>
+<li class="k-value"><a href="#L104" title="Informal_nat.two_big_int">two_big_int</a></li>
+<li class="k-value"><a href="#L106" title="Informal_nat.even_nat">even_nat</a></li>
+<li class="k-value"><a href="#L108" title="Informal_nat.odd_nat">odd_nat</a></li>
+<li class="k-value"><a href="#L113" title="Informal_nat.base_nat">base_nat</a></li>
+<li class="k-value"><a href="#L116" title="Informal_nat.normalize_nat">normalize_nat</a></li>
+<li class="k-value"><a href="#L127" title="Informal_nat.denormalize_nat">denormalize_nat</a></li>
+<li class="k-value"><a href="#L131" title="Informal_nat.lo_nat">lo_nat</a></li>
+<li class="k-value"><a href="#L148" title="Informal_nat.hi_nat">hi_nat</a></li>
+<li class="k-value"><a href="#L169" title="Informal_nat.hi_lt_nat">hi_lt_nat</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li><li><a href="../arith_options.hl.html">Formal_ineqs/arith_options.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="informal_float.hl.html">HOL Light: Formal_ineqs/informal/informal_float.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="173"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: natural numbers                            *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="../misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+<a s=0>needs</a> <a href="../arith_options.hl.html"><g>"Formal_ineqs/arith_options.hl"</g></a>;;
+
+
+<c>(* Natural numbers *)</c>
+
+<k>module</k> <k>type</k> Informal_nat_sig =
+  <k>sig</k>
+    <k>type</k> nat
+    <k>val</k> arith_base : int
+    <k>val</k> mk_nat : <a s=1>num</a> -&gt; nat
+    <k>val</k> mk_small_nat : int -&gt; nat
+    <k>val</k> dest_nat : nat -&gt; <a s=1>num</a>
+    <k>val</k> eq_nat : nat -&gt; nat -&gt; bool
+    <k>val</k> suc_nat : nat -&gt; nat
+    <k>val</k> pre_nat : nat -&gt; nat
+    <k>val</k> eq0_nat : nat -&gt; bool
+    <k>val</k> gt0_nat : nat -&gt; bool
+    <k>val</k> lt_nat : nat -&gt; nat -&gt; bool
+    <k>val</k> le_nat : nat -&gt; nat -&gt; bool
+    <k>val</k> add_nat : nat -&gt; nat -&gt; nat
+    <k>val</k> sub_nat : nat -&gt; nat -&gt; nat
+    <c>(* If sub_and_le_nat m n = (m - n, true) if n &lt;= m; (n - m, false) if m &lt; n *)</c>
+    <k>val</k> sub_and_le_nat : nat -&gt; nat -&gt; nat * bool
+    <k>val</k> mul_nat : nat -&gt; nat -&gt; nat
+    <k>val</k> div_nat : nat -&gt; nat -&gt; nat
+    <k>val</k> even_nat : nat -&gt; bool
+    <k>val</k> odd_nat : nat -&gt; bool
+
+    <c>(* normalize_nat m = (n, e) s.t. m = n * base^e, e &gt;= 0 *)</c>
+    <k>val</k> normalize_nat : nat -&gt; nat * int
+    <k>val</k> denormalize_nat : nat * int -&gt; nat
+    <c>(* hi_nat p m = (n, e) s.t. m &lt;= n * base^e and n contains at most p "digits" *)</c>
+    <k>val</k> hi_nat : int -&gt; nat -&gt; nat * int
+    <k>val</k> hi_lt_nat : int -&gt; nat -&gt; nat * int
+    <c>(* lo_nat p m = (n, e) s.t. n * base^e &lt;= m and n contains at most p "digits" *)</c>
+    <k>val</k> lo_nat : int -&gt; nat -&gt; nat * int
+  <k>end</k>;;
+
+
+
+<k>module</k> <d s=2>Informal_nat</d> : Informal_nat_sig = <k>struct</k>
+
+<k>open</k> <a s=3>Misc_functions</a>;;
+<k>open</k> <a s=4>Big_int</a>;;
+
+<k>type</k> nat = big_int;;
+
+<k>let</k> <d s=5>arith_base</d> = !<a s=6>Arith_options</a>.<a s=7>base</a>;;
+
+<k>let</k> <d s=8>mk_nat</d> n = 
+  <k>let</k> result = <a s=9>big_int_of_num</a> <a href="#L65">n</a> <k>in</k>
+    <k>if</k> sign_big_int <a href="#L66">result</a> &lt; 0 <k>then</k> zero_big_int <k>else</k> <a href="#L66">result</a>;;
+
+<k>let</k> <d s=10>mk_small_nat</d> n = 
+  <k>if</k> <a href="#L69">n</a> &lt; 0 <k>then</k> zero_big_int <k>else</k> big_int_of_int <a href="#L69">n</a>;;
+
+<k>let</k> <d s=11>dest_nat</d> = <a s=12>num_of_big_int</a>;;
+
+<k>let</k> <d s=13>eq_nat</d> = eq_big_int;;
+
+<k>let</k> <d s=14>suc_nat</d> = succ_big_int;;
+
+<k>let</k> <d s=15>pre_nat</d> n = 
+  <k>let</k> result = pred_big_int <a href="#L78">n</a> <k>in</k>
+    <k>if</k> sign_big_int <a href="#L79">result</a> &lt; 0 <k>then</k> zero_big_int <k>else</k> <a href="#L79">result</a>;;
+
+<k>let</k> <d s=16>eq0_nat</d> n = sign_big_int <a href="#L82">n</a> = 0;;
+
+<k>let</k> <d s=17>gt0_nat</d> n = sign_big_int <a href="#L84">n</a> &gt; 0;;
+
+<k>let</k> <d s=18>lt_nat</d> = lt_big_int;;
+
+<k>let</k> <d s=19>le_nat</d> = le_big_int;;
+
+<k>let</k> <d s=20>add_nat</d> = add_big_int;;
+
+<k>let</k> <d s=21>sub_nat</d> m n =
+  <k>let</k> result = sub_big_int <a href="#L92">m</a> <a href="#L92">n</a> <k>in</k>
+    <k>if</k> sign_big_int <a href="#L93">result</a> &lt; 0 <k>then</k> zero_big_int <k>else</k> <a href="#L93">result</a>;;
+
+<k>let</k> <d s=22>sub_and_le_nat</d> m n =
+  <k>let</k> result = sub_big_int <a href="#L96">m</a> <a href="#L96">n</a> <k>in</k>
+    <k>if</k> sign_big_int <a href="#L97">result</a> &gt;= 0 <k>then</k> (<a href="#L97">result</a>, <k>true</k>) <k>else</k> (abs_big_int <a href="#L97">result</a>, <k>false</k>);;
+
+<k>let</k> <d s=23>mul_nat</d> = mult_big_int;;
+
+<k>let</k> <d s=24>div_nat</d> = div_big_int;;
+
+<k>let</k> <d s=25>two_big_int</d> = big_int_of_int 2;;
+
+<k>let</k> <d s=26>even_nat</d> n = sign_big_int (mod_big_int <a href="#L106">n</a> <a s=25>two_big_int</a>) = 0;;
+
+<k>let</k> <d s=27>odd_nat</d> n = sign_big_int (mod_big_int <a href="#L108">n</a> <a s=25>two_big_int</a>) &gt; 0;;
+
+<c>(*******************************)</c>
+<c>(* num_exp *)</c>
+
+<k>let</k> <d s=28>base_nat</d> = <a s=10>mk_small_nat</a> <a s=5>arith_base</a>;;
+
+<c>(* normalize_nat m = (n, e) s.t. m = n * base^e, e &gt;= 0 *)</c>
+<k>let</k> <d s=29>normalize_nat</d> =
+  <k>let</k> <k>rec</k> normalize n e =
+    <k>let</k> q, r = quomod_big_int <a href="#L117">n</a> <a s=28>base_nat</a> <k>in</k>
+      <k>if</k> sign_big_int <a s=30>r</a> &gt; 0 <k>then</k>
+	(<a href="#L117">n</a>, <a href="#L117">e</a>)
+      <k>else</k>
+	<a href="#L117">normalize</a> <a href="#L118">q</a> (succ <a href="#L117">e</a>) <k>in</k>
+    <k>fun</k> n -&gt; 
+      <k>if</k> sign_big_int <a href="#L123">n</a> = 0 <k>then</k> (<a href="#L123">n</a>, 0) <k>else</k> <a href="#L117">normalize</a> <a href="#L123">n</a> 0;;
+
+
+<k>let</k> <d s=31>denormalize_nat</d> (n, e) =
+  mult_big_int <a href="#L127">n</a> (power_int_positive_int <a s=5>arith_base</a> <a href="#L127">e</a>);;
+
+
+<k>let</k> <d s=32>lo_nat</d> pp =
+  <k>let</k> max = power_int_positive_int <a s=5>arith_base</a> <a href="#L131">pp</a> <k>in</k>
+  <k>let</k> <k>rec</k> lo m e =
+    <k>if</k> lt_big_int <a href="#L133">m</a> <a href="#L132">max</a> <k>then</k> 
+      (<a href="#L133">m</a>, <a href="#L133">e</a>)
+    <k>else</k>
+      <k>let</k> q = div_big_int <a href="#L133">m</a> <a s=28>base_nat</a> <k>in</k>
+	<a href="#L133">lo</a> <a href="#L137">q</a> (succ <a href="#L133">e</a>) <k>in</k>
+    <k>fun</k> m -&gt;
+      <k>if</k> sign_big_int <a href="#L139">m</a> = 0 <k>then</k>
+	(<a href="#L139">m</a>, 0)
+      <k>else</k>
+	<k>let</k> n1, e1 = <a href="#L133">lo</a> <a href="#L139">m</a> 0 <k>in</k>
+	<k>let</k> n, e2 = <a s=29>normalize_nat</a> <a href="#L143">n1</a> <k>in</k>
+	  <a href="#L144">n</a>, e1 + e2;;
+
+
+<k>let</k> <d s=33>hi_nat</d> pp =
+  <k>if</k> <a href="#L148">pp</a> &lt;= 0 <k>then</k> failwith <g>"hi_nat: pp &lt;= 0"</g> <k>else</k>
+    <k>let</k> max = power_int_positive_int <a s=5>arith_base</a> <a href="#L148">pp</a> <k>in</k>
+    <k>let</k> <k>rec</k> hi m e =
+      <k>if</k> lt_big_int <a href="#L151">m</a> <a href="#L150">max</a> <k>then</k>
+	(<a href="#L151">m</a>, <a href="#L151">e</a>)
+      <k>else</k>
+	<k>let</k> q, r = quomod_big_int <a href="#L151">m</a> <a s=28>base_nat</a> <k>in</k>
+	  <k>if</k> sign_big_int <a s=30>r</a> = 0 <k>then</k>
+	    <a href="#L151">hi</a> <a href="#L155">q</a> (succ <a href="#L151">e</a>)
+	  <k>else</k>
+	    <a href="#L151">hi</a> (succ_big_int <a href="#L155">q</a>) (succ <a href="#L151">e</a>) <k>in</k>
+      <k>fun</k> m -&gt;
+	<k>if</k> sign_big_int <a href="#L160">m</a> = 0 <k>then</k>
+	  (<a href="#L160">m</a>, 0)
+	<k>else</k>
+	  <k>let</k> n1, e1 = <a href="#L151">hi</a> <a href="#L160">m</a> 0 <k>in</k>
+	  <k>let</k> n, e2 = <a s=29>normalize_nat</a> <a href="#L164">n1</a> <k>in</k>
+	    <a href="#L165">n</a>, e1 + e2;;
+
+
+<k>let</k> <d s=34>hi_lt_nat</d> pp m =
+  <a s=33>hi_nat</a> <a href="#L169">pp</a> (succ_big_int <a href="#L169">m</a>);;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[464,"../../bignum_zarith.ml.html"],[385,""],[399,"../misc/misc_functions.hl.html"],[376,"../arith_options.hl.html"],[517,"../../tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,154,47],[2,56,0],[3,15,0],[1,118,1],[2,63,1],[4,13,0],[4,17,1],[2,65,2],[1,95,30],[2,69,3],[2,72,4],[1,97,31],[2,74,5],[2,76,6],[2,78,7],[2,82,8],[2,84,9],[2,86,10],[2,88,11],[2,90,12],[2,92,13],[2,96,14],[2,100,15],[2,102,16],[2,104,17],[2,106,18],[2,108,19],[2,113,20],[2,116,21],[5,936,120],[2,127,22],[2,131,23],[2,148,24],[2,169,25]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

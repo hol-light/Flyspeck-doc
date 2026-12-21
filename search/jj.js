@@ -1,0 +1,1 @@
+HOLDOC.shard("jj",[["JJGTQMN","Pack_concl.JJGTQMN","value","src/text_formalization/packing/pack_concl.hl.html#L290","text_formalization/packing/pack_concl.hl"],["JJKJALK","Trigonometry.JJKJALK","value","src/text_formalization/trigonometry/trig3.hl.html#L155","text_formalization/trigonometry/trig3.hl"]]);

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/main/test6.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/main/test6.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/main/test6.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (18)</summary><ul class="outline"><li class="k-value"><a href="#L22" title="cert3_file">cert3_file</a></li>
+<li class="k-value"><a href="#L23" title="c3">c3</a></li>
+<li class="k-value"><a href="#L25" title="cert4_file">cert4_file</a></li>
+<li class="k-value"><a href="#L26" title="c4">c4</a></li>
+<li class="k-value"><a href="#L28" title="cert5_file">cert5_file</a></li>
+<li class="k-value"><a href="#L29" title="c5">c5</a></li>
+<li class="k-value"><a href="#L31" title="binary_dir">binary_dir</a></li>
+<li class="k-value"><a href="#L32" title="files">files</a></li>
+<li class="k-value"><a href="#L33" title="cs">cs</a></li>
+<li class="k-value"><a href="#L35" title="cert">cert</a></li>
+<li class="k-value"><a href="#L41" title="cert">cert</a></li>
+<li class="k-value"><a href="#L42" title="hyp_list">hyp_list</a></li>
+<li class="k-value"><a href="#L43" title="base_ineqs">base_ineqs</a></li>
+<li class="k-value"><a href="#L43" title="cs">cs</a></li>
+<li class="k-value"><a href="#L47" title="th1">th1</a></li>
+<li class="k-value"><a href="#L48" title="th2">th2</a></li>
+<li class="k-value"><a href="#L49" title="th3">th3</a></li>
+<li class="k-value"><a href="#L50" title="th4">th4</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="prove_flyspeck_lp.hl.html">../formal_lp/hypermap/main/prove_flyspeck_lp.hl</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="68"></pre><pre class="src"><m c=0>needs</m> <a href="prove_flyspeck_lp.hl.html"><g>"../formal_lp/hypermap/main/prove_flyspeck_lp.hl"</g></a>;;
+
+
+<k>open</k> <a s=2>Flyspeck_lp</a>;;
+<k>open</k> <a s=3>Lp_ineqs</a>;;
+<k>open</k> <a s=4>Lp_certificate</a>;;
+<k>open</k> <a s=5>List_hypermap_computations</a>;;
+<k>open</k> List;;
+<k>open</k> <a s=6>Lp_informal_computations</a>;;
+<k>open</k> <a s=7>Prove_lp</a>;;
+<k>open</k> Arith_misc;;
+<k>open</k> <a s=8>List_conversions</a>;;
+<k>open</k> <a s=9>Lp_main_estimate</a>;;
+<k>open</k> <a s=10>Lp_ineqs_proofs</a>;;
+<k>open</k> <a s=11>Misc_vars</a>;;
+
+<a s=12>init_ineqs</a>();;
+
+
+<c>(**************************)</c>
+
+<k>let</k> <d s=13>cert3_file</d> = <g>"/mnt/Repository/formal_lp/glpk/binary/c3.dat"</g>;;
+<k>let</k> <d s=14>c3</d> = <a s=15>hd</a> (<a s=16>read_lp_certificates</a> <a s=13>cert3_file</a>);;
+
+<k>let</k> <d s=17>cert4_file</d> = <g>"/mnt/Repository/formal_lp/glpk/binary/c4.dat"</g>;;
+<k>let</k> <d s=18>c4</d> = <a s=15>hd</a> (<a s=16>read_lp_certificates</a> <a s=17>cert4_file</a>);;
+
+<k>let</k> <d s=19>cert5_file</d> = <g>"/mnt/Repository/formal_lp/glpk/binary/c5.dat"</g>;;
+<k>let</k> <d s=20>c5</d> = <a s=15>hd</a> (<a s=16>read_lp_certificates</a> <a s=19>cert5_file</a>);;
+
+<k>let</k> <d s=21>binary_dir</d> = <g>"/mnt/Repository/formal_lp/glpk/binary"</g>;;
+<k>let</k> <d s=22>files</d> = <a s=23>map</a> (<k>fun</k> i -&gt; sprintf <g>"%s/c5_%d.dat"</g> <a s=21>binary_dir</a> <a href="#L32">i</a>) (0<a s=24>--</a>4);;
+<k>let</k> <d s=25>cs</d> = <a s=23>map</a> (<a s=15>hd</a> <a s=26>o</a> <a s=16>read_lp_certificates</a>) <a s=22>files</a>;;
+
+<k>let</k> <d s=27>cert</d> = nth <m c=1>cs</m> 4;;
+<a s=29>case_info</a> cert.root_case;;
+<a s=30>convert_to_list</a> cert.hypermap_string;;
+<a s=31>verify_lp_certificate</a> <m c=2>cert</m>;;
+
+
+<k>let</k> <d s=32>cert</d> = <a s=14>c3</a>;;
+<k>let</k> <d s=33>hyp_list</d> = (<m c=3>to_num</m> <a s=26>o</a> <a s=36>create_hol_list</a> <a s=26>o</a> snd <a s=26>o</a> <a s=30>convert_to_list</a>) cert.hypermap_string;;
+<k>let</k> <d s=37>base_ineqs</d>, <d s=28>cs</d> = <a s=38>get_terminal_cases</a> <m c=2>cert</m>;;
+<a s=39>length</a> <m c=1>cs</m>;;
+
+
+<k>let</k> <d s=40>th1</d> = <a s=41>test_terminal</a> (nth <m c=1>cs</m> 4);;
+<k>let</k> <d s=42>th2</d> = <a s=43>INST</a>[<t>`E2:(<a s=44>real</a>^3-&gt;bool)-&gt;bool`</t>, <a s=45>e_cap_var</a>] <a s=40>th1</a>;;
+<k>let</k> <d s=46>th3</d> = <a s=47>itlist</a> MY_PROVE_HYP <a s=37>base_ineqs</a> <a s=42>th2</a>;;
+<k>let</k> <d s=48>th4</d> = <a s=49>ABBREV_RULE</a> <g>"L"</g> <a s=33>hyp_list</a> <a s=46>th3</a>;;
+
+<c>(****************)</c>
+
+<a s=31>verify_lp_certificate</a> <a s=14>c3</a>;;
+<a s=31>verify_lp_certificate</a> <a s=18>c4</a>;;
+<a s=31>verify_lp_certificate</a> <a s=20>c5</a>;;
+
+<c>(* 100: 10.671 *)</c>
+test 1 (<a s=50>verify_lp_case</a> <a s=37>base_ineqs</a> <k>true</k>) (arg, c4.root_case);;
+
+<c>(* 100: 85.464 *)</c>
+test 1 <a s=31>verify_lp_certificate</a> <a s=14>c3</a>;;
+<c>(* 100: 10.851 *)</c>
+test 1 <a s=31>verify_lp_certificate</a> <a s=18>c4</a>;;
+<c>(* 100: 24.318 *)</c>
+test 1 <a s=31>verify_lp_certificate</a> <a s=20>c5</a>;;
+<c>(* 100: 31.674 *)</c>
+test 1 <a s=31>verify_lp_certificate</a> c6;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[91,"../../../text_formalization/build/strictbuild.hl.html"],[40,"prove_flyspeck_lp.hl.html"],[33,"../ineqs/lp_ineqs.hl.html"],[39,"lp_certificate.hl.html"],[25,"../computations/list_hypermap_computations.hl.html"],[23,"../computations/informal_computations.hl.html"],[53,"../../more_arith/prove_lp.hl.html"],[24,"../computations/list_conversions2.hl.html"],[38,"../ineqs/lp_main_estimate-compiled.hl.html"],[35,"../ineqs/lp_ineqs_proofs-compiled.hl.html"],[400,"../../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"],[41,""],[493,"../../../../hol-light/lib.ml.html"],[477,"../../../../hol-light/fusion.ml.html"],[441,"../../../../hol-light/Multivariate/complex_algebra.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,10,0],[3,9,0],[4,1,0],[5,9,0],[6,1,0],[7,5,0],[8,77,0],[9,6,0],[10,7,0],[11,13,0],[2,28,1],[12,22,0],[12,23,1],[13,38,10],[4,139,10],[12,25,2],[12,26,3],[12,28,4],[12,29,5],[12,31,6],[12,32,7],[13,48,12],[13,188,33],[12,33,8],[13,28,7],[12,35,9],[12,43,13],[4,51,3],[5,136,43],[2,1042,87],[12,41,10],[12,42,11],[8,88,4],[5,25,4],[5,156,44],[12,43,12],[2,672,62],[13,210,37],[12,47,14],[2,686,63],[12,48,15],[14,563,61],[15,1556,379],[2,428,22],[12,49,16],[13,118,23],[12,50,17],[2,387,17],[2,865,76]];window.HOLDOC_SETS=[[0,1],[25,28],[27,32],[34,35]];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

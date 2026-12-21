@@ -1,0 +1,1 @@
+HOLDOC.defs(117,[["module","Prove_by_refinement","","text_formalization/general/prove_by_refinement.hl:52"],["value","Prove_by_refinement.prove_by_refinement","","text_formalization/general/prove_by_refinement.hl:62"],["value","Prove_by_refinement.prove_by_refinement_2","","text_formalization/general/prove_by_refinement.hl:76"]]);

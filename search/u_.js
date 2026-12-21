@@ -1,0 +1,1 @@
+HOLDOC.shard("u_",[["u_IN_ORBITS_FAN","Topology.u_IN_ORBITS_FAN","theorem","src/text_formalization/fan/topology.hl.html#L309","text_formalization/fan/topology.hl"],["U_INTER_U2_FANADD","Conforming.U_INTER_U2_FANADD","theorem","src/text_formalization/fan/Conforming.hl.html#L9066","text_formalization/fan/Conforming.hl"]]);

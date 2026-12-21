@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/local/AURSIPD.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/local/AURSIPD.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/local/AURSIPD.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (6)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Aursipd">Aursipd</a></li>
+<li class="k-theorem"><a href="#L94" title="Aursipd.REP_NUMSEG">REP_NUMSEG</a></li>
+<li class="k-value"><a href="#L100" title="Aursipd.SUM_AZIM_EQ_ANGLE_LE4_FUN">SUM_AZIM_EQ_ANGLE_LE4_FUN</a></li>
+<li class="k-theorem"><a href="#L202" title="Aursipd.PERIODIC_IMAGE2">PERIODIC_IMAGE2</a></li>
+<li class="k-term"><a href="#L214" title="Aursipd.AURSIPD_concl">AURSIPD_concl</a></li>
+<li class="k-value"><a href="#L218" title="Aursipd.AURSIPD">AURSIPD</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="FEKTYIY.hl.html">text_formalization/local/FEKTYIY.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="PPBTYDQ.hl.html">text_formalization/local/PPBTYDQ.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="1850"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Local Fan                                              *)</c>
+<c>(* Author: Hoang Le Truong                                        *)</c>
+<c>(* Date: 2012-04-01                                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+
+<c>(*
+remaining conclusions from appendix to Local Fan chapter
+*)</c>
+
+
+<k>module</k> <d s=0>Aursipd</d> = <k>struct</k>
+
+
+<k>open</k> <a s=1>Polyhedron</a>;;
+<k>open</k> <a s=2>Sphere</a>;;
+<k>open</k> <a s=3>Topology</a>;;		
+<k>open</k> <a s=4>Fan_misc</a>;;
+<k>open</k> <a s=5>Planarity</a>;; 
+<k>open</k> <a s=6>Conforming</a>;;
+<k>open</k> <a s=7>Hypermap</a>;;
+<k>open</k> <a s=8>Fan</a>;;
+<k>open</k> <a s=3>Topology</a>;;
+<k>open</k> <a s=9>Wrgcvdr_cizmrrh</a>;;
+<k>open</k> <a s=10>Local_lemmas</a>;;
+<k>open</k> <a s=11>Collect_geom</a>;;
+<k>open</k> <a s=12>Dih2k_hypermap</a>;;
+<k>open</k> <a s=13>Wjscpro</a>;;
+<k>open</k> <a s=14>Tecoxbm</a>;;
+<k>open</k> <a s=15>Hdplygy</a>;;
+<k>open</k> <a s=16>Nkezbfc_local</a>;;
+<k>open</k> <a s=17>Flyspeck_constants</a>;;
+<k>open</k> <a s=18>Gbycpxs</a>;;
+<k>open</k> <a s=19>Pcrttid</a>;;
+<k>open</k> <a s=20>Local_lemmas1</a>;;
+<k>open</k> <a s=21>Pack_defs</a>;;
+
+<k>open</k> <a s=22>Hales_tactic</a>;;
+
+<k>open</k> <a s=23>Appendix</a>;;
+
+
+
+
+
+<k>open</k> <a s=7>Hypermap</a>;;
+<k>open</k> <a s=8>Fan</a>;;
+<k>open</k> <a s=9>Wrgcvdr_cizmrrh</a>;;
+<k>open</k> <a s=10>Local_lemmas</a>;;
+<k>open</k> <a s=17>Flyspeck_constants</a>;;
+<k>open</k> <a s=21>Pack_defs</a>;;
+
+<k>open</k> <a s=22>Hales_tactic</a>;;
+
+<k>open</k> <a s=23>Appendix</a>;;
+
+
+<k>open</k> <a s=24>Zithlqn</a>;;
+
+
+<k>open</k> <a s=25>Xwitccn</a>;;
+
+<k>open</k> <a s=26>Ayqjtmd</a>;;
+
+<k>open</k> <a s=27>Jkqewgv</a>;;
+
+
+<k>open</k> <a s=28>Mtuwlun</a>;;
+
+
+<k>open</k> <a s=29>Uxckfpe</a>;;
+<k>open</k> <a s=30>Sgtrnaf</a>;;
+
+<k>open</k> <a s=31>Yxionxl</a>;;
+
+<k>open</k> <a s=32>Qknvmlb</a>;;
+<k>open</k> <a s=33>Odxlstc</a>;;
+
+<k>open</k> <a s=34>Yxionxl2</a>;;
+<k>open</k> <a s=35>Eyypqdw</a>;;
+<k>open</k> <a s=36>Ocbicby</a>;;
+<k>open</k> <a s=37>Imjxphr</a>;;
+
+<k>open</k> <a s=38>Nuxcoea</a>;;
+<k>open</k> <a s=39>Fektyiy</a>;;
+
+
+
+
+
+<k>let</k> <d s=40>REP_NUMSEG</d>=<m c=0>prove</m>(<t>`<a s=44>~</a>(k=0) <a s=45>==&gt;</a> {i | i <m c=1>&lt;</m> k}= 0<a s=49>..</a> (k<m c=2>-</m>1)`</t>,
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>);;
+
+
+
+<k>let</k> <d s=60>SUM_AZIM_EQ_ANGLE_LE4_FUN</d>=<m c=3>prove_by_refinement</m>(
+<t>` <a s=44>~</a>(<a s=63>scs_k_v39</a> s<m c=4>&lt;=</m>3)<a s=67>/\</a>
+ <a s=68>BBs_v39</a> s vv <a s=67>/\</a>
+	<a s=69>is_scs_v39</a> s <a s=67>/\</a>
+(vv:num-&gt;<a s=70>real</a>^3) (p MOD (<a s=63>scs_k_v39</a> s))=u <a s=67>/\</a>
+<a s=71>IMAGE</a> (vv:num-&gt;<a s=70>real</a>^3) (:num)=V<a s=67>/\</a>
+ <a s=71>IMAGE</a> (\<v>i</v>. {vv <v>i</v>,(vv:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> <v>i</v>)}) (:num)=E<a s=67>/\</a>
+ <a s=71>IMAGE</a> (\<v>i</v>. (vv <v>i</v>,(vv:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> <v>i</v>))) (:num)=FF
+<a s=45>==&gt;</a>
+	<a s=73>sum</a> {i | i <m c=1>&lt;</m> <a s=63>scs_k_v39</a> s}
+      (\<v>i</v>. ff((vv:num-&gt;<a s=70>real</a>^3) (<v>i</v><m c=5>+</m>p MOD <a s=63>scs_k_v39</a> s)) <m c=6>*</m>
+           <m c=7>interior_angle1</m> (<a s=82>vec</a> 0) FF (<a s=83>ITER</a> <v>i</v> (<m c=8>rho_node1</m> FF) u))
+=<a s=73>sum</a> FF (\<v>e</v>. ff(<a s=87>FST</a> <v>e</v>) <m c=6>*</m> <m c=9>azim_in_fan</m> <v>e</v> E)
+`</t>,
+[
+<m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=94>IN_IMAGE_VV</a>)[<t>`p MOD <a s=63>scs_k_v39</a> s`</t>;<t>`vv:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=101>is_scs_v39</a>;<a s=102>scs_k_v39_explicit</a>;<a s=103>scs_d_v39_explicit</a>;<a s=104>scs_a_v39_explicit</a>;<a s=105>scs_b_v39_explicit</a>;<a s=106>BBs_v39</a>;<m c=12>ARITH_RULE</m><t>`3<m c=4>&lt;=</m>3`</t>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(4<m c=4>&lt;=</m>3)`</t>;<a s=112>mk_unadorned_v39</a>;<a s=113>scs_diag</a>;<m c=13>dist</m>]
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`k= <a s=63>scs_k_v39</a> s`</t>
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<a s=121>REPLICATE_TAC</a> (30-2)(<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>)
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=118>REPEAT</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a href="#L122">th</a>)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+<a s=125>MATCH_MP_TAC</a> <a s=126>SUM_EQ_GENERAL</a>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(\<v>i</v>. (vv:num-&gt;<a s=70>real</a>^3) (<v>i</v><m c=5>+</m> p MOD k), vv (<a s=72>SUC</a> <v>i</v> <m c=5>+</m> p MOD k))`</t>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=4>&lt;=</m> k  <a s=45>==&gt;</a>  <a s=44>~</a>(k=0) <a s=67>/\</a> 1<m c=1>&lt;</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>;
+
+<a s=129>EXPAND_TAC</a><g>"FF"</g>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>; <a s=130>IMAGE</a>;<a s=131>EXISTS_UNIQUE</a>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=132>PAIR_EQ</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(x MOD k <m c=5>+</m> k <m c=2>-</m>p MOD k) MOD k`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`A<m c=2>-</m>0=A`</t>;<a s=132>PAIR_EQ</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`p:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`p MOD k`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=135>MOD_MOD_REFL</a>[<t>`x:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k:num`</t>;<t>`x MOD k`</t>][<m c=12>ARITH_RULE</m><t>`1 <m c=6>*</m> k <m c=5>+</m> x MOD k = x MOD k <m c=5>+</m>k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=141>MOD_ADD_MOD</a>[<t>`x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k:num`</t>;<t>`p MOD k:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`1<m c=1>&lt;</m>k<a s=67>/\</a> p MOD k<m c=1>&lt;</m>k <a s=45>==&gt;</a>(x MOD k<m c=5>+</m> k<m c=2>-</m> p MOD k) <m c=5>+</m> p MOD k = x MOD k<m c=5>+</m>k <a s=67>/\</a> (x <m c=5>+</m> p MOD k) <m c=5>+</m> k<m c=2>-</m> p MOD k= x<m c=5>+</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m>(<a s=93>GEN_ALL</a> <a s=142>PERIODIC_PROPERTY</a>)[<t>`<a s=63>scs_k_v39</a> s`</t>;<t>`vv:num-&gt;<a s=70>real</a>^3`</t>][<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(4=0)`</t>;]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=18>MRESA1_TAC</m> <a href="#L147">th</a> <t>`(x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k) MOD k <m c=5>+</m> p MOD k:num`</t>
+<a s=58>THEN</a> <m c=18>MRESA1_TAC</m> <a href="#L147">th</a> <t>` x:num`</t>)
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=141>MOD_ADD_MOD</a>[<t>`x:num`</t>;<t>`1`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=141>MOD_ADD_MOD</a>[<t>`(x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k) MOD k <m c=5>+</m> p MOD k`</t>;<t>`1`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m>(<a s=93>GEN_ALL</a> <a s=142>PERIODIC_PROPERTY</a>)[<t>`<a s=63>scs_k_v39</a> s`</t>;<t>`vv:num-&gt;<a s=70>real</a>^3`</t>][<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(4=0)`</t>;<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> ((x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k) MOD k) <m c=5>+</m> p MOD k =  ((x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k) MOD k <m c=5>+</m> p MOD k)<m c=5>+</m>1`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=18>MRESA1_TAC</m> <a href="#L152">th</a> <t>`((x MOD k <m c=5>+</m> k <m c=2>-</m> p MOD k) MOD k <m c=5>+</m> p MOD k)<m c=5>+</m>1:num`</t>
+<a s=58>THEN</a> <m c=18>MRESA1_TAC</m> <a href="#L152">th</a> <t>`  x<m c=5>+</m>1:num`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=145>ADD1</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`x:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`y' <m c=5>+</m> p MOD k:num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m>(<a s=93>GEN_ALL</a> <a s=142>PERIODIC_PROPERTY</a>)[<t>`<a s=63>scs_k_v39</a> s`</t>;<t>`vv:num-&gt;<a s=70>real</a>^3`</t>][<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(4=0)`</t>;]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=18>MRESA1_TAC</m> <a href="#L159">th</a> <t>`y' <m c=5>+</m> p MOD k:num`</t>)
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=146>VV_INJ</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=98>MMs_v39</a>; <a s=100>BBprime2_v39</a>;<a s=99>BBprime_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=101>is_scs_v39</a>;<a s=113>scs_diag</a>;<a s=147>scs_v39_explicit</a>;<a s=148>is_scs_slice_v39</a>;<a s=149>dsv_v39</a>;<a s=150>scs_slice_v39</a>;<a s=151>scs_half_slice_v39</a>;<a s=132>PAIR_EQ</a>;<m c=19>REAL_ARITH</m><t>`#0.11 <m c=1>&lt;</m> #0.9`</t>;<m c=12>ARITH_RULE</m><t>`3<m c=4>&lt;=</m>3`</t>;<m c=13>dist</m>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=10>MRESA_TAC</m> <a href="#L163">th</a>[<t>`(y'<m c=5>+</m> p MOD k) MOD k:num`</t>;<t>`(x MOD k <m c=5>+</m> k)MOD k`</t>])
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`y':num`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m>(<a s=93>GEN_ALL</a> <a s=15>Hdplygy</a>.<a s=157>MOD_EQ_MOD</a>)[<t>`y':num`</t>;<t>`x MOD k <m c=5>+</m> k<m c=2>-</m> p MOD k`</t>;<t>`p MOD k`</t>;<t>`k:num`</t>][]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<a s=159>ADD_SYM</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+<a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>;]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <a s=124>STRIP_TAC</a>;
+
+<a s=129>EXPAND_TAC</a><g>"FF"</g>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=130>IMAGE</a>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`x<m c=5>+</m>  p MOD k`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`(a:num)<a s=166>IN</a> (:num)`</t>;<a s=145>ADD1</a>;<m c=12>ARITH_RULE</m><t>`(x <m c=5>+</m> 1) <m c=5>+</m> p MOD k= (x  <m c=5>+</m> p MOD k)<m c=5>+</m>1`</t>];
+
+<m c=17>MRESAL_TAC</m>(<a s=93>GEN_ALL</a> <a s=167>VV_SUC_EQ_RHO_NODE_PRIME</a>)[<t>`V:<a s=70>real</a>^3-&gt;bool`</t>;<t>`E:(<a s=70>real</a>^3-&gt;bool)-&gt;bool`</t>;<t>`k:num`</t>;<t>`s:scs_v39`</t>;<t>`FF:<a s=70>real</a>^3#<a s=70>real</a>^3-&gt;bool`</t>;<t>`u:<a s=70>real</a>^3`</t>;<t>`vv:num-&gt;<a s=70>real</a>^3`</t>;<t>`p:num MOD k`</t>]
+[<a s=101>is_scs_v39</a>;<a s=102>scs_k_v39_explicit</a>;<a s=103>scs_d_v39_explicit</a>;<a s=104>scs_a_v39_explicit</a>;<a s=105>scs_b_v39_explicit</a>;<a s=106>BBs_v39</a>;<m c=12>ARITH_RULE</m><t>`3<m c=4>&lt;=</m>3`</t>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(4<m c=4>&lt;=</m>3)`</t>;<a s=112>mk_unadorned_v39</a>;<a s=113>scs_diag</a>;<m c=13>dist</m>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`(vv:num-&gt;<a s=70>real</a>^3) (x <m c=5>+</m> p MOD k) <a s=166>IN</a> V`</t><a s=169>ASSUME_TAC</a>;
+
+<a s=129>EXPAND_TAC</a><g>"V"</g>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>;<a s=130>IMAGE</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`x<m c=5>+</m> p MOD k`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`(a:num)<a s=166>IN</a> (:num)`</t>];
+
+<a s=121>REPLICATE_TAC</a> (35-6)(<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>)
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=118>REPEAT</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a href="#L188">th</a>)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a>  <a s=123>MP_TAC</a> <a s=16>Nkezbfc_local</a>.<a s=170>CONVEX_LOFA_IMP_INANGLE_EQ_AZIM</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <m c=10>MRESA_TAC</m> <a href="#L194">th</a>[<t>`(vv:num-&gt;<a s=70>real</a>^3) (x <m c=5>+</m> p MOD k )`</t>])
+<a s=58>THEN</a> <a s=121>REPLICATE_TAC</a> (3) <m c=21>REMOVE_ASSUM_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a>(<k>fun</k> th-&gt; <a s=169>ASSUME_TAC</a> <a href="#L196">th</a> 
+<a s=58>THEN</a> <m c=22>MRESAL1_TAC</m> <a href="#L196">th</a><t>`<a s=72>SUC</a> x`</t>[<a s=175>ITER</a>])]);;
+
+
+
+
+<k>let</k> <d s=176>PERIODIC_IMAGE2</d>=<m c=0>prove</m>(<t>`<a s=44>~</a>(n = 0) <a s=67>/\</a> <m c=23>periodic</m> f n <a s=45>==&gt;</a> {f i | i <m c=1>&lt;</m> n} = <a s=71>IMAGE</a> f (:num)`</t>,
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=179>Oxlzlez</a>.<a s=180>PERIODIC_IMAGE</a>[<t>`f`</t>;<t>`n`</t>]
+<a s=58>THEN</a> <m c=24>SYM_ASSUM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=130>IMAGE</a>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <m c=25>SET_TAC</m>[]);;
+
+
+
+
+
+
+<k>let</k> <d s=187>AURSIPD_concl</d> = <t>`<a s=188>!</a><v>s</v> <v>v</v>.
+  3<m c=1>&lt;</m> <a s=63>scs_k_v39</a> <v>s</v> <a s=67>/\</a> <a s=69>is_scs_v39</a> <v>s</v> <a s=67>/\</a> <a s=189>scs_generic</a> <v>v</v> <a s=67>/\</a> <v>v</v> <a s=166>IN</a> <a s=190>MMs_v39</a> <v>s</v> <a s=45>==&gt;</a>
+  3 <m c=5>+</m> <a s=191>CARD</a> { i | i <m c=1>&lt;</m> <a s=63>scs_k_v39</a> <v>s</v> <a s=67>/\</a> <a s=192>scs_is_str</a> <v>s</v> <v>v</v> i} <m c=4>&lt;=</m> <a s=63>scs_k_v39</a> <v>s</v>`</t>;;
+
+<k>let</k> <d s=193>AURSIPD</d>= <m c=3>prove_by_refinement</m>((<m c=26>AURSIPD_concl</m>),
+[<a s=54>REWRITE_TAC</a>[<a s=195>IN</a>;<a s=196>scs_is_str</a>;<a s=197>scs_generic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`k=<a s=63>scs_k_v39</a> s`</t>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`V= <a s=71>IMAGE</a> (v:num-&gt;<a s=70>real</a>^3) (:num)`</t>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`E = <a s=71>IMAGE</a> (\<v>i</v>. {(v:num-&gt;<a s=70>real</a>^3) <v>i</v>, v (<a s=72>SUC</a> <v>i</v>)}) (:num)`</t>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`FF = <a s=71>IMAGE</a> (\<v>i</v>. ((v:num-&gt;<a s=70>real</a>^3) <v>i</v>, v (<a s=72>SUC</a> <v>i</v>))) (:num)`</t>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(b<m c=2>-</m>3<m c=1>&lt;</m> c) <a s=67>/\</a> 3<m c=1>&lt;</m>b <a s=45>==&gt;</a> 3<m c=5>+</m>c <m c=4>&lt;=</m> b:num`</t>)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a> <t>`<a s=191>CARD</a> {i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}<m c=4>&lt;=</m> <a s=191>CARD</a> (0<a s=49>..</a>(k<m c=2>-</m>1))`</t> <a s=169>ASSUME_TAC</a>;
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=200>CARD_SUBSET</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=201>FINITE_NUMSEG</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 8
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=204>CARD_NUMSEG</a>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> (k<m c=2>-</m>1<m c=5>+</m>1)<m c=2>-</m>0=k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>} <a s=205>SUBSET</a> (0<a s=49>..</a>(k<m c=2>-</m>1))`</t><a s=169>ASSUME_TAC</a>;
+
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<a s=201>FINITE_NUMSEG</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 8
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+
+
+<m c=14>ABBREV_TAC</m><t>`a=<a s=191>CARD</a> {i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) ((v:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}`</t>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=67>/\</a> k <m c=2>-</m> 3 <m c=1>&lt;</m>
+      a <a s=67>/\</a> a <m c=4>&lt;=</m>   k
+<a s=45>==&gt;</a> a=k <a s=206>\/</a> a =k<m c=2>-</m>1<a s=206>\/</a> a=k<m c=2>-</m>2`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<m c=17>MRESAL_TAC</m> <a s=207>SUBSET_CARD_EQ</a>[<t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) ((v:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}`</t>;<t>`0<a s=49>..</a>(k<m c=2>-</m>1)`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=204>CARD_NUMSEG</a>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`v0= (v:num-&gt;<a s=70>real</a>^3) 0`</t>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`0`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=33>Odxlstc</a>.<a s=212>CARD_V_EQ_SCS_K1</a>[<t>`s`</t>;<t>`v`</t>;<t>`V`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=38>Nuxcoea</a>.<a s=213>MMS_IMP_BBPRIME</a>[<t>`s:scs_v39`</t>;<t>`v`</t>][<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=99>BBprime_v39</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=214>JKQEWGV1</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 1
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=19>REAL_ARITH</m><t>`<a s=44>~</a>(a<m c=1>&lt;</m> b)&lt;=&gt; b<m c=4>&lt;=</m>a`</t>;<a s=215>sol_local</a>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> (<m c=19>REAL_ARITH</m><t>`<m c=27>&amp;</m>0<m c=1>&lt;</m> a<a s=67>/\</a> b= <m c=27>&amp;</m>0<a s=45>==&gt;</a> a<m c=4>&lt;=</m> <m c=27>&amp;</m>2 <m c=6>*</m>a <m c=5>+</m>b`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=218>PI_WORKS</a>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=219>SUM_EQ_0</a>
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=10>Local_lemmas</a>.<a s=221>LOFA_DETERMINE_AZIM_IN_FA</a>[<t>`V:<a s=70>real</a>^3-&gt;bool`</t>;<t>`FF`</t>;<t>`E`</t>;<t>`x`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=10>Local_lemmas</a>.<a s=222>DETER_RHO_NODE</a>[<t>`V:<a s=70>real</a>^3-&gt;bool`</t>;<t>`E`</t>;<t>`FF`</t>;<t>`<a s=87>FST</a> x`</t>;<t>`<a s=223>SND</a> x`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=10>Local_lemmas</a>.<a s=224>LOCAL_FAN_IMP_IN_V2</a>[<t>`E`</t>;<t>`FF`</t>;<t>`x`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=20>Local_lemmas1</a>.<a s=225>LF_AZIM_CYCLE_EQ_IVS_ND</a>[<t>`V`</t>;<t>`E`</t>;<t>`FF`</t>;<t>`<a s=87>FST</a> x`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> (27-22)
+<a s=58>THEN</a> <a s=129>EXPAND_TAC</a> <g>"FF"</g>
+<a s=58>THEN</a> <a s=226>GEN_REWRITE_TAC</a>(<a s=227>LAND_CONV</a> <a s=228>o</a> <a s=229>DEPTH_CONV</a>)[<a s=130>IMAGE</a>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k<m c=4>&lt;=</m>3)<a s=67>/\</a> (k<m c=5>+</m>1)<m c=2>-</m>1=k<a s=67>/\</a> <a s=44>~</a>(k=0)<a s=67>/\</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> (x' <m c=5>+</m> k <m c=2>-</m> 1) =1 <m c=6>*</m> k <m c=5>+</m> x'`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=32>Qknvmlb</a>.<a s=167>VV_SUC_EQ_RHO_NODE_PRIME</a>[<t>`V`</t>;<t>`E`</t>;<t>`k`</t>;<t>`s`</t>;<t>`FF`</t>;<t>`v0`</t>;<t>`v`</t>;<t>` 0`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+<a s=203>DICH_TAC</a> (36-14)
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`x'`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`x'  MOD k <m c=1>&lt;</m> k<a s=67>/\</a> 3<m c=1>&lt;</m>k<a s=45>==&gt;</a> x' MOD k <m c=4>&lt;=</m> k<m c=2>-</m>1
+<a s=67>/\</a> 0<m c=4>&lt;=</m> x' MOD k `</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0 [<t>`x' MOD k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>1= <a s=72>SUC</a> a<a s=67>/\</a> a<m c=5>+</m>2= <a s=72>SUC</a> (<a s=72>SUC</a> a)`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=34>Yxionxl2</a>.<a s=231>MOD_SUC_MOD</a>[<t>`x'`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <m c=28>MOD_REFL</m>[<t>`<a s=72>SUC</a> x' `</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <m c=28>MOD_REFL</m>[<t>`x' `</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m>
+<a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>[<t>`s`</t>;<t>`<a s=72>SUC</a> ((x') MOD k)`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`<a s=72>SUC</a> ((x') MOD k) MOD k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m>
+<a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>[<t>`s`</t>;<t>`<a s=72>SUC</a> (x') MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`<a s=72>SUC</a> (x')`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`x' MOD k`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=235>ITER_CARD_MINUS1_EQ_IVS_RN1</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`v (x' MOD k)`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=32>Qknvmlb</a>.<a s=167>VV_SUC_EQ_RHO_NODE_PRIME</a>[<t>`V`</t>;<t>`E`</t>;<t>`k`</t>;<t>`s`</t>;<t>`FF`</t>;<t>`v (x' MOD k)`</t>;<t>`v`</t>;<t>` x' MOD k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m>
+<a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>[<t>`s`</t>;<t>`x' MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`x'`</t>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>k<m c=2>-</m>1=k<m c=2>-</m>1<m c=5>+</m>a`</t>]
+<a s=58>THEN</a> <m c=29>REAL_ARITH_TAC</m>;
+
+<a s=123>MP_TAC</a>(<m c=20>SET_RULE</m><t>`(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>) <a s=206>\/</a> <a s=44>~</a>(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=123>MP_TAC</a>(<m c=20>SET_RULE</m><t>`(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>)
+<a s=45>==&gt;</a> {i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}= {i| i<m c=1>&lt;</m>k}`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 3
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k=0)<a s=67>/\</a> <a s=44>~</a>(k=k<m c=2>-</m>1)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=40>REP_NUMSEG</a>[<t>`k:num`</t>][<a s=204>CARD_NUMSEG</a>]
+;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=226>GEN_REWRITE_TAC</a>(<a s=227>LAND_CONV</a> <a s=228>o</a> <a s=229>DEPTH_CONV</a>)[<a s=239>NOT_FORALL_THM</a>;<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+ <a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>} <a s=205>SUBSET</a> (0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i`</t> <a s=169>ASSUME_TAC</a>;
+
+
+<a s=125>MATCH_MP_TAC</a> (<m c=20>SET_RULE</m><t>`A <a s=205>SUBSET</a> B <a s=67>/\</a> <a s=44>~</a>(a <a s=166>IN</a> A) <a s=45>==&gt;</a> A <a s=205>SUBSET</a> B <a s=241>DELETE</a> a`</t>)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>];
+
+
+
+<m c=17>MRESAL_TAC</m> <a s=242>FINITE_SUBSET</a>[<t>`(0<a s=49>..</a>k <m c=2>-</m> 1) <a s=241>DELETE</a> i`</t>;<t>`(0<a s=49>..</a>k <m c=2>-</m> 1)`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=243>DELETE_SUBSET</a>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`i <a s=166>IN</a> 0<a s=49>..</a>(k<m c=2>-</m>1)`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=97>ASM_REWRITE_TAC</a>[<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 3
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 16
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=17>MRESAL_TAC</m> <a s=244>CARD_DELETE</a>[<t>`i`</t>;<t>`0<a s=49>..</a>(k<m c=2>-</m>1)`</t>][<a s=201>FINITE_NUMSEG</a>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=207>SUBSET_CARD_EQ</a>[<t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) ((v:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}`</t>;<t>`(0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=204>CARD_NUMSEG</a>]
+;
+
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=14>ABBREV_TAC</m><t>`v0= (v:num-&gt;<a s=70>real</a>^3) 0`</t>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`0`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=33>Odxlstc</a>.<a s=212>CARD_V_EQ_SCS_K1</a>[<t>`s`</t>;<t>`v`</t>;<t>`V`</t>;<t>`k:num`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=38>Nuxcoea</a>.<a s=213>MMS_IMP_BBPRIME</a>[<t>`s:scs_v39`</t>;<t>`v`</t>][<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=99>BBprime_v39</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=214>JKQEWGV1</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 1
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=19>REAL_ARITH</m><t>`<a s=44>~</a>(a<m c=1>&lt;</m> b)&lt;=&gt; b<m c=4>&lt;=</m>a`</t>;<a s=215>sol_local</a>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k<m c=4>&lt;=</m>3)<a s=67>/\</a> 0<m c=1>&lt;</m>k <a s=67>/\</a> <a s=44>~</a>(k=0)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`0`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=60>SUM_AZIM_EQ_ANGLE_LE4_FUN</a>[<t>`V`</t>;<t>`v`</t>;<t>`0`</t>;<t>`s`</t>;<t>`v0`</t>;<t>`FF`</t>;<t>`(\<v>x</v>:<a s=70>real</a>^3. <m c=27>&amp;</m>1)`</t>;<t>` E`</t>][<a s=245>SUM_SUB</a>;<m c=19>REAL_ARITH</m><t>`<m c=27>&amp;</m>1<m c=6>*</m>a=a`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=9>Wrgcvdr_cizmrrh</a>.<a s=246>LOCAL_FAN_FINITE_FF</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<a s=245>SUM_SUB</a>;<a s=248>SUM_CONST</a>]
+<a s=58>THEN</a> <m c=21>REMOVE_ASSUM_TAC</m>
+<a s=58>THEN</a> <m c=24>SYM_ASSUM_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=249>LOFA_IMP_CARD_FF_V_EQ</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=16>Nkezbfc_local</a>.<a s=250>CONVEX_LOFA_IMP_INANGLE_EQ_AZIM_IVS</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=40>REP_NUMSEG</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=251>SUM_DELETE</a>[<t>`(\<v>i</v>. <m c=7>interior_angle1</m> (<a s=82>vec</a> 0) FF (<a s=83>ITER</a> <v>i</v> (<m c=8>rho_node1</m> FF) v0))`</t>;<t>`{i|i<m c=1>&lt;</m>k:num}`</t>;<t>`i`</t>][<a s=201>FINITE_NUMSEG</a>;<m c=19>REAL_ARITH</m><t>`a=b<m c=2>-</m>c&lt;=&gt; b=a<m c=5>+</m>c`</t>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`<a s=73>sum</a> ((0<a s=49>..</a>k <m c=2>-</m> 1) <a s=241>DELETE</a> i)
+  (\<v>i</v>. <m c=7>interior_angle1</m> (<a s=82>vec</a> 0) FF (<a s=83>ITER</a> <v>i</v> (<m c=8>rho_node1</m> FF) v0)<m c=2>-</m><a s=199>pi</a>) = <m c=27>&amp;</m>0`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=219>SUM_EQ_0</a>
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k<m c=4>&lt;=</m>3)<a s=67>/\</a> (k<m c=5>+</m>1)<m c=2>-</m>1=k<a s=67>/\</a> <a s=44>~</a>(k=0)<a s=67>/\</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> (x <m c=5>+</m> k <m c=2>-</m> 1) =1 <m c=6>*</m> k <m c=5>+</m> x`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=32>Qknvmlb</a>.<a s=167>VV_SUC_EQ_RHO_NODE_PRIME</a>[<t>`V`</t>;<t>`E`</t>;<t>`k`</t>;<t>`s`</t>;<t>`FF`</t>;<t>`v0`</t>;<t>`v`</t>;<t>` 0`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`x`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (43-35)[<t>`v x`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=32>Qknvmlb</a>.<a s=167>VV_SUC_EQ_RHO_NODE_PRIME</a>[<t>`V`</t>;<t>`E`</t>;<t>`k`</t>;<t>`s`</t>;<t>`FF`</t>;<t>`v x`</t>;<t>`v`</t>;<t>` x`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <a s=252>THAYTHEL_ASM_TAC</a> 0 [<t>`<a s=72>SUC</a> 0`</t>][<a s=175>ITER</a>;<a s=253>I_DEF</a>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0 [<t>`k<m c=2>-</m>1`</t>][<a s=175>ITER</a>;<a s=253>I_DEF</a>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=235>ITER_CARD_MINUS1_EQ_IVS_RN1</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`v x`</t>]
+<a s=58>THEN</a> <m c=24>SYM_ASSUM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> 0<m c=5>+</m>x= <a s=72>SUC</a> x<a s=67>/\</a> k<m c=2>-</m>1<m c=5>+</m>x=x<m c=5>+</m>k<m c=2>-</m>1`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (45-20)[<t>`x`</t>]
+<a s=58>THEN</a> <m c=29>REAL_ARITH_TAC</m>;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<a s=245>SUM_SUB</a>;<a s=248>SUM_CONST</a>;<a s=204>CARD_NUMSEG</a>;<m c=19>REAL_ARITH</m><t>`a<m c=2>-</m>b= <m c=27>&amp;</m>0&lt;=&gt; a=b`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=4>&lt;=</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=254>REAL_OF_NUM_SUB</a>[<t>`1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=24>SYM_ASSUM_TAC</m>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=19>REAL_ARITH</m><t>`
+<m c=27>&amp;</m>0<m c=4>&lt;=</m> <m c=7>interior_angle1</m> (<a s=82>vec</a> 0) FF (<a s=83>ITER</a> i (<m c=8>rho_node1</m> FF) v0)
+<a s=45>==&gt;</a> <a s=199>pi</a> <m c=4>&lt;=</m>
+ <m c=27>&amp;</m>2 <m c=6>*</m> <a s=199>pi</a> <m c=5>+</m>
+ ((<m c=27>&amp;</m>k <m c=2>-</m> <m c=27>&amp;</m>1) <m c=6>*</m> <a s=199>pi</a> <m c=5>+</m> <m c=7>interior_angle1</m> (<a s=82>vec</a> 0) FF (<a s=83>ITER</a> i (<m c=8>rho_node1</m> FF) v0)) <m c=2>-</m>
+ <m c=27>&amp;</m>k <m c=6>*</m> <a s=199>pi</a>`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=255>interior_angle1</a>;<a s=256>azim</a>]
+;
+
+
+
+
+<a s=123>MP_TAC</a>(<m c=20>SET_RULE</m><t>`(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>) <a s=206>\/</a> <a s=44>~</a>(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=123>MP_TAC</a>(<m c=20>SET_RULE</m><t>`(<a s=188>!</a><v>i</v>. <v>i</v> <m c=1>&lt;</m> k <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v <v>i</v>) (v (<a s=72>SUC</a> <v>i</v>)) (v (<v>i</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>)
+<a s=45>==&gt;</a> {i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}= {i| i<m c=1>&lt;</m>k}`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 3
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k=0)<a s=67>/\</a> <a s=44>~</a>(k=k<m c=2>-</m>2)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=40>REP_NUMSEG</a>[<t>`k:num`</t>][<a s=204>CARD_NUMSEG</a>]
+;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=226>GEN_REWRITE_TAC</a>(<a s=227>LAND_CONV</a> <a s=228>o</a> <a s=229>DEPTH_CONV</a>)[<a s=239>NOT_FORALL_THM</a>;<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=20>SET_RULE</m><t>`(<a s=188>!</a><v>j</v>. <v>j</v> <m c=1>&lt;</m> k <a s=67>/\</a> <a s=44>~</a>(i=<v>j</v>) <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v <v>j</v>) (v (<a s=72>SUC</a> <v>j</v>)) (v (<v>j</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>) <a s=206>\/</a> <a s=44>~</a>(<a s=188>!</a><v>j</v>. <v>j</v> <m c=1>&lt;</m> k <a s=67>/\</a> <a s=44>~</a>(i=<v>j</v>) <a s=45>==&gt;</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v <v>j</v>) (v (<a s=72>SUC</a> <v>j</v>)) (v (<v>j</v> <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0:<a s=70>real</a>^3) (v i) (v (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>} = (0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i`</t> <a s=169>ASSUME_TAC</a>;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=257>DELETE</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`x<m c=1>&lt;</m>k<a s=67>/\</a> 3<m c=1>&lt;</m>k<a s=45>==&gt;</a> 0<m c=4>&lt;=</m>x<a s=67>/\</a> x<m c=4>&lt;=</m> k<m c=2>-</m>1`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 3
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`x<m c=4>&lt;=</m>k<m c=2>-</m>1<a s=67>/\</a> 3<m c=1>&lt;</m>k <a s=45>==&gt;</a> x<m c=1>&lt;</m> k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=259>MATCH_DICH_TAC</a> 4
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=203>DICH_TAC</a> (17-12)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=242>FINITE_SUBSET</a>[<t>`(0<a s=49>..</a>k <m c=2>-</m> 1) <a s=241>DELETE</a> i`</t>;<t>`(0<a s=49>..</a>k <m c=2>-</m> 1)`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=243>DELETE_SUBSET</a>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`i <a s=166>IN</a> 0<a s=49>..</a>(k<m c=2>-</m>1)`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=97>ASM_REWRITE_TAC</a>[<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> (17-13)
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 16
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=17>MRESAL_TAC</m> <a s=244>CARD_DELETE</a>[<t>`i`</t>;<t>`0<a s=49>..</a>(k<m c=2>-</m>1)`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=204>CARD_NUMSEG</a>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k=0)<a s=67>/\</a> <a s=44>~</a>(k<m c=2>-</m>1=k<m c=2>-</m>2)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=226>GEN_REWRITE_TAC</a>(<a s=227>LAND_CONV</a> <a s=228>o</a> <a s=229>DEPTH_CONV</a>)[<a s=239>NOT_FORALL_THM</a>;<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=240>NOT_IMP</a>]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) ((v:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>} <a s=205>SUBSET</a> (0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i <a s=241>DELETE</a> j`</t><a s=169>ASSUME_TAC</a>;
+
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=257>DELETE</a>;<a s=56>IN_ELIM_THM</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`x<m c=1>&lt;</m>k<a s=67>/\</a> 3<m c=1>&lt;</m>k<a s=45>==&gt;</a> 0<m c=4>&lt;=</m>x<a s=67>/\</a> x<m c=4>&lt;=</m>k<m c=2>-</m>1`</t>)
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=203>DICH_TAC</a> (23-15)
+<a s=58>THEN</a> <a s=203>DICH_TAC</a>(22-19)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<a s=203>DICH_TAC</a> (23-18)
+<a s=58>THEN</a> <a s=203>DICH_TAC</a>(22-19)
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`i <a s=166>IN</a> 0<a s=49>..</a>(k<m c=2>-</m>1)`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=97>ASM_REWRITE_TAC</a>[<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> (19-14)
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 18
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=168>SUBGOAL_THEN</a><t>`j <a s=166>IN</a> ((0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i)`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=97>ASM_REWRITE_TAC</a>[<a s=57>IN_NUMSEG</a>;<a s=257>DELETE</a>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> (19-15)
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 19
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=10>MRESA_TAC</m> <a s=260>FINITE_DELETE</a>[<t>`0<a s=49>..</a>(k<m c=2>-</m>1)`</t>;<t>`i`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=260>FINITE_DELETE</a>[<t>`(0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i`</t>;<t>`j`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=244>CARD_DELETE</a>[<t>`i`</t>;<t>`0<a s=49>..</a>(k<m c=2>-</m>1)`</t>][<a s=201>FINITE_NUMSEG</a>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=244>CARD_DELETE</a>[<t>`j`</t>;<t>`(0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i`</t>][<a s=201>FINITE_NUMSEG</a>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=207>SUBSET_CARD_EQ</a>[<t>`{i | i <m c=1>&lt;</m> k <a s=67>/\</a> <a s=198>azim</a> (<a s=82>vec</a> 0) (v i) ((v:num-&gt;<a s=70>real</a>^3) (<a s=72>SUC</a> i)) (v (i <m c=5>+</m> k <m c=2>-</m> 1)) = <a s=199>pi</a>}`</t>;<t>`(0<a s=49>..</a>(k<m c=2>-</m>1)) <a s=241>DELETE</a> i <a s=241>DELETE</a> j`</t>][<a s=201>FINITE_NUMSEG</a>;<a s=204>CARD_NUMSEG</a>;<m c=12>ARITH_RULE</m><t>`k<m c=2>-</m>2=k<m c=2>-</m>1<m c=2>-</m>1`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>;<a s=55>EXTENSION</a>;<a s=257>DELETE</a>;<a s=57>IN_NUMSEG</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=44>~</a>(i=j:num)<a s=45>==&gt;</a> i<m c=1>&lt;</m>j<a s=206>\/</a> j<m c=1>&lt;</m>i`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=188>!</a><v>t</v>:num. <v>t</v><m c=4>&lt;=</m>j<m c=2>-</m>i <a s=45>==&gt;</a> <a s=261>coplanar</a> ({v (i<m c=5>+</m>t1)| t1<m c=4>&lt;=</m><v>t</v>} <a s=262>UNION</a> {<a s=82>vec</a> 0:<a s=70>real</a>^3, (v:num-&gt;<a s=70>real</a>^3) i})`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=263>INDUCT_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (i <m c=5>+</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b,a}={a,b}`</t>;<a s=265>COPLANAR_2</a>]
+;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> t<m c=4>&lt;=</m> j<m c=2>-</m>i<a s=45>==&gt;</a> t<m c=4>&lt;=</m> j<m c=2>-</m>i`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 2
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> <a s=72>SUC</a> t}= {v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m> <a s=72>SUC</a> t)}`</t><a s=169>ASSUME_TAC</a>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=56>IN_ELIM_THM</a>;<a s=55>EXTENSION</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t1<m c=4>&lt;=</m> <a s=72>SUC</a> t<a s=45>==&gt;</a> t1<m c=4>&lt;=</m>t<a s=206>\/</a> t1= <a s=72>SUC</a> t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a>A<a s=206>\/</a>B`</t>)
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 1
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`<a s=72>SUC</a> t`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`(a <a s=262>UNION</a> b) <a s=262>UNION</a> c= a <a s=262>UNION</a> b <a s=262>UNION</a> c`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t=0 <a s=206>\/</a> 0<m c=1>&lt;</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (i <m c=5>+</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b} <a s=262>UNION</a> {c,a}={a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>t<m c=2>-</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m>j<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>k <a s=45>==&gt;</a> <a s=44>~</a>(i<m c=5>+</m>t<m c=2>-</m>1=i<m c=5>+</m>t) <a s=67>/\</a> i<m c=5>+</m>t<m c=2>-</m>1<m c=1>&lt;</m>k<a s=67>/\</a> i<m c=5>+</m>t<m c=1>&lt;</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`i<m c=5>+</m>t<m c=2>-</m>1`</t>;<t>`i<m c=5>+</m>t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t<m c=2>-</m>1)`</t>;<t>`v j`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t<m c=2>-</m>1)`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t<m c=2>-</m>1)`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t)`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (i<m c=5>+</m>t<m c=2>-</m>1), v (i <m c=5>+</m> t),v (i <m c=5>+</m> t1)} <a s=205>SUBSET</a> {v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (i<m c=5>+</m>t<m c=2>-</m>1), v (i <m c=5>+</m> t), v (i <m c=5>+</m> t1:num)}`</t>;<t>`{v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v i}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,D,A,C}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=274>AZIM_EQ_0_PI_IMP_COPLANAR</a>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a> B <a s=206>\/</a> A`</t>);
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> j<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>k <a s=45>==&gt;</a><a s=72>SUC</a> (i <m c=5>+</m> t)= i<m c=5>+</m> <a s=72>SUC</a> t<a s=67>/\</a> 0<m c=4>&lt;=</m> i<m c=5>+</m>t<a s=67>/\</a> 
+i<m c=5>+</m>t<m c=4>&lt;=</m>k<m c=2>-</m>1<a s=67>/\</a> <a s=44>~</a>(i <m c=5>+</m> t = i)<a s=67>/\</a> <a s=44>~</a>(i<m c=5>+</m>t=j)<a s=67>/\</a> (i <m c=5>+</m> t) <m c=5>+</m> k <m c=2>-</m> 1= (i <m c=5>+</m> t <m c=2>-</m> 1)<m c=5>+</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (51-26)[<t>`i<m c=5>+</m>t:num`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (53-33)[<t>`i<m c=5>+</m>t<m c=2>-</m>1`</t>];
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (i<m c=5>+</m>t<m c=2>-</m>1), v (i <m c=5>+</m> t),v (i)} <a s=205>SUBSET</a> {v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`0:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`0<m c=4>&lt;=</m>t<a s=67>/\</a> i<m c=5>+</m>0=i`</t>]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (i<m c=5>+</m>t<m c=2>-</m>1), v (i <m c=5>+</m> t), v (i:num)}`</t>;<t>`{v (i <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v i}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=188>!</a><v>t</v>. <v>t</v> <m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j <a s=45>==&gt;</a> <a s=261>coplanar</a> ({v (i<m c=5>+</m>k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> <v>t</v>} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i})`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=263>INDUCT_TAC</a>
+;
+
+
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (i<m c=5>+</m>k <m c=2>-</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+;
+
+<m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (41-4)[<t>`i:num`</t>]
+;
+
+<m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (40-4)[<t>`i:num`</t>]
+;
+
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b,c}= {a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j<a s=45>==&gt;</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 2
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t=0<a s=206>\/</a> 0<m c=1>&lt;</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{(v:num-&gt;<a s=70>real</a>^3) (i <m c=5>+</m> k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> <a s=72>SUC</a> 0} ={v i, v(i<m c=5>+</m>k<m c=2>-</m>1)}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m> <a s=72>SUC</a> 0&lt;=&gt; t=0<a s=206>\/</a> t=1`</t>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>;<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m> 0=a`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (45-4)[<t>`i:num`</t>]
+<a s=58>THEN</a> <m c=25>SET_TAC</m>[];
+
+<m c=25>SET_TAC</m>[]
+;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>;<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m> 0=a`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (44-4)[<t>`i:num`</t>]
+;
+
+<m c=16>EXISTS_TAC</m><t>`1`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a,b} <a s=262>UNION</a> {c,a}={a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+<a s=54>REWRITE_TAC</a>[<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1)`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>k<m c=2>-</m>t)`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a>(i <m c=5>+</m> k <m c=2>-</m> t)=i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m>1<a s=67>/\</a> <a s=44>~</a>(k=0) `</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`i<m c=5>+</m>k<m c=2>-</m> t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=32>Qknvmlb</a>.<a s=281>SUC_MOD_NOT_EQ</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`i<m c=5>+</m>k<m c=2>-</m> t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`(i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`(i<m c=5>+</m>k<m c=2>-</m>t:num) MOD k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v (i<m c=5>+</m>k<m c=2>-</m>t:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v(i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v(i<m c=5>+</m>k<m c=2>-</m>t:num)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;]
+;
+
+
+
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t1<m c=4>&lt;=</m> <a s=72>SUC</a> t<a s=45>==&gt;</a> t1<m c=4>&lt;=</m> t<a s=206>\/</a> t1= <a s=72>SUC</a> t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1), v (i<m c=5>+</m>k<m c=2>-</m>t),v (i<m c=5>+</m>k<m c=2>-</m>t1)} <a s=205>SUBSET</a> {v (i<m c=5>+</m>k<m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+;
+
+<a s=203>DICH_TAC</a> (53-32)
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=4>&lt;=</m>t<a s=67>/\</a>i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1=i<m c=5>+</m>(k<m c=5>+</m>1)<m c=2>-</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=283>subn_subA</a>[<t>`k:num`</t>;<t>`t:num`</t>;<t>`1`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=4>&lt;=</m>a:num`</t>]
+;
+
+
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (i <m c=5>+</m> k <m c=2>-</m> t), v (i <m c=5>+</m> k <m c=2>-</m> t1)}`</t>;<t>`{v (i <m c=5>+</m> k<m c=2>-</m>t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v i}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,D,C,A}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=274>AZIM_EQ_0_PI_IMP_COPLANAR</a>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a> B <a s=206>\/</a> A`</t>);
+
+
+<a s=230>THAYTHEL_TAC</a> (53-26)[<t>`(i<m c=5>+</m>k<m c=2>-</m>t) MOD k`</t>][<m c=12>ARITH_RULE</m><t>`0<m c=4>&lt;=</m>a`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`(i <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=1>&lt;</m> k<a s=67>/\</a> 3<m c=1>&lt;</m>k <a s=67>/\</a> <a s=72>SUC</a> t <m c=4>&lt;=</m> i <m c=5>+</m> k <m c=2>-</m> j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> 0<m c=1>&lt;</m>t<a s=67>/\</a> j<m c=1>&lt;</m>k
+<a s=45>==&gt;</a> (i <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=4>&lt;=</m> k <m c=2>-</m> 1<a s=67>/\</a> 0<m c=1>&lt;</m>k<a s=67>/\</a> k<m c=2>-</m>t<m c=1>&lt;</m>k <a s=67>/\</a> <a s=44>~</a>(k<m c=2>-</m>t=0)<a s=67>/\</a> (i <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> k <m c=2>-</m> 1
+=1<m c=6>*</m>k<m c=5>+</m>(i<m c=5>+</m> k <m c=2>-</m> t<m c=2>-</m>1)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`<a s=44>~</a>((i <m c=5>+</m> k <m c=2>-</m> t) MOD k = i)`</t><a s=169>ASSUME_TAC</a>;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`i`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`0`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`k<m c=2>-</m>t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=15>Hdplygy</a>.<a s=157>MOD_EQ_MOD</a>[<t>`k<m c=2>-</m>t:num`</t>;<t>`0`</t>;<t>`i`</t>;<t>`k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=44>~</a>((i <m c=5>+</m> k <m c=2>-</m> t) MOD k = j)`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`(i <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=1>&lt;</m> k<a s=67>/\</a> 3<m c=1>&lt;</m>k <a s=67>/\</a> <a s=72>SUC</a> t <m c=4>&lt;=</m> i <m c=5>+</m> k <m c=2>-</m> j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> 0<m c=1>&lt;</m>t<a s=67>/\</a> j<m c=1>&lt;</m>k
+<a s=45>==&gt;</a> (j <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> t= j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> t<a s=67>/\</a> t<m c=4>&lt;=</m>k<a s=67>/\</a> (j <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> i <m c=5>+</m> k <m c=2>-</m> j= (i <m c=5>+</m> k <m c=2>-</m> t)  <m c=5>+</m> k <m c=2>-</m> j<m c=5>+</m>j<a s=67>/\</a> j<m c=4>&lt;=</m>k<a s=67>/\</a> t<m c=1>&lt;</m>k<a s=67>/\</a> i<m c=5>+</m>k<m c=2>-</m>j<m c=1>&lt;</m>k<a s=67>/\</a> 1 <m c=6>*</m> k <m c=5>+</m> j= j<m c=5>+</m>k<a s=67>/\</a> 1 <m c=6>*</m> k <m c=5>+</m> i <m c=5>+</m> k <m c=2>-</m> t=(i <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> k<a s=67>/\</a> <a s=44>~</a>(i <m c=5>+</m> k <m c=2>-</m> j = t)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`t`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`j`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>j:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`k`</t>;<t>`t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`k`</t>;<t>`j:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`j`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=15>Hdplygy</a>.<a s=157>MOD_EQ_MOD</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>j:num`</t>;<t>`t:num`</t>;<t>`j<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>];
+
+
+
+<a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`<a s=72>SUC</a> ((i <m c=5>+</m> k <m c=2>-</m> t) MOD k):num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`<a s=72>SUC</a> ((i <m c=5>+</m> k <m c=2>-</m> t) MOD k) MOD k`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=5>+</m> k <m c=2>-</m> 1:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`((i <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=5>+</m> k <m c=2>-</m> 1) MOD k`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> k<m c=2>-</m>1<m c=1>&lt;</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`k<m c=2>-</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=7>Hypermap</a>.<a s=286>lemma_sub_two_numbers</a>[<t>`k`</t>;<t>`t`</t>;<t>`1`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`i <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1)`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=141>MOD_ADD_MOD</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`k<m c=2>-</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=145>ADD1</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1)) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1))`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a>(i <m c=5>+</m> k <m c=2>-</m> t)=i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m>1<a s=67>/\</a> <a s=44>~</a>(k=0) `</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`i<m c=5>+</m>k<m c=2>-</m> t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=32>Qknvmlb</a>.<a s=281>SUC_MOD_NOT_EQ</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`i<m c=5>+</m>k<m c=2>-</m> t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(i <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`(i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`(i<m c=5>+</m>k<m c=2>-</m>t:num) MOD k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v (i<m c=5>+</m>k<m c=2>-</m>t:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v(i<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v(i<m c=5>+</m>k<m c=2>-</m>t:num)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;]
+;
+
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (i <m c=5>+</m> k <m c=2>-</m> t),v (i)} <a s=205>SUBSET</a> {v (i<m c=5>+</m>k<m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,e} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+;
+
+<a s=203>DICH_TAC</a> (52-32)
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>j<a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=4>&lt;=</m>t<a s=67>/\</a>i<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1=i<m c=5>+</m>(k<m c=5>+</m>1)<m c=2>-</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=283>subn_subA</a>[<t>`k:num`</t>;<t>`t:num`</t>;<t>`1`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=4>&lt;=</m>a:num`</t>]
+;
+
+
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0:<a s=70>real</a>^3, v (i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (i <m c=5>+</m> k <m c=2>-</m> t), v i}`</t>;<t>`{(v:num-&gt;<a s=70>real</a>^3) (i <m c=5>+</m> k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0:<a s=70>real</a>^3, v i}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`i`</t>;<t>`j`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (i)`</t>;<t>`v (j:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v i`</t>;<t>`v j`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a, b}`</t>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a> <t>`<a s=261>coplanar</a> ({<a s=82>vec</a> 0} <a s=262>UNION</a> {(v:num-&gt;<a s=70>real</a>^3) (i<m c=5>+</m>t)| t<m c=1>&lt;</m>k})`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) i`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) j`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<a s=266>UNION</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>j<m c=2>-</m>i<a s=206>\/</a> j<m c=2>-</m>i<m c=4>&lt;=</m>t:num`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> (39-28)[<t>`j<m c=2>-</m>i:num`</t>][<m c=12>ARITH_RULE</m><t>`j<m c=2>-</m>i<m c=4>&lt;=</m>j<m c=2>-</m>i:num`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=271>COPLANAR_SUBSET</a>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`({v (i <m c=5>+</m> t1) | t1 | t1 <m c=4>&lt;=</m> j <m c=2>-</m> i} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i})`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> A<a s=67>/\</a> d <a s=166>IN</a> A<a s=45>==&gt;</a>{a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {b,c}`</t>)
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<m c=16>EXISTS_TAC</m><t>`j<m c=2>-</m>i:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`j<m c=2>-</m>i<m c=4>&lt;=</m>j<m c=2>-</m>i:num<a s=67>/\</a> i<m c=5>+</m>j<m c=2>-</m>i=j<m c=2>-</m>i<m c=5>+</m>i`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`i<m c=1>&lt;</m>j<a s=45>==&gt;</a> i<m c=4>&lt;=</m>j:num`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`j`</t>;<t>`i`</t>];
+
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> (39-29)[<t>`i<m c=5>+</m>k<m c=2>-</m>j:num`</t>][<m c=12>ARITH_RULE</m><t>`i<m c=5>+</m>k<m c=2>-</m>j<m c=4>&lt;=</m>i<m c=5>+</m>k<m c=2>-</m>j:num`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=271>COPLANAR_SUBSET</a>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`({v (i <m c=5>+</m> k <m c=2>-</m> t1) | t1 | t1 <m c=4>&lt;=</m> i <m c=5>+</m> k <m c=2>-</m> j} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) i})`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> A<a s=67>/\</a> d <a s=166>IN</a> A<a s=45>==&gt;</a>{a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {b,c}`</t>)
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`k<m c=2>-</m>t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t<m c=1>&lt;</m>k<a s=67>/\</a> j<m c=2>-</m>i<m c=4>&lt;=</m>t <a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> t<m c=4>&lt;=</m>k:num<a s=67>/\</a> k<m c=2>-</m>t<m c=4>&lt;=</m> i<m c=5>+</m>k<m c=2>-</m>j`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=287>subKn</a>[<t>`t`</t>;<t>`k`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`i<m c=5>+</m>k<m c=2>-</m>j:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`i <m c=5>+</m> k <m c=2>-</m> j<m c=4>&lt;=</m>i <m c=5>+</m> k <m c=2>-</m> j:num<a s=67>/\</a> i<m c=5>+</m>j<m c=2>-</m>i=j<m c=2>-</m>i<m c=5>+</m>i`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`i<m c=1>&lt;</m>j<a s=67>/\</a> j<m c=1>&lt;</m>k<a s=45>==&gt;</a> i<m c=4>&lt;=</m>j:num<a s=67>/\</a> (i<m c=5>+</m>k)<m c=2>-</m>j= i<m c=5>+</m>k<m c=2>-</m>j<a s=67>/\</a> j<m c=4>&lt;=</m>i<m c=5>+</m>k
+<a s=67>/\</a> (i <m c=5>+</m> k) <m c=2>-</m> (i <m c=5>+</m> k <m c=2>-</m> j)= i <m c=5>+</m> k <m c=2>-</m> (i <m c=5>+</m> k <m c=2>-</m> j)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=287>subKn</a>[<t>`j:num`</t>;<t>`i<m c=5>+</m>k:num`</t>]
+;
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=288>BB_TRANS_SUBSET_BB</a>[<t>`s`</t>;<t>`v`</t>;<t>`i`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k<m c=4>&lt;=</m>3)<a s=67>/\</a> <a s=44>~</a>(k=0)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=289>scs_prop_equ_v39</a>;<a s=98>MMs_v39</a>; <a s=100>BBprime2_v39</a>;<a s=99>BBprime_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=101>is_scs_v39</a>;<a s=113>scs_diag</a>;<a s=147>scs_v39_explicit</a>;<a s=148>is_scs_slice_v39</a>;<a s=149>dsv_v39</a>;<a s=150>scs_slice_v39</a>;<a s=132>PAIR_EQ</a>;<a s=151>scs_half_slice_v39</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<a s=176>PERIODIC_IMAGE2</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=290>TRANS_V</a>[<t>`s`</t>;<t>`i`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=291>FEKTYIY</a>[<t>`s`</t>;<t>`v`</t>][<a s=195>IN</a>]
+;
+
+
+<c>(****************j&lt;i****************)</c>
+
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=188>!</a><v>t</v>:num. <v>t</v><m c=4>&lt;=</m>i<m c=2>-</m>j <a s=45>==&gt;</a> <a s=261>coplanar</a> ({v (j<m c=5>+</m>t1)| t1<m c=4>&lt;=</m><v>t</v>} <a s=262>UNION</a> {<a s=82>vec</a> 0:<a s=70>real</a>^3, (v:num-&gt;<a s=70>real</a>^3) j})`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=263>INDUCT_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (j <m c=5>+</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b,a}={a,b}`</t>;<a s=265>COPLANAR_2</a>]
+;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> t<m c=4>&lt;=</m> i<m c=2>-</m>j<a s=45>==&gt;</a> t<m c=4>&lt;=</m> i<m c=2>-</m>j`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 2
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> <a s=72>SUC</a> t}= {v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m> <a s=72>SUC</a> t)}`</t><a s=169>ASSUME_TAC</a>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=56>IN_ELIM_THM</a>;<a s=55>EXTENSION</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t1<m c=4>&lt;=</m> <a s=72>SUC</a> t<a s=45>==&gt;</a> t1<m c=4>&lt;=</m>t<a s=206>\/</a> t1= <a s=72>SUC</a> t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a>A<a s=206>\/</a>B`</t>)
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 1
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`<a s=72>SUC</a> t`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`(a <a s=262>UNION</a> b) <a s=262>UNION</a> c= a <a s=262>UNION</a> b <a s=262>UNION</a> c`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t=0 <a s=206>\/</a> 0<m c=1>&lt;</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (j <m c=5>+</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b} <a s=262>UNION</a> {c,a}={a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>t<m c=2>-</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m>i<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>k <a s=45>==&gt;</a> <a s=44>~</a>(j<m c=5>+</m>t<m c=2>-</m>1=j<m c=5>+</m>t) <a s=67>/\</a> j<m c=5>+</m>t<m c=2>-</m>1<m c=1>&lt;</m>k<a s=67>/\</a> j<m c=5>+</m>t<m c=1>&lt;</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`j<m c=5>+</m>t<m c=2>-</m>1`</t>;<t>`j<m c=5>+</m>t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t<m c=2>-</m>1)`</t>;<t>`v i`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t<m c=2>-</m>1)`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t<m c=2>-</m>1)`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t)`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (j<m c=5>+</m>t<m c=2>-</m>1), v (j <m c=5>+</m> t),v (j <m c=5>+</m> t1)} <a s=205>SUBSET</a> {v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (j<m c=5>+</m>t<m c=2>-</m>1), v (j <m c=5>+</m> t), v (j <m c=5>+</m> t1:num)}`</t>;<t>`{v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v j}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,D,A,C}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=274>AZIM_EQ_0_PI_IMP_COPLANAR</a>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a> B <a s=206>\/</a> A`</t>);
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> i<m c=2>-</m>j<a s=67>/\</a> i<m c=1>&lt;</m>k <a s=45>==&gt;</a><a s=72>SUC</a> (j <m c=5>+</m> t)= j<m c=5>+</m> <a s=72>SUC</a> t<a s=67>/\</a> 0<m c=4>&lt;=</m> j<m c=5>+</m>t<a s=67>/\</a> 
+j<m c=5>+</m>t<m c=4>&lt;=</m>k<m c=2>-</m>1<a s=67>/\</a> <a s=44>~</a>(j <m c=5>+</m> t = j)<a s=67>/\</a> <a s=44>~</a>(j<m c=5>+</m>t=i)<a s=67>/\</a> (j <m c=5>+</m> t) <m c=5>+</m> k <m c=2>-</m> 1= (j <m c=5>+</m> t <m c=2>-</m> 1)<m c=5>+</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (51-26)[<t>`j<m c=5>+</m>t:num`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (53-33)[<t>`j<m c=5>+</m>t<m c=2>-</m>1`</t>];
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (j<m c=5>+</m>t<m c=2>-</m>1), v (j <m c=5>+</m> t),v (j)} <a s=205>SUBSET</a> {v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<m c=16>EXISTS_TAC</m><t>`0:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`0<m c=4>&lt;=</m>t<a s=67>/\</a> i<m c=5>+</m>0=i`</t>]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (j<m c=5>+</m>t<m c=2>-</m>1), v (j <m c=5>+</m> t), v (j:num)}`</t>;<t>`{v (j <m c=5>+</m> t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v j}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=188>!</a><v>t</v>. <v>t</v> <m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i <a s=45>==&gt;</a> <a s=261>coplanar</a> ({v (j<m c=5>+</m>k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> <v>t</v>} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j})`</t><a s=169>ASSUME_TAC</a>
+;
+
+<a s=263>INDUCT_TAC</a>
+;
+
+
+
+<a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>0&lt;=&gt; t=0`</t>;]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`{v (j<m c=5>+</m>k <m c=2>-</m> t1) | t1 = 0} = {(v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<a s=56>IN_ELIM_THM</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+;
+
+<m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (41-4)[<t>`j:num`</t>]
+;
+
+<m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (40-4)[<t>`j:num`</t>]
+;
+
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a} <a s=262>UNION</a> {b,c}= {a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`<a s=72>SUC</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i<a s=45>==&gt;</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 2
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t=0<a s=206>\/</a> 0<m c=1>&lt;</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{(v:num-&gt;<a s=70>real</a>^3) (j <m c=5>+</m> k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> <a s=72>SUC</a> 0} ={v j, v(j<m c=5>+</m>k<m c=2>-</m>1)}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=55>EXTENSION</a>;<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m> <a s=72>SUC</a> 0&lt;=&gt; t=0<a s=206>\/</a> t=1`</t>;<a s=56>IN_ELIM_THM</a>]
+<a s=58>THEN</a> <a s=220>GEN_TAC</a>
+<a s=58>THEN</a> <a s=258>EQ_TAC</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+<m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>;<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m> 0=a`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (45-4)[<t>`j:num`</t>]
+<a s=58>THEN</a> <m c=25>SET_TAC</m>[];
+
+<m c=25>SET_TAC</m>[]
+;
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`0`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m>0=a`</t>]
+<a s=58>THEN</a> <m c=11>ASM_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=98>MMs_v39</a>;<a s=99>BBprime_v39</a>;<a s=100>BBprime2_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=275>periodic</a>;<m c=12>ARITH_RULE</m><t>`a<m c=2>-</m> 0=a`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> (44-4)[<t>`j:num`</t>]
+;
+
+<m c=16>EXISTS_TAC</m><t>`1`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<a s=97>ASM_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{a,b} <a s=262>UNION</a> {c,a}={a,b,c}`</t>;<a s=267>Tskajxy_lemmas</a>.<a s=268>KY_COPLANAR_3</a>]
+;
+
+<a s=54>REWRITE_TAC</a>[<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1)`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>k<m c=2>-</m>t)`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<a s=266>UNION</a>;<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a>(j <m c=5>+</m> k <m c=2>-</m> t)=j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m>1<a s=67>/\</a> <a s=44>~</a>(k=0) `</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`j<m c=5>+</m>k<m c=2>-</m> t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=32>Qknvmlb</a>.<a s=281>SUC_MOD_NOT_EQ</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`j<m c=5>+</m>k<m c=2>-</m> t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`(j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`(j<m c=5>+</m>k<m c=2>-</m>t:num) MOD k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v (j<m c=5>+</m>k<m c=2>-</m>t:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v(j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v(j<m c=5>+</m>k<m c=2>-</m>t:num)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;]
+;
+
+
+
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t1<m c=4>&lt;=</m> <a s=72>SUC</a> t<a s=45>==&gt;</a> t1<m c=4>&lt;=</m> t<a s=206>\/</a> t1= <a s=72>SUC</a> t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1), v (j<m c=5>+</m>k<m c=2>-</m>t),v (j<m c=5>+</m>k<m c=2>-</m>t1)} <a s=205>SUBSET</a> {v (j<m c=5>+</m>k<m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c,d} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c,d}&lt;=&gt; a=b<a s=206>\/</a> a=c<a s=206>\/</a> a=d`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+;
+
+<a s=203>DICH_TAC</a> (53-32)
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=4>&lt;=</m>t<a s=67>/\</a>j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1=j<m c=5>+</m>(k<m c=5>+</m>1)<m c=2>-</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=283>subn_subA</a>[<t>`k:num`</t>;<t>`t:num`</t>;<t>`1`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=4>&lt;=</m>a:num`</t>]
+;
+
+
+
+<m c=16>EXISTS_TAC</m><t>`t1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0, v (j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (j <m c=5>+</m> k <m c=2>-</m> t), v (j <m c=5>+</m> k <m c=2>-</m> t1)}`</t>;<t>`{v (j <m c=5>+</m> k<m c=2>-</m>t1) | t1 <m c=4>&lt;=</m> t:num} <a s=262>UNION</a> {<a s=82>vec</a> 0, v j}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,D,C,A}`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=274>AZIM_EQ_0_PI_IMP_COPLANAR</a>
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`A<a s=45>==&gt;</a> B <a s=206>\/</a> A`</t>);
+
+
+<a s=230>THAYTHEL_TAC</a> (53-26)[<t>`(j<m c=5>+</m>k<m c=2>-</m>t) MOD k`</t>][<m c=12>ARITH_RULE</m><t>`0<m c=4>&lt;=</m>a`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`(j <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=1>&lt;</m> k<a s=67>/\</a> 3<m c=1>&lt;</m>k <a s=67>/\</a> <a s=72>SUC</a> t <m c=4>&lt;=</m> j <m c=5>+</m> k <m c=2>-</m> i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> 0<m c=1>&lt;</m>t<a s=67>/\</a> i<m c=1>&lt;</m>k
+<a s=45>==&gt;</a> (j <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=4>&lt;=</m> k <m c=2>-</m> 1<a s=67>/\</a> 0<m c=1>&lt;</m>k<a s=67>/\</a> k<m c=2>-</m>t<m c=1>&lt;</m>k <a s=67>/\</a> <a s=44>~</a>(k<m c=2>-</m>t=0)<a s=67>/\</a> (j <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> k <m c=2>-</m> 1
+=1<m c=6>*</m>k<m c=5>+</m>(j<m c=5>+</m> k <m c=2>-</m> t<m c=2>-</m>1)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a><t>`<a s=44>~</a>((j <m c=5>+</m> k <m c=2>-</m> t) MOD k = j)`</t><a s=169>ASSUME_TAC</a>;
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`j`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`0`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`k<m c=2>-</m>t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=15>Hdplygy</a>.<a s=157>MOD_EQ_MOD</a>[<t>`k<m c=2>-</m>t:num`</t>;<t>`0`</t>;<t>`j`</t>;<t>`k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>]
+;
+
+<a s=168>SUBGOAL_THEN</a><t>`<a s=44>~</a>((j <m c=5>+</m> k <m c=2>-</m> t) MOD k = i)`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+
+<a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`(j <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=1>&lt;</m> k<a s=67>/\</a> 3<m c=1>&lt;</m>k <a s=67>/\</a> <a s=72>SUC</a> t <m c=4>&lt;=</m> j <m c=5>+</m> k <m c=2>-</m> i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> 0<m c=1>&lt;</m>t<a s=67>/\</a> i<m c=1>&lt;</m>k
+<a s=45>==&gt;</a> (i <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> t= i <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> t<a s=67>/\</a> t<m c=4>&lt;=</m>k<a s=67>/\</a> (i <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> j <m c=5>+</m> k <m c=2>-</m> i= (j <m c=5>+</m> k <m c=2>-</m> t)  <m c=5>+</m> k <m c=2>-</m> i<m c=5>+</m>i<a s=67>/\</a> i<m c=4>&lt;=</m>k<a s=67>/\</a> t<m c=1>&lt;</m>k<a s=67>/\</a> j<m c=5>+</m>k<m c=2>-</m>i<m c=1>&lt;</m>k<a s=67>/\</a> 1 <m c=6>*</m> k <m c=5>+</m> i= i<m c=5>+</m>k<a s=67>/\</a> 1 <m c=6>*</m> k <m c=5>+</m> j <m c=5>+</m> k <m c=2>-</m> t=(j <m c=5>+</m> k <m c=2>-</m> t) <m c=5>+</m> k<a s=67>/\</a> <a s=44>~</a>(j <m c=5>+</m> k <m c=2>-</m> i = t)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`t`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`i`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>i:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`k`</t>;<t>`t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`k`</t>;<t>`i:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`i`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=15>Hdplygy</a>.<a s=157>MOD_EQ_MOD</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>i:num`</t>;<t>`t:num`</t>;<t>`i<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`k`</t>][<m c=12>ARITH_RULE</m><t>`a<m c=5>+</m>0=a`</t>];
+
+
+
+<a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`<a s=72>SUC</a> ((j <m c=5>+</m> k <m c=2>-</m> t) MOD k):num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`<a s=72>SUC</a> ((j <m c=5>+</m> k <m c=2>-</m> t) MOD k) MOD k`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=5>+</m> k <m c=2>-</m> 1:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`((j <m c=5>+</m> k <m c=2>-</m> t) MOD k <m c=5>+</m> k <m c=2>-</m> 1) MOD k`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> k<m c=2>-</m>1<m c=1>&lt;</m>k`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=134>MOD_LT</a>[<t>`k<m c=2>-</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=7>Hypermap</a>.<a s=286>lemma_sub_two_numbers</a>[<t>`k`</t>;<t>`t`</t>;<t>`1`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=139>CONJUNCT1</a> <a s=140>MOD_MULT_ADD</a>)[<t>`1`</t>;<t>`k`</t>;<t>`j <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1)`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=141>MOD_ADD_MOD</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`k<m c=2>-</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=145>ADD1</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1)) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> (t <m c=5>+</m> 1))`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>;<a s=7>Hypermap</a>.<a s=285>lemma_suc_mod</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>;
+
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+;
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j<m c=5>+</m>k<m c=2>-</m>t:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=1>&lt;</m>k<a s=67>/\</a> <a s=72>SUC</a>(j <m c=5>+</m> k <m c=2>-</m> t)=j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m>1<a s=67>/\</a> <a s=44>~</a>(k=0) `</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=133>DIVISION</a>[<t>`j<m c=5>+</m>k<m c=2>-</m> t:num`</t>;<t>`k`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=32>Qknvmlb</a>.<a s=281>SUC_MOD_NOT_EQ</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`j<m c=5>+</m>k<m c=2>-</m> t:num`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t<m c=5>+</m>1):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=234>CHANGE_W_IN_BBS_MOD_IS_SCS</a>)[<t>`s:scs_v39`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t) MOD k`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>;<t>`(j <m c=5>+</m> k <m c=2>-</m> t):num`</t>]
+<a s=58>THEN</a> <a s=203>DICH_TAC</a> 0
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<m c=28>MOD_REFL</m>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`(j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1) MOD k`</t>;<t>`(j<m c=5>+</m>k<m c=2>-</m>t:num) MOD k`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v (j<m c=5>+</m>k<m c=2>-</m>t:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v(j<m c=5>+</m>k<m c=2>-</m> t<m c=5>+</m>1)`</t>;<t>`v(j<m c=5>+</m>k<m c=2>-</m>t:num)`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a,b}`</t>;]
+;
+
+
+
+
+<a s=168>SUBGOAL_THEN</a><t>`{<a s=82>vec</a> 0, v (j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (j <m c=5>+</m> k <m c=2>-</m> t),v (j)} <a s=205>SUBSET</a> {v (j<m c=5>+</m>k<m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j}`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`{b,c} <a s=205>SUBSET</a> A<a s=45>==&gt;</a> {a,b,c,e} <a s=205>SUBSET</a> A <a s=262>UNION</a> {a,e}`</t>)
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {b,c}&lt;=&gt; a=b<a s=206>\/</a> a=c`</t>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+<m c=16>EXISTS_TAC</m><t>`t<m c=2>-</m>1:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+;
+
+<a s=203>DICH_TAC</a> (52-32)
+<a s=58>THEN</a> <a s=59>ARITH_TAC</a>;
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`0<m c=1>&lt;</m>t<a s=67>/\</a> t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i<a s=67>/\</a> j<m c=1>&lt;</m>i<a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> 1<m c=4>&lt;=</m>t<a s=67>/\</a>j<m c=5>+</m>k<m c=2>-</m>t<m c=5>+</m>1=j<m c=5>+</m>(k<m c=5>+</m>1)<m c=2>-</m>t`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=283>subn_subA</a>[<t>`k:num`</t>;<t>`t:num`</t>;<t>`1`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`a<m c=4>&lt;=</m>a:num`</t>]
+;
+
+
+
+
+<m c=10>MRESA_TAC</m> <a s=271>COPLANAR_SUBSET</a>[<t>`{<a s=82>vec</a> 0:<a s=70>real</a>^3, v (j <m c=5>+</m> k <m c=2>-</m> t <m c=5>+</m> 1), v (j <m c=5>+</m> k <m c=2>-</m> t), v j}`</t>;<t>`{(v:num-&gt;<a s=70>real</a>^3) (j <m c=5>+</m> k <m c=2>-</m> t1) | t1 <m c=4>&lt;=</m> t} <a s=262>UNION</a> {<a s=82>vec</a> 0:<a s=70>real</a>^3, v j}`</t>]
+<a s=58>THEN</a> <a s=158>ONCE_REWRITE_TAC</a>[<m c=20>SET_RULE</m><t>`{A,B,C,D}={B,C,D,A}`</t>]
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+
+<m c=10>MRESA_TAC</m> <a s=38>Nuxcoea</a>.<a s=208>MMS_IMP_BBS</a>[<t>`s:scs_v39`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=37>Imjxphr</a>.<a s=209>BBS_IMP_CONVEX_LOCAL_FAN</a>[<t>`k:num`</t>;<t>`s`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a> <a s=10>Local_lemmas</a>.<a s=210>CVLF_LF_F</a>
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`j`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=211>WL_IN_V</a>[<t>`i:num`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> (<a s=93>GEN_ALL</a> <a s=146>VV_INJ</a>)[<t>`s:scs_v39`</t>;<t>`k:num`</t>;<t>`v:num-&gt;<a s=70>real</a>^3`</t>]
+<a s=58>THEN</a> <a s=236>THAYTHE_TAC</a> 0[<t>`j`</t>;<t>`i`</t>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=16>Nkezbfc_local</a>.<a s=269>PROPERTIES_GENERIC</a>[<t>`FF`</t>;<t>`E`</t>;<t>`(v:num-&gt;<a s=70>real</a>^3) (j)`</t>;<t>`v (i:num)`</t>;<t>`V`</t>]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> 0[<t>`v j`</t>;<t>`v i`</t>][<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> {a, b}`</t>]
+<a s=58>THEN</a> <a s=168>SUBGOAL_THEN</a> <t>`<a s=261>coplanar</a> ({<a s=82>vec</a> 0} <a s=262>UNION</a> {(v:num-&gt;<a s=70>real</a>^3) (j<m c=5>+</m>t)| t<m c=1>&lt;</m>k})`</t><a s=169>ASSUME_TAC</a>
+;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=270>coplanar</a>]
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`<a s=82>vec</a> 0:<a s=70>real</a>^3`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) j`</t>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`(v:num-&gt;<a s=70>real</a>^3) i`</t>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=202>SUBSET</a>;<a s=56>IN_ELIM_THM</a>;<a s=266>UNION</a>;<a s=264>IN_SING</a>]
+<a s=58>THEN</a> <a s=118>REPEAT</a> <m c=15>RESA_TAC</m>;
+
+
+<a s=54>REWRITE_TAC</a>[<a s=276>Collect_geom2</a>.<a s=277>THREE_GEN_POINTS_IN_AFF3</a>;<a s=278>GSYM</a> <m c=30>aff</m>]
+;
+
+
+<a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t<m c=4>&lt;=</m>i<m c=2>-</m>j<a s=206>\/</a> i<m c=2>-</m>j<m c=4>&lt;=</m>t:num`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+;
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> (39-28)[<t>`i<m c=2>-</m>j:num`</t>][<m c=12>ARITH_RULE</m><t>`i<m c=2>-</m>j<m c=4>&lt;=</m>i<m c=2>-</m>j:num`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=271>COPLANAR_SUBSET</a>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`({v (j <m c=5>+</m> t1) | t1 | t1 <m c=4>&lt;=</m> i <m c=2>-</m> j} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j})`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> A<a s=67>/\</a> d <a s=166>IN</a> A<a s=45>==&gt;</a>{a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {b,c}`</t>)
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[];
+
+
+<m c=16>EXISTS_TAC</m><t>`i<m c=2>-</m>j:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`j<m c=2>-</m>i<m c=4>&lt;=</m>j<m c=2>-</m>i:num<a s=67>/\</a> i<m c=5>+</m>j<m c=2>-</m>i=j<m c=2>-</m>i<m c=5>+</m>i`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`j<m c=1>&lt;</m>i<a s=45>==&gt;</a> j<m c=4>&lt;=</m>i:num`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=284>SUB_ADD</a>[<t>`i`</t>;<t>`j`</t>];
+
+
+
+
+<a s=125>MATCH_MP_TAC</a> <a s=272>Zlzthic</a>.<a s=273>coplanar_in_affine_hull</a>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=230>THAYTHEL_TAC</a> (39-29)[<t>`j<m c=5>+</m>k<m c=2>-</m>i:num`</t>][<m c=12>ARITH_RULE</m><t>`i<m c=5>+</m>k<m c=2>-</m>j<m c=4>&lt;=</m>i<m c=5>+</m>k<m c=2>-</m>j:num`</t>]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a> <a s=271>COPLANAR_SUBSET</a>
+<a s=58>THEN</a> <m c=16>EXISTS_TAC</m><t>`({v (j <m c=5>+</m> k <m c=2>-</m> t1) | t1 | t1 <m c=4>&lt;=</m> j <m c=5>+</m> k <m c=2>-</m> i} <a s=262>UNION</a> {<a s=82>vec</a> 0, (v:num-&gt;<a s=70>real</a>^3) j})`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=125>MATCH_MP_TAC</a>(<m c=20>SET_RULE</m><t>`a <a s=166>IN</a> A<a s=67>/\</a> d <a s=166>IN</a> A<a s=45>==&gt;</a>{a,b,c,d} <a s=205>SUBSET</a> A <a s=262>UNION</a> {b,c}`</t>)
+<a s=58>THEN</a> <a s=124>STRIP_TAC</a>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=56>IN_ELIM_THM</a>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`k<m c=2>-</m>t:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`t<m c=1>&lt;</m>k<a s=67>/\</a> i<m c=2>-</m>j<m c=4>&lt;=</m>t <a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> t<m c=4>&lt;=</m>k:num<a s=67>/\</a> k<m c=2>-</m>t<m c=4>&lt;=</m> j<m c=5>+</m>k<m c=2>-</m>i`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=287>subKn</a>[<t>`t`</t>;<t>`k`</t>]
+;
+
+
+<m c=16>EXISTS_TAC</m><t>`j<m c=5>+</m>k<m c=2>-</m>i:num`</t>
+<a s=58>THEN</a> <a s=97>ASM_REWRITE_TAC</a>[<m c=12>ARITH_RULE</m><t>`i <m c=5>+</m> k <m c=2>-</m> j<m c=4>&lt;=</m>i <m c=5>+</m> k <m c=2>-</m> j:num<a s=67>/\</a> i<m c=5>+</m>j<m c=2>-</m>i=j<m c=2>-</m>i<m c=5>+</m>i`</t>]
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`j<m c=1>&lt;</m>i<a s=67>/\</a> i<m c=1>&lt;</m>k<a s=45>==&gt;</a> j<m c=4>&lt;=</m>i:num<a s=67>/\</a> (j<m c=5>+</m>k)<m c=2>-</m>i= j<m c=5>+</m>k<m c=2>-</m>i<a s=67>/\</a> i<m c=4>&lt;=</m>j<m c=5>+</m>k
+<a s=67>/\</a> (j <m c=5>+</m> k) <m c=2>-</m> (j <m c=5>+</m> k <m c=2>-</m> i)= j <m c=5>+</m> k <m c=2>-</m> (j <m c=5>+</m> k <m c=2>-</m> i)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=282>Ssrnat</a>.<a s=287>subKn</a>[<t>`i:num`</t>;<t>`j<m c=5>+</m>k:num`</t>]
+;
+
+
+<a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=288>BB_TRANS_SUBSET_BB</a>[<t>`s`</t>;<t>`v`</t>;<t>`j`</t>]
+<a s=58>THEN</a> <a s=122>POP_ASSUM</a> <a s=123>MP_TAC</a>
+<a s=58>THEN</a> <a s=123>MP_TAC</a>(<m c=12>ARITH_RULE</m><t>`3<m c=1>&lt;</m>k<a s=45>==&gt;</a> <a s=44>~</a>(k<m c=4>&lt;=</m>3)<a s=67>/\</a> <a s=44>~</a>(k=0)`</t>)
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=54>REWRITE_TAC</a>[<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=289>scs_prop_equ_v39</a>;<a s=98>MMs_v39</a>; <a s=100>BBprime2_v39</a>;<a s=99>BBprime_v39</a>;<a s=106>BBs_v39</a>;<a s=110>LET_DEF</a>;<a s=111>LET_END_DEF</a>;<a s=101>is_scs_v39</a>;<a s=113>scs_diag</a>;<a s=147>scs_v39_explicit</a>;<a s=148>is_scs_slice_v39</a>;<a s=149>dsv_v39</a>;<a s=150>scs_slice_v39</a>;<a s=132>PAIR_EQ</a>;<a s=151>scs_half_slice_v39</a>]
+<a s=58>THEN</a> <m c=15>RESA_TAC</m>
+<a s=58>THEN</a> <a s=247>ASM_SIMP_TAC</a>[<a s=176>PERIODIC_IMAGE2</a>]
+<a s=58>THEN</a> <m c=10>MRESA_TAC</m> <a s=290>TRANS_V</a>[<t>`s`</t>;<t>`j`</t>;<t>`v`</t>]
+<a s=58>THEN</a> <m c=17>MRESAL_TAC</m> <a s=291>FEKTYIY</a>[<t>`s`</t>;<t>`v`</t>][<a s=195>IN</a>]
+;
+]);;
+
+
+
+
+ <k>end</k>;;
+
+
+<c>(*
+let check_completeness_claimA_concl = 
+  Ineq.mk_tplate `\x. scs_arrow_v13 (set_of_list x) 
+*)</c>
+
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[159,""],[102,"../fan/polyhedron.hl.html"],[119,"../general/sphere.hl.html"],[103,"../fan/topology.hl.html"],[98,"../fan/fan_misc.hl.html"],[101,"../fan/planarity.hl.html"],[94,"../fan/Conforming.hl.html"],[130,"../hypermap/hypermap.hl.html"],[96,"../fan/fan.hl.html"],[205,"WRGCVDR.hl.html"],[217,"local_lemmas.hl.html"],[152,"../leg/collect_geom.hl.html"],[215,"dih2k.hl.html"],[203,"WJSCPRO.hl.html"],[197,"TECOXBM.hl.html"],[169,"HDPLYGY.hl.html"],[185,"NKEZBFC.hl.html"],[132,"../jordan/flyspeck_constants.hl.html"],[168,"GBYCPXS.hl.html"],[190,"PCRTTID.hl.html"],[218,"local_lemmas1.hl.html"],[285,"../packing/pack_defs.hl.html"],[109,"../general/hales_tactic.hl.html"],[213,"appendix.hl.html"],[211,"ZITHLQN.hl.html"],[207,"XWITCCN.hl.html"],[161,"AYQJTMD.hl.html"],[176,"JKQEWGV.hl.html"],[184,"MTUWLUN.hl.html"],[200,"UXCKFPE.hl.html"],[196,"SGTRNAF.hl.html"],[209,"YXIONXL.hl.html"],[193,"QKNVMLB.hl.html"],[188,"ODXLSTC.hl.html"],[210,"YXIONXL2.hl.html"],[166,"EYYPQDW.hl.html"],[187,"OCBICBY.hl.html"],[172,"IMJXPHR.hl.html"],[186,"NUXCOEA.hl.html"],[167,"FEKTYIY.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[492,"../../../hol-light/iterate.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[514,"../../../hol-light/simp.ml.html"],[513,"../../../hol-light/sets.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[502,"../../../hol-light/nums.ml.html"],[219,"localization.hl.html"],[433,"../../../hol-light/Library/iter.ml.html"],[503,"../../../hol-light/pair.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[252,"../packing/OXLZLEZ1.hl.html"],[254,"../packing/OXLZLEZ3.hl.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[475,"../../../hol-light/equal.ml.html"],[493,"../../../hol-light/lib.ml.html"],[508,"../../../hol-light/real.ml.html"],[471,"../../../hol-light/class.ml.html"],[520,"../../../hol-light/trivia.ml.html"],[443,"../../../hol-light/Multivariate/convex.ml.html"],[264,"../packing/TSKAJXY1.hl.html"],[212,"ZLZTHIC.hl.html"],[153,"../leg/collect_geom2.hl.html"],[80,"../../jHOLLight/Examples/ssrnat-compiled.hl.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,106,0],[2,14,0],[3,15,0],[4,15,0],[5,17,0],[6,10,0],[7,19,0],[8,14,0],[9,11,0],[10,17,0],[11,16,0],[12,13,0],[13,13,0],[14,12,0],[15,10,0],[16,1,0],[17,10,0],[18,13,0],[19,10,0],[20,8,0],[21,14,0],[22,10,0],[23,16,0],[24,15,0],[25,14,0],[26,14,0],[27,15,0],[28,13,0],[29,15,0],[30,15,0],[31,15,0],[32,15,0],[33,15,0],[34,15,0],[35,15,0],[36,12,0],[37,15,0],[38,15,0],[39,16,0],[0,94,1],[40,907,115],[41,150,22],[42,4,0],[43,429,74],[43,159,69],[44,78,565],[45,1767,256],[46,278,274],[47,19,341],[44,122,571],[45,1764,255],[46,842,281],[48,2662,1254],[49,666,55],[50,45,1],[50,63,4],[47,47,7],[40,134,8],[44,2190,493],[0,100,2],[41,151,23],[42,5,1],[23,230,249],[44,75,564],[46,274,273],[51,44795,2797],[43,98,68],[23,418,264],[23,354,261],[52,1556,379],[50,145,698],[53,69,36],[47,2070,351],[44,105,570],[46,49,270],[48,2659,1253],[44,130,572],[46,146,271],[52,54,373],[10,1737,228],[54,120,114],[48,87,1241],[55,8,16],[10,34,226],[54,72,101],[54,115,112],[56,68,70],[9,151,153],[54,74,102],[8,39,15],[22,80,25],[38,89,1],[43,316,39],[32,3424,14],[8,22,1],[22,46,11],[49,675,59],[23,668,91],[23,656,87],[23,665,90],[23,354,51],[23,261,39],[23,269,40],[23,277,41],[23,301,44],[23,418,56],[44,2159,492],[41,156,28],[42,10,6],[56,17,0],[56,20,1],[23,448,60],[23,770,109],[45,54,1],[48,415,90],[49,748,79],[41,255,43],[40,183,16],[8,26,5],[22,54,15],[40,204,22],[40,259,34],[40,446,58],[40,688,89],[40,582,73],[47,2521,272],[40,474,64],[41,256,44],[49,766,80],[50,144,23],[57,401,66],[56,73,16],[46,1088,165],[46,1175,180],[46,1266,192],[8,42,17],[22,84,27],[38,91,2],[43,124,13],[46,1456,221],[46,1478,223],[25,330,4],[8,40,16],[22,82,26],[46,137,19],[32,4144,22],[23,341,49],[23,792,112],[23,427,57],[23,788,111],[23,776,110],[58,557,40],[59,536,31],[59,690,33],[41,155,27],[42,9,5],[15,69,4],[49,670,57],[46,67,5],[50,350,55],[41,154,26],[42,8,4],[11,319,47],[9,40,3],[9,2749,122],[50,39,680],[32,8054,38],[40,705,92],[40,249,32],[16,39,2],[8,29,8],[22,65,18],[8,44,18],[22,86,28],[55,7,0],[0,202,3],[2,35,257],[60,59,78],[61,12,0],[61,241,21],[8,30,9],[22,67,19],[50,334,54],[11,303,46],[9,23,1],[9,2733,121],[0,214,4],[43,244,70],[23,821,296],[23,668,279],[50,2017,706],[23,825,297],[0,218,5],[23,1281,184],[50,38,0],[23,825,118],[23,821,117],[62,2140,355],[63,1182,781],[50,2286,330],[47,21,1],[50,116,15],[38,136,9],[47,85,14],[50,117,692],[43,373,72],[50,2306,332],[38,213,18],[37,97,3],[10,4205,137],[38,177,14],[33,1961,47],[38,217,19],[27,2940,37],[16,36,1],[44,87,568],[45,397,242],[63,1184,170],[47,2128,219],[40,518,65],[10,6194,205],[10,3093,106],[56,71,71],[10,6181,204],[20,3807,78],[49,662,53],[64,145,23],[65,28,7],[64,215,32],[38,108,5],[34,412,29],[46,1390,209],[7,514,108],[38,311,28],[10,6101,201],[38,102,4],[58,566,41],[66,101,13],[67,245,29],[67,191,22],[50,110,691],[50,1418,249],[50,798,144],[50,2053,310],[47,2160,224],[9,2344,114],[49,738,76],[47,2221,233],[10,4410,146],[16,214,6],[47,2268,238],[38,129,8],[68,21,1],[66,41,6],[10,1736,57],[62,2157,165],[50,109,14],[40,451,59],[38,142,10],[50,1478,257],[69,1755,937],[50,91,686],[53,165,21],[50,221,38],[69,1805,165],[50,90,8],[70,11,0],[70,88,4],[16,460,10],[69,1754,159],[69,1851,173],[71,12,0],[71,960,28],[62,2762,189],[2,35,5],[72,26,0],[72,1493,90],[64,373,43],[2,275,63],[11,32,3],[32,3431,15],[73,4,0],[73,662,92],[46,882,140],[7,7124,450],[7,482,94],[73,670,93],[31,567,10],[23,755,107],[31,369,7],[39,95,2]];window.HOLDOC_SETS=[[41,42,43],[46,47,48],[50,51,52,53],[61,62],[64,65,66],[74,75,76],[77,78,79],[80,81],[84,85,86],[88,89],[90,91,92],[95,96],[107,108,109],[114,115],[116,117],[119,120],[127,128],[136,137,138],[143,144],[152,153,154,155,156],[160,161,162,163,164,165],[171,172],[173,174],[177,178],[181,182],[183,184,185,186],[187,194],[216,217],[232,233],[237,238],[279,280]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

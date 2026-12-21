@@ -1,0 +1,1 @@
+HOLDOC.shard("vq",[["VQFYMZY","Aueaheh.VQFYMZY","theorem","src/text_formalization/local/AUEAHEH.hl.html#L772","text_formalization/local/AUEAHEH.hl"],["VQFYMZY_concl","Appendix.VQFYMZY_concl","term","src/text_formalization/local/appendix.hl.html#L1433","text_formalization/local/appendix.hl"]]);

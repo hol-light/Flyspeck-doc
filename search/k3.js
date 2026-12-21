@@ -1,0 +1,1 @@
+HOLDOC.shard("k3",[["K3_CC_WI_ALT","Oxlzlez.K3_CC_WI_ALT","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L3620","text_formalization/packing/OXLZLEZ3.hl"],["K3_CC_WIM_ALT","Oxlzlez.K3_CC_WIM_ALT","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L3665","text_formalization/packing/OXLZLEZ3.hl"]]);

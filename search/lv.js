@@ -1,0 +1,1 @@
+HOLDOC.shard("lv",[["LVDUCXU","Lvducxu.LVDUCXU","value","src/text_formalization/local/LVDUCXU.hl.html#L2249","text_formalization/local/LVDUCXU.hl"],["Lvducxu","Lvducxu","module","src/text_formalization/local/LVDUCXU.hl.html#L14","text_formalization/local/LVDUCXU.hl"]]);

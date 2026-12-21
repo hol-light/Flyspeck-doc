@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/tame/JCAJYDU.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/tame/JCAJYDU.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/tame/JCAJYDU.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Jcajydu">Jcajydu</a></li>
+<li class="k-value"><a href="#L23" title="Jcajydu.JCAJYDU1">JCAJYDU1</a></li>
+<li class="k-value"><a href="#L51" title="Jcajydu.JCAJYDU">JCAJYDU</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="DANGEYJ.hl.html">text_formalization/tame/DANGEYJ.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="PWSSRAT.hl.html">text_formalization/tame/PWSSRAT.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="99"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Local Fan                                              *)</c>
+<c>(* Author: Hoang Le Truong                                        *)</c>
+<c>(* Date: 2012-04-01                                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+
+<c>(*
+remaining conclusions from appendix to Local Fan chapter
+*)</c>
+
+
+<k>module</k>  <d s=0>Jcajydu</d>= <k>struct</k>
+
+  <k>open</k> <a s=1>Hales_tactic</a>;;
+<k>open</k> <a s=2>Tame_defs</a>;;
+<k>open</k> <a s=3>Tame_defs2</a>;;
+<k>open</k> <a s=4>Tame_list</a>;;
+<k>open</k> <a s=5>Hypermap</a>;;
+
+<k>let</k> <d s=6>JCAJYDU1</d> = <m c=0>prove_by_refinement</m>(
+  <t>`(<a s=9>!</a><v>L</v>:((A-&gt;bool)list)list. 
+  <a s=10>good_list</a> <v>L</v> <a s=11>/\</a> <a s=12>good_list_nodes</a> <v>L</v> <a s=11>/\</a>
+  <a s=13>is_restricted</a> (<a s=14>hypermap_of_list</a> <v>L</v>) <a s=15>==&gt;</a>
+  (<a s=16>?</a><v>g</v>. PlaneGraphs <v>g</v> <a s=11>/\</a> 
+     good_graph_v4 <v>g</v> <a s=11>/\</a>
+     <a s=17>iso</a> (<a s=14>hypermap_of_list</a> <v>L</v>) (<a s=14>hypermap_of_list</a> (fgraph <v>g</v>))))
+   <a s=15>==&gt;</a> 
+   (<a s=9>!</a><v>H</v>:(A)hypermap. <a s=13>is_restricted</a> <v>H</v> <a s=15>==&gt;</a>
+  (<a s=16>?</a><v>gH</v>. PlaneGraphs <v>gH</v> <a s=11>/\</a> good_graph_v4 <v>gH</v> <a s=11>/\</a>
+     <a s=17>iso</a> <v>H</v> (<a s=14>hypermap_of_list</a> (fgraph <v>gH</v>))))`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <m c=1>INTRO_TAC</m> <a s=22>Rxokskc</a>.<a s=23>RXOKSKC</a>[<t>`H`</t>];
+  <a s=24>ASM_REWRITE_TAC</a>[];
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <a s=25>FIRST_X_ASSUM</a> (<a s=26>C</a> <m c=1>INTRO_TAC</m> [<t>`L`</t>]);
+  <a s=24>ASM_REWRITE_TAC</a>[];
+  <a s=27>ANTS_TAC</a>;
+    <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[<a s=4>Tame_list</a>.<a s=30>DAKEFCC</a>]);
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <a s=31>TYPIFY</a> <t>`g`</t> <m c=2>EXISTS_TAC</m>;
+  <a s=24>ASM_REWRITE_TAC</a>[];
+  <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[<a s=5>Hypermap</a>.<a s=34>iso_trans</a>])
+  ]);;
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=35>JCAJYDU</d> = <m c=0>prove_by_refinement</m>(
+  <t>`(<a s=9>!</a><v>Ln</v>:((num)list)list. 
+  <a s=10>good_list</a> <v>Ln</v> <a s=11>/\</a> <a s=12>good_list_nodes</a> <v>Ln</v> <a s=11>/\</a>
+  <a s=13>is_restricted</a> (<a s=14>hypermap_of_list</a> <v>Ln</v>) <a s=15>==&gt;</a>
+  (<a s=16>?</a><v>gn</v>. PlaneGraphs <v>gn</v> <a s=11>/\</a> 
+     good_graph_v4 <v>gn</v> <a s=11>/\</a>
+     <a s=17>iso</a> (<a s=14>hypermap_of_list</a> <v>Ln</v>) (<a s=14>hypermap_of_list</a> (fgraph <v>gn</v>))))
+   <a s=15>==&gt;</a> 
+   (<a s=9>!</a><v>H</v>:(A)hypermap. <a s=13>is_restricted</a> <v>H</v> <a s=15>==&gt;</a>
+  (<a s=16>?</a><v>gH</v>. PlaneGraphs <v>gH</v> <a s=11>/\</a> good_graph_v4 <v>gH</v> <a s=11>/\</a>
+     <a s=17>iso</a> <v>H</v> (<a s=14>hypermap_of_list</a> (fgraph <v>gH</v>))))`</t>,
+  <c>(* {{{ proof *)</c>
+  [
+  <a s=36>DISCH_TAC</a>;
+  <a s=37>MATCH_MP_TAC</a> <a s=6>JCAJYDU1</a>;
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <m c=1>INTRO_TAC</m> <a s=38>JXBJOAB</a> [<t>`L`</t>];
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <a s=25>FIRST_X_ASSUM</a> (<a s=26>C</a> <m c=1>INTRO_TAC</m> [<t>`Ln`</t>]);
+  <a s=27>ANTS_TAC</a>;
+    <a s=39>SUBCONJ_TAC</a>;
+      <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[<a s=40>iso_list_good_list</a>;<a s=41>iso_list_sym_nil_eq</a>]);
+    <a s=36>DISCH_TAC</a>;
+    <a s=39>SUBCONJ_TAC</a>;
+      <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[<a s=42>iso_list_good_list_nodes</a>;<a s=41>iso_list_sym_nil_eq</a>]);
+    <a s=36>DISCH_TAC</a>;
+    <m c=1>INTRO_TAC</m> <a s=43>iso_list_restricted</a> [<t>`L`</t>;<t>`Ln`</t>];
+    <a s=44>ASM_SIMP_TAC</a>[];
+    <a s=45>DISCH_THEN</a> <a s=37>MATCH_MP_TAC</a>;
+    <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[<a s=41>iso_list_sym_nil_eq</a>]);
+  <a s=18>REPEAT</a> <a s=19>WEAKER_STRIP_TAC</a>;
+  <a s=31>TYPIFY</a> <t>`gn`</t> <m c=2>EXISTS_TAC</m>;
+  <a s=24>ASM_REWRITE_TAC</a>[];
+  <a s=31>TYPIFY</a> <t>`<a s=17>iso</a> (<a s=14>hypermap_of_list</a> L) (<a s=14>hypermap_of_list</a> Ln)`</t> (<a s=26>C</a> <a s=46>SUBGOAL_THEN</a> <a s=47>ASSUME_TAC</a>);
+    <a s=37>MATCH_MP_TAC</a> <a s=48>GNBEVVU</a>;
+    <a s=28>BY</a>(<a s=29>ASM_MESON_TAC</a>[]);
+  <m c=1>INTRO_TAC</m> <a s=34>iso_trans</a> [<t>`<a s=14>hypermap_of_list</a> L`</t>;<t>`<a s=14>hypermap_of_list</a> Ln`</t>;<t>`<a s=14>hypermap_of_list</a> (fgraph gn)`</t>];
+  <a s=45>DISCH_THEN</a> <a s=37>MATCH_MP_TAC</a>;
+  <a s=28>BY</a>(<a s=24>ASM_REWRITE_TAC</a>[])
+  ]);;
+  <c>(* }}} *)</c>
+
+ <k>end</k>;;
+
+
+
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[314,""],[109,"../general/hales_tactic.hl.html"],[352,"tame_defs.hl.html"],[353,"tame_defs2.hl.html"],[355,"tame_list.hl.html"],[130,"../hypermap/hypermap.hl.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[44,"../../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[328,"RXOKSKC.hl.html"],[514,"../../../hol-light/simp.ml.html"],[493,"../../../hol-light/lib.ml.html"],[498,"../../../hol-light/meson.ml.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[1,10,0],[2,18,0],[3,15,0],[4,12,0],[5,19,0],[0,23,1],[6,151,23],[7,5,1],[8,244,70],[9,63,162],[8,98,68],[9,67,163],[5,11174,790],[9,61,161],[8,159,69],[8,326,71],[5,9614,780],[10,183,16],[1,424,84],[11,418,69],[1,505,105],[12,15,0],[12,523,13],[13,675,59],[10,698,91],[14,24,5],[10,762,100],[1,300,64],[15,979,70],[4,9358,436],[1,256,61],[10,474,64],[6,256,44],[5,9660,557],[0,51,2],[10,432,57],[10,582,73],[4,3731,221],[1,313,68],[4,3552,206],[4,3709,219],[4,3568,208],[4,10338,467],[13,738,76],[10,639,79],[10,705,92],[10,249,32],[4,3538,205]];window.HOLDOC_SETS=[[7,8],[20,21],[32,33]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_poly.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_poly.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_poly.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (10)</summary><ul class="outline"><li class="k-module"><a href="#L31" title="Informal_poly">Informal_poly</a></li>
+<li class="k-value"><a href="#L36" title="Informal_poly.eval_interval_poly_f">eval_interval_poly_f</a></li>
+<li class="k-value"><a href="#L44" title="Informal_poly.eval_high_poly_f_pos_pos">eval_high_poly_f_pos_pos</a></li>
+<li class="k-value"><a href="#L65" title="Informal_poly.eval_low_poly_f_pos_pos">eval_low_poly_f_pos_pos</a></li>
+<li class="k-value"><a href="#L87" title="Informal_poly.eval_pow2_high">eval_pow2_high</a></li>
+<li class="k-value"><a href="#L89" title="Informal_poly.eval_pow2_low">eval_pow2_low</a></li>
+<li class="k-value"><a href="#L91" title="Informal_poly.eval_pow4_high">eval_pow4_high</a></li>
+<li class="k-value"><a href="#L95" title="Informal_poly.eval_pow4_low">eval_pow4_low</a></li>
+<li class="k-value"><a href="#L99" title="Informal_poly.eval_pow2_pow4_high">eval_pow2_pow4_high</a></li>
+<li class="k-value"><a href="#L103" title="Informal_poly.eval_pow2_pow4_low">eval_pow2_pow4_low</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="informal_interval.hl.html">Formal_ineqs/informal/informal_interval.hl</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="informal_atn.hl.html">HOL Light: Formal_ineqs/informal/informal_atn.hl</a></li><li><a href="informal_exp.hl.html">HOL Light: Formal_ineqs/informal/informal_exp.hl</a></li><li><a href="informal_sin_cos.hl.html">HOL Light: Formal_ineqs/informal/informal_sin_cos.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="108"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: polynomials                                *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_interval.hl.html"><g>"Formal_ineqs/informal/informal_interval.hl"</g></a>;;
+
+<c>(* poly *)</c>
+<k>module</k> <k>type</k> Informal_poly_sig =
+  <k>sig</k>
+    <k>val</k> eval_interval_poly_f : int -&gt; <a s=1>Informal_interval</a>.interval list -&gt; <a s=1>Informal_interval</a>.interval -&gt; <a s=1>Informal_interval</a>.interval
+    <k>val</k> eval_high_poly_f_pos_pos : int -&gt; <a s=1>Informal_interval</a>.interval list -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_low_poly_f_pos_pos : int -&gt; <a s=1>Informal_interval</a>.interval list -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow2_high : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow2_low : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow4_high : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow4_low : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow2_pow4_high : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat * <a s=2>Informal_float</a>.ifloat
+    <k>val</k> eval_pow2_pow4_low : int -&gt; <a s=2>Informal_float</a>.ifloat -&gt; <a s=2>Informal_float</a>.ifloat * <a s=2>Informal_float</a>.ifloat
+  <k>end</k>;;
+
+
+<k>module</k> <d s=3>Informal_poly</d> : Informal_poly_sig = <k>struct</k>
+
+<k>open</k> <a s=2>Informal_float</a>;;
+<k>open</k> <a s=1>Informal_interval</a>;;
+
+<k>let</k> <k>rec</k> <d s=4>eval_interval_poly_f</d> pp cs x_int =
+  <k>match</k> <a href="#L36">cs</a> <k>with</k>
+    | [] -&gt; <a s=5>zero_interval</a>
+    | [first] -&gt; <a href="#L39">first</a>
+    | first :: rest -&gt;
+	<k>let</k> r = <a s=4>eval_interval_poly_f</a> <a href="#L36">pp</a> <a href="#L40">rest</a> <a href="#L36">x_int</a> <k>in</k>
+	  <a s=6>add_interval</a> <a href="#L36">pp</a> <a href="#L40">first</a> (<a s=7>mul_interval</a> <a href="#L36">pp</a> <a href="#L36">x_int</a> <a href="#L41">r</a>);;
+
+<k>let</k> <k>rec</k> <d s=8>eval_high_poly_f_pos_pos</d> = 
+  <k>let</k> zero = <a s=9>mk_small_num_float</a> 0 <k>in</k>
+  <k>let</k> check_pos c = 
+    <k>if</k> <a s=10>le_interval</a> <a href="#L45">zero</a> <a href="#L46">c</a> <k>then</k> () 
+    <k>else</k> failwith <g>"Informal_poly.eval_high_poly_f_pos_pos: negative coefficient"</g> <k>in</k>
+    <k>fun</k> pp cs x -&gt;
+      <k>let</k> _ = <a href="#L46">check_pos</a> (<m c=0>mk_interval</m> (<a href="#L49">x</a>, <a href="#L49">x</a>)) <k>in</k>
+      <k>let</k> <k>rec</k> eval cs =
+	<k>match</k> <a href="#L51">cs</a> <k>with</k>
+	  | [] -&gt; <a href="#L45">zero</a>
+	  | [first] -&gt;
+	      <k>let</k> _ = <a href="#L46">check_pos</a> <a href="#L54">first</a> <k>in</k>
+		snd (<a s=13>dest_interval</a> <a href="#L54">first</a>)
+	  | first :: rest -&gt;
+	      <k>let</k> _ = <a href="#L46">check_pos</a> <a href="#L57">first</a> <k>in</k>
+	      <k>let</k> _, b = <a s=13>dest_interval</a> <a href="#L57">first</a> <k>in</k>
+	      <k>let</k> r = <a href="#L51">eval</a> <a href="#L57">rest</a> <k>in</k>
+	      <k>let</k> m = <a s=14>mul_float_hi</a> <a href="#L49">pp</a> <a href="#L49">x</a> <a href="#L60">r</a> <k>in</k>
+		<a s=15>add_float_hi</a> <a href="#L49">pp</a> <a s=16>b</a> <a href="#L61">m</a> <k>in</k>
+	<a href="#L51">eval</a> <a href="#L49">cs</a>;;
+
+<k>let</k> <k>rec</k> <d s=17>eval_low_poly_f_pos_pos</d> =
+  <k>let</k> zero = <a s=9>mk_small_num_float</a> 0 <k>in</k>
+  <k>let</k> check_pos c =
+    <k>if</k> <a s=10>le_interval</a> <a href="#L66">zero</a> <a href="#L67">c</a> <k>then</k> () 
+    <k>else</k> failwith <g>"Informal_poly.eval_high_poly_f_pos_pos: negative coefficient"</g> <k>in</k>
+    <k>fun</k> pp cs x -&gt;
+      <k>let</k> _ = <a href="#L67">check_pos</a> (<m c=0>mk_interval</m> (<a href="#L70">x</a>, <a href="#L70">x</a>)) <k>in</k>
+      <k>let</k> <k>rec</k> eval cs =
+	<k>match</k> <a href="#L72">cs</a> <k>with</k>
+	  | [] -&gt; <a href="#L66">zero</a>
+	  | [first] -&gt; 
+	      <k>let</k> _ = <a href="#L67">check_pos</a> <a href="#L75">first</a> <k>in</k>
+		fst (<a s=13>dest_interval</a> <a href="#L75">first</a>)
+	  | first :: rest -&gt;
+	      <k>let</k> _ = <a href="#L67">check_pos</a> <a href="#L78">first</a> <k>in</k>
+	      <k>let</k> b, _ = <a s=13>dest_interval</a> <a href="#L78">first</a> <k>in</k>
+	      <k>let</k> r = <a href="#L72">eval</a> <a href="#L78">rest</a> <k>in</k>
+	      <k>let</k> m = <a s=18>mul_float_lo</a> <a href="#L70">pp</a> <a href="#L70">x</a> <a href="#L81">r</a> <k>in</k>
+		<a s=19>add_float_lo</a> <a href="#L70">pp</a> <a href="#L80">b</a> <a href="#L82">m</a> <k>in</k>
+      <a href="#L72">eval</a> <a href="#L70">cs</a>;;
+
+
+<k>let</k> <d s=20>eval_pow2_high</d> pp x = <a s=14>mul_float_hi</a> <a href="#L87">pp</a> <a href="#L87">x</a> <a href="#L87">x</a>;;
+
+<k>let</k> <d s=21>eval_pow2_low</d> pp x = <a s=18>mul_float_lo</a> <a href="#L89">pp</a> <a href="#L89">x</a> <a href="#L89">x</a>;;
+
+<k>let</k> <d s=22>eval_pow4_high</d> pp x =
+  <k>let</k> a = <a s=14>mul_float_hi</a> <a href="#L91">pp</a> <a href="#L91">x</a> <a href="#L91">x</a> <k>in</k>
+    <a s=14>mul_float_hi</a> <a href="#L91">pp</a> <a href="#L92">a</a> <a href="#L92">a</a>;;
+
+<k>let</k> <d s=23>eval_pow4_low</d> pp x =
+  <k>let</k> a = <a s=18>mul_float_lo</a> <a href="#L95">pp</a> <a href="#L95">x</a> <a href="#L95">x</a> <k>in</k>
+    <a s=18>mul_float_lo</a> <a href="#L95">pp</a> <a href="#L96">a</a> <a href="#L96">a</a>;;
+
+<k>let</k> <d s=24>eval_pow2_pow4_high</d> pp x =
+  <k>let</k> a = <a s=14>mul_float_hi</a> <a href="#L99">pp</a> <a href="#L99">x</a> <a href="#L99">x</a> <k>in</k>
+    <a href="#L100">a</a>, <a s=14>mul_float_hi</a> <a href="#L99">pp</a> <a href="#L100">a</a> <a href="#L100">a</a>;;
+
+<k>let</k> <d s=25>eval_pow2_pow4_low</d> pp x =
+  <k>let</k> a = <a s=18>mul_float_lo</a> <a href="#L103">pp</a> <a href="#L103">x</a> <a href="#L103">x</a> <k>in</k>
+    <a href="#L104">a</a>, <a s=18>mul_float_lo</a> <a href="#L103">pp</a> <a href="#L104">a</a> <a href="#L104">a</a>;;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[382,"informal_interval.hl.html"],[381,"informal_float.hl.html"],[386,""],[373,"../arith/interval_arith.hl.html"],[517,"../../tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,51,0],[2,69,0],[3,31,0],[3,36,1],[1,77,7],[1,103,15],[1,116,18],[3,44,2],[2,101,6],[1,219,22],[1,67,3],[4,67,15],[1,81,10],[2,311,38],[2,392,44],[5,982,124],[3,65,3],[2,297,37],[2,368,43],[3,87,4],[3,89,5],[3,91,6],[3,95,7],[3,99,8],[3,103,9]];window.HOLDOC_SETS=[[11,12]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("xk",[["XKDZKWV","Tame_list.XKDZKWV","value","src/text_formalization/tame/tame_list.hl.html#L4187","text_formalization/tame/tame_list.hl"],["XKDZKWV_concl","More_tame_concl.XKDZKWV_concl","value","src/text_formalization/tame/more_tame_concl.hl.html#L168","text_formalization/tame/more_tame_concl.hl"]]);

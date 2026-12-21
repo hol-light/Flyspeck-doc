@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/package_constant.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/package_constant.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/package_constant.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L22" title="Local_definition">Local_definition</a></li>
+<li class="k-value"><a href="#L24" title="Local_definition.local_defs">local_defs</a></li>
+<li class="k-value"><a href="#L26" title="Local_definition.add_interface">add_interface</a></li>
+<li class="k-value"><a href="#L31" title="Local_definition.local_definition">local_definition</a></li>
+<li class="k-value"><a href="#L48" title="Local_definition.reduce_local_interface">reduce_local_interface</a></li>
+<li class="k-value"><a href="#L52" title="Local_definition.mk_local_interface">mk_local_interface</a></li>
+<li class="k-value"><a href="#L59" title="Local_definition.is_benign">is_benign</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="67"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* General Utility                                                            *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-11                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* LOCAL DEFINITIONS , from Jordan curve lib_ext.ml *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+
+
+<k>module</k> <k>type</k> Local_definition_type = <k>sig</k>
+
+
+<k>end</k>;;
+
+
+<k>module</k> <d s=0>Local_definition</d>  : Local_definition_type = <k>struct</k>
+
+<k>let</k> <d s=1>local_defs</d> = ref ([]:(string * (string * term)) list);;
+
+<k>let</k> <d s=2>add_interface</d> (sym,tm) =
+  <k>if</k> (<a s=3>can</a> (<a s=4>assoc</a> <a href="#L26">sym</a>) (!<a s=5>the_overload_skeletons</a>)) <k>then</k>
+    (<a s=6>overload_interface</a> (<a href="#L26">sym</a>,<a href="#L26">tm</a>))
+  <k>else</k> (<a s=7>override_interface</a>(<a href="#L26">sym</a>,<a href="#L26">tm</a>));;
+
+<k>let</k> <d s=8>local_definition</d> package_name tm =
+  <k>let</k> list_mk_forall(vars,bod) = <a s=9>itlist</a> (<a s=10>curry</a> <a s=11>mk_forall</a>) <a href="#L32">vars</a> <a href="#L32">bod</a> <k>in</k>
+  <k>let</k> avs,bod = <a s=12>strip_forall</a> <a href="#L31">tm</a> <k>in</k>
+  <k>let</k> l,r = <k>try</k> <a s=13>dest_eq</a> bod
+    <k>with</k> Failure _ -&gt; failwith <g>"new_local_definition: Not an equation"</g> <k>in</k>
+  <k>let</k> lv,largs = <a s=14>strip_comb</a> <a href="#L34">l</a> <k>in</k>
+  <k>let</k> cname,ty = <a s=15>dest_var</a> <a href="#L36">lv</a> <k>in</k>
+  <k>let</k> cname' = <a href="#L31">package_name</a>^<g>"'"</g>^<a href="#L37">cname</a> <k>in</k>
+  <k>let</k> lv' = <a s=16>mk_var</a>(<a href="#L38">cname'</a>,ty) <k>in</k>
+  <k>let</k> l' = <a s=17>list_mk_comb</a>(<a href="#L39">lv'</a>,largs) <k>in</k>
+  <k>let</k> bod' = <a s=18>mk_eq</a>(<a href="#L40">l'</a>,<a s=19>r</a>) <k>in</k>
+  <k>let</k> tm'= <a href="#L32">list_mk_forall</a>(<a href="#L33">avs</a>,<a href="#L41">bod'</a>) <k>in</k>
+  <k>let</k> thm = <m c=0>new_definition</m> <a href="#L42">tm'</a> <k>in</k>
+  <k>let</k> _ = (<a s=1>local_defs</a> := (<a href="#L31">package_name</a>,(<a href="#L37">cname</a>,<a href="#L39">lv'</a>))::(!<a s=1>local_defs</a>)) <k>in</k>
+  <k>let</k> _ = <a s=2>add_interface</a>(<a href="#L37">cname</a>,<a href="#L39">lv'</a>) <k>in</k>
+  <a href="#L43">thm</a>;;
+
+<k>let</k> <d s=22>reduce_local_interface</d>(package_name) =
+  <a s=23>map</a> (<a s=24>reduce_interface</a> <a s=25>o</a> snd)
+    (<a s=26>filter</a> (<k>fun</k> x -&gt; ((fst <a href="#L50">x</a>) = <a href="#L48">package_name</a>)) !<a s=1>local_defs</a>);;
+
+<k>let</k> <d s=27>mk_local_interface</d>(package_name) =
+  <a s=23>map</a> (<a s=2>add_interface</a> <a s=25>o</a> snd)
+    (<a s=26>filter</a> (<k>fun</k> x -&gt; ((fst <a href="#L54">x</a>) = <a href="#L52">package_name</a>)) !<a s=1>local_defs</a>);;
+
+
+<c>(* adapted from HOL Light code, true if it is a local def. *)</c>
+
+<k>let</k> <d s=28>is_benign</d> =
+  <k>fun</k> tm -&gt;
+    <k>let</k> tm' = snd(<a s=12>strip_forall</a> <a href="#L60">tm</a>) <k>in</k>
+    <k>try</k> <k>let</k> th,th' = <a s=29>tryfind</a> (<k>fun</k> th -&gt; <a href="#L62">th</a>,<a s=30>PART_MATCH</a> <a s=31>I</a> <a href="#L62">th</a> <a href="#L61">tm'</a>)
+                             (!<m c=1>the_definitions</m>) <k>in</k>
+        (<a s=3>can</a> (<a s=30>PART_MATCH</a> <a s=31>I</a> th') (<a s=34>concl</a> <a href="#L62">th</a>))
+    <k>with</k> Failure _ -&gt; <k>false</k>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[114,""],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[465,"../../../hol-light/bool.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"]];window.HOLDOC_SYMBOLS=[[0,22,0],[0,24,1],[0,26,2],[1,93,19],[1,298,56],[2,101,24],[3,58,8],[3,53,7],[0,31,3],[1,118,23],[1,16,1],[4,246,29],[5,332,44],[6,423,43],[5,106,12],[6,279,28],[6,257,24],[5,102,10],[6,657,72],[7,936,120],[8,575,19],[9,150,27],[0,48,4],[1,48,12],[3,49,6],[1,28,7],[1,215,38],[0,52,5],[0,59,6],[1,240,42],[8,447,15],[1,20,3],[9,135,26],[6,585,65],[6,492,52]];window.HOLDOC_SETS=[[20,21],[32,33]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/packing/HDTFNFZ.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/packing/HDTFNFZ.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/packing/HDTFNFZ.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-module"><a href="#L17" title="Hdtfnfz">Hdtfnfz</a></li>
+<li class="k-term"><a href="#L32" title="Hdtfnfz.HDTFNFZ_concl">HDTFNFZ_concl</a></li>
+<li class="k-value"><a href="#L40" title="Hdtfnfz.HDTFNFZ">HDTFNFZ</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="URRPHBZ2.hl.html">text_formalization/packing/URRPHBZ2.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="URRPHBZ3.hl.html">text_formalization/packing/URRPHBZ3.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="114"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(*                FLYSPECK - BOOK FORMALIZATION                              *)</c>
+<c>(*                                                                           *)</c>
+<c>(*      Authour   : VU KHAC KY                                               *)</c>
+<c>(*      Book lemma: HDTFNFZ                                                  *)</c>
+<c>(*      Chaper    : Packing (Marchal cells)                                  *)</c>
+<c>(*                                                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* ========================================================================= *)</c>
+<c>(*                     FILES NEED TO BE LOADED                               *)</c>
+     
+<c>(*  flyspeck_needs "packing/marchal2.hl";;                        *)</c>
+<c>(*  flyspeck_needs "packing/LEPJBDJ.hl";;                                    *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>module</k> <d s=0>Hdtfnfz</d> = <k>struct</k>
+
+
+<k>open</k> <a s=1>Rogers</a>;;
+<k>open</k> <a s=2>Vukhacky_tactics</a>;;
+<k>open</k> <a s=3>Pack_defs</a>;;
+<k>open</k> <a s=4>Pack_concl</a>;; 
+<k>open</k> <a s=5>Pack1</a>;;
+<k>open</k> <a s=6>Sphere</a>;; 
+<k>open</k> <a s=7>Marchal_cells</a>;;
+<k>open</k> <a s=8>Emnwuus</a>;;
+<k>open</k> <a s=9>Marchal_cells_2_new</a>;;
+<k>open</k> <a s=10>Lepjbdj</a>;;
+
+
+<k>let</k> <d s=11>HDTFNFZ_concl</d> = 
+<t>`<a s=12>!</a><v>V</v> <v>ul</v> <v>k</v> <v>v</v> <v>X</v>.
+     <m c=0>saturated</m> <v>V</v> <a s=15>/\</a>
+     <a s=16>packing</a> <v>V</v> <a s=15>/\</a>
+     <a s=17>barV</a> <v>V</v> 3 <v>ul</v> <a s=15>/\</a>
+     <v>X</v> = <a s=18>mcell</a> <v>k</v> <v>V</v> <v>ul</v> <a s=15>/\</a> <a s=19>~</a>(NULLSET <v>X</v>)
+     <a s=20>==&gt;</a> <a s=21>VX</a> <v>V</v> <v>X</v> = <v>V</v> <a s=22>INTER</a> <v>X</v>`</t>;;
+
+<k>let</k> <d s=23>HDTFNFZ</d> = <m c=1>prove_by_refinement</m> (<m c=2>HDTFNFZ_concl</m>,
+[(<a s=27>REPEAT</a> <a s=28>STRIP_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=30>VX</a>]);
+ (<a s=31>COND_CASES_TAC</a>);
+ (<a s=32>NEW_GOAL</a> <t>`<a s=33>F</a>`</t>);
+ (<a s=34>ASM_MESON_TAC</a>[]);
+ (<a s=34>ASM_MESON_TAC</a>[]);
+ (<a s=35>LET_TAC</a>);
+ (<a s=31>COND_CASES_TAC</a>);  <c>(* break into 2 subgoals k' = 0 and k' &gt; 0 *)</c>
+
+ (<a s=36>UNDISCH_TAC</a> <t>`<a s=37>cell_params</a> V X = k',ul'`</t>);
+ (<a s=38>ONCE_REWRITE_TAC</a>[<a s=39>EQ_SYM_EQ</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=40>cell_params</a>]);
+ (<m c=3>ABBREV_TAC</m> <t>`P = (\(<v>k</v>,<v>ul</v>). <v>k</v> <m c=4>&lt;=</m> 4 <a s=15>/\</a> <v>ul</v> <a s=46>IN</a> <a s=17>barV</a> V 3 <a s=15>/\</a> X = <a s=18>mcell</a> <v>k</v> V <v>ul</v>)`</t>);
+ (<a s=47>DISCH_TAC</a>);
+ (<a s=32>NEW_GOAL</a> <t>`(P:(num#(<a s=48>real</a>^3)list-&gt;bool)) (k',ul')`</t>);
+ (<a s=49>ASM_REWRITE_TAC</a>[]);
+ (<a s=50>MATCH_MP_TAC</a> <a s=51>SELECT_AX</a>);
+ (<m c=5>EXISTS_TAC</m> <t>`((if (k <m c=4>&lt;=</m> 3) then k else 4),ul:(<a s=48>real</a>^3)list)`</t>);
+ (<a s=54>EXPAND_TAC</a> <g>"P"</g>);
+ (<a s=31>COND_CASES_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=56>IN</a>] <a s=57>THEN</a> <a s=49>ASM_REWRITE_TAC</a>[]);
+ (<a s=58>ASM_ARITH_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=56>IN</a>] <a s=57>THEN</a> <a s=49>ASM_REWRITE_TAC</a>[<m c=6>ARITH_RULE</m> <t>`4 <m c=4>&lt;=</m> 4`</t>]);
+ (<a s=62>REWRITE_WITH</a> <t>`<a s=18>mcell</a> k V ul = <a s=63>mcell4</a> V ul`</t>);
+ (<a s=64>ASM_SIMP_TAC</a> [<a s=65>MCELL_EXPLICIT</a>; <m c=6>ARITH_RULE</m> <t>`<a s=19>~</a>(k <m c=4>&lt;=</m> 3) <a s=20>==&gt;</a> (k <m c=7>&gt;=</m> 4)`</t>]);
+ (<a s=62>REWRITE_WITH</a> <t>`<a s=18>mcell</a> 4 V ul = <a s=63>mcell4</a> V ul`</t>);
+ (<a s=64>ASM_SIMP_TAC</a> [<a s=65>MCELL_EXPLICIT</a>; <m c=6>ARITH_RULE</m> <t>`(4 <m c=7>&gt;=</m> 4)`</t>]);
+ (<a s=69>UP_ASM_TAC</a> <a s=57>THEN</a> <a s=54>EXPAND_TAC</a> <g>"P"</g>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>] <a s=57>THEN</a> <a s=28>STRIP_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=70>ASSUME</a> <t>`X = <a s=18>mcell</a> k' V ul'`</t>; <a s=70>ASSUME</a> <t>`k' = 0`</t> ]);
+ (<a s=50>MATCH_MP_TAC</a> <a s=71>LEPJBDJ_0</a>);
+ (<a s=49>ASM_REWRITE_TAC</a>[] <a s=57>THEN</a> <a s=72>ASM_SET_TAC</a>[]);
+   <c>(* Finish the case k' = 0  *)</c>
+
+   <c>(* Continue with the case k' &gt; 0  *)</c>
+
+ (<a s=36>UNDISCH_TAC</a> <t>`<a s=37>cell_params</a> V X = k',ul'`</t>);
+ (<a s=38>ONCE_REWRITE_TAC</a>[<a s=39>EQ_SYM_EQ</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=40>cell_params</a>]);
+ (<m c=3>ABBREV_TAC</m> <t>`P = (\(<v>k</v>,<v>ul</v>). <v>k</v> <m c=4>&lt;=</m> 4 <a s=15>/\</a> <v>ul</v> <a s=46>IN</a> <a s=17>barV</a> V 3 <a s=15>/\</a> X = <a s=18>mcell</a> <v>k</v> V <v>ul</v>)`</t>);
+ (<a s=47>DISCH_TAC</a>);
+ (<a s=32>NEW_GOAL</a> <t>`(P:(num#(<a s=48>real</a>^3)list-&gt;bool)) (k',ul')`</t>);
+ (<a s=49>ASM_REWRITE_TAC</a>[]);
+ (<a s=50>MATCH_MP_TAC</a> <a s=51>SELECT_AX</a>);
+ (<m c=5>EXISTS_TAC</m> <t>`((if (k <m c=4>&lt;=</m> 3) then k else 4),ul:(<a s=48>real</a>^3)list)`</t>);
+ (<a s=54>EXPAND_TAC</a> <g>"P"</g>);
+ (<a s=31>COND_CASES_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=56>IN</a>] <a s=57>THEN</a> <a s=49>ASM_REWRITE_TAC</a>[]);
+ (<a s=58>ASM_ARITH_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>]);
+ (<a s=29>REWRITE_TAC</a>[<a s=56>IN</a>] <a s=57>THEN</a> <a s=49>ASM_REWRITE_TAC</a>[<m c=6>ARITH_RULE</m> <t>`4 <m c=4>&lt;=</m> 4`</t>]);
+ (<a s=62>REWRITE_WITH</a> <t>`<a s=18>mcell</a> k V ul = <a s=63>mcell4</a> V ul`</t>);
+ (<a s=64>ASM_SIMP_TAC</a> [<a s=65>MCELL_EXPLICIT</a>; <m c=6>ARITH_RULE</m> <t>`<a s=19>~</a>(k <m c=4>&lt;=</m> 3) <a s=20>==&gt;</a> (k <m c=7>&gt;=</m> 4)`</t>]);
+ (<a s=62>REWRITE_WITH</a> <t>`<a s=18>mcell</a> 4 V ul = <a s=63>mcell4</a> V ul`</t>);
+ (<a s=64>ASM_SIMP_TAC</a> [<a s=65>MCELL_EXPLICIT</a>; <m c=6>ARITH_RULE</m> <t>`(4 <m c=7>&gt;=</m> 4)`</t>]);
+ (<a s=69>UP_ASM_TAC</a> <a s=57>THEN</a> <a s=54>EXPAND_TAC</a> <g>"P"</g>);
+ (<a s=29>REWRITE_TAC</a>[<a s=55>BETA_THM</a>] <a s=57>THEN</a> <a s=28>STRIP_TAC</a>);
+ (<a s=29>REWRITE_TAC</a>[<a s=70>ASSUME</a> <t>`X = <a s=18>mcell</a> k' V ul'`</t>]);
+ (<a s=50>MATCH_MP_TAC</a> <a s=73>LEPJBDJ</a>);
+ (<a s=49>ASM_REWRITE_TAC</a>[]);
+ (<a s=27>REPEAT</a> <a s=28>STRIP_TAC</a>);
+ (<a s=72>ASM_SET_TAC</a>[]);
+ (<a s=58>ASM_ARITH_TAC</a>);
+ (<a s=32>NEW_GOAL</a> <t>`X:<a s=48>real</a>^3-&gt;bool = {}`</t>);
+ (<a s=34>ASM_MESON_TAC</a>[]);
+ (<a s=32>NEW_GOAL</a> <t>`NULLSET (X:<a s=48>real</a>^3-&gt;bool)`</t>);
+ (<a s=34>ASM_MESON_TAC</a>[<a s=74>NEGLIGIBLE_EMPTY</a>]);
+ (<a s=34>ASM_MESON_TAC</a>[])]);;
+
+<k>end</k>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[248,""],[260,"Rogers.hl.html"],[129,"../general/vukhacky_tactics.hl.html"],[285,"pack_defs.hl.html"],[284,"pack_concl.hl.html"],[281,"pack1.hl.html"],[119,"../general/sphere.hl.html"],[278,"marchal1.hl.html"],[246,"EMNWUUS.hl.html"],[279,"marchal2.hl.html"],[250,"LEPJBDJ.hl.html"],[465,"../../../hol-light/bool.ml.html"],[513,"../../../hol-light/sets.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[514,"../../../hol-light/simp.ml.html"],[471,"../../../hol-light/class.ml.html"],[498,"../../../hol-light/meson.ml.html"],[503,"../../../hol-light/pair.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[510,"../../../hol-light/realax.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[451,"../../../hol-light/Multivariate/integration.ml.html"]];window.HOLDOC_SYMBOLS=[[0,17,0],[1,14,0],[2,13,0],[3,14,0],[4,15,0],[5,12,0],[6,14,0],[7,27,0],[8,36,0],[9,11,0],[10,16,0],[0,32,1],[11,244,70],[6,439,362],[5,159,70],[11,98,68],[6,422,361],[6,324,335],[3,76,71],[11,429,74],[11,159,69],[3,89,74],[12,97,688],[0,40,2],[13,151,23],[14,5,1],[4,164,32],[15,183,16],[15,688,89],[16,666,55],[3,87,21],[17,405,56],[2,28,6],[11,426,73],[18,979,70],[19,505,58],[15,458,60],[3,84,73],[16,670,57],[20,29,3],[3,84,20],[16,748,79],[13,255,43],[21,75,564],[22,274,273],[23,44795,2797],[12,39,680],[15,432,57],[24,1556,379],[16,675,59],[15,582,73],[17,53,7],[15,474,64],[13,256,44],[16,766,80],[20,47,6],[12,38,0],[15,134,8],[21,2192,494],[21,2159,492],[13,156,28],[14,10,6],[2,27,5],[3,71,70],[16,738,76],[9,262,9],[21,81,566],[25,1770,257],[22,282,275],[2,15,1],[26,541,57],[10,913,4],[5,26,5],[10,43,3],[27,4508,248]];window.HOLDOC_SETS=[[13,14],[24,25],[11,26],[41,42],[43,44,45],[52,53],[59,60,61],[66,67,68]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

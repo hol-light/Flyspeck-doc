@@ -1,0 +1,23 @@
+# hol-doc configuration for Flyspeck (https://github.com/hol-light-family/Flyspeck).
+#
+#   hol-doc --config flyspeck.toml --workspace /path/to/Flyspeck \
+#           --hol-path /path/to/hol-light -o .
+#
+# The pages are written next to this file; a rebuild replaces only src/,
+# hol-light/, search/, static/ and d/ (index.html and report.json are rewritten).
+
+title = "Flyspeck"
+
+# `flyspeck_needs "x.hl"` names x.hl relative to text_formalization/.
+roots = [".", "{hol}", "{workspace}/text_formalization", "{workspace}"]
+custom_imports = ["flyspeck_needs"]
+
+# Source links go to the checked-out commit on GitHub.
+github = "https://github.com/hol-light-family/Flyspeck"
+
+# Flyspeck's files `flyspeck_needs` only some of what they use: many rely on
+# files loaded before them by load_flyspeck.ml, in the order of the list
+# build_sequence_full in build/build.hl. That order, as hol-language-server's
+# --extra-dependencies, relative to this file. Regenerate it with
+#   python3 flyspeck_dependencies.py /path/to/Flyspeck > flyspeck-dependencies.json
+extra_dependencies = "flyspeck-dependencies.json"

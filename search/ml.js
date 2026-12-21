@@ -1,0 +1,1 @@
+HOLDOC.shard("ml",[["ml_string","Make_archive.ml_string","value","src/formal_graph/archive/make_archive.hl.html#L135","formal_graph/archive/make_archive.hl"],["Mlist","Metis_prover.Mlist","module","hol-light/metis.ml.html#L50","HOL Light: metis.ml"]]);

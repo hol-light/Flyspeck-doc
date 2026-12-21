@@ -1,0 +1,1 @@
+HOLDOC.shard("i7",[["i7291663656","Ineq.i7291663656","value","src/text_formalization/nonlinear/ineq.hl.html#L3664","text_formalization/nonlinear/ineq.hl"],["i7819193535","Ineq.i7819193535","value","src/text_formalization/nonlinear/ineq.hl.html#L3621","text_formalization/nonlinear/ineq.hl"]]);

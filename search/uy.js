@@ -1,0 +1,1 @@
+HOLDOC.shard("uy",[["UYOUIXG","Reduction1.UYOUIXG","value","src/text_formalization/tame/reduction1.hl.html#L2402","text_formalization/tame/reduction1.hl"],["UYOUIXG_concl","More_tame_concl.UYOUIXG_concl","term","src/text_formalization/tame/more_tame_concl.hl.html#L408","text_formalization/tame/more_tame_concl.hl"]]);

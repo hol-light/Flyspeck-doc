@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/nonlinear/main_estimate_ineq.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/nonlinear/main_estimate_ineq.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/nonlinear/main_estimate_ineq.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (9)</summary><ul class="outline"><li class="k-module"><a href="#L40" title="Main_estimate_ineq">Main_estimate_ineq</a></li>
+<li class="k-value"><a href="#L42" title="Main_estimate_ineq.mk_tplate">mk_tplate</a></li>
+<li class="k-value"><a href="#L43" title="Main_estimate_ineq.all_forall">all_forall</a></li>
+<li class="k-value"><a href="#L44" title="Main_estimate_ineq.add">add</a></li>
+<li class="k-value"><a href="#L45" title="Main_estimate_ineq.skip">skip</a></li>
+<li class="k-value"><a href="#L46" title="Main_estimate_ineq.addtex">addtex</a></li>
+<li class="k-term"><a href="#L882" title="Main_estimate_ineq.template_hex">template_hex</a></li>
+<li class="k-value"><a href="#L904" title="Main_estimate_ineq.mk_ineq_hex">mk_ineq_hex</a></li>
+<li class="k-value"><a href="#L949" title="Main_estimate_ineq.make_hex_ear">make_hex_ear</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="ineq.hl.html">text_formalization/nonlinear/ineq.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../../informal_code/build/scripts.hl.html">informal_code/build/scripts.hl</a></li><li><a href="nonlinear_lemma.hl.html">text_formalization/nonlinear/nonlinear_lemma.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="1967"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Nonlinear                                                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2011-05-13                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* TO DO XX
+   replace 0.696 -&gt; 0.616 systematically in estimates.
+   (2013-05-05, changed 0.696-&gt;0.616 in 7697147739 and 4680581274)
+*)</c>
+
+
+<c>(* New test inequalities from May 2011.  Redo all the tameTableD calculations,
+    together with associated nontriangular ad hoc LP estimates. 
+
+   HEX (1 CASE):
+   tameTableD[6,0] has dropped to 0.712.  
+   // old values: 0.7578, 0.723, ...
+
+   PENT (3 CASES):
+   tameTableD[4,1]  = 0.616.  This is AD HOC tauB5h in head.mod
+   tameTableD[5,0]  = 0.4819.  This is (standard) tau5 in head.mod
+   tau &gt;= 0.616, diags &gt;= sqrt8. This is AD HOC tau5h  9620775909-5 in head.mod
+   // old values: 0.696-&gt;0.616, 0.6548-&gt;0.616.
+
+   QUAD (2 CASES):
+   tau &gt;= 0.477, diags &gt;= sqrt8, 1edge [2.52,sqrt8]. This is AD HOC tauB4h 9620775909 in head.mod:
+   tau &gt;= 0.467 diags &gt;= 3. This is AD HOC 9563139965D in body.mod
+   + standard B-series quad inequalities.
+
+*)</c>
+
+
+<c>(* This file does *not* treat the standard quad LP cases:
+     ["3862621143";"4240815464";"6944699408";"7043724150"]
+    which are proved by usual quad methods  *)</c>
+
+<k>module</k> <d s=0>Main_estimate_ineq</d> = <k>struct</k>
+
+<k>let</k> <d s=1>mk_tplate</d> =  <a s=2>Ineq</a>.<a s=3>mk_tplate</a> ;;
+<k>let</k> <d s=4>all_forall</d> = <a s=5>Sphere</a>.<a s=6>all_forall</a>;;
+<k>let</k> <d s=7>add</d> = <a s=2>Ineq</a>.<a s=8>add</a>;;
+<k>let</k> <d s=9>skip</d> = <a s=2>Ineq</a>.<a s=10>skip</a>;;
+<k>let</k> <d s=11>addtex</d> = <a s=2>Ineq</a>.<a s=12>addtex</a>;;
+
+
+<a s=11>addtex</a>(Section,<g>"Main Estimate"</g>,<g>"Definitions"</g>);
+
+
+<c>(* for sphere.hl *)</c>
+
+
+
+
+
+
+<a s=7>add</a>
+  {
+idv = <g>"1834976363"</g>;
+doc = <g>"replacement for  22065952723 A1"</g>;
+tags=[Main_estimate;Flypaper[<g>"UPONLFY"</g>];Tex]; 
+ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+  [
+  (<m c=0>&amp;</m>1 , x1, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , x2, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , x3, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, x4, #15.53);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, x5, <m c=0>&amp;</m>4 <m c=5>pow</m> 2);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, x6, <m c=0>&amp;</m>4 <m c=5>pow</m> 2)
+  ]
+   (<a s=29>num1</a> x1 x2 x3 x4 x5 x6  <m c=6>&gt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+    <a s=29>num1</a> x1 x2 x3 x4 x5 x6  <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+    <a s=37>dnum1</a> x1 x2 x3 x4 x5 x6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+  {
+idv=<g>"4828966562"</g>;
+doc = <g>"If  minor diag &gt;= 3, then 3/1.26 &gt; 2.38 and we can contract.
+          15.53: arc[2,2,2.52]2 &lt; arc[2,2,Sqrt[15.53]].
+           Added May 12, 2011.
+       c2 upper bound changed from 15.53 to 16.0 on May 23."</g>;
+tags=[Main_estimate;Cfsqp;Tex;Flypaper[<g>"UPONLFY"</g>];];
+ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+  [
+  (<m c=0>&amp;</m>1 , e1, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e2, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e3, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, a2, (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+  ((<m c=0>&amp;</m>2<m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, b2, #3.01 <m c=5>pow</m> 2);
+  (#2.38 <m c=5>pow</m> 2, c2,#16.0)
+  ]
+   ((<a s=29>num1</a> e1 e2 e3 a2 b2 c2 ) <m c=6>&gt;</m> <m c=0>&amp;</m>0) `</t>;
+};;
+
+<a s=7>add</a>
+  {
+idv=<g>"6843920790"</g>;
+doc = <g>"In a pentagon with one long edge, we can contract the long edge to 2.52, 
+   or even to 2, using 2 diags.
+   The constant 2.38 &lt; 3.01/h0."</g>;
+tags=[Main_estimate;Cfsqp;Tex;Flypaper[<g>"UPONLFY"</g>];];
+ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+  [
+  (<m c=0>&amp;</m>1 , e1, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e2, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e3, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, a2, #3.01 <m c=5>pow</m> 2);
+  (#2.38 <m c=5>pow</m> 2, b2, #15.53);
+  (#2.38 <m c=5>pow</m> 2, c2, #15.53)
+  ]
+   ((<a s=29>num1</a> e1 e2 e3 a2 b2 c2  <m c=6>&gt;</m> <m c=0>&amp;</m>0) ) `</t>;
+};;
+
+
+<a s=9>skip</a>
+  {
+idv=<g>"quadtest"</g>;
+doc = <g>"useful dimension reduction for quads. quadrilateral test"</g>;
+tags=[Cfsqp;Tex];
+ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+  [
+  (<m c=0>&amp;</m>1 , e1, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e2, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  (<m c=0>&amp;</m>1 , e3, <m c=0>&amp;</m>1 <m c=1>+</m> <m c=2>sol0</m><m c=3>/</m> <a s=23>pi</a>);
+  ((<m c=0>&amp;</m>2 <m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, a2, (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+  ((<m c=0>&amp;</m>2<m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, b2, (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+  ((#2.9<m c=3>/</m> <m c=4>h0</m>) <m c=5>pow</m> 2, c2,(#4.0) <m c=5>pow</m> 2)
+  ]
+   ((<a s=29>num1</a> e1 e2 e3 a2 b2 c2 ) <m c=6>&gt;</m> <m c=0>&amp;</m>0) `</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"1117202051"</g>;
+  doc=<g>"Used to maintain nonreflexivity when making num1-deformations.
+     The big angle on a skinny triangle (ear) is obtuse.
+     Case where 2 opposite edges equal 2."</g>;
+  tags=[Flypaper[<g>"UPONLFY"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.0);
+    (#3.01,y4,#3.01);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(<a s=41>delta4_y</a>  y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"4559601669"</g>;
+  doc=<g>"Used to maintain nonreflexivity when making num1-deformations.
+     The big angle on a skinny triangle (ear) is obtuse.
+   Case where two adjacent edges equal 2 along y2 y3 y4"</g>;
+  tags=[Flypaper[<g>"UPONLFY"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (<m c=0>&amp;</m>2,y6,#2.52)
+  ]
+(<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"4559601669b"</g>;
+  doc=<g>"Used to maintain nonreflexivity when making num1-deformations.
+     The big angle on a skinny triangle (ear) is obtuse.
+   Case where two adjacent edges equal 2 along face y1 y2 y6.
+    Added 5/2012."</g>;
+  tags=[Flypaper[<g>"UPONLFY"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.01);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+
+
+<a s=7>add</a>
+{
+  idv=<g>"2485876245a"</g>;
+  doc=<g>"Used to justify matan approx in skinny triangles (ears).
+   This says that the skinny angle is acute.
+   y4 upper bound  comes from the triangle inequality.
+   Revision a: May 20, 2012: changed lower bound on y5 from 3.01 to 3.0.
+    Note: this inequality is a consequence of 'JNTEFVP 1' and could be eliminated."</g>;
+  tags=[Flypaper[<g>"TNNOPSI"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (#3.0,y5, <m c=0>&amp;</m>2 <m c=8>*</m> #2.52);
+      (<m c=0>&amp;</m>2,y6,#2.52)
+  ]
+(<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"2485876245b"</g>;
+  doc=<g>"Used in some quad calculations to show that a node
+   is not straight (both halves are acute).
+   Added 2012-5-25."</g>;
+  tags=[Flypaper[<g>"TNNOPSI"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (#3.01,y5, <m c=0>&amp;</m>2 <m c=8>*</m> #2.52);
+      (<m c=0>&amp;</m>2,y6,#3.01)
+  ]
+((<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0) <a s=33>\/</a> (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0))`</t>;
+};;
+
+<c>(* PENT SECTION *)</c>
+
+<a s=11>addtex</a> (Section,<g>"Main Estimate"</g>,<g>"Local Fan/Main Estimate/Appendix/Terminal Pent"</g>);;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"7175074394"</g>;
+  doc=<g>"ear dih ineq when delta &lt; 20.
+   Local-fan/Main-estimate/Terminal-pent/both-ears-under-20.
+    Adaptation of 9459075374.
+    (EAR) A bound on the delta of an ear in a pent,
+   The disjunct   (dih_y y1 y2 y3 y4 y5 y6 &lt; #0.3205 = (1.75-1.109)/2)  has been 'linearized'. 
+   Tan[0.3205]^2 = (&gt;=) 0.110186
+   In more detail, this calc shows that delta &gt; 20 or dih &lt; 0.3205
+   By 4887115291, we know that the combined angle at the crowded node of a pent is
+   at least 1.75.  If both ears have delta &lt; 20, then combined angle
+   is at least 1.109 + 2 * 0.3205 = 1.75, so a cross diag &lt;= 3.01.
+   Hence wlog one of the two ears has delta &gt;= 20.
+   Added 2013-06-25.  Replaces 3405144397 which has invalid domain constraints on y2,y5
+   "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(50.0,500.0);];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+     (#3.01,y5,#3.237);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(let tan2lower = #0.110186 in
+   (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20) <a s=33>\/</a>
+  (<m c=0>&amp;</m>4 <m c=8>*</m> <a s=43>x1_delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> tan2lower <m c=8>*</m> <a s=44>delta4_squared_y</a> y1 y2 y3 y4 y5 y6)
+ )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"4887115291"</g>;
+  doc=<g>"old name: angles pent*
+    Local-fan/Main-estimate/Terminal-pent/both-ears-under-20.
+  "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.01);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(  #1.75 <m c=7>&lt;</m> <a s=45>dih_y</a> y1 y2 y3 y4 y5 y6 
+)`</t>;
+};; 
+
+<a s=7>add</a>
+{
+  idv=<g>"6789182745"</g>;
+  doc=<g>"old name: test A*
+   Local-fan/Main-estimate/Terminal-pent/both-ears-under-20.
+  "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+      (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+     (<a s=45>dih_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> #1.109) 
+ )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"7796879304"</g>;
+  doc=<g>"old name: res1*
+   Local-fan/Main-estimate/terminal-pent/ear-tau-approximation
+   tau_residual.  This restricts delta to [0,C]"</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0);Cfsqp_branch 2];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (#2.0,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)  <a s=33>\/</a>
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>80)  <a s=33>\/</a>
+   (<a s=46>y_of_x</a> <a s=47>tau_residual_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> #0.012 <m c=1>+</m> #0.07 <m c=8>*</m> (#2.52 <m c=9>-</m> y1) <m c=1>+</m> #0.01 <m c=8>*</m> (#2.52 <m c=8>*</m> <m c=0>&amp;</m>2 <m c=9>-</m> y2 <m c=9>-</m> y3 ))
+ )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"2314572187"</g>;
+  doc=<g>"old name: res1*
+   Local-fan/Main-estimate/terminal-pent/ear-tau-approximation
+   tau_residual.  This restricts delta above C"</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (#2.0,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(
+   (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <a s=46>y_of_x</a> <a s=53>taud_x</a> y1 y2 y3 y4 y5 y6) <a s=33>\/</a> 
+    (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>80) 
+ )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"1347067436"</g>;
+  doc=<g>"old name: local max v4*, WNLKGOQ, 1671775772 (with #0.12-&gt;#0.1)  8146670324
+    better local max test.
+    This is the numerator of the 2nd derivative of the function taud.
+    Case delta &gt; 20."</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.237);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (<a s=46>y_of_x</a> <a s=54>taud_D1_num_x</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+    <a s=46>y_of_x</a> <a s=54>taud_D1_num_x</a> y1 y2 y3 y4 y5 y6  <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+    <a s=46>y_of_x</a> <a s=55>taud_D2_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+       <a s=46>y_of_x</a> <a s=53>taud_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> #0.12 <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>20)`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"3078028960"</g>;
+  doc=<g>"When delta &lt;= 20, delta is monotonic decreasing in y1.
+    Hence smallest y1 on the comain delta &lt;= 20 occurs when delta =20.
+   This gives a lower bound flat_term (y1 @ del20) &lt;= taud on the domain delta &lt;= 20."</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Tex;Xconvert;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (
+    <a s=46>y_of_x</a> <a s=56>delta_x1</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20 
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"6601228004"</g>;
+  doc=<g>"old name: local max v4*
+    better local max test.
+    This is the numerator of the 2nd derivative of the function taud."</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.237);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (
+    <a s=46>y_of_x</a> <a s=55>taud_D2_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"3665919985"</g>;
+  doc=<g>" 'A' piece lower bound for terminal pent."</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> #0.541
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"7903347843"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,taum&gt;=0.12) RHS(126,y1=2,delta&gt;20)
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+    (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=57>mud_126_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m> <m c=1>+</m>
+       #0.12
+     <m c=6>&gt;</m> #0.616) 
+)
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"5546286427"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,taum&gt;=0.12) RHS(126,delta=0 (reduced from 20))
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+  let d = <m c=0>&amp;</m>0 in
+    ((<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=58>flat_term2_126_x</a> d (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+       #0.12
+     <m c=6>&gt;</m> #0.616) <a s=33>\/</a>
+      <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> d ))
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"7997589055"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2) RHS(126,y1=2)
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+    (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=57>mud_126_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m> <m c=1>+</m>
+       <a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m>
+     <m c=6>&gt;</m> #0.616) 
+)
+`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"2320951108"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2) RHS(126,y1=2.52), extra implicit assumption delta &gt; 20.
+    mu sqrt(delta) &gt;= 0.012 sqrt(&amp;20) &gt; 0.053.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0);Deprecated];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+    (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m>
+       <m c=1>+</m> #0.053
+     <m c=6>&gt;</m> #0.616) 
+)
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"5429238960"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2) RHS(126,y1=2.52), extra assumption deltaRHS &lt; 20.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+      <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20  <a s=33>\/</a>
+    (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m>
+     <m c=6>&gt;</m> #0.616))  
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"2565248885"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2) RHS(126,delta &lt;= 20 (reduce to delta=0 or previous case))
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+  let d = <m c=0>&amp;</m>0 in
+    ((<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <a s=46>y_of_x</a> (<a s=58>flat_term2_126_x</a> d (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+       <a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 <m c=9>-</m> <m c=2>sol0</m>
+     <m c=6>&gt;</m> #0.616) <a s=33>\/</a>
+      <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> d ))
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"5708641738"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2.52) RHS(126,y1=2.52)
+    wlog. LHS delta on ears is &gt;= 20,
+    mu sqrt(delta) &gt;= 0.012 sqrt(&amp;20) &gt; 0.053.
+    If RHS delta &gt;= 20.  get 0.541 + 2 (0.053) &gt; 0.616.
+    so wlog. RHS delta on ear is &lt;= 20.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(
+  let d = <m c=0>&amp;</m>20 in
+    ((<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+	#0.053
+     <m c=6>&gt;</m> #0.616) <a s=33>\/</a>
+      <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> d ))
+`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"1948775510"</g>;
+  doc=<g>"was test Q.
+    local fan/main estimate/terminal pent
+    LHS(135,y1=2.52,delta=&gt;20) RHS(126,delta=0)
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+       <a s=46>y_of_x</a> (<a s=58>flat_term2_126_x</a> (<m c=0>&amp;</m>0) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+       <a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 
+ <m c=6>&gt;</m> #0.616 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0  // <a s=33>\/</a>
+//   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"1586903463"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,delta=20) RHS(126,y1=2.52,delta&lt;=20)
+    sqrt(20) .&gt; 4.47.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+        <a s=46>y_of_x</a> (<a s=62>flat_term2_135_x</a> (<m c=0>&amp;</m>20) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+	(#0.012 <m c=1>+</m>  #0.01 <m c=8>*</m> (#2.52 <m c=8>*</m> <m c=0>&amp;</m>2 <m c=9>-</m> y1 <m c=9>-</m> y3 )) <m c=8>*</m> #4.47 <m c=1>+</m>
+	<m c=0>&amp;</m>0 
+ <m c=6>&gt;</m> #0.616 <a s=33>\/</a>
+// removed 2013<m c=9>-</m>05<m c=9>-</m>26  <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"8875146520"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,delta=20) RHS(126,y1=2.52,delta&gt;20)
+    sqrt(20) .&gt; 4.47.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+        <a s=46>y_of_x</a> (<a s=62>flat_term2_135_x</a> (<m c=0>&amp;</m>20) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+	(#0.012 <m c=1>+</m>  #0.01 <m c=8>*</m> (#2.52 <m c=8>*</m> <m c=0>&amp;</m>2 <m c=9>-</m> y1 <m c=9>-</m> y3 )) <m c=8>*</m> #4.47 <m c=1>+</m>
+       <a s=46>y_of_x</a> (<a s=57>mud_126_x_v1</a> (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6 
+ <m c=6>&gt;</m> #0.616 <a s=33>\/</a>
+// removed 2013<m c=9>-</m>05<m c=9>-</m>26:  <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20  <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>20
+)`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"1008824382"</g>;
+  doc=<g>"
+    local fan/main estimate/terminal pent
+    LHS(135,delta=20) RHS(126,delta=0)
+    sqrt(20) .&gt; 4.47.
+    0.705 comes by combining mu_y and flat_term2_x terms.
+    "</g>;
+  tags=[Main_estimate;Flypaper [<g>"XFZFSWT"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.237);
+    (#3.01,y6,#3.237)
+  ]
+(<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+       #0.705 <m c=8>*</m>  <a s=46>y_of_x</a> (<a s=62>flat_term2_135_x</a> (<m c=0>&amp;</m>20) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=1>+</m>
+	(#0.012 <m c=1>+</m>  #0.01 <m c=8>*</m> (#2.52 <m c=8>*</m> <m c=0>&amp;</m>2 <m c=9>-</m> y1 <m c=9>-</m> y3 )) <m c=8>*</m> #4.47 <m c=1>+</m>
+        <a s=46>y_of_x</a> (<a s=58>flat_term2_126_x</a> (<m c=0>&amp;</m>0) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 
+ <m c=6>&gt;</m> #0.616 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>20 <a s=33>\/</a>
+   <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m> <m c=8>*</m> <m c=4>h0</m>) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0 
+)`</t>;
+};;
+
+
+<a s=11>addtex</a> (Section,<g>"Main Estimate"</g>,<g>"Local Fan/Main Estimate/Appendix/Terminal Hex"</g>);;
+
+<c>(* START OF HEX SECTION *)</c>
+
+<a s=7>add</a>
+{
+  idv=<g>"6459846571"</g>;
+  doc=<g>"upper bound on minor diagonal is 3.915 when top edges are 2.
+     The bound on y4 comes from the triangle inequality.
+    This could be proved directly with monotonicity and delta, without interval arith."</g>;
+  tags=[Flypaper[<g>"UPONLFY"</g>];Main_estimate;Cfsqp;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#4.52);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+((y4 <m c=7>&lt;</m> #3.915) <a s=33>\/</a> 
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0
+)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"7439076204"</g>;
+  doc=<g>"local fan/main estimate/terminal hex.
+     This is used to remove the eulerA_x hypothesis."</g>;
+  tags=[Main_estimate;Flypaper [<g>"LIAULBV"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52); 
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (#3.01,y5,#3.915);
+    (#3.01,y6,#3.915)
+  ]
+( <a s=46>y_of_x</a> <m c=10>delta_x4</m> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+  <a s=46>y_of_x</a> <a s=65>eulerA_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0)
+`</t>;
+};;
+
+
+<a s=9>skip</a>
+{
+  idv=<g>"test-hex-numerical"</g>;
+  doc=<g>"For cfsqp only.
+    This is the numerator of the 2nd derivative of the function taud."</g>;
+  tags=[Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0);Deprecated];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (((<a s=46>y_of_x</a> <a s=54>taud_D1_num_x</a> y1 y2 y3 y4 y5 y6) <m c=5>pow</m> 2 <m c=6>&gt;</m> <m c=0>&amp;</m>0) <a s=33>\/</a>
+    (<a s=46>y_of_x</a> <a s=55>taud_D2_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+       <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> #0.0 <a s=33>\/</a> // can adjust this later.
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>15))`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"6877738680"</g>;
+  doc=<g>"local fan/main estimate/appendix/terminal hex
+     2nd derivative test for taud.
+     old version 4910585280.  This uses taud."</g>;
+  tags=[Main_estimate;Flypaper [<g>"LIAULBV"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (<a s=46>y_of_x</a> <a s=54>taud_D1_num_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+       <a s=46>y_of_x</a> <a s=54>taud_D1_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+    (<a s=46>y_of_x</a> <a s=55>taud_D2_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+       <a s=46>y_of_x</a> <a s=53>taud_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a> 
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>15))`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"9692636487"</g>;
+  doc=<g>"local fan/main estimate/appendix/terminal hex.
+    2nd derivative test for taud."</g>;
+  tags=[Main_estimate;Flypaper [<g>"LIAULBV"</g>];Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52); 
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+    (
+    (<a s=46>y_of_x</a> <a s=55>taud_D2_num_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) <a s=33>\/</a>
+  <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>15
+)`</t>;
+};;
+
+<c>(* Added June 10, 2014. Used to justify rewriting atn2 -&gt; atn on hex cases. *)</c>
+
+<a s=7>add</a>
+{
+  idv=<g>"7823243247"</g>;
+  doc=<g>"justify delta pos"</g>;
+  tags=[Main_estimate];
+  ineq =  <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>. <a s=13>ineq</a> [
+    (<m c=0>&amp;</m>4,<v>x1</v>,#6.3504);
+    (<m c=0>&amp;</m>4,<v>x2</v>,#6.3504);
+    (<m c=0>&amp;</m>4,<v>x3</v>,#6.3504);
+    (#9.0,<v>x4</v>,#15.328);
+    (#9.0,<v>x5</v>,#15.328);
+    (#9.0,<v>x6</v>,#15.328)
+  ]
+    (
+     <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <a s=33>\/</a>
+      <a s=65>eulerA_x</a> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=7>&lt;</m> <m c=0>&amp;</m>0
+   )`</t>;
+};;
+
+<c>(* Added June 10, 2014. Used to justify rewriting atn2 -&gt; atn.
+    constan x1 lowerbound to 4 on jun 2014, x4 ub -&gt; 28 *)</c>
+
+<a s=7>add</a>
+{
+  idv=<g>"5744538693"</g>;
+  doc=<g>"justify delta pos"</g>;
+  tags=[Main_estimate];
+  ineq =  <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>. <a s=13>ineq</a> [
+    (<m c=0>&amp;</m>4,<v>x1</v>,<m c=0>&amp;</m>8);
+    (<m c=0>&amp;</m>4,<v>x2</v>,<m c=0>&amp;</m>7);
+    (<m c=0>&amp;</m>4,<v>x3</v>,<m c=0>&amp;</m>7);
+    (<m c=0>&amp;</m>8,<v>x4</v>,<m c=0>&amp;</m>28);
+    (<m c=0>&amp;</m>4,<v>x5</v>,<m c=0>&amp;</m>7);
+    (<m c=0>&amp;</m>4,<v>x6</v>,<m c=0>&amp;</m>7)
+  ]
+    (
+          <m c=0>&amp;</m>0 <m c=7>&lt;</m> <a s=69>delta4_squared_x</a> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <a s=33>\/</a>
+     <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> 
+   )`</t>;
+};;
+
+
+
+<k>let</k> <d s=70>template_hex</d> = <t>`\ <v>d234</v> <v>d126</v> <v>d135</v> <v>c234</v> <v>c126</v> <v>c135</v> <v>s45</v> <v>s56</v> . <a s=13>ineq</a>
+   [
+   (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+      (#3.01,y4,#3.915);
+     (#3.01,y5,#3.915);
+   (#3.01,y6,#3.915)
+   ]
+    (<a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> 
+       <v>d234</v> <m c=1>+</m> 
+       <v>d126</v> <m c=1>+</m> 
+       <v>d135</v> 
+     <m c=6>&gt;</m> #0.712  <a s=33>\/</a> 
+      <a s=46>y_of_x</a> <a s=65>eulerA_x</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+       <v>c234</v> <a s=33>\/</a>
+       <v>c126</v> <a s=33>\/</a>
+       <v>c135</v> <a s=33>\/</a>
+       <v>s45</v> <a s=33>\/</a>
+       <v>s56</v>
+)`</t>;;
+
+<k>let</k> <d s=71>mk_ineq_hex</d> i234 i126 i135 = 
+  <k>let</k> nth = List.nth <k>in</k>
+  <k>let</k> d234 = <a href="#L905">nth</a> [<t>`   <a s=46>y_of_x</a> (<a s=72>flat_term2_234_x</a> (<m c=0>&amp;</m>0) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 `</t>;
+		  <t>`<m c=0>&amp;</m>0`</t>;
+          <t>`<a s=46>y_of_x</a> (<a s=73>mud_234_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+          <t>`<a s=46>y_of_x</a> (<a s=74>mudLs_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>10) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+	  <t>`<m c=0>&amp;</m>0 <m c=9>-</m> <m c=2>sol0</m>`</t>] <a href="#L904">i234</a> <k>in</k>
+  <k>let</k> d126 = <a href="#L905">nth</a> [<t>`   <a s=46>y_of_x</a> (<a s=58>flat_term2_126_x</a> (<m c=0>&amp;</m>0) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 `</t>;
+		  <t>`<m c=0>&amp;</m>0`</t>;
+          <t>`<a s=46>y_of_x</a> (<a s=57>mud_126_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+          <t>`<a s=46>y_of_x</a> (<a s=75>mudLs_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>10) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+	  <t>`<m c=0>&amp;</m>0 <m c=9>-</m> <m c=2>sol0</m>`</t>] <a href="#L904">i126</a> <k>in</k>
+  <k>let</k> d135 = <a href="#L905">nth</a> [<t>`   <a s=46>y_of_x</a> (<a s=62>flat_term2_135_x</a> (<m c=0>&amp;</m>0) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 `</t>;
+		  <t>`<m c=0>&amp;</m>0`</t>;
+          <t>`<a s=46>y_of_x</a> (<a s=60>mud_135_x_v1</a> (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+          <t>`<a s=46>y_of_x</a> (<a s=76>mudLs_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>10) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2) (<m c=0>&amp;</m>2)) y1 y2 y3 y4 y5 y6  <m c=9>-</m>  <m c=2>sol0</m>`</t>;  
+	  <t>`<m c=0>&amp;</m>0 <m c=9>-</m> <m c=2>sol0</m>`</t>] <a href="#L904">i135</a> <k>in</k>
+  <k>let</k> c234 = <a href="#L905">nth</a> [<t>`<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a> 
+		    <a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (#2.52 <m c=5>pow</m> 2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0`</t>;
+		  <t>`<a s=78>F</a>`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>16 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=77>delta_234_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>16`</t>;] <a href="#L904">i234</a> <k>in</k>
+  <k>let</k> c126 = <a href="#L905">nth</a> [<t>`<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a> 
+		    <a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (#2.52 <m c=5>pow</m> 2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0`</t>;
+		  <t>`<a s=78>F</a>`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>16 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=59>delta_126_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>16`</t>;] <a href="#L904">i126</a> <k>in</k>
+  <k>let</k> c135 = <a href="#L905">nth</a> [<t>`<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a> 
+		    <a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (#2.52 <m c=5>pow</m> 2) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0`</t>;
+		  <t>`<a s=78>F</a>`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>16 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>100`</t>;
+		      <t>`<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+			<a s=46>y_of_x</a> (<a s=61>delta_135_x</a> (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4) (<m c=0>&amp;</m>4)) y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>16`</t>;] <a href="#L904">i135</a> <k>in</k>
+  <k>let</k> s45 = <k>if</k> (<a href="#L904">i234</a>= <a href="#L904">i126</a>) <k>then</k> <t>`y6 <m c=7>&lt;</m> y4`</t> <k>else</k> <t>`<a s=78>F</a>`</t> <k>in</k>
+  <k>let</k> s56 = <k>if</k> (<a href="#L904">i126</a>= <a href="#L904">i135</a>) <k>then</k> <t>`y5 <m c=7>&lt;</m> y6`</t> <k>else</k> <t>`<a s=78>F</a>`</t> <k>in</k>
+ <a s=79>rhs</a>(<a s=80>concl</a>(<a s=81>REWRITE_CONV</a>[] (<a s=2>Ineq</a>.<a s=3>mk_tplate</a> <a s=70>template_hex</a> [<a href="#L906">d234</a>;<a href="#L911">d126</a>;<a href="#L916">d135</a>;<a href="#L921">c234</a>;<a href="#L929">c126</a>;<a href="#L937">c135</a>;<a href="#L945">s45</a>;<a href="#L946">s56</a>])));;
+
+<k>let</k> <d s=82>make_hex_ear</d> i234 i126 i135 = 
+   {
+    idv = Printf.sprintf <g>"7550003505 %d %d %d"</g> <a href="#L949">i234</a> <a href="#L949">i126</a> <a href="#L949">i135</a>;
+    ineq = <a s=71>mk_ineq_hex</a> <a href="#L949">i234</a> <a href="#L949">i126</a> <a href="#L949">i135</a>;
+    doc = <g>"local fan/main estimate/terminal hex/body
+     cases: (0) delta=0; (1) taud&gt;0; (2) y=2, 0&lt;=delta&lt;=16; (3) y=2, 16&lt;=delta&lt;=100; (4) y=2, 100&lt;delta."</g>;
+    tags=[Main_estimate;Flypaper [<g>"LIAULBV"</g>];Cfsqp;Xconvert;Penalty(50.0,500.0)];
+  };;
+
+
+<k>for</k> i1=0 <k>to</k> 4 <k>do</k>
+<k>for</k> i2=i1 <k>to</k> 4 <k>do</k> 
+<k>for</k> i3=i2 <k>to</k> 4 <k>do</k> 
+      <a s=7>add</a> (<a s=82>make_hex_ear</a> i1 i2 i3) <k>done</k> <k>done</k> <k>done</k>;;
+
+
+<c>(* HEXAGONS, SKINNY TRIANGLES *)</c>
+<c>(* Now for the outer skinny triangle (ear) estimates used in hexagon triangulation *)</c>
+
+<a s=7>add</a>{
+  idv = <g>"6762190381"</g>;
+  doc=<g>"This reduces OWZLKVY to the case when delta_y &lt; 200. Added 2013-4-18"</g>;
+  tags = [Cfsqp;Tablelp;Main_estimate;Xconvert;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+    [ 
+      (<m c=0>&amp;</m>2 ,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y4,#3.915);
+      (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)]
+   (
+   <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>200 <a s=33>\/</a> <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0 )`</t>;
+};;
+
+<a s=7>add</a>{
+  idv = <g>"8346775862"</g>;
+  doc=<g>"In OWZLKVY the angle at y1 is obtuse. Added 2013-4-18."</g>;
+  tags = [Cfsqp;Tablelp;Xconvert;Main_estimate;Tex;Cfsqp_branch 1];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+    [ 
+      (<m c=0>&amp;</m>2 ,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y4,#3.915);
+      (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)]
+   (
+   <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>200 <a s=33>\/</a> <a s=46>y_of_x</a> <m c=10>delta_x4</m> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0 ) `</t>;
+};;
+
+<a s=7>add</a>{
+  idv = <g>"8631418063"</g>;
+  doc=<g>"In OWZLKVY the angle at y2,y3 is acute. Added 2013-4-18."</g>;
+  tags = [Cfsqp;Tablelp;Xconvert;Main_estimate;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+    [ 
+      (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+      (#3.01,y5,#3.915);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)]
+   (<a s=46>y_of_x</a> <m c=10>delta_x4</m> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>{
+  idv = <g>"4821120729"</g>;
+  doc=<g>"Used in the proof of OWZLKVY to show that sol&gt;=0.  Added 2013-04-17."</g>;
+  tags = [Cfsqp;Tablelp;Xconvert;Main_estimate;Tex];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+    [ 
+      (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y4,#3.915);
+      (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)]
+   (<a s=46>y_of_x</a> <a s=65>eulerA_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"5202826650 a"</g>;
+  doc=<g>"
+   This is part of the proof of Lemma OWZLKVY in flypaper.pdf.
+   In the book this is called 'some analytic function f' and
+   doesn't give the idv of the calculation.
+   It shows that a
+   skinny triangle (ear) residual is positive, when y1=2.52, 
+   We have tau = tau_residual * sqrt(delta), by definition.
+   This domain falls within the preconditions of the residual function because of
+   4559601669 and 2485876245
+   Domain generalized June 3 (2011?): y3 upperbound -&gt; 2.52.
+    "</g>;
+  tags=[Flypaper[<g>"SAUZWSD"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(500.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (#2.52,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.915);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(
+   (<a s=46>y_of_x</a> <a s=47>tau_residual_x</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0) <a s=33>\/</a>
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) 
+ )`</t>;
+};;
+
+
+<a s=11>addtex</a>(Section,<g>"Main Estimate"</g>,<g>"quadrilaterals"</g>);;
+
+<c>(* Here are some estimates for quad cases that were added late:
+   2013-08-07.
+*)</c>
+
+<a s=7>add</a>
+  {
+    idv=<g>"6184614449"</g>; <c>(* was "test gamma1"; *)</c>
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert;Lp_aux <g>"4240815464 a"</g>;Tablelp];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+	 (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+	 (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+	 (#3.3,y4,<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m>);
+	 (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+	 (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>)]      
+      ((<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6  <m c=7>&lt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+<a s=7>add</a>
+  {
+    idv= <g>"2073661826"</g>; <c>(* "test gamma"; *)</c>
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,#2.52);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#3.55,y4,<m c=0>&amp;</m>4 <m c=8>*</m> <m c=4>h0</m>);
+	 (<m c=0>&amp;</m>2,y5,#2.52);
+	 (#2.52,y6,#3.01)]      
+      ((<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+<a s=7>add</a>
+  {
+    idv=<g>"1348932091"</g>; <c>(* was "testB"; *)</c>
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#2.52,y4,#2.52);
+	 (#3.01,y5,#3.3);
+	 (<m c=0>&amp;</m>2,y6,#2.52)]      
+      ((<a s=45>dih_y</a> y1 y2 y3 y4 y5 y6  <m c=7>&lt;</m> #1.4) ) `</t>;
+  };;
+
+<a s=7>add</a>
+  {
+    idv=<g>"1348932091 delta"</g>; 
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#2.52,y4,#2.52);
+	 (#3.01,y5,#3.3);
+	 (<m c=0>&amp;</m>2,y6,#2.52)]      
+      ((<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+<a s=7>add</a>
+  {
+    idv= <g>"5557288534"</g>; <c>(* was "testC"; *)</c>
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#3.01,y4,#3.01);
+	 (#3.01,y5,#3.3);
+	 (<m c=0>&amp;</m>2,y6,#2.52)]      
+      ((<a s=45>dih_y</a> y1 y2 y3 y4 y5 y6  <m c=7>&lt;</m> #1.7) ) `</t>;
+  };;
+
+<a s=7>add</a>
+  {
+    idv= <g>"5557288534 delta"</g>; 
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#3.01,y4,#3.01);
+	 (#3.01,y5,#3.3);
+	 (<m c=0>&amp;</m>2,y6,#2.52)]      
+      ((<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+
+<a s=7>add</a>
+  {
+    idv=<g>"9368433105"</g>; 
+    doc = <g>"Justify dih linearization in 8405387449"</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+	 (#3.01,y5,#3.55);
+	 (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>,y6,#3.01)]      
+      ((<a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+<a s=7>add</a>
+{
+  idv=<g>"8405387449"</g>;
+  doc=<g>"
+    (EAR) A bound on the dih of an ear in a quad,
+   The disjunct   (dih_y y1 y2 y3 y4 y5 y6 &lt; #1.1  has been 'linearized'. 
+   Tan[1.1]^2 = (&gt;=) 3.86
+   In more detail, this calc shows that delta &lt; 0 or dih &lt; 1.1
+   "</g>;
+  tags=[Main_estimate;Cfsqp;Tex;Xconvert;];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a> [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+	 (#3.01,y5,#3.55);
+	 (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>,y6,#3.01)]      
+    (let tan2lower = #3.86 in
+   ((<m c=0>&amp;</m>4 <m c=8>*</m> <a s=43>x1_delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> tan2lower <m c=8>*</m> <a s=44>delta4_squared_y</a> y1 y2 y3 y4 y5 y6) <a s=33>\/</a>
+      <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0))`</t>;
+};;
+
+<a s=7>add</a>
+  {
+    idv=<g>"5550839403"</g>; <c>(* was "test E"; *)</c>
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#3.01,y4,#3.01);
+	 (#3.01,y5,#3.55);
+	 (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>)]      
+      ((<a s=45>dih_y</a> y1 y2 y3 y4 y5 y6  <m c=7>&lt;</m> #2.0) ) `</t>;
+  };;
+
+
+<a s=7>add</a>
+  {
+    idv=<g>"5550839403 delta"</g>; 
+    doc = <g>""</g>;
+    tags=[Main_estimate;Cfsqp;Tex;Xconvert];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a>
+      [
+	 (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+	 (<m c=0>&amp;</m>2,y2,#2.52);
+	 (<m c=0>&amp;</m>2,y3,#2.52);
+	 (#3.01,y4,#3.01);
+	 (#3.01,y5,#3.55);
+	 (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>)]      
+      ((<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> <m c=0>&amp;</m>0) ) `</t>;
+  };;
+
+
+
+<a s=11>addtex</a> (Section,<g>"Main Estimate"</g>,<g>"Ad hoc quadrilaterals"</g>);;
+
+<a s=11>addtex</a>(Comment,<g>""</g>,
+<g>"
+Let's start with the ad hoc inequality:  9563139965D. (&gt;= 0.467 )
+    By top edge contraction arguments, we may assume that 
+    (0) all top edges have length 2, or 
+    (1) both diagonals have length 3 (by contracting in different ways).
+    The first case (0) is impossible by geomeric considerations: 
+    edges=2 ==&gt; some diagonal &lt;= sqrt8.
+    So both diagonals have length 3.
+    This has been completely solved in a series 9563139965D in ineq.hl.
+"</g>);;
+
+
+<a s=11>addtex</a>(Comment,<g>""</g>,
+<g>"Next the ad hoc LP inequality in head.mod :
+    tauB4h 9620775909. tau &gt;= 0.477, quad, diags &gt;= sqrt8, one edge [2.52,sqrt8].
+  This comes from a pentagon that has a 'flat quarter'.
+
+  Case 1: a diagonal &lt; 3.01.  Here we make no deformations.  We cut 
+  the quad into two triangles.
+
+   Case 2: both diags &gt; 3.01.  In this case we bound the shorter diagonal.
+    Solve[Delta[x, 2, 2, x, 2, sqrt8] == 0, x] // N gives x &lt;= 3.108
+ *)
+"</g>);;
+
+
+
+<a s=11>addtex</a>(Comment,<g>""</g>,
+<g>"
+   Now third ad hoc LP inequality:  Quad 0.696. 
+   tau5h  9620775909-5 std5 INTER std56flatfree, tau &gt;= 0.696, pent, diags &gt;= sqrt8,
+   It drops to a quad case if some diag of pent has length &lt;= 3.01 and a slice is made.
+   Contract top edges of quad until 3 have length 2.
+   Extremize the other long edge to 3.01 or sqrt8.
+   Short diag: Solve[Delta[x,2,2,x,2,3.01]==0,x]//N, gives x &lt;= 3.166
+"</g>);;
+
+<a s=7>add</a>
+{
+  idv=<g>"4680581274 a"</g>;
+  doc=<g>"quad case both diags &gt; 3.01, y9 long.
+   4559601669 gives the gratuitous delta4_y disjunct.
+   May 23, changed delta4 constant from -11.2 to 0.
+   2013-05-05, 0.696 -&gt; 0.616.  Deprecated June 11, 2014. 
+   Replaced with 4680581274 1x and 4680581274 2x"</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];<c>(* Main_estimate *)</c> Cfsqp;Quad_cluster 10000.0 <c>(* was 0.001 *)</c>;
+	Xconvert;Tex;Penalty(50.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+      (#2.0,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y4,#3.166);
+      (#2.0,y5,<m c=0>&amp;</m>2);
+      (#2.0,y6,<m c=0>&amp;</m>2);
+      (#2.0,y7,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y8,<m c=0>&amp;</m>2);
+      (#3.01,y9,#3.01)]
+( 
+  ( <a s=83>tauq</a> y1 y2 y3 y4 y5 y6 y7 y8 y9    <m c=6>&gt;</m> #0.513) <a s=33>\/</a>
+   (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>10) <a s=33>\/</a>
+  <a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0  <a s=33>\/</a>
+  ( <a s=84>enclosed</a> y1 y5 y6 y4 y2 y3 y7 y8 y9 <m c=7>&lt;</m> #3.01 ))`</t>;
+};;
+
+<a s=7>add</a> {
+  idv=<g>"4680581274 1x"</g>;
+  doc=<g>""</g>;
+  tags=[Main_estimate];
+  ineq =  <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>. <a s=13>ineq</a> [
+      (#4.0,<v>x1</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#4.0,<v>x2</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#4.0,<v>x3</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#3.01 <m c=5>pow</m> 2,<v>x4</v>,#3.166 <m c=5>pow</m> 2);
+      (<m c=0>&amp;</m>4,<v>x5</v>,<m c=0>&amp;</m>4);
+      (<m c=0>&amp;</m>4,<v>x6</v>,<m c=0>&amp;</m>4)]
+( 
+  ( <a s=53>taud_x</a> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>     <m c=6>&gt;</m> <m c=12>--</m> #0.028) <a s=33>\/</a>
+   <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=7>&lt;</m> <m c=0>&amp;</m>10) `</t>;
+};;
+
+<a s=7>add</a> {
+  idv=<g>"4680581274 2x"</g>;
+  doc=<g>""</g>;
+  tags=[Main_estimate];
+  ineq =  <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>. <a s=13>ineq</a> [
+      (#4.0,<v>x1</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#4.0,<v>x2</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#4.0,<v>x3</v>,(<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>) <m c=5>pow</m> 2);
+      (#3.01 <m c=5>pow</m> 2,<v>x4</v>,#3.166 <m c=5>pow</m> 2);
+      (#3.01 <m c=5>pow</m> 2,<v>x5</v>,#3.01 <m c=5>pow</m> 2);
+      (<m c=0>&amp;</m>4,<v>x6</v>,<m c=0>&amp;</m>4)]
+( 
+  ( <a s=87>taum_x</a> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>     <m c=6>&gt;</m> #0.541) )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"4680581274 delta issue"</g>;
+  doc=<g>"quad case both diags &gt; 3.01, y9 long.
+    This justifies the assumption the disjunct delta &lt; 10 in the inequality.
+   4559601669 gives the gratuitous delta4_y disjunct.
+   May 23, changed delta4 constant from -11.2 to 0.
+    June 26, 2014 deprecated replaced with series '4680581274 delta issue...' "</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];<c>(* Main_estimate *)</c> Cfsqp;Quad_cluster 10000.0 <c>(* was 0.001 *)</c>;
+	Xconvert;Tex;Penalty(50.0,5000.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+      (#2.0,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y4,#3.166);
+      (#2.0,y5,<m c=0>&amp;</m>2);
+      (#2.0,y6,<m c=0>&amp;</m>2);
+      (#2.0,y7,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y8,<m c=0>&amp;</m>2);
+      (#3.01,y9,#3.01)]
+(
+ (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>10) <a s=33>\/</a>
+  <a s=41>delta4_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>0  <a s=33>\/</a>
+   ( <a s=84>enclosed</a> y1 y5 y6 y4 y2 y3 y7 y8 y9 <m c=7>&lt;</m> #3.01 ))`</t>;
+};;
+
+<a s=9>skip</a> { 
+  idv= <g>"4680581274 delta issue-ups"</g>;
+  doc=<g>"added Jun 26, 2014. Removed Jun 28, 2014. Done by hand."</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.01 <m c=8>*</m>
+                                                                 #3.01,
+                                                                <v>x4</v>,
+                                                                 #3.166 <m c=8>*</m>
+                                                                 #3.166; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #4.0,<v>x6</v>, #4.0]
+     (
+      <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=13>ups_x</m> <v>x2</v> <v>x3</v> <v>x4</v> <a s=33>\/</a> <m c=0>&amp;</m>10 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+      <m c=10>delta_x4</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 )`</t>;
+};;
+
+<a s=7>add</a> { 
+  idv= <g>"4680581274 delta issue-cayleytr0"</g>;
+  doc=<g>"added Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.01 <m c=8>*</m>
+                                                                 #3.01,
+                                                                <v>x4</v>,
+                                                                 #3.166 <m c=8>*</m>
+                                                                 #3.166; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #4.0,<v>x6</v>, #4.0;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01]
+     (     <a s=90>cayleytr</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> (<m c=0>&amp;</m>0) <m c=7>&lt;</m> <m c=0>&amp;</m>0  <a s=33>\/</a>
+	    <m c=0>&amp;</m>10 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+      <m c=10>delta_x4</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+      )`</t>;
+};;
+
+<a s=7>add</a> { 
+  idv= <g>"4680581274 delta issue-cayleytr"</g>;
+  doc=<g>"added Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v> <v>x10</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.01 <m c=8>*</m>
+                                                                 #3.01,
+                                                                <v>x4</v>,
+                                                                 #3.166 <m c=8>*</m>
+                                                                 #3.166; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #4.0,<v>x6</v>, #4.0;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01; #3.01 <m c=8>*</m> #3.01,<v>x10</v>, #3.01 <m c=8>*</m> #3.01]
+     (      <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>2 <m c=8>*</m> <m c=13>ups_x</m> <v>x2</v> <v>x3</v> <v>x4</v> <m c=8>*</m> <v>x10</v> <m c=1>+</m> <a s=90>cayleytr</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> (<m c=0>&amp;</m>0) <a s=33>\/</a>
+	    <m c=0>&amp;</m>10 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+      <m c=10>delta_x4</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+      )`</t>;
+};;
+
+<a s=7>add</a> { 
+  idv= <g>"4680581274 delta issue-cayleyR"</g>;
+  doc=<g>"added Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v> <v>x10</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.01 <m c=8>*</m>
+                                                                 #3.01,
+                                                                <v>x4</v>,
+                                                                 #3.166 <m c=8>*</m>
+                                                                 #3.166; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #4.0,<v>x6</v>, #4.0;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01; #3.01 <m c=8>*</m> #3.01,<v>x10</v>, #3.01 <m c=8>*</m> #3.01]
+     (     <m c=0>&amp;</m>0 <m c=7>&lt;</m> <a s=91>cayleyR</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> <v>x10</v> <a s=33>\/</a>
+	    <m c=0>&amp;</m>10 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+      <m c=10>delta_x4</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+      )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"4680581274 delta top issue"</g>;
+  doc=<g>"quad case top neg delta.
+  Solve[Delta[x,2,2,x,2,3.01]==0,x] (*x &lt; 3.166 *)
+  Added 2013-05-05."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+      (#3.166,y1,<m c=0>&amp;</m>4);
+      (#3.01,y2,#3.01);
+      (<m c=0>&amp;</m>2,y3,<m c=0>&amp;</m>2);
+      (#3.166,y4,<m c=0>&amp;</m>4);
+      (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)]
+(<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6    <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+
+
+<a s=11>addtex</a> (Section,<g>"Main Estimate"</g>,<g>"Quadrilaterals (non ad hoc)"</g>);;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"2171548893"</g>;
+  doc=<g>" Main estimate/quad case.
+    This justifies the upper bound of 3.62 on shortest diagonal when top edges are 2,cstab,2,cstab.
+   "</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Cfsqp;Main_estimate;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+    (#3.01,y2,#3.01);
+    (#3.62,y3,<m c=0>&amp;</m>6);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (#3.01,y5,#3.01);
+      (#3.62,y6,<m c=0>&amp;</m>6)
+  ]
+  ( <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"2468307358"</g>;
+  doc=<g>"Main estimate/quad/upper echelon.
+   tameTableD[2,2] 
+  Triangulate quad with diagonal y4.
+  Use if some diag, 3.01 &lt;= diag &lt;= 3.62.
+  2013-06-13. Adapted from 9269152105. d and Lower bound on y4 changed "</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#3.01,y4,#3.62);
+    (#3.01,y5,#3.01);
+      (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+  ]
+(
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> #0.2565 ) 
+ )`</t>;
+};;
+
+<c>(* now for the cases where the shorter diagonal does not separate long edges *)</c>
+
+
+<a s=9>skip</a> {
+  idv=<g>"9507202313"</g>;
+  doc=<g>"tameTableD[2,2]. 
+  Triangulate quad with diagonal y4.
+  Case both diags &gt; 3.01, y6, y9 long (2.52 and 3.01), 
+  short diagonal doesn't separate long edges.
+  Triangulate by long diagonal (at least 3.41 for otherwise it drops into case
+   where short diagonal separates long edges).
+  Solve[Delta[x, 2, 2, 3.01, 2.52, 3.01] == 0, x] (* x &lt; 3.634 *)
+   Deprecated, June 26, 2014.  Replaced with 4 inequalities '9507202313...'
+   quad_cross_diag2_x_bound connects those with this.
+  Never used, deleted.
+  "</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];<c>(* Main_estimate *)</c> Cfsqp;Quad_cluster 10000.0 <c>(* was 0.001 *)</c>;
+	Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+      (#2.0,y1,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y2,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y3,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.41,y4,#3.634);
+      (#2.0,y5,<m c=0>&amp;</m>2);
+      (#2.52,y6,#2.52);
+      (#2.0,y7,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#2.0,y8,<m c=0>&amp;</m>2);
+      (#3.01,y9,#3.01)]
+(
+      <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <m c=0>&amp;</m>30 <a s=33>\/</a>
+  ( <a s=84>enclosed</a> y1 y5 y6 y4 y2 y3 y7 y8 y9 <m c=7>&lt;</m> #3.01 ))`</t>;
+};;
+
+<a s=9>skip</a>  { 
+  idv= <g>"9507202313 eta"</g>;
+  doc=<g>"added/removed Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>.
+     <a s=13>ineq</a>
+     [#4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.41 <m c=8>*</m>
+                                                                 #3.41,
+                                                                <v>x4</v>,
+                                                                 #3.634 <m c=8>*</m>
+                                                                 #3.634; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #6.3504,<v>x6</v>, #6.3504]
+     (    <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=13>ups_x</m> <v>x2</v> <v>x3</v> <v>x4</v> <a s=33>\/</a>
+        <m c=0>&amp;</m>30 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0
+      )`</t>;
+};;
+
+<a s=9>skip</a>  { 
+  idv= <g>"9507202313 cayleytr0"</g>;
+  doc=<g>"added/removed Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.41 <m c=8>*</m>
+                                                                 #3.41,
+                                                                <v>x4</v>,
+                                                                 #3.634 <m c=8>*</m>
+                                                                 #3.634; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #6.3504,<v>x6</v>, #6.3504;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01]
+     (     <a s=90>cayleytr</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> (<m c=0>&amp;</m>0) <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+        <m c=0>&amp;</m>30 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0 <a s=33>\/</a>
+        <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>  <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+      )`</t>;
+};;
+
+<a s=9>skip</a>  { 
+  idv= <g>"9507202313 cayleytr"</g>;
+  doc=<g>"added/removed Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v> <v>x10</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.41 <m c=8>*</m>
+                                                                 #3.41,
+                                                                <v>x4</v>,
+                                                                 #3.634 <m c=8>*</m>
+                                                                 #3.634; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #6.3504,<v>x6</v>, #6.3504;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01;#3.01 <m c=8>*</m>  #3.01,<v>x10</v>, #3.01 <m c=8>*</m>  #3.01]
+     (         <m c=0>&amp;</m>0 <m c=7>&lt;</m> <m c=0>&amp;</m>2 <m c=8>*</m> <m c=13>ups_x</m> <v>x2</v> <v>x3</v> <v>x4</v> <m c=8>*</m> <v>x10</v> <m c=1>+</m> <a s=90>cayleytr</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> (<m c=0>&amp;</m>0) <a s=33>\/</a>
+        <m c=0>&amp;</m>30 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0  // <a s=33>\/</a>
+//        <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v>  <m c=7>&lt;</m> <m c=0>&amp;</m>0 
+      )`</t>;
+};;
+
+<a s=9>skip</a>  { 
+  idv= <g>"9507202313 cayleyR"</g>;
+  doc=<g>"added/removed Jun 26, 2014"</g>;
+  tags= [Main_estimate];
+  ineq= <t>`<a s=66>!</a><v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <v>x7</v> <v>x8</v> <v>x9</v> <v>x10</v>.
+     <a s=13>ineq</a>
+     [ #4.0,<v>x1</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26;  #4.0,
+                                                <v>x2</v>,
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26 <m c=8>*</m>
+                                                 #2.0 <m c=8>*</m>
+                                                 #1.26;  #4.0,
+                                                        <v>x3</v>,
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26 <m c=8>*</m>
+                                                         #2.0 <m c=8>*</m>
+                                                         #1.26;  #3.41 <m c=8>*</m>
+                                                                 #3.41,
+                                                                <v>x4</v>,
+                                                                 #3.634 <m c=8>*</m>
+                                                                 #3.634; 
+      #4.0,
+     <v>x5</v>,
+      #4.0;  #6.3504,<v>x6</v>, #6.3504;  #4.0,<v>x7</v>, #2.0 <m c=8>*</m>  #1.26 <m c=8>*</m>  #2.0 <m c=8>*</m>  #1.26; 
+      #4.0,
+     <v>x8</v>,
+      #4.0;  #3.01 <m c=8>*</m>  #3.01,<v>x9</v>, #3.01 <m c=8>*</m>  #3.01;#3.01 <m c=8>*</m>  #3.01,<v>x10</v>, #3.01 <m c=8>*</m>  #3.01]
+     (    <m c=0>&amp;</m>0 <m c=7>&lt;</m> <a s=91>cayleyR</a> <v>x3</v> <v>x2</v> <v>x1</v> <v>x7</v> <v>x4</v> <v>x5</v> <v>x8</v> <v>x6</v> <v>x9</v> <v>x10</v> <a s=33>\/</a>
+        <m c=0>&amp;</m>30 <m c=1>+</m> <m c=11>delta_x</m> <v>x1</v> <v>x2</v> <v>x3</v> <v>x4</v> <v>x5</v> <v>x6</v> <m c=8>*</m> <m c=12>--</m> <m c=0>&amp;</m>1 <m c=7>&lt;</m> <m c=0>&amp;</m>0  
+      )`</t>;
+};;
+
+
+<a s=11>addtex</a> (Section,<g>"Main Estimate"</g>,<g>"Triangles"</g>);;
+
+<c>(* FIRST DEAL WITH AD HOC TRIANGLES *)</c>
+
+<a s=11>addtex</a>(Comment,<g>""</g>,
+<g>"
+If the sliced edge is between [sqrt8,3.01], the triangle (2,1) has tau &lt; tame_table_d 2 1.
+Nevertheless tau &gt; 0.11
+We must compensate by putting an extra penalty term (tame_table_d 2 1 - 0.11)
+ in the other pieces.
+
+Ad hoc LP.  The case.
+tauB4h 9620775909 apex4 tau &gt;= 0.477, quad, diags &gt;= sqrt8, one edge [2.52,sqrt8]
+   This can break into a triangle (2,1) [2.52,sqrt8][sqrt8,3.01] and a triangle (1,2).
+   In this case we run one extra triangle calc, 
+   replace tame_table_d entries with 0.477 - 0.11.
+   
+tau5h  9620775909-5 std5 INTER std56flatfree, tau &gt;= 0.696, pent, diags &gt;= sqrt8,
+   This will give an A-piece with [sqrt8,3.01][sqrt8,3.01].  need 0.696 - 2 0.11.
+
+9563139965D, dart4_diag3_b, tau &gt;= 0.467, quad, diags &gt;= 3.
+   No triangle occurs here.  No diagonal drawn.
+
+"</g>);;
+
+<a s=7>add</a>
+{
+  idv=<g>"3603097872"</g>;
+  doc=<g>"skinny clipped triangle (ear) inequality
+    In the application to tameTableD[4,1], we have y4=3.01, y6=2, 
+   It is slightly generalized for later use."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (#2.0,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<a s=92>sqrt8</a>,y4,#3.01);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (<m c=0>&amp;</m>2,y6,#2.52)
+  ]
+(
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6  <m c=9>-</m> #0.1 <m c=8>*</m> (#3.01 <m c=9>-</m> y4) <m c=6>&gt;</m> #0.11) <a s=33>\/</a>
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) 
+ )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"5405130650"</g>;
+  doc=<g>" 0.477 estimate, clipped A-piece triangle.
+   Case 1.
+   We reuse the other cut triangle (bound 0.11) from above.
+   We have not done it here, but we could extremize edge y5, y6."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (#2.0,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<a s=92>sqrt8</a>,y4,#3.01);
+    (#2.52,y5,<a s=92>sqrt8</a>);
+      (<m c=0>&amp;</m>2,y6,#2.52)
+  ]
+(
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=1>+</m> #0.1 <m c=8>*</m> (#3.01 <m c=9>-</m> y4) <m c=6>&gt;</m> #0.477 <m c=9>-</m>  #0.11) <a s=33>\/</a>
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) 
+ )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"5026777310a"</g>;
+  doc=<g>"pentagon case, clipped A-piece triangle.  Added 2013-4-20"</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (#2.0,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<a s=92>sqrt8</a>,y4,#3.01);
+    (<a s=92>sqrt8</a>,y5,#3.01);
+      (<m c=0>&amp;</m>2,y6,#2.52)
+  ]
+(
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=6>&gt;</m> <a s=93>tame_table_d</a> 4 1 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=8>*</m> #0.11) <a s=33>\/</a>
+  (<a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0) 
+ )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"7881254908"</g>;
+  doc=<g>"triangle 1,2, ad hoc 0.696 case LP"</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (#2.0,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#2.52,y4,#2.52);
+    (<a s=92>sqrt8</a>,y5,#3.01);
+      (<a s=92>sqrt8</a>,y6,#3.01)
+  ]
+(
+   <a s=52>taum</a> y1 y2 y3 y4 y5 y6   <m c=6>&gt;</m>    #0.696 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=8>*</m> #0.11
+ )`</t>;
+};;
+
+
+
+<a s=11>addtex</a>(Section,<g>"Main Estimate"</g>,<g>"Triangle (non ad hoc)"</g>);;
+
+<a s=7>add</a>
+{
+  idv=<g>"4010906068"</g>;
+  doc=<g>"main estimate/triangle 3 long edges. Added 2013-06-04."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (#2.52,y4,#3.01);
+    (#2.52,y5,#3.01);
+      (#2.52,y6,#3.01)
+  ]
+(
+   <a s=52>taum</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> #0.476
+ )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"6833979866"</g>;
+  doc=<g>"main estimate A piece. Added 2013-06-04"</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (#2.52,y5,#3.01);
+      (#2.52,y6,#3.01)
+  ]
+(
+   <a s=52>taum</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> #0.2759
+ )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"5541487347"</g>;
+  doc=<g>"main estimate triangle short ear. Added 2013-06-04."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=5>Sphere</a>.<a s=6>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (#2.52,y6,<a s=92>sqrt8</a>)
+  ]
+(
+   <a s=52>taum</a> y1 y2 y3 y4 y5 y6  <m c=6>&gt;</m> #0.103
+ )`</t>;
+};;
+
+<a s=7>add</a>{
+idv = <g>"OMKYNLT 3336871894"</g>;
+tags = [Tex;Cfsqp;Eps 1.0e-8;Flypaper[<g>"OMKYNLT"</g>];Main_estimate;Xconvert;Sharp];
+doc = <g>"This is the nonnegativity of $\\tau$ on triangles.  It is a sharp inequality."</g>;
+ineq =  <a s=4>all_forall</a> <t>`<a s=13>ineq</a>
+    [
+      (#2.0,y1,#2.52);
+      (#2.0,y2,#2.52);
+      (#2.0,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y5,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y6,<m c=0>&amp;</m>2)
+    ]
+( <a s=52>taum</a> y1 y2 y3 y4 y5 y6 <m c=14>&gt;=</m> #0.0)`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"8495326405"</g>;
+  doc=<g>" Main estimate/quad case.
+   "</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Cfsqp;Main_estimate;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2,y2,<m c=0>&amp;</m>2);
+    (#3.01,y3,<m c=0>&amp;</m>6);
+    (<m c=0>&amp;</m>2,y4,<m c=0>&amp;</m>2);
+    (<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>,y5,<m c=0>&amp;</m>2 <m c=8>*</m> <m c=4>h0</m>);
+      (#3.01,y6,<m c=0>&amp;</m>6)
+  ]
+  ( <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6 <m c=7>&lt;</m> <m c=0>&amp;</m>0)`</t>;
+};;
+
+
+
+<a s=7>add</a>
+{
+  idv=<g>"9096461391"</g>;
+  doc=<g>" 0.513 estimate, A-piece triangle.
+   One diagonal exactly 3.01. Added 2013-06-13. replaces 8748498390"</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Cfsqp;Main_estimate;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (#2.52,y5,#3.01);
+      (#3.01,y6,#3.01)
+  ]
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6  <m c=1>+</m> #0.12 <m c=8>*</m> (y1 <m c=9>-</m> <m c=0>&amp;</m>2) <m c=6>&gt;</m> #0.403 )`</t>;
+};;
+
+
+<a s=7>add</a>
+{
+  idv=<g>"2445657182"</g>;
+  doc=<g>" 0.513 estimate. ear. Combine with 8748498390 along diagonal 3.01.
+    Added 2013-06-13."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Cfsqp;Main_estimate;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (#3.01,y6,#3.01)
+  ]
+  ( <a s=52>taum</a> y1 y2 y3 y4 y5 y6   <m c=6>&gt;</m> #0.11 <m c=1>+</m> #0.12 <m c=8>*</m> (y1 <m c=9>-</m> <m c=0>&amp;</m>2) )`</t>;
+};;
+
+<a s=7>add</a>
+{
+  idv=<g>"2125338128"</g>;
+  doc=<g>"Used to show that angle not straight in (3,3) diagonal main estimate.
+   Added 2013-06-13."</g>;
+  tags=[Flypaper[<g>"FHOLLLW"</g>];Main_estimate;Cfsqp;Xconvert;Tex;Penalty(50.0,500.0)];
+  ineq = <a s=4>all_forall</a> <t>`<a s=13>ineq</a> [
+    (<m c=0>&amp;</m>2,y1,#2.52);
+    (<m c=0>&amp;</m>2,y2,#2.52);
+    (<m c=0>&amp;</m>2,y3,#2.52);
+    (<m c=0>&amp;</m>2,y4,#2.52);
+    (<m c=0>&amp;</m>2,y5,#2.52);
+      (<m c=0>&amp;</m>2,y6,#3.01)
+  ]
+  ( <a s=42>delta_y</a> y1 y2 y3 y4 y5 y6   <m c=6>&gt;</m> <m c=0>&amp;</m>0  )`</t>;
+};;
+
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[234,""],[232,"ineq.hl.html"],[119,"../general/sphere.hl.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[285,"../packing/pack_defs.hl.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[465,"../../../hol-light/bool.ml.html"],[237,"nonlin_def.hl.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[475,"../../../hol-light/equal.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[514,"../../../hol-light/simp.ml.html"],[154,"../leg/enclosed_def.hl.html"],[152,"../leg/collect_geom.hl.html"],[151,"../leg/cayleyR_def.hl.html"]];window.HOLDOC_SYMBOLS=[[0,40,0],[0,42,1],[1,20,0],[1,77,13],[0,43,2],[2,14,0],[2,31,4],[0,44,3],[1,39,4],[0,45,4],[1,44,5],[0,46,5],[1,35,2],[2,28,256],[3,87,568],[4,397,242],[3,105,570],[5,49,270],[6,2659,1253],[2,207,292],[7,128,82],[4,1783,261],[8,62,375],[9,1182,781],[2,203,290],[7,147,89],[3,173,577],[4,1779,260],[8,65,376],[2,821,472],[3,84,567],[4,1773,258],[5,285,276],[10,373,72],[3,78,565],[4,1767,256],[5,278,274],[11,443,241],[3,130,572],[5,146,271],[8,54,373],[2,543,398],[2,92,267],[2,842,479],[2,838,477],[2,159,279],[2,538,396],[11,182,180],[3,122,571],[4,1764,255],[5,842,281],[6,2662,1254],[2,216,296],[11,413,234],[11,457,244],[11,465,245],[11,419,235],[11,499,254],[11,486,250],[2,845,480],[11,495,253],[2,853,482],[11,489,251],[2,110,271],[11,431,238],[2,831,475],[10,244,70],[12,4376,358],[2,86,266],[2,836,476],[0,882,6],[0,904,7],[11,492,252],[11,503,255],[11,507,256],[11,511,257],[11,515,258],[2,849,481],[10,426,73],[13,26,2],[14,492,52],[15,627,41],[0,949,8],[2,244,308],[16,23,3],[3,95,569],[6,2656,1252],[2,827,474],[2,122,273],[17,59,216],[17,165,230],[18,33,3],[2,75,262],[2,804,468],[3,81,566],[4,1770,257],[5,282,275]];window.HOLDOC_SETS=[[14,15],[16,17,18],[19,20],[21,22],[24,25],[26,27,28],[30,31,32],[34,35,36],[38,39,40],[48,49,50,51],[63,64],[67,68],[85,86],[88,89],[94,95,96]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

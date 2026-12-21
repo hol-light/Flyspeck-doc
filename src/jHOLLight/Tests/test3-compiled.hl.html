@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/Tests/test3-compiled.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/Tests/test3-compiled.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/Tests/test3-compiled.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (16)</summary><ul class="outline"><li class="k-module"><a href="#L3" title="Some_tests">Some_tests</a></li>
+<li class="k-value"><a href="#L6" title="Some_tests.divides">divides</a></li>
+<li class="k-value"><a href="#L9" title="Some_tests.test2">test2</a></li>
+<li class="k-value"><a href="#L18" title="Some_tests.test1">test1</a></li>
+<li class="k-value"><a href="#L26" title="Some_tests.test1">test1</a></li>
+<li class="k-value"><a href="#L38" title="Some_tests.test0">test0</a></li>
+<li class="k-value"><a href="#L48" title="Some_tests.test1">test1</a></li>
+<li class="k-value"><a href="#L57" title="Some_tests.test2">test2</a></li>
+<li class="k-value"><a href="#L65" title="Some_tests.test">test</a></li>
+<li class="k-value"><a href="#L74" title="Some_tests.test1">test1</a></li>
+<li class="k-value"><a href="#L75" title="Some_tests.test2">test2</a></li>
+<li class="k-value"><a href="#L76" title="Some_tests.test">test</a></li>
+<li class="k-value"><a href="#L80" title="Some_tests.test0">test0</a></li>
+<li class="k-value"><a href="#L81" title="Some_tests.test1">test1</a></li>
+<li class="k-value"><a href="#L82" title="Some_tests.test2">test2</a></li>
+<li class="k-value"><a href="#L83" title="Some_tests.test">test</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="87"></pre><pre class="src">
+<c>(* Module Some_tests*)</c>
+<k>module</k> <d s=0>Some_tests</d> = <k>struct</k>
+
+<a s=1>prioritize_real</a>();;
+<k>let</k> <d s=2>divides</d> = <a s=3>GEN_ALL</a> <a s=4>REAL_MUL_ASSOC</a>;;
+
+<c>(* Lemma test2 *)</c>
+<k>let</k> <d s=5>test2</d> = section_proof [<g>"n"</g>;<g>"m"</g>]
+<t>`n <m c=0>&lt;</m> m <a s=9>\/</a> m <m c=1>&lt;=</m> n <a s=9>\/</a> <a s=12>T</a>`</t>
+[
+   ((THENL_FIRST) ((<k>fun</k> arg_tac -&gt; <a href="#L12">arg_tac</a> (Arg_term (<t>`m <m c=1>&lt;=</m> n`</t>))) (term_tac (wlog_tac <a s=13>ALL_TAC</a>[<t>`n`</t>; <t>`m`</t>]))) ((<a s=13>ALL_TAC</a>) <a s=14>THEN</a> (done_tac)));
+   ((THENL_FIRST) (((THENL_ROT 1)) ((<k>fun</k> arg_tac -&gt; <a href="#L13">arg_tac</a> (Arg_term (<t>`<a s=15>!</a><v>x</v>. <v>x</v> = <v>x</v>`</t>))) (term_tac (have_gen_tac []<a s=13>ALL_TAC</a>)))) ((<a s=13>ALL_TAC</a>) <a s=14>THEN</a> (done_tac)));
+   ((<a s=13>ALL_TAC</a>) <a s=14>THEN</a> (done_tac));
+];;
+
+<c>(* Lemma test1 *)</c>
+<k>let</k> <d s=16>test1</d> = section_proof [<g>"P"</g>;<g>"Q"</g>;<g>"z"</g>]
+<t>`(<a s=15>!</a><v>x</v>:real. P <v>x</v> <a s=17>==&gt;</a> Q) <a s=18>/\</a> P z <a s=17>==&gt;</a> Q`</t>
+[
+   (<a s=19>BETA_TAC</a> <a s=14>THEN</a> (case <a s=14>THEN</a> <a s=13>ALL_TAC</a>) <a s=14>THEN</a> (move [<g>"hP"</g>]) <a s=14>THEN</a> (move [<g>"Pz"</g>]));
+   (((<k>fun</k> arg_tac -&gt; (use_arg_then <g>"hP"</g>) (<k>fun</k> fst_arg -&gt; (use_arg_then <g>"z"</g>) (<k>fun</k> snd_arg -&gt; combine_args_then <a href="#L22">arg_tac</a> <a href="#L22">fst_arg</a> <a href="#L22">snd_arg</a>))) (disch_tac [])) <a s=14>THEN</a> (exact_tac));
+];;
+
+<c>(* Lemma test1 *)</c>
+<k>let</k> <d s=20>test1</d> = section_proof [<g>"P"</g>]
+<t>`<a s=21>?</a><v>x</v>. P <v>x</v> <a s=17>==&gt;</a> (<a s=15>!</a><v>y</v>. P <v>y</v>)`</t>
+[
+   ((THENL_ROT (-1)) ((<a s=22>THENL</a>) (((<k>fun</k> arg_tac -&gt; (use_arg_then <g>"EXCLUDED_MIDDLE"</g>) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; <a href="#L29">arg_tac</a> (Arg_term (<t>`<a s=15>!</a><v>z</v>. P <v>z</v>`</t>))) (<k>fun</k> snd_arg -&gt; combine_args_then <a href="#L29">arg_tac</a> <a href="#L29">fst_arg</a> <a href="#L29">snd_arg</a>))) (disch_tac [])) <a s=14>THEN</a> case) [(<a s=19>BETA_TAC</a> <a s=14>THEN</a> (move [<g>"hP"</g>])); ((((use_arg_then <g>"NOT_FORALL_THM"</g>)(thm_tac (new_rewrite [] [])))) <a s=14>THEN</a> <a s=13>ALL_TAC</a> <a s=14>THEN</a> (case <a s=14>THEN</a> ((move [<g>"x"</g>]) <a s=14>THEN</a> (move [<g>"hnP"</g>]))))]));
+   (((use_arg_then <g>"x"</g>) (term_tac exists_tac)) <a s=14>THEN</a> (((use_arg_then <g>"hnP"</g>)(thm_tac (new_rewrite [] [])))) <a s=14>THEN</a> (done_tac));
+   ((((<k>fun</k> arg_tac -&gt; <a href="#L31">arg_tac</a> (Arg_term (<t>`@<v>x</v>. P <v>x</v>`</t>))) (term_tac exists_tac)) <a s=14>THEN</a> (move [<g>"_"</g>]) <a s=14>THEN</a> (move [<g>"y"</g>])) <a s=14>THEN</a> (((use_arg_then <g>"hP"</g>)(thm_tac (new_rewrite [] [])))) <a s=14>THEN</a> (done_tac));
+];;
+
+<c>(* Section MoreTests *)</c>
+begin_section <g>"MoreTests"</g>;;
+
+<c>(* Lemma test0 *)</c>
+<k>let</k> <d s=23>test0</d> = section_proof [<g>"A"</g>;<g>"B"</g>]
+<t>`A <a s=9>\/</a> (B <a s=18>/\</a> A) <a s=17>==&gt;</a> A`</t>
+[
+   (((<a s=22>THENL</a>) case [(exact_tac); (<a s=19>BETA_TAC</a> <a s=14>THEN</a> (case <a s=14>THEN</a> <a s=13>ALL_TAC</a>) <a s=14>THEN</a> (move [<g>"_"</g>]) <a s=14>THEN</a> (repeat_tactic 1 9 (((conv_thm_tac <a s=24>DISCH_THEN</a>)(thm_tac (new_rewrite [] []))))))]) <a s=14>THEN</a> (done_tac));
+];;
+
+<c>(* Section EvenMoreTests *)</c>
+begin_section <g>"EvenMoreTests"</g>;;
+
+<c>(* Lemma test1 *)</c>
+<k>let</k> <d s=25>test1</d> = section_proof [<g>"A"</g>;<g>"B"</g>]
+<t>`A <a s=18>/\</a> B <a s=17>==&gt;</a> B <a s=18>/\</a> A`</t>
+[
+   (<a s=19>BETA_TAC</a> <a s=14>THEN</a> (case <a s=14>THEN</a> ((move [<g>"hA"</g>]) <a s=14>THEN</a> (move [<g>"hB"</g>]))));
+   ((THENL_FIRST) (split_tac) (((((use_arg_then <g>"hA"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"hA"</g>) <a s=14>THEN</a> <a s=19>BETA_TAC</a>) <a s=14>THEN</a> (((use_arg_then <g>"hB"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"hB"</g>) <a s=14>THEN</a> <a s=19>BETA_TAC</a>)) <a s=14>THEN</a> (<a s=19>BETA_TAC</a> <a s=14>THEN</a> (simp_tac)) <a s=14>THEN</a> (done_tac)));
+   (exact_tac);
+];;
+
+<c>(* Lemma test2 *)</c>
+<k>let</k> <d s=26>test2</d> = section_proof [<g>"A"</g>;<g>"C"</g>]
+<t>`(A <a s=9>\/</a> C) <a s=9>\/</a> (C <a s=9>\/</a> A <a s=9>\/</a> A) <a s=17>==&gt;</a> C <a s=9>\/</a> A`</t>
+[
+   ((<a s=22>THENL</a>) ((<a s=22>THENL</a>) ((<a s=22>THENL</a>) case [((<a s=22>THENL</a>) case [(move [<g>"hA"</g>]); (move [<g>"hC"</g>])]); (((<a s=22>THENL</a>) case [(move [<g>"hC"</g>]); (move [<g>"hA"</g>])]) <a s=14>THEN</a> ((<a s=27>TRY</a> done_tac)))]) [(<a s=28>DISJ2_TAC</a>); (<a s=29>DISJ1_TAC</a>); (<a s=28>DISJ2_TAC</a>)]) [(((use_arg_then <g>"hA"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"hA"</g>) <a s=14>THEN</a> (exact_tac)); (((use_arg_then <g>"hC"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"hC"</g>) <a s=14>THEN</a> (exact_tac)); (<a s=13>ALL_TAC</a>)]);
+   (((use_arg_then <g>"hA"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"hA"</g>) <a s=14>THEN</a> <a s=19>BETA_TAC</a> <a s=14>THEN</a> (simp_tac));
+];;
+
+<c>(* Lemma test *)</c>
+<k>let</k> <d s=30>test</d> = section_proof []
+<t>`<a s=15>!</a><v>P</v>. <v>P</v> <a s=17>==&gt;</a> <v>P</v>`</t>
+[
+   (<a s=19>BETA_TAC</a> <a s=14>THEN</a> (move [<g>"P"</g>]) <a s=14>THEN</a> (move [<g>"ETA_AX"</g>]));
+   (((use_arg_then <g>"ETA_AX"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"ETA_AX"</g>) <a s=14>THEN</a> ((use_arg_then <g>"ETA_AX"</g>) (disch_tac [])) <a s=14>THEN</a> (clear_assumption <g>"ETA_AX"</g>) <a s=14>THEN</a> <a s=19>BETA_TAC</a>);
+   ((<a s=13>ALL_TAC</a>) <a s=14>THEN</a> (done_tac));
+];;
+
+<c>(* Finalization of the section EvenMoreTests *)</c>
+<k>let</k> <d s=31>test1</d> = finalize_theorem <m c=2>test1</m>;;
+<k>let</k> <d s=33>test2</d> = finalize_theorem <m c=3>test2</m>;;
+<k>let</k> <d s=35>test</d> = finalize_theorem <m c=4>test</m>;;
+end_section <g>"EvenMoreTests"</g>;;
+
+<c>(* Finalization of the section MoreTests *)</c>
+<k>let</k> <d s=37>test0</d> = finalize_theorem <m c=5>test0</m>;;
+<k>let</k> <d s=32>test1</d> = finalize_theorem <m c=2>test1</m>;;
+<k>let</k> <d s=34>test2</d> = finalize_theorem <m c=3>test2</m>;;
+<k>let</k> <d s=36>test</d> = finalize_theorem <m c=4>test</m>;;
+end_section <g>"MoreTests"</g>;;
+
+<c>(* Close the module *)</c>
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[85,""],[510,"../../../hol-light/realax.ml.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,3,0],[1,1757,225],[0,6,1],[2,316,39],[1,1721,210],[0,9,2],[3,78,565],[1,1767,256],[4,278,274],[2,373,72],[3,75,564],[4,274,273],[2,77,67],[5,177,14],[5,134,8],[2,244,70],[0,18,3],[2,159,69],[2,98,68],[5,410,55],[0,26,4],[2,326,71],[5,134,9],[0,38,5],[5,639,79],[0,48,6],[0,57,7],[5,180,15],[5,550,69],[5,544,68],[0,65,8],[0,74,9],[0,81,13],[0,75,10],[0,82,14],[0,76,11],[0,83,15],[0,80,12]];window.HOLDOC_SETS=[[6,7,8],[10,11],[16,20,25,31,32],[5,26,33,34],[30,35,36],[23,37]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

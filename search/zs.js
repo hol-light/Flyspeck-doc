@@ -1,0 +1,1 @@
+HOLDOC.shard("zs",[["ZSKECZV","Trigonometry.ZSKECZV","value","src/text_formalization/trigonometry/trig3.hl.html#L73","text_formalization/trigonometry/trig3.hl"],["ZSZIUQE_LEMMA","Conforming.ZSZIUQE_LEMMA","theorem","src/text_formalization/fan/Conforming.hl.html#L6237","text_formalization/fan/Conforming.hl"]]);

@@ -1,0 +1,1 @@
+HOLDOC.shard("gn",[["GNBEVVU","Tame_list.GNBEVVU","value","src/text_formalization/tame/tame_list.hl.html#L3538","text_formalization/tame/tame_list.hl"],["GNBEVVU_concl","More_tame_concl.GNBEVVU_concl","value","src/text_formalization/tame/more_tame_concl.hl.html#L145","text_formalization/tame/more_tame_concl.hl"]]);

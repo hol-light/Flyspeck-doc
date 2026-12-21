@@ -1,0 +1,1 @@
+HOLDOC.shard("m2",[["m2_var_num","Misc_vars.m2_var_num","value","hol-light/Formal_ineqs/misc/misc_vars.hl.html#L59","HOL Light: Formal_ineqs/misc/misc_vars.hl"],["m2_var_real","Arith_float.m2_var_real","term","hol-light/Formal_ineqs/arith/arith_float.hl.html#L4033","HOL Light: Formal_ineqs/arith/arith_float.hl"]]);

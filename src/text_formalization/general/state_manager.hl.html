@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/state_manager.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/state_manager.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/state_manager.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (14)</summary><ul class="outline"><li class="k-module"><a href="#L10" title="State_manager">State_manager</a></li>
+<li class="k-value"><a href="#L37" title="State_manager.neutralize_basic_convs">neutralize_basic_convs</a></li>
+<li class="k-value"><a href="#L65" title="State_manager.neutralize_basic_rewrites">neutralize_basic_rewrites</a></li>
+<li class="k-value"><a href="#L108" title="State_manager.neutralize_basic_congs">neutralize_basic_congs</a></li>
+<li class="k-value"><a href="#L117" title="State_manager.default_overload_skeletons">default_overload_skeletons</a></li>
+<li class="k-value"><a href="#L128" title="State_manager.neutralize_overload_skeletons">neutralize_overload_skeletons</a></li>
+<li class="k-value"><a href="#L133" title="State_manager.the_default_interface">the_default_interface</a></li>
+<li class="k-value"><a href="#L204" title="State_manager.neutralize_interface">neutralize_interface</a></li>
+<li class="k-value"><a href="#L207" title="State_manager.set_parsel">set_parsel</a></li>
+<li class="k-value"><a href="#L210" title="State_manager.neutralize_binders">neutralize_binders</a></li>
+<li class="k-value"><a href="#L214" title="State_manager.neutralize_prefixes">neutralize_prefixes</a></li>
+<li class="k-value"><a href="#L218" title="State_manager.neutralize_infixes">neutralize_infixes</a></li>
+<li class="k-value"><a href="#L283" title="State_manager.neutralize_axioms">neutralize_axioms</a></li>
+<li class="k-value"><a href="#L287" title="State_manager.neutralize_state">neutralize_state</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="301"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: general                                                       *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-13                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<k>module</k> <d s=0>State_manager</d>:<k>sig</k>
+  <k>val</k> <a s=1>neutralize_state</a>:unit-&gt;unit
+  <k>end</k> = <k>struct</k> 
+
+<c>(*
+not neutralized:
+set_jrh_lexer;;
+installed printers...
+
+binders, infixes, and prefixes add on July 18, 2010.
+*)</c>
+
+<c>(*
+Bring conversions back to the following state of hol_version 2.20+ 100110:
+
+basic_convs();;
+val it : (string * (term * conv)) list =
+  [("FUN_ONEPATTERN_CONV", (`_FUNCTION (\y z. P y z) x`, &lt;fun&gt;));
+   ("MATCH_ONEPATTERN_CONV", (`_MATCH x (\y z. P y z)`, &lt;fun&gt;));
+   ("FUN_SEQPATTERN_CONV", (`_FUNCTION (_SEQPATTERN r s) x`, &lt;fun&gt;));
+   ("MATCH_SEQPATTERN_CONV", (`_MATCH x (_SEQPATTERN r s)`, &lt;fun&gt;));
+   ("GEN_BETA_CONV", (`GABS (\a. b) c`, &lt;fun&gt;))]
+
+We cannot restore the list above if someone changes it before this file is read.
+The following checking can easily be defeated.  An honor system is in place.  *)</c>
+
+
+  <k>let</k> <d s=2>neutralize_basic_convs</d> = 
+    <k>let</k> bc = <a s=3>basic_convs</a>() <k>in</k>
+    <k>let</k> msg = <g>"conversions beyond hol_version 2.20+ 100110.  Cannot neutralize state"</g> <k>in</k>
+    <k>let</k> original=[<g>"FUN_ONEPATTERN_CONV"</g>; <g>"MATCH_ONEPATTERN_CONV"</g>; 
+		  <g>"FUN_SEQPATTERN_CONV"</g>;
+		  <g>"MATCH_SEQPATTERN_CONV"</g>; <g>"GEN_BETA_CONV"</g>] <k>in</k>
+    <k>let</k> _ = <k>if</k> not(List.length(<a href="#L38">bc</a>)=5)   <k>then</k> failwith (<g>"Added "</g>^<a href="#L39">msg</a>) <k>in</k>
+    <k>let</k> _ =	<k>if</k> not(<a s=4>map</a> fst <a href="#L38">bc</a>=<a href="#L40">original</a>)  <k>then</k> failwith (<g>"Changed "</g>^<a href="#L39">msg</a>) <k>in</k>
+      <k>fun</k> () -&gt;    <a s=5>set_basic_convs</a>(<a href="#L38">bc</a>);;
+
+<c>(*
+34 basic rewrites 
+
+val rewrites : thm list =
+  [|- FST (x,y) = x; |- SND (x,y) = y; |- FST x,SND x = x;
+   |- (if x = x then y else z) = y; |- (if T then t1 else t2) = t1;
+   |- (if F then t1 else t2) = t2; |- ~ ~t &lt;=&gt; t; |- (@y. y = x) = x;
+   |- x = x &lt;=&gt; T; |- (T &lt;=&gt; t) &lt;=&gt; t; |- (t &lt;=&gt; T) &lt;=&gt; t;
+   |- (F &lt;=&gt; t) &lt;=&gt; ~t; |- (t &lt;=&gt; F) &lt;=&gt; ~t; |- ~T &lt;=&gt; F; |- ~F &lt;=&gt; T;
+   |- T /\ t &lt;=&gt; t; |- t /\ T &lt;=&gt; t; |- F /\ t &lt;=&gt; F; |- t /\ F &lt;=&gt; F;
+   |- t /\ t &lt;=&gt; t; |- T \/ t &lt;=&gt; T; |- t \/ T &lt;=&gt; T; |- F \/ t &lt;=&gt; t;
+   |- t \/ F &lt;=&gt; t; |- t \/ t &lt;=&gt; t; |- T ==&gt; t &lt;=&gt; t; |- t ==&gt; T &lt;=&gt; T;
+   |- F ==&gt; t &lt;=&gt; T; |- t ==&gt; t &lt;=&gt; T; |- t ==&gt; F &lt;=&gt; ~t; |- (!x. t) &lt;=&gt; t;
+   |- (?x. t) &lt;=&gt; t; |- (\x. f x) y = f y; |- x = x ==&gt; p &lt;=&gt; p]
+
+Again, we do not really check that this list is the one above.
+*)</c>
+
+  <k>let</k> <d s=6>neutralize_basic_rewrites</d>= 
+    <k>let</k> bw = <a s=7>basic_rewrites</a>() <k>in</k>
+    <k>let</k> msg = <g>"Added rewrites beyond hol_version 2.20+ 100110.  Cannot neutralize"</g> <k>in</k>
+    <k>let</k> _ = <k>if</k> not(List.length(<a href="#L66">bw</a>)=34) <k>then</k> failwith <a href="#L67">msg</a> <k>in</k>
+      <k>fun</k> () -&gt;  <a s=8>set_basic_rewrites</a>(<a href="#L66">bw</a>);;
+
+<c>(*
+16 Basic congruences
+
+  [|- (!x. ~(x = a) ==&gt; f x = g x)
+      ==&gt; (((\x. f x) --&gt; l) (at a within s) &lt;=&gt; (g --&gt; l) (at a within s));
+   |- (!x. ~(x = a) ==&gt; f x = g x)
+      ==&gt; (((\x. f x) --&gt; l) (at a) &lt;=&gt; (g --&gt; l) (at a));
+   |- (!x. x IN s ==&gt; f x = g x) ==&gt; product s (\i. f i) = product s g;
+   |- (!i. a &lt;= i /\ i &lt;= b ==&gt; f i = g i)
+      ==&gt; product (a..b) (\i. f i) = product (a..b) g;
+   |- (!x. p x ==&gt; f x = g x)
+      ==&gt; product {y | p y} (\i. f i) = product {y | p y} g;
+   |- (!x. x IN s ==&gt; f x = g x) ==&gt; vsum s (\i. f i) = vsum s g;
+   |- (!i. a &lt;= i /\ i &lt;= b ==&gt; f i = g i)
+      ==&gt; vsum (a..b) (\i. f i) = vsum (a..b) g;
+   |- (!x. p x ==&gt; f x = g x) ==&gt; vsum {y | p y} (\i. f i) = vsum {y | p y} g;
+   |- (!x. x IN s ==&gt; f x = g x) ==&gt; sum s (\i. f i) = sum s g;
+   |- (!i. a &lt;= i /\ i &lt;= b ==&gt; f i = g i)
+      ==&gt; sum (a..b) (\i. f i) = sum (a..b) g;
+   |- (!x. p x ==&gt; f x = g x) ==&gt; sum {y | p y} (\i. f i) = sum {y | p y} g;
+   |- (!x. x IN s ==&gt; f x = g x) ==&gt; nsum s (\i. f i) = nsum s g;
+   |- (!i. a &lt;= i /\ i &lt;= b ==&gt; f i = g i)
+      ==&gt; nsum (a..b) (\i. f i) = nsum (a..b) g;
+   |- (!x. p x ==&gt; f x = g x) ==&gt; nsum {y | p y} (\i. f i) = nsum {y | p y} g;
+   |- (g &lt;=&gt; g')
+      ==&gt; (g' ==&gt; t = t')
+      ==&gt; (~g' ==&gt; e = e')
+      ==&gt; (if g then t else e) = (if g' then t' else e');
+   |- (p &lt;=&gt; p') ==&gt; (p' ==&gt; (q &lt;=&gt; q')) ==&gt; (p ==&gt; q &lt;=&gt; p' ==&gt; q')]
+
+
+*)</c>
+
+  <c>(* Jan 16, 2017.  
+     The number of congruences has changed from 16 to 15.
+  *)</c>
+
+  <k>let</k> <d s=9>neutralize_basic_congs</d> =
+    <k>let</k> num_congruence = 15 <k>in</k>
+    <k>let</k> bc = <a s=10>basic_congs</a>() <k>in</k>
+    <k>let</k> msg = <g>"Added "</g>^string_of_int(List.length <a href="#L110">bc</a>)^
+      <g>" congruences.  Cannot neutralize. "</g> <k>in</k>
+    <k>let</k> _ = <k>if</k> not(List.length(<a href="#L110">bc</a>)=<a href="#L109">num_congruence</a>) <k>then</k> 
+      (<k>let</k> _ = <a s=4>map</a> <a s=11>print_thm</a> <a href="#L110">bc</a> <k>in</k> failwith <a href="#L111">msg</a>) <k>in</k>
+      <k>fun</k>() -&gt; <a s=12>set_basic_congs</a>(<a href="#L110">bc</a>);;
+
+  <k>let</k> <d s=13>default_overload_skeletons</d> =  <c>(* unchanged since July 31 2009 *)</c>
+    [(<g>"real_interval"</g>, <t>`:A`</t>); (<g>"segment"</g>, <t>`:A`</t>); (<g>"interval"</g>, <t>`:A`</t>);
+     (<g>"**"</g>, <t>`:A-&gt;B-&gt;C`</t>); (<g>"norm"</g>, <t>`:A-&gt;real`</t>); (<g>"gcd"</g>, <t>`:A#A-&gt;A`</t>);
+     (<g>"coprime"</g>, <t>`:A#A-&gt;bool`</t>); (<g>"mod"</g>, <t>`:A-&gt;A-&gt;A-&gt;bool`</t>);
+     (<g>"divides"</g>, <t>`:A-&gt;A-&gt;bool`</t>); (<g>"&amp;"</g>, <t>`:num-&gt;A`</t>); (<g>"min"</g>, <t>`:A-&gt;A-&gt;A`</t>);
+     (<g>"max"</g>, <t>`:A-&gt;A-&gt;A`</t>); (<g>"abs"</g>, <t>`:A-&gt;A`</t>); (<g>"inv"</g>, <t>`:A-&gt;A`</t>);
+     (<g>"pow"</g>, <t>`:A-&gt;num-&gt;A`</t>); (<g>"--"</g>, <t>`:A-&gt;A`</t>); (<g>"&gt;="</g>, <t>`:A-&gt;A-&gt;bool`</t>);
+     (<g>"&gt;"</g>, <t>`:A-&gt;A-&gt;bool`</t>); (<g>"&lt;="</g>, <t>`:A-&gt;A-&gt;bool`</t>); (<g>"&lt;"</g>, <t>`:A-&gt;A-&gt;bool`</t>);
+     (<g>"/"</g>, <t>`:A-&gt;A-&gt;A`</t>); (<g>"*"</g>, <t>`:A-&gt;A-&gt;A`</t>); (<g>"-"</g>, <t>`:A-&gt;A-&gt;A`</t>);
+     (<g>"+"</g>, <t>`:A-&gt;A-&gt;A`</t>)];;
+  
+  <k>let</k> <d s=14>neutralize_overload_skeletons</d>()=
+    <a s=15>the_overload_skeletons</a>:= <a s=13>default_overload_skeletons</a>;;
+  
+<c>(* jan 21, 2014, added :: as an infix for CONS *)</c>
+  
+  <k>let</k> <d s=16>the_default_interface</d> = <c>(* set on Feb 12 2010, 2014/1/21. *)</c>
+    [(<g>"+"</g>, (<g>"real_add"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"-"</g>, (<g>"real_sub"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"*"</g>, (<g>"real_mul"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"/"</g>, (<g>"real_div"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"&lt;"</g>, (<g>"real_lt"</g>, <t>`:real-&gt;real-&gt;bool`</t>));
+     (<g>"&lt;="</g>, (<g>"real_le"</g>, <t>`:real-&gt;real-&gt;bool`</t>));
+     (<g>"&gt;"</g>, (<g>"real_gt"</g>, <t>`:real-&gt;real-&gt;bool`</t>));
+     (<g>"&gt;="</g>, (<g>"real_ge"</g>, <t>`:real-&gt;real-&gt;bool`</t>));
+     (<g>"--"</g>, (<g>"real_neg"</g>, <t>`:real-&gt;real`</t>));
+     (<g>"pow"</g>, (<g>"real_pow"</g>, <t>`:real-&gt;num-&gt;real`</t>));
+     (<g>"inv"</g>, (<g>"real_inv"</g>, <t>`:real-&gt;real`</t>));
+     (<g>"abs"</g>, (<g>"real_abs"</g>, <t>`:real-&gt;real`</t>));
+     (<g>"max"</g>, (<g>"real_max"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"min"</g>, (<g>"real_min"</g>, <t>`:real-&gt;real-&gt;real`</t>));
+     (<g>"&amp;"</g>, (<g>"real_of_num"</g>, <t>`:num-&gt;real`</t>));
+     (<g>"mod"</g>, (<g>"real_mod"</g>, <t>`:real-&gt;real-&gt;real-&gt;bool`</t>));
+     (<g>"+"</g>, (<g>"vector_add"</g>, <t>`:real^N-&gt;real^N-&gt;real^N`</t>));
+     (<g>"-"</g>, (<g>"vector_sub"</g>, <t>`:real^N-&gt;real^N-&gt;real^N`</t>));
+     (<g>"--"</g>, (<g>"vector_neg"</g>, <t>`:real^N-&gt;real^N`</t>));
+     (<g>"norm"</g>, (<g>"vector_norm"</g>, <t>`:real^N-&gt;real`</t>));
+     (<g>"**"</g>, (<g>"vector_matrix_mul"</g>, <t>`:real^M-&gt;real^N^M-&gt;real^N`</t>));
+     (<g>"+"</g>, (<g>"+"</g>, <t>`:num-&gt;num-&gt;num`</t>)); (<g>"-"</g>, (<g>"-"</g>, <t>`:num-&gt;num-&gt;num`</t>));
+     (<g>"*"</g>, (<g>"*"</g>, <t>`:num-&gt;num-&gt;num`</t>)); (<g>"&lt;"</g>, (<g>"&lt;"</g>, <t>`:num-&gt;num-&gt;bool`</t>));
+     (<g>"&lt;="</g>, (<g>"&lt;="</g>, <t>`:num-&gt;num-&gt;bool`</t>)); (<g>"&gt;"</g>, (<g>"&gt;"</g>, <t>`:num-&gt;num-&gt;bool`</t>));
+     (<g>"&gt;="</g>, (<g>"&gt;="</g>, <t>`:num-&gt;num-&gt;bool`</t>));
+     (<g>"divides"</g>, (<g>"num_divides"</g>, <t>`:num-&gt;num-&gt;bool`</t>));
+     (<g>"mod"</g>, (<g>"num_mod"</g>, <t>`:num-&gt;num-&gt;num-&gt;bool`</t>));
+     (<g>"coprime"</g>, (<g>"num_coprime"</g>, <t>`:num#num-&gt;bool`</t>));
+     (<g>"gcd"</g>, (<g>"num_gcd"</g>, <t>`:num#num-&gt;num`</t>));
+     (<g>"+"</g>, (<g>"int_add"</g>, <t>`:int-&gt;int-&gt;int`</t>));
+     (<g>"-"</g>, (<g>"int_sub"</g>, <t>`:int-&gt;int-&gt;int`</t>));
+     (<g>"*"</g>, (<g>"int_mul"</g>, <t>`:int-&gt;int-&gt;int`</t>));
+     (<g>"&lt;"</g>, (<g>"int_lt"</g>, <t>`:int-&gt;int-&gt;bool`</t>));
+     (<g>"&lt;="</g>, (<g>"int_le"</g>, <t>`:int-&gt;int-&gt;bool`</t>));
+     (<g>"&gt;"</g>, (<g>"int_gt"</g>, <t>`:int-&gt;int-&gt;bool`</t>));
+     (<g>"&gt;="</g>, (<g>"int_ge"</g>, <t>`:int-&gt;int-&gt;bool`</t>)); (<g>"--"</g>, (<g>"int_neg"</g>, <t>`:int-&gt;int`</t>));
+     (<g>"pow"</g>, (<g>"int_pow"</g>, <t>`:int-&gt;num-&gt;int`</t>)); (<g>"abs"</g>, (<g>"int_abs"</g>, <t>`:int-&gt;int`</t>));
+     (<g>"max"</g>, (<g>"int_max"</g>, <t>`:int-&gt;int-&gt;int`</t>));
+     (<g>"min"</g>, (<g>"int_min"</g>, <t>`:int-&gt;int-&gt;int`</t>));
+     (<g>"&amp;"</g>, (<g>"int_of_num"</g>, <t>`:num-&gt;int`</t>));
+     (<g>"divides"</g>, (<g>"int_divides"</g>, <t>`:int-&gt;int-&gt;bool`</t>));
+     (<g>"mod"</g>, (<g>"int_mod"</g>, <t>`:int-&gt;int-&gt;int-&gt;bool`</t>));
+     (<g>"coprime"</g>, (<g>"int_coprime"</g>, <t>`:int#int-&gt;bool`</t>));
+     (<g>"gcd"</g>, (<g>"int_gcd"</g>, <t>`:int#int-&gt;int`</t>));
+     (<g>"inv"</g>, (<g>"complex_inv"</g>, <t>`:real^2-&gt;real^2`</t>));
+     (<g>"pow"</g>, (<g>"complex_pow"</g>, <t>`:real^2-&gt;num-&gt;real^2`</t>));
+     (<g>"/"</g>, (<g>"complex_div"</g>, <t>`:real^2-&gt;real^2-&gt;real^2`</t>));
+     (<g>"*"</g>, (<g>"complex_mul"</g>, <t>`:real^2-&gt;real^2-&gt;real^2`</t>));
+     (<g>"-"</g>, (<g>"vector_sub"</g>, <t>`:real^2-&gt;real^2-&gt;real^2`</t>));
+     (<g>"+"</g>, (<g>"vector_add"</g>, <t>`:real^2-&gt;real^2-&gt;real^2`</t>));
+     (<g>"--"</g>, (<g>"vector_neg"</g>, <t>`:real^2-&gt;real^2`</t>));
+     (<g>"vol"</g>, (<g>"measure"</g>, <t>`:(real^3-&gt;bool)-&gt;real`</t>));
+     (<g>"NULLSET"</g>, (<g>"negligible"</g>, <t>`:(real^3-&gt;bool)-&gt;bool`</t>));
+     (<g>"real_interval"</g>,
+      (<g>"closed_real_interval"</g>, <t>`:(real#real)list-&gt;real-&gt;bool`</t>));
+     (<g>"real_interval"</g>, (<g>"open_real_interval"</g>, <t>`:real#real-&gt;real-&gt;bool`</t>));
+     (<g>"segment"</g>, (<g>"closed_segment"</g>, <t>`:(real^A#real^A)list-&gt;real^A-&gt;bool`</t>));
+     (<g>"segment"</g>, (<g>"open_segment"</g>, <t>`:real^A#real^A-&gt;real^A-&gt;bool`</t>));
+     (<g>"interval"</g>, (<g>"closed_interval"</g>, <t>`:(real^A#real^A)list-&gt;real^A-&gt;bool`</t>));
+     (<g>"interval"</g>, (<g>"open_interval"</g>, <t>`:real^A#real^A-&gt;real^A-&gt;bool`</t>));
+     (<g>"**"</g>, (<g>"matrix_vector_mul"</g>, <t>`:real^N^M-&gt;real^N-&gt;real^M`</t>));
+     (<g>"**"</g>, (<g>"matrix_mul"</g>, <t>`:real^N^M-&gt;real^P^N-&gt;real^P^M`</t>));
+     (<g>"-"</g>, (<g>"matrix_sub"</g>, <t>`:real^N^M-&gt;real^N^M-&gt;real^N^M`</t>));
+     (<g>"+"</g>, (<g>"matrix_add"</g>, <t>`:real^N^M-&gt;real^N^M-&gt;real^N^M`</t>));
+     (<g>"--"</g>, (<g>"matrix_neg"</g>, <t>`:real^N^M-&gt;real^N^M`</t>));
+     (<g>"dist"</g>, (<g>"distance"</g>, <t>`:real^N#real^N-&gt;real`</t>));
+     (<g>"&amp;"</g>, (<g>"hreal_of_num"</g>, <t>`:num-&gt;hreal`</t>));
+     (<g>"&lt;=&gt;"</g>, (<g>"="</g>, <t>`:bool-&gt;bool-&gt;bool`</t>));
+     (<g>"::"</g>, (<g>"CONS"</g>,<t>`:A-&gt; (A)list -&gt; (A)list`</t>))];;
+  
+  <k>let</k> <d s=17>neutralize_interface</d>()=
+    <a s=18>the_interface</a>:= <a s=16>the_default_interface</a>;;
+
+<k>let</k> <d s=19>set_parsel</d> f g h xl = 
+   (<k>let</k> _ = <a s=4>map</a> <a href="#L207">f</a> (<a href="#L207">h</a>()) <k>in</k> <k>let</k> _ =  <a s=4>map</a> <a href="#L207">g</a> <a href="#L207">xl</a> <k>in</k> ());;
+
+<k>let</k> <d s=20>neutralize_binders</d>() = 
+  <k>let</k> bind = [<g>"\\"</g>; <g>"!"</g>; <g>"?"</g>; <g>"?!"</g>; <g>"@"</g>; <g>"minimal"</g>; <g>"lambda"</g>] <k>in</k>
+  <a s=19>set_parsel</a> <a s=21>unparse_as_binder</a> <a s=22>parse_as_binder</a> <a s=23>binders</a> <a href="#L211">bind</a>;;
+
+<k>let</k> <d s=24>neutralize_prefixes</d>() = 
+  <k>let</k> pre = [<g>"~"</g>; <g>"--"</g>; <g>"mod"</g>] <k>in</k>
+  <a s=19>set_parsel</a> <a s=25>unparse_as_prefix</a> <a s=26>parse_as_prefix</a> <a s=27>prefixes</a> <a href="#L215">pre</a>;;
+
+<k>let</k> <d s=28>neutralize_infixes</d>() =
+  <k>let</k> inf =   [(<g>"&lt;=&gt;"</g>, (2, <g>"right"</g>)); (<g>"==&gt;"</g>, (4, <g>"right"</g>)); (<g>"\\/"</g>, (6, <g>"right"</g>));
+   (<g>"/\\"</g>, (8, <g>"right"</g>)); (<g>"=="</g>, (10, <g>"right"</g>)); (<g>"==="</g>, (10, <g>"right"</g>));
+   (<g>"treal_eq"</g>, (10, <g>"right"</g>)); (<g>"IN"</g>, (11, <g>"right"</g>));
+   (<g>"---&gt;"</g>, (12, <g>"right"</g>)); (<g>"--&gt;"</g>, (12, <g>"right"</g>)); (<g>"&lt;"</g>, (12, <g>"right"</g>));
+   (<g>"&lt;&lt;"</g>, (12, <g>"right"</g>));
+   (<g>"&lt;&lt;&lt;"</g>, (12, <g>"right"</g>)); (<g>"&lt;&lt;="</g>, (12, <g>"right"</g>)); (<g>"&lt;="</g>, (12, <g>"right"</g>));
+  (<g>"&lt;=_c"</g>, (12, <g>"right"</g>));
+    (<g>"&lt;_c"</g>, (12, <g>"right"</g>)); 
+   (<g>"="</g>, (12, <g>"right"</g>)); (<g>"=_c"</g>, (12, <g>"right"</g>)); (<g>"&gt;"</g>, (12, <g>"right"</g>));
+  (<g>"&gt;="</g>, (12, <g>"right"</g>));
+  (<g>"&gt;=_c"</g>, (12, <g>"right"</g>));
+    (<g>"&gt;_c"</g>, (12, <g>"right"</g>));
+   (<g>"HAS_SIZE"</g>, (12, <g>"right"</g>)); (<g>"PSUBSET"</g>, (12, <g>"right"</g>));
+   (<g>"SUBSET"</g>, (12, <g>"right"</g>)); (<g>"absolutely_integrable_on"</g>, (12, <g>"right"</g>));
+   (<g>"absolutely_real_integrable_on"</g>, (12, <g>"right"</g>));
+   (<g>"analytic_on"</g>, (12, <g>"right"</g>)); (<g>"complex_differentiable"</g>, (12, <g>"right"</g>));
+   (<g>"continuous"</g>, (12, <g>"right"</g>)); (<g>"continuous_on"</g>, (12, <g>"right"</g>));
+   (<g>"convex_on"</g>, (12, <g>"right"</g>)); (<g>"differentiable"</g>, (12, <g>"right"</g>));
+   (<g>"differentiable_on"</g>, (12, <g>"right"</g>)); (<g>"divides"</g>, (12, <g>"right"</g>));
+   (<g>"division_of"</g>, (12, <g>"right"</g>)); (<g>"edge_of"</g>, (12, <g>"right"</g>));
+   (<g>"exposed_face_of"</g>, (12, <g>"right"</g>)); (<g>"extreme_point_of"</g>, (12, <g>"right"</g>));
+   (<g>"face_of"</g>, (12, <g>"right"</g>)); (<g>"facet_of"</g>, (12, <g>"right"</g>));
+   (<g>"fine"</g>, (12, <g>"right"</g>)); (<g>"has_complex_derivative"</g>, (12, <g>"right"</g>));
+   (<g>"has_derivative"</g>, (12, <g>"right"</g>)); (<g>"has_integral"</g>, (12, <g>"right"</g>));
+   (<g>"has_integral_compact_interval"</g>, (12, <g>"right"</g>));
+   (<g>"has_measure"</g>, (12, <g>"right"</g>)); (<g>"has_real_derivative"</g>, (12, <g>"right"</g>));
+   (<g>"has_real_integral"</g>, (12, <g>"right"</g>)); (<g>"has_real_measure"</g>, (12, <g>"right"</g>));
+   (<g>"has_vector_derivative"</g>, (12, <g>"right"</g>));
+   (<g>"holomorphic_on"</g>, (12, <g>"right"</g>)); (<g>"homeomorphic"</g>, (12, <g>"right"</g>));
+   (<g>"inseg"</g>, (12, <g>"right"</g>)); (<g>"integrable_on"</g>, (12, <g>"right"</g>));
+   (<g>"limit_point_of"</g>, (12, <g>"right"</g>)); (<g>"permutes"</g>, (12, <g>"right"</g>));
+   (<g>"real_continuous"</g>, (12, <g>"right"</g>)); (<g>"real_continuous_on"</g>, (12, <g>"right"</g>));
+   (<g>"real_convex_on"</g>, (12, <g>"right"</g>)); (<g>"real_differentiable"</g>, (12, <g>"right"</g>));
+   (<g>"real_differentiable_on"</g>, (12, <g>"right"</g>));
+   (<g>"real_integrable_on"</g>, (12, <g>"right"</g>)); (<g>"real_sums"</g>, (12, <g>"right"</g>));
+   (<g>"real_uniformly_continuous_on"</g>, (12, <g>"right"</g>));
+   (<g>"retract_of"</g>, (12, <g>"right"</g>)); (<g>"simplex"</g>, (12, <g>"right"</g>));
+   (<g>"sums"</g>, (12, <g>"right"</g>)); (<g>"tagged_division_of"</g>, (12, <g>"right"</g>));
+   (<g>"tagged_partial_division_of"</g>, (12, <g>"right"</g>));
+   (<g>"treal_le"</g>, (12, <g>"right"</g>)); (<g>"uniformly_continuous_on"</g>, (12, <g>"right"</g>));
+   (<g>","</g>, (14, <g>"right"</g>)); (<g>"in_direction"</g>, (14, <g>"right"</g>));
+   (<g>"within"</g>, (14, <g>"right"</g>)); (<g>".."</g>, (15, <g>"right"</g>)); (<g>"+"</g>, (16, <g>"right"</g>));
+   (<g>"++"</g>, (16, <g>"right"</g>)); 
+   (<g>"+_c"</g>, (16, <g>"right"</g>));  (<g>"UNION"</g>, (16, <g>"right"</g>));
+   (<g>"treal_add"</g>, (16, <g>"right"</g>)); (<g>"-"</g>, (18, <g>"left"</g>)); 
+    (<g>"DIFF"</g>, (18, <g>"left"</g>)); (<g>"*"</g>, (20, <g>"right"</g>));
+   (<g>"**"</g>, (20, <g>"right"</g>)); 
+   (<g>"*_c"</g>, (20, <g>"right"</g>)); (<g>"INTER"</g>, (20, <g>"right"</g>));
+   (<g>"cross"</g>, (20, <g>"right"</g>)); (<g>"dot"</g>, (20, <g>"right"</g>));
+   (<g>"treal_mul"</g>, (20, <g>"right"</g>)); (<g>"%"</g>, (21, <g>"right"</g>));
+   (<g>"INSERT"</g>, (21, <g>"right"</g>)); (<g>"DELETE"</g>, (21, <g>"left"</g>));
+   (<g>"hull"</g>, (21, <g>"left"</g>)); (<g>"CROSS"</g>, (22, <g>"right"</g>));
+    (<g>"/"</g>, (22, <g>"left"</g>)); (<g>"DIV"</g>, (22, <g>"left"</g>));
+   (<g>"MOD"</g>, (22, <g>"left"</g>)); (<g>"div"</g>, (22, <g>"left"</g>)); (<g>"rem"</g>, (22, <g>"left"</g>));
+   (<g>"POWER"</g>,(24,<g>"right"</g>));
+   (<g>"EXP"</g>, (24, <g>"left"</g>)); (<g>"cpow"</g>, (24, <g>"left"</g>)); (<g>"pow"</g>, (24, <g>"left"</g>));
+   (<g>"$"</g>, (25, <g>"left"</g>)); (<g>"o"</g>, (26, <g>"right"</g>));(<g>"::"</g>, (12, <g>"right"</g>))]
+    <k>in</k>
+  <a s=19>set_parsel</a> (<k>fun</k> (a,_) -&gt; <a s=29>unparse_as_infix</a> <a href="#L277">a</a>) <a s=30>parse_as_infix</a> <a s=31>infixes</a> <a href="#L219">inf</a> ;;
+
+
+  
+  <c>(* What we cannot neutralize we destroy *)</c>
+  
+  <k>let</k> <d s=32>neutralize_axioms</d>() =
+    <k>if</k> not(List.length(<a s=33>axioms</a>()) =3) <k>then</k> failwith (<g>"Further axioms are not allowed"</g>);;
+  
+  
+  <k>let</k> <d s=1>neutralize_state</d>()=
+    (
+      <a s=34>current_goalstack</a> := ([]:goalstack);
+      <a s=14>neutralize_overload_skeletons</a>();
+      <a s=17>neutralize_interface</a>();
+      <a s=9>neutralize_basic_congs</a>();
+      <a s=2>neutralize_basic_convs</a>();
+      <a s=6>neutralize_basic_rewrites</a>();
+      <a s=20>neutralize_binders</a>();
+      <a s=24>neutralize_prefixes</a>();
+      <a s=28>neutralize_infixes</a>();
+<c>(*      neutralize_axioms(); *)</c>
+    );;
+  
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[120,""],[514,"../../../hol-light/simp.ml.html"],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[0,287,13],[0,37,1],[1,576,33],[2,48,12],[1,576,31],[0,65,2],[1,575,30],[1,575,28],[0,108,3],[1,606,37],[3,728,68],[1,606,35],[0,117,4],[0,128,5],[3,101,24],[0,133,6],[0,204,7],[3,99,23],[0,207,8],[0,210,9],[3,71,11],[3,71,12],[3,71,14],[0,214,10],[3,78,15],[3,78,16],[3,78,18],[0,218,11],[3,85,19],[3,85,20],[3,85,22],[0,283,12],[4,573,63],[5,919,116]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("yl",[["ylist","Sphere.ylist","definition","src/text_formalization/general/sphere.hl.html#L387","text_formalization/general/sphere.hl"],["ylist","ylist","constant","src/text_formalization/general/sphere.hl.html#L387","text_formalization/general/sphere.hl"]]);

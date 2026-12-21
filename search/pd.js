@@ -1,0 +1,1 @@
+HOLDOC.shard("pd",[["PDPFQUK","Trigonometry2.PDPFQUK","value","src/text_formalization/trigonometry/trig2.hl.html#L1179","text_formalization/trigonometry/trig2.hl"],["PDPFQUK","Trigonometry.PDPFQUK","value","src/text_formalization/trigonometry/trig3.hl.html#L298","text_formalization/trigonometry/trig3.hl"]]);

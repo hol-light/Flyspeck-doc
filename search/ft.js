@@ -1,0 +1,1 @@
+HOLDOC.shard("ft",[["ftrans","Reduction4.ftrans","value","src/text_formalization/tame/reduction4.hl.html#L26","text_formalization/tame/reduction4.hl"],["ftrans","Tame_defs2.ftrans","value","src/text_formalization/tame/tame_defs2.hl.html#L481","text_formalization/tame/tame_defs2.hl"]]);

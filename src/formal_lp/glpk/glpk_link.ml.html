@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/glpk/glpk_link.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/glpk/glpk_link.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/glpk/glpk_link.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (32)</summary><ul class="outline"><li class="k-module"><a href="#L16" title="Glpk_link">Glpk_link</a></li>
+<li class="k-value"><a href="#L33" title="Glpk_link.sprintf">sprintf</a></li>
+<li class="k-value"><a href="#L35" title="Glpk_link.nextc">nextc</a></li>
+<li class="k-value"><a href="#L35" title="Glpk_link.resetc">resetc</a></li>
+<li class="k-value"><a href="#L43" title="Glpk_link.maxlist0">maxlist0</a></li>
+<li class="k-value"><a href="#L45" title="Glpk_link.get_values">get_values</a></li>
+<li class="k-value"><a href="#L57" title="Glpk_link.sort">sort</a></li>
+<li class="k-value"><a href="#L59" title="Glpk_link.--">--</a></li>
+<li class="k-value"><a href="#L65" title="Glpk_link.up">up</a></li>
+<li class="k-value"><a href="#L67" title="Glpk_link.rotateL">rotateL</a></li>
+<li class="k-value"><a href="#L73" title="Glpk_link.rotateR">rotateR</a></li>
+<li class="k-value"><a href="#L75" title="Glpk_link.rotation">rotation</a></li>
+<li class="k-value"><a href="#L93" title="Glpk_link.zip">zip</a></li>
+<li class="k-value"><a href="#L95" title="Glpk_link.enumerate">enumerate</a></li>
+<li class="k-value"><a href="#L97" title="Glpk_link.whereis">whereis</a></li>
+<li class="k-value"><a href="#L101" title="Glpk_link.wheremod">wheremod</a></li>
+<li class="k-value"><a href="#L109" title="Glpk_link.nub">nub</a></li>
+<li class="k-value"><a href="#L128" title="Glpk_link.load_and_close_channel">load_and_close_channel</a></li>
+<li class="k-value"><a href="#L130" title="Glpk_link.load_file">load_file</a></li>
+<li class="k-value"><a href="#L132" title="Glpk_link.save_stringarray">save_stringarray</a></li>
+<li class="k-value"><a href="#L140" title="Glpk_link.strip_archive">strip_archive</a></li>
+<li class="k-value"><a href="#L147" title="Glpk_link.pentstring">pentstring</a></li>
+<li class="k-value"><a href="#L151" title="Glpk_link.convert_to_list3">convert_to_list3</a></li>
+<li class="k-value"><a href="#L167" title="Glpk_link.convert_to_list">convert_to_list</a></li>
+<li class="k-value"><a href="#L189" title="Glpk_link.display_ampl">display_ampl</a></li>
+<li class="k-value"><a href="#L197" title="Glpk_link.solve_counter">solve_counter</a></li>
+<li class="k-value"><a href="#L199" title="Glpk_link.solve">solve</a></li>
+<li class="k-value"><a href="#L214" title="Glpk_link.solve_branch_f">solve_branch_f</a></li>
+<li class="k-value"><a href="#L231" title="Glpk_link.solve_dual_f">solve_dual_f</a></li>
+<li class="k-value"><a href="#L235" title="Glpk_link.display_lp">display_lp</a></li>
+<li class="k-value"><a href="#L243" title="Glpk_link.cpx_branch">cpx_branch</a></li>
+<li class="k-value"><a href="#L254" title="Glpk_link.get_dumpvar">get_dumpvar</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../hypermap/arith_link.hl.html">formal_lp/hypermap/arith_link.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (5)</summary><ul><li><a href="../../formal_graph/archive/archive_all.ml.html">formal_graph/archive/archive_all.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../informal_code/build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li><li><a href="../../informal_code/linear_program/OXLZLEZ.ml.html">informal_code/linear_program/OXLZLEZ.ml</a></li><li><a href="../../informal_code/linear_program/build_lp.hl.html">informal_code/linear_program/build_lp.hl</a></li><li><a href="../../informal_code/linear_program/tame_table.ml.html">informal_code/linear_program/tame_table.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="263"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Linear Programming Link                                                                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-05-19                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* 
+This file contains material that does not depend on the details of the LP.
+  list processing functions,
+  IO operations,
+  glpk function calls.
+*)</c>
+
+<k>module</k> <d s=0>Glpk_link</d>  = <k>struct</k>
+
+<c>(*
+
+needs new mktop on platforms that do not support dynamic loading of Str.
+
+ocamlmktop unix.cma nums.cma str.cma -o ocampl
+./ocampl
+
+glpk needs to be installed, and glpsol needs to be found in the path.
+
+needs lib.ml from HOL Light and flyspeck_lib.hl from Flyspeck.
+*)</c>
+
+
+<k>open</k> Str;;
+<k>open</k> List;;
+<k>let</k> <d s=1>sprintf</d> = Printf.sprintf;;
+
+<k>let</k> (<d s=2>nextc</d>,<d s=3>resetc</d>) = 
+  <k>let</k> counter = ref 0 <k>in</k>
+  ((<k>fun</k> () -&gt;
+    <a href="#L36">counter</a>:= !<a href="#L36">counter</a> + 1;
+    !<a href="#L36">counter</a>),(<k>fun</k> () -&gt; (<a href="#L36">counter</a> :=0)));;
+
+
+<c>(* list operations *)</c>
+<k>let</k> <d s=4>maxlist0</d> xs = fold_right max <a href="#L43">xs</a> 0;; <c>(* NB: value is always at least 0 *)</c>
+
+<k>let</k> <d s=5>get_values</d> key xs = 
+  <a s=6>map</a> snd (find_all (<k>function</k> k,_ -&gt; (<a href="#L46">k</a>=<a href="#L45">key</a>)) <a href="#L45">xs</a>);;
+
+<c>(*
+let rec sort cmp lis =  (* from HOL Light lib.ml *)
+  match lis with
+    [] -&gt; []
+  | piv::rest -&gt;
+      let r,l = partition (cmp piv) rest in
+      (sort cmp l) @ (piv::(sort cmp r));;
+*)</c>
+
+<k>let</k> <d s=7>sort</d> = <a s=8>Lib</a>.<a s=9>sort</a>;;
+
+<k>let</k> (<d s=10>--</d>) = <a s=8>Lib.</a>(<m c=0>--</m>);;
+
+<c>(*
+let rec (--) = fun m n -&gt; if m &gt; n then [] else m::((m + 1) -- n);; (* from HOL Light lib.ml *)
+*)</c>
+
+<k>let</k> <d s=12>up</d> i = 0 <m c=0>--</m> (<a href="#L65">i</a>-1);;
+
+<k>let</k> <k>rec</k> <d s=13>rotateL</d> i xs = 
+  <k>if</k> <a href="#L67">i</a>=0 <k>then</k> <a href="#L67">xs</a> 
+  <k>else</k> <k>match</k> <a href="#L67">xs</a> <k>with</k>
+    | x::xss -&gt; <m c=1>rotateL</m> ((<a href="#L67">i</a>-1) <k>mod</k> <a s=15>length</a> <a href="#L67">xs</a>) (<a href="#L70">xss</a> @ [<a href="#L70">x</a>])
+    | [] -&gt; [];;
+
+<k>let</k> <d s=16>rotateR</d> i = <m c=1>rotateL</m> (-<a href="#L73">i</a>);;
+
+<k>let</k> <d s=17>rotation</d> xs = 
+  <k>let</k> maxsz = <a s=4>maxlist0</a> (<a s=6>map</a> <a s=15>length</a> <a href="#L75">xs</a>) <k>in</k>
+  flatten (<a s=6>map</a> (<k>fun</k> i -&gt; <a s=6>map</a> (<m c=1>rotateL</m> <a href="#L77">i</a>) <a href="#L75">xs</a>) (<a s=12>up</a> <a href="#L76">maxsz</a>));;
+
+
+<c>(* 
+   zip from Harrison's lib.ml. 
+   List.combine causes a stack overflow :
+   let tt = up 30000 in combine tt tt;;
+   Stack overflow during evaluation (looping recursion?).
+
+let rec zip l1 l2 =
+  match (l1,l2) with
+        ([],[]) -&gt; []
+      | (h1::t1,h2::t2) -&gt; (h1,h2)::(zip t1 t2)
+      | _ -&gt; failwith "zip";;
+*)</c>
+
+<k>let</k> <d s=18>zip</d> = <a s=8>Lib</a>.<a s=19>zip</a>;;
+
+<k>let</k> <d s=20>enumerate</d> xs = <m c=2>zip</m> (<a s=12>up</a> (<a s=15>length</a> <a href="#L95">xs</a>)) <a href="#L95">xs</a>;;
+
+<k>let</k> <d s=22>whereis</d> i xs = 
+  <k>let</k> (p,_) = <a s=23>find</a> (<k>function</k> _,j -&gt; <a href="#L98">j</a>=<a href="#L97">i</a>) (<a s=20>enumerate</a> <a href="#L97">xs</a>) <k>in</k>
+    <a href="#L98">p</a>;;
+
+<k>let</k> <d s=24>wheremod</d> xs x = 
+  <k>let</k> ys = <a s=17>rotation</a> <a href="#L101">xs</a> <k>in</k> 
+   (<a s=22>whereis</a> <a href="#L101">x</a> <a href="#L102">ys</a>) <k>mod</k> (<a s=15>length</a> <a href="#L101">xs</a>);;
+
+<c>(* example *)</c>
+<a s=24>wheremod</a> [[0;1;2];[3;4;5];[7;8;9]] [8;9;7];;  <c>(* 2 *)</c>
+
+
+<k>let</k> <d s=25>nub</d> = <a s=26>Flyspeck_lib</a>.<a s=27>nub</a>;;
+
+<c>(* read and write *)</c>
+
+<c>(*
+let load_and_close_channel do_close ic = 
+  let rec lf ichan a = 
+    try
+      lf ic (Stdlib.input_line ic::a)
+    with End_of_file -&gt; a in
+    let rs = lf ic [] in
+      if do_close then Stdlib.close_in ic else ();
+      rev rs;;
+
+let load_file filename = 
+  let ic = Stdlib.open_in filename in load_and_close_channel true ic;;
+
+*)</c>
+
+<k>let</k> <d s=28>load_and_close_channel</d> = <a s=26>Flyspeck_lib</a>.<a s=29>load_and_close_channel</a>;;
+
+<k>let</k> <d s=30>load_file</d> = <a s=26>Flyspeck_lib</a>.<a s=31>load_file</a>;;
+
+<k>let</k> <d s=32>save_stringarray</d> filename xs = 
+  <k>let</k> oc = open_out <a href="#L132">filename</a> <k>in</k>
+    <k>for</k> i=0 <k>to</k> <a s=15>length</a> <a href="#L132">xs</a> -1
+    <k>do</k>
+      Stdlib.output_string <a href="#L133">oc</a> (nth <a href="#L132">xs</a> <a href="#L134">i</a> ^ <g>"\n"</g>);
+      <k>done</k>;
+    close_out <a href="#L133">oc</a>;;
+
+<k>let</k> <d s=33>strip_archive</d> filename =  <c>(* strip // comments, blank lines, quotation marks etc. *)</c>
+  <k>let</k> (ic,oc) = Unix.open_process(<a s=1>sprintf</a> <g>"cat %s | grep -v '=' | grep -v 'list' | grep -v '^//' | grep -v '^$' | grep '^[^a-z/-]' | sed 's/\"[,;]*//g' | sed 's/_//g' "</g> <a href="#L140">filename</a>) <k>in</k>
+  <k>let</k> s = <a s=28>load_and_close_channel</a> <k>false</k> <a href="#L141">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process (<a href="#L141">ic</a>,<a href="#L141">oc</a>) <k>in</k>
+    <a href="#L142">s</a>;;
+
+<c>(* example of java style string from hypermap generator. *)</c>
+<k>let</k> <d s=34>pentstring</d> = <g>"13_150834109178 18 3 0 1 2 3 3 2 7 3 3 0 2 4 5 4 0 3 4 6 1 0 4 3 7 2 8 3 8 2 1 4 8 1 6 9 3 9 6 10 3 10 6 4 3 10 4 5 4 5 3 7 11 3 10 5 11 3 11 7 12 3 12 7 8 3 12 8 9 3 9 10 11 3 11 12 9 "</g>;;
+
+<c>(* conversion to list.  e.g. convert_to_list pentstring *)</c>
+
+<k>let</k> <d s=35>convert_to_list3</d>  = 
+  <k>let</k> split_sp=  Str.split (Str.regexp <g>" +"</g>) <k>in</k>
+  <k>let</k> strip_ = Str.global_replace (Str.regexp <g>"_"</g>) <g>""</g> <k>in</k>
+  <k>let</k> <k>rec</k> movelist n (x,a) = 
+    <k>if</k> <a href="#L154">n</a>=0 <k>then</k> (<a href="#L154">x</a>,<a href="#L154">a</a>) <k>else</k> <k>match</k> <a href="#L154">x</a> <k>with</k> y::ys -&gt; <a href="#L154">movelist</a> (<a href="#L154">n</a>-1) (<a href="#L155">ys</a>, <a href="#L155">y</a>::<a href="#L154">a</a>) <k>in</k>
+  <k>let</k> getone (x,a) = <k>match</k> <a href="#L156">x</a> <k>with</k>
+    | [] -&gt; ([],<a href="#L156">a</a>)
+    | y::ys -&gt; <k>let</k> (u,v) = <a href="#L154">movelist</a> <a href="#L158">y</a> (<a href="#L158">ys</a>,[]) <k>in</k> (<a href="#L158">u</a>,<a href="#L158">v</a>::<a href="#L156">a</a>) <k>in</k> 
+  <k>let</k> <k>rec</k> getall (x,a) =
+    <k>if</k> (<a href="#L159">x</a>=[]) <k>then</k> (<a href="#L159">x</a>,<a href="#L159">a</a>) <k>else</k> <a href="#L159">getall</a> (<a href="#L156">getone</a> (<a href="#L159">x</a>,<a href="#L159">a</a>)) <k>in</k>
+  <k>fun</k> s -&gt;
+    <k>let</k> h::ss = (<a href="#L152">split_sp</a> (<a href="#L153">strip_</a> <a href="#L161">s</a>)) <k>in</k>
+    <k>let</k> _::ns = <a s=6>map</a> int_of_string ss <k>in</k>
+    <k>let</k> (_,a) = <a href="#L159">getall</a> (ns,[]) <k>in</k>
+    (<a href="#L162">h</a>,<a href="#L161">s</a>,<a s=36>rev</a> (<a s=6>map</a> <a s=36>rev</a> <a href="#L164">a</a>));;
+
+<k>let</k> <d s=37>convert_to_list</d> = (<k>fun</k> (h,_,ls) -&gt; (<a href="#L167">h</a>,<a href="#L167">ls</a>)) <a s=38>o</a> <a s=35>convert_to_list3</a>;;
+
+<c>(*
+let convert_to_list  = 
+  let split_sp=  Str.split (regexp " +") in
+  let strip_ = global_replace (regexp "_") "" in
+  let rec movelist n (x,a) = 
+    if n=0 then (x,a) else match x with y::ys -&gt; movelist (n-1) (ys, y::a) in
+  let getone (x,a) = match x with
+    | [] -&gt; ([],a)
+    | y::ys -&gt; let (u,v) = movelist y (ys,[]) in (u,v::a) in 
+  let rec getall (x,a) =
+    if (x=[]) then (x,a) else getall (getone (x,a)) in
+  fun s -&gt;
+    let h::ss = (split_sp (strip_ s)) in
+    let _::ns = map int_of_string ss in
+    let (_,a) = getall (ns,[]) in
+     (h,rev (map rev a));;
+*)</c>
+
+<c>(* Linear programming *)</c>
+
+<k>let</k> <d s=39>display_ampl</d> ampl_datafile ampl_of_bb bb = <c>(* for debugging *)</c>
+  <k>let</k> outs = open_out <a href="#L189">ampl_datafile</a> <k>in</k>
+  <k>let</k> _ = <a href="#L189">ampl_of_bb</a> <a href="#L190">outs</a> <a href="#L189">bb</a> <k>in</k>
+  <k>let</k> _ = close_out <a href="#L190">outs</a> <k>in</k>
+    Sys.command(<a s=1>sprintf</a> <g>"cat %s"</g> <a href="#L189">ampl_datafile</a>);;
+
+<c>(* model should name the optimal value "optival" *)</c>
+
+<k>let</k> <d s=40>solve_counter</d>=ref 0;;
+
+<k>let</k> <d s=41>solve</d> com model glpk_outfile varname ampl_of_bb bb = 
+  <k>let</k> (ic,oc) = Unix.open_process(<a href="#L199">com</a>) <k>in</k> 
+  <k>let</k> _ = <a href="#L199">ampl_of_bb</a> <a href="#L200">oc</a> <a href="#L199">bb</a> <k>in</k>
+  <k>let</k> _ = close_out <a href="#L200">oc</a> <k>in</k>
+  <k>let</k> _ = (<a s=40>solve_counter</a> := !<a s=40>solve_counter</a> + 1) <k>in</k>
+  <k>let</k> inp = <a s=28>load_and_close_channel</a> <k>false</k> <a href="#L200">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process (<a href="#L200">ic</a>,<a href="#L200">oc</a>) <k>in</k>
+  <c>(* test for no feasible solution.  There are two different messages. *)</c> 
+<c>(*  let _ = Sys.command("cat "^ glpk_outfile) in (* debug *) *)</c> 
+  <k>let</k> com2 = <a s=1>sprintf</a> <g>"grep \"PROBLEM HAS NO.*FEASIBLE SOLUTION\" %s"</g> <a href="#L199">glpk_outfile</a> <k>in</k>
+  <k>let</k> (ic,oc)  =Unix.open_process(<a href="#L208">com2</a>) <k>in</k>
+  <k>let</k> inp2 = <a s=28>load_and_close_channel</a> <k>false</k> <a href="#L209">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process(<a href="#L209">ic</a>,<a href="#L209">oc</a>) <k>in</k>
+    (<a href="#L210">inp2</a>,<a href="#L204">inp</a>);;
+
+<k>let</k> <d s=42>solve_branch_f</d> model glpk_outfile varname ampl_of_bb bb = 
+  <k>let</k> com opts = <a s=1>sprintf</a> <g>"glpsol -m %s -d /dev/stdin %s | tee %s | grep '^%s' | sed 's/.val//' | sed 's/%s = //' "</g>  <a href="#L214">model</a> <a href="#L215">opts</a> <a href="#L214">glpk_outfile</a> <a href="#L214">varname</a> <a href="#L214">varname</a> <k>in</k> 
+  <k>let</k> attempt opts = <a s=41>solve</a> (<a href="#L215">com</a> <a href="#L216">opts</a>) <a href="#L214">model</a> <a href="#L214">glpk_outfile</a> <a href="#L214">varname</a> <a href="#L214">ampl_of_bb</a> <a href="#L214">bb</a> <k>in</k>
+  <k>let</k> settled (no_feasible, value) = <a href="#L217">no_feasible</a> &lt;&gt; [] || <a s=15>length</a> <a href="#L217">value</a> = 1 <k>in</k>
+  <c>(* The simplex can perturb the LP to get past instability and then fail to
+     recover a basis, saying "LP HAS NO PRIMAL FEASIBLE SOLUTION" for an LP
+     that has one and leaving no value to read.  The dual simplex gets most of
+     those and the exact one, which is rational and so cannot stumble, the
+     rest; it is a hundred times slower, hence last.  A branch the floating
+     point simplex settles is not solved again, so it keeps its own basis. *)</c>
+  <k>let</k> <k>rec</k> first = <k>function</k>
+    | [] -&gt; failwith <g>"solve_branch_f: glpsol gave neither a solution nor an infeasibility"</g>
+    | opts :: rest -&gt;
+	<k>let</k> r = <a href="#L216">attempt</a> <a href="#L226">opts</a> <k>in</k>
+	  <k>if</k> <a href="#L217">settled</a> <a href="#L227">r</a> <k>then</k> <a href="#L227">r</a> <k>else</k> <a href="#L224">first</a> <a href="#L226">rest</a> <k>in</k>
+    <a href="#L224">first</a> [<g>""</g>; <g>"--dual"</g>; <g>"--exact"</g>];;
+
+<k>let</k> <d s=43>solve_dual_f</d> model glpk_outfile varname ampl_of_bb bb = 
+  <k>let</k> com = <a s=1>sprintf</a> <g>"glpsol -m %s -d /dev/stdin --simplex --exact --dual -w /tmp/dual.out --output /tmp/output.out | tee %s | grep '^%s' | sed 's/.val//' | sed 's/%s = //' "</g>  <a href="#L231">model</a> <a href="#L231">glpk_outfile</a> <a href="#L231">varname</a> <a href="#L231">varname</a> <k>in</k> 
+  <a s=41>solve</a> <a href="#L232">com</a> <a href="#L231">model</a> <a href="#L231">glpk_outfile</a> <a href="#L231">varname</a> <a href="#L231">ampl_of_bb</a> <a href="#L231">bb</a>;;
+
+<k>let</k> <d s=44>display_lp</d> model ampl_datafile glpk_outfile ampl_of_bb bb = 
+  <k>let</k> oc = open_out <a href="#L235">ampl_datafile</a> <k>in</k>
+  <k>let</k> _ = <a href="#L235">ampl_of_bb</a> <a href="#L236">oc</a> <a href="#L235">bb</a> <k>in</k>
+  <k>let</k> _ = close_out <a href="#L236">oc</a> <k>in</k>
+  <k>let</k> com = <a s=1>sprintf</a> <g>"glpsol -m %s -d %s | tee %s"</g> <a href="#L235">model</a> <a href="#L235">ampl_datafile</a> <a href="#L235">glpk_outfile</a> <k>in</k>
+  <k>let</k> _ = Sys.command(<a href="#L239">com</a>) <k>in</k> 
+    ();;
+
+<k>let</k> <d s=45>cpx_branch</d> model cpxfile ampl_of_bb bb = <c>(* debug *)</c>
+  <k>let</k> com = <a s=1>sprintf</a> <g>"glpsol -m %s --wcpxlp %s -d /dev/stdin | grep '^opti' | sed 's/optival = //' "</g>  <a href="#L243">model</a> <a href="#L243">cpxfile</a> <k>in</k> 
+  <k>let</k> (ic,oc) = Unix.open_process(<a href="#L244">com</a>) <k>in</k> 
+  <k>let</k> _ = <a href="#L243">ampl_of_bb</a> <a href="#L245">oc</a> <a href="#L243">bb</a> <k>in</k>
+  <k>let</k> _ = close_out <a href="#L245">oc</a> <k>in</k>
+  <k>let</k> _ = <a s=28>load_and_close_channel</a> <k>false</k> <a href="#L245">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process (<a href="#L245">ic</a>,<a href="#L245">oc</a>) <k>in</k>
+  <a s=1>sprintf</a> <g>"cplex file created of lp: %s"</g> <a href="#L243">cpxfile</a>;;
+
+<c>(* for debugging: reading optimal variables values from the glpk_outfile *)</c>
+
+<k>let</k> <d s=46>get_dumpvar</d> glpk_outfile s = <c>(* read variables from glpk_outfile *)</c>
+  <k>let</k> com = <a s=1>sprintf</a> <g>"grep '%s' %s | sed 's/^.*= //'  "</g> <a href="#L254">s</a> <a href="#L254">glpk_outfile</a> <k>in</k>
+  <k>let</k> (ic,oc) = Unix.open_process(<a href="#L255">com</a>) <k>in</k>
+  <k>let</k> _ = close_out <a href="#L256">oc</a> <k>in</k>
+  <k>let</k> inp = <a s=28>load_and_close_channel</a> <k>false</k> <a href="#L256">ic</a> <k>in</k>
+  <k>let</k> _ = Unix.close_process(<a href="#L256">ic</a>,<a href="#L256">oc</a>) <k>in</k>
+  <a href="#L258">inp</a>;;
+<c>(* get_dumpvar "yn.0.*=";; *)</c> 
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[16,""],[493,"../../../hol-light/lib.ml.html"],[113,"../../text_formalization/general/lib.hl.html"],[23,"../hypermap/computations/informal_computations.hl.html"],[108,"../../text_formalization/general/flyspeck_lib.hl.html"]];window.HOLDOC_SYMBOLS=[[0,16,0],[0,33,1],[0,35,2],[0,35,3],[0,43,4],[0,45,5],[1,48,12],[0,57,6],[2,10,0],[2,334,60],[0,59,7],[1,188,33],[0,65,8],[0,67,9],[3,6,3],[1,210,37],[0,73,10],[0,75,11],[0,93,12],[2,301,56],[0,95,13],[1,312,58],[0,97,14],[1,235,41],[0,101,15],[0,109,16],[4,17,0],[4,27,2],[0,128,17],[4,43,4],[0,130,18],[4,61,6],[0,132,19],[0,140,20],[0,147,21],[0,151,22],[1,70,16],[0,167,23],[1,28,7],[0,189,24],[0,197,25],[0,199,26],[0,214,27],[0,231,28],[0,235,29],[0,243,30],[0,254,31]];window.HOLDOC_SETS=[[10,11],[13,14],[18,21]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

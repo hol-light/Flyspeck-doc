@@ -1,0 +1,1 @@
+HOLDOC.shard("bn",[["BNAWVNH","Aueaheh.BNAWVNH","value","src/text_formalization/local/AUEAHEH.hl.html#L1204","text_formalization/local/AUEAHEH.hl"],["BNAWVNH_concl","Appendix.BNAWVNH_concl","term","src/text_formalization/local/appendix.hl.html#L1437","text_formalization/local/appendix.hl"],["bndvar","bndvar","value","hol-light/basics.ml.html#L94","HOL Light: basics.ml"]]);

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/function_data.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/function_data.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/function_data.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L18" title="Function_data">Function_data</a></li>
+<li class="k-value"><a href="#L29" title="Function_data.deltainf">deltainf</a></li>
+<li class="k-value"><a href="#L42" title="Function_data.tupl">tupl</a></li>
+<li class="k-value"><a href="#L44" title="Function_data.delta_x4L">delta_x4L</a></li>
+<li class="k-value"><a href="#L69" title="Function_data.delta_x4DD">delta_x4DD</a></li>
+<li class="k-value"><a href="#L75" title="Function_data.delta_x4">delta_x4</a></li>
+<li class="k-value"><a href="#L79" title="Function_data.sample">sample</a></li></ul></details>
+<details open><summary>Loads (7)</summary><ul><li><a href="types.hl.html">../informal_code/port_interval/types.hl</a></li><li><a href="report.hl.html">../informal_code/port_interval/report.hl</a></li><li><a href="interval.hl.html">../informal_code/port_interval/interval.hl</a></li><li><a href="univariate.hl.html">../informal_code/port_interval/univariate.hl</a></li><li><a href="line_interval.hl.html">../informal_code/port_interval/line_interval.hl</a></li><li><a href="taylor.hl.html">../informal_code/port_interval/taylor.hl</a></li><li><a href="recurse.hl.html">../informal_code/port_interval/recurse.hl</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="100"></pre><pre class="src"><c>(* file combining all the function data *)</c>
+
+<c>(*
+
+This gives the verification of a sample inequality drawn from ineq.hl.
+
+*)</c>
+
+
+flyspeck_needs <a href="types.hl.html"><g>"../informal_code/port_interval/types.hl"</g></a>;;
+flyspeck_needs <a href="report.hl.html"><g>"../informal_code/port_interval/report.hl"</g></a>;;
+flyspeck_needs <a href="interval.hl.html"><g>"../informal_code/port_interval/interval.hl"</g></a>;;
+flyspeck_needs <a href="univariate.hl.html"><g>"../informal_code/port_interval/univariate.hl"</g></a>;;
+flyspeck_needs <a href="line_interval.hl.html"><g>"../informal_code/port_interval/line_interval.hl"</g></a>;;
+flyspeck_needs <a href="taylor.hl.html"><g>"../informal_code/port_interval/taylor.hl"</g></a>;;
+flyspeck_needs <a href="recurse.hl.html"><g>"../informal_code/port_interval/recurse.hl"</g></a>;;
+
+<k>module</k> <d s=0>Function_data</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Interval</a>;;
+<k>open</k> <a s=2>Univariate</a>;;
+<k>open</k> <a s=3>Line_interval</a>;;
+<k>open</k> <a s=4>Taylor</a>;;
+<k>open</k> <a s=5>Recurse</a>;;
+
+
+<c>(* This was found  in recurse.cc, but doesn't belong there. *)</c>
+
+<k>let</k> <d s=6>deltainf</d> = 
+  <k>let</k> ( * ) =  <a s=7>downmul</a> <k>in</k>
+  <k>let</k> ( + ) = <a s=8>downadd</a>  <k>in</k>
+  <k>let</k>  ( - ) = <a s=9>downsub</a> <k>in</k>
+  <k>let</k> ( ~- ) = ( ~-. ) <k>in</k>
+    <k>fun</k> x1 x2 x3 x4 x5 x6 -&gt;
+      (<a s=10>down</a>();
+         ((~- <a href="#L34">x2</a>)*<a href="#L34">x3</a>)*<a href="#L34">x4</a> +((~-  <a href="#L34">x1</a>)*<a href="#L34">x3</a>)*<a href="#L34">x5</a> +((~-  <a href="#L34">x1</a>)*<a href="#L34">x2</a>)*<a href="#L34">x6</a> +((~-  <a href="#L34">x4</a>)*<a href="#L34">x5</a>)*<a href="#L34">x6</a> +
+   <a href="#L34">x3</a>*(<a href="#L34">x1</a> + <a href="#L34">x2</a> + <a href="#L34">x4</a> + <a href="#L34">x5</a>)*<a href="#L34">x6</a> +  (<a href="#L34">x3</a>*(~- <a href="#L34">x3</a>- <a href="#L34">x6</a>))*<a href="#L34">x6</a> +
+   <a href="#L34">x2</a>*<a href="#L34">x5</a>*(<a href="#L34">x1</a> + <a href="#L34">x3</a> + <a href="#L34">x4</a> + <a href="#L34">x6</a>) + <a href="#L34">x2</a>*(<a href="#L34">x5</a>*(~- <a href="#L34">x2</a>-<a href="#L34">x5</a>)) +
+        <a href="#L34">x1</a>*<a href="#L34">x4</a>*(<a href="#L34">x2</a> + <a href="#L34">x3</a> + <a href="#L34">x5</a> + <a href="#L34">x6</a>)+ <a href="#L34">x1</a>*(<a href="#L34">x4</a>*(~- <a href="#L34">x1</a>-<a href="#L34">x4</a>)));;
+
+
+<k>let</k> <d s=11>tupl</d> x = <k>let</k> n = List.nth <a href="#L42">x</a> <k>in</k> (<a href="#L42">n</a> 0,<a href="#L42">n</a> 1,<a href="#L42">n</a> 2,<a href="#L42">n</a> 3,<a href="#L42">n</a> 4,<a href="#L42">n</a> 5);;
+
+<k>let</k> <d s=12>delta_x4L</d> =   
+  <k>fun</k> x -&gt;
+    <k>let</k> (x1,x2,x3,x4,x5,x6) = <a s=11>tupl</a> <a href="#L45">x</a> <k>in</k>
+    <k>let</k> ( + ),( * ) = <a s=13>up</a>(); (<a s=14>upadd</a>,<a s=15>upmul</a>) <k>in</k>
+    <k>let</k> fhi,tdhi=
+    ( (~-.  <a href="#L46">x2</a>)*<a href="#L46">x3</a> +(~-.  <a href="#L46">x1</a>)*<a href="#L46">x4</a> + <a href="#L46">x2</a>*<a href="#L46">x5</a> + <a href="#L46">x3</a>*<a href="#L46">x6</a> +(~-.  <a href="#L46">x5</a>)*<a href="#L46">x6</a> +
+                <a href="#L46">x1</a>*(~-. <a href="#L46">x1</a>) + <a href="#L46">x1</a>*(~-. <a href="#L46">x4</a>) + <a href="#L46">x1</a>*(<a href="#L46">x2</a> + <a href="#L46">x3</a> + <a href="#L46">x5</a> + <a href="#L46">x6</a>),
+        [ (~-. 2.0)* <a href="#L46">x1</a> + <a href="#L46">x2</a> + <a href="#L46">x3</a> + (~-.  2.0)* <a href="#L46">x4</a> + <a href="#L46">x5</a> + <a href="#L46">x6</a>;
+	 <a href="#L46">x1</a> + (~-.  1.0) * <a href="#L46">x3</a> + <a href="#L46">x5</a>;
+	 <a href="#L46">x1</a> + (~-.  1.0) * <a href="#L46">x2</a> + <a href="#L46">x6</a>;
+	 (~-. 2.0) * <a href="#L46">x1</a>;
+	 <a href="#L46">x1</a> + <a href="#L46">x2</a> + (~-. 1.0) * <a href="#L46">x6</a>;
+	 <a href="#L46">x1</a> + <a href="#L46">x3</a> + (~-. 1.0)* <a href="#L46">x5</a>;]) <k>in</k>
+    <k>let</k> ( + ),( * ) = <a s=10>down</a>(); (<a s=8>downadd</a>,<a s=7>downmul</a>) <k>in</k>
+    <k>let</k> flo,tdlo = 
+	 (~-. <a href="#L46">x2</a>)*<a href="#L46">x3</a> +(~-.  <a href="#L46">x1</a>)*<a href="#L46">x4</a> + <a href="#L46">x2</a>*<a href="#L46">x5</a> + <a href="#L46">x3</a>*<a href="#L46">x6</a> +(~-.  <a href="#L46">x5</a>)*<a href="#L46">x6</a> +
+                <a href="#L46">x1</a>*(~-. <a href="#L46">x1</a>) + <a href="#L46">x1</a>*(~-. <a href="#L46">x4</a>) + <a href="#L46">x1</a>*(<a href="#L46">x2</a> + <a href="#L46">x3</a> + <a href="#L46">x5</a> + <a href="#L46">x6</a>),
+        [ (~-. 2.0)* <a href="#L46">x1</a> + <a href="#L46">x2</a> + <a href="#L46">x3</a> + (~-.  2.0)* <a href="#L46">x4</a> + <a href="#L46">x5</a> + <a href="#L46">x6</a>;
+	 <a href="#L46">x1</a> + (~-.  1.0) * <a href="#L46">x3</a> + <a href="#L46">x5</a>;
+	 <a href="#L46">x1</a> + (~-.  1.0) * <a href="#L46">x2</a> + <a href="#L46">x6</a>;
+	 (~-. 2.0) * <a href="#L46">x1</a>;
+	 <a href="#L46">x1</a> + <a href="#L46">x2</a> + (~-. 1.0) * <a href="#L46">x6</a>;
+	 <a href="#L46">x1</a> + <a href="#L46">x3</a> + (~-.  1.0)* <a href="#L46">x5</a>;] <k>in</k>
+      <a s=16>mk_line</a> (<a s=17>mk_interval</a>(<a href="#L58">flo</a>,<a href="#L48">fhi</a>),<a s=18>map</a> (<k>fun</k> (x,y)-&gt;<a s=17>mk_interval</a>(<a href="#L67">x</a>,<a href="#L67">y</a>)) (<a s=19>zip</a> tdlo tdhi));;
+
+<k>let</k> <d s=20>delta_x4DD</d> = 
+  <k>let</k> m i = <k>let</k> r = float_of_int <a href="#L70">i</a> <k>in</k> <a s=17>mk_interval</a>(<a href="#L70">r</a>,<a href="#L70">r</a>) <k>in</k>
+  <k>let</k> intdata = [[-2; 1; 1; -2; 1; 1]; [1; 0; -1; 0; 1; 0]; [1; -1; 0; 0; 0; 1]; 
+		 [-2; 0; 0; 0; 0; 0]; [1; 1; 0; 0; 0; -1]; [1; 0; 1; 0; -1; 0]] <k>in</k>
+    <a s=21>table2</a> (<k>fun</k> i j -&gt; <a href="#L70">m</a> (<a s=22>mth2</a> <a href="#L71">intdata</a> <a href="#L73">i</a> <a href="#L73">j</a>));;
+
+<k>let</k> <d s=23>delta_x4</d> = Prim_a (<a s=24>make_primitiveA</a> ( <a s=12>delta_x4L</a>, (<k>fun</k> x z -&gt; <a s=20>delta_x4DD</a>)));;
+
+<c>(* sample based on ineq.hl "JNTEFVP 1"; *)</c>
+
+<k>let</k> <d s=25>sample</d> = 
+  <k>let</k> xx = [4.0;4.0;4.0;4.0;4.0;8.0] <k>in</k>
+  <k>let</k> zz = <k>let</k> h02 = 6.3504 <k>in</k> [<a href="#L81">h02</a>;<a href="#L81">h02</a>;<a href="#L81">h02</a>;<a href="#L81">h02</a>;<a href="#L81">h02</a>;25.4016] <k>in</k>
+  <k>let</k> mone = <a s=17>mk_interval</a>(-1.0,-1.0) <k>in</k>
+  <k>let</k> mdelta_x4 = Scale(<a s=23>delta_x4</a>,<a href="#L82">mone</a>) <k>in</k>
+  <k>let</k> testmaxat = 6.02525 <k>in</k>
+  <k>let</k> ff = Plus(<a href="#L83">mdelta_x4</a>,Scale(<a s=26>unit</a>,<a s=17>mk_interval</a>(<a href="#L84">testmaxat</a>,<a href="#L84">testmaxat</a>))) <k>in</k>
+  <k>let</k> truemaxat = 6.02525951999999165 <k>in</k>
+  <k>let</k> opt =  {
+    only_check_deriv1_negative = <k>false</k>;
+    is_using_dihmax =<k>false</k>;
+    is_using_bigface126 =<k>false</k>;
+    width_cutoff =0.05;
+    allow_sharp =<k>false</k>;
+    allow_derivatives =<k>true</k>;
+    iteration_count =0;
+    iteration_limit =0;
+    recursion_depth =200;
+  } <k>in</k>
+    <a s=27>recursive_verifier</a>(0,<a href="#L80">xx</a>,<a href="#L81">zz</a>,<a href="#L80">xx</a>,<a href="#L81">zz</a>,[<a href="#L85">ff</a>],<a href="#L87">opt</a>);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[68,""],[69,"interval.hl.html"],[75,"univariate.hl.html"],[70,"line_interval.hl.html"],[73,"taylor.hl.html"],[71,"recurse.hl.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,18,0],[1,16,0],[2,15,0],[3,12,0],[4,15,0],[5,22,0],[0,29,1],[1,85,30],[1,84,29],[1,87,32],[1,78,23],[0,42,2],[0,44,3],[1,77,22],[1,80,25],[1,81,26],[3,41,10],[1,19,1],[6,48,12],[6,312,58],[0,69,4],[3,23,3],[3,31,6],[0,75,5],[4,88,11],[0,79,6],[4,145,18],[5,257,20]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

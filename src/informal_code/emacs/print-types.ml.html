@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/emacs/print-types.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/emacs/print-types.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/emacs/print-types.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (10)</summary><ul class="outline"><li class="k-module"><a href="#L5" title="Print_types">Print_types</a></li>
+<li class="k-value"><a href="#L20" title="Print_types.suppressed">suppressed</a></li>
+<li class="k-value"><a href="#L25" title="Print_types.suppress">suppress</a></li>
+<li class="k-value"><a href="#L27" title="Print_types.unsuppress">unsuppress</a></li>
+<li class="k-value"><a href="#L29" title="Print_types.get_type_list">get_type_list</a></li>
+<li class="k-value"><a href="#L36" title="Print_types.print_atom_type">print_atom_type</a></li>
+<li class="k-value"><a href="#L44" title="Print_types.setify_types">setify_types</a></li>
+<li class="k-value"><a href="#L46" title="Print_types.print_term_types">print_term_types</a></li>
+<li class="k-value"><a href="#L48" title="Print_types.print_thm_types">print_thm_types</a></li>
+<li class="k-value"><a href="#L50" title="Print_types.goal_types">goal_types</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="58"></pre><pre class="src">
+<c>(* 
+   Print the types of the atoms of terms, thms and the goal.
+*)</c> 
+<k>module</k> <d s=0>Print_types</d> 
+  : <k>sig</k> 
+      <k>val</k> <a s=1>goal_types</a>: unit -&gt; unit
+      <k>val</k> <a s=2>print_thm_types</a>: thm -&gt; unit
+      <k>val</k> <a s=3>print_term_types</a>: term -&gt; unit
+
+      <c>(* I've elided the common symbols from the list
+         to avoid clutter.  You can add and remove names
+         of constants from this list with (un)suppress *)</c>
+      <k>val</k> <a s=4>suppress</a>: string -&gt; unit
+      <k>val</k> <a s=5>unsuppress</a>: string -&gt; unit
+
+    <k>end</k> =
+<k>struct</k>
+
+  <k>let</k> <d s=6>suppressed</d> = ref 
+    [<g>"==&gt;"</g>;<g>"?"</g>;<g>"!"</g>;<g>"/\\"</g>;<g>"\\/"</g>;<g>","</g>;<g>"~"</g>;<g>"APPEND"</g>;<g>"CONS"</g>;<g>"HD"</g>;<g>"LAST"</g>;
+     <g>"NIL"</g>;<g>"="</g>;<g>"real_lt"</g>;<g>"real_gt"</g>;<g>"real_le"</g>;<g>"real_ge"</g>;<g>"BIT0"</g>;<g>"BIT1"</g>;<g>"NUMERAL"</g>;
+     <g>"real_of_num"</g>;<g>"_0"</g>;<g>"_1"</g>;<g>"real_div"</g>;<g>"real_mul"</g>;<g>"real_pow"</g>;<g>"COND"</g>] 
+
+  <k>let</k> <d s=4>suppress</d> s = <a s=6>suppressed</a> := <a href="#L25">s</a> :: !<a s=6>suppressed</a> 
+
+  <k>let</k> <d s=5>unsuppress</d> s = <a s=6>suppressed</a> := List.filter ((!=) <a href="#L27">s</a>) (!<a s=6>suppressed</a>)
+
+  <k>let</k> <k>rec</k> <d s=7>get_type_list</d> tm = 
+    <k>match</k> <a href="#L29">tm</a> <k>with</k>       
+        Var(s,t) -&gt; <k>if</k> <a s=8>mem</a> <a href="#L31">s</a> !<a s=6>suppressed</a> <k>then</k> [] <k>else</k> [(<a href="#L31">s</a>,<a href="#L31">t</a>)] 
+      | Const(s,t) -&gt; <k>if</k> <a s=8>mem</a> <a href="#L32">s</a> !<a s=6>suppressed</a> <k>then</k> [] <k>else</k> [(<a href="#L32">s</a>,<a href="#L32">t</a>)] 
+      | Comb (t1,t2) -&gt; <a s=7>get_type_list</a> <a href="#L33">t1</a> @ <a s=7>get_type_list</a> <a href="#L33">t2</a> 
+      | Abs (t1,t2) -&gt; <a s=7>get_type_list</a> <a href="#L34">t1</a> @ <a s=7>get_type_list</a> <a href="#L34">t2</a> 
+
+  <k>let</k> <d s=9>print_atom_type</d> : string * hol_type -&gt; unit =
+    <k>fun</k> (s,t) -&gt; 
+      <k>begin</k> 
+        print_string (<g>"(\""</g> ^ <a href="#L37">s</a> ^ <g>"\", "</g>);
+        <a s=10>print_type</a> <a href="#L37">t</a>; 
+        print_string <g>")\n"</g> 
+      <k>end</k>
+
+  <k>let</k> <d s=11>setify_types</d> tm = ((<a s=12>sort</a> (&lt;)) <a s=13>o</a> <a s=14>setify</a> <a s=13>o</a> <a s=7>get_type_list</a>) <a href="#L44">tm</a> 
+
+  <k>let</k> <d s=3>print_term_types</d> = List.iter <a s=9>print_atom_type</a> <a s=13>o</a> <a s=11>setify_types</a> 
+
+  <k>let</k> <d s=2>print_thm_types</d> tm = <a s=3>print_term_types</a> (<a s=15>concl</a> <a href="#L48">tm</a>) 
+
+  <k>let</k> <d s=1>goal_types</d>() =
+    <k>let</k> (asms,g) = <a s=16>top_goal</a>() <k>in</k>
+    <k>let</k> tms = <a href="#L51">g</a>::<a href="#L51">asms</a> <k>in</k>
+    <k>let</k> tm = <a s=17>end_itlist</a> (<a s=18>curry</a> <a s=19>mk_conj</a>) <a href="#L52">tms</a> <k>in</k>
+      (<a s=3>print_term_types</a> <a href="#L53">tm</a>)
+
+<k>end</k>;;
+
+<k>open</k> <a s=0>Print_types</a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[61,""],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[465,"../../../hol-light/bool.ml.html"]];window.HOLDOC_SYMBOLS=[[0,5,0],[0,50,9],[0,48,8],[0,46,7],[0,25,2],[0,27,3],[0,20,1],[0,29,4],[1,274,48],[0,36,5],[2,724,64],[0,44,6],[1,345,62],[1,28,7],[1,367,64],[3,492,52],[4,995,127],[1,128,25],[1,16,1],[5,100,10]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/linear_program/tame_table.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/linear_program/tame_table.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/linear_program/tame_table.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (34)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Tame_table">Tame_table</a></li>
+<li class="k-value"><a href="#L26" title="Tame_table.squander_target">squander_target</a></li>
+<li class="k-value"><a href="#L27" title="Tame_table.table_weight_d">table_weight_d</a></li>
+<li class="k-value"><a href="#L28" title="Tame_table.table_weight_a">table_weight_a</a></li>
+<li class="k-value"><a href="#L29" title="Tame_table.table_weight_b">table_weight_b</a></li>
+<li class="k-value"><a href="#L30" title="Tame_table.node_card_max_at_exceptional_vertex">node_card_max_at_exceptional_vertex</a></li>
+<li class="k-value"><a href="#L31" title="Tame_table.fl">fl</a></li>
+<li class="k-value"><a href="#L37" title="Tame_table.string_of_lptype">string_of_lptype</a></li>
+<li class="k-value"><a href="#L42" title="Tame_table.cart">cart</a></li>
+<li class="k-value"><a href="#L51" title="Tame_table.sprintf">sprintf</a></li>
+<li class="k-value"><a href="#L53" title="Tame_table.glpk_dir">glpk_dir</a></li>
+<li class="k-value"><a href="#L56" title="Tame_table.model">model</a></li>
+<li class="k-value"><a href="#L57" title="Tame_table.tmpfile">tmpfile</a></li>
+<li class="k-value"><a href="#L58" title="Tame_table.dumpfile">dumpfile</a></li>
+<li class="k-value"><a href="#L69" title="Tame_table.mk_node">mk_node</a></li>
+<li class="k-value"><a href="#L77" title="Tame_table.string_of_node">string_of_node</a></li>
+<li class="k-value"><a href="#L80" title="Tame_table.ampl_of_nt">ampl_of_nt</a></li>
+<li class="k-value"><a href="#L89" title="Tame_table.test">test</a></li>
+<li class="k-value"><a href="#L95" title="Tame_table.set_lpvalue">set_lpvalue</a></li>
+<li class="k-value"><a href="#L102" title="Tame_table.init_lpvalue">init_lpvalue</a></li>
+<li class="k-value"><a href="#L111" title="Tame_table.fpqr">fpqr</a></li>
+<li class="k-value"><a href="#L113" title="Tame_table.fpq">fpq</a></li>
+<li class="k-value"><a href="#L119" title="Tame_table.filter1">filter1</a></li>
+<li class="k-value"><a href="#L129" title="Tame_table.graph_control_unfound_b">graph_control_unfound_b</a></li>
+<li class="k-value"><a href="#L140" title="Tame_table.filter2">filter2</a></li>
+<li class="k-value"><a href="#L145" title="Tame_table.known_exceptions">known_exceptions</a></li>
+<li class="k-value"><a href="#L148" title="Tame_table.filter3">filter3</a></li>
+<li class="k-value"><a href="#L150" title="Tame_table.tame_table_lp_data">tame_table_lp_data</a></li>
+<li class="k-value"><a href="#L152" title="Tame_table.tame_table_b_info">tame_table_b_info</a></li>
+<li class="k-value"><a href="#L159" title="Tame_table.pqrvalues">pqrvalues</a></li>
+<li class="k-value"><a href="#L164" title="Tame_table.badvalues_a">badvalues_a</a></li>
+<li class="k-value"><a href="#L175" title="Tame_table.filter_a">filter_a</a></li>
+<li class="k-value"><a href="#L177" title="Tame_table.tame_table_a_info">tame_table_a_info</a></li>
+<li class="k-value"><a href="#L182" title="Tame_table.execute">execute</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../text_formalization/build/strictbuild.hl.html">build/strictbuild.hl</a></li><li><a href="../../formal_lp/glpk/glpk_link.ml.html">../formal_lp/glpk/glpk_link.ml</a></li><li><a href="../graph_generator/graph_control.hl.html">../informal_code/graph_generator/graph_control.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="189"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - GLPK                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Linear Programming, AMPL format (non-formal)    *)</c>
+<c>(* Chapter:Tame Hypermap                          *)</c>
+<c>(* Lemma: KCBLRQC (Tame Table B) *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-06-14                            *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(*
+
+The model considers nodes of type (p,q,0) and computes
+the constants b(p,q).
+
+It also computes the constant a(5,0,1).
+
+*)</c>
+
+<a s=0>flyspeck_needs</a> <a href="../../text_formalization/build/strictbuild.hl.html"><g>"build/strictbuild.hl"</g></a>;;
+<a s=0>flyspeck_needs</a> <a href="../../formal_lp/glpk/glpk_link.ml.html"><g>"../formal_lp/glpk/glpk_link.ml"</g></a>;;
+<a s=0>flyspeck_needs</a> <a href="../graph_generator/graph_control.hl.html"><g>"../informal_code/graph_generator/graph_control.hl"</g></a>;;
+
+<k>module</k> <d s=1>Tame_table</d> = <k>struct</k>
+
+  <k>let</k> <d s=2>squander_target</d> = <a s=3>Graph_control</a>.flyspeck_properties_2014.Graph_control.squander_target;;
+  <k>let</k> <d s=4>table_weight_d</d> = <a s=3>Graph_control</a>.flyspeck_properties_2014.Graph_control.table_weight_d;;
+  <k>let</k> <d s=5>table_weight_a</d> = <a s=3>Graph_control</a>.flyspeck_properties_2014.Graph_control.table_weight_a;;
+  <k>let</k> <d s=6>table_weight_b</d> = <a s=3>Graph_control</a>.flyspeck_properties_2014.Graph_control.table_weight_b;;
+  <k>let</k> <d s=7>node_card_max_at_exceptional_vertex</d> = <a s=3>Graph_control</a>.flyspeck_properties_2014.Graph_control.node_card_max_at_exceptional_vertex;;
+  <k>let</k> <d s=8>fl</d> x = float_of_int <a href="#L31">x</a> /. 10000.0;;
+
+<k>type</k> lptype = Lp_unset
+	      | Lp_infeasible
+	      | Lp_value <k>of</k> float;;
+
+<k>let</k> <d s=9>string_of_lptype</d> t = <k>match</k> <a href="#L37">t</a> <k>with</k>
+    | Lp_infeasible -&gt; <g>"infeasible"</g>
+    | Lp_unset -&gt; <g>"unset"</g>
+    | Lp_value u -&gt; Printf.sprintf <g>"%3.3f"</g> <a href="#L40">u</a>;;
+
+<k>let</k> <k>rec</k> <d s=10>cart</d> b c = <k>match</k> <a href="#L42">b</a> <k>with</k>
+   [] -&gt; []
+  |b::bs -&gt; (<a s=11>map</a> (<k>fun</k> t -&gt; (<a href="#L44">b</a>,<a href="#L44">t</a>)) <a href="#L42">c</a>) @ <a s=10>cart</a> <a href="#L44">bs</a> <a href="#L42">c</a>;;
+
+
+<k>open</k> Str;;
+<k>open</k> List;;
+<k>open</k> <a s=12>Glpk_link</a>;;
+
+<k>let</k> <d s=13>sprintf</d> = Printf.sprintf;;
+
+<k>let</k> <d s=14>glpk_dir</d> = <m c=0>flyspeck_dir</m> ^ <g>"/../glpk"</g>;;
+
+<c>(* external files *)</c>
+<k>let</k> <d s=17>model</d> = <m c=1>glpk_dir</m>^ <g>"/minorlp/tame_table.mod"</g>;;
+<k>let</k> <d s=19>tmpfile</d> = <g>"/tmp/tame_table.dat"</g>;;
+<k>let</k> <d s=20>dumpfile</d> = <g>"/tmp/tmp.out"</g>;;
+
+<k>type</k> node_type = 
+  { 
+    <k>mutable</k> lpvalue : lptype;
+    <m c=2>p</m> : int;
+    q : int;
+    <a s=23>r</a> : int;
+  };;
+
+<c>(* the initial configuration always has a quarter at 0 *)</c>
+<k>let</k> <d s=24>mk_node</d> p q r = 
+ {
+  <a href="#L69">p</a> = <a href="#L69">p</a>;
+  <a href="#L69">q</a> = <a href="#L69">q</a>;
+  <a href="#L69">r</a> = <a href="#L69">r</a>;
+  lpvalue = Lp_unset
+ };;
+
+<k>let</k> <d s=25>string_of_node</d> t = 
+  Printf.sprintf <g>"%d %d %d %s"</g> t.p t.q t.r (<a s=9>string_of_lptype</a> t.lpvalue);;
+
+<k>let</k> <d s=26>ampl_of_nt</d> outs nt = 
+  <k>let</k> pr = <m c=3>sprintf</m> <k>in</k>
+  <k>let</k> j = String.concat <g>"\n"</g> [
+    <a href="#L81">pr</a><g>"param p := %d;"</g> nt.p;
+    <a href="#L81">pr</a><g>"param q := %d;"</g> nt.q;
+    <a href="#L81">pr</a><g>"param r := %d;\n"</g> nt.r;
+   ] <k>in</k>
+    Printf.fprintf <a href="#L80">outs</a> <g>"%s"</g> <a href="#L82">j</a>;;  
+
+<k>let</k> <d s=28>test</d>() = 
+  <k>let</k> nt = <a s=24>mk_node</a> 3 3 0 <k>in</k>
+    <a s=29>display_ampl</a> <a s=19>tmpfile</a> <a s=26>ampl_of_nt</a> <a href="#L90">nt</a>;;
+
+<c>(* running of branch in glpsol *)</c>
+
+<k>let</k> <d s=30>set_lpvalue</d> nt (f,r) = <c>(* side effects *)</c>
+  <k>let</k> _ = 
+    <k>if</k> (List.length <a href="#L95">f</a> &gt; 0) <k>then</k> nt.lpvalue &lt;- Lp_infeasible
+    <k>else</k> <k>if</k> (List.length <a href="#L95">r</a> = 1) <k>then</k> nt.lpvalue &lt;- Lp_value  (float_of_string(<a s=31>hd</a> <a href="#L95">r</a>))
+    <k>else</k> nt.lpvalue &lt;- Lp_unset <k>in</k>
+    <a href="#L95">nt</a>;;
+
+<k>let</k> <d s=32>init_lpvalue</d> nt = 
+  <k>let</k> _ = <k>match</k> nt.lpvalue <k>with</k>
+  | Lp_unset -&gt; (<a s=30>set_lpvalue</a> <a href="#L102">nt</a> (<a s=33>solve_branch_f</a> <a s=17>model</a> <a s=20>dumpfile</a> <g>"tausum"</g> <a s=26>ampl_of_nt</a> <a href="#L102">nt</a>))
+  |  _ -&gt; <a href="#L102">nt</a> <k>in</k>
+  <k>let</k> _ = <a s=34>report</a> (<a s=25>string_of_node</a> <a href="#L102">nt</a>) <k>in</k>
+    <a href="#L102">nt</a>;;
+
+<c>(* display_ampl tmpfile ampl_of_nt (mk_node 5 0 0);; *)</c>
+
+<k>let</k> <d s=35>fpqr</d> ((p,q),r) = <a s=32>init_lpvalue</a> (<a s=24>mk_node</a> <a href="#L111">p</a> <a href="#L111">q</a> <a href="#L111">r</a>);;
+
+<k>let</k> <d s=36>fpq</d> (p,q) = <a s=35>fpqr</a>((<a href="#L113">p</a>,<a href="#L113">q</a>),0);;
+
+<c>(* solve_branch_f model dumpfile "tausum" ampl_of_nt (mk_node 3 4 0);; *)</c>
+
+<c>(* Each exception region contributes at least tame_table_d_5 *)</c>
+
+<k>let</k> <d s=37>filter1</d> = 
+  <k>let</k> target_ub = 1.542 <k>in</k>
+  <k>let</k> _ = <a href="#L120">target_ub</a> &gt; <a s=8>fl</a> <a s=2>squander_target</a> <k>or</k> failwith <g>"bad target value"</g> <k>in</k>
+  <k>let</k> tame_table_d_5 = 0.4818 <k>in</k>
+  <k>let</k> _ = <a href="#L122">tame_table_d_5</a> &lt; <a s=8>fl</a> (List.nth <a s=4>table_weight_d</a> 5) <k>or</k> failwith <g>"bad d5 value"</g> <k>in</k>
+  <a s=38>filter</a> (<k>fun</k> t -&gt; <k>match</k> t.lpvalue <k>with</k>
+	      Lp_infeasible -&gt; <k>false</k>
+	    | Lp_unset -&gt; <k>true</k>
+	    | Lp_value s -&gt; (<a href="#L127">s</a> +. float_of_int t.r *. <a href="#L122">tame_table_d_5</a> &lt; <a href="#L120">target_ub</a>));;
+
+<k>let</k> <d s=39>graph_control_unfound_b</d> (t:node_type  ) = <k>match</k> (t.lpvalue) <k>with</k>
+  | Lp_value u -&gt;
+      (<k>try</k> (
+	 <k>let</k> eps = 1.0e-10 <k>in</k> <c>(* allow roundoff error *)</c>
+	 <k>let</k> (_,_,v) = List.find (<k>fun</k> (a,b,_) -&gt; (<a href="#L133">a</a>=t.p &amp;&amp; <a href="#L133">b</a> = t.q)) <a s=6>table_weight_b</a> <k>in</k>
+	   <a href="#L130">u</a> +. <a href="#L132">eps</a> &lt;= <a s=8>fl</a> <a href="#L133">v</a>
+      )
+      <k>with</k> Not_found -&gt; <k>true</k>)
+  | _ -&gt; <k>true</k>
+  ;;
+
+<k>let</k> <d s=40>filter2</d> = <a s=38>filter</a> <a s=39>graph_control_unfound_b</a>;;
+
+<c>(* The case (p,q,r) = (0,2,0) is rejected by the convexity hypothesis. *)</c>
+<c>(* The case (p,q,r) = (5,0,0) is done with calculation 4652969746 *)</c>
+
+<k>let</k> <d s=41>known_exceptions</d> (t:node_type) = 
+  not((t.p = 0 &amp;&amp; t.q = 2 &amp;&amp; t.r = 0) <k>or</k> (t.p = 5 &amp;&amp; t.q = 0 &amp;&amp; t.r = 0));;
+
+<k>let</k> <d s=42>filter3</d> = <a s=38>filter</a> <a s=41>known_exceptions</a>;;
+
+<k>let</k> <d s=43>tame_table_lp_data</d>() = (<a s=11>map</a> <a s=36>fpq</a> (<a s=10>cart</a>  (0<m c=4>--</m>10) (0<m c=4>--</m>10)));;
+
+<k>let</k> <d s=46>tame_table_b_info</d>() = 
+  <k>let</k> n = <a s=42>filter3</a> (<a s=40>filter2</a> (<a s=37>filter1</a> (<a s=43>tame_table_lp_data</a>()))) <k>in</k>
+    <k>if</k> (List.length <a href="#L153">n</a> = 0) <k>then</k> <g>"All b table values have been accounted for in informal lp tests (ignoring 0,2,0 and 5,0,0)"</g>
+    <k>else</k> <g>"Unaccounted for b values: \n"</g> ^ String.concat <g>"\n"</g> (List.map <a s=25>string_of_node</a> <a href="#L153">n</a>);;
+
+<c>(* If r &gt;= 4, then the dihedral sum is greater than 2 Pi *)</c>
+
+<k>let</k> <d s=47>pqrvalues</d>  =
+  <k>let</k> a =  (<a s=10>cart</a> (<a s=10>cart</a>  (0<m c=4>--</m>6)  (0<m c=4>--</m>6)) (1<m c=4>--</m>3)) <k>in</k>
+  <a s=38>filter</a> (<k>fun</k> ((p,q),r) -&gt; (<a href="#L161">p</a>+<a href="#L161">q</a>+<a href="#L161">r</a>=6)) <a href="#L160">a</a>;;
+     
+
+<k>let</k> <d s=48>badvalues_a</d> (t:node_type) = <k>match</k> (t.lpvalue) <k>with</k>
+  | Lp_value u -&gt;
+      (<k>try</k> (
+	 <k>let</k> eps = 1.0e-10 <k>in</k> <c>(* allow roundoff error *)</c>
+	 <k>let</k> (_,v) = List.find (<k>fun</k> (a,_) -&gt; (<a href="#L168">a</a>=t.p &amp;&amp; (6-<a href="#L168">a</a>) = t.q + t.r)) <a s=5>table_weight_a</a> <k>in</k>
+	   <a href="#L165">u</a> +. <a href="#L167">eps</a> &lt;= <a s=8>fl</a> <a href="#L168">v</a>
+      )
+      <k>with</k> Not_found -&gt; <k>true</k>)
+  | _ -&gt; <k>true</k>
+  ;;
+
+<k>let</k> <d s=49>filter_a</d> = <a s=38>filter</a> <a s=48>badvalues_a</a>;;
+
+<k>let</k> <d s=50>tame_table_a_info</d>() = 
+  <k>let</k> n =  <a s=49>filter_a</a> (<a s=37>filter1</a> (<a s=11>map</a> <a s=35>fpqr</a> <a s=47>pqrvalues</a> )) <k>in</k>
+    <k>if</k> (List.length <a href="#L178">n</a> = 0) <k>then</k> <g>"All a table values have been accounted for in informal lp tests"</g>
+    <k>else</k> <g>"Unaccounted for a values: \n"</g> ^ String.concat <g>"\n"</g> (List.map <a s=25>string_of_node</a> <a href="#L178">n</a>);;
+
+<k>let</k> <d s=51>execute</d>() =
+  <k>let</k> s = String.concat <g>"\n"</g> [<a s=46>tame_table_b_info</a>();<a s=50>tame_table_a_info</a>()] <k>in</k>
+  <k>let</k> _ = <a s=34>report</a> <a href="#L183">s</a> <k>in</k>
+    <a href="#L183">s</a>;;
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../../text_formalization/build/strictbuild.hl.html"],[66,""],[62,"../graph_generator/graph_control.hl.html"],[493,"../../../hol-light/lib.ml.html"],[16,"../../formal_lp/glpk/glpk_link.ml.html"],[19,"../../formal_lp/glpk/lpproc.ml.html"],[485,"../../../hol-light/hol_loader.ml.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,24,0],[1,26,1],[2,11,0],[1,27,2],[1,28,3],[1,29,4],[1,30,5],[1,31,6],[1,37,7],[1,42,8],[3,48,12],[4,16,0],[1,51,9],[1,53,10],[5,42,1],[0,26,0],[1,56,11],[5,47,3],[1,57,12],[1,58,13],[6,51,6],[7,988,125],[7,936,120],[1,69,14],[1,77,15],[1,80,16],[4,33,1],[1,89,17],[4,189,24],[1,95,18],[3,38,10],[1,102,19],[4,214,27],[3,436,80],[1,111,20],[1,113,21],[1,119,22],[3,215,38],[1,129,23],[1,140,24],[1,145,25],[1,148,26],[1,150,27],[3,188,33],[4,59,7],[1,152,28],[1,159,29],[1,164,30],[1,175,31],[1,177,32],[1,182,33]];window.HOLDOC_SETS=[[15,16],[14,18],[21,22],[13,27],[44,45]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

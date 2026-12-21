@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/tactics.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/tactics.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/tactics.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-module"><a href="#L9" title="Tactics">Tactics</a></li>
+<li class="k-value"><a href="#L13" title="Tactics.ASM_STRIP_TAC">ASM_STRIP_TAC</a></li>
+<li class="k-value"><a href="#L18" title="Tactics.FIRST_RULE_ASSUM">FIRST_RULE_ASSUM</a></li>
+<li class="k-value"><a href="#L20" title="Tactics.FIRST_RULE_X_ASSUM">FIRST_RULE_X_ASSUM</a></li>
+<li class="k-value"><a href="#L24" title="Tactics.INDUCT_SPEC_TAC">INDUCT_SPEC_TAC</a></li>
+<li class="k-value"><a href="#L39" title="Tactics.select_thm">select_thm</a></li>
+<li class="k-value"><a href="#L47" title="Tactics.SELECT_EXIST">SELECT_EXIST</a></li>
+<li class="k-value"><a href="#L59" title="Tactics.SELECT_THM">SELECT_THM</a></li>
+<li class="k-value"><a href="#L63" title="Tactics.SELECT_TAC">SELECT_TAC</a></li>
+<li class="k-theorem"><a href="#L96" title="Tactics.WELLDEFINED_FUNCTION_1">WELLDEFINED_FUNCTION_1</a></li>
+<li class="k-value"><a href="#L104" title="Tactics.WELLDEFINED_FUNCTION_1P">WELLDEFINED_FUNCTION_1P</a></li>
+<li class="k-value"><a href="#L116" title="Tactics.WELLDEFINED_FUNCTION_2b">WELLDEFINED_FUNCTION_2b</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../jordan/misc_defs_and_lemmas.hl.html">text_formalization/jordan/misc_defs_and_lemmas.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="vukhacky_tactics.hl.html">text_formalization/general/vukhacky_tactics.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="129"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Lemma: General Tactics                                                     *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-16                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>module</k> <d s=0>Tactics</d> = <k>struct</k>
+
+<c>(* ASSUMPTION LISTS *)</c>
+
+<k>let</k> <d s=1>ASM_STRIP_TAC</d> = 
+   <a s=2>FIRST</a>[<a s=3>FIRST_X_ASSUM</a> <a s=4>CHOOSE_TAC</a>;
+   <a s=3>FIRST_X_ASSUM</a> (<a s=5>CONJUNCTS_THEN</a> <a s=6>ASSUME_TAC</a>);
+	];;
+
+<k>let</k> <d s=7>FIRST_RULE_ASSUM</d> rule ttc = <a s=8>FIRST_ASSUM</a> (<a href="#L18">ttc</a> <a s=9>o</a> <a href="#L18">rule</a> );;
+
+<k>let</k> <d s=10>FIRST_RULE_X_ASSUM</d> rule ttc = <a s=3>FIRST_X_ASSUM</a> (<a href="#L20">ttc</a> <a s=9>o</a> <a href="#L20">rule</a> );;
+
+<c>(* INDUCTION *)</c>
+
+<k>let</k> <d s=11>INDUCT_SPEC_TAC</d> vn = 
+  <k>let</k> v = <a s=12>mk_var</a> (<a href="#L24">vn</a>,<t>`:nat`</t>) <k>in</k>
+  <a s=13>SPEC_TAC</a> (<a href="#L25">v</a>,<a href="#L25">v</a>) <a s=14>THEN</a> <a s=15>INDUCT_TAC</a>;;
+
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* SELECT ELIMINATION.
+   SELECT_TAC should work whenever there is a single predicate selected.
+   Something more sophisticated might be needed when there
+   is (@)A and (@)B
+   in the same formula.
+   Useful for proving statements such as  `1 + (@x. (x=3)) = 4` *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+<c>(* spec form of SELECT_AX *)</c>
+<k>let</k> <d s=16>select_thm</d> select_fn select_exist =
+  <a s=17>BETA_RULE</a> (<a s=18>ISPECL</a> [<a href="#L39">select_fn</a>;<a href="#L39">select_exist</a>]
+             <a s=19>SELECT_AX</a>);;
+
+<c>(* example *)</c>
+<a s=16>select_thm</a>
+    <t>`\<v>m</v>. (X:num-&gt;bool) <v>m</v> <a s=20>/\</a> (<a s=21>!</a><v>n</v>. X <v>n</v> <a s=22>==&gt;</a> <v>m</v> <m c=0>&lt;=</m> <v>n</v>)`</t> <t>`n:num`</t>;;
+
+<k>let</k> <d s=26>SELECT_EXIST</d> = <m c=1>prove_by_refinement</m>(
+  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) <v>Q</v>. (<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=20>/\</a> (<a s=21>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=22>==&gt;</a> <v>Q</v> <v>t</v>)) <a s=22>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>,
+  <c>(* {{{ proof *)</c>
+
+  [
+  <a s=30>REPEAT</a> <a s=31>STRIP_TAC</a>;
+  <a s=6>ASSUME_TAC</a> (<a s=18>ISPECL</a>[<t>`P:(A-&gt;bool)`</t>;<t>`y:A`</t>] <a s=19>SELECT_AX</a>);
+  <a s=32>ASM_MESON_TAC</a>[];
+  ]);;
+
+  <c>(* }}} *)</c>
+
+<k>let</k> <d s=33>SELECT_THM</d> = <m c=2>MESON</m>[<a s=26>SELECT_EXIST</a>]
+  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) <v>Q</v>. (((<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>) <a s=22>==&gt;</a> (<a s=21>!</a><v>t</v>. (<v>P</v> <v>t</v> <a s=22>==&gt;</a> <v>Q</v> <v>t</v>))) <a s=20>/\</a> ((<a s=37>~</a>(<a s=29>?</a><v>y</v>. <v>P</v> <v>y</v>)) <a s=22>==&gt;</a>
+     (<a s=21>!</a><v>t</v>. <v>Q</v> <v>t</v>))) <a s=22>==&gt;</a> <v>Q</v> ((@) <v>P</v>)`</t>;;
+
+<k>let</k> <d s=38>SELECT_TAC</d>  =
+  <k>let</k> unbeta = <m c=3>prove</m>(
+  <t>`<a s=21>!</a>(<v>P</v>:A-&gt;bool) (<v>Q</v>:A-&gt;bool). (<v>Q</v> ((@) <v>P</v>)) &lt;=&gt; (\<v>t</v>. <v>Q</v> <v>t</v>) ((@) <v>P</v>)`</t>,<a s=42>MESON_TAC</a>[]) <k>in</k>
+  <k>let</k> unbeta_tac = <a s=43>CONV_TAC</a> (<a s=44>HIGHER_REWRITE_CONV</a>[<a href="#L64">unbeta</a>] <k>true</k>) <k>in</k>
+  <a href="#L66">unbeta_tac</a> <a s=14>THEN</a> (<a s=45>MATCH_MP_TAC</a> <a s=33>SELECT_THM</a>) <a s=14>THEN</a> <a s=46>BETA_TAC</a> <a s=14>THEN</a> 
+  <a s=30>REPEAT</a> <a s=31>STRIP_TAC</a>;;
+
+<c>(* PATTERNS *)</c>
+
+<c>(* let (PAT_MATCH:term list -&gt; (string*thm) -&gt; bool) = fun pat sth -&gt;
+  not(search_thml (term_match[]) pat [sth] = []);;
+
+let (PAT_TAC2:tactic -&gt; tactic -&gt; term list -&gt; (string * thm) -&gt; tactic)  = fun tac1 tac2 pat sth -&gt; if PAT_MATCH pat sth then tac1 else tac2;;
+
+let (PAT_TAC:term list -&gt; (string * thm) -&gt; tactic)  = 
+  PAT_TAC2 ALL_TAC NO_TAC;;
+
+let (FIRST_PAT_ASSUM: term list -&gt; thm_tactic -&gt; tactic) =
+  fun pat ttac gl -&gt; tryfind (fun sth -&gt; (PAT_TAC pat sth THEN ttac (snd sth)) gl) (goal_asms gl);;
+
+let (FIRST_PAT_X_ASSUM:term list -&gt; thm_tactic -&gt; tactic) =
+  fun pat ttac -&gt;
+    FIRST_PAT_ASSUM pat (fun th -&gt; UNDISCH_THEN (concl th) ttac);;
+
+let (EVERY_PAT_ASSUM:term list -&gt; thm_tactic -&gt; tactic) = 
+  fun pat ttac gl -&gt; 
+    let rl = map snd (filter (PAT_MATCH pat) (goal_asms gl)) in 
+    let tacl = map ttac rl in  
+      EVERY tacl gl;; *)</c>
+
+<c>(* Well defined functions *)</c>
+
+<c>(* Harrison's lemma *)</c>
+<k>let</k> <d s=47>WELLDEFINED_FUNCTION_1</d> = <m c=3>prove</m>
+ (<t>`(<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>x</v>:A. <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=21>!</a><v>x</v> <v>x'</v>. s <v>x</v> = s <v>x'</v> <a s=22>==&gt;</a> t <v>x</v> = t <v>x'</v>)`</t>,
+  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a> <a s=14>THEN</a>
+  <m c=4>EXISTS_TAC</m> <t>`<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>y</v>. <a s=21>!</a><v>x</v>:A. s <v>x</v> = <v>y</v> <a s=22>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t> <a s=14>THEN</a> 
+  <a s=51>CONJ_TAC</a> <a s=52>THENL</a>
+   [<a s=42>MESON_TAC</a>[]; <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>] <a s=14>THEN</a> 
+  <a s=42>MESON_TAC</a>[]]);;
+
+<k>let</k> <d s=56>WELLDEFINED_FUNCTION_1P</d> = <m c=1>prove_by_refinement</m>
+ (<t>`<a s=21>!</a><v>P</v>. ((<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>x</v>:A. <v>P</v> <v>x</v> <a s=22>==&gt;</a> <v>f</v>(s <v>x</v>) = t <v>x</v>) &lt;=&gt; (<a s=21>!</a><v>x</v> <v>x'</v>. <v>P</v> <v>x</v> <a s=20>/\</a> <v>P</v> <v>x'</v> <a s=20>/\</a> s <v>x</v> = s <v>x'</v> <a s=22>==&gt;</a> t <v>x</v> = t <v>x'</v>))`</t>,
+[
+  <a s=57>GEN_TAC</a>;
+  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a>;
+  <m c=4>EXISTS_TAC</m> <t>`<a s=29>?</a><v>f</v>:B-&gt;C. <a s=21>!</a><v>y</v>. <a s=21>!</a><v>x</v>:A. P <v>x</v> <a s=20>/\</a> s <v>x</v> = <v>y</v> <a s=22>==&gt;</a> <v>f</v> <v>y</v> = t <v>x</v>`</t>;
+  <a s=51>CONJ_TAC</a>;
+    (<a s=42>MESON_TAC</a>[]);
+  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>];
+  (<a s=42>MESON_TAC</a>[])
+]);;
+
+<k>let</k> <d s=58>WELLDEFINED_FUNCTION_2b</d> = <m c=1>prove_by_refinement</m>(
+<t>`(<a s=29>?</a><v>f</v>:C-&gt;D. (<a s=21>!</a><v>x</v>:A y:B. P <v>x</v> y <a s=22>==&gt;</a> <v>f</v>(s <v>x</v> y) = t <v>x</v> y)) &lt;=&gt; 
+   (<a s=21>!</a><v>x</v> <v>x'</v> <v>y</v> <v>y'</v>. (P <v>x</v> <v>y</v> <a s=20>/\</a> P <v>x'</v> <v>y'</v> <a s=20>/\</a> (s <v>x</v> <v>y</v> = s <v>x'</v> <v>y'</v>)) <a s=22>==&gt;</a> t <v>x</v> <v>y</v> = t <v>x'</v> <v>y'</v>)`</t>,
+[
+  <a s=45>MATCH_MP_TAC</a> <a s=48>EQ_TRANS</a> ;
+  <m c=4>EXISTS_TAC</m>  <t>`<a s=29>?</a><v>f</v>:C-&gt;D. <a s=21>!</a><v>z</v>. <a s=21>!</a><v>x</v>:A y:B. ((P <v>x</v> y) <a s=20>/\</a> (s <v>x</v> y = <v>z</v>)) <a s=22>==&gt;</a> <v>f</v> <v>z</v> = t <v>x</v> y`</t>;
+  <a s=51>CONJ_TAC</a>;
+  <a s=42>MESON_TAC</a>[];
+  <a s=53>REWRITE_TAC</a>[<a s=54>GSYM</a> <a s=55>SKOLEM_THM</a>];
+  <a s=42>MESON_TAC</a>[];
+]);;
+
+
+ <k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[121,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[502,"../../../hol-light/nums.ml.html"],[475,"../../../hol-light/equal.ml.html"],[465,"../../../hol-light/bool.ml.html"],[471,"../../../hol-light/class.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[498,"../../../hol-light/meson.ml.html"],[474,"../../../hol-light/drule.ml.html"],[519,"../../../hol-light/theorems.ml.html"],[514,"../../../hol-light/simp.ml.html"]];window.HOLDOC_SYMBOLS=[[0,9,0],[0,13,1],[1,189,18],[1,698,91],[1,528,66],[1,629,76],[1,249,32],[0,18,2],[1,273,38],[2,28,7],[0,20,3],[0,24,4],[3,257,24],[1,466,61],[1,134,8],[4,165,21],[0,39,5],[5,371,42],[6,294,36],[7,53,7],[6,98,68],[6,244,70],[6,159,69],[8,75,564],[9,274,273],[10,44795,2797],[0,47,6],[11,151,23],[12,5,1],[6,326,71],[1,183,16],[1,688,89],[13,979,70],[0,59,7],[13,987,72],[11,153,25],[12,7,3],[6,429,74],[0,63,8],[1,907,115],[11,150,22],[12,4,0],[13,981,71],[1,350,46],[14,520,18],[1,582,73],[1,410,55],[0,96,9],[15,33,4],[1,474,64],[11,256,44],[1,538,67],[1,134,9],[16,666,55],[5,373,43],[7,418,57],[0,104,10],[1,518,65],[0,116,11]];window.HOLDOC_SETS=[[23,24,25],[27,28],[34,35,36],[39,40,41],[49,50]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

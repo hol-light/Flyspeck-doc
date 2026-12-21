@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/graph_generator/graph_control.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/graph_generator/graph_control.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/graph_generator/graph_control.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (29)</summary><ul class="outline"><li class="k-module"><a href="#L11" title="Graph_control">Graph_control</a></li>
+<li class="k-value"><a href="#L13" title="Graph_control.graph_dir">graph_dir</a></li>
+<li class="k-value"><a href="#L14" title="Graph_control.graph_src">graph_src</a></li>
+<li class="k-value"><a href="#L15" title="Graph_control.graph_classes">graph_classes</a></li>
+<li class="k-value"><a href="#L17" title="Graph_control.graph_out">graph_out</a></li>
+<li class="k-value"><a href="#L18" title="Graph_control.render_out">render_out</a></li>
+<li class="k-value"><a href="#L21" title="Graph_control.tmp_graph_properties">tmp_graph_properties</a></li>
+<li class="k-value"><a href="#L26" title="Graph_control.output_filestring">output_filestring</a></li>
+<li class="k-value"><a href="#L53" title="Graph_control.string_of_properties">string_of_properties</a></li>
+<li class="k-value"><a href="#L78" title="Graph_control.old_flyspeck_properties">old_flyspeck_properties</a></li>
+<li class="k-value"><a href="#L105" title="Graph_control.flyspeck_properties_2014">flyspeck_properties_2014</a></li>
+<li class="k-value"><a href="#L130" title="Graph_control.bauer_nipkow_deprecated_properties">bauer_nipkow_deprecated_properties</a></li>
+<li class="k-value"><a href="#L155" title="Graph_control.kepler98_deprecated_properties">kepler98_deprecated_properties</a></li>
+<li class="k-value"><a href="#L177" title="Graph_control.fejes_toth_contact_conjecture_properties">fejes_toth_contact_conjecture_properties</a></li>
+<li class="k-value"><a href="#L197" title="Graph_control.mclaughlin_dodecaheral_conjecture_properties">mclaughlin_dodecaheral_conjecture_properties</a></li>
+<li class="k-value"><a href="#L222" title="Graph_control.set_prop_file">set_prop_file</a></li>
+<li class="k-value"><a href="#L225" title="Graph_control.compile">compile</a></li>
+<li class="k-value"><a href="#L228" title="Graph_control.execute">execute</a></li>
+<li class="k-value"><a href="#L231" title="Graph_control.run">run</a></li>
+<li class="k-value"><a href="#L239" title="Graph_control.compile_render">compile_render</a></li>
+<li class="k-value"><a href="#L242" title="Graph_control.compile_gentikz">compile_gentikz</a></li>
+<li class="k-value"><a href="#L245" title="Graph_control.execute_render">execute_render</a></li>
+<li class="k-value"><a href="#L249" title="Graph_control.execute_g">execute_g</a></li>
+<li class="k-value"><a href="#L253" title="Graph_control.execute_gendot">execute_gendot</a></li>
+<li class="k-value"><a href="#L255" title="Graph_control.execute_gentikz">execute_gentikz</a></li>
+<li class="k-value"><a href="#L257" title="Graph_control.example_graph">example_graph</a></li>
+<li class="k-value"><a href="#L259" title="Graph_control.example_render">example_render</a></li>
+<li class="k-value"><a href="#L263" title="Graph_control.example_gentikz">example_gentikz</a></li>
+<li class="k-value"><a href="#L267" title="Graph_control.execute">execute</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../linear_program/tame_table.ml.html">informal_code/linear_program/tame_table.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="273"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - CODE FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Software: Graph Generator                                                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-09-28                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* Code to control the graph generator *)</c>
+
+<k>module</k> <d s=0>Graph_control</d> = <k>struct</k>
+
+<k>let</k> <d s=1>graph_dir</d> = <m c=0>flyspeck_dir</m> ^ <g>"/../graph_generator"</g>;;
+<k>let</k> <d s=4>graph_src</d> = <a s=1>graph_dir</a> ^ <g>"/src"</g>;;
+<k>let</k> <d s=5>graph_classes</d> = <a s=1>graph_dir</a> ^ <g>"/classes"</g>;;
+
+<k>let</k> <d s=6>graph_out</d> = Filename.temp_file <g>"graph_out"</g> <g>".txt"</g>;;
+<k>let</k> <d s=7>render_out</d> = Filename.temp_file <g>"render_out"</g> <g>".txt"</g>;;
+
+<c>(* let tmp_graph_properties = Filename.temp_file "graph" ".properties";; *)</c>
+<k>let</k> <d s=8>tmp_graph_properties</d> = <g>"/tmp/graph.properties"</g>;;  
+<c>(* This file is hard-wired into java code *)</c>
+
+<c>(* duplicated code *)</c>
+
+<k>let</k> <d s=9>output_filestring</d> tmpfile a = 
+  <k>let</k> outs = open_out <a href="#L26">tmpfile</a> <k>in</k>
+  <k>let</k> _ = <k>try</k> (Printf.fprintf <a href="#L27">outs</a> <g>"%s"</g> <a href="#L26">a</a>) 
+  <k>with</k> _ <k>as</k> t -&gt; (close_out <a href="#L27">outs</a>; raise <a href="#L29">t</a>) <k>in</k>
+   close_out <a href="#L27">outs</a> ;;
+
+<c>(* duplicated code *)</c>
+
+<k>type</k> graph_generator_properties = 
+  { 
+    properties_id : string;
+    ignore_archive : bool;
+    exclude_degree2 : bool;
+    exclude_pent_qrtet : bool;
+    exclude_2_in_quad : bool;
+    exclude_1_in_tri : bool;
+    vertex_count_min : int;
+    vertex_count_max : int;
+    node_card_max : int;
+    node_card_max_at_exceptional_vertex : int;
+    squander_target : int;
+    score_target : int;
+    table_weight_d : int list;
+    table_weight_a : (int*int) list;
+    table_weight_b : (int*int*int) list;
+  };;  
+
+<k>let</k> <d s=10>string_of_properties</d> (x:graph_generator_properties) =
+  <k>let</k> p = Printf.sprintf <k>in</k>
+  <k>let</k> b t = <k>if</k> <a href="#L55">t</a> <k>then</k> <g>"true"</g> <k>else</k> <g>"false"</g> <k>in</k>
+  <k>let</k> weightd = <a s=11>zip</a> (0<a s=12>--</a> (List.length x.table_weight_d -1)) (x.table_weight_d) <k>in</k>
+    String.concat <g>"\n"</g>
+      ([
+	 <a href="#L54">p</a><g>"#This properties files is machine generated"</g>;
+	 <a href="#L54">p</a><g>"#Graph Generator %s"</g> (<a s=13>flyspeck_version</a>());
+	 <a href="#L54">p</a><g>"#Properties file: %s"</g> (x.properties_id);
+	 <a href="#L54">p</a><g>"ignoreArchive=%s"</g> (<a href="#L55">b</a> x.ignore_archive);
+	 <a href="#L54">p</a><g>"excludeDegree2=%s"</g> (<a href="#L55">b</a> x.exclude_degree2);
+	 <a href="#L54">p</a><g>"excludePentQRTet=%s"</g> (<a href="#L55">b</a> x.exclude_pent_qrtet);
+	 <a href="#L54">p</a><g>"exclude2inQuad=%s"</g> (<a href="#L55">b</a> x.exclude_2_in_quad);
+	 <a href="#L54">p</a><g>"exclude1inTri=%s"</g> (<a href="#L55">b</a> x.exclude_1_in_tri);
+	 <a href="#L54">p</a><g>"vertexCountMin=%d"</g> x.vertex_count_min;
+	 <a href="#L54">p</a><g>"vertexCountMax=%d"</g> x.vertex_count_max;
+	 <a href="#L54">p</a><g>"nodeCardMax=%d"</g> x.node_card_max;
+	 <a href="#L54">p</a><g>"nodeCardMaxAtExceptionalVertex=%d"</g> x.node_card_max_at_exceptional_vertex;
+	 <a href="#L54">p</a><g>"squanderTarget=%d"</g> x.squander_target;
+	 <a href="#L54">p</a><g>"scoreTarget=%d"</g> x.score_target;
+	 (String.concat <g>"\n"</g> (List.map (<k>fun</k> (m,n) -&gt; <a href="#L54">p</a><g>"tableWeightD%d=%d"</g> <a href="#L73">m</a> <a href="#L73">n</a>) <a href="#L56">weightd</a>));
+	 (String.concat <g>"\n"</g> (List.map (<k>fun</k> (m,n) -&gt; <a href="#L54">p</a><g>"tableWeightA%d=%d"</g> <a href="#L74">m</a> <a href="#L74">n</a>) x.table_weight_a));
+	 (String.concat <g>"\n"</g> (List.map (<k>fun</k> (a,b,v) -&gt; <a href="#L54">p</a><g>"tableWeightB%d%d=%d"</g> <a href="#L75">a</a> <a href="#L75">b</a> <a href="#L75">v</a>) x.table_weight_b))
+       ]);;
+
+<k>let</k> <d s=14>old_flyspeck_properties</d> = 
+  {
+    properties_id = <g>"old flyspeck properties"</g>;
+    ignore_archive=<k>true</k>;
+    exclude_degree2=<k>true</k>;
+    exclude_pent_qrtet=<k>true</k>; <c>(* because degrees must be at least 2 *)</c>
+    exclude_2_in_quad=<k>false</k>;
+    exclude_1_in_tri=<k>false</k>;
+    vertex_count_min=13;
+    vertex_count_max=15;
+    node_card_max=7;
+    node_card_max_at_exceptional_vertex=6;
+    squander_target=15410;
+    score_target= -1;
+    table_weight_d = [0;0;0;0;2060;4819;7120;15410;15410];
+    table_weight_a = [(5,6300)];
+    <c>(* exclude b02 because degrees are at least 3.  
+       b50 is a special calculation *)</c>
+    table_weight_b = [(0,3,6180);(0,4,9700);(1,2,6560);(1,3,6180);
+		      (2,1,7970);(2,2,4120);(2,3,12851);
+		      (3,1,3110);(3,2,8170);(4,0,3470);(4,1,3660);
+		      (5,0,400);(5,1,11360);(6,0,6860);(7,0,14500);];
+  };;
+
+<c>(* Jan 21, 2014.  I make a slight adjustment of parameters to
+   make the real to num rounding work well. *)</c>
+
+<k>let</k> <d s=15>flyspeck_properties_2014</d> =  
+  {
+    properties_id = <g>"flyspeck properties 2014"</g>;
+    ignore_archive=<k>true</k>;
+    exclude_degree2=<k>true</k>;
+    exclude_pent_qrtet=<k>true</k>; <c>(* because degrees must be at least 2 *)</c>
+    exclude_2_in_quad=<k>false</k>;
+    exclude_1_in_tri=<k>false</k>;
+    vertex_count_min=13;
+    vertex_count_max=15;
+    node_card_max=7;
+    node_card_max_at_exceptional_vertex=6;
+    squander_target=15410;
+    score_target= -1;
+    <c>(* 2059 -&gt; 2058 to satisfy a requirement of the Isabelle development. July 2, 2014 *)</c>
+    table_weight_d = [0;0;0;0;<c>(* 2059 *)</c> 2058;4819;7120;15410;15410];
+    table_weight_a = [(5,6295)];
+    <c>(* exclude b02 because degrees are at least 3.  
+       b50 is a special calculation *)</c>
+    table_weight_b = [(0,3,6177);(0,4,9696);(1,2,6557);(1,3,6176);
+		      (2,1,7967);(2,2,4116);(2,3,12846);
+		      (3,1,3106);(3,2,8165);(4,0,3466);(4,1,3655);
+		      (5,0,395);(5,1,11354);(6,0,6854);(7,0,14493);];
+  };;
+
+<k>let</k> <d s=16>bauer_nipkow_deprecated_properties</d> = 
+  {
+    properties_id = <g>"flyspeck properties from the Bauer Nipkow Isabelle classification Fall 2010."</g>^
+      <g>" table_weight_d is out of date in the 7578 entry."</g> ^
+      <g>" This should produce (9,1105,15991,1657) graphs in the pass with n=3,4,5,6, respectively"</g>;
+    ignore_archive=<k>true</k>;
+    exclude_degree2=<k>true</k>;
+    exclude_pent_qrtet=<k>true</k>; <c>(* because degrees must be at least 2 *)</c>
+    exclude_2_in_quad=<k>false</k>;
+    exclude_1_in_tri=<k>false</k>;
+    vertex_count_min=13;
+    vertex_count_max=15;
+    node_card_max=7;
+    node_card_max_at_exceptional_vertex=6;
+    squander_target=15410;
+    score_target= -1;
+    table_weight_d = [0;0;0;0;2060;4819;7578;15410;15410];
+    table_weight_a = [(5,6300)];
+    <c>(* exclude b02 because degrees are at least 3.  b50 is a special calculation *)</c>
+    table_weight_b = [(0,3,6180);(0,4,9700);(1,2,6560);(1,3,6180);
+		      (2,1,7970);(2,2,4120);(2,3,12851);
+		      (3,1,3110);(3,2,8170);(4,0,3470);(4,1,3660);
+		      (5,0,400);(5,1,11360);(6,0,6860);(7,0,14500);];
+  };;
+
+<k>let</k> <d s=17>kepler98_deprecated_properties</d> = 
+  {
+    properties_id = <g>"values from the original 1998 proof of the Kepler conjecture, but relaxed to eliminate score"</g>;
+    ignore_archive=<k>true</k>;
+    exclude_degree2=<k>true</k>;
+    exclude_pent_qrtet=<k>true</k>; 
+    exclude_2_in_quad=<k>true</k>;
+    exclude_1_in_tri=<k>true</k>;
+    vertex_count_min=10;
+    vertex_count_max=100;
+    node_card_max=6;
+    node_card_max_at_exceptional_vertex=5;
+    squander_target=14800;
+    score_target= -1;
+    table_weight_d = [0;0;0;0;2378;4896;7414;9932;10916];
+    table_weight_a = [(3,1400);(4,1500)];
+    table_weight_b = [(0,3,7135);(0,4,10649);(1,2,6950);(1,3,7135);
+		      (2,1,8500);(2,2,4756);(2,3,12981);
+		      (3,1,3642);(3,2,8334);(4,0,4139);(4,1,3781);
+		      (5,0,550);(5,1,11220);(6,0,6339)];
+  };;
+
+<k>let</k> <d s=18>fejes_toth_contact_conjecture_properties</d> = 
+  {
+    properties_id = <g>"Fejes Toth's Contact Conjecture"</g>;
+    ignore_archive=<k>true</k>;
+    exclude_degree2=<k>false</k>;
+    exclude_pent_qrtet=<k>true</k>; 
+    exclude_2_in_quad=<k>true</k>;
+    exclude_1_in_tri=<k>true</k>;
+    vertex_count_min=12;
+    vertex_count_max=12;
+    node_card_max=4;
+    node_card_max_at_exceptional_vertex=4;
+    squander_target=1541;
+    score_target= -1;
+    <c>(* table_weight_d = [0;0;0;0;206;480;756;1031;1306];  change sep 23, 2012 *)</c>
+    table_weight_d = [0;0;0;0;206;476;746;1016;1286]; 
+    table_weight_a = [(0,0);(1,0);(2,0);(3,0)];
+    table_weight_b = [(0,3,618);(1,3,618);(2,2,412)];
+  };;
+
+<k>let</k> <d s=19>mclaughlin_dodecaheral_conjecture_properties</d>=
+{
+  properties_id=<g>"McLaughlin's Dodecahedral Theorem"</g>;
+  ignore_archive=<k>true</k>;
+  exclude_degree2=<k>false</k>;
+  exclude_pent_qrtet=<k>true</k>;
+  exclude_2_in_quad=<k>true</k>;
+  exclude_1_in_tri=<k>true</k>;
+  vertex_count_min=13;
+  vertex_count_max=100;
+  node_card_max=6;
+  node_card_max_at_exceptional_vertex=5;
+  squander_target=178;
+  score_target= -1;
+  table_weight_d = [0;0;0;0;31;76;121;166;200];
+  table_weight_a = [(3,0);(4,16)];
+  table_weight_b = [(0,3,93);(0,4,125);(1,2,91);(1,3,93);
+		    (2,1,133);(2,2,62);(3,1,43);(3,2,118);(4,0,53);(4,1,31);(5,0,4)];
+};;
+
+<c>(* deprecated 
+let set_properties file_name = 
+    Sys.command(Printf.sprintf "cd %s; cp %s /tmp/graph.properties" graph_dir file_name);;
+*)</c>
+
+<k>let</k> <d s=20>set_prop_file</d> (x:graph_generator_properties) =
+  <a s=9>output_filestring</a> <a s=8>tmp_graph_properties</a> (<a s=10>string_of_properties</a> <a href="#L222">x</a>);;
+
+<k>let</k> <d s=21>compile</d> () = 
+  Sys.command(Printf.sprintf <g>"cd %s; javac -d ../classes graph/Generator.java "</g> <a s=4>graph_src</a>);;
+
+<k>let</k> <d s=22>execute</d> () = 
+  Sys.command(Printf.sprintf <g>"cd %s; java -Xms300m -Xmx1g graph/Generator | tee %s"</g> <a s=5>graph_classes</a> <a s=6>graph_out</a>);;
+
+<k>let</k> <d s=23>run</d>(x:graph_generator_properties)=
+  <k>let</k> _ = <a s=20>set_prop_file</a> (<a href="#L231">x</a>) <k>in</k> 
+  <k>let</k> _ = <a s=21>compile</a>() <k>in</k>
+  <k>let</k> _ = <m c=1>execute</m>() <k>in</k>
+    <g>"execution complete.  Results tee'd to "</g> ^ <a s=6>graph_out</a>;;
+
+<c>(* rendering *)</c>
+
+<k>let</k> <d s=25>compile_render</d> () = 
+  Sys.command(Printf.sprintf <g>"cd %s; javac -d ../classes render/Gendot.java "</g> <a s=4>graph_src</a>);;
+
+<k>let</k> <d s=26>compile_gentikz</d> () = 
+  Sys.command(Printf.sprintf <g>"cd %s; javac -d ../classes render/Gentikz.java "</g> <a s=4>graph_src</a>);;
+
+<k>let</k> <d s=27>execute_render</d> s = 
+  <k>let</k> _ = Sys.command(Printf.sprintf <g>"cd %s; java render/Gendot \"%s\" |tee %s"</g> <a s=5>graph_classes</a> <a href="#L245">s</a> <a s=7>render_out</a>) <k>in</k>
+    <g>"execution complete. Results tee'd to "</g> ^ <a s=7>render_out</a>;;
+
+<k>let</k> <d s=28>execute_g</d> prm s = 
+  <k>let</k> _ = Sys.command(Printf.sprintf <g>"cd %s; java render/%s \"%s\" |tee %s"</g> <a s=5>graph_classes</a> <a href="#L249">prm</a> <a href="#L249">s</a> <a s=7>render_out</a>) <k>in</k>
+    <g>"execution complete. Results tee'd to "</g> ^ <a s=7>render_out</a>;;
+
+<k>let</k> <d s=29>execute_gendot</d> = <a s=28>execute_g</a> <g>"Gendot"</g>;;
+
+<k>let</k> <d s=30>execute_gentikz</d> = <a s=28>execute_g</a> <g>"Gentikz"</g>;;
+
+<k>let</k> <d s=31>example_graph</d> = <g>"0 24 3 0 1 2 3 0 2 3 3 3 2 4 3 4 2 1 3 4 1 5 3 5 1 0 3 5 0 6 3 6 0 7 3 7 0 3 3 7 3 8 3 8 3 9 3 9 3 4 3 9 4 10 3 10 4 5 3 10 5 11 3 11 5 6 3 11 6 12 3 12 6 7 3 12 7 8 3 12 8 13 3 13 8 9 3 11 12 13 3 10 11 13 3 13 9 10 "</g>;;
+
+<k>let</k> <d s=32>example_render</d>() = 
+  <k>let</k> _ = <a s=25>compile_render</a>() <k>in</k>
+    <a s=27>execute_render</a> <a s=31>example_graph</a>;;
+
+<k>let</k> <d s=33>example_gentikz</d>() = 
+  <k>let</k> _ = <a s=26>compile_gentikz</a>() <k>in</k>
+    <a s=30>execute_gentikz</a> <a s=31>example_graph</a>;;
+
+<k>let</k> <d s=24>execute</d>() = 
+  <k>let</k> _ = <a s=32>example_render</a>() <k>in</k>
+  <k>let</k> _ = <a s=33>example_gentikz</a>() <k>in</k>
+    <a s=23>run</a>(<a s=15>flyspeck_properties_2014</a>);;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[62,""],[19,"../../formal_lp/glpk/lpproc.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,11,0],[0,13,1],[1,42,1],[2,26,0],[0,14,2],[0,15,3],[0,17,4],[0,18,5],[0,21,6],[0,26,7],[0,53,8],[3,312,58],[3,188,33],[2,70,6],[0,78,9],[0,105,10],[0,130,11],[0,155,12],[0,177,13],[0,197,14],[0,222,15],[0,225,16],[0,228,17],[0,231,18],[0,267,28],[0,239,19],[0,242,20],[0,245,21],[0,249,22],[0,253,23],[0,255,24],[0,257,25],[0,259,26],[0,263,27]];window.HOLDOC_SETS=[[2,3],[22,24]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

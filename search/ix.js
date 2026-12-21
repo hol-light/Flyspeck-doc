@@ -1,0 +1,1 @@
+HOLDOC.shard("ix",[["IXPFBKA_concl","Oxl_def.IXPFBKA_concl","term","src/text_formalization/packing/OXLZLEZ1.hl.html#L154","text_formalization/packing/OXLZLEZ1.hl"],["IXPOTPA_MERGED","Oxlzlez.IXPOTPA_MERGED","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L8484","text_formalization/packing/OXLZLEZ3.hl"]]);

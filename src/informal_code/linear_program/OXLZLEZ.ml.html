@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/linear_program/OXLZLEZ.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/linear_program/OXLZLEZ.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/linear_program/OXLZLEZ.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (37)</summary><ul class="outline"><li class="k-module"><a href="#L30" title="Oxlzlez_informal">Oxlzlez_informal</a></li>
+<li class="k-value"><a href="#L36" title="Oxlzlez_informal.sprintf">sprintf</a></li>
+<li class="k-value"><a href="#L38" title="Oxlzlez_informal.glpk_dir">glpk_dir</a></li>
+<li class="k-value"><a href="#L41" title="Oxlzlez_informal.model">model</a></li>
+<li class="k-value"><a href="#L42" title="Oxlzlez_informal.tmpfile">tmpfile</a></li>
+<li class="k-value"><a href="#L43" title="Oxlzlez_informal.dumpfile">dumpfile</a></li>
+<li class="k-value"><a href="#L50" title="Oxlzlez_informal.string_of_lptype">string_of_lptype</a></li>
+<li class="k-value"><a href="#L81" title="Oxlzlez_informal.next">next</a></li>
+<li class="k-value"><a href="#L83" title="Oxlzlez_informal.backup">backup</a></li>
+<li class="k-value"><a href="#L86" title="Oxlzlez_informal.mk_br">mk_br</a></li>
+<li class="k-value"><a href="#L108" title="Oxlzlez_informal.modify_br">modify_br</a></li>
+<li class="k-value"><a href="#L138" title="Oxlzlez_informal.ampl_of_br">ampl_of_br</a></li>
+<li class="k-value"><a href="#L159" title="Oxlzlez_informal.test">test</a></li>
+<li class="k-value"><a href="#L166" title="Oxlzlez_informal.notdone">notdone</a></li>
+<li class="k-value"><a href="#L168" title="Oxlzlez_informal.select_notdone">select_notdone</a></li>
+<li class="k-value"><a href="#L175" title="Oxlzlez_informal.is_unset">is_unset</a></li>
+<li class="k-value"><a href="#L179" title="Oxlzlez_informal.calc_min">calc_min</a></li>
+<li class="k-value"><a href="#L185" title="Oxlzlez_informal.find_min">find_min</a></li>
+<li class="k-value"><a href="#L200" title="Oxlzlez_informal.branch">branch</a></li>
+<li class="k-value"><a href="#L203" title="Oxlzlez_informal.branch_sblade">branch_sblade</a></li>
+<li class="k-value"><a href="#L207" title="Oxlzlez_informal.branch_qxd">branch_qxd</a></li>
+<li class="k-value"><a href="#L212" title="Oxlzlez_informal.branch_negqu">branch_negqu</a></li>
+<li class="k-value"><a href="#L217" title="Oxlzlez_informal.branch_wt">branch_wt</a></li>
+<li class="k-value"><a href="#L223" title="Oxlzlez_informal.branch_y4">branch_y4</a></li>
+<li class="k-value"><a href="#L228" title="Oxlzlez_informal.branch_qu">branch_qu</a></li>
+<li class="k-value"><a href="#L243" title="Oxlzlez_informal.strip_id">strip_id</a></li>
+<li class="k-value"><a href="#L248" title="Oxlzlez_informal.load_dual">load_dual</a></li>
+<li class="k-value"><a href="#L265" title="Oxlzlez_informal.set_lpvalue">set_lpvalue</a></li>
+<li class="k-value"><a href="#L275" title="Oxlzlez_informal.solve_and_set_lp">solve_and_set_lp</a></li>
+<li class="k-value"><a href="#L288" title="Oxlzlez_informal.ex0">ex0</a></li>
+<li class="k-value"><a href="#L290" title="Oxlzlez_informal.ex">ex</a></li>
+<li class="k-value"><a href="#L295" title="Oxlzlez_informal.top">top</a></li>
+<li class="k-value"><a href="#L297" title="Oxlzlez_informal.bury">bury</a></li>
+<li class="k-value"><a href="#L300" title="Oxlzlez_informal.blade3">blade3</a></li>
+<li class="k-value"><a href="#L309" title="Oxlzlez_informal.blade4">blade4</a></li>
+<li class="k-value"><a href="#L329" title="Oxlzlez_informal.test_structure">test_structure</a></li>
+<li class="k-value"><a href="#L336" title="Oxlzlez_informal.execute">execute</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../../formal_lp/glpk/glpk_link.ml.html">../formal_lp/glpk/glpk_link.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="347"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - GLPK                                                            *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Linear Programming, AMPL format (non-formal)                               *)</c>
+<c>(* Chapter: Packing                                                           *)</c>
+<c>(* Lemma: OXLZLEZ                                                             *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2009-09-22, rechecked 2010-06-03, 2012-06-08                         *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(*
+
+This file generates the informal linear programming part of the cluster inequality (OXLZLEZ).
+These linear programs reduce the 3 and 4 blade cases to a single case:
+   4 blades with 3 quarters and 1 4-cell of weight 0.5.
+This final case is handled separately.
+
+
+
+needs new mktop on platforms that do not support dynamic loading of Str.
+
+ocamlmktop unix.cma str.cma -o ocampl
+./ocampl
+
+*)</c>
+
+
+<a s=0>flyspeck_needs</a> <a href="../../formal_lp/glpk/glpk_link.ml.html"><g>"../formal_lp/glpk/glpk_link.ml"</g></a>;;
+
+<k>module</k> <d s=1>Oxlzlez_informal</d> = <k>struct</k>
+
+<k>open</k> Str;;
+<k>open</k> List;;
+<k>open</k> <a s=2>Glpk_link</a>;;
+
+<k>let</k> <d s=3>sprintf</d> = Printf.sprintf;;
+
+<k>let</k> <d s=4>glpk_dir</d> = <m c=0>flyspeck_dir</m> ^ <g>"/../formal_lp/glpk"</g>;;
+
+<c>(* external files *)</c>
+<k>let</k> <d s=7>model</d> = <m c=1>glpk_dir</m>^ <g>"/OXLZLEZ.mod"</g>;;
+<k>let</k> <d s=9>tmpfile</d> = <g>"/tmp/OXLZLEZ_informal.dat"</g>;;
+<k>let</k> <d s=10>dumpfile</d> = <g>"/tmp/OXLZLEZ_informal.out"</g>;;
+
+<k>type</k> lptype = Lp_unset
+	      | Lp_infeasible
+	      | Lp_value <k>of</k> (((string * int list) * string * float) list)*float;;
+
+
+<k>let</k> <d s=11>string_of_lptype</d> t = <k>match</k> <a href="#L50">t</a> <k>with</k>
+    | Lp_infeasible -&gt; <g>"infeasible"</g>
+    | Lp_unset -&gt; <g>"unset"</g>
+    | Lp_value (_,u) -&gt; Printf.sprintf <g>"%3.3f"</g> <a href="#L53">u</a>;;
+
+
+<c>(* fields of bladerunner are documented in OXLZLEZ.mod.
+   See CBLADE,SBLADE,NONSBLADE,QU,QX,QY,QXD,NONQXD,NEGQU,POSQU,
+   HALFWT,FULLWT,SHORTY4,LONGY4
+*)</c>
+
+<k>type</k> bladerunner = 
+  { 
+    <k>mutable</k> lpvalue : lptype;
+    <k>mutable</k> history : string;
+    cblade : int; <c>(* number of blades *)</c>
+    sblade : int list;
+    nonsblade : int list;
+    qu: int list;
+    qx : int list;
+    qy : int list;
+    qxd : int list;
+    nonqxd : int list;
+    negqu : int list;
+    posqu : int list;
+    halfwt : int list;
+    fullwt : int list;
+    shorty4: int list;
+    longy4:int list;
+  };;
+
+<k>let</k> <d s=12>next</d> br i = (<a href="#L81">i</a>+1) <k>mod</k> br.cblade;;
+
+<k>let</k> <d s=13>backup</d> = ref [];;
+
+<c>(* the initial configuration always has a quarter at 0 *)</c>
+<k>let</k> <d s=14>mk_br</d> n = 
+  <k>let</k> br = 
+ {cblade = <a href="#L86">n</a>;
+  sblade = [0;1];   <c>(* quarter at 0.  "raw" blades: face 0 goes with raw blades 0 &amp; 1. *)</c>
+  nonsblade = [];
+  qu = [0];
+  qx = [];
+  qy = [];
+  qxd = [];
+  nonqxd = [];
+  negqu = [];
+  posqu = [];
+  halfwt = [];
+  fullwt = [];
+  shorty4=[];
+  longy4=[];
+  lpvalue = Lp_unset;
+  history=<g>""</g>;
+ } <k>in</k>
+  <k>let</k> _ = (<a s=13>backup</a> := <a href="#L87">br</a> ::!<a s=13>backup</a>) <k>in</k>
+  <a href="#L87">br</a>;;
+
+<k>let</k> <d s=15>modify_br</d> h br fields  = 
+  <k>let</k> _ = (br.history &lt;- <a href="#L108">h</a>) <k>in</k>
+  <k>let</k> add s vs = <a s=16>nub</a>((<a s=17>get_values</a> <a href="#L110">s</a> <a href="#L108">fields</a>) @ <a href="#L110">vs</a>) <k>in</k>
+  <k>let</k> br' = {
+cblade = br.cblade;
+sblade = <a href="#L110">add</a> <g>"sblade"</g> br.sblade;
+nonsblade = <a href="#L110">add</a> <g>"nonsblade"</g> br.nonsblade;
+qu = <a href="#L110">add</a> <g>"qu"</g> br.qu;
+qx = <a href="#L110">add</a> <g>"qx"</g> br.qx;
+qy = <a href="#L110">add</a> <g>"qy"</g> br.qy;
+qxd = <a href="#L110">add</a> <g>"qxd"</g> br.qxd;
+nonqxd = <a href="#L110">add</a> <g>"nonqxd"</g> br.nonqxd;
+negqu = <a href="#L110">add</a> <g>"negqu"</g> br.negqu;
+posqu = <a href="#L110">add</a> <g>"posqu"</g> br.posqu;
+halfwt = <a href="#L110">add</a> <g>"halfwt"</g> br. halfwt;
+fullwt = <a href="#L110">add</a> <g>"fullwt"</g> br.fullwt;
+shorty4 = <a href="#L110">add</a> <g>"shorty4"</g> br.shorty4;  <c>(* y4 &lt;= 2.1 *)</c>
+longy4 = <a href="#L110">add</a> <g>"longy4"</g> br.longy4;   <c>(* y4 &gt;= 2.1 *)</c>
+lpvalue = Lp_unset;
+history = <g>""</g>;
+} <k>in</k>
+  <k>let</k> _ = (<a s=13>backup</a>:= <a href="#L111">br'</a>:: !<a s=13>backup</a>) <k>in</k>
+  <a href="#L111">br'</a>
+;;
+
+<c>(*
+Example: move 1 into halfwt
+let brx = modify_br "" (mk_br 4)   ["halfwt",1];;
+*)</c> 
+
+<k>let</k> <d s=18>ampl_of_br</d> outs br = 
+  <k>let</k> list_of = String.concat <g>" "</g> <a s=19>o</a> List.map string_of_int <k>in</k>
+  <k>let</k> p = <m c=2>sprintf</m> <k>in</k>
+  <k>let</k> mk s f = <a href="#L140">p</a><g>"set %s := %s;"</g> <a href="#L141">s</a> (<a href="#L139">list_of</a> <a href="#L141">f</a>) <k>in</k>
+  <k>let</k> j = String.concat <g>"\n"</g> [
+    <a href="#L140">p</a><g>"param CBLADE := %d;"</g> br.cblade ;
+    <a href="#L141">mk</a> <g>"SBLADERAW"</g> br.sblade;
+    <a href="#L141">mk</a> <g>"NONSBLADERAW"</g> br.nonsblade;
+    <a href="#L141">mk</a> <g>"QU"</g> br.qu;
+    <a href="#L141">mk</a> <g>"QX"</g> br.qx;
+    <a href="#L141">mk</a> <g>"QY"</g> br.qy;
+    <a href="#L141">mk</a> <g>"QXD"</g> br.qxd;
+    <a href="#L141">mk</a> <g>"NONQXD"</g> br.nonqxd;
+    <a href="#L141">mk</a> <g>"NEGQU"</g> br.negqu;
+    <a href="#L141">mk</a> <g>"POSQU"</g> br.posqu;
+    <a href="#L141">mk</a> <g>"HALFWT"</g> br. halfwt;
+    <a href="#L141">mk</a> <g>"FULLWT"</g> br.fullwt;
+    <a href="#L141">mk</a> <g>"LONGY4"</g> br.longy4;
+    <a href="#L141">mk</a> <g>"SHORTY4"</g> br.shorty4] <k>in</k>
+    Printf.fprintf <a href="#L138">outs</a> <g>"%s"</g> <a href="#L142">j</a>;;  
+
+<k>let</k> <d s=21>test</d>() = 
+  <k>let</k> br = <a s=14>mk_br</a> 4 <k>in</k>
+  <k>let</k> br =  <a s=15>modify_br</a> <g>"test"</g> <a href="#L160">br</a>  [<g>"qu"</g>,1;<g>"qu"</g>,2;<g>"negqu"</g>,3] <k>in</k>
+    <a s=22>display_ampl</a> <a s=9>tmpfile</a> <a s=18>ampl_of_br</a> <a href="#L161">br</a>;;
+
+<c>(* manipulations of lpvalue field that don't involve glpsol *)</c>
+
+<k>let</k> <d s=23>notdone</d> r = (<a href="#L166">r</a> &lt; 0.0);;
+
+<k>let</k> <d s=24>select_notdone</d> f brs = <c>(* selects unset and those satisfying f *)</c>
+    <k>let</k> fil ro = <k>match</k> ro.lpvalue <k>with</k>
+	Lp_unset -&gt; <k>true</k>
+      | Lp_infeasible -&gt; <k>false</k>
+      | Lp_value (_,r) -&gt; <a href="#L168">f</a> <a href="#L172">r</a> <k>in</k> 
+      <a s=25>filter</a> <a href="#L169">fil</a> <a href="#L168">brs</a>;;
+
+<k>let</k> <d s=26>is_unset</d> br = <k>match</k> br.lpvalue <k>with</k>
+    Lp_unset -&gt; <k>true</k>
+  | _ -&gt; <k>false</k>;;
+
+<k>let</k> <d s=27>calc_min</d> brs = fold_right
+  (<k>fun</k> br x -&gt; <k>match</k> br.lpvalue <k>with</k>
+     |Lp_value (_,y) -&gt; min <a href="#L180">x</a> <a href="#L181">y</a>
+     |_ -&gt; <a href="#L180">x</a>
+  ) <a href="#L179">brs</a> 10.0;;
+
+<k>let</k> <d s=28>find_min</d> brs = 
+  <k>let</k> t = <a s=27>calc_min</a> <a href="#L185">brs</a> <k>in</k>
+  <c>(* let r = Lp_value (t) in *)</c>
+    <a s=29>find</a> (<k>fun</k> br -&gt; 
+      <k>match</k> br.lpvalue <k>with</k>
+	|  Lp_value (_,y) -&gt; (<a href="#L190">y</a>=<a href="#L186">t</a>)
+	| _ -&gt; <k>false</k>) <a href="#L185">brs</a>;;
+
+
+<c>(* 
+branching. 
+We fail on the branching if the branch has been made already,
+ or if the necessary prior branches have not been followed.
+*)</c>
+
+<k>let</k> <d s=30>branch</d> h br ss i  = 
+   <a s=31>map</a> (<k>fun</k> s -&gt; <a s=15>modify_br</a> <a href="#L200">h</a> <a href="#L200">br</a> [<a href="#L201">s</a>,<a href="#L200">i</a>]) <a href="#L200">ss</a>;;
+
+<k>let</k> <d s=32>branch_sblade</d> i br  =
+  <k>let</k> _ = not(<a s=33>mem</a> <a href="#L203">i</a> br.sblade <k>or</k> <a s=33>mem</a> <a href="#L203">i</a> br.nonsblade) <k>or</k> failwith <g>"sblade"</g> <k>in</k>
+    <a s=30>branch</a> <g>"sblade"</g> <a href="#L203">br</a> [<g>"sblade"</g>; <g>"nonsblade"</g>] <a href="#L203">i</a>;;
+
+<k>let</k> <d s=34>branch_qxd</d> i br  = 
+  <k>let</k> _ = <a s=33>mem</a> <a href="#L207">i</a> br.qx <k>or</k>   failwith <g>"qxd1"</g> <k>in</k>
+  <k>let</k> _ = not(<a s=33>mem</a> <a href="#L207">i</a> br.qxd <k>or</k> <a s=33>mem</a> <a href="#L207">i</a> br.nonqxd) <k>or</k> failwith <g>"qxd2"</g> <k>in</k>
+      <a s=30>branch</a> <g>"qxd"</g> <a href="#L207">br</a> [<g>"qxd"</g>;<g>"nonqxd"</g>] <a href="#L207">i</a>;;
+
+<k>let</k> <d s=35>branch_negqu</d> i br  =
+  <k>let</k> _ =  <a s=33>mem</a> <a href="#L212">i</a> br.qu <k>or</k> failwith <g>"negqu1"</g> <k>in</k>
+  <k>let</k> _ =  not(<a s=33>mem</a> <a href="#L212">i</a> br.negqu <k>or</k> <a s=33>mem</a> <a href="#L212">i</a> br.posqu) <k>or</k> failwith <g>"negqu2"</g> <k>in</k>
+     <a s=30>branch</a> <g>"negqu"</g> <a href="#L212">br</a> [<g>"negqu"</g>;<g>"posqu"</g>] <a href="#L212">i</a>;;
+
+<k>let</k> <d s=36>branch_wt</d> i br  = 
+  <k>let</k> _ = <a s=33>mem</a> <a href="#L217">i</a> br.qx <k>or</k> failwith <g>"wt-qx"</g> <k>in</k>
+  <k>let</k> _ = (<a s=33>mem</a> <a href="#L217">i</a> br.sblade &amp;&amp; <a s=33>mem</a> (<a s=12>next</a> <a href="#L217">br</a> <a href="#L217">i</a>) br.sblade) <k>or</k> failwith <g>"wt-blade"</g> <k>in</k>
+  <k>let</k> _ = not(<a s=33>mem</a> <a href="#L217">i</a> br.halfwt <k>or</k> <a s=33>mem</a> <a href="#L217">i</a> br.fullwt) <k>or</k> failwith <g>"wt-set"</g> <k>in</k>
+      <a s=30>branch</a> <g>"wt"</g> <a href="#L217">br</a> [<g>"halfwt"</g>;<g>"fullwt"</g>] <a href="#L217">i</a>;;
+
+<k>let</k> <d s=37>branch_y4</d> i br = 
+  <k>let</k> _ = <a s=33>mem</a> <a href="#L223">i</a> br.qy <k>or</k> failwith <g>"y4-qy"</g> <k>in</k>
+  <k>let</k> _ = (<a s=33>mem</a> <a href="#L223">i</a> br.sblade &amp;&amp; <a s=33>mem</a> (<a s=12>next</a> <a href="#L223">br</a> <a href="#L223">i</a>) br.sblade) <k>or</k> failwith <g>"y4-blade"</g> <k>in</k>
+    <a s=30>branch</a> <g>"y4"</g> <a href="#L223">br</a> [<g>"shorty4"</g>;<g>"longy4"</g>] <a href="#L223">i</a>;;
+
+<k>let</k> <d s=38>branch_qu</d> i br  = 
+  <k>let</k> j = <a s=12>next</a> <a href="#L228">br</a> <a href="#L228">i</a> <k>in</k>
+  <k>let</k> _ = not(<a s=33>mem</a> <a href="#L228">i</a> br.qu <k>or</k> <a s=33>mem</a> <a href="#L228">i</a> br.qx <k>or</k> <a s=33>mem</a> <a href="#L228">i</a> br.qy) <k>or</k> failwith <g>"qu-set"</g> <k>in</k>
+  <k>let</k> _ = not(<a s=33>mem</a> <a href="#L228">i</a> br.nonsblade <k>or</k> <a s=33>mem</a> <a href="#L229">j</a> br.nonsblade) <k>or</k> failwith <g>"qu-blade"</g> <k>in</k>
+   <a s=15>modify_br</a> <g>"qus"</g> <a href="#L228">br</a> [<g>"sblade"</g>,<a href="#L228">i</a>;<g>"sblade"</g>,<a href="#L229">j</a>;<g>"qu"</g>,<a href="#L228">i</a>] :: <a s=30>branch</a> <g>"qu"</g> <a href="#L228">br</a> [<g>"qx"</g>;<g>"qy"</g>] <a href="#L228">i</a>;;
+
+<c>(* (* example *)
+let br = mk_br 3;;
+let br1 = List.nth (branch_qu 1 br) 1;;
+let br2 = List.nth (branch_sblade 2 br1) 0;;
+branch_wt 1 br2;;
+*)</c>
+
+<c>(* Link in glpsol linear programming package *)</c> 
+
+<k>let</k> <d s=39>strip_id</d> s =
+  <k>let</k> ss = Str.split (Str.regexp <g>"[],[]"</g>) <a href="#L243">s</a> <k>in</k>
+    (<a s=40>hd</a> <a href="#L244">ss</a>,<a s=31>map</a> int_of_string (<a s=41>tl</a> <a href="#L244">ss</a>));;
+
+
+<k>let</k> <d s=42>load_dual</d>() =
+  <k>let</k> outputf = <a s=43>Flyspeck_lib</a>.<a s=44>load_file</a> <g>"/tmp/output.out"</g> <k>in</k> 
+  <k>let</k> output_split = <a s=31>map</a> (Str.split (Str.regexp <g>" +"</g>)) <a href="#L249">outputf</a> <k>in</k>
+  <k>let</k> output_active = <a s=25>filter</a> 
+    (<k>fun</k> xs -&gt;
+       <k>if</k> (List.length <a href="#L252">xs</a> &lt;3) <k>then</k> <k>false</k> <k>else</k>
+	 <k>let</k> n = List.nth <a href="#L252">xs</a> 0 <k>in</k>
+	 <k>let</k> t = List.nth <a href="#L252">xs</a> 2 <k>in</k>
+	 <k>let</k> v = <a s=40>hd</a> (List.rev <a href="#L252">xs</a>) <k>in</k>
+	   (<a s=45>can</a> int_of_string <a href="#L254">n</a> &amp;&amp; t.[0]='N') &amp;&amp; not(<a href="#L256">v</a>=<g>"eps"</g>)) <a href="#L250">output_split</a> <k>in</k>
+  <k>let</k> output_format = <a s=31>map</a>
+    (<k>fun</k> xs -&gt; 
+       (<a s=39>strip_id</a> (List.nth <a href="#L259">xs</a> 1),List.nth <a href="#L259">xs</a> 2,
+	float_of_string (<a s=40>hd</a> (List.rev <a href="#L259">xs</a>)))) 
+    <a href="#L251">output_active</a> <k>in</k>
+    <a href="#L258">output_format</a>;;
+
+<k>let</k> <d s=46>set_lpvalue</d> nt (dualdata,(f,r)) = <c>(* side effects *)</c>
+  <k>let</k> _ = 
+    <k>if</k> (List.length <a href="#L265">f</a> &gt; 0) <k>then</k> nt.lpvalue &lt;- Lp_infeasible
+    <k>else</k> <k>if</k> (List.length <a href="#L265">r</a> = 1) 
+    <k>then</k> 
+      nt.lpvalue &lt;- Lp_value  (<a href="#L265">dualdata</a>, float_of_string(<a s=40>hd</a> <a href="#L265">r</a>))
+    <k>else</k> 
+      nt.lpvalue &lt;- Lp_unset <k>in</k>
+    <a href="#L265">nt</a>;;
+
+<k>let</k> <d s=47>solve_and_set_lp</d> br = 
+  <k>let</k> _ = <k>match</k> br.lpvalue <k>with</k>
+    | Lp_unset -&gt; <c>(* generate dual data as soon as lp is solved *)</c>
+      <k>let</k> fr =  (<a s=2>Glpk_link</a>.<a s=48>solve_dual_f</a> <a s=7>model</a> <a s=10>dumpfile</a> <g>"ggsum"</g> <a s=18>ampl_of_br</a> <a href="#L275">br</a>) <k>in</k>
+      <k>let</k> dualdata = <a s=42>load_dual</a>() <k>in</k>
+      (<a s=46>set_lpvalue</a> <a href="#L275">br</a> (<a href="#L279">dualdata</a>,<a href="#L278">fr</a>))
+    |  _ -&gt; <a href="#L275">br</a> <k>in</k>
+  <k>let</k> _ = <a s=49>report</a> (<a s=11>string_of_lptype</a> br.lpvalue) <k>in</k>
+  <a href="#L275">br</a>;;
+
+
+<c>(* control flow *)</c>
+
+<k>let</k> <d s=50>ex0</d> brancher i brs = (flatten (<a s=31>map</a> (<a href="#L288">brancher</a> <a href="#L288">i</a>) <a href="#L288">brs</a>));;
+
+<k>let</k> <d s=51>ex</d> brancher i brs = 
+  <k>let</k> brs' = <a s=50>ex0</a> <a href="#L290">brancher</a> <a href="#L290">i</a> <a href="#L290">brs</a> <k>in</k>
+<c>(*  let _ = map set_lpvalue brs' in *)</c>
+   <a s=24>select_notdone</a> <a s=23>notdone</a> (<a s=31>map</a> <a s=47>solve_and_set_lp</a> <a href="#L291">brs'</a>);;
+
+<k>let</k> <d s=52>top</d> brancher i (br::rest) = (<a s=51>ex</a> <a href="#L295">brancher</a> <a href="#L295">i</a> [<a href="#L295">br</a>]) @ <a href="#L295">rest</a>;;
+
+<k>let</k> <d s=53>bury</d> (x::xs) = <a href="#L297">xs</a> @ [<a href="#L297">x</a>];;
+
+<c>(* case of 3 blades: *)</c>
+<k>let</k> <d s=54>blade3</d>() = 
+  <k>let</k> br = <a s=14>mk_br</a> 3 <k>in</k>
+  <k>let</k> br1 = <a s=51>ex</a> <a s=38>branch_qu</a> 2 (<a s=38>branch_qu</a> 1 <a href="#L301">br</a>) <k>in</k>
+  <k>let</k> br2 = <a s=51>ex</a> <a s=35>branch_negqu</a> 0 <a href="#L302">br1</a> <k>in</k>
+  <k>let</k> br3 = <a s=51>ex</a> <a s=34>branch_qxd</a> 2 <a href="#L303">br2</a> <k>in</k>
+  <k>let</k> br4 = <a s=51>ex</a> <a s=34>branch_qxd</a> 1 <a href="#L304">br3</a> <k>in</k>
+   <a href="#L305">br4</a>;;
+
+<c>(* case of 4 blades *)</c>
+<k>let</k> <d s=55>blade4</d>() = 
+  <k>let</k> cr = <a s=14>mk_br</a> 4 <k>in</k> 
+  <k>let</k> cr1 = <a s=51>ex</a> <a s=38>branch_qu</a> 3 (<a s=50>ex0</a> <a s=38>branch_qu</a> 2 (<a s=38>branch_qu</a> 1 <a href="#L310">cr</a>)) <k>in</k> 
+  <k>let</k> cr2 = <a s=53>bury</a> (<a s=52>top</a> <a s=36>branch_wt</a> 3 <a href="#L311">cr1</a>) <k>in</k> 
+  <k>let</k> cr2' = <a s=52>top</a> <a s=37>branch_y4</a> 3 <a href="#L312">cr2</a> <k>in</k> 
+  <k>let</k> cr3 = <a s=53>bury</a> (<a s=52>top</a> <a s=36>branch_wt</a> 2 <a href="#L313">cr2'</a>) <k>in</k> 
+  <k>let</k> cr4 = <a s=52>top</a> <a s=32>branch_sblade</a> 3 <a href="#L314">cr3</a> <k>in</k> 
+  <k>let</k> cr5' = <a s=52>top</a> <a s=32>branch_sblade</a> 3 <a href="#L315">cr4</a> <k>in</k> 
+  <k>let</k> cr5 = <a s=52>top</a> <a s=37>branch_y4</a> 2 <a href="#L316">cr5'</a> <k>in</k>
+  <k>let</k> cr6 = <a s=52>top</a> <a s=32>branch_sblade</a> 3 <a href="#L317">cr5</a> <k>in</k> 
+  <k>let</k> cr7 = <a s=53>bury</a>(<a s=52>top</a> <a s=36>branch_wt</a> 1 <a href="#L318">cr6</a>) <k>in</k> 
+  <k>let</k> cr8 = <a s=52>top</a> <a s=32>branch_sblade</a> 2 <a href="#L319">cr7</a> <k>in</k> 
+  <k>let</k> cr9 = <a s=52>top</a> <a s=32>branch_sblade</a> 2 <a href="#L320">cr8</a> <k>in</k> 
+  <k>let</k> cr10' = <a s=52>top</a> <a s=32>branch_sblade</a> 2 <a href="#L321">cr9</a> <k>in</k> 
+  <k>let</k> cr10 = <a s=52>top</a> <a s=37>branch_y4</a> 1 <a href="#L322">cr10'</a> <k>in</k> 
+  <k>let</k> cr11 = <a s=52>top</a> <a s=32>branch_sblade</a> 2 <a href="#L323">cr10</a> <k>in</k> 
+   <a href="#L324">cr11</a>;;
+
+<c>(* three cases remain, all related by symmetry. 4 blades, 3 quarters, 1 4-cell with weight 0.5 *)</c>
+
+<k>let</k> <d s=56>test_structure</d> br = 
+  <k>let</k> _ = (<m c=3>sort</m> (&lt;) br.sblade = [0;1;2;3]) <k>or</k> failwith <g>"sblade"</g> <k>in</k>
+  <k>let</k> _ = ((<a s=59>length</a> br.qx = 1) &amp;&amp; (br.qx = br.halfwt)) <k>or</k> failwith <g>"weight"</g> <k>in</k>
+  <k>let</k> _ = (<a s=59>length</a> br.qu = 3) <k>or</k> failwith <g>"qu"</g> <k>in</k>
+   <k>true</k>;;
+
+
+<k>let</k> <d s=60>execute</d>() = 
+  <k>let</k> b3 = <a s=54>blade3</a>() <k>in</k>
+  <k>let</k> b3_info = <k>if</k> (List.length <a href="#L337">b3</a> = 0) <k>then</k> <g>"blade 3 passes"</g> <k>else</k> failwith <g>"blade 3 fails in OXLZLEZ"</g> <k>in</k>
+  <k>let</k> b4 = <a s=55>blade4</a>() <k>in</k>
+  <k>let</k> t0 = <a s=16>nub</a> (<a s=31>map</a> <a s=56>test_structure</a> (<a href="#L339">b4</a>)) <k>in</k>
+  <k>let</k> b4_info =  <k>if</k> (<a href="#L340">t0</a>=[<k>true</k>]) <k>then</k> <g>"blade 4 passes (ignoring cases with 4 blades, 3 quarters, 1 4-cell with wt 0.5)"</g>
+  <k>else</k> failwith <g>"blade 4 fails in OXLZLEZ"</g> <k>in</k>
+  <k>let</k> s = String.concat <g>"\n"</g> [<a href="#L338">b3_info</a>;<a href="#L341">b4_info</a>] <k>in</k>
+  <k>let</k> _ = <a s=49>report</a> <a href="#L343">s</a> <k>in</k>
+    <a href="#L343">s</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../../text_formalization/build/strictbuild.hl.html"],[63,""],[16,"../../formal_lp/glpk/glpk_link.ml.html"],[19,"../../formal_lp/glpk/lpproc.ml.html"],[493,"../../../hol-light/lib.ml.html"],[108,"../../text_formalization/general/flyspeck_lib.hl.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,30,0],[2,16,0],[1,36,1],[1,38,2],[3,42,1],[0,26,0],[1,41,3],[3,47,3],[1,42,4],[1,43,5],[1,50,6],[1,81,7],[1,83,8],[1,86,9],[1,108,10],[2,109,16],[2,45,5],[1,138,11],[4,28,7],[2,33,1],[1,159,12],[2,189,24],[1,166,13],[1,168,14],[4,215,38],[1,175,15],[1,179,16],[1,185,17],[4,235,41],[1,200,18],[4,48,12],[1,203,19],[4,274,48],[1,207,20],[1,212,21],[1,217,22],[1,223,23],[1,228,24],[1,243,25],[4,38,10],[4,43,11],[1,248,26],[5,17,0],[5,61,6],[4,93,19],[1,265,27],[1,275,28],[2,231,28],[4,436,80],[1,288,29],[1,290,30],[1,295,31],[1,297,32],[1,300,33],[1,309,34],[1,329,35],[4,345,62],[2,57,6],[4,210,37],[1,336,36]];window.HOLDOC_SETS=[[5,6],[4,8],[3,20],[57,58]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

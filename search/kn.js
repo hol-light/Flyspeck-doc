@@ -1,0 +1,1 @@
+HOLDOC.shard("kn",[["known_exceptions","Tame_table.known_exceptions","value","src/informal_code/linear_program/tame_table.ml.html#L145","informal_code/linear_program/tame_table.ml"],["Knuth_bendix_order","Metis_prover.Knuth_bendix_order","module","hol-light/metis.ml.html#L6967","HOL Light: metis.ml"]]);

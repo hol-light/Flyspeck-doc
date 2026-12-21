@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/verifier/m_verifier_main.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/verifier/m_verifier_main.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/verifier/m_verifier_main.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L23" title="M_verifier_main">M_verifier_main</a></li>
+<li class="k-value"><a href="#L66" title="M_verifier_main.default_params">default_params</a></li>
+<li class="k-value"><a href="#L91" title="M_verifier_main.unzip3">unzip3</a></li>
+<li class="k-value"><a href="#L98" title="M_verifier_main.add_constant_interval">add_constant_interval</a></li>
+<li class="k-value"><a href="#L104" title="M_verifier_main.test_expression">test_expression</a></li>
+<li class="k-value"><a href="#L136" title="M_verifier_main.is_poly">is_poly</a></li>
+<li class="k-value"><a href="#L145" title="M_verifier_main.mk_funs">mk_funs</a></li>
+<li class="k-value"><a href="#L335" title="M_verifier_main.mk_verification_functions">mk_verification_functions</a></li>
+<li class="k-value"><a href="#L371" title="M_verifier_main.convert_to_float_list">convert_to_float_list</a></li>
+<li class="k-value"><a href="#L381" title="M_verifier_main.mk_float_domain">mk_float_domain</a></li>
+<li class="k-value"><a href="#L409" title="M_verifier_main.mk_standard_ineq">mk_standard_ineq</a></li>
+<li class="k-value"><a href="#L442" title="M_verifier_main.expr_to_vector_fun">expr_to_vector_fun</a></li>
+<li class="k-value"><a href="#L455" title="M_verifier_main.exprs_to_vector_fun">exprs_to_vector_fun</a></li>
+<li class="k-value"><a href="#L469" title="M_verifier_main.mk_ineq">mk_ineq</a></li>
+<li class="k-value"><a href="#L481" title="M_verifier_main.dest_ineq">dest_ineq</a></li>
+<li class="k-value"><a href="#L514" title="M_verifier_main.normalize_result">normalize_result</a></li>
+<li class="k-value"><a href="#L530" title="M_verifier_main.verify_ineq0">verify_ineq0</a></li>
+<li class="k-value"><a href="#L615" title="M_verifier_main.normalize_disj_result">normalize_disj_result</a></li>
+<li class="k-value"><a href="#L636" title="M_verifier_main.verify_disj_ineq0">verify_disj_ineq0</a></li>
+<li class="k-value"><a href="#L715" title="M_verifier_main.verify_ineq_and_rewrite">verify_ineq_and_rewrite</a></li>
+<li class="k-value"><a href="#L720" title="M_verifier_main.verify_ineq">verify_ineq</a></li></ul></details>
+<details open><summary>Loads (7)</summary><ul><li><a href="m_verifier.hl.html">Formal_ineqs/verifier/m_verifier.hl</a></li><li><a href="m_verifier_build.hl.html">Formal_ineqs/verifier/m_verifier_build.hl</a></li><li><a href="../taylor/m_taylor_arith2.hl.html">Formal_ineqs/taylor/m_taylor_arith2.hl</a></li><li><a href="../misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li><li><a href="certificate.hl.html">Formal_ineqs/verifier/certificate.hl</a></li><li><a href="../informal/informal_search.hl.html">Formal_ineqs/informal/informal_search.hl</a></li><li><a href="../informal/informal_verifier.hl.html">Formal_ineqs/informal/informal_verifier.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../../../src/azure/native_verifier.hl.html">azure/native_verifier.hl</a></li><li><a href="../../../src/azure/sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="862"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Main formal verification functions                                         *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="m_verifier.hl.html"><g>"Formal_ineqs/verifier/m_verifier.hl"</g></a>;;
+<a s=0>needs</a> <a href="m_verifier_build.hl.html"><g>"Formal_ineqs/verifier/m_verifier_build.hl"</g></a>;;
+<a s=0>needs</a> <a href="../taylor/m_taylor_arith2.hl.html"><g>"Formal_ineqs/taylor/m_taylor_arith2.hl"</g></a>;;
+<a s=0>needs</a> <a href="../misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+
+<a s=0>needs</a> <a href="certificate.hl.html"><g>"Formal_ineqs/verifier/certificate.hl"</g></a>;;
+<a s=0>needs</a> <a href="../informal/informal_search.hl.html"><g>"Formal_ineqs/informal/informal_search.hl"</g></a>;;
+<a s=0>needs</a> <a href="../informal/informal_verifier.hl.html"><g>"Formal_ineqs/informal/informal_verifier.hl"</g></a>;;
+
+
+<k>module</k> <d s=1>M_verifier_main</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Misc_functions</a>;;
+<k>open</k> <a s=3>Interval_arith</a>;;
+<k>open</k> <a s=4>Eval_interval</a>;;
+<k>open</k> <a s=5>More_float</a>;;
+<k>open</k> <a s=6>M_verifier</a>;;
+<k>open</k> <a s=7>M_verifier_build</a>;;
+<k>open</k> <a s=8>M_taylor</a>;;
+<k>open</k> <a s=9>M_taylor_arith2</a>;;
+<k>open</k> <a s=10>Misc_vars</a>;;
+<k>open</k> <a s=11>Verifier_options</a>;;
+
+
+<c>(* Parameters *)</c>
+<k>type</k> verification_parameters =
+{
+  <c>(* If true, then monotonicity properties can be used *)</c>
+  <c>(* to reduce the dimension of a problem *)</c>
+  allow_derivatives : bool;
+  <c>(* If true, then convexity can be used *)</c>
+  <c>(* to reduce the dimension of a problem *)</c>
+  convex_flag : bool;
+  <c>(* If true, then verification on internal subdomains can be skipped *)</c>
+  <c>(* for a monotone function *)</c>
+  mono_pass_flag : bool;
+  <c>(* If true, then raw interval arithmetic can be used for values of a function *)</c>
+  <c>(* (without Taylor approximations) *)</c>
+  raw_intervals0 : bool;
+  <c>(* If true, then raw interval arithmetic can be used for values of derivatives *)</c>
+  raw_intervals1 : bool;
+  <c>(* If true, then an informal procedure is used to determine *)</c>
+  <c>(* the optimal precision for the formal verification *)</c>
+  adaptive_precision : bool;
+  <c>(* This parameter might be used in cases when the certificate search *)</c>
+  <c>(* procedure returns a wrong result due to rounding errors *)</c>
+  <c>(* (this parameter will be eliminated when the search procedure is corrected) *)</c>
+  eps : float;
+
+  eps_width : float;
+  test_certificate : bool;
+};;
+
+<k>let</k> <d s=12>default_params</d> =
+{
+  allow_derivatives = <k>true</k>;
+  convex_flag = <k>false</k>;
+  mono_pass_flag = <k>true</k>;
+  raw_intervals0 = <k>true</k>;
+  raw_intervals1 = <k>true</k>;
+  adaptive_precision = <k>true</k>;
+  eps = 0.0;
+
+  eps_width = 1e-12;
+  test_certificate = <k>false</k>;
+};;
+
+
+<k>type</k> verification_stats =
+{
+  total_time : float;
+  formal_verification_time : float;
+  certificate : <a s=13>Certificate</a>.certificate_stats;
+};;
+
+
+<c>(********************************)</c>
+
+<k>let</k> <k>rec</k> <d s=14>unzip3</d> = <k>function</k>
+  | [] -&gt; [], [], []
+  | (a,b,c) :: t -&gt;
+      <k>let</k> x,y,z = <a s=14>unzip3</a> <a href="#L93">t</a> <k>in</k>
+	<a href="#L93">a</a>::<a href="#L94">x</a>, <a href="#L93">b</a>::y, <a href="#L93">c</a>::z;;
+
+<c>(* Adds a constant approximation to the table of known constants *)</c>
+<k>let</k> <d s=15>add_constant_interval</d> int_th =
+  <a s=4>Eval_interval</a>.<a s=16>add_constant_interval</a> <a href="#L98">int_th</a>;
+  <a s=17>Informal_eval_interval</a>.<a s=18>add_constant_interval</a> <a href="#L98">int_th</a>;;
+
+
+<c>(* Tests if an expression has only given binary and unary operations *)</c>
+<k>let</k> <d s=19>test_expression</d> bin_ops unary_ops =
+  <k>let</k> <k>rec</k> test =
+    <c>(* Tests if the expression is in the form `a$i` *)</c>
+    <k>let</k> test_vector tm =
+      <k>let</k> var, index = <a s=20>dest_binary</a> <g>"$"</g> <a href="#L107">tm</a> <k>in</k>
+	<a s=21>dest_var</a> <a href="#L108">var</a>, <a s=22>dest_small_numeral</a> <a s=23>index</a> <k>in</k>
+      <c>(* Tests if the expression is a valid binary operation *)</c>
+    <k>let</k> test_binary tm =
+	<k>try</k>
+	  <k>let</k> lhs, rhs = <a s=24>dest_comb</a> <a href="#L111">tm</a> <k>in</k>
+	  <k>let</k> op, lhs = <a s=24>dest_comb</a> <a href="#L114">lhs</a> <k>in</k>
+	  <k>let</k> c, _ = <a s=25>dest_const</a> <a href="#L114">op</a> <k>in</k>
+	    <k>if</k> <a s=26>mem</a> <a href="#L115">c</a> <a href="#L104">bin_ops</a> <k>then</k> (<a href="#L105">test</a> <a href="#L113">lhs</a> &amp;&amp; <a href="#L105">test</a> <a s=27>rhs</a>) <k>else</k> <k>false</k>
+	<k>with</k> Failure _ -&gt; <k>false</k> <k>in</k>
+      <c>(* Tests if the expression is a valid unary operation *)</c>
+    <k>let</k> test_unary tm =
+      <k>try</k>
+	<k>let</k> lhs, rhs = <a s=24>dest_comb</a> <a href="#L119">tm</a> <k>in</k>
+	<k>let</k> c, _ = <a s=25>dest_const</a> <a href="#L121">lhs</a> <k>in</k>
+	  <k>if</k> <a s=26>mem</a> <a href="#L122">c</a> <a href="#L104">unary_ops</a> <k>then</k> <a href="#L105">test</a> <a s=27>rhs</a> <k>else</k> <k>false</k>
+      <k>with</k> Failure _ -&gt; <k>false</k> 
+    <k>in</k>
+      <k>fun</k> tm -&gt;
+	<a s=28>frees</a> <a href="#L126">tm</a> = [] ||
+	<a s=29>can</a> <a s=21>dest_var</a> <a href="#L126">tm</a> ||
+	<a s=29>can</a> <a href="#L107">test_vector</a> <a href="#L126">tm</a> ||
+	<a href="#L119">test_unary</a> <a href="#L126">tm</a> ||
+	<a href="#L111">test_binary</a> <a href="#L126">tm</a> <k>in</k>
+    <a href="#L105">test</a>;;
+
+
+<c>(* Tests if the given expression is a polynomial expression *)</c>
+<k>let</k> <d s=30>is_poly</d> =
+  <k>let</k> bin_ops = [<g>"real_add"</g>; <g>"real_mul"</g>; <g>"real_sub"</g>; <g>"real_pow"</g>] <k>in</k>
+  <k>let</k> unary_ops = [<g>"real_neg"</g>] <k>in</k>
+    <a s=19>test_expression</a> <a href="#L137">bin_ops</a> <a href="#L138">unary_ops</a>;;
+
+
+<c>(**********************************)</c>
+
+<c>(* Creates basic verification functions *)</c>
+<k>let</k> <k>rec</k> <d s=31>mk_funs</d> =
+  <c>(* add *)</c>
+  <k>let</k> mk_add n (f1, ti1) (f2, ti2) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L147">f1</a> <a href="#L148">p1</a> <a href="#L148">p2</a> <a href="#L148">x</a> <k>and</k>
+	   b = <a href="#L147">f2</a> <a href="#L148">p1</a> <a href="#L148">p2</a> <a href="#L148">x</a> <k>in</k>
+	 <a s=32>eval_m_taylor_add2</a> <a href="#L147">n</a> <a href="#L148">p1</a> <a href="#L148">p2</a> <a href="#L149">a</a> <a href="#L150">b</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L147">ti1</a> <a href="#L152">p1</a> <a href="#L152">p2</a> <a href="#L152">x</a> <k>and</k>
+	   b = <a href="#L147">ti2</a> <a href="#L152">p1</a> <a href="#L152">p2</a> <a href="#L152">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=34>eval_m_taylor_add</a> <a href="#L152">p1</a> <a href="#L152">p2</a> <a href="#L153">a</a> <a href="#L154">b</a>) <k>in</k>
+    <c>(* sub *)</c>
+  <k>let</k> mk_sub n (f1, ti1) (f2, ti2) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L157">f1</a> <a href="#L158">p1</a> <a href="#L158">p2</a> <a href="#L158">x</a> <k>and</k>
+	   b = <a href="#L157">f2</a> <a href="#L158">p1</a> <a href="#L158">p2</a> <a href="#L158">x</a> <k>in</k>
+	 <a s=35>eval_m_taylor_sub2</a> <a href="#L157">n</a> <a href="#L158">p1</a> <a href="#L158">p2</a> <a href="#L159">a</a> <a href="#L160">b</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L157">ti1</a> <a href="#L162">p1</a> <a href="#L162">p2</a> <a href="#L162">x</a> <k>and</k>
+	   b = <a href="#L157">ti2</a> <a href="#L162">p1</a> <a href="#L162">p2</a> <a href="#L162">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=36>eval_m_taylor_sub</a> <a href="#L162">p1</a> <a href="#L162">p2</a> <a href="#L163">a</a> <a href="#L164">b</a>) <k>in</k>
+    <c>(* mul *)</c>
+  <k>let</k> mk_mul n (f1, ti1) (f2, ti2) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L167">f1</a> <a href="#L168">p1</a> <a href="#L168">p2</a> <a href="#L168">x</a> <k>and</k>
+	   b = <a href="#L167">f2</a> <a href="#L168">p1</a> <a href="#L168">p2</a> <a href="#L168">x</a> <k>in</k>
+	 <a s=37>eval_m_taylor_mul2</a> <a href="#L167">n</a> <a href="#L168">p1</a> <a href="#L168">p2</a> <a href="#L169">a</a> <a href="#L170">b</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L167">ti1</a> <a href="#L172">p1</a> <a href="#L172">p2</a> <a href="#L172">x</a> <k>and</k>
+	   b = <a href="#L167">ti2</a> <a href="#L172">p1</a> <a href="#L172">p2</a> <a href="#L172">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=38>eval_m_taylor_mul</a> <a href="#L172">p1</a> <a href="#L172">p2</a> <a href="#L173">a</a> <a href="#L174">b</a>) <k>in</k>
+    <c>(* pow *)</c>
+  <k>let</k> mk_pow n (f1, ti1) k =
+    <k>let</k> eval_pow = <a s=39>M_taylor_arith</a>.<a s=40>eval_m_taylor_pow</a> <a href="#L177">k</a> <k>and</k>
+	ieval_pow = <a s=33>Informal_taylor</a>.<a s=41>eval_m_taylor_pow</a> <a href="#L177">k</a> <k>in</k>
+      (<k>fun</k> p1 p2 x -&gt;
+	 <k>let</k> a = <a href="#L177">f1</a> <a href="#L180">p1</a> <a href="#L180">p2</a> <a href="#L180">x</a> <k>in</k>
+	   <a href="#L178">eval_pow</a> <a href="#L177">n</a> <a href="#L180">p1</a> <a href="#L180">p2</a> <a href="#L181">a</a>),
+      (<k>fun</k> p1 p2 x -&gt;
+	 <k>let</k> a = <a href="#L177">ti1</a> <a href="#L183">p1</a> <a href="#L183">p2</a> <a href="#L183">x</a> <k>in</k>
+	   <a href="#L179">ieval_pow</a> <a href="#L183">p1</a> <a href="#L183">p2</a> <a href="#L184">a</a>) <k>in</k>
+    <c>(* neg *)</c>
+  <k>let</k> mk_neg n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L187">f1</a> <a href="#L188">p1</a> <a href="#L188">p2</a> <a href="#L188">x</a> <k>in</k>
+	 <a s=42>eval_m_taylor_neg2</a> <a href="#L187">n</a> <a href="#L189">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L187">ti1</a> <a href="#L191">p1</a> <a href="#L191">p2</a> <a href="#L191">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=43>eval_m_taylor_neg</a> <a href="#L192">a</a>) <k>in</k>
+    <c>(* abs *)</c>
+  <k>let</k> mk_real_abs n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L195">f1</a> <a href="#L196">p1</a> <a href="#L196">p2</a> <a href="#L196">x</a> <k>in</k>
+	 <a s=44>eval_m_taylor_abs2</a> <a href="#L195">n</a> <a href="#L196">p2</a> <a href="#L197">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L195">ti1</a> <a href="#L199">p1</a> <a href="#L199">p2</a> <a href="#L199">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=45>eval_m_taylor_abs</a> <a href="#L199">p2</a> <a href="#L200">a</a>) <k>in</k>
+    <c>(* sqrt *)</c>
+  <k>let</k> mk_sqrt n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L203">f1</a> <a href="#L204">p1</a> <a href="#L204">p2</a> <a href="#L204">x</a> <k>in</k>
+	 <a s=46>eval_m_taylor_sqrt2</a> <a href="#L203">n</a> <a href="#L204">p1</a> <a href="#L204">p2</a> <a href="#L205">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L203">ti1</a> <a href="#L207">p1</a> <a href="#L207">p2</a> <a href="#L207">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=47>eval_m_taylor_sqrt</a> <a href="#L207">p1</a> <a href="#L207">p2</a> <a href="#L208">a</a>) <k>in</k>
+    <c>(* inv *)</c>
+  <k>let</k> mk_inv n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L211">f1</a> <a href="#L212">p1</a> <a href="#L212">p2</a> <a href="#L212">x</a> <k>in</k>
+	 <a s=48>eval_m_taylor_inv2</a> <a href="#L211">n</a> <a href="#L212">p1</a> <a href="#L212">p2</a> <a href="#L213">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L211">ti1</a> <a href="#L215">p1</a> <a href="#L215">p2</a> <a href="#L215">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=49>eval_m_taylor_inv</a> <a href="#L215">p1</a> <a href="#L215">p2</a> <a href="#L216">a</a>) <k>in</k>
+    <c>(* exp *)</c>
+  <k>let</k> mk_exp n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L219">f1</a> <a href="#L220">p1</a> <a href="#L220">p2</a> <a href="#L220">x</a> <k>in</k>
+	 <a s=50>eval_m_taylor_exp2</a> <a href="#L219">n</a> <a href="#L220">p1</a> <a href="#L220">p2</a> <a href="#L221">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L219">ti1</a> <a href="#L223">p1</a> <a href="#L223">p2</a> <a href="#L223">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=51>eval_m_taylor_exp</a> <a href="#L223">p1</a> <a href="#L223">p2</a> <a href="#L224">a</a>) <k>in</k>
+    <c>(* log *)</c>
+  <k>let</k> mk_log n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L227">f1</a> <a href="#L228">p1</a> <a href="#L228">p2</a> <a href="#L228">x</a> <k>in</k>
+	 <a s=52>eval_m_taylor_log2</a> <a href="#L227">n</a> <a href="#L228">p1</a> <a href="#L228">p2</a> <a href="#L229">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L227">ti1</a> <a href="#L231">p1</a> <a href="#L231">p2</a> <a href="#L231">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=53>eval_m_taylor_log</a> <a href="#L231">p1</a> <a href="#L231">p2</a> <a href="#L232">a</a>) <k>in</k>
+    <c>(* atn *)</c>
+  <k>let</k> mk_atn n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L235">f1</a> <a href="#L236">p1</a> <a href="#L236">p2</a> <a href="#L236">x</a> <k>in</k>
+	 <a s=54>eval_m_taylor_atn2</a> <a href="#L235">n</a> <a href="#L236">p1</a> <a href="#L236">p2</a> <a href="#L237">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L235">ti1</a> <a href="#L239">p1</a> <a href="#L239">p2</a> <a href="#L239">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=55>eval_m_taylor_atn</a> <a href="#L239">p1</a> <a href="#L239">p2</a> <a href="#L240">a</a>) <k>in</k>
+    <c>(* cos *)</c>
+  <k>let</k> mk_cos n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L243">f1</a> <a href="#L244">p1</a> <a href="#L244">p2</a> <a href="#L244">x</a> <k>in</k>
+	 <a s=56>eval_m_taylor_cos2</a> <a href="#L243">n</a> <a href="#L244">p1</a> <a href="#L244">p2</a> <a href="#L245">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L243">ti1</a> <a href="#L247">p1</a> <a href="#L247">p2</a> <a href="#L247">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=57>eval_m_taylor_cos</a> <a href="#L247">p1</a> <a href="#L247">p2</a> <a href="#L248">a</a>) <k>in</k>
+    <c>(* sin *)</c>
+  <k>let</k> mk_sin n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L251">f1</a> <a href="#L252">p1</a> <a href="#L252">p2</a> <a href="#L252">x</a> <k>in</k>
+	 <a s=58>eval_m_taylor_sin2</a> <a href="#L251">n</a> <a href="#L252">p1</a> <a href="#L252">p2</a> <a href="#L253">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L251">ti1</a> <a href="#L255">p1</a> <a href="#L255">p2</a> <a href="#L255">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=59>eval_m_taylor_sin</a> <a href="#L255">p1</a> <a href="#L255">p2</a> <a href="#L256">a</a>) <k>in</k>
+    <c>(* acs *)</c>
+  <k>let</k> mk_acs n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L259">f1</a> <a href="#L260">p1</a> <a href="#L260">p2</a> <a href="#L260">x</a> <k>in</k>
+	 <a s=60>eval_m_taylor_acs2</a> <a href="#L259">n</a> <a href="#L260">p1</a> <a href="#L260">p2</a> <a href="#L261">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L259">ti1</a> <a href="#L263">p1</a> <a href="#L263">p2</a> <a href="#L263">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=61>eval_m_taylor_acs</a> <a href="#L263">p1</a> <a href="#L263">p2</a> <a href="#L264">a</a>) <k>in</k>
+    <c>(* asn *)</c>
+  <k>let</k> mk_asn n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt; 
+       <k>let</k> a = <a href="#L267">f1</a> <a href="#L268">p1</a> <a href="#L268">p2</a> <a href="#L268">x</a> <k>in</k>
+	 <a s=62>eval_m_taylor_asn2</a> <a href="#L267">n</a> <a href="#L268">p1</a> <a href="#L268">p2</a> <a href="#L269">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L267">ti1</a> <a href="#L271">p1</a> <a href="#L271">p2</a> <a href="#L271">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=63>eval_m_taylor_asn</a> <a href="#L271">p1</a> <a href="#L271">p2</a> <a href="#L272">a</a>) <k>in</k>
+    <c>(* matan *)</c>
+  <k>let</k> mk_matan n (f1, ti1) =
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L275">f1</a> <a href="#L276">p1</a> <a href="#L276">p2</a> <a href="#L276">x</a> <k>in</k>
+	 <a s=64>eval_m_taylor_matan2</a> <a href="#L275">n</a> <a href="#L276">p1</a> <a href="#L276">p2</a> <a href="#L277">a</a>),
+    (<k>fun</k> p1 p2 x -&gt;
+       <k>let</k> a = <a href="#L275">ti1</a> <a href="#L279">p1</a> <a href="#L279">p2</a> <a href="#L279">x</a> <k>in</k>
+	 <a s=33>Informal_taylor</a>.<a s=65>eval_m_taylor_matan</a> <a href="#L279">p1</a> <a href="#L279">p2</a> <a href="#L280">a</a>) <k>in</k>
+
+    <c>(* binary operations *)</c>	   
+  <k>let</k> bin_ops = 
+    [<g>"real_add"</g>, <a href="#L147">mk_add</a>;
+     <g>"real_sub"</g>, <a href="#L157">mk_sub</a>;
+     <g>"real_mul"</g>, <a href="#L167">mk_mul</a>] <k>in</k>
+    <c>(* unary operations *)</c>
+  <k>let</k> unary_ops =
+    [<g>"real_neg"</g>, <a href="#L187">mk_neg</a>;
+     <g>"real_abs"</g>, <a href="#L195">mk_real_abs</a>;
+     <g>"sqrt"</g>, <a href="#L203">mk_sqrt</a>;
+     <g>"exp"</g>, <a href="#L219">mk_exp</a>;
+     <g>"log"</g>, <a href="#L227">mk_log</a>;
+     <g>"atn"</g>, <a href="#L235">mk_atn</a>;
+     <g>"cos"</g>, <a href="#L243">mk_cos</a>;
+     <g>"sin"</g>, <a href="#L251">mk_sin</a>;
+     <g>"asn"</g>, <a href="#L267">mk_asn</a>;
+     <g>"acs"</g>, <a href="#L259">mk_acs</a>;
+     <g>"matan"</g>, <a href="#L275">mk_matan</a>;
+     <g>"real_inv"</g>, <a href="#L211">mk_inv</a>] <k>in</k>
+    <c>(* makes a binary operation *)</c>
+  <k>let</k> mk_bin n pp x_var tm =
+    <k>let</k> lhs, rhs = <a s=24>dest_comb</a> <a href="#L303">tm</a> <k>in</k>
+    <k>let</k> op, lhs = <a s=24>dest_comb</a> <a href="#L305">lhs</a> <k>in</k>
+    <k>let</k> name = fst (<a s=25>dest_const</a> <a href="#L305">op</a>) <k>in</k>
+      <k>if</k> <a href="#L306">name</a> = <g>"real_pow"</g> <k>then</k>
+	<k>let</k> l_funs = <a s=31>mk_funs</a> <a href="#L303">n</a> <a href="#L303">pp</a> (<a s=66>mk_abs</a> (<a href="#L303">x_var</a>, <a href="#L304">lhs</a>)) <k>in</k>
+	<k>let</k> k = <a s=22>dest_small_numeral</a> <a s=27>rhs</a> <k>in</k>
+	  <a href="#L177">mk_pow</a> <a href="#L303">n</a> <a href="#L308">l_funs</a> <a href="#L309">k</a>
+      <k>else</k>
+	<k>let</k> mk_f = <a s=67>assoc</a> <a href="#L306">name</a> <a href="#L284">bin_ops</a> <k>in</k>
+	<k>let</k> l_funs = <a s=31>mk_funs</a> <a href="#L303">n</a> <a href="#L303">pp</a> (<a s=66>mk_abs</a> (<a href="#L303">x_var</a>, <a href="#L304">lhs</a>)) <k>and</k>
+	    r_funs = <a s=31>mk_funs</a> <a href="#L303">n</a> <a href="#L303">pp</a> (<a s=66>mk_abs</a> (<a href="#L303">x_var</a>, <a s=27>rhs</a>)) <k>in</k>
+	  <a href="#L312">mk_f</a> <a href="#L303">n</a> <a href="#L313">l_funs</a> <a href="#L314">r_funs</a> <k>in</k>
+    <c>(* makes an unary operation *)</c>
+  <k>let</k> mk_unary n pp x_var tm =
+    <k>let</k> op, rhs = <a s=24>dest_comb</a> <a href="#L317">tm</a> <k>in</k>
+    <k>let</k> mk_f = <a s=67>assoc</a> ((fst <a s=68>o</a> <a s=25>dest_const</a>) <a href="#L318">op</a>) <a href="#L289">unary_ops</a> <k>in</k>
+    <k>let</k> funs = <a s=31>mk_funs</a> <a href="#L317">n</a> <a href="#L317">pp</a> (<a s=66>mk_abs</a>(<a href="#L317">x_var</a>, <a s=27>rhs</a>)) <k>in</k>
+      <a href="#L319">mk_f</a> <a href="#L317">n</a> <a href="#L320">funs</a> <k>in</k>
+    <c>(* the main function *)</c>
+    <k>fun</k> n pp fun_tm -&gt;
+      <k>let</k> x_var, body_tm = <a s=69>dest_abs</a> <a href="#L323">fun_tm</a> <k>in</k>
+	<k>if</k> <a s=30>is_poly</a> body_tm <k>then</k>
+	  <k>let</k> eval_fs, ti = <a s=70>mk_verification_functions_poly</a> <a href="#L323">pp</a> <a href="#L323">fun_tm</a> <k>in</k>
+	    eval_fs.taylor, ti.Informal_verifier.taylor
+	<k>else</k>
+	  <k>try</k> <a href="#L303">mk_bin</a> <a href="#L323">n</a> <a href="#L323">pp</a> <a href="#L324">x_var</a> body_tm <k>with</k> Failure _ -&gt;
+	    <a href="#L317">mk_unary</a> <a href="#L323">n</a> <a href="#L323">pp</a> <a href="#L324">x_var</a> body_tm;;
+
+	   
+<c>(* Prepares verification functions *)</c>
+<c>(* fun_tm must be in the form `\x. f x` *)</c>
+<k>let</k> <d s=71>mk_verification_functions</d> =
+  <k>let</k> <c>(* dummy_f pp lo hi = failwith "dummy f" and *)</c>
+      dummy_df i pp lo hi = failwith <g>"dummy df"</g> <k>and</k>
+      dummy_ddf i j pp lo hi = failwith <g>"dummy ddf"</g> <k>and</k>
+      dummy_diff2 lo hi = failwith <g>"dummy diff2"</g> <k>in</k>
+    <k>fun</k> params pp fun_tm -&gt;
+      <k>let</k> x_var, body_tm = <a s=69>dest_abs</a> <a href="#L340">fun_tm</a> <k>in</k>
+	<k>if</k> <a s=30>is_poly</a> body_tm <k>then</k>
+	  <a s=70>mk_verification_functions_poly</a> <a href="#L340">pp</a> <a href="#L340">fun_tm</a>
+	<k>else</k>
+	  <k>let</k> n = <a s=72>get_dim</a> <a href="#L341">x_var</a> <k>in</k>
+	  <k>let</k> eval_taylor, eval_ti = <a s=31>mk_funs</a> <a href="#L345">n</a> <a href="#L340">pp</a> <a href="#L340">fun_tm</a> <k>in</k>
+	  <k>let</k> eval0 = <a s=73>mk_eval_function</a> <a href="#L340">pp</a> <a href="#L340">fun_tm</a> <k>in</k>
+	  <k>let</k> eval0_informal = <a s=33>Informal_taylor</a>.<a s=74>mk_eval_function</a> <a href="#L340">pp</a> <a href="#L340">fun_tm</a> <k>in</k>
+	  <k>let</k> _ = <a href="#L340">params</a> := {
+	    !<a href="#L340">params</a> <k>with</k> 
+	      raw_intervals1 = <k>false</k>; 
+	      convex_flag = <k>false</k>
+	  } <k>in</k> 
+	    {
+	      taylor = <a href="#L346">eval_taylor</a>; 
+	      f = <a href="#L347">eval0</a>; 
+	      df = <a href="#L337">dummy_df</a>; 
+	      ddf = <a href="#L338">dummy_ddf</a>; 
+	      diff2_f = <a href="#L339">dummy_diff2</a>
+	    },
+      {
+	<a s=75>Informal_verifier</a>.taylor = eval_ti;
+	<a s=75>Informal_verifier</a>.f = <a href="#L348">eval0_informal</a>;
+	<a s=75>Informal_verifier</a>.df = <a href="#L337">dummy_df</a>;
+	<a s=75>Informal_verifier</a>.ddf = <a href="#L338">dummy_ddf</a>
+      };;
+
+   
+<c>(********************************)</c>
+
+<k>let</k> <d s=76>convert_to_float_list</d> pp lo_flag list_tm =
+  <k>let</k> tms = <a s=77>dest_list</a> <a href="#L371">list_tm</a> <k>in</k>
+  <k>let</k> i_funs = <a s=78>map</a> <a s=79>build_interval_fun</a> <a href="#L372">tms</a> <k>in</k>
+  <k>let</k> ints = <a s=78>map</a> (<k>fun</k> f -&gt; <a s=80>eval_interval_fun</a> <a href="#L371">pp</a> <a href="#L374">f</a> [] []) <a href="#L373">i_funs</a> <k>in</k>
+  <k>let</k> extract = (<k>if</k> <a href="#L371">lo_flag</a> <k>then</k> fst <k>else</k> snd) <a s=68>o</a> <a s=81>dest_pair</a> <a s=68>o</a> <a s=82>rand</a> <a s=68>o</a> <a s=83>concl</a> <k>in</k>
+    <a s=84>mk_list</a> (<a s=78>map</a> <a href="#L375">extract</a> <a href="#L374">ints</a>, <a s=85>real_ty</a>);;
+
+
+<c>(* Creates a theorem |- interval[xx_tm, zz_tm] SUBSET interval[float(xx_tm), float(zz_tm)]
+   and two lists: float(xx_tm) and float(zz_tm) *)</c>
+<k>let</k> <d s=86>mk_float_domain</d> pp (xx_tm, zz_tm) =
+  <k>let</k> xx_list = <a s=77>dest_list</a> <a href="#L381">xx_tm</a> <k>and</k>
+      zz_list = <a s=77>dest_list</a> <a href="#L381">zz_tm</a> <k>in</k>
+  <k>let</k> n = <a s=87>length</a> <a href="#L382">xx_list</a> <k>in</k> 
+  <k>let</k> get_intervals tms =
+    <k>let</k> i_funs = <a s=78>map</a> <a s=79>build_interval_fun</a> <a href="#L385">tms</a> <k>in</k>
+      <a s=78>map</a> (<k>fun</k> f -&gt; <a s=80>eval_interval_fun</a> <a href="#L381">pp</a> <a href="#L387">f</a> [] []) <a href="#L386">i_funs</a> <k>in</k>
+  <k>let</k> xx_ints = <a href="#L385">get_intervals</a> <a href="#L382">xx_list</a> <k>and</k>
+      zz_ints = <a href="#L385">get_intervals</a> <a href="#L383">zz_list</a> <k>in</k>
+  <k>let</k> xx_ineqs = <a s=78>map</a> (<a s=88>CONJUNCT1</a> <a s=68>o</a> <a s=89>ONCE_REWRITE_RULE</a>[<a s=90>interval_arith</a>]) <a href="#L388">xx_ints</a> <k>and</k>
+      zz_ineqs = <a s=78>map</a> (<a s=91>CONJUNCT2</a> <a s=68>o</a> <a s=89>ONCE_REWRITE_RULE</a>[<a s=90>interval_arith</a>]) <a href="#L389">zz_ints</a> <k>in</k>
+  <k>let</k> a_vals = <a s=78>map</a> (<a s=92>lhand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L390">xx_ineqs</a> <k>and</k>
+      b_vals = <a s=78>map</a> (<a s=82>rand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L391">zz_ineqs</a> <k>in</k>
+  <k>let</k> a_vars = <m c=0>mk_real_vars</m> <a href="#L384">n</a> <g>"a"</g> <k>and</k>
+      b_vars = <m c=0>mk_real_vars</m> <a href="#L384">n</a> <g>"b"</g> <k>and</k>
+      c_vars = <m c=0>mk_real_vars</m> <a href="#L384">n</a> <g>"c"</g> <k>and</k>
+      d_vars = <m c=0>mk_real_vars</m> <a href="#L384">n</a> <g>"d"</g> <k>in</k>
+  <k>let</k> th0 = (<a s=95>INST</a> (<a s=96>zip</a> <a href="#L382">xx_list</a> <a href="#L396">c_vars</a>) <a s=68>o</a> <a s=95>INST</a> (<a s=96>zip</a> <a href="#L383">zz_list</a> <a href="#L397">d_vars</a>) <a s=68>o</a>
+	       <a s=95>INST</a> (<a s=96>zip</a> <a href="#L392">a_vals</a> <a href="#L394">a_vars</a>) <a s=68>o</a> <a s=95>INST</a> (<a s=96>zip</a> <a href="#L393">b_vals</a> <a href="#L395">b_vars</a>)) 
+    subset_interval_thms_array.(<a href="#L384">n</a>) <k>in</k>
+    <a s=97>itlist</a> <a s=98>MY_PROVE_HYP</a> (<a href="#L390">xx_ineqs</a> @ <a href="#L391">zz_ineqs</a>) <a href="#L398">th0</a>, 
+  (<a s=84>mk_list</a> (<a href="#L392">a_vals</a>, <a s=85>real_ty</a>), <a s=84>mk_list</a> (<a href="#L393">b_vals</a>, <a s=85>real_ty</a>));;
+
+
+
+<c>(* Given a term a &lt; b, returns the theorem |- a - b &lt; &amp;0 ==&gt; a &lt; b *)</c>
+<c>(* Also, deals with &gt; and / *)</c>
+<c>(* A user can provide additional rewrite theorems *)</c>
+<k>let</k> <d s=99>mk_standard_ineq</d> =
+  <k>let</k> lemma_lt = <m c=1>REAL_ARITH</m> <t>`a <m c=2>&lt;</m> b &lt;=&gt; a <m c=3>-</m> b <m c=2>&lt;</m> <m c=4>&amp;</m>0`</t> <k>and</k>
+      lemma_le = <m c=1>REAL_ARITH</m> <t>`a <m c=5>&lt;=</m> b &lt;=&gt; a <m c=3>-</m> b <m c=5>&lt;=</m> <m c=4>&amp;</m>0`</t> <k>and</k>
+      lemma_imp = <m c=6>TAUT</m> <t>`(P &lt;=&gt; Q) <a s=117>==&gt;</a> (Q <a s=117>==&gt;</a> P)`</t> <k>in</k>
+    <k>fun</k> thms tm -&gt;
+      <k>let</k> th0 = (<a s=118>REWRITE_CONV</a>([<a s=119>real_gt</a>; <a s=120>real_ge</a>; <a s=121>real_div</a>] @ <a href="#L413">thms</a>) 
+		   <a s=122>THENC</a> <a s=123>DEPTH_CONV</a> <a s=124>let_CONV</a>) <a href="#L413">tm</a> <k>in</k>
+      <k>let</k> rhs = <a s=82>rand</a> (<a s=83>concl</a> <a href="#L414">th0</a>) <k>in</k>
+      <k>let</k> th1 = (<a s=125>ONCE_REWRITE_CONV</a>[<a href="#L411">lemma_le</a>] <a s=122>THENC</a> 
+		   <a s=125>ONCE_REWRITE_CONV</a>[<a href="#L410">lemma_lt</a>] <a s=122>THENC</a> 
+		   <a s=126>PURE_REWRITE_CONV</a>[<a s=127>REAL_NEG_0</a>; <a s=128>REAL_SUB_RZERO</a>; <a s=129>REAL_SUB_LZERO</a>]) <a href="#L416">rhs</a> <k>in</k>
+      <k>let</k> th2 = <a s=130>TRANS</a> <a href="#L414">th0</a> <a href="#L417">th1</a> <k>in</k>
+      <k>let</k> ineqs = <a s=131>striplist</a> <a s=132>dest_disj</a> (<a s=82>rand</a> (<a s=83>concl</a> <a href="#L420">th2</a>)) <k>in</k>
+      <k>let</k> le_flags = <a s=78>map</a> (<a s=29>can</a> (<a s=133>dest_binop</a> <a s=134>le_op_real</a>)) <a href="#L421">ineqs</a> <k>in</k>
+	<k>if</k> <a s=135>exists</a> <a s=136>I</a> <a href="#L422">le_flags</a> <k>then</k> 
+	  <k>let</k> q_le_tms, q_lt_tms = <a s=137>unzip</a> 
+	    (<a s=138>map2</a> (<k>fun</k> i b -&gt; 
+		     <k>let</k> var = <a s=139>mk_var</a> (<g>"Q"</g> ^ string_of_int <a href="#L425">i</a>, <a s=85>real_ty</a>) <k>in</k>
+		       <a s=140>mk_binop</a> (<k>if</k> <a href="#L425">b</a> <k>then</k> <a s=134>le_op_real</a> <k>else</k> <a s=141>lt_op_real</a>) <a href="#L426">var</a> <t>`<m c=4>&amp;</m>0`</t>,
+  		       <a s=140>mk_binop</a> <a s=141>lt_op_real</a> <a href="#L426">var</a> <t>`<m c=4>&amp;</m>0`</t>)
+	       (1 <a s=142>--</a> <a s=87>length</a> <a href="#L422">le_flags</a>) <a href="#L422">le_flags</a>) <k>in</k>
+	  <k>let</k> qs_le = <a s=143>end_itlist</a> (<a s=144>curry</a> <a s=145>mk_disj</a>) <a href="#L424">q_le_tms</a> <k>and</k>
+	      qs_lt = <a s=143>end_itlist</a> (<a s=144>curry</a> <a s=145>mk_disj</a>) q_lt_tms <k>and</k>
+	      p_tm = <t>`P:bool`</t> <k>in</k>
+	    <c>(* |- (P &lt;=&gt; Q1 &lt;= &amp;0 \/ ...) ==&gt; (Q1 &lt; &amp;0 \/ ... ==&gt; P) *)</c>
+	  <k>let</k> q_th = <a s=146>MESON</a>[<a s=147>REAL_LT_IMP_LE</a>] 
+	    (<a s=148>mk_imp</a> (<a s=149>mk_eq</a> (<a href="#L432">p_tm</a>, <a href="#L430">qs_le</a>), <a s=148>mk_imp</a> (<a href="#L431">qs_lt</a>, <a href="#L432">p_tm</a>))) <k>in</k>
+	    <c>(* |- Q1 &lt; &amp;0 \/ ... ==&gt; P *)</c>
+	    <a s=150>MATCH_MP</a> <a href="#L434">q_th</a> <a href="#L420">th2</a>
+	<k>else</k>
+	  <a s=150>MATCH_MP</a> <a href="#L412">lemma_imp</a> <a href="#L420">th2</a>;;
+
+<c>(* Converts a term in the form `x + y` into the term `\x:real^2. x$1 + x$2` *)</c>
+<k>let</k> <d s=151>expr_to_vector_fun</d> =
+  <k>let</k> comp_op = <t>`<a s=152>$</a>`</t> <k>in</k>
+    <k>fun</k> expr_tm -&gt;
+      <k>let</k> vars = List.sort compare (<a s=28>frees</a> <a href="#L444">expr_tm</a>) <k>in</k>
+      <k>let</k> n = <a s=87>length</a> <a href="#L445">vars</a> <k>in</k>
+      <k>let</k> x_var = <a s=139>mk_var</a> (<g>"x"</g>, n_vector_type_array.(<k>if</k> <a href="#L446">n</a> = 0 <k>then</k> 1 <k>else</k> <a href="#L446">n</a>)) <k>in</k>
+      <k>let</k> x_tm = <a s=153>mk_icomb</a> (<a href="#L443">comp_op</a>, <a href="#L447">x_var</a>) <k>in</k>
+      <k>let</k> vars2 = <a s=78>map</a> (<k>fun</k> i -&gt; <a s=154>mk_comb</a> (<a href="#L448">x_tm</a>, <a s=155>mk_small_numeral</a> <a href="#L449">i</a>)) (1<a s=142>--</a><a href="#L446">n</a>) <k>in</k>
+	<a s=66>mk_abs</a> (<a href="#L447">x_var</a>, <a s=156>subst</a> (<a s=96>zip</a> <a href="#L449">vars2</a> <a href="#L445">vars</a>) <a href="#L444">expr_tm</a>), 
+      (<k>if</k> <a href="#L446">n</a> = 0 <k>then</k> <a s=157>mk_vector_list</a> [<a href="#L447">x_var</a>] <k>else</k> <a s=157>mk_vector_list</a> <a href="#L445">vars</a>);;
+
+<c>(* Converts a list of terms in the form [`x + y`; `z`]  
+   into a list of terms [`\x:real^3. x$1 + x$2`; `\x:real^3. x$3` *)</c>
+<k>let</k> <d s=158>exprs_to_vector_fun</d> =
+  <k>let</k> comp_op = <t>`<a s=152>$</a>`</t> <k>in</k>
+    <k>fun</k> expr_tms -&gt;
+      <k>let</k> vars = List.sort compare (<a s=159>unions</a> (<a s=78>map</a> <a s=28>frees</a> <a href="#L457">expr_tms</a>)) <k>in</k>
+      <k>let</k> n = <a s=87>length</a> <a href="#L458">vars</a> <k>in</k>
+      <k>let</k> x_var = <a s=139>mk_var</a> (<g>"x"</g>, n_vector_type_array.(<k>if</k> <a href="#L459">n</a> = 0 <k>then</k> 1 <k>else</k> <a href="#L459">n</a>)) <k>in</k>
+      <k>let</k> x_tm = <a s=153>mk_icomb</a> (<a href="#L456">comp_op</a>, <a href="#L460">x_var</a>) <k>in</k>
+      <k>let</k> vars2 = <a s=78>map</a> (<k>fun</k> i -&gt; <a s=154>mk_comb</a> (<a href="#L461">x_tm</a>, <a s=155>mk_small_numeral</a> <a href="#L462">i</a>)) (1<a s=142>--</a><a href="#L459">n</a>) <k>in</k>
+	<a s=78>map</a> (<k>fun</k> tm -&gt; <a s=66>mk_abs</a> (<a href="#L460">x_var</a>, <a s=156>subst</a> (<a s=96>zip</a> <a href="#L462">vars2</a> <a href="#L458">vars</a>) <a href="#L463">tm</a>)) <a href="#L457">expr_tms</a>,
+      (<k>if</k> <a href="#L459">n</a> = 0 <k>then</k> <a s=157>mk_vector_list</a> [<a href="#L460">x_var</a>] <k>else</k> <a s=157>mk_vector_list</a> <a href="#L458">vars</a>);;
+
+
+<c>(* Given an inequality `P x y`, variable names and the corresponding bounds,
+   yields `(x0 &lt;= x /\ x &lt;= x1) /\ (y0 &lt;= y /\ y &lt;= y1) ==&gt; P x y` *)</c>
+<k>let</k> <d s=160>mk_ineq</d> ineq_tm names dom_tm =
+  <k>let</k> lo_list = <a s=77>dest_list</a> (fst <a href="#L469">dom_tm</a>) <k>and</k>
+      hi_list = <a s=77>dest_list</a> (snd <a href="#L469">dom_tm</a>) <k>in</k>
+  <k>let</k> vars = <a s=78>map</a> (<k>fun</k> name -&gt; <a s=139>mk_var</a> (<a href="#L472">name</a>, <a s=85>real_ty</a>)) <a href="#L469">names</a> <k>in</k>
+  <k>let</k> lo_ineqs = <a s=138>map2</a> (<k>fun</k> tm1 tm2 -&gt; <a s=140>mk_binop</a> <a s=134>le_op_real</a> <a href="#L473">tm1</a> <a href="#L473">tm2</a>) <a href="#L470">lo_list</a> <a href="#L472">vars</a> <k>and</k>
+      hi_ineqs = <a s=138>map2</a> (<k>fun</k> tm1 tm2 -&gt; <a s=140>mk_binop</a> <a s=134>le_op_real</a> <a href="#L474">tm1</a> <a href="#L474">tm2</a>) <a href="#L472">vars</a> <a href="#L471">hi_list</a> <k>in</k>
+  <k>let</k> ineqs = <a s=138>map2</a> (<k>fun</k> tm1 tm2 -&gt; <a s=161>mk_conj</a> (<a href="#L475">tm1</a>, <a href="#L475">tm2</a>)) <a href="#L473">lo_ineqs</a> <a href="#L474">hi_ineqs</a> <k>in</k>
+  <k>let</k> cond = <a s=143>end_itlist</a> (<a s=144>curry</a> <a s=161>mk_conj</a>) <a href="#L475">ineqs</a> <k>in</k>
+    <a s=148>mk_imp</a> (<a href="#L476">cond</a>, <a href="#L469">ineq_tm</a>);;
+
+
+<c>(* Reverts the effect of mk_ineq function *)</c>
+<k>let</k> <d s=162>dest_ineq</d> ineq_tm =
+  <k>if</k> <a s=28>frees</a> <a href="#L481">ineq_tm</a> = [] <k>then</k>
+    <a href="#L481">ineq_tm</a>, [], (<a s=163>real_empty_list</a>, <a s=163>real_empty_list</a>)
+  <k>else</k>
+    <k>let</k> tm0 = (<a s=82>rand</a> <a s=68>o</a> <a s=83>concl</a> <a s=68>o</a> <a s=126>PURE_REWRITE_CONV</a>[<a s=164>IMP_IMP</a>; <a s=165>GSYM</a> <a s=166>CONJ_ASSOC</a>]) <a href="#L481">ineq_tm</a> <k>in</k>
+    <k>let</k> cond, ineq = <a s=167>dest_imp</a> <a href="#L485">tm0</a> <k>in</k>
+    <k>let</k> conds = <a s=131>striplist</a> <a s=168>dest_conj</a> <a href="#L486">cond</a> <k>in</k>
+    <k>let</k> ineqs = ref [] <k>in</k>
+    <k>let</k> decode_ineq tm =
+      <k>let</k> lhs, rhs = <a s=133>dest_binop</a> <a s=134>le_op_real</a> <a href="#L489">tm</a> <k>in</k>
+      <k>let</k> lo_flag = (<a s=28>frees</a> <a href="#L490">lhs</a> = []) <k>in</k>
+      <k>let</k> name = (fst <a s=68>o</a> <a s=21>dest_var</a>) (<k>if</k> <a href="#L491">lo_flag</a> <k>then</k> <a s=27>rhs</a> <k>else</k> <a href="#L490">lhs</a>) <k>in</k>
+      <k>let</k> val_ref = 
+	<k>try</k> <a s=67>assoc</a> <a href="#L492">name</a> !<a href="#L488">ineqs</a>
+	<k>with</k> Failure _ -&gt; 
+	  <k>let</k> val_ref = ref (<a s=169>x_var_real</a>, <a s=169>x_var_real</a>) <k>in</k> 
+	    <a href="#L488">ineqs</a> := ((<a href="#L492">name</a>, <a href="#L496">val_ref</a>) :: !<a href="#L488">ineqs</a>); <a href="#L496">val_ref</a> <k>in</k>
+	<a href="#L493">val_ref</a> := <k>if</k> <a href="#L491">lo_flag</a> <k>then</k> (<a href="#L490">lhs</a>, snd !<a href="#L493">val_ref</a>) <k>else</k> (fst !<a href="#L493">val_ref</a>, <a s=27>rhs</a>) <k>in</k>
+    <k>let</k> _ = <a s=78>map</a> (<k>fun</k> tm -&gt; 
+		   (<k>try</k> <a href="#L489">decode_ineq</a> <a href="#L499">tm</a> <k>with</k> Failure _ -&gt;
+		      failwith (<g>"Bad variable bound inequality: "</g>^<a s=170>string_of_term</a> <a href="#L499">tm</a>))) <a href="#L487">conds</a> <k>in</k>
+    <k>let</k> names, bounds0 = <a s=137>unzip</a> !<a href="#L488">ineqs</a> <k>in</k>
+    <k>let</k> lo, hi = <a s=137>unzip</a> (<a s=78>map</a> (<k>fun</k> r -&gt; !<a href="#L503">r</a>) bounds0) <k>in</k>
+    <k>let</k> test_bounds bounds bound_name =
+      <k>let</k> _ = <a s=138>map2</a> (<k>fun</k> tm name -&gt; <k>if</k> <a s=28>frees</a> <a href="#L505">tm</a> &lt;&gt; [] <k>then</k> 
+		      failwith (<a href="#L504">bound_name</a>^<g>" bound is not defined for "</g>^<a href="#L505">name</a>) <k>else</k> ())
+	<a href="#L504">bounds</a> <a href="#L502">names</a> <k>in</k> () <k>in</k>
+    <k>let</k> _ = <a href="#L504">test_bounds</a> hi <g>"Upper"</g>; <a href="#L504">test_bounds</a> <a href="#L503">lo</a> <g>"Lower"</g> <k>in</k>
+      <a s=171>ineq</a>, <a href="#L502">names</a>, (<a s=172>mk_real_list</a> <a href="#L503">lo</a>, <a s=172>mk_real_list</a> hi);;
+
+<c>(*********************************)</c>
+
+<c>(* Normalizes a verification result *)</c>
+<k>let</k> <d s=173>normalize_result</d> norm_flag v1 imp_th1 domain_sub_th pass_thm =
+  <k>let</k> th0 = <a s=174>REWRITE_RULE</a>[<a s=175>m_cell_pass</a>] <a href="#L514">pass_thm</a> <k>in</k>
+  <k>let</k> n = (<a s=72>get_dim</a> <a s=68>o</a> fst <a s=68>o</a> <a s=176>dest_forall</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L515">th0</a> <k>in</k>
+  <k>let</k> th1 = <a s=177>SPEC</a> <a href="#L514">v1</a> <a href="#L515">th0</a> <k>in</k>
+  <k>let</k> comp_thms = <a s=143>end_itlist</a> <a s=178>CONJ</a> (Array.to_list comp_thms_array.(<a href="#L516">n</a>)) <k>in</k>
+  <k>let</k> th2 = <a s=179>UNDISCH_ALL</a> (<a s=174>REWRITE_RULE</a>[<a href="#L518">comp_thms</a>] <a href="#L517">th1</a>) <k>in</k>
+  <k>let</k> th3 = <a s=180>MP</a> <a href="#L514">imp_th1</a> <a href="#L519">th2</a> <k>in</k>
+  <k>let</k> dom_th = (<a s=179>UNDISCH_ALL</a> <a s=68>o</a> <a s=177>SPEC</a> <a href="#L514">v1</a> <a s=68>o</a> <a s=174>REWRITE_RULE</a>[<a s=181>SUBSET</a>]) <a href="#L514">domain_sub_th</a> <k>in</k>
+  <k>let</k> th4 = (<a s=182>DISCH_ALL</a> <a s=68>o</a> <a s=98>MY_PROVE_HYP</a> <a href="#L521">dom_th</a>) <a href="#L520">th3</a> <k>in</k>
+  <k>let</k> th5 = <a s=174>REWRITE_RULE</a>[<a s=183>IN_INTERVAL</a>; dimindex_array.(<a href="#L516">n</a>); 
+			 <a s=184>gen_in_interval</a> <a href="#L516">n</a>; <a href="#L518">comp_thms</a>] <a href="#L522">th4</a> <k>in</k>
+    <k>if</k> <a href="#L514">norm_flag</a> <k>then</k> <a s=185>GEN_ALL</a> <a href="#L523">th5</a> <k>else</k> <a href="#L522">th4</a>;;
+
+
+<c>(* Verifies the given inequality *)</c>
+<c>(* Returns the final theorem and verification statistics *)</c>
+<k>let</k> <d s=186>verify_ineq0</d> params0 norm_flag pp ineq_tm var_names (lo_tm, hi_tm) rewrite_thms =
+  <k>let</k> total_start = Unix.gettimeofday() <k>in</k>
+  <k>let</k> imp_th1 = <a s=99>mk_standard_ineq</a> <a href="#L530">rewrite_thms</a> <a href="#L530">ineq_tm</a> <k>in</k>
+  <k>let</k> ineq_tm1 = (<a s=92>lhand</a> <a s=68>o</a> <a s=92>lhand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L532">imp_th1</a> <k>in</k>
+    <k>if</k> <a s=28>frees</a> <a href="#L533">ineq_tm1</a> = [] <k>then</k>
+      <k>let</k> i_fun = <a s=79>build_interval_fun</a> <a href="#L533">ineq_tm1</a> <k>in</k>
+      <k>let</k> th0 = <a s=80>eval_interval_fun</a> <a href="#L530">pp</a> <a href="#L535">i_fun</a> [] [] <k>in</k>
+      <k>let</k> th1 = <a s=187>float_interval_lt0</a> <a href="#L536">th0</a> <k>in</k>
+      <k>let</k> total = Unix.gettimeofday() -. <a href="#L531">total_start</a> <k>in</k>
+	<a s=180>MP</a> <a href="#L532">imp_th1</a> <a href="#L537">th1</a>,
+  {total_time = <a href="#L538">total</a>; formal_verification_time = <a href="#L538">total</a>; certificate = <a s=13>Certificate</a>.<a s=188>dummy_stats</a>}
+    <k>else</k>
+      <k>let</k> fun_tm, v1 = <a s=151>expr_to_vector_fun</a> <a href="#L533">ineq_tm1</a> <k>in</k>
+      <k>let</k> vars = <a s=78>map</a> (fst <a s=68>o</a> <a s=21>dest_var</a>) (<a s=189>dest_vector</a> v1) <k>in</k>
+      <k>let</k> lo_list = <a s=77>dest_list</a> <a href="#L530">lo_tm</a> <k>and</k>
+	  hi_list = <a s=77>dest_list</a> <a href="#L530">hi_tm</a> <k>in</k>
+      <k>let</k> bounds0 = <a s=96>zip</a> <a href="#L530">var_names</a> (<a s=96>zip</a> <a href="#L544">lo_list</a> <a href="#L545">hi_list</a>) <k>in</k>
+      <k>let</k> bounds = <a s=97>itlist</a> (<k>fun</k> name list -&gt; <a s=67>assoc</a> <a href="#L547">name</a> <a href="#L546">bounds0</a> :: <a href="#L547">list</a>) <a href="#L543">vars</a> [] <k>in</k>
+      <k>let</k> xx, zz = <a s=137>unzip</a> <a href="#L547">bounds</a> <k>in</k>
+      <k>let</k> xx, zz = <a s=172>mk_real_list</a> <a href="#L548">xx</a>, <a s=172>mk_real_list</a> <a href="#L549">zz</a> <k>in</k>
+	
+      <k>let</k> domain_sub_th, (xx1, zz1) = <a s=86>mk_float_domain</a> <a href="#L530">pp</a> (<a href="#L549">xx</a>, zz) <k>in</k>
+      <k>let</k> n = (<a s=72>get_dim</a> <a s=68>o</a> fst <a s=68>o</a> <a s=69>dest_abs</a>) <a href="#L542">fun_tm</a> <k>in</k>
+      <k>let</k> xx2 = <a s=33>Informal_taylor</a>.<a s=190>convert_to_float_list</a> <a href="#L530">pp</a> <k>true</k> <a href="#L549">xx</a> <k>and</k>
+	  zz2 = <a s=33>Informal_taylor</a>.<a s=190>convert_to_float_list</a> <a href="#L530">pp</a> <k>false</k> zz <k>in</k>
+      <k>let</k> xx_float = <a s=78>map</a> <a s=191>float_of_float_tm</a> (<a s=77>dest_list</a> xx1) <k>and</k>
+	  zz_float = <a s=78>map</a> <a s=191>float_of_float_tm</a> (<a s=77>dest_list</a> zz1) <k>in</k>
+	
+      <k>let</k> params = ref <a href="#L530">params0</a> <k>in</k>
+      <k>let</k> eval_fs, ti = <a s=71>mk_verification_functions</a> <a href="#L558">params</a> <a href="#L530">pp</a> <a href="#L542">fun_tm</a> <k>in</k>
+	
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Constructing a solution certificate... "</g>; <k>true</k>) <k>in</k>
+      <k>let</k> opt0 = {
+	<a s=194>Informal_search</a>.raw_intervals0 = !params.raw_intervals0;
+	<a s=194>Informal_search</a>.max_width = 1e-10;
+	<a s=194>Informal_search</a>.max_depth = 200;
+	<a s=194>Informal_search</a>.pp = <a href="#L530">pp</a>;
+	<a s=194>Informal_search</a>.mono_depth = <k>if</k> !params.allow_derivatives <k>then</k> 200 <k>else</k> 0;
+      } <k>in</k>
+      <k>let</k> fs_inf = <a s=78>map</a> (<k>fun</k> f -&gt; f.Informal_verifier.f, f.Informal_verifier.taylor) [ti] <k>in</k>
+      <k>let</k> dom_inf = <a s=33>Informal_taylor</a>.<a s=195>mk_m_center_domain</a> <a href="#L530">pp</a> <a href="#L553">xx2</a> <a href="#L554">zz2</a> <k>in</k>
+      <k>let</k> certificate = <a s=194>Informal_search</a>.<a s=196>construct_certificate</a> <a href="#L562">opt0</a> <a href="#L570">dom_inf</a> <a href="#L569">fs_inf</a> <k>in</k>
+
+      <k>let</k> stats = <a s=13>Certificate</a>.<a s=197>result_stats</a> <a href="#L571">certificate</a> <k>in</k>
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=13>Certificate</a>.<a s=198>report_stats</a> <a href="#L573">stats</a>; <k>true</k>) <k>in</k>
+
+      <k>let</k> c1 = <a s=13>Certificate</a>.<a s=199>transform_result</a> <a href="#L555">xx_float</a> <a href="#L556">zz_float</a> <a href="#L571">certificate</a> <k>in</k>
+      <k>let</k> start, finish, result = 
+	<k>if</k> !params.adaptive_precision <k>then</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Informal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> c1p = <a s=75>Informal_verifier</a>.<a s=200>m_verify_list</a> <a href="#L530">pp</a> 1 <a href="#L530">pp</a> [ti] <a href="#L577">c1</a> <a href="#L553">xx2</a> <a href="#L554">zz2</a> <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Formal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> start = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> result = <a s=201>m_p_verify_list</a> <a href="#L552">n</a> <a href="#L530">pp</a> <a href="#L559">eval_fs</a> <a href="#L581">c1p</a> xx1 zz1 <k>in</k>
+	  <k>let</k> finish = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+	    <a href="#L585">start</a>, <a href="#L587">finish</a>, <a href="#L586">result</a>
+	<k>else</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Formal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> start = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> result = <a s=202>m_verify_list</a> <a href="#L552">n</a> <a href="#L530">pp</a> <a href="#L559">eval_fs</a> <a href="#L577">c1</a> xx1 zz1 <k>in</k>
+	  <k>let</k> finish = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+	    <a href="#L592">start</a>, <a href="#L594">finish</a>, <a href="#L593">result</a> <k>in</k>
+	<a s=173>normalize_result</a> <a href="#L530">norm_flag</a> v1 <a href="#L532">imp_th1</a> <a href="#L551">domain_sub_th</a> <a href="#L593">result</a>,
+  {total_time = <a href="#L594">finish</a> -. <a href="#L531">total_start</a>; formal_verification_time = <a href="#L594">finish</a> -. <a href="#L578">start</a>; <a href="#L571">certificate</a> = <a href="#L573">stats</a>};;
+	
+
+<c>(*
+(* A simple verification function which accepts 
+   a list of rewrite theorems which are applied to the inequality
+   before verification *)
+let verify_ineq_and_rewrite rewrite_thms params pp ineq_tm =
+  let ineq, vars, bounds = dest_ineq ineq_tm in
+    verify_ineq0 params true pp ineq vars bounds rewrite_thms;;
+
+
+(* The simplest verification function *)
+let verify_ineq = verify_ineq_and_rewrite [];;
+
+*)</c>
+
+<k>let</k> <d s=203>normalize_disj_result</d> norm_flag fun_tms v1 imp_th1 domain_sub_th pass_thm =
+  <k>let</k> fs, dom = <a s=204>dest_m_cell_pass</a> (<a s=83>concl</a> <a href="#L615">pass_thm</a>) <k>in</k>
+  <k>let</k> fs2 = <a s=84>mk_list</a> (<a href="#L615">fun_tms</a>, <a s=205>type_of</a> (<a s=206>hd</a> <a href="#L615">fun_tms</a>)) <k>in</k>
+  <k>let</k> append_th0 = <a s=150>MATCH_MP</a> (<a s=207>ISPECL</a>[<a href="#L616">fs</a>; <a href="#L617">fs2</a>; <a s=208>dom</a>] <a s=209>M_CELL_LIST_PASS_APPEND</a>) <a href="#L615">pass_thm</a> <k>in</k>
+  <k>let</k> append_th1 = <a s=174>REWRITE_RULE</a>[<a s=210>APPEND</a>] <a href="#L618">append_th0</a> <k>in</k>
+  <k>let</k> th0 = <a s=174>REWRITE_RULE</a>[<a s=211>m_cell_list_pass</a>; <a s=212>ITLIST</a>] <a href="#L619">append_th1</a> <k>in</k>
+  <k>let</k> n = (<a s=72>get_dim</a> <a s=68>o</a> fst <a s=68>o</a> <a s=176>dest_forall</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L620">th0</a> <k>in</k>
+  <k>let</k> th1 = <a s=177>SPEC</a> <a href="#L615">v1</a> <a href="#L620">th0</a> <k>in</k>
+  <k>let</k> comp_thms = <a s=143>end_itlist</a> <a s=178>CONJ</a> (Array.to_list comp_thms_array.(<a href="#L621">n</a>)) <k>in</k>
+  <k>let</k> th2 = <a s=174>REWRITE_RULE</a>[<a href="#L623">comp_thms</a>] <a href="#L622">th1</a> <k>in</k>
+  <k>let</k> r_tm0 = (<a s=82>rand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L624">th2</a> <k>in</k>
+  <k>let</k> r_tm1 = (<a s=92>lhand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L615">imp_th1</a> <k>in</k>
+  <k>let</k> imp_th = <m c=1>REAL_ARITH</m> (<a s=148>mk_imp</a> (<a href="#L625">r_tm0</a>, <a href="#L626">r_tm1</a>)) <k>in</k>
+  <k>let</k> th3 = <a s=180>MP</a> <a href="#L627">imp_th</a> (<a s=179>UNDISCH_ALL</a> <a href="#L624">th2</a>) <k>in</k>
+  <k>let</k> th4 = <a s=180>MP</a> <a href="#L615">imp_th1</a> <a href="#L628">th3</a> <k>in</k>
+  <k>let</k> dom_th = (<a s=179>UNDISCH_ALL</a> <a s=68>o</a> <a s=177>SPEC</a> <a href="#L615">v1</a> <a s=68>o</a> <a s=174>REWRITE_RULE</a>[<a s=181>SUBSET</a>]) <a href="#L615">domain_sub_th</a> <k>in</k>
+  <k>let</k> th5 = (<a s=182>DISCH_ALL</a> <a s=68>o</a> <a s=98>MY_PROVE_HYP</a> <a href="#L630">dom_th</a>) <a href="#L629">th4</a> <k>in</k>
+  <k>let</k> th6 = <a s=174>REWRITE_RULE</a>[<a s=183>IN_INTERVAL</a>; dimindex_array.(<a href="#L621">n</a>); <a s=184>gen_in_interval</a> <a href="#L621">n</a>; <a href="#L623">comp_thms</a>] <a href="#L631">th5</a> <k>in</k>
+    <k>if</k> <a href="#L615">norm_flag</a> <k>then</k> <a s=185>GEN_ALL</a> <a href="#L632">th6</a> <k>else</k> <a href="#L631">th5</a>;;
+
+
+<k>let</k> <d s=213>verify_disj_ineq0</d> params0 norm_flag pp ineq_tm var_names (lo_tm, hi_tm) rewrite_thms =
+  <k>let</k> total_start = Unix.gettimeofday() <k>in</k>
+  <k>let</k> imp_th1 = <a s=99>mk_standard_ineq</a> <a href="#L636">rewrite_thms</a> <a href="#L636">ineq_tm</a> <k>in</k>
+  <k>let</k> ineq_tms = <a s=131>striplist</a> <a s=132>dest_disj</a> ((<a s=92>lhand</a> <a s=68>o</a> <a s=83>concl</a>) <a href="#L638">imp_th1</a>) <k>in</k>
+    <k>if</k> <a s=87>length</a> <a href="#L639">ineq_tms</a> = 1 <k>then</k>
+      <a s=186>verify_ineq0</a> <a href="#L636">params0</a> <a href="#L636">norm_flag</a> <a href="#L636">pp</a> <a href="#L636">ineq_tm</a> <a href="#L636">var_names</a> (<a href="#L636">lo_tm</a>, <a href="#L636">hi_tm</a>) <a href="#L636">rewrite_thms</a>
+    <k>else</k>
+      <k>let</k> ineq_tms1 = <a s=78>map</a> <a s=92>lhand</a> <a href="#L639">ineq_tms</a> <k>in</k>
+      <k>let</k> fun_tms, v1 = <a s=158>exprs_to_vector_fun</a> <a href="#L643">ineq_tms1</a> <k>in</k>
+      <k>let</k> vars = <a s=78>map</a> (fst <a s=68>o</a> <a s=21>dest_var</a>) (<a s=189>dest_vector</a> v1) <k>in</k>
+      <k>let</k> lo_list = <a s=77>dest_list</a> <a href="#L636">lo_tm</a> <k>and</k>
+	  hi_list = <a s=77>dest_list</a> <a href="#L636">hi_tm</a> <k>in</k>
+      <k>let</k> bounds0 = <a s=96>zip</a> <a href="#L636">var_names</a> (<a s=96>zip</a> <a href="#L646">lo_list</a> <a href="#L647">hi_list</a>) <k>in</k>
+      <k>let</k> bounds = <a s=97>itlist</a> (<k>fun</k> name list -&gt; <a s=67>assoc</a> <a href="#L649">name</a> <a href="#L648">bounds0</a> :: <a href="#L649">list</a>) <a href="#L645">vars</a> [] <k>in</k>
+      <k>let</k> xx, zz = <a s=137>unzip</a> <a href="#L649">bounds</a> <k>in</k>
+      <k>let</k> xx, zz = <a s=172>mk_real_list</a> <a href="#L650">xx</a>, <a s=172>mk_real_list</a> <a href="#L651">zz</a> <k>in</k>
+	
+      <k>let</k> domain_sub_th, (xx1, zz1) = <a s=86>mk_float_domain</a> <a href="#L636">pp</a> (<a href="#L651">xx</a>, zz) <k>in</k>
+      <k>let</k> n = (<a s=72>get_dim</a> <a s=68>o</a> fst <a s=68>o</a> <a s=69>dest_abs</a>) (<a s=206>hd</a> <a href="#L644">fun_tms</a>) <k>in</k>
+      <k>let</k> xx2 = <a s=33>Informal_taylor</a>.<a s=190>convert_to_float_list</a> <a href="#L636">pp</a> <k>true</k> <a href="#L651">xx</a> <k>and</k>
+	  zz2 = <a s=33>Informal_taylor</a>.<a s=190>convert_to_float_list</a> <a href="#L636">pp</a> <k>false</k> zz <k>in</k>
+      <k>let</k> xx_float = <a s=78>map</a> <a s=191>float_of_float_tm</a> (<a s=77>dest_list</a> xx1) <k>and</k>
+	  zz_float = <a s=78>map</a> <a s=191>float_of_float_tm</a> (<a s=77>dest_list</a> zz1) <k>in</k>
+
+	<c>(* Issue warnings for unimplemented features *)</c>
+      <k>let</k> _ = params0.mono_pass_flag = <k>false</k> || (<a s=214>report</a> <g>"WARNING: mono_pass_flag should be false"</g>; <k>true</k>) <k>in</k>
+      <k>let</k> _ = params0.convex_flag = <k>false</k> || (<a s=214>report</a> <g>"WARNING: covex_flag should be false"</g>; <k>true</k>) <k>in</k>
+      <k>let</k> _ = params0.allow_derivatives = <k>false</k> || (<a s=214>report</a> <g>"WARNING: allow_derivatives should be false"</g>; <k>true</k>) <k>in</k>
+
+      <k>let</k> params = ref {<a href="#L636">params0</a> <k>with</k> 
+			  mono_pass_flag = <k>false</k>;
+			  convex_flag = <k>false</k>;
+			  allow_derivatives = <k>false</k>} <k>in</k>
+
+      <k>let</k> eval_fs_list, ti_list = <a s=137>unzip</a> (<a s=78>map</a> (<a s=71>mk_verification_functions</a> <a href="#L665">params</a> <a href="#L636">pp</a>) <a href="#L644">fun_tms</a>) <k>in</k>
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Constructing a solution certificate... "</g>; <k>true</k>) <k>in</k>
+      <k>let</k> opt0 = {
+	<a s=194>Informal_search</a>.raw_intervals0 = !params.raw_intervals0;
+	<a s=194>Informal_search</a>.max_width = 1e-10;
+	<a s=194>Informal_search</a>.max_depth = 200;
+	<a s=194>Informal_search</a>.pp = <a href="#L636">pp</a>;
+	<a s=194>Informal_search</a>.mono_depth = 0;
+      } <k>in</k>
+      <k>let</k> fs_inf = <a s=78>map</a> (<k>fun</k> f -&gt; f.Informal_verifier.f, f.Informal_verifier.taylor) ti_list <k>in</k>
+      <k>let</k> dom_inf = <a s=33>Informal_taylor</a>.<a s=195>mk_m_center_domain</a> <a href="#L636">pp</a> <a href="#L655">xx2</a> <a href="#L656">zz2</a> <k>in</k>
+      <k>let</k> certificate = <a s=194>Informal_search</a>.<a s=196>construct_certificate</a> <a href="#L672">opt0</a> <a href="#L680">dom_inf</a> <a href="#L679">fs_inf</a> <k>in</k>
+
+      <k>let</k> stats = <a s=13>Certificate</a>.<a s=197>result_stats</a> <a href="#L681">certificate</a> <k>in</k>
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+      <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=13>Certificate</a>.<a s=198>report_stats</a> <a href="#L683">stats</a>; <k>true</k>) <k>in</k>
+
+      <k>let</k> c1 = <a href="#L681">certificate</a> <k>in</k>
+      <k>let</k> start, finish, result =
+	<k>if</k> !params.adaptive_precision <k>then</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Informal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> c1p, _ = <a s=75>Informal_verifier</a>.<a s=215>m_verify_raw0</a> <a href="#L636">pp</a> 1 <a href="#L636">pp</a> ti_list <a href="#L687">c1</a> <a href="#L655">xx2</a> <a href="#L656">zz2</a> <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Formal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> start = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> result = <a s=216>m_p_verify_disj_raw0</a> <a href="#L654">n</a> <a href="#L636">pp</a> <a href="#L670">eval_fs_list</a> <a href="#L691">c1p</a> xx1 zz1 <k>in</k>
+	  <k>let</k> finish = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+	    <a href="#L695">start</a>, <a href="#L697">finish</a>, <a href="#L696">result</a>
+	<k>else</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>"Formal verification... "</g>; <k>true</k>) <k>in</k>
+	  <k>let</k> start = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> result = <a s=217>m_verify_disj_raw0</a> <a href="#L654">n</a> <a href="#L636">pp</a> <a href="#L670">eval_fs_list</a> <a href="#L687">c1</a> xx1 zz1 <k>in</k>
+	  <k>let</k> finish = Unix.gettimeofday() <k>in</k>
+	  <k>let</k> _ = !<a s=192>info_print_level</a> &lt; 1 || (<a s=193>report0</a> <g>" done\n"</g>; <k>true</k>) <k>in</k>
+	    <a href="#L702">start</a>, <a href="#L704">finish</a>, <a href="#L703">result</a> <k>in</k>
+	<a s=203>normalize_disj_result</a> <a href="#L636">norm_flag</a> <a href="#L644">fun_tms</a> v1 <a href="#L638">imp_th1</a> <a href="#L653">domain_sub_th</a> <a href="#L703">result</a>,
+  {total_time = <a href="#L704">finish</a> -. <a href="#L637">total_start</a>; formal_verification_time = <a href="#L704">finish</a> -. <a href="#L688">start</a>; <a href="#L681">certificate</a> = <a href="#L683">stats</a>};;
+
+
+
+<c>(* A simple verification function which accepts 
+   a list of rewrite theorems which are applied to the inequality
+   before verification *)</c>
+<k>let</k> <d s=218>verify_ineq_and_rewrite</d> rewrite_thms params pp ineq_tm =
+  <k>let</k> ineq, vars, bounds = <a s=162>dest_ineq</a> <a href="#L715">ineq_tm</a> <k>in</k>
+    <a s=213>verify_disj_ineq0</a> <a href="#L715">params</a> <k>true</k> <a href="#L715">pp</a> <a href="#L716">ineq</a> vars bounds <a href="#L715">rewrite_thms</a>;;
+
+<c>(* The simplest verification function *)</c>
+<k>let</k> <d s=219>verify_ineq</d> = <a s=218>verify_ineq_and_rewrite</a> [<a s=220>REAL_POW_1</a>; <a s=221>real_pow</a>];;
+
+<k>end</k>;;
+
+
+<c>(*
+let h0 = new_definition `h0 = #1.26` and
+    lmfun = new_definition`lmfun h = if (h&lt;=h0) then (h0 - h)/(h0 - &amp;1) else &amp;0` and
+    hplus = new_definition `hplus = #1.3254` and
+    marchal_quartic = new_definition `marchal_quartic h = 
+  (sqrt(&amp;2)-h)*(h- hplus )*(&amp;9*(h pow 2) - &amp;17*h + &amp;3)/
+    ((sqrt(&amp;2) - &amp;1)* &amp;5 *(hplus - &amp;1))`;;
+
+
+let lmfun_cond_le = (UNDISCH_ALL o prove)(`x &lt;= h0 ==&gt; lmfun x = (h0 - x) / (h0 - &amp;1)`,
+					  REWRITE_TAC[lmfun] THEN REAL_ARITH_TAC);;
+
+let lmfun_cond_ge = (UNDISCH_ALL o prove)(`h0 &lt;= x ==&gt; lmfun x = &amp;0`,
+					  ONCE_REWRITE_TAC[REAL_ARITH `a &lt;= b &lt;=&gt; ~(b &lt;= a) \/ a = b`] THEN
+					    STRIP_TAC THEN ASM_REWRITE_TAC[lmfun] THEN
+					    REAL_ARITH_TAC);;
+
+let eq_tm = `marchal_quartic x - lmfun x`;;
+let eq_th1, eq_th2 = 
+  let ths = [marchal_quartic; h0; hplus] in
+    REWRITE_CONV (lmfun_cond_le :: ths) eq_tm,
+  REWRITE_CONV (REAL_SUB_RZERO :: lmfun_cond_ge :: ths) eq_tm;;
+
+let eq_tm1 = (rand o concl) eq_th1 and
+    eq_tm2 = (rand o concl) eq_th2;;
+
+let ineq1_concl = mk_binary "real_lt" (eq_tm1, `&amp;0`) and
+    ineq2_concl = mk_binary "real_lt" (`&amp;0`, eq_tm1) and
+    ineq3_concl = mk_binary "real_lt" (`&amp;0`, eq_tm2);;
+
+(* A better approximation cannot be achieved directly *)
+let bounds1 = `#1.2 &lt;= x /\ x &lt;= #1.2317544220903043901` and
+    bounds2 = `#1.2317544220903047 &lt;= x /\ x &lt;= #1.26` and
+    bounds3 = `#1.26 &lt;= x /\ x &lt;= #1.3`;;
+
+let ineq1_tm = mk_imp (bounds1, ineq1_concl) and
+    ineq2_tm = mk_imp (bounds2, ineq2_concl) and
+    ineq3_tm = mk_imp (bounds3, ineq3_concl);;
+
+open M_verifier_main;;
+
+let ineq1_th, _ = verify_ineq {default_params with eps = 0.; allow_derivatives = true} 12 ineq1_tm;;
+let ineq2_th, _ = verify_ineq {default_params with eps = 0.; allow_derivatives = true} 12 ineq2_tm;;
+let ineq3_th, _ = verify_ineq {default_params with eps = 0.} 12 ineq3_tm;;
+
+
+
+open M_verifier_main;;
+let ineq_tm = `&amp;0 &lt;= x /\ x &lt;= &amp;1 /\ &amp;0 &lt;= y /\ y &lt;= &amp;1 ==&gt; x * y &lt; #0.6 \/ x &lt; #1.5 \/ y &lt; #0.8`;;
+let ineq_tm = ineq2_tm;;
+verify_ineq {default_params with allow_derivatives = true} 20 ineq_tm;;
+
+let ineq, vars, bounds = dest_ineq ineq_tm;;
+
+let params0 = default_params and
+    norm_flag = true and
+    pp = 5 and
+    ineq_tm = ineq and
+    var_names = vars and
+    lo_tm, hi_tm = bounds and
+    rewrite_thms = [];;
+let pp = 20;;
+let params0 = {params0 with eps = 0.};;
+let total_start = Unix.gettimeofday();;
+
+let eq_th1 = mk_standard_ineq rewrite_thms ineq_tm;;
+let ineq_tms = striplist dest_disj ((rand o concl) eq_th1);;
+let ineq_tms1 = map lhand ineq_tms;;
+
+if length ineq_tms1 = 1 &amp;&amp; frees (hd ineq_tms1) = [] then
+  let i_fun = build_interval_fun (hd ineq_tms1) in
+  let th0 = eval_interval_fun pp i_fun [] [] in
+  let th1 = float_interval_lt0 th0 in
+  let total = Unix.gettimeofday() -. total_start in
+    REWRITE_RULE[GSYM eq_th1] th1,
+  {total_time = total; formal_verification_time = total; certificate = Verifier.dummy_stats}
+else
+  failwith "";;
+
+let fun_tms, v1 = exprs_to_vector_fun ineq_tms1;;
+let vars = map (fst o dest_var) (dest_vector v1);;
+let lo_list = dest_list lo_tm and
+    hi_list = dest_list hi_tm;;
+let bounds0 = zip var_names (zip lo_list hi_list);;
+let bounds = itlist (fun name list -&gt; assoc name bounds0 :: list) vars [];;
+let xx, zz = unzip bounds;;
+let xx, zz = mk_real_list xx, mk_real_list zz;;
+
+let domain_sub_th, (xx1, zz1) = mk_float_domain pp (xx, zz);;
+let n = (get_dim o fst o dest_abs) (hd fun_tms);;
+let xx2 = Informal_taylor.convert_to_float_list pp true xx and
+    zz2 = Informal_taylor.convert_to_float_list pp false zz;;
+let xx_float = map float_of_float_tm (dest_list xx1) and
+    zz_float = map float_of_float_tm (dest_list zz1);;
+
+let params = ref params0;;
+let eval_fs_list, tf_list, ti_list = unzip3 (map (mk_verification_functions params pp) fun_tms);;
+
+let _ = !info_print_level &lt; 1 || (report0 "Constructing a solution certificate... "; true);;
+let opt0 = {
+  Verifier.min_flag = false;
+  Verifier.min_max = 0.0;
+  Verifier.allow_d = false;
+  Verifier.allow_convex_flag = false;
+  Verifier.mono_pass_flag = true;
+  Verifier.raw_interval_flag = params0.raw_intervals_flag;
+  Verifier.epsilon = params0.eps;
+};;
+let certificate = Verifier.run_test tf_list xx_float zz_float opt0;;
+let stats = Verifier.result_stats certificate;;
+let _ = !info_print_level &lt; 1 || (report0 " done\n"; true);;
+let _ = !info_print_level &lt; 1 || (Verifier.report_stats stats; true);;
+
+let c1 = certificate;;
+let start, finish, result = 0,0,0;;
+if !params.adaptive_precision then 1 else 0;;
+let _ = !info_print_level &lt; 1 || (report0 "Informal verification... "; true);;
+let c1p, _ = Informal_verifier.m_verify_raw0 pp 1 pp ti_list c1 xx2 zz2;;
+let _ = !info_print_level &lt; 1 || (report0 " done\n"; true);;
+
+let _ = !info_print_level &lt; 1 || (report0 "Formal verification... "; true);;
+let start = Unix.gettimeofday();;
+let result = m_p_verify_disj_raw0 n pp eval_fs_list c1p xx1 zz1;;
+let finish = Unix.gettimeofday();;
+let _ = !info_print_level &lt; 1 || (report0 " done\n"; true);;
+start, finish, result;;
+ (*else*)
+let _ = !info_print_level &lt; 1 || (report0 "Formal verification... "; true);;
+let start = Unix.gettimeofday();;
+let result = m_verify_disj_raw0 n pp eval_fs_list c1 xx1 zz1;;
+let finish = Unix.gettimeofday();;
+let _ = !info_print_level &lt; 1 || (report0 " done\n"; true) in
+  start, finish, result;;
+
+normalize_disj_result norm_flag fun_tms v1 eq_th1 domain_sub_th result;;
+  {total_time = finish -. total_start; formal_verification_time = finish -. start; certificate = stats};;
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[426,""],[399,"../misc/misc_functions.hl.html"],[373,"../arith/interval_arith.hl.html"],[370,"../arith/eval_interval.hl.html"],[374,"../arith/more_float.hl.html"],[424,"m_verifier.hl.html"],[425,"m_verifier_build.hl.html"],[402,"../taylor/m_taylor.hl.html"],[404,"../taylor/m_taylor_arith2.hl.html"],[400,"../misc/misc_vars.hl.html"],[427,"../verifier_options.hl.html"],[423,"certificate.hl.html"],[379,"../informal/informal_eval_interval.hl.html"],[463,"../../basics.ml.html"],[477,"../../fusion.ml.html"],[502,"../../nums.ml.html"],[493,"../../lib.ml.html"],[475,"../../equal.ml.html"],[389,"../informal/informal_taylor.hl.html"],[403,"../taylor/m_taylor_arith.hl.html"],[390,"../informal/informal_verifier.hl.html"],[503,"../../pair.ml.html"],[494,"../../lists.ml.html"],[465,"../../bool.ml.html"],[514,"../../simp.ml.html"],[468,"../../calc_rat.ml.html"],[509,"../../realarith.ml.html"],[490,"../../int.ml.html"],[510,"../../realax.ml.html"],[462,"../../arith.ml.html"],[460,"../../Multivariate/vectors.ml.html"],[453,"../../Multivariate/metric.ml.html"],[471,"../../class.ml.html"],[466,"../../calc_int.ml.html"],[508,"../../real.ml.html"],[498,"../../meson.ml.html"],[474,"../../drule.ml.html"],[470,"../../cart.ml.html"],[519,"../../theorems.ml.html"],[506,"../../printer.ml.html"],[1,"../../../src/azure/flyspeck-nat/definitions.hl.html"],[513,"../../sets.ml.html"],[387,"../informal/informal_search.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,23,0],[2,15,0],[3,15,0],[4,25,0],[5,16,0],[6,19,0],[7,21,0],[8,24,0],[9,16,0],[10,13,0],[11,13,0],[1,66,1],[12,15,0],[1,91,2],[1,98,3],[4,298,13],[13,21,0],[13,293,14],[1,104,4],[14,121,15],[15,279,28],[16,240,28],[17,265,47],[15,285,30],[15,282,29],[17,274,48],[18,26,2],[15,295,32],[17,93,19],[1,136,5],[1,145,6],[9,144,32],[19,18,0],[19,219,17],[9,202,33],[19,231,18],[9,260,34],[19,243,19],[20,16,0],[20,1872,77],[19,318,23],[9,387,36],[19,273,20],[9,394,37],[19,284,21],[9,520,39],[19,388,25],[9,432,38],[19,357,24],[9,606,40],[19,419,26],[9,688,41],[19,449,27],[9,774,42],[19,511,29],[9,859,43],[19,545,30],[9,942,44],[19,575,31],[9,1115,46],[19,640,33],[9,1025,45],[19,606,32],[9,1204,47],[19,481,28],[15,264,26],[17,298,56],[17,28,7],[15,288,31],[7,52,1],[1,335,7],[8,315,41],[8,834,72],[19,113,8],[21,18,0],[1,371,8],[14,356,57],[17,48,12],[4,160,7],[4,108,5],[22,119,24],[15,410,41],[15,492,52],[23,708,132],[10,172,122],[1,381,9],[17,210,37],[24,124,13],[25,648,48],[3,21,1],[24,136,14],[18,22,0],[10,185,130],[6,37,1],[15,563,61],[17,312,58],[17,118,23],[2,28,4],[1,409,10],[26,557,40],[27,536,31],[27,690,33],[28,78,565],[29,1767,256],[30,278,274],[28,122,571],[29,1764,255],[30,842,281],[31,2662,1254],[28,87,568],[29,397,242],[28,75,564],[30,274,273],[32,44795,2797],[33,171,19],[33,371,52],[24,159,69],[25,627,41],[29,1772,229],[29,1769,228],[29,1782,232],[18,101,14],[18,215,32],[22,486,57],[25,633,43],[25,624,40],[34,120,17],[35,323,68],[35,319,67],[15,501,54],[17,163,30],[14,339,49],[14,306,33],[10,166,118],[17,205,36],[17,20,3],[17,318,59],[17,77,17],[15,257,24],[14,311,34],[10,165,117],[17,188,33],[17,128,25],[17,16,1],[24,375,48],[36,987,72],[27,24,2],[24,161,18],[15,657,72],[37,501,17],[1,442,11],[38,116,107],[14,220,23],[15,269,27],[16,238,27],[14,160,19],[8,104,24],[1,455,12],[17,284,51],[1,469,13],[24,100,10],[1,481,14],[10,155,109],[39,95,15],[18,373,43],[39,59,8],[14,328,41],[14,324,38],[10,66,29],[40,749,71],[41,17,2],[10,181,128],[1,514,15],[25,644,46],[6,247,17],[14,331,43],[24,249,31],[24,103,12],[24,200,23],[24,163,19],[42,116,15],[24,192,21],[31,9948,1171],[8,628,63],[24,316,39],[1,530,16],[5,162,25],[12,81,3],[8,96,22],[19,58,5],[5,42,3],[11,22,2],[11,15,1],[43,17,0],[19,67,6],[43,213,10],[12,92,4],[12,119,5],[12,209,10],[21,287,16],[6,1555,86],[6,1379,83],[1,615,17],[6,252,19],[15,234,19],[17,38,10],[24,294,36],[17,610,99],[6,850,59],[23,34,3],[6,249,18],[23,73,13],[1,636,18],[17,436,80],[21,282,15],[6,1810,90],[6,1744,88],[1,715,19],[1,720,20],[35,987,197],[29,1778,231]];window.HOLDOC_SETS=[[93,94],[100,101,102],[103,104,105],[106,107,108,109],[110,111],[112,113,114],[115,116]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/leg/muR_def.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/leg/muR_def.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/leg/muR_def.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-module"><a href="#L36" title="Mur">Mur</a></li>
+<li class="k-value"><a href="#L38" title="Mur.cayleyR">cayleyR</a></li>
+<li class="k-definition"><a href="#L40" title="Mur.muR">muR</a></li>
+<li class="k-constant"><a href="#L41" title="muR">muR</a></li>
+<li class="k-theorem"><a href="#L43" title="Mur.muRa">muRa</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="cayleyR_def.hl.html">text_formalization/leg/cayleyR_def.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="cayleyR_def.hl.html">leg/cayleyR_def.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="enclosed_def.hl.html">text_formalization/leg/enclosed_def.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="enclosed_def.hl.html">text_formalization/leg/enclosed_def.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="49"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Definition: muR                                                            *)</c>
+<c>(* Chapter: LEG                                                               *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-07                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+
+
+<c>(*
+This is the cayleyR function, expressed in terms of the unsquared variables
+indexing: five vertices v1..v5, yij runs from vi to vj,
+two tetrahedra, shared face v1,v2,v3.
+v4 v5 in opposite half-planes.
+enclosed = y45 = sqrt(x45) is the distance from v4 to v5.
+[y1,y2,y3,y4,y5,y6,y7,y8,y9]=[y14,y24,y34,y23,y13,y12,y15,y25,y35].
+y1..y6 is the usual indexing of a simplex.
+y4..y9 is mod 6 congruent to the usual indexing.
+*)</c>
+
+
+
+<k>module</k> <k>type</k> Mur_def_type = <k>sig</k>
+  <k>val</k> muR : thm
+  <k>val</k> muRa : thm
+<k>end</k>;;
+
+
+<a s=0>flyspeck_needs</a> <a href="cayleyR_def.hl.html"><g>"leg/cayleyR_def.hl"</g></a>;;
+
+
+
+<k>module</k> <d s=1>Mur</d> : Mur_def_type = <k>struct</k>
+
+  <k>let</k> <d s=2>cayleyR</d> = <a s=3>Cayleyr</a>.<a s=4>cayleyR</a>;;
+
+ <k>let</k> <d s=5>muR</d> = 
+<m c=0>new_definition</m> <t>`<d s=9>muR</d> y1 y2 y3 y4 y5 y6 y7 y8 y9 x = <a s=10>cayleyR</a> (y6<m c=1>*</m>y6) (y5<m c=1>*</m>y5) (y1<m c=1>*</m>y1) (y7<m c=1>*</m>y7) (y4<m c=1>*</m>y4) (y2<m c=1>*</m>y2) (y8<m c=1>*</m>y8)  (y3<m c=1>*</m>y3) (y9<m c=1>*</m>y9) x`</t>;;
+
+ <k>let</k> <d s=14>muRa</d> = <m c=2>prove</m>(
+  <t>`<a s=9>muR</a>  y1 y2 y3 y4 y5 y6 y7 y8 y9 = 
+   <a s=10>cayleyR</a> (y6<m c=1>*</m>y6) (y5<m c=1>*</m>y5) (y1<m c=1>*</m>y1) (y7<m c=1>*</m>y7) (y4<m c=1>*</m>y4) (y2<m c=1>*</m>y2) (y8<m c=1>*</m>y8)  (y3<m c=1>*</m>y3) (y9<m c=1>*</m>y9)`</t>,
+  <a s=18>ONCE_REWRITE_TAC</a>[<a s=19>FUN_EQ_THM</a>] <a s=20>THEN</a> <a s=21>REWRITE_TAC</a>[<a s=5>muR</a>]);;
+
+<k>end</k>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../build/strictbuild.hl.html"],[156,""],[151,"cayleyR_def.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"],[471,"../../../hol-light/class.ml.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,36,0],[1,38,1],[2,29,0],[2,32,1],[1,40,2],[3,575,19],[4,150,27],[0,254,42],[1,41,4],[2,33,3],[5,130,572],[6,146,271],[7,54,373],[1,43,3],[8,907,115],[0,150,22],[9,4,0],[10,670,57],[11,35,3],[8,134,8],[10,666,55]];window.HOLDOC_SETS=[[6,7,8],[11,12,13],[15,16,17]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

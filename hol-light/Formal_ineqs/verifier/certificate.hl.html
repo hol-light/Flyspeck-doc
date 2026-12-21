@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/verifier/certificate.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/verifier/certificate.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/verifier/certificate.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (11)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Certificate">Certificate</a></li>
+<li class="k-value"><a href="#L55" title="Certificate.result_size">result_size</a></li>
+<li class="k-value"><a href="#L64" title="Certificate.p_result_size">p_result_size</a></li>
+<li class="k-value"><a href="#L81" title="Certificate.dummy_stats">dummy_stats</a></li>
+<li class="k-value"><a href="#L92" title="Certificate.result_stats">result_stats</a></li>
+<li class="k-value"><a href="#L119" title="Certificate.report_stats">report_stats</a></li>
+<li class="k-value"><a href="#L125" title="Certificate.result_p_stats">result_p_stats</a></li>
+<li class="k-value"><a href="#L150" title="Certificate.domain_str">domain_str</a></li>
+<li class="k-value"><a href="#L155" title="Certificate.path_str">path_str</a></li>
+<li class="k-value"><a href="#L167" title="Certificate.get_results0">get_results0</a></li>
+<li class="k-value"><a href="#L209" title="Certificate.transform_result">transform_result</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../misc/report.hl.html">Formal_ineqs/misc/report.hl</a></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="../informal/informal_search.hl.html">HOL Light: Formal_ineqs/informal/informal_search.hl</a></li><li><a href="../informal/informal_verifier.hl.html">HOL Light: Formal_ineqs/informal/informal_verifier.hl</a></li><li><a href="m_verifier.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier.hl</a></li><li><a href="m_verifier_main.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_main.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="296"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Formal verification certificate                                            *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="../misc/report.hl.html"><g>"Formal_ineqs/misc/report.hl"</g></a>;;
+
+<k>module</k> <d s=1>Certificate</d> = <k>struct</k>
+
+<k>open</k> <a s=2>Report</a>;;
+
+<c>(* ------------------------------ *)</c>
+<c>(* Main data types                *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>type</k> mono_status = {
+  variable : int;
+  decr_flag : bool;
+  df0_flag : bool;
+  ti_flag : bool;
+};;
+
+<k>type</k> result_tree =
+  | Result_false <k>of</k> (float list * float list)
+      <c>(* function number, raw flag *)</c>
+  | Result_pass <k>of</k> (int * bool) 
+  | Result_pass_mono <k>of</k> mono_status
+  | Result_pass_ref <k>of</k> int
+  | Result_mono <k>of</k> mono_status list * result_tree
+      <c>(* variable, convex_flag, r1, r2 *)</c>
+  | Result_glue <k>of</k> (int * bool * result_tree * result_tree);;
+
+<k>type</k> p_status = {
+  <a s=3>pp</a> : int;
+};;
+  
+<k>type</k> p_result_tree =
+  | P_result_pass <k>of</k> p_status * int * bool
+  | P_result_mono <k>of</k> p_status * mono_status list * p_result_tree
+  | P_result_glue <k>of</k> p_status * int * bool * p_result_tree * p_result_tree
+  | P_result_ref <k>of</k> int;;
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Statistics                     *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>let</k> <k>rec</k> <d s=4>result_size</d> r =
+  <k>match</k> <a href="#L55">r</a> <k>with</k>
+    | Result_false _ -&gt; failwith <g>"False result detected"</g>
+    | Result_mono (_,r1) -&gt; <a s=4>result_size</a> <a href="#L58">r1</a>
+    | Result_glue (_, _, r1, r2) -&gt; <a s=4>result_size</a> <a href="#L59">r1</a> + <a s=4>result_size</a> <a href="#L59">r2</a>
+    | Result_pass_mono _ -&gt; 1
+    | Result_pass _ -&gt; 1
+    | _ -&gt; 0;;
+
+<k>let</k> <k>rec</k> <d s=5>p_result_size</d> r =
+  <k>match</k> <a href="#L64">r</a> <k>with</k>
+    | P_result_pass _ -&gt; 1
+    | P_result_mono (_, _, r1) -&gt; <a s=5>p_result_size</a> <a href="#L67">r1</a>
+    | P_result_glue (_, _, _, r1, r2) -&gt; <a s=5>p_result_size</a> <a href="#L68">r1</a> + <a s=5>p_result_size</a> <a href="#L68">r2</a>
+    | _ -&gt; 0;;
+
+
+<k>type</k> certificate_stats = {
+  pass : int;
+  pass_raw : int;
+  pass_mono : int;
+  mono : int;
+  glue : int;
+  glue_convex : int;
+};;
+
+<k>let</k> <d s=6>dummy_stats</d> = {
+  pass = 0; 
+  pass_raw = 0; 
+  pass_mono = 0;
+  mono = 0; 
+  glue = 0; 
+  glue_convex = 0;
+};;
+
+
+<c>(* Computes result statistics *)</c>
+<k>let</k> <d s=7>result_stats</d> result =
+  <k>let</k> pass = ref 0 <k>and</k>
+      mono = ref 0 <k>and</k>
+      glue = ref 0 <k>and</k>
+      pass_mono = ref 0 <k>and</k>
+      pass_raw = ref 0 <k>and</k>
+      glue_convex = ref 0 <k>in</k>
+    
+  <k>let</k> <k>rec</k> count r =
+    <k>match</k> <a href="#L100">r</a> <k>with</k>
+      | Result_false _ -&gt; failwith <g>"False result"</g>
+      | Result_pass (_, flag) -&gt;
+	  <a href="#L93">pass</a> := !<a href="#L93">pass</a> + 1;
+	  <k>if</k> <a href="#L103">flag</a> <k>then</k> <a href="#L97">pass_raw</a> := !<a href="#L97">pass_raw</a> + 1 <k>else</k> ()
+      | Result_pass_mono _ -&gt; <a href="#L96">pass_mono</a> := !<a href="#L96">pass_mono</a> + 1
+      | Result_pass_ref _ -&gt; ()
+      | Result_mono (_, r1) -&gt; <a href="#L94">mono</a> := !<a href="#L94">mono</a> + 1; <a href="#L100">count</a> <a href="#L108">r1</a>
+      | Result_glue (_, flag, r1, r2) -&gt;
+	  <a href="#L95">glue</a> := !<a href="#L95">glue</a> + 1;
+	  <k>if</k> <a href="#L109">flag</a> <k>then</k> <a href="#L98">glue_convex</a> := !<a href="#L98">glue_convex</a> + 1 <k>else</k> ();
+	  <a href="#L100">count</a> <a href="#L109">r1</a>; <a href="#L100">count</a> <a href="#L109">r2</a> <k>in</k>
+
+  <k>let</k> _ = <a href="#L100">count</a> <a href="#L92">result</a> <k>in</k>
+    {<a href="#L93">pass</a> = !<a href="#L93">pass</a>; <a href="#L97">pass_raw</a> = !<a href="#L97">pass_raw</a>; <a href="#L96">pass_mono</a> = !<a href="#L96">pass_mono</a>;
+     <a href="#L94">mono</a> = !<a href="#L94">mono</a>; <a href="#L95">glue</a> = !<a href="#L95">glue</a>; <a href="#L98">glue_convex</a> = !<a href="#L98">glue_convex</a>};;
+
+
+<k>let</k> <d s=8>report_stats</d> stats =
+  <k>let</k> s = sprintf <g>"pass = %d (pass_raw = %d)\nmono = %d\nglue = %d (glue_convex = %d)\npass_mono = %d"</g>
+    stats.pass stats.pass_raw stats.mono stats.glue stats.glue_convex stats.pass_mono <k>in</k>
+    <m c=0>report</m> <a href="#L120">s</a>;;
+
+
+<k>let</k> <d s=11>result_p_stats</d> glue_flag p_result =
+  <k>let</k> p_table = Hashtbl.create 10 <k>in</k>
+  <k>let</k> add1 p =
+    <k>let</k> c = <k>if</k> Hashtbl.mem <a href="#L126">p_table</a> <a href="#L127">p</a> <k>then</k> Hashtbl.find <a href="#L126">p_table</a> <a href="#L127">p</a> <k>else</k> 0 <k>in</k>
+      Hashtbl.replace <a href="#L126">p_table</a> <a href="#L127">p</a> (succ <a href="#L128">c</a>) <k>in</k>
+
+  <k>let</k> <k>rec</k> count r =
+    <k>match</k> <a href="#L131">r</a> <k>with</k>
+      | P_result_ref _ -&gt; ()
+      | P_result_pass (pp, _, _) -&gt; <a href="#L127">add1</a> pp.pp
+      | P_result_mono (pp, _, r1) -&gt; <a href="#L127">add1</a> pp.pp; <a href="#L131">count</a> <a href="#L135">r1</a>
+      | P_result_glue (pp, _, _, r1, r2) -&gt;
+	  <k>if</k> <a href="#L125">glue_flag</a> <k>then</k> <a href="#L127">add1</a> pp.pp <k>else</k> ();
+	  <a href="#L131">count</a> <a href="#L136">r1</a>; <a href="#L131">count</a> <a href="#L136">r2</a> <k>in</k>
+
+  <k>let</k> _ = <a href="#L131">count</a> <a href="#L125">p_result</a> <k>in</k>
+  <k>let</k> s = Hashtbl.fold 
+    (<k>fun</k> p c s -&gt; (sprintf <g>"p = %d: %d\n"</g> <a href="#L142">p</a> <a href="#L142">c</a>) ^ <a href="#L142">s</a>) <a href="#L126">p_table</a> <g>""</g> <k>in</k>
+    <m c=0>report</m> <a href="#L141">s</a>;;
+
+
+<c>(* ------------------------------ *)</c>
+<c>(* Certificate transformations    *)</c>
+<c>(* ------------------------------ *)</c>
+
+<k>let</k> <d s=12>domain_str</d> x z =
+  <k>let</k> s1 = <a s=13>map</a> string_of_float <a href="#L150">x</a> <k>and</k>
+      s2 = <a s=13>map</a> string_of_float <a href="#L150">z</a> <k>in</k>
+    sprintf <g>"[%s], [%s]"</g> (String.concat <g>"; "</g> <a href="#L151">s1</a>) (String.concat <g>"; "</g> <a href="#L152">s2</a>);;
+
+<k>let</k> <d s=14>path_str</d> p =
+  String.concat <g>","</g> (<a s=13>map</a> (<k>fun</k> s, j -&gt; sprintf <g>"%s(%d)"</g> <a href="#L156">s</a> <a href="#L156">j</a>) <a href="#L155">p</a>);;
+
+
+<c>(* get_results0 *)</c>
+<c>(* This function finds all subtrees of the given solution tree which can be
+   veified immediately (no Result_pass_mono). These subtrees are added to
+   the accumulator. Paths to the roots of all subtrees are also saved in
+   the accumulator. The third returned value is a solution tree where all
+   found subtrees are replaced with Result_pass_ref j, with j = #of the corresponding
+   subtree in the accumulator (1-based) *)</c>
+
+<k>let</k> <d s=15>get_results0</d> path r acc =
+  <k>let</k> dummy_tree = Result_false ([], []) <k>in</k>
+  <k>let</k> is_ref r = <k>match</k> <a href="#L169">r</a> <k>with</k> Result_pass_ref _ -&gt; <k>true</k> | _ -&gt; <k>false</k> <k>in</k>
+
+  <k>let</k> <k>rec</k> get_rec path r acc =
+    <k>match</k> <a href="#L171">r</a> <k>with</k>
+      | Result_mono (mono, r1) -&gt;
+	  <k>let</k> get_m m = (<k>if</k> m.decr_flag <k>then</k> <g>"ml"</g> <k>else</k> <g>"mr"</g>), m.variable <k>in</k>
+	  <k>let</k> path' = <a s=16>rev_itlist</a> (<k>fun</k> m l -&gt; <a href="#L174">get_m</a> <a href="#L175">m</a> :: <a href="#L175">l</a>) <a href="#L173">mono</a> <a href="#L171">path</a> <k>in</k>
+	  <k>let</k> flag, acc', tree = <a href="#L171">get_rec</a> <a href="#L175">path'</a> <a href="#L173">r1</a> <a href="#L171">acc</a> <k>in</k>
+	    <k>if</k> <a href="#L176">flag</a> <k>then</k> <k>true</k>, acc', <a href="#L168">dummy_tree</a>
+	    <k>else</k> <k>false</k>, acc', <a href="#L173">Result_mono</a> (<a href="#L173">mono</a>, tree)
+      | Result_glue (j, convex_flag, r1, r2) -&gt;
+	  <k>let</k> s1, s2 = <k>if</k> <a href="#L179">convex_flag</a> <k>then</k> <g>"ml"</g>, <g>"mr"</g> <k>else</k> <g>"l"</g>, <g>"r"</g> <k>in</k>
+	  <k>let</k> p1, p2 = ((<a href="#L180">s1</a>, <a href="#L179">j</a> + 1) :: <a href="#L171">path</a>), ((s2, <a href="#L179">j</a> + 1) :: <a href="#L171">path</a>) <k>in</k>
+	  <k>let</k> flag1, acc1, tree1 = <a href="#L171">get_rec</a> <a href="#L181">p1</a> <a href="#L179">r1</a> <a href="#L171">acc</a> <k>in</k>
+	  <k>let</k> flag2, acc', tree2 = <a href="#L171">get_rec</a> p2 <a href="#L179">r2</a> acc1 <k>in</k>
+	  <k>let</k> n = (<a s=17>length</a> acc' + 1) <k>in</k>
+	    <k>if</k> <a href="#L182">flag1</a> <k>then</k>
+	      <k>if</k> <a href="#L183">flag2</a> <k>then</k>
+		<k>true</k>, acc', <a href="#L168">dummy_tree</a>
+	      <k>else</k> <k>if</k> <a href="#L169">is_ref</a> <a href="#L179">r1</a> <k>then</k>
+		<k>false</k>, acc', <a href="#L179">Result_glue</a> (<a href="#L179">j</a>, <a href="#L179">convex_flag</a>, <a href="#L179">r1</a>, tree2)
+	      <k>else</k>
+		<k>false</k>, acc' @ [<a s=18>rev</a> <a href="#L181">p1</a>, <a href="#L179">r1</a>], <a href="#L179">Result_glue</a> (<a href="#L179">j</a>, <a href="#L179">convex_flag</a>, Result_pass_ref <a href="#L184">n</a>, tree2)
+	    <k>else</k>
+	      <k>if</k> <a href="#L183">flag2</a> <k>then</k>
+		<k>if</k> <a href="#L169">is_ref</a> <a href="#L179">r2</a> <k>then</k>
+		  <k>false</k>, acc', <a href="#L179">Result_glue</a> (<a href="#L179">j</a>, <a href="#L179">convex_flag</a>, tree1, <a href="#L179">r2</a>)
+		<k>else</k>
+		  <k>false</k>, acc' @ [<a s=18>rev</a> p2, <a href="#L179">r2</a>], <a href="#L179">Result_glue</a> (<a href="#L179">j</a>, <a href="#L179">convex_flag</a>, tree1, Result_pass_ref <a href="#L184">n</a>)
+	      <k>else</k>
+		<k>false</k>, acc', <a href="#L179">Result_glue</a> (<a href="#L179">j</a>, <a href="#L179">convex_flag</a>, tree1, tree2)
+
+      | Result_pass_mono _ -&gt; <k>false</k>, <a href="#L171">acc</a>, <a href="#L171">r</a>
+      | _ -&gt; <k>true</k>, <a href="#L171">acc</a>, <a href="#L168">dummy_tree</a> <k>in</k>
+
+    <a href="#L171">get_rec</a> <a href="#L167">path</a> <a href="#L167">r</a> <a href="#L167">acc</a>;;
+
+
+<c>(* transform_result *)</c>
+
+<k>let</k> <d s=19>transform_result</d> x z r =
+  <c>(* get_domain *)</c>
+  <c>(* Subdivides the given domain (x,z) according to the given path *)</c>
+  <k>let</k> domain_hash = Hashtbl.create 1000 <k>in</k>
+  <k>let</k> find_hash, mem_hash, add_hash = 
+    Hashtbl.find <a href="#L212">domain_hash</a>, Hashtbl.mem <a href="#L212">domain_hash</a>, Hashtbl.add <a href="#L212">domain_hash</a> <k>in</k>
+
+  <k>let</k> get_domain path =
+    <k>let</k> n = <a s=17>length</a> <a href="#L209">x</a> <k>in</k>
+    <k>let</k> table f = <a s=13>map</a> <a href="#L218">f</a> (0<a s=20>--</a>(<a href="#L217">n</a> - 1)) <k>in</k>
+    <k>let</k> <k>rec</k> rec_domain (x, z) path hash =
+      <k>match</k> <a href="#L219">path</a> <k>with</k>
+	| [] -&gt; <a href="#L219">x</a>, <a href="#L219">z</a>
+	| (s, j) :: ps -&gt;
+	    <k>let</k> hash' = <a href="#L219">hash</a>^<a href="#L222">s</a>^(string_of_int <a href="#L222">j</a>) <k>in</k>
+	      <k>if</k> mem_hash <a href="#L223">hash'</a> <k>then</k>
+		<a href="#L219">rec_domain</a> (<a href="#L213">find_hash</a> <a href="#L223">hash'</a>) <a href="#L222">ps</a> <a href="#L223">hash'</a>
+	      <k>else</k>
+		<k>let</k> j = <a href="#L222">j</a> - 1 <k>in</k>
+		<k>let</k> domain' =
+		  <k>if</k> <a href="#L222">s</a> = <g>"l"</g> || <a href="#L222">s</a> = <g>"r"</g> <k>then</k>
+		    <k>let</k> ( <a s=21>++</a> ), ( / ) = (+.), (/.) <k>in</k>
+		    <k>let</k> yj = (List.nth <a href="#L219">x</a> <a href="#L227">j</a> <a s=21>++</a> List.nth <a href="#L219">z</a> <a href="#L227">j</a>) / 2.0 <k>in</k>
+		    <k>let</k> delta b v = <a href="#L218">table</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L232">i</a> = <a href="#L227">j</a> &amp;&amp; <a href="#L232">b</a> <k>then</k> <a href="#L231">yj</a> <k>else</k> List.nth <a href="#L232">v</a> <a href="#L232">i</a>) <k>in</k>
+		      <k>if</k> <a href="#L222">s</a> = <g>"l"</g> <k>then</k> 
+			<a href="#L232">delta</a> <k>false</k> <a href="#L219">x</a>, <a href="#L232">delta</a> <k>true</k> <a href="#L219">z</a>
+		      <k>else</k>
+			<a href="#L232">delta</a> <k>true</k> <a href="#L219">x</a>, <a href="#L232">delta</a> <k>false</k> <a href="#L219">z</a>
+		  <k>else</k>
+		    <k>if</k> <a href="#L222">s</a> = <g>"ml"</g> <k>then</k>
+		      <a href="#L219">x</a>, <a href="#L218">table</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L239">i</a> = <a href="#L227">j</a> <k>then</k> List.nth <a href="#L219">x</a> <a href="#L239">i</a> <k>else</k> List.nth <a href="#L219">z</a> <a href="#L239">i</a>)
+		    <k>else</k>
+		      <a href="#L218">table</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L241">i</a> = <a href="#L227">j</a> <k>then</k> List.nth <a href="#L219">z</a> <a href="#L241">i</a> <k>else</k> List.nth <a href="#L219">x</a> <a href="#L241">i</a>), <a href="#L219">z</a> <k>in</k>
+		<k>let</k> _ = add_hash <a href="#L223">hash'</a> <a href="#L228">domain'</a> <k>in</k>
+		  <a href="#L219">rec_domain</a> <a href="#L228">domain'</a> <a href="#L222">ps</a> <a href="#L223">hash'</a> <k>in</k>
+      <a href="#L219">rec_domain</a> (<a href="#L209">x</a>,<a href="#L209">z</a>) <a href="#L216">path</a> <g>""</g> <k>in</k>
+
+  <c>(* sub_domain *)</c>
+  <c>(* Verifies if interval [x',z'] SUBSET interval [x,z] *)</c>
+  <k>let</k> sub_domain (x',z') (x,z) =
+    <k>let</k> le a b = <a s=22>itlist2</a> (<k>fun</k> a b c -&gt; <a href="#L249">c</a> &amp;&amp; (<a href="#L249">a</a> &lt;= <a href="#L249">b</a>)) <a href="#L249">a</a> <a href="#L249">b</a> <k>true</k> <k>in</k>
+      <a href="#L249">le</a> <a href="#L248">x</a> <a href="#L248">x'</a> &amp;&amp; <a href="#L249">le</a> <a href="#L248">z'</a> <a href="#L248">z</a> <k>in</k>
+
+  <c>(* transform_pass_mono *)</c>
+  <c>(* Replaces all (Result_pass_mono m) with (Result_mono [m] (Result_ref j)) where
+     j is the reference to the corresponding domain *)</c>
+  <k>let</k> transform_pass_mono x z domains r =
+    <k>let</k> domains_i = <a s=23>zip</a> <a href="#L255">domains</a> (1<a s=20>--</a><a s=17>length</a> <a href="#L255">domains</a>) <k>in</k>
+
+    <k>let</k> find_domain x' z' =
+      <k>try</k> <a s=24>find</a> (<k>fun</k> d, _ -&gt; <a href="#L248">sub_domain</a> (<a href="#L258">x'</a>, <a href="#L258">z'</a>) <a href="#L259">d</a>) <a href="#L256">domains_i</a> <k>with</k> Failure _ -&gt; (<a href="#L255">x</a>,<a href="#L255">z</a>), -1 <k>in</k>
+
+    <k>let</k> get_m m = (<k>if</k> m.decr_flag <k>then</k> <g>"ml"</g> <k>else</k> <g>"mr"</g>), m.variable <k>in</k>
+
+    <k>let</k> <k>rec</k> rec_transform path r =
+      <k>match</k> <a href="#L263">r</a> <k>with</k>
+	| Result_mono (mono, r1) -&gt;
+	    <k>let</k> path' = <a s=16>rev_itlist</a> (<k>fun</k> m l -&gt; <a href="#L261">get_m</a> <a href="#L266">m</a> :: <a href="#L266">l</a>) <a href="#L265">mono</a> <a href="#L263">path</a> <k>in</k>
+	      <a href="#L265">Result_mono</a> (<a href="#L265">mono</a>, <a href="#L263">rec_transform</a> <a href="#L266">path'</a> <a href="#L265">r1</a>)
+	| Result_glue (j, convex_flag, r1, r2) -&gt;
+	    <k>let</k> s1, s2 = <k>if</k> <a href="#L268">convex_flag</a> <k>then</k> <g>"ml"</g>, <g>"mr"</g> <k>else</k> <g>"l"</g>, <g>"r"</g> <k>in</k>
+	    <k>let</k> p1, p2 = ((<a href="#L269">s1</a>, <a href="#L268">j</a> + 1) :: <a href="#L263">path</a>), ((s2, <a href="#L268">j</a> + 1) :: <a href="#L263">path</a>) <k>in</k>
+	    <k>let</k> t1 = <a href="#L263">rec_transform</a> <a href="#L270">p1</a> <a href="#L268">r1</a> <k>in</k>
+	    <k>let</k> t2 = <a href="#L263">rec_transform</a> p2 <a href="#L268">r2</a> <k>in</k>
+	      <a href="#L268">Result_glue</a> (<a href="#L268">j</a>, <a href="#L268">convex_flag</a>, <a href="#L271">t1</a>, <a href="#L272">t2</a>)
+	| Result_pass_mono m -&gt; 
+	    <k>let</k> path' = <a s=18>rev</a> (<a href="#L261">get_m</a> <a href="#L274">m</a> :: <a href="#L263">path</a>) <k>in</k>
+	    <k>let</k> x', z' = <a href="#L216">get_domain</a> <a href="#L275">path'</a> <k>in</k>
+	    <k>let</k> _, i = <a href="#L258">find_domain</a> <a href="#L276">x'</a> z' <k>in</k>
+	      <c>(*	  let _ = report (sprintf "p = %s, d = %s, found: %d" 
+			  (domain_str x' z') (path_str path') i) in *)</c>
+	      <k>if</k> i &gt;= 0 <k>then</k> Result_mono ([<a href="#L274">m</a>], Result_pass_ref (-i)) <k>else</k> <a href="#L263">r</a>
+	| _ -&gt; <a href="#L263">r</a> <k>in</k>
+
+      <a href="#L263">rec_transform</a> [] <a href="#L255">r</a> <k>in</k>
+
+  <k>let</k> <k>rec</k> transform acc r =
+    <k>let</k> flag, rs, r' = <a s=15>get_results0</a> [] <a href="#L285">r</a> <a href="#L285">acc</a> <k>in</k>
+      <k>if</k> <a href="#L286">flag</a> <k>then</k> (rs @ [[], <a href="#L285">r</a>])
+      <k>else</k>
+	<k>let</k> domains = <a s=13>map</a> (<k>fun</k> p, _ -&gt; <a href="#L216">get_domain</a> <a href="#L289">p</a>) rs <k>in</k>
+	<k>let</k> r_next = <a href="#L255">transform_pass_mono</a> <a href="#L209">x</a> <a href="#L209">z</a> <a href="#L289">domains</a> r' <k>in</k>
+	<k>let</k> _ = <a href="#L290">r_next</a> &lt;&gt; r' || failwith <g>"transform_result: deadlock"</g> <k>in</k>
+	  <a href="#L285">transform</a> rs <a href="#L290">r_next</a> <k>in</k>
+    <a href="#L285">transform</a> [] <a href="#L209">r</a>;;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[423,""],[401,"../misc/report.hl.html"],[6,"../../../src/azure/flyspeck-nat/sharp_ineqs.hl.html"],[493,"../../lib.ml.html"],[504,"../../parser.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,15,0],[2,16,0],[3,257,14],[1,55,1],[1,64,2],[1,81,3],[1,92,4],[1,119,5],[4,436,80],[2,36,9],[1,125,6],[1,150,7],[4,48,12],[1,155,8],[1,167,9],[4,123,24],[4,210,37],[4,70,16],[1,209,10],[4,188,33],[5,29,1],[4,134,26],[4,312,58],[4,235,41]];window.HOLDOC_SETS=[[9,10]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

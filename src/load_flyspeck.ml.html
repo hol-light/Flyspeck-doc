@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>load_flyspeck.ml — Flyspeck</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">Flyspeck</a>
+<span class="path">load_flyspeck.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/load_flyspeck.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (6)</summary><ul class="outline"><li class="k-value"><a href="#L5" title="getenv_dir">getenv_dir</a></li>
+<li class="k-value"><a href="#L13" title="flyspeck_dir">flyspeck_dir</a></li>
+<li class="k-value"><a href="#L14" title="hollight_dir">hollight_dir</a></li>
+<li class="k-value"><a href="#L20" title="build_to_seq">build_to_seq</a></li>
+<li class="k-value"><a href="#L32" title="build_to">build_to</a></li>
+<li class="k-value"><a href="#L37" title="build_to_full">build_to_full</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../hol-light/Multivariate/flyspeck.ml.html">Multivariate/flyspeck.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="87"></pre><pre class="src"><c>(* FLYSPECK_DIR must name the text_formalization directory and HOLLIGHT_DIR the
+   HOL Light being built against.  strictbuild.hl reads both from the
+   environment, so they are only checked here. *)</c>
+
+<k>let</k> <d s=0>getenv_dir</d> name =
+  <k>let</k> dir =
+    <k>try</k> Sys.getenv <a href="#L5">name</a>
+    <k>with</k> Not_found -&gt;
+      failwith (<a href="#L5">name</a> ^ <g>" must be set; it names a directory"</g>) <k>in</k>
+    <k>if</k> Sys.file_exists <a href="#L6">dir</a> &amp;&amp; Sys.is_directory <a href="#L6">dir</a> <k>then</k> <a href="#L6">dir</a>
+    <k>else</k> failwith (<a href="#L5">name</a> ^ <g>" is not a directory: "</g> ^ <a href="#L6">dir</a>);;
+
+<k>let</k> <d s=1>flyspeck_dir</d> = <a s=0>getenv_dir</a> <g>"FLYSPECK_DIR"</g>;;
+<k>let</k> <d s=2>hollight_dir</d> = <a s=0>getenv_dir</a> <g>"HOLLIGHT_DIR"</g>;;
+
+<a s=3>needs</a> <a href="../hol-light/Multivariate/flyspeck.ml.html"><g>"Multivariate/flyspeck.ml"</g></a>;;
+
+<a s=3>needs</a> (Filename.concat <a s=1>flyspeck_dir</a> <g>"build/strictbuild.hl"</g>);;
+
+<k>let</k> <d s=4>build_to_seq</d> seq name =
+  <k>let</k> i = <a s=5>index</a> <a href="#L20">name</a> <a href="#L20">seq</a> <k>in</k>
+  <k>let</k> seq0, _ = <a s=6>chop_list</a> (<a href="#L21">i</a> + 1) <a href="#L20">seq</a> <k>in</k>
+  <k>let</k> _ = <a s=7>map</a> flyspeck_needs <a href="#L22">seq0</a> <k>in</k>
+  ();;
+
+<c>(* Loads the given Flyspeck file and all its dependencies.
+   The file path should be relative to flyspeck/text_formalization.
+   The linear program bounds are not loaded and verified when this function is used.
+   Examples:
+   build_to "hypermap/hypermap.hl";
+   build_to "local/LFJCIXP.hl"; *)</c>
+<k>let</k> <d s=8>build_to</d> name =
+  <a s=4>build_to_seq</a> Build.build_sequence_main_statement <a href="#L32">name</a>;;
+
+<c>(* This function can be used to load and verify Flyspeck files including
+   bounds of linear programs *)</c>
+<k>let</k> <d s=9>build_to_full</d> name =
+  <a s=4>build_to_seq</a> Build.build_sequence_full <a href="#L37">name</a>;;
+
+<c>(*********************** Auditing the proven theorems *************************)</c>
+
+<c>(* Loading general/audit_formal_proof.hl proves the main theorems in
+   "A formal proof of the Kepler conjecture".
+
+   Using the statements below, you can explore the main theorems
+   having `the_kepler_conjecture` as a conclusion but with different
+   assumptions. *)</c>
+
+<c>(* Loading the main statement without linear program bounds.  It ends at
+   The_main_statement.kepler_conjecture_with_assumptions,
+
+     |- !a. tame_classification a /\ good_linear_programming_results a /\
+            the_nonlinear_inequalities
+            ==&gt; the_kepler_conjecture
+
+   which is the proof with all three of its inputs still assumed. *)</c>
+<c>(*
+build_to "general/the_main_statement.hl";;
+*)</c>
+
+<c>(* Loading the main statement with linear program bounds.  Verifying them
+   discharges good_linear_programming_results for the archive, so this ends at
+   The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture,
+
+     |- import_tame_classification /\ the_nonlinear_inequalities
+        ==&gt; the_kepler_conjecture *)</c>
+<c>(*
+build_to_full "general/the_kepler_conjecture.hl";;
+*)</c>
+
+<c>(* The whole proof, which also imports the nonlinear inequalities and so needs
+   the files after general/the_kepler_conjecture.hl in the sequence.  Those add
+   Mk_all_ineq.the_nonlinear_inequalities, |- the_nonlinear_inequalities, which
+   discharges the second antecedent above:
+
+     REWRITE_RULE [Mk_all_ineq.the_nonlinear_inequalities]
+       The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture
+
+     |- import_tame_classification ==&gt; the_kepler_conjecture
+
+   What is left assumed is the classification of tame hypermaps, which is
+   verified in Isabelle rather than here.  The nonlinear inequalities are
+   imported against their digests, so this rests on the deserialization axiom
+   as well as HOL Light's own three. *)</c>
+<c>(*
+map flyspeck_needs Build.build_sequence_full;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[89,""],[485,"../hol-light/hol_loader.ml.html"],[493,"../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,5,0],[0,13,1],[0,14,2],[1,115,12],[0,20,3],[2,265,47],[2,253,45],[2,48,12],[0,32,4],[0,37,5]];window.HOLDOC_SETS=[];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.defs(196,[["module","Sgtrnaf","","text_formalization/local/SGTRNAF.hl:15"],["value","Sgtrnaf.UXCKFPE2","","text_formalization/local/SGTRNAF.hl:75"],["theorem","Sgtrnaf.SGTRNAF","|- !s vv. is_scs_v39 s/\\ unadorned_v39 s /\\ vv IN BBs_v39 s /\\\n  taustar_v39 s vv < &0\n ==> ~(MMs_v39 s = {})","text_formalization/local/SGTRNAF.hl:166"]]);

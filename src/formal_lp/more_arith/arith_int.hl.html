@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/more_arith/arith_int.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/more_arith/arith_int.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/more_arith/arith_int.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (33)</summary><ul class="outline"><li class="k-module"><a href="#L8" title="Arith_int">Arith_int</a></li>
+<li class="k-value"><a href="#L21" title="Arith_int.test">test</a></li>
+<li class="k-value"><a href="#L23" title="Arith_int.to_numeral">to_numeral</a></li>
+<li class="k-value"><a href="#L24" title="Arith_int.from_numeral">from_numeral</a></li>
+<li class="k-value"><a href="#L25" title="Arith_int.mk_num">mk_num</a></li>
+<li class="k-value"><a href="#L26" title="Arith_int.dest_num">dest_num</a></li>
+<li class="k-value"><a href="#L27" title="Arith_int.num_suc">num_suc</a></li>
+<li class="k-value"><a href="#L28" title="Arith_int.num_add">num_add</a></li>
+<li class="k-value"><a href="#L29" title="Arith_int.num_mul">num_mul</a></li>
+<li class="k-value"><a href="#L30" title="Arith_int.num_gt0">num_gt0</a></li>
+<li class="k-value"><a href="#L33" title="Arith_int.my_mk_realintconst">my_mk_realintconst</a></li>
+<li class="k-value"><a href="#L38" title="Arith_int.my_dest_realintconst">my_dest_realintconst</a></li>
+<li class="k-value"><a href="#L54" title="Arith_int.is_neg_comb">is_neg_comb</a></li>
+<li class="k-value"><a href="#L57" title="Arith_int.replace_numerals">replace_numerals</a></li>
+<li class="k-value"><a href="#L58" title="Arith_int.REPLACE_NUMERALS">REPLACE_NUMERALS</a></li>
+<li class="k-value"><a href="#L61" title="Arith_int.zero_const">zero_const</a></li>
+<li class="k-value"><a href="#L68" title="Arith_int.neg_0">neg_0</a></li>
+<li class="k-theorem"><a href="#L69" title="Arith_int.neg_neg">neg_neg</a></li>
+<li class="k-value"><a href="#L72" title="Arith_int.my_real_int_neg_conv">my_real_int_neg_conv</a></li>
+<li class="k-theorem"><a href="#L103" title="Arith_int.pth1">pth1</a></li>
+<li class="k-theorem"><a href="#L104" title="Arith_int.pth2">pth2</a></li>
+<li class="k-theorem"><a href="#L105" title="Arith_int.pth3">pth3</a></li>
+<li class="k-theorem"><a href="#L106" title="Arith_int.pth4">pth4</a></li>
+<li class="k-theorem"><a href="#L107" title="Arith_int.pth5">pth5</a></li>
+<li class="k-theorem"><a href="#L108" title="Arith_int.pth6">pth6</a></li>
+<li class="k-value"><a href="#L111" title="Arith_int.my_real_int_add_conv">my_real_int_add_conv</a></li>
+<li class="k-value"><a href="#L178" title="Arith_int.real_sub&#x27;">real_sub&#x27;</a></li>
+<li class="k-value"><a href="#L180" title="Arith_int.my_real_int_sub_conv">my_real_int_sub_conv</a></li>
+<li class="k-theorem"><a href="#L212" title="Arith_int.mul_pp">mul_pp</a></li>
+<li class="k-theorem"><a href="#L213" title="Arith_int.mul_nn">mul_nn</a></li>
+<li class="k-theorem"><a href="#L214" title="Arith_int.mul_np">mul_np</a></li>
+<li class="k-theorem"><a href="#L215" title="Arith_int.mul_pn">mul_pn</a></li>
+<li class="k-value"><a href="#L218" title="Arith_int.my_real_int_mul_conv">my_real_int_mul_conv</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="lin_f.hl.html">formal_lp/more_arith/lin_f.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../hypermap/arith_link.hl.html">../formal_lp/hypermap/arith_link.hl</a></li><li><a href="../../../hol-light/Formal_ineqs/arith/arith_nat.hl.html">Formal_ineqs/arith/arith_nat.hl</a></li><li><a href="../../../hol-light/Formal_ineqs/misc/misc_functions.hl.html">Formal_ineqs/misc/misc_functions.hl</a></li><li><a href="../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html">Formal_ineqs/misc/misc_vars.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="prove_lp.hl.html">formal_lp/more_arith/prove_lp.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="prove_lp.hl.html">formal_lp/more_arith/prove_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="275"></pre><pre class="src"><m c=0>needs</m> <a href="../hypermap/arith_link.hl.html"><g>"../formal_lp/hypermap/arith_link.hl"</g></a>;;
+<m c=0>needs</m> <a href="../../../hol-light/Formal_ineqs/arith/arith_nat.hl.html"><g>"Formal_ineqs/arith/arith_nat.hl"</g></a>;;
+<m c=0>needs</m> <a href="../../../hol-light/Formal_ineqs/misc/misc_functions.hl.html"><g>"Formal_ineqs/misc/misc_functions.hl"</g></a>;;
+<m c=0>needs</m> <a href="../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"><g>"Formal_ineqs/misc/misc_vars.hl"</g></a>;;
+
+<c>(* Based on the code of calc_int.ml *)</c>
+
+<k>module</k> <d s=2>Arith_int</d> :
+  <k>sig</k>
+    <k>val</k> <a s=3>my_mk_realintconst</a> : <a s=4>num</a> -&gt; term
+    <k>val</k> <a s=5>my_dest_realintconst</a> : term -&gt; <a s=4>num</a>
+    <k>val</k> <a s=6>my_real_int_neg_conv</a> : term -&gt; thm
+    <k>val</k> <a s=7>my_real_int_add_conv</a> : term -&gt; thm
+    <k>val</k> <a s=8>my_real_int_sub_conv</a> : term -&gt; thm
+    <k>val</k> <a s=9>my_real_int_mul_conv</a> : term -&gt; thm
+  <k>end</k>
+  = <k>struct</k>
+
+<k>open</k> <a s=10>Misc_vars</a>;;
+
+<k>let</k> <d s=11>test</d> = <a s=12>Misc_functions</a>.<a s=13>test</a>;;
+
+<k>let</k> <d s=14>to_numeral</d> = <a s=15>Arith_nat</a>.<a s=16>NUM_TO_NUMERAL_CONV</a>;;
+<k>let</k> <d s=17>from_numeral</d> = <a s=15>Arith_nat</a>.<a s=18>NUMERAL_TO_NUM_CONV</a>;;
+<k>let</k> <d s=19>mk_num</d> = <a s=15>Arith_nat</a>.<a s=20>mk_numeral_array</a>;;
+<k>let</k> <d s=21>dest_num</d> = <a s=22>Arith_num</a>.<a s=23>dest_numeral_hash</a>;;
+<k>let</k> <d s=24>num_suc</d> = <a s=15>Arith_nat</a>.<a s=25>NUM_SUC_HASH_CONV</a>;;
+<k>let</k> <d s=26>num_add</d> = <a s=15>Arith_nat</a>.<a s=27>NUM_ADD_HASH_CONV</a>;;
+<k>let</k> <d s=28>num_mul</d> = <a s=15>Arith_nat</a>.<a s=29>NUM_MULT_HASH_CONV</a>;;
+<k>let</k> <d s=30>num_gt0</d> = <a s=15>Arith_nat</a>.<a s=31>NUM_GT0_HASH_CONV</a>;;
+
+
+<k>let</k> <d s=3>my_mk_realintconst</d> n =
+  <k>if</k> <a href="#L33">n</a> <a s=32>&gt;=/</a> <a s=4>num</a> 0 <k>then</k> <a s=33>mk_comb</a>(<a s=34>amp_op_real</a>, <a s=19>mk_num</a> <a href="#L33">n</a>)
+  <k>else</k> <a s=33>mk_comb</a>(<a s=35>neg_op_real</a>, <a s=33>mk_comb</a>(<a s=34>amp_op_real</a>, <a s=19>mk_num</a> (<a s=36>minus_num</a> <a href="#L33">n</a>)));;
+
+
+<k>let</k> <d s=5>my_dest_realintconst</d> tm =
+  <k>let</k> ltm, rtm = <a s=37>dest_comb</a> <a href="#L38">tm</a> <k>in</k>
+    <k>if</k> (<a href="#L39">ltm</a> = <a s=35>neg_op_real</a>) <k>then</k>
+      <k>let</k> amp_tm, n_tm = <a s=37>dest_comb</a> rtm <k>in</k>
+        <k>if</k> (<a href="#L41">amp_tm</a> = <a s=34>amp_op_real</a>) <k>then</k>
+          <a s=36>minus_num</a> (<a s=21>dest_num</a> <m c=1>n_tm</m>)
+        <k>else</k>
+          failwith <g>"my_dest_realintconst: --(&amp;n) expected"</g>
+    <k>else</k>
+      <k>if</k> (<a href="#L39">ltm</a> = <a s=34>amp_op_real</a>) <k>then</k>
+        <a s=21>dest_num</a> rtm
+      <k>else</k>
+        failwith <g>"my_dest_realintconst: &amp;n expected"</g>;;
+
+
+
+<k>let</k> <d s=40>is_neg_comb</d> tm = <a s=41>is_comb</a> <a href="#L54">tm</a> &amp;&amp; <a s=42>rator</a> <a href="#L54">tm</a> = <a s=35>neg_op_real</a>;;
+
+
+<k>let</k> <d s=43>replace_numerals</d> = (<a s=44>rand</a> <a s=45>o</a> <a s=46>concl</a> <a s=45>o</a> <a s=47>DEPTH_CONV</a> <a s=17>from_numeral</a>);;
+<k>let</k> <d s=48>REPLACE_NUMERALS</d> = <a s=49>CONV_RULE</a> (<a s=47>DEPTH_CONV</a> <a s=17>from_numeral</a>);;
+
+
+<k>let</k> <d s=50>zero_const</d> = <a s=43>replace_numerals</a> <t>`<m c=2>&amp;</m>0`</t>;;
+
+
+<c>(***************************************)</c>
+
+<c>(* NEG *)</c>
+
+<k>let</k> <d s=53>neg_0</d> = (<a s=48>REPLACE_NUMERALS</a> <a s=45>o</a> <m c=3>prove</m>)(<t>`<m c=4>--</m> <m c=2>&amp;</m>0 = <m c=2>&amp;</m>0`</t>, <m c=5>REAL_ARITH_TAC</m>) <k>and</k>
+    <d s=61>neg_neg</d> = <m c=3>prove</m>(<t>`<m c=4>--</m>(<m c=4>--</m>(<m c=2>&amp;</m>n)) = <m c=2>&amp;</m>n`</t>, <m c=5>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=6>my_real_int_neg_conv</d> tm =
+  <k>let</k> neg_tm, rtm = <a s=37>dest_comb</a> <a href="#L72">tm</a> <k>in</k>
+    <k>if</k> (<a href="#L73">neg_tm</a> = <a s=35>neg_op_real</a>) <k>then</k>
+      <k>if</k> (rtm = <m c=6>zero_const</m>) <k>then</k>
+        <a s=53>neg_0</a>
+      <k>else</k>
+        <k>let</k> neg_tm, rtm = <a s=37>dest_comb</a> <a href="#L78">rtm</a> <k>in</k>
+        <k>let</k> amp_tm, n_tm = <a s=37>dest_comb</a> rtm <k>in</k>
+          <k>if</k> (<a href="#L78">neg_tm</a> = <a s=35>neg_op_real</a> &amp;&amp; <a href="#L79">amp_tm</a> = <a s=34>amp_op_real</a>) <k>then</k>
+            <a s=63>INST</a>[<m c=1>n_tm</m>, <a s=64>n_var_num</a>] <a s=61>neg_neg</a>
+          <k>else</k>
+            failwith <g>"my_real_int_neg_conv: --(--(&amp;n)) expected"</g>
+    <k>else</k>
+      failwith <g>"my_real_int_neg_conv: --x expected"</g>;;
+
+
+<c>(*
+let tm = `-- -- &amp;12241`;;
+
+(* 1.880 *)
+test 100000 REAL_INT_NEG_CONV tm;;
+(* 0.292 *)
+test 100000 my_real_int_neg_conv tm;;
+*)</c>
+
+
+
+<c>(***************************************)</c>
+
+<c>(* ADD *)</c>
+
+<k>let</k> <d s=65>pth1</d> = <m c=3>prove</m>(<t>`(<m c=4>--</m>(<m c=2>&amp;</m>m) <m c=7>+</m> <m c=4>--</m>(<m c=2>&amp;</m>n) = <m c=4>--</m>(<m c=2>&amp;</m>(m <m c=7>+</m> n)))`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>; <a s=72>REAL_NEG_ADD</a>]) <k>and</k>
+    <d s=73>pth2</d> = <m c=3>prove</m>(<t>`(<m c=4>--</m>(<m c=2>&amp;</m>m) <m c=7>+</m> <m c=2>&amp;</m>(m <m c=7>+</m> n) = <m c=2>&amp;</m>n)`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>] <a s=74>THEN</a> <m c=5>REAL_ARITH_TAC</m>) <k>and</k>
+    <d s=75>pth3</d> = <m c=3>prove</m>(<t>`(<m c=4>--</m>(<m c=2>&amp;</m>(m <m c=7>+</m> n)) <m c=7>+</m> <m c=2>&amp;</m>m = <m c=4>--</m>(<m c=2>&amp;</m>n))`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>] <a s=74>THEN</a> <m c=5>REAL_ARITH_TAC</m>) <k>and</k>
+    <d s=76>pth4</d> = <m c=3>prove</m>(<t>`(<m c=2>&amp;</m>(m <m c=7>+</m> n) <m c=7>+</m> <m c=4>--</m>(<m c=2>&amp;</m>m) = <m c=2>&amp;</m>n)`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>] <a s=74>THEN</a> <m c=5>REAL_ARITH_TAC</m>) <k>and</k>
+    <d s=77>pth5</d> = <m c=3>prove</m>(<t>`(<m c=2>&amp;</m>m <m c=7>+</m> <m c=4>--</m>(<m c=2>&amp;</m>(m <m c=7>+</m> n)) = <m c=4>--</m>(<m c=2>&amp;</m>n))`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>] <a s=74>THEN</a> <m c=5>REAL_ARITH_TAC</m>) <k>and</k>
+    <d s=78>pth6</d> = <m c=3>prove</m>(<t>`(<m c=2>&amp;</m>m <m c=7>+</m> <m c=2>&amp;</m>n = <m c=2>&amp;</m>(m <m c=7>+</m> n))`</t>, <a s=69>REWRITE_TAC</a>[<a s=70>GSYM</a> <a s=71>REAL_OF_NUM_ADD</a>]);;
+
+
+<k>let</k> <d s=7>my_real_int_add_conv</d> =
+  <k>let</k> dest = <a s=79>dest_binop</a> <m c=8>add_op_real</m> <k>in</k>
+  (<k>fun</k> tm -&gt;
+    <k>try</k> <k>let</k> l,r = <a href="#L112">dest</a> <a href="#L113">tm</a> <k>in</k>
+        <k>if</k> <a s=42>rator</a> <a href="#L114">l</a> = <a s=35>neg_op_real</a> <k>then</k>
+          <k>if</k> <a s=42>rator</a> <m c=9>r</m> = <a s=35>neg_op_real</a> <k>then</k>
+            <k>let</k> th1 = <a s=63>INST</a> [<a s=44>rand</a>(<a s=44>rand</a> <a href="#L114">l</a>), <a s=84>m_var_num</a>; <a s=44>rand</a>(<a s=44>rand</a> <m c=9>r</m>), <a s=64>n_var_num</a>] <a s=65>pth1</a> <k>in</k>
+            <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L117">th1</a>))) <k>in</k>
+            <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=35>neg_op_real</a> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=26>num_add</a> <a href="#L118">tm1</a>)) <k>in</k>
+            <a s=86>TRANS</a> <a href="#L117">th1</a> <a href="#L119">th2</a>
+          <k>else</k>
+            <k>let</k> m = <a s=44>rand</a>(<a s=44>rand</a> <a href="#L114">l</a>) <k>and</k> n = <a s=44>rand</a> <m c=9>r</m> <k>in</k>
+            <k>let</k> m' = <a s=21>dest_num</a> <a href="#L122">m</a> <k>and</k> n' = <a s=21>dest_num</a> <a href="#L122">n</a> <k>in</k>
+            <k>if</k> <a href="#L123">m'</a> <a s=87>&lt;=/</a> <a href="#L123">n'</a> <k>then</k>
+              <k>let</k> p = <a s=19>mk_num</a> (<a href="#L123">n'</a> <a s=88>-/</a> <a href="#L123">m'</a>) <k>in</k>
+              <k>let</k> th1 = <a s=63>INST</a> [<a href="#L122">m</a>,<a s=84>m_var_num</a>; <a href="#L125">p</a>,<a s=64>n_var_num</a>] <a s=73>pth2</a> <k>in</k>
+              <k>let</k> th2 = <a s=26>num_add</a> (<a s=44>rand</a>(<a s=44>rand</a>(<a s=89>lhand</a>(<a s=46>concl</a> <a href="#L126">th1</a>)))) <k>in</k>
+              <k>let</k> th3 = <a s=85>AP_TERM</a> (<a s=42>rator</a> <a href="#L113">tm</a>) (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=90>SYM</a> <a href="#L127">th2</a>)) <k>in</k>
+              <a s=86>TRANS</a> <a href="#L128">th3</a> <a href="#L126">th1</a>
+            <k>else</k>
+              <k>let</k> p = <a s=19>mk_num</a> (<a href="#L123">m'</a> <a s=88>-/</a> <a href="#L123">n'</a>) <k>in</k>
+              <k>let</k> th1 = <a s=63>INST</a> [<a href="#L122">n</a>,<a s=84>m_var_num</a>; <a href="#L131">p</a>,<a s=64>n_var_num</a>] <a s=75>pth3</a> <k>in</k>
+              <k>let</k> th2 = <a s=26>num_add</a> (<a s=44>rand</a>(<a s=44>rand</a>(<a s=89>lhand</a>(<a s=89>lhand</a>(<a s=46>concl</a> <a href="#L132">th1</a>))))) <k>in</k>
+              <k>let</k> th3 = <a s=85>AP_TERM</a> <a s=35>neg_op_real</a> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=90>SYM</a> <a href="#L133">th2</a>)) <k>in</k>
+              <k>let</k> th4 = <a s=91>AP_THM</a> (<a s=85>AP_TERM</a> <m c=8>add_op_real</m> <a href="#L134">th3</a>) (<a s=44>rand</a> <a href="#L113">tm</a>) <k>in</k>
+              <a s=86>TRANS</a> <a href="#L135">th4</a> <a href="#L132">th1</a>
+        <k>else</k>
+          <k>if</k> <a s=42>rator</a> <m c=9>r</m> = <a s=35>neg_op_real</a> <k>then</k>
+            <k>let</k> m = <a s=44>rand</a> <a href="#L114">l</a> <k>and</k> n = <a s=44>rand</a>(<a s=44>rand</a> <m c=9>r</m>) <k>in</k>
+            <k>let</k> m' = <a s=21>dest_num</a> <a href="#L139">m</a> <k>and</k> n' = <a s=21>dest_num</a> <a href="#L139">n</a> <k>in</k>
+            <k>if</k> <a href="#L140">n'</a> <a s=87>&lt;=/</a> <a href="#L140">m'</a> <k>then</k>
+              <k>let</k> p = <a s=19>mk_num</a> (<a href="#L140">m'</a> <a s=88>-/</a> <a href="#L140">n'</a>) <k>in</k>
+              <k>let</k> th1 = <a s=63>INST</a> [<a href="#L139">n</a>,<a s=84>m_var_num</a>; <a href="#L142">p</a>,<a s=64>n_var_num</a>] <a s=76>pth4</a> <k>in</k>
+              <k>let</k> th2 = <a s=26>num_add</a> (<a s=44>rand</a>(<a s=89>lhand</a>(<a s=89>lhand</a>(<a s=46>concl</a> <a href="#L143">th1</a>)))) <k>in</k>
+              <k>let</k> th3 = <a s=85>AP_TERM</a> <m c=8>add_op_real</m> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=90>SYM</a> <a href="#L144">th2</a>)) <k>in</k>
+              <k>let</k> th4 = <a s=91>AP_THM</a> <a href="#L145">th3</a> (<a s=44>rand</a> <a href="#L113">tm</a>) <k>in</k>
+              <a s=86>TRANS</a> <a href="#L146">th4</a> <a href="#L143">th1</a>
+            <k>else</k>
+             <k>let</k> p = <a s=19>mk_num</a> (<a href="#L140">n'</a> <a s=88>-/</a> <a href="#L140">m'</a>) <k>in</k>
+             <k>let</k> th1 = <a s=63>INST</a> [<a href="#L139">m</a>,<a s=84>m_var_num</a>; <a href="#L149">p</a>,<a s=64>n_var_num</a>] <a s=77>pth5</a> <k>in</k>
+             <k>let</k> th2 = <a s=26>num_add</a> (<a s=44>rand</a>(<a s=44>rand</a>(<a s=44>rand</a>(<a s=89>lhand</a>(<a s=46>concl</a> <a href="#L150">th1</a>))))) <k>in</k>
+             <k>let</k> th3 = <a s=85>AP_TERM</a> <a s=35>neg_op_real</a> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=90>SYM</a> <a href="#L151">th2</a>)) <k>in</k>
+             <k>let</k> th4 = <a s=85>AP_TERM</a> (<a s=42>rator</a> <a href="#L113">tm</a>) <a href="#L152">th3</a> <k>in</k>
+             <a s=86>TRANS</a> <a href="#L153">th4</a> <a href="#L150">th1</a>
+          <k>else</k>
+            <k>let</k> th1 = <a s=63>INST</a> [<a s=44>rand</a> <a href="#L114">l</a>,<a s=84>m_var_num</a>; <a s=44>rand</a> <m c=9>r</m>,<a s=64>n_var_num</a>] <a s=78>pth6</a> <k>in</k>
+            <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L156">th1</a>)) <k>in</k>
+            <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=26>num_add</a> <a href="#L157">tm1</a>) <k>in</k>
+            <a s=86>TRANS</a> <a href="#L156">th1</a> <a href="#L158">th2</a>
+    <k>with</k> Failure _ -&gt; failwith <g>"my_real_int_add_conv"</g>);;
+
+
+<c>(*
+let tm = `&amp;3252375395 + --(&amp;3454570237434)`;;
+let tm' = replace_numerals tm;;
+
+(* 1.192 *)
+test 1000 REAL_INT_ADD_CONV tm;;
+(* 0.224 *)
+test 1000 my_real_int_add_conv tm';;
+*)</c>
+
+
+<c>(****************************************)</c>
+
+<c>(* SUB *)</c>
+
+<k>let</k> <d s=92>real_sub'</d> = <a s=93>SPEC_ALL</a> <a s=94>real_sub</a>;;
+
+<k>let</k> <d s=8>my_real_int_sub_conv</d> tm =
+  <k>let</k> x_tm, y_tm = <a s=79>dest_binop</a> <a s=95>sub_op_real</a> <a href="#L180">tm</a> <k>in</k>
+  <k>let</k> th0 = <a s=63>INST</a>[<a href="#L181">x_tm</a>, <m c=10>x_var_real</m>; y_tm, <a s=98>y_var_real</a>] <a s=92>real_sub'</a> <k>in</k>
+    <k>if</k> (<a s=40>is_neg_comb</a> y_tm) <k>then</k>
+      <k>let</k> ltm, rtm = <a s=37>dest_comb</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L182">th0</a>)) <k>in</k>
+      <k>let</k> neg_th = <a s=6>my_real_int_neg_conv</a> rtm <k>in</k>
+      <k>let</k> th1 = <a s=85>AP_TERM</a> <a href="#L184">ltm</a> <a href="#L185">neg_th</a> <k>in</k>
+      <k>let</k> th2 = <a s=7>my_real_int_add_conv</a> (<a s=44>rand</a>(<a s=46>concl</a> <a href="#L186">th1</a>)) <k>in</k>
+        <a s=86>TRANS</a> <a href="#L182">th0</a> (<a s=86>TRANS</a> <a href="#L186">th1</a> <a href="#L187">th2</a>)
+    <k>else</k>
+      <k>let</k> th1 = <a s=7>my_real_int_add_conv</a> (<a s=44>rand</a>(<a s=46>concl</a> <a href="#L182">th0</a>)) <k>in</k>
+        <a s=86>TRANS</a> <a href="#L182">th0</a> <a href="#L190">th1</a>;;
+
+
+<c>(*
+let tm = `-- &amp;35252352362346236236 - (-- &amp;12236236363523)`;;
+let tm' = replace_numerals tm;;
+
+(* 1.860 *)
+test 1000 REAL_INT_SUB_CONV tm;;
+(* 0.348 *)
+test 1000 my_real_int_sub_conv tm';;
+*)</c>
+
+
+
+
+<c>(****************************************)</c>
+
+<c>(* MUL *)</c>
+
+
+<k>let</k> <d s=99>mul_pp</d> = <m c=3>prove</m>(<t>`<m c=2>&amp;</m>m <m c=11>*</m> <m c=2>&amp;</m>n = <m c=2>&amp;</m>(m <m c=11>*</m> n)`</t>, <a s=69>REWRITE_TAC</a>[<a s=103>REAL_OF_NUM_MUL</a>]);;
+<k>let</k> <d s=104>mul_nn</d> = <m c=3>prove</m>(<t>`<m c=4>--</m>(<m c=2>&amp;</m>m) <m c=11>*</m> <m c=4>--</m>(<m c=2>&amp;</m>n) = <m c=2>&amp;</m>(m <m c=11>*</m> n)`</t>, <a s=69>REWRITE_TAC</a>[<a s=105>REAL_NEG_MUL2</a>; <a s=99>mul_pp</a>]) <k>and</k>
+    <d s=106>mul_np</d> = <m c=3>prove</m>(<t>`<m c=4>--</m>(<m c=2>&amp;</m>m) <m c=11>*</m> <m c=2>&amp;</m>n = <m c=4>--</m>(<m c=2>&amp;</m>(m <m c=11>*</m> n))`</t>, <a s=69>REWRITE_TAC</a>[<a s=107>REAL_MUL_LNEG</a>; <a s=99>mul_pp</a>]) <k>and</k>
+    <d s=108>mul_pn</d> = <m c=3>prove</m>(<t>`<m c=2>&amp;</m>m <m c=11>*</m> <m c=4>--</m>(<m c=2>&amp;</m>n) = <m c=4>--</m>(<m c=2>&amp;</m>(m <m c=11>*</m> n))`</t>, <a s=69>REWRITE_TAC</a>[<a s=109>REAL_MUL_RNEG</a>; <a s=99>mul_pp</a>]);;
+
+
+<k>let</k> <d s=9>my_real_int_mul_conv</d> tm =
+  <k>let</k> l, r = <a s=79>dest_binop</a> <a s=110>mul_op_real</a> <a href="#L218">tm</a> <k>in</k>
+    <k>if</k> <a s=42>rator</a> <a href="#L219">l</a> = <a s=35>neg_op_real</a> <k>then</k>
+      <k>if</k> <a s=42>rator</a> <m c=9>r</m> = <a s=35>neg_op_real</a> <k>then</k>
+        <k>let</k> th1 = <a s=63>INST</a> [<a s=44>rand</a>(<a s=44>rand</a> <a href="#L219">l</a>), <a s=84>m_var_num</a>; <a s=44>rand</a>(<a s=44>rand</a> <m c=9>r</m>), <a s=64>n_var_num</a>] <a s=104>mul_nn</a> <k>in</k>
+        <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L222">th1</a>)) <k>in</k>
+        <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=28>num_mul</a> <a href="#L223">tm1</a>) <k>in</k>
+          <a s=86>TRANS</a> <a href="#L222">th1</a> <a href="#L224">th2</a>
+      <k>else</k>
+        <k>let</k> th1 = <a s=63>INST</a> [<a s=44>rand</a>(<a s=44>rand</a> <a href="#L219">l</a>), <a s=84>m_var_num</a>; <a s=44>rand</a> <m c=9>r</m>, <a s=64>n_var_num</a>] <a s=106>mul_np</a> <k>in</k>
+        <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L227">th1</a>))) <k>in</k>
+        <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=35>neg_op_real</a> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=28>num_mul</a> <a href="#L228">tm1</a>)) <k>in</k>
+          <a s=86>TRANS</a> <a href="#L227">th1</a> <a href="#L229">th2</a>
+    <k>else</k>
+      <k>if</k> <a s=42>rator</a> <m c=9>r</m> = <a s=35>neg_op_real</a> <k>then</k>
+        <k>let</k> th1 = <a s=63>INST</a>[<a s=44>rand</a> <a href="#L219">l</a>, <a s=84>m_var_num</a>; <a s=44>rand</a>(<a s=44>rand</a> <m c=9>r</m>), <a s=64>n_var_num</a>] <a s=108>mul_pn</a> <k>in</k>
+        <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L233">th1</a>))) <k>in</k>
+        <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=35>neg_op_real</a> (<a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=28>num_mul</a> <a href="#L234">tm1</a>)) <k>in</k>
+          <a s=86>TRANS</a> <a href="#L233">th1</a> <a href="#L235">th2</a>
+      <k>else</k>
+        <k>let</k> th1 = <a s=63>INST</a>[<a s=44>rand</a> <a href="#L219">l</a>, <a s=84>m_var_num</a>; <a s=44>rand</a> <m c=9>r</m>, <a s=64>n_var_num</a>] <a s=99>mul_pp</a> <k>in</k>
+        <k>let</k> tm1 = <a s=44>rand</a>(<a s=44>rand</a>(<a s=46>concl</a> <a href="#L238">th1</a>)) <k>in</k>
+        <k>let</k> th2 = <a s=85>AP_TERM</a> <a s=34>amp_op_real</a> (<a s=28>num_mul</a> <a href="#L239">tm1</a>) <k>in</k>
+          <a s=86>TRANS</a> <a href="#L238">th1</a> <a href="#L240">th2</a>;;
+
+
+
+<c>(*
+let amp x = mk_comb(amp_op_real, x);;
+let negate x = mk_comb(neg_op_real, x);;
+
+let x = num_of_string "398537263103485";;
+let y = num_of_string "243089539573957";;
+
+
+let xx = amp (mk_num x) and yy = amp (mk_num y);;
+let xxx = amp (mk_numeral x) and yyy = amp (mk_numeral y);;
+
+
+(* 1.800 *)
+test 100 REAL_INT_MUL_CONV (mk_binop mul_op_real (negate xxx) yyy);;
+
+(* 0.108 *)
+test 100 my_real_int_mul_conv (mk_binop mul_op_real (negate xx) yy);;
+
+(DEPTH_CONV NUM_TO_NUMERAL_CONV) (concl(REAL_BITS_MUL_CONV (mk_binop mul_op_real xx yy)))
+
+*)</c>
+
+
+
+<k>end</k>;;
+
+
+
+
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../hol-light/hol_loader.ml.html"],[91,"../../text_formalization/build/strictbuild.hl.html"],[51,""],[464,"../../../hol-light/bignum_zarith.ml.html"],[400,"../../../hol-light/Formal_ineqs/misc/misc_vars.hl.html"],[399,"../../../hol-light/Formal_ineqs/misc/misc_functions.hl.html"],[368,"../../../hol-light/Formal_ineqs/arith/arith_nat.hl.html"],[369,"../../../hol-light/Formal_ineqs/arith/arith_num.hl.html"],[477,"../../../hol-light/fusion.ml.html"],[42,"../hypermap/main/test_hard.hl.html"],[493,"../../../hol-light/lib.ml.html"],[475,"../../../hol-light/equal.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../../text_formalization/build/use_serialization.hl.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[462,"../../../hol-light/arith.ml.html"],[514,"../../../hol-light/simp.ml.html"],[466,"../../../hol-light/calc_int.ml.html"],[463,"../../../hol-light/basics.ml.html"],[27,"../hypermap/ineqs/lp_approx_ineqs.hl.html"],[465,"../../../hol-light/bool.ml.html"],[53,"prove_lp.hl.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,8,0],[2,33,10],[3,154,47],[2,38,11],[2,72,18],[2,111,25],[2,180,27],[2,218,32],[4,13,0],[2,21,1],[5,15,0],[5,48,7],[2,23,2],[6,17,0],[6,25,4],[2,24,3],[6,24,3],[2,25,4],[6,23,2],[2,26,5],[7,74,0],[7,235,38],[2,27,6],[6,34,7],[2,28,7],[6,73,21],[2,29,8],[6,88,26],[2,30,9],[6,52,13],[3,140,43],[8,269,27],[4,168,120],[4,163,115],[3,49,18],[8,285,30],[9,535,77],[9,570,91],[2,54,12],[8,251,23],[8,405,40],[2,57,13],[8,410,41],[10,28,7],[8,492,52],[11,215,32],[2,58,14],[11,344,40],[2,61,15],[12,87,568],[13,397,242],[2,68,16],[14,907,115],[1,150,22],[15,4,0],[12,95,569],[16,2656,1252],[17,566,41],[18,101,13],[2,69,17],[4,139,98],[8,563,61],[4,44,9],[2,103,19],[12,105,570],[19,49,270],[16,2659,1253],[20,666,55],[11,373,43],[13,1726,223],[21,108,15],[2,104,20],[14,134,8],[2,105,21],[2,106,22],[2,107,23],[2,108,24],[22,306,33],[4,158,110],[23,118,10],[14,936,120],[9,461,53],[4,45,10],[11,57,5],[8,501,54],[3,138,42],[3,128,37],[11,22,0],[11,66,7],[11,62,6],[2,178,26],[24,277,34],[13,1763,226],[4,160,112],[4,66,29],[25,56,24],[4,67,30],[2,212,28],[12,130,572],[19,146,271],[26,54,373],[13,1726,224],[2,213,29],[18,131,20],[2,214,30],[21,104,14],[2,215,31],[21,99,13],[4,159,111]];window.HOLDOC_SETS=[[0,1],[38,39],[51,52],[54,55,56],[57,58],[59,60],[50,62],[66,67,68],[80,81],[82,83],[96,97],[100,101,102]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

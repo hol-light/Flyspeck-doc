@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/nonlinear/types.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/nonlinear/types.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/nonlinear/types.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="ineqdata3q1h.hl.html">text_formalization/nonlinear/ineqdata3q1h.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="nonlin_def.hl.html">text_formalization/nonlinear/nonlin_def.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="154"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Nonlinear                                                  *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-05-30                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* 
+File of types for nonlinear inequalities to be verified by interval arithmetic.
+*)</c>
+
+<k>type</k> tag =
+  <c>(* Application and organization tags *)</c>
+
+ | Flypaper <k>of</k> string list
+ | Clusterlp   | Marchal
+ | Tablelp | Main_estimate
+ | Fejestoth | Strongdodec | Further
+ | Tex | Derived <k>of</k> string list   | Deprecated  
+
+  <c>(* Numerical testing tags *)</c>
+
+  | Cfsqp | Cfsqp_branch <k>of</k> int | Eps <k>of</k> float 
+  | Penalty <k>of</k> float*float
+
+  <c>(* Linear programming tags *)</c>
+  |  Lp | Lp_aux <k>of</k> string | Lpsymmetry
+
+  <c>(* Interval arithmetic verification tags *)</c>
+
+  | Xconvert 
+  | Split <k>of</k> int list 
+  | Branching | Sharp  | Disallow_derivatives | Onlycheckderiv1negative 
+  | Dim_red | Dim_red_backsym 
+  | Quad_cluster <k>of</k> float
+  | Set_rad2 | Delta126min <k>of</k> float | Delta126max <k>of</k> float | Widthcutoff <k>of</k> float
+  | Delta135min <k>of</k> float | Delta135max <k>of</k> float 
+  | Set298 <c>(* deprecated *)</c>
+  ;;
+
+<k>type</k> ineq_datum = 
+  { 
+    ineq : term;
+    idv : string; <c>(* name changed 2/16/2011 because of conflict with type_expr *)</c>
+    doc : string;
+    tags : tag list;
+  };;
+
+<k>type</k> texmarker = Section | Ineqdoc | Comment;;
+
+<c>(* 
+   Clusterlp means they enter the GLPK calcs for the cluster
+   inequality.
+
+   Marchal means they enter the non-negativity estimate for clusters
+   of Marchal cells.
+
+   Tablelp means they enter the LP calcs for the A and B tables in
+   the definition of Tame h.
+
+   Flypaper means an inequality cited directly in the flypaper
+   text. The tags are the citation names in the book.  
+
+   Further means that it is not part of the Flyspeck project, but
+   part of one of the extension theorems: StrongDodec, Fejes
+   Toth's contact conjecture, or Musin-Tarasov.
+
+   Fejestoth means that it is part of the proof of the Fejes Toth's contact conjecture,
+   but not part of the proof of the Kepler conjecture
+
+   Strongdodec means that it is part of the proof of the strong dodec conjecture,
+   but not part of the proof of the Kepler conjecture
+
+   The TeX flag means that the doc field is Tex'able code (with
+   software_guide.tex context).
+
+   CFSQP TAGS:
+   Cfsqp means that there is cfsqp nonlinear optimization code to
+   test it by gradient descent.
+
+   Cfsqp_branch uses this disjunct as the objective function, 
+   the others as constraints.
+   The default is disjunct 0.
+
+   Eps is a small epsilon that is added to numerical testing to
+   avoid answers neg. by machine eps.
+
+   Penalty implements a penalty method in cfsqp.
+
+   The floats (ub,wt) give the upper bound on the penalty term and its
+   weight.
+
+   LINEAR PROGRAMMING TAGS:
+   Lp gives an instruction to generate a MathProg inequality for the
+   GLPK program to eliminate tame hypermaps.
+
+   Lp_aux are use to prove the Lp inequalities, but are not themselves Lp.
+
+   Lpsymmetry gives an instruction to generate a second MathProg
+   inequality by symmetry.  y2 &lt;-&gt; y3, y5 &lt;-&gt; y6.  The domain must
+   already be symmetrical, otherwise an error results.
+
+   INTERVAL ARITHMETIC TAGS:
+   Derived means that it is not a primitive inequality, but rather a
+   logical consequence of others.
+
+   Main_estimate  inequalities for TameTableD and related AD HOC
+   linear programming inequalities.  These appear in the Local Fan
+   chapter of flypaper.
+
+   Xconvert means to use the squared variables "x1...x6" rather than
+   "y1..y6" when doing the nonlinear verification.
+
+   Split is an instruction to the nonlinear ineq verification to split
+   the indicated variables (at 2 h0).  This is needed on piecewise differentiable
+   functions (namely, lmfun) to restrict to differentiable domains.
+
+   Sharp means that equality is attained.
+
+   Disallow_derivatives means that verification should not use first derivative
+   sign to slide to an edge of the domain.
+
+   Onlycheckderiv1negative means that it is not the function itself that should be
+   verified, but only the first derivative of the first conjunct should be checked to 
+   be negative.  This is useful in monotonicity results.
+
+   Dim_red means that dimension reduction can be used on a quad cluster.
+
+   Dim_red_backsym means that dimension reduction can be used on a
+   quad cluster.  It is assumed that the function on the back simplex is taum.
+   It takes the following form x8,x9 are both extremal, if both
+   are as long as possible, then x7 is as short as possible.  Also x1
+   is minimal or x5 is minimal (eliminating x6 minimal by a symmetry
+   5-6,2-3,8-9 ).  The reductions also use ineq 4828966562 to assume
+   that the diagonal y4 is at most 3.01 when both x5 and x6 are extremal.
+
+   Quad_cluster is an ineq on a coupled pair of simplices. The float
+   is the margin value for "breaksapart".
+
+   Set_rad2 means the circumradius can be assumed to be exactly sqrt2.
+
+   Delta126min is a lower bound on delta_x x1 x2 (&amp;2) (&amp;2) (&amp;2) x6
+
+   Delta126max is an upper bound on delta_x x1 x2 (&amp;2) (&amp;2) (&amp;2) x6
+
+   Delta135min is a lower bound on delta_x x1 (&amp;2) x3 (&amp;2) x5 (&amp;2).
+
+   Delta135max is an upper bound on delta_x x1 (&amp;2) x3 (&amp;2) x5 (&amp;2).
+
+(*   Set298 is a special tag for the inequality 2986512815. *)
+
+*)</c>
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[];window.HOLDOC_SYMBOLS=[];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

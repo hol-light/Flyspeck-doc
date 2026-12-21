@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/nonlinear/ineqdata3q1h.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/nonlinear/ineqdata3q1h.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/nonlinear/ineqdata3q1h.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (23)</summary><ul class="outline"><li class="k-module"><a href="#L32" title="Ineqdata3q1h">Ineqdata3q1h</a></li>
+<li class="k-value"><a href="#L131" title="Ineqdata3q1h.do_betas">do_betas</a></li>
+<li class="k-value"><a href="#L133" title="Ineqdata3q1h.dest_decimal">dest_decimal</a></li>
+<li class="k-value"><a href="#L137" title="Ineqdata3q1h.dest_signed_decimal">dest_signed_decimal</a></li>
+<li class="k-value"><a href="#L142" title="Ineqdata3q1h.int_of_dec">int_of_dec</a></li>
+<li class="k-value"><a href="#L145" title="Ineqdata3q1h.float_of_dec">float_of_dec</a></li>
+<li class="k-value"><a href="#L147" title="Ineqdata3q1h.mk_irecord">mk_irecord</a></li>
+<li class="k-value"><a href="#L177" title="Ineqdata3q1h.y1domain">y1domain</a></li>
+<li class="k-value"><a href="#L181" title="Ineqdata3q1h.y4domain">y4domain</a></li>
+<li class="k-value"><a href="#L191" title="Ineqdata3q1h.mkpath">mkpath</a></li>
+<li class="k-term"><a href="#L196" title="Ineqdata3q1h.template">template</a></li>
+<li class="k-value"><a href="#L210" title="Ineqdata3q1h.mk_ineq1">mk_ineq1</a></li>
+<li class="k-term"><a href="#L235" title="Ineqdata3q1h.templateB">templateB</a></li>
+<li class="k-value"><a href="#L247" title="Ineqdata3q1h.mk_ineq0">mk_ineq0</a></li>
+<li class="k-value"><a href="#L256" title="Ineqdata3q1h.mk_ineq">mk_ineq</a></li>
+<li class="k-value"><a href="#L265" title="Ineqdata3q1h.raw_nonlindatah">raw_nonlindatah</a></li>
+<li class="k-value"><a href="#L542" title="Ineqdata3q1h.records">records</a></li>
+<li class="k-value"><a href="#L1114" title="Ineqdata3q1h.get_cover">get_cover</a></li>
+<li class="k-value"><a href="#L1118" title="Ineqdata3q1h.check">check</a></li>
+<li class="k-value"><a href="#L1123" title="Ineqdata3q1h.combine">combine</a></li>
+<li class="k-value"><a href="#L1137" title="Ineqdata3q1h.combine_l">combine_l</a></li>
+<li class="k-value"><a href="#L1142" title="Ineqdata3q1h.combine_r">combine_r</a></li>
+<li class="k-value"><a href="#L1146" title="Ineqdata3q1h.domain_cover_calculation">domain_cover_calculation</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="calc_derivative.hl.html">text_formalization/nonlinear/calc_derivative.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="ineq.hl.html">text_formalization/nonlinear/ineq.hl</a></li><li><a href="merge_ineq.hl.html">text_formalization/nonlinear/merge_ineq.hl</a></li><li><a href="types.hl.html">text_formalization/nonlinear/types.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="1160"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Lemma:  OXLZLEZ                                                   *)</c>
+<c>(* Chapter: Packing                                                              *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-09                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* This file contains  the inequalities for the hard case of the cluster inequality,
+    consisting of 4 blades, 3 quarters, and one half-weight. *)</c>
+
+
+  <k>type</k> irecord  = {
+    caseno : int;
+    coef1 : term * term * term * term;
+    coef2 : term*term*term*term;
+    coef3 : term*term*term*term;
+    coef4 : term*term*term*term;
+    branch1 : int list;
+    branch2 : int list;
+    branch3 : int list;
+    branch4 : int list;
+    branch5 : int list;
+    eps : float;
+    numerical1 : float list;
+    numerical2 : float list;
+    numerical3 : float list;
+    numerical4 : float list;
+};;
+
+<k>module</k>  <d s=0>Ineqdata3q1h</d> : 
+
+<k>sig</k>
+  <k>val</k> <a s=1>records</a> : irecord list
+  <k>val</k> <a s=2>mk_ineq</a> : int -&gt; irecord -&gt; term
+  <k>val</k> <a s=3>domain_cover_calculation</a>: bool
+  <k>val</k> <m c=0>combine</m> : (int list*int list*int list*int list*int list)*
+     (int list*int list*int list*int list*int list) -&gt;
+    (bool*int)*(int list*int list*int list*int list*int list)
+<k>end</k>
+
+= <k>struct</k>
+
+<c>(* 
+
+FOUR BLADE INEQUALITIES
+   Each record corresponds to 5 different formal inequalities obtained by
+   mk_ineq i, for i=0,1,2,3,4.
+   
+   
+   Data nonlindata automatically generated by Mathematica sphereBook.nb,
+   *process* function .
+
+   There is a nonlinear optimization problem of 4blades, 3quarters,
+   1halfwt along a common spine.  This is a 13-dimensional problem.
+   A Mathematica calculation has broken it into a collection of 6-dimensional
+   nonlinear optimizations.  The data describing these 6-dimensional
+   problems appears below.
+
+   Each list entry corresponds to four nonlinear optimization problems
+   (for the four different simplices around the spine.
+
+   Each list entry has the following format.
+   [[caseno];lindata;b1;b2;b3;b4;b5;d1;d2;d3;d4]
+
+   caseno : 1, 2,3,4
+
+   This gives information about what the lengths of the spine and
+   edge#4 on the 1halfwt are:
+
+   case          spine                      edge#4
+   1               2h0 to 2hplus        2hminus to 2h0
+   2               2h0 to 2hplus        2h0 to 2hplus
+   3               2hminus to 2h0         2hminus to 2h0
+   4               2hminus to 2h0         2h0 to 2hplus
+
+   ****
+
+   lindata is a list of length 14.
+   [eps,a,  b1,c1,d1,    b2,c2,d2,      b3,c3,d3,     b4,c4,d4]
+   These are the inequalities:
+   gamma + a dih + bi y1 + ci (y2+y3+y5+y6) + di &gt;= 0.
+
+   -eps gives the margin by which it holds.
+
+    The first group is for the 4-cell of wt 0.5.  The indices 2,3,4 are for the quarters.
+
+   ****
+
+   b1,b2,b3,b4,b5  branch data
+   each of these is a sequence of 0s and 1s.
+   b1 &lt;-&gt; domain of y1 (the spine)
+   b2 &lt;-&gt; domain of y4 (on the (halfwt)
+   b3 &lt;-&gt; domain of the y4 variable on quarter 2
+   b4 &lt;-&gt; domain of the y4 variable on quarter 3
+   b5 &lt;-&gt; domain of the y4 variable on quarter 4
+
+   each entry in bi cuts the domain in half, 0 takes the LHS, 1 takes
+   the RHS.
+
+   The first in the sequence is the first subdivision performed.
+
+   ****
+
+   d1,d2,d3,d4 data on the numerical optimization of the 4 nonlinear
+   inequalities
+
+   di = [value;y1,y2,y3,y4,y5,y6]  minimizer(numerical) and optimal point.
+
+
+*)</c>
+
+<c>(*
+produced from /tmp/ineqdata3q1h.ml (from Mathematica) with the 
+following edits:
+ s/{/[ /g
+ s/}/ ]/g
+ s/,/ ;/g
+ s/. /.0 /g
+
+The formal version has the additional edits
+ s/-/-- /g
+  \([0-9]\)-&gt; #\1
+ s/ //g
+
+*)</c>
+
+  <k>open</k> <a s=6>Sphere</a>;;
+
+  <k>let</k> <d s=7>do_betas</d> x = <a s=8>all_forall</a> (snd(<a s=9>dest_eq</a>(<a s=10>concl</a>(<a s=11>BETAS_CONV</a> <a href="#L131">x</a>))));;
+
+  <k>let</k> <d s=12>dest_decimal</d> x = <k>match</k> <a s=13>strip_comb</a> <a href="#L133">x</a> <k>with</k>
+  | (dec,[a;b]) -&gt;                     <a s=14>div_num</a> (<a s=15>dest_numeral</a> <a href="#L134">a</a>) (<a s=15>dest_numeral</a> <a href="#L134">b</a>)
+  | _ -&gt; failwith (<g>"dest_decimal: '"</g> ^ <a s=16>string_of_term</a> <a href="#L133">x</a> ^ <g>"'"</g>);;
+
+  <k>let</k> <d s=17>dest_signed_decimal</d> x = <k>match</k> <a s=13>strip_comb</a> <a href="#L137">x</a> <k>with</k>
+  | (dec,[a;b]) -&gt;                     <a s=12>dest_decimal</a> <a href="#L137">x</a>
+  | (neg,[a]) -&gt; <a s=18>Num</a>.<a s=19>minus_num</a>(<a s=12>dest_decimal</a> <a href="#L139">a</a>)
+  | _ -&gt; failwith (<g>"dest_decimal: '"</g> ^ <a s=16>string_of_term</a> <a href="#L137">x</a> ^ <g>"'"</g>);;
+
+<k>let</k> <d s=20>int_of_dec</d> u = 
+      <a s=18>Num</a>.<a s=21>int_of_num</a> (<a s=17>dest_signed_decimal</a> <a href="#L142">u</a>);;
+
+<k>let</k> <d s=22>float_of_dec</d> u = <a s=18>Num</a>.<a s=23>float_of_num</a> (<a s=17>dest_signed_decimal</a> <a href="#L145">u</a>);;
+
+<k>let</k> <d s=24>mk_irecord</d> oni =
+  <k>let</k> fd t = <a s=25>map</a> <a s=22>float_of_dec</a> <a href="#L148">t</a> <k>in</k>
+  <k>let</k> i t = <a s=25>map</a> <a s=20>int_of_dec</a> <a href="#L149">t</a> <k>in</k>
+  <k>let</k> g = <k>function</k>
+    [eps;a;b1;c1;d1;b2;c2;d2;b3;c3;d3;b4;c4;d4] -&gt;
+      (<a s=22>float_of_dec</a> <a href="#L151">eps</a>,(<a href="#L151">a</a>,<a href="#L151">b1</a>,<a href="#L151">c1</a>,<a href="#L151">d1</a>),(<a href="#L151">a</a>,<a href="#L151">b2</a>,<a href="#L151">c2</a>,<a href="#L151">d2</a>),(<a href="#L151">a</a>,<a href="#L151">b3</a>,<a href="#L151">c3</a>,<a href="#L151">d3</a>),(<a href="#L151">a</a>,<a href="#L151">b4</a>,<a href="#L151">c4</a>,<a href="#L151">d4</a>))
+    | _ -&gt; failwith <g>"parse error g"</g> <k>in</k>
+  <k>let</k> f = <k>function</k>
+      [[case];lindata;b1;b2;b3;b4;b5;d1;d2;d3;d4] 
+      -&gt; (<a s=20>int_of_dec</a> <a href="#L155">case</a>,<a href="#L150">g</a> <a href="#L155">lindata</a>,<a href="#L149">i</a> <a href="#L155">b1</a>,<a href="#L149">i</a> <a href="#L155">b2</a>, <a href="#L149">i</a> <a href="#L155">b3</a>,<a href="#L149">i</a> <a href="#L155">b4</a>,<a href="#L149">i</a> <a href="#L155">b5</a>,<a href="#L148">fd</a> <a href="#L155">d1</a>,<a href="#L148">fd</a> <a href="#L155">d2</a>,<a href="#L148">fd</a> <a href="#L155">d3</a>,<a href="#L148">fd</a> <a href="#L155">d4</a>)
+    | _ -&gt; failwith <g>"parse error f"</g> <k>in</k>
+  <k>let</k> (i,(e,c1,c2,c3,c4),b1,b2,b3,b4,b5,n1,n2,n3,n4) = <a href="#L154">f</a> <a href="#L147">oni</a> <k>in</k>
+   {
+     caseno = <a href="#L158">i</a>;
+     coef1 = <a href="#L158">c1</a>;
+     coef2 = <a href="#L158">c2</a>;
+     coef3 = <a href="#L158">c3</a>;
+     coef4 = <a href="#L158">c4</a>;
+     branch1 = <a href="#L158">b1</a>;
+     branch2 = <a href="#L158">b2</a>;
+     branch3 = <a href="#L158">b3</a>;
+     branch4 = <a href="#L158">b4</a>;
+     branch5 = <a href="#L158">b5</a>;
+     eps = <a href="#L158">e</a>;
+     numerical1 = <a href="#L158">n1</a>;
+     numerical2 = <a href="#L158">n2</a>;
+     numerical3 = <a href="#L158">n3</a>;
+     numerical4 = <a href="#L158">n4</a>;
+   };;
+
+<k>let</k> <d s=26>y1domain</d> d = 
+  List.nth [<t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=4>hplus</m>`</t>;<t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=4>hplus</m>`</t>;
+   <t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>`</t>;   <t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>`</t>] (d.caseno -1);;
+
+<k>let</k> <d s=38>y4domain</d> d = 
+  List.nth [<t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>`</t>;  <t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=4>hplus</m>`</t>;
+  <t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>`</t>;  <t>`<m c=1>&amp;</m>2 <m c=2>*</m> <m c=3>h0</m>,<m c=1>&amp;</m>2 <m c=2>*</m> <m c=4>hplus</m>`</t> ] (d.caseno-1);;
+
+<c>(* in sphere.hl:
+let pathL = new_definition `pathL (a,b) = (a,(a+b)/ &amp;2)`;;
+
+let pathR = new_definition `pathR (a,b) = ((a+b)/ &amp;2,b)`;;
+*)</c>
+
+<k>let</k> <k>rec</k> <d s=39>mkpath</d> r = <k>function</k>
+   [] -&gt; <a href="#L191">r</a>
+  | x::xs -&gt; <k>let</k> t = <k>if</k> (<a href="#L193">x</a>=0) <k>then</k> <t>`<a s=40>pathL</a>`</t> <k>else</k> <t>`<a s=41>pathR</a>`</t> <k>in</k>
+        <a s=39>mkpath</a> (<a s=42>mk_comb</a> (<a href="#L193">t</a>,<a href="#L191">r</a>)) <a href="#L193">xs</a>;;
+
+<k>let</k> <d s=43>template</d> = <t>`\ <v>y1d</v>  <v>y2d</v> <v>y3d</v> <v>y4d</v> <v>y5d</v> <v>y6d</v> 
+   <v>a</v> <v>b</v> <v>c</v> <v>d</v> <v>w</v> <v>m</v>. <a s=44>ineq</a>
+   [(<a s=45>FST</a> <v>y1d</v>, y1, <a s=46>SND</a> <v>y1d</v>);
+    (<a s=45>FST</a> <v>y2d</v> ,y2, <a s=46>SND</a> <v>y2d</v>);
+    (<a s=45>FST</a> <v>y3d</v>,y3,<a s=46>SND</a> <v>y3d</v>);
+    (<a s=45>FST</a> <v>y4d</v>,y4,<a s=46>SND</a> <v>y4d</v>);
+    (<a s=45>FST</a> <v>y5d</v>,y5,<a s=46>SND</a> <v>y5d</v>);
+    (<a s=45>FST</a> <v>y6d</v>,y6,<a s=46>SND</a> <v>y6d</v>)]
+    (<a s=47>gamma4fgcy</a> y1 y2 y3 y4 y5 y6 <m c=6>lmfun</m> <m c=7>/</m> <m c=1>&amp;</m><v>w</v> <m c=8>+</m> <m c=1>&amp;</m><v>m</v> <m c=2>*</m><a s=55>beta_bump_force_y</a> y1 y2 y3 y4 y5 y6 
+     <m c=8>+</m> <v>a</v> <m c=2>*</m> <a s=56>dih_y</a> y1 y2 y3 y4 y5 y6  
+     <m c=8>+</m> <v>b</v> <m c=2>*</m> y1 
+     <m c=8>+</m> <v>c</v> <m c=2>*</m> (y2 <m c=8>+</m> y3 <m c=8>+</m> y5 <m c=8>+</m> y6)
+     <m c=8>+</m> <v>d</v> <m c=9>&gt;</m> <m c=1>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=60>mk_ineq1</d> i d  = <c>(* i=1,2,3,4, d reconstructs the formal statement of the ineq *)</c>
+  <k>let</k> nth = List.nth <k>in</k>
+  <k>let</k> halfwt i = (<a href="#L212">i</a>=1) <k>in</k>
+  <k>let</k> mk = <a s=61>mk_small_numeral</a> <k>in</k>
+  <k>let</k> y1d = (<a s=26>y1domain</a> <a href="#L210">d</a>) <k>in</k>
+  <k>let</k> yd = <t>`(<m c=1>&amp;</m>2, <m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>)`</t> <k>in</k> 
+  <k>let</k> y4d = <k>if</k> <a href="#L212">halfwt</a> <a href="#L210">i</a> <k>then</k>  (<a s=38>y4domain</a> <a href="#L210">d</a>)  <k>else</k> <a href="#L215">yd</a> <k>in</k>
+  <k>let</k> y j =  <a href="#L211">nth</a> [<a href="#L214">y1d</a>;<a href="#L215">yd</a>;<a href="#L215">yd</a>;<a href="#L216">y4d</a>;<a href="#L215">yd</a>;<a href="#L215">yd</a>] (<a href="#L217">j</a>-1) <k>in</k>
+  <k>let</k> w = <k>if</k> <a href="#L212">halfwt</a> <a href="#L210">i</a> <k>then</k> 2 <k>else</k> 1 <k>in</k>
+  <k>let</k> m = <a href="#L218">w</a> - 1 <k>in</k> 
+  <k>let</k> (a,b,c,e) = <a href="#L211">nth</a> [d.coef1;d.coef2;d.coef3;d.coef4] (<a href="#L210">i</a>-1) <k>in</k>
+  <k>let</k> p1 = d.branch1 <k>in</k>
+  <k>let</k> p4 = <a href="#L211">nth</a> [d.branch2;d.branch3;d.branch4;d.branch5] (<a href="#L210">i</a>-1) <k>in</k> 
+  <k>let</k> p j = <a href="#L211">nth</a> [<a href="#L221">p1</a>;[];[];<a href="#L222">p4</a>;[];[]] (<a href="#L223">j</a>-1) <k>in</k>
+  <k>let</k> x j = <a s=39>mkpath</a> (<a href="#L217">y</a> <a href="#L224">j</a>) (<a href="#L223">p</a> <a href="#L224">j</a>) <k>in</k>
+ <a s=7>do_betas</a>(<a s=62>list_mk_comb</a> (<a s=43>template</a>, 
+  [<a href="#L224">x</a> 1;<a href="#L224">x</a> 2;<a href="#L224">x</a> 3;<a href="#L224">x</a> 4;<a href="#L224">x</a> 5;<a href="#L224">x</a> 6;<a href="#L220">a</a>;<a href="#L220">b</a>;<a href="#L220">c</a>;<a href="#L220">e</a>;<a href="#L213">mk</a> <a href="#L218">w</a>; <a href="#L213">mk</a> <a href="#L219">m</a>]));;
+
+<c>(* NB:
+    In each simplex ineq, there are four products ci * yj.  When we sum,
+    we get 16 products,  each (ci + ci') is paired with y(i,i') and z(i,i'), 
+    where y is the edge at the origin and z is the edge on top.
+    We combine y(i,i')+z(i,i') into a single variable &amp;2 *y...
+*)</c>
+
+<k>let</k> <d s=63>templateB</d> = <t>`\ <v>a</v> <v>b1</v> <v>b2</v> <v>b3</v> <v>b4</v> <v>c1</v> <v>c2</v> <v>c3</v> <v>c4</v> <v>d1</v> <v>d2</v> <v>d3</v> <v>d4</v> <v>y1d</v>. 
+ <a s=44>ineq</a>
+   [(<a s=45>FST</a> <v>y1d</v>, y1,  <a s=46>SND</a> <v>y1d</v>);
+    (<m c=1>&amp;</m>2 ,y12, <m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>);
+    (<m c=1>&amp;</m>2,y23, <m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>);
+    (<m c=1>&amp;</m>2,y34, <m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>);
+    (<m c=1>&amp;</m>2,y41, <m c=1>&amp;</m>2 <m c=2>*</m> <m c=5>hminus</m>)]
+    (<m c=1>&amp;</m>2 <m c=2>*</m> <a s=64>pi</a> <m c=2>*</m> <v>a</v> <m c=8>+</m> (<v>b1</v><m c=8>+</m><v>b2</v><m c=8>+</m><v>b3</v><m c=8>+</m><v>b4</v>)<m c=2>*</m> y1 
+       <m c=8>+</m> <m c=1>&amp;</m>2 <m c=2>*</m> (<v>c1</v><m c=8>+</m><v>c2</v>) <m c=2>*</m> y12 <m c=8>+</m> <m c=1>&amp;</m>2 <m c=2>*</m>(<v>c2</v> <m c=8>+</m> <v>c3</v>) <m c=2>*</m> y23 <m c=8>+</m> <m c=1>&amp;</m>2 <m c=2>*</m>(<v>c3</v> <m c=8>+</m> <v>c4</v>) <m c=2>*</m> y34 <m c=8>+</m> <m c=1>&amp;</m>2 <m c=2>*</m>
+        (<v>c4</v><m c=8>+</m><v>c1</v>)<m c=2>*</m> y41
+      <m c=8>+</m> <v>d1</v> <m c=8>+</m> <v>d2</v> <m c=8>+</m> <v>d3</v> <m c=8>+</m> <v>d4</v>  <m c=10>&lt;</m> <m c=1>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=68>mk_ineq0</d> d =  <c>(* test constant compatibility for the 4 simplices around the spine *)</c>
+  <k>let</k> (a,b1,c1,d1) =  d.coef1 <k>in</k>
+  <k>let</k> (_,b2,c2,d2) =  d.coef2 <k>in</k>
+  <k>let</k> (_,b3,c3,d3) =  d.coef3 <k>in</k>
+  <k>let</k> (_,b4,c4,d4) =  d.coef4 <k>in</k> 
+  <k>let</k> y1d = <a s=39>mkpath</a> (<a s=26>y1domain</a> <a href="#L247">d</a>)  d.branch1 <k>in</k>
+<a s=7>do_betas</a>(<a s=62>list_mk_comb</a>(<a s=63>templateB</a>,
+  [<a href="#L248">a</a>; <a href="#L248">b1</a>; <a href="#L249">b2</a>; <a href="#L250">b3</a>; <a href="#L251">b4</a>; <a href="#L248">c1</a>; <a href="#L249">c2</a>; <a href="#L250">c3</a>; <a href="#L251">c4</a>; <a href="#L248">d1</a>; <a href="#L249">d2</a>; <a href="#L250">d3</a>; <a href="#L251">d4</a>; <a href="#L252">y1d</a>]));;
+
+<k>let</k> <d s=2>mk_ineq</d> case d = 
+  <k>let</k> _ = (<a href="#L256">case</a> &gt;= 0) || failwith <g>"mk_ineq domain error"</g> <k>in</k>
+  <k>let</k> _ = (<a href="#L256">case</a> &lt;= 4) || failwith <g>"mk_ineq domain error"</g> <k>in</k>
+    <k>if</k> (<a href="#L256">case</a>=0) <k>then</k> <a s=68>mk_ineq0</a> <a href="#L256">d</a> <k>else</k> <a s=60>mk_ineq1</a> <a href="#L256">case</a> <a href="#L256">d</a>;;
+
+<c>(* formal version.  
+   We take the floating point numbers to be exact rational numbers given by their
+   decimal expansions:   *)</c>
+
+<k>let</k> <d s=69>raw_nonlindatah</d> = [ [ [ <t>`#4.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00289`</t> ; <t>`#0.129913`</t> ; <t>`<m c=11>--</m> #0.060416`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.113134`</t> ; <t>`#0.01764`</t> ; 
+   <t>`<m c=11>--</m> #0.002372`</t> ; <t>`<m c=11>--</m> #0.198777`</t> ; <t>`#0.045166`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.306092`</t> ; <t>`#0.021777`</t> ; <t>`<m c=11>--</m> #0.002372`</t> ; 
+   <t>`<m c=11>--</m> #0.259166`</t> ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.003326`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.463514`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.003534`</t> ; <t>`#2.463509`</t> ; <t>`#2.000001`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#4.0`</t> ] ; [ <t>`<m c=11>--</m> #0.002889`</t> ; <t>`#0.129699`</t> ; <t>`<m c=11>--</m> #0.060316`</t> ; <t>`#0.002264`</t> ; <t>`<m c=11>--</m> #0.112116`</t> ; <t>`#0.019214`</t> ; 
+   <t>`<m c=11>--</m> #0.002264`</t> ; <t>`<m c=11>--</m> #0.203309`</t> ; <t>`#0.021887`</t> ; <t>`#0.002264`</t> ; <t>`<m c=11>--</m> #0.29619`</t> ; <t>`#0.019214`</t> ; <t>`<m c=11>--</m> #0.002264`</t> ; 
+   <t>`<m c=11>--</m> #0.203309`</t> ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.003328`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.463513`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002889`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002998`</t> ; <t>`#2.519915`</t> ; <t>`#2.000025`</t> ; <t>`#2.000038`</t> ; <t>`#2.000022`</t> ; <t>`#2.463485`</t> ; <t>`#2.000022`</t> ] ] ; 
+ [ [ <t>`#4.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00289`</t> ; <t>`#0.129913`</t> ; <t>`<m c=11>--</m> #0.060416`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.113134`</t> ; <t>`#0.021777`</t> ; 
+   <t>`<m c=11>--</m> #0.002372`</t> ; <t>`<m c=11>--</m> #0.259166`</t> ; <t>`#0.045166`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.306092`</t> ; <t>`#0.01764`</t> ; <t>`<m c=11>--</m> #0.002372`</t> ; 
+   <t>`<m c=11>--</m> #0.198777`</t> ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.003326`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.003534`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002915`</t> ; <t>`#2.519935`</t> ; <t>`#2.000027`</t> ; <t>`#2.00004`</t> ; <t>`#2.000024`</t> ; <t>`#2.463484`</t> ; <t>`#2.000025`</t> ] ] ; 
+ [ [ <t>`#4.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000426`</t> ; <t>`<m c=11>--</m> #0.114872`</t> ; <t>`#0.133539`</t> ; <t>`<m c=11>--</m> #0.080919`</t> ; <t>`#0.532524`</t> ; <t>`#0.148605`</t> ; 
+   <t>`#0.080919`</t> ; <t>`<m c=11>--</m> #0.855148`</t> ; <t>`#0.08743`</t> ; <t>`<m c=11>--</m> #0.080919`</t> ; <t>`#0.593722`</t> ; <t>`#0.148605`</t> ; <t>`#0.080919`</t> ; 
+   <t>`<m c=11>--</m> #0.855148`</t> ] ; [  ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.000426`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.6508`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000435`</t> ; <t>`#2.463511`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; <t>`#2.000002`</t> ; 
+   <t>`#2.000002`</t> ] ; [ <t>`#0.004824`</t> ; <t>`#2.46351`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000435`</t> ; <t>`#2.463511`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; <t>`#2.000002`</t> ; <t>`#2.000002`</t> ] ] ; 
+ [ [ <t>`#3.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.008732`</t> ; <t>`<m c=11>--</m> #0.024884`</t> ; <t>`#0.097156`</t> ; <t>`#0.072591`</t> ; 
+   <t>`#0.024884`</t> ; <t>`<m c=11>--</m> #0.464803`</t> ; <t>`#0.042651`</t> ; <t>`<m c=11>--</m> #0.024884`</t> ; <t>`#0.008797`</t> ; <t>`#0.055356`</t> ; <t>`#0.024884`</t> ; 
+   <t>`<m c=11>--</m> #0.458108`</t> ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.002594`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.491729`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#3.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.029778`</t> ; <t>`<m c=11>--</m> #0.027449`</t> ; <t>`#0.170713`</t> ; <t>`#0.072591`</t> ; 
+   <t>`#0.027449`</t> ; <t>`<m c=11>--</m> #0.485323`</t> ; <t>`#0.055356`</t> ; <t>`<m c=11>--</m> #0.027449`</t> ; <t>`<m c=11>--</m> #0.039438`</t> ; <t>`#0.072591`</t> ; <t>`#0.027449`</t> ; 
+   <t>`<m c=11>--</m> #0.485323`</t> ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.002594`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.491998`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#3.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.008732`</t> ; <t>`#0.025458`</t> ; <t>`<m c=11>--</m> #0.30558`</t> ; <t>`#0.055356`</t> ; 
+   <t>`<m c=11>--</m> #0.025458`</t> ; <t>`<m c=11>--</m> #0.055371`</t> ; <t>`#0.072591`</t> ; <t>`#0.025458`</t> ; <t>`<m c=11>--</m> #0.469389`</t> ; <t>`#0.037947`</t> ; <t>`<m c=11>--</m> #0.025458`</t> ; 
+   <t>`#0.025236`</t> ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.002612`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.489061`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; [ [ <t>`#3.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00225`</t> ; <t>`<m c=11>--</m> #0.114872`</t> ; <t>`#0.116669`</t> ; <t>`#0.080919`</t> ; 
+   <t>`<m c=11>--</m> #0.7251449999999999`</t> ; <t>`#0.08743`</t> ; <t>`<m c=11>--</m> #0.080919`</t> ; <t>`#0.595546`</t> ; <t>`#0.148605`</t> ; <t>`#0.080919`</t> ; 
+   <t>`<m c=11>--</m> #0.853324`</t> ; <t>`#0.08743`</t> ; <t>`<m c=11>--</m> #0.080919`</t> ; <t>`#0.595546`</t> ] ; [  ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; 
+  [ <t>`#0.00225`</t> ; <t>`#2.519989`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.006648`</t> ; <t>`#2.46351`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.002259`</t> ; <t>`#2.463511`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; 
+   <t>`#2.000002`</t> ; <t>`#2.000002`</t> ] ; [ <t>`#0.006648`</t> ; <t>`#2.46351`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00289`</t> ; <t>`#0.129913`</t> ; <t>`<m c=11>--</m> #0.09152`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.034749`</t> ; <t>`#0.347659`</t> ; 
+   <t>`<m c=11>--</m> #0.002372`</t> ; <t>`<m c=11>--</m> #1.030425`</t> ; <t>`<m c=11>--</m> #0.105208`</t> ; <t>`#0.002372`</t> ; <t>`#0.072849`</t> ; <t>`<m c=11>--</m> #0.150931`</t> ; <t>`<m c=11>--</m> #0.002372`</t> ; 
+   <t>`#0.176057`</t> ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005089`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00289`</t> ; <t>`#0.129913`</t> ; <t>`#0.340765`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #1.124108`</t> ; <t>`<m c=11>--</m> #0.094917`</t> ; 
+   <t>`<m c=11>--</m> #0.002372`</t> ; <t>`#0.084866`</t> ; <t>`<m c=11>--</m> #0.150931`</t> ; <t>`#0.002372`</t> ; <t>`#0.138108`</t> ; <t>`<m c=11>--</m> #0.094917`</t> ; <t>`<m c=11>--</m> #0.002372`</t> ; 
+   <t>`#0.084866`</t> ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.520001`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00289`</t> ; <t>`#0.129913`</t> ; <t>`<m c=11>--</m> #0.09152`</t> ; <t>`#0.002372`</t> ; <t>`<m c=11>--</m> #0.034749`</t> ; <t>`#0.291645`</t> ; 
+   <t>`<m c=11>--</m> #0.002372`</t> ; <t>`<m c=11>--</m> #0.939234`</t> ; <t>`<m c=11>--</m> #0.105208`</t> ; <t>`#0.002372`</t> ; <t>`#0.072849`</t> ; <t>`<m c=11>--</m> #0.094917`</t> ; <t>`<m c=11>--</m> #0.002372`</t> ; 
+   <t>`#0.084866`</t> ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00289`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.005089`</t> ; <t>`#2.520002`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.463507`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.00289`</t> ; <t>`#2.520001`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.005361`</t> ; <t>`#0.128506`</t> ; <t>`#0.290371`</t> ; <t>`#0.003287`</t> ; <t>`<m c=11>--</m> #1.026581`</t> ; <t>`<m c=11>--</m> #0.070878`</t> ; 
+   <t>`<m c=11>--</m> #0.003287`</t> ; <t>`#0.033394`</t> ; <t>`<m c=11>--</m> #0.097658`</t> ; <t>`#0.003287`</t> ; <t>`#0.050047`</t> ; <t>`<m c=11>--</m> #0.121835`</t> ; <t>`<m c=11>--</m> #0.003287`</t> ; 
+   <t>`#0.13571`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.005361`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005361`</t> ; <t>`#2.585401`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.008408`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.005361`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.005361`</t> ; <t>`#0.128506`</t> ; <t>`#0.263591`</t> ; <t>`#0.003287`</t> ; <t>`<m c=11>--</m> #0.957343`</t> ; <t>`<m c=11>--</m> #0.070878`</t> ; 
+   <t>`<m c=11>--</m> #0.003287`</t> ; <t>`#0.033394`</t> ; <t>`<m c=11>--</m> #0.121835`</t> ; <t>`#0.003287`</t> ; <t>`#0.083125`</t> ; <t>`<m c=11>--</m> #0.070878`</t> ; <t>`<m c=11>--</m> #0.003287`</t> ; 
+   <t>`#0.033394`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.005361`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005361`</t> ; <t>`#2.585401`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005361`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.005362`</t> ; <t>`#2.585403`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.005361`</t> ; <t>`#0.128506`</t> ; <t>`<m c=11>--</m> #0.066254`</t> ; <t>`#0.003287`</t> ; <t>`<m c=11>--</m> #0.104563`</t> ; <t>`#0.234791`</t> ; 
+   <t>`<m c=11>--</m> #0.003287`</t> ; <t>`<m c=11>--</m> #0.786309`</t> ; <t>`<m c=11>--</m> #0.097658`</t> ; <t>`#0.003287`</t> ; <t>`#0.050047`</t> ; <t>`<m c=11>--</m> #0.070878`</t> ; <t>`<m c=11>--</m> #0.003287`</t> ; 
+   <t>`#0.033394`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.005361`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005361`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.008409`</t> ; <t>`#2.585403`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; 
+   <t>`#2.463508`</t> ; <t>`#2.000001`</t> ] ; [ <t>`#0.005362`</t> ; <t>`#2.585403`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; 
+   <t>`#2.0`</t> ] ] ; [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001637`</t> ; <t>`#0.127166`</t> ; <t>`<m c=11>--</m> #0.07331`</t> ; <t>`#0.003788`</t> ; <t>`<m c=11>--</m> #0.105909`</t> ; <t>`#0.23984`</t> ; 
+   <t>`<m c=11>--</m> #0.003788`</t> ; <t>`<m c=11>--</m> #0.767737`</t> ; <t>`<m c=11>--</m> #0.096981`</t> ; <t>`#0.003788`</t> ; <t>`#0.04248`</t> ; <t>`<m c=11>--</m> #0.069548`</t> ; <t>`<m c=11>--</m> #0.003788`</t> ; 
+   <t>`#0.032155`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001637`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001637`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.005148`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001637`</t> ; <t>`#2.585403`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00125`</t> ; <t>`#0.126777`</t> ; <t>`<m c=11>--</m> #0.053069`</t> ; <t>`#0.003525`</t> ; <t>`<m c=11>--</m> #0.142652`</t> ; <t>`#0.196466`</t> ; 
+   <t>`<m c=11>--</m> #0.003525`</t> ; <t>`<m c=11>--</m> #0.667227`</t> ; <t>`<m c=11>--</m> #0.093532`</t> ; <t>`#0.003525`</t> ; <t>`#0.035622`</t> ; <t>`<m c=11>--</m> #0.049865`</t> ; <t>`<m c=11>--</m> #0.003525`</t> ; 
+   <t>`<m c=11>--</m> #0.022307`</t> ] ; [ <t>`#1.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.00125`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001388`</t> ; <t>`#2.6181`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004482`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001388`</t> ; <t>`#2.618101`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.000001`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.530637`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; 
+   <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.594377`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.377571`</t> ; <t>`<m c=11>--</m> #0.02241`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; 
+   <t>`#0.608509`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.520037`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.005733`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001976`</t> ; <t>`#2.618027`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.530636`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; 
+   <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.594377`</t> ; <t>`<m c=11>--</m> #0.02241`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.36344`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; 
+   <t>`#0.594377`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.520037`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.005733`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001975`</t> ; <t>`#2.585404`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.05794`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.530637`</t> ; <t>`<m c=11>--</m> #0.02241`</t> ; 
+   <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.608509`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.377571`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; 
+   <t>`#0.594377`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.520037`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001975`</t> ; <t>`#2.585402`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00033`</t> ; <t>`<m c=11>--</m> #0.036939`</t> ; <t>`#0.050064`</t> ; <t>`<m c=11>--</m> #0.057593`</t> ; <t>`#0.397884`</t> ; 
+   <t>`<m c=11>--</m> #0.016688`</t> ; <t>`#0.057593`</t> ; <t>`<m c=11>--</m> #0.362427`</t> ; <t>`<m c=11>--</m> #0.016688`</t> ; <t>`<m c=11>--</m> #0.057593`</t> ; <t>`#0.559062`</t> ; <t>`<m c=11>--</m> #0.016688`</t> ; 
+   <t>`<m c=11>--</m> #0.057593`</t> ; <t>`#0.559062`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.00033`</t> ; <t>`#2.618094`</t> ; <t>`#2.000003`</t> ; <t>`#2.000003`</t> ; <t>`#2.520014`</t> ; <t>`#2.000003`</t> ; 
+   <t>`#2.000003`</t> ] ; [ <t>`#0.00033`</t> ; <t>`#2.601753`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00033`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00033`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ] ; [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000417`</t> ; <t>`<m c=11>--</m> #0.049823`</t> ; <t>`#0.047052`</t> ; <t>`<m c=11>--</m> #0.061687`</t> ; <t>`#0.463622`</t> ; 
+   <t>`<m c=11>--</m> #0.015684`</t> ; <t>`#0.061687`</t> ; <t>`<m c=11>--</m> #0.379191`</t> ; <t>`<m c=11>--</m> #0.015684`</t> ; <t>`<m c=11>--</m> #0.061687`</t> ; <t>`#0.607807`</t> ; <t>`<m c=11>--</m> #0.015684`</t> ; 
+   <t>`#0.061687`</t> ; <t>`<m c=11>--</m> #0.379191`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.000417`</t> ; <t>`#2.60175`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000418`</t> ; <t>`#2.601748`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000417`</t> ; <t>`#2.60175`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000418`</t> ; <t>`#2.601748`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000396`</t> ; <t>`<m c=11>--</m> #0.053582`</t> ; <t>`#0.049452`</t> ; <t>`<m c=11>--</m> #0.06302`</t> ; <t>`#0.475514`</t> ; <t>`<m c=11>--</m> #0.013853`</t> ; 
+   <t>`#0.06302`</t> ; <t>`<m c=11>--</m> #0.389234`</t> ; <t>`<m c=11>--</m> #0.020791`</t> ; <t>`<m c=11>--</m> #0.06302`</t> ; <t>`#0.637132`</t> ; <t>`<m c=11>--</m> #0.013853`</t> ; <t>`<m c=11>--</m> #0.062897`</t> ; 
+   <t>`#0.618101`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.000359`</t> ; <t>`#2.601749`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.536279`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000396`</t> ; <t>`#2.601748`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000396`</t> ; <t>`#2.60175`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000396`</t> ; <t>`#2.60175`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.002012`</t> ; <t>`<m c=11>--</m> #0.066935`</t> ; <t>`#0.079693`</t> ; <t>`#0.066241`</t> ; <t>`<m c=11>--</m> #0.605497`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; 
+   <t>`<m c=11>--</m> #0.066241`</t> ; <t>`#0.685308`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; <t>`#0.066241`</t> ; <t>`<m c=11>--</m> #0.374549`</t> ; <t>`<m c=11>--</m> #0.036704`</t> ; <t>`<m c=11>--</m> #0.066241`</t> ; 
+   <t>`#0.715304`</t> ] ; [ <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.00141`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.584895`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004908`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002012`</t> ; <t>`#2.585399`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002012`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.002012`</t> ; <t>`<m c=11>--</m> #0.066935`</t> ; <t>`#0.028887`</t> ; <t>`#0.066241`</t> ; <t>`<m c=11>--</m> #0.477466`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; 
+   <t>`<m c=11>--</m> #0.066241`</t> ; <t>`#0.685308`</t> ; <t>`#0.014102`</t> ; <t>`#0.066241`</t> ; <t>`<m c=11>--</m> #0.472584`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; <t>`<m c=11>--</m> #0.066241`</t> ; 
+   <t>`#0.685308`</t> ] ; [ <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001651`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.596115`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004908`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.002012`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.115878`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004908`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.002012`</t> ; <t>`<m c=11>--</m> #0.066935`</t> ; <t>`#0.028887`</t> ; <t>`<m c=11>--</m> #0.066241`</t> ; <t>`#0.582391`</t> ; <t>`#0.014102`</t> ; 
+   <t>`#0.066241`</t> ; <t>`<m c=11>--</m> #0.472584`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; <t>`<m c=11>--</m> #0.066241`</t> ; <t>`#0.685308`</t> ; <t>`<m c=11>--</m> #0.021495`</t> ; <t>`#0.066241`</t> ; 
+   <t>`<m c=11>--</m> #0.374549`</t> ] ; [ <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.00141`</t> ; <t>`#2.520001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.58489`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.002012`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.115878`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004908`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.002012`</t> ; <t>`#2.520001`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000405`</t> ; <t>`<m c=11>--</m> #0.070081`</t> ; <t>`#0.043025`</t> ; <t>`#0.06775`</t> ; <t>`<m c=11>--</m> #0.520998`</t> ; <t>`<m c=11>--</m> #0.014342`</t> ; 
+   <t>`<m c=11>--</m> #0.06775`</t> ; <t>`#0.681778`</t> ; <t>`<m c=11>--</m> #0.014342`</t> ; <t>`#0.06775`</t> ; <t>`<m c=11>--</m> #0.402228`</t> ; <t>`<m c=11>--</m> #0.014342`</t> ; <t>`<m c=11>--</m> #0.06775`</t> ; 
+   <t>`#0.681778`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.000317`</t> ; <t>`#2.585399`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.612413`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004048`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000405`</t> ; <t>`#2.585391`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004048`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001161`</t> ; <t>`<m c=11>--</m> #0.074623`</t> ; <t>`#0.079355`</t> ; <t>`#0.068595`</t> ; 
+   <t>`<m c=11>--</m> #0.608613`</t> ; <t>`<m c=11>--</m> #0.023711`</t> ; <t>`<m c=11>--</m> #0.068595`</t> ; <t>`#0.719631`</t> ; <t>`<m c=11>--</m> #0.023711`</t> ; <t>`#0.068595`</t> ; <t>`<m c=11>--</m> #0.37789`</t> ; 
+   <t>`<m c=11>--</m> #0.031932`</t> ; <t>`<m c=11>--</m> #0.068595`</t> ; <t>`#0.735738`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.001019`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.61793`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004236`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001162`</t> ; <t>`#2.520001`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001161`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001161`</t> ; <t>`<m c=11>--</m> #0.074623`</t> ; <t>`#0.019702`</t> ; <t>`<m c=11>--</m> #0.081204`</t> ; <t>`#0.740105`</t> ; <t>`<m c=11>--</m> #0.023711`</t> ; 
+   <t>`#0.081204`</t> ; <t>`<m c=11>--</m> #0.47876`</t> ; <t>`<m c=11>--</m> #0.031932`</t> ; <t>`<m c=11>--</m> #0.081204`</t> ; <t>`#0.836608`</t> ; <t>`#0.035942`</t> ; <t>`#0.081204`</t> ; 
+   <t>`<m c=11>--</m> #0.629086`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001084`</t> ; <t>`#2.552699`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.625659`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.001161`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.002657`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; 
+   <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001162`</t> ; <t>`#2.52`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001161`</t> ; <t>`<m c=11>--</m> #0.074623`</t> ; <t>`#0.019702`</t> ; <t>`<m c=11>--</m> #0.068595`</t> ; <t>`#0.639237`</t> ; <t>`<m c=11>--</m> #0.031932`</t> ; 
+   <t>`#0.068595`</t> ; <t>`<m c=11>--</m> #0.361784`</t> ; <t>`<m c=11>--</m> #0.023711`</t> ; <t>`<m c=11>--</m> #0.068595`</t> ; <t>`#0.719631`</t> ; <t>`#0.035942`</t> ; <t>`#0.068595`</t> ; 
+   <t>`<m c=11>--</m> #0.528217`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001084`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.625659`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001161`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004236`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001161`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000308`</t> ; <t>`<m c=11>--</m> #0.090009`</t> ; <t>`#0.04151`</t> ; <t>`#0.073665`</t> ; <t>`<m c=11>--</m> #0.523458`</t> ; <t>`<m c=11>--</m> #0.013837`</t> ; 
+   <t>`<m c=11>--</m> #0.073665`</t> ; <t>`#0.755879`</t> ; <t>`<m c=11>--</m> #0.013837`</t> ; <t>`#0.073665`</t> ; <t>`<m c=11>--</m> #0.422755`</t> ; <t>`<m c=11>--</m> #0.013837`</t> ; <t>`<m c=11>--</m> #0.073665`</t> ; 
+   <t>`#0.755879`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#1.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.000308`</t> ; <t>`#2.53635`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.650799`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000308`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000308`</t> ; <t>`#2.536357`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000308`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000418`</t> ; <t>`<m c=11>--</m> #0.17025`</t> ; <t>`#0.094709`</t> ; <t>`#0.098535`</t> ; <t>`<m c=11>--</m> #0.692034`</t> ; <t>`<m c=11>--</m> #0.021455`</t> ; 
+   <t>`<m c=11>--</m> #0.098535`</t> ; <t>`#1.087114`</t> ; <t>`#0.009749`</t> ; <t>`#0.098535`</t> ; <t>`<m c=11>--</m> #0.568591`</t> ; <t>`<m c=11>--</m> #0.021455`</t> ; <t>`<m c=11>--</m> #0.098535`</t> ; 
+   <t>`#1.087114`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#1.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.000418`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000418`</t> ; <t>`#2.53635`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000418`</t> ; <t>`#2.536343`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.000004`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000418`</t> ; <t>`#2.53635`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000644`</t> ; <t>`<m c=11>--</m> #0.172166`</t> ; <t>`#0.09973`</t> ; <t>`<m c=11>--</m> #0.099785`</t> ; <t>`#0.882284`</t> ; <t>`#0.014169`</t> ; 
+   <t>`#0.099785`</t> ; <t>`<m c=11>--</m> #0.586728`</t> ; <t>`<m c=11>--</m> #0.017353`</t> ; <t>`<m c=11>--</m> #0.099785`</t> ; <t>`#1.0903`</t> ; <t>`#0.014169`</t> ; <t>`#0.099785`</t> ; 
+   <t>`<m c=11>--</m> #0.586728`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.000644`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000644`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000644`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000644`</t> ; <t>`#2.5527`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#2.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000313`</t> ; <t>`<m c=11>--</m> #0.084789`</t> ; <t>`#0.039845`</t> ; <t>`<m c=11>--</m> #0.071708`</t> ; <t>`#0.632521`</t> ; <t>`<m c=11>--</m> #0.013282`</t> ; 
+   <t>`<m c=11>--</m> #0.071708`</t> ; <t>`#0.731624`</t> ; <t>`<m c=11>--</m> #0.013282`</t> ; <t>`<m c=11>--</m> #0.071708`</t> ; <t>`#0.731624`</t> ; <t>`<m c=11>--</m> #0.013282`</t> ; <t>`#0.071708`</t> ; 
+   <t>`<m c=11>--</m> #0.415701`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.000313`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.003624`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.003624`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000314`</t> ; <t>`#2.520002`</t> ; <t>`#2.000002`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.052337`</t> ; <t>`<m c=11>--</m> #0.02292`</t> ; <t>`#0.191326`</t> ; <t>`#0.23854`</t> ; <t>`#0.02292`</t> ; 
+   <t>`<m c=11>--</m> #0.867278`</t> ; <t>`<m c=11>--</m> #0.073933`</t> ; <t>`<m c=11>--</m> #0.02292`</t> ; <t>`#0.286871`</t> ; <t>`<m c=11>--</m> #0.11227`</t> ; <t>`#0.02292`</t> ; <t>`<m c=11>--</m> #0.019974`</t> ] ; 
+  [  ] ; [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.002703`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.474335`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004959`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.002721`</t> ; <t>`#2.650799`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231755`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.052337`</t> ; <t>`#0.02292`</t> ; <t>`<m c=11>--</m> #0.17539`</t> ; <t>`#0.23854`</t> ; <t>`<m c=11>--</m> #0.02292`</t> ; 
+   <t>`<m c=11>--</m> #0.500562`</t> ; <t>`<m c=11>--</m> #0.11227`</t> ; <t>`#0.02292`</t> ; <t>`<m c=11>--</m> #0.019974`</t> ; <t>`<m c=11>--</m> #0.073933`</t> ; <t>`<m c=11>--</m> #0.02292`</t> ; <t>`#0.286871`</t> ] ; 
+  [  ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.002703`</t> ; <t>`#2.650799`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.474442`</t> ; 
+   <t>`#2.000001`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.002721`</t> ; <t>`#2.650799`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231755`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.003897`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00272`</t> ; <t>`#0.065103`</t> ; <t>`<m c=11>--</m> #0.052337`</t> ; <t>`#0.02292`</t> ; <t>`<m c=11>--</m> #0.175391`</t> ; <t>`<m c=11>--</m> #0.11227`</t> ; 
+   <t>`<m c=11>--</m> #0.02292`</t> ; <t>`#0.346743`</t> ; <t>`#0.23854`</t> ; <t>`#0.02292`</t> ; <t>`<m c=11>--</m> #0.867278`</t> ; <t>`<m c=11>--</m> #0.073933`</t> ; <t>`<m c=11>--</m> #0.02292`</t> ; 
+   <t>`#0.286871`</t> ] ; [  ] ; [  ] ; [ <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.002703`</t> ; <t>`#2.650799`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; 
+   <t>`#2.474442`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00272`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.231754`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.00272`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.003897`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; 
+   <t>`#2.0`</t> ] ] ; [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.004545`</t> ; <t>`#0.062681`</t> ; <t>`<m c=11>--</m> #0.026929`</t> ; <t>`#0.023742`</t> ; <t>`<m c=11>--</m> #0.242815`</t> ; 
+   <t>`<m c=11>--</m> #0.06441`</t> ; <t>`<m c=11>--</m> #0.023742`</t> ; <t>`#0.273568`</t> ; <t>`#0.176245`</t> ; <t>`#0.023742`</t> ; <t>`<m c=11>--</m> #0.72849`</t> ; <t>`<m c=11>--</m> #0.084906`</t> ; 
+   <t>`<m c=11>--</m> #0.023742`</t> ; <t>`#0.3039`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; 
+  [ <t>`#0.004424`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.491903`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.006469`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004545`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004545`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.004545`</t> ; <t>`#0.062681`</t> ; <t>`<m c=11>--</m> #0.026929`</t> ; <t>`#0.023742`</t> ; 
+   <t>`<m c=11>--</m> #0.242815`</t> ; <t>`#0.176245`</t> ; <t>`<m c=11>--</m> #0.023742`</t> ; <t>`<m c=11>--</m> #0.348621`</t> ; <t>`<m c=11>--</m> #0.084906`</t> ; <t>`#0.023742`</t> ; <t>`<m c=11>--</m> #0.075969`</t> ; 
+   <t>`<m c=11>--</m> #0.06441`</t> ; <t>`<m c=11>--</m> #0.023742`</t> ; <t>`#0.273568`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.004424`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.491903`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004545`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004545`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.006469`</t> ; <t>`#2.585401`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.004545`</t> ; <t>`#0.062681`</t> ; <t>`<m c=11>--</m> #0.026929`</t> ; <t>`#0.023742`</t> ; <t>`<m c=11>--</m> #0.242815`</t> ; <t>`<m c=11>--</m> #0.084906`</t> ; 
+   <t>`<m c=11>--</m> #0.023742`</t> ; <t>`#0.3039`</t> ; <t>`#0.176245`</t> ; <t>`#0.023742`</t> ; <t>`<m c=11>--</m> #0.72849`</t> ; <t>`<m c=11>--</m> #0.06441`</t> ; <t>`<m c=11>--</m> #0.023742`</t> ; 
+   <t>`#0.273568`</t> ] ; [ <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.004424`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.491903`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004545`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.115877`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.004545`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.006469`</t> ; <t>`#2.585401`</t> ; <t>`#2.0`</t> ; <t>`#2.000001`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.463508`</t> ; <t>`#2.0`</t> ] ] ; [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000884`</t> ; <t>`#0.061714`</t> ; <t>`<m c=11>--</m> #0.014502`</t> ; <t>`<m c=11>--</m> #0.02407`</t> ; 
+   <t>`#0.104941`</t> ; <t>`#0.134266`</t> ; <t>`#0.02407`</t> ; <t>`<m c=11>--</m> #0.631477`</t> ; <t>`<m c=11>--</m> #0.059882`</t> ; <t>`<m c=11>--</m> #0.02407`</t> ; <t>`#0.261947`</t> ; 
+   <t>`<m c=11>--</m> #0.059882`</t> ; <t>`<m c=11>--</m> #0.02407`</t> ; <t>`#0.261947`</t> ] ; [ <t>`#1.0`</t> ; <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.000796`</t> ; <t>`#2.6508`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.488246`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.000884`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.003066`</t> ; <t>`#2.618101`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.003066`</t> ; <t>`#2.618101`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.530637`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; 
+   <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.594377`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.377571`</t> ; <t>`<m c=11>--</m> #0.02241`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; 
+   <t>`#0.608509`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; 
+  [ <t>`#0.002084`</t> ; <t>`#2.585663`</t> ; <t>`#2.000116`</t> ; <t>`#2.000116`</t> ; <t>`#2.519822`</t> ; <t>`#2.000113`</t> ; <t>`#2.000116`</t> ] ; 
+  [ <t>`#0.005733`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001976`</t> ; <t>`#2.618027`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000002`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`<m c=11>--</m> #0.073427`</t> ; <t>`#0.542756`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; 
+   <t>`#0.073427`</t> ; <t>`<m c=11>--</m> #0.479016`</t> ; <t>`<m c=11>--</m> #0.02241`</t> ; <t>`<m c=11>--</m> #0.073427`</t> ; <t>`#0.709954`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`#0.073427`</t> ; 
+   <t>`<m c=11>--</m> #0.479016`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001974`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.004138`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.057939`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001974`</t> ; <t>`#2.585401`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001974`</t> ; <t>`<m c=11>--</m> #0.0469`</t> ; <t>`#0.051237`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.44131200000000004`</t> ; 
+   <t>`<m c=11>--</m> #0.02241`</t> ; <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.36344`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; <t>`<m c=11>--</m> #0.060747`</t> ; <t>`#0.594377`</t> ; <t>`<m c=11>--</m> #0.014413`</t> ; 
+   <t>`#0.060747`</t> ; <t>`<m c=11>--</m> #0.377571`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.002165`</t> ; <t>`#2.585453`</t> ; <t>`#2.000636`</t> ; <t>`#2.000639`</t> ; <t>`#2.51972`</t> ; <t>`#2.000635`</t> ; 
+   <t>`#2.000606`</t> ] ; [ <t>`#0.001975`</t> ; <t>`#2.585404`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.05794`</t> ; <t>`#2.000001`</t> ; 
+   <t>`#2.000001`</t> ] ; [ <t>`#0.001974`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001975`</t> ; <t>`#2.585402`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.00033`</t> ; <t>`<m c=11>--</m> #0.036939`</t> ; <t>`#0.050064`</t> ; <t>`#0.057593`</t> ; <t>`<m c=11>--</m> #0.523604`</t> ; <t>`<m c=11>--</m> #0.016688`</t> ; 
+   <t>`<m c=11>--</m> #0.057593`</t> ; <t>`#0.559062`</t> ; <t>`<m c=11>--</m> #0.016688`</t> ; <t>`#0.057593`</t> ; <t>`<m c=11>--</m> #0.362427`</t> ; <t>`<m c=11>--</m> #0.016688`</t> ; <t>`<m c=11>--</m> #0.057593`</t> ; 
+   <t>`#0.559062`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ; <t>`#1.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.000403`</t> ; <t>`#2.609586`</t> ; <t>`#2.000023`</t> ; <t>`#2.00002`</t> ; <t>`#2.519733`</t> ; <t>`#2.000019`</t> ; <t>`#2.000024`</t> ] ; 
+  [ <t>`#0.00033`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.00033`</t> ; <t>`#2.601753`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.00033`</t> ; <t>`#2.6181`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ; 
+ [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.000886`</t> ; <t>`<m c=11>--</m> #0.177145`</t> ; <t>`#0.151334`</t> ; <t>`<m c=11>--</m> #0.103308`</t> ; <t>`#0.774954`</t> ; <t>`#0.041584`</t> ; 
+   <t>`#0.103308`</t> ; <t>`<m c=11>--</m> #0.677721`</t> ; <t>`#0.00995`</t> ; <t>`<m c=11>--</m> #0.103308`</t> ; <t>`#1.057518`</t> ; <t>`#0.041584`</t> ; <t>`#0.103308`</t> ; 
+   <t>`<m c=11>--</m> #0.677721`</t> ] ; [ <t>`#1.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ; <t>`#0.0`</t> ; <t>`#0.0`</t> ] ; 
+  [ <t>`#0.000886`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000887`</t> ; <t>`#2.601712`</t> ; <t>`#2.000001`</t> ; 
+   <t>`#2.000001`</t> ; <t>`#2.000015`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ; [ <t>`#0.000886`</t> ; <t>`#2.601749`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.000001`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.000887`</t> ; <t>`#2.601712`</t> ; <t>`#2.000001`</t> ; <t>`#2.000001`</t> ; <t>`#2.000015`</t> ; 
+   <t>`#2.000001`</t> ; <t>`#2.000001`</t> ] ] ; [ [ <t>`#1.0`</t> ] ; [ <t>`<m c=11>--</m> #0.001328`</t> ; <t>`<m c=11>--</m> #0.121189`</t> ; <t>`#0.06473`</t> ; <t>`<m c=11>--</m> #0.084657`</t> ; 
+   <t>`#0.741383`</t> ; <t>`<m c=11>--</m> #0.016252`</t> ; <t>`#0.084657`</t> ; <t>`<m c=11>--</m> #0.45858`</t> ; <t>`<m c=11>--</m> #0.022099`</t> ; <t>`<m c=11>--</m> #0.084657`</t> ; <t>`#0.911046`</t> ; 
+   <t>`<m c=11>--</m> #0.016252`</t> ; <t>`#0.084657`</t> ; <t>`<m c=11>--</m> #0.45858`</t> ] ; [ <t>`#0.0`</t> ] ; [  ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; [ <t>`#0.0`</t> ] ; 
+  [ <t>`#0.001328`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ; [ <t>`#0.001328`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; 
+   <t>`#2.0`</t> ] ; [ <t>`#0.006318`</t> ; <t>`#2.52`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.463509`</t> ; <t>`#2.0`</t> ] ; 
+  [ <t>`#0.001328`</t> ; <t>`#2.5854`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ; <t>`#2.0`</t> ] ] ];;
+
+<k>let</k> <d s=1>records</d> = <a s=25>map</a> <a s=24>mk_irecord</a> <a s=69>raw_nonlindatah</a>;;
+
+<c>(*
+let nonlindata = [ [ [ 4.0 ] ; [ -0.00289 ; 0.129913 ; -0.060416 ; 0.002372 ; -0.113134 ; 0.01764 ; 
+   -0.002372 ; -0.198777 ; 0.045166 ; 0.002372 ; -0.306092 ; 0.021777 ; -0.002372 ; 
+   -0.259166 ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.003326 ; 2.463509 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 
+   2.0 ] ; [ 0.00289 ; 2.463514 ; 2.0 ; 2.463508 ; 2.0 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.003534 ; 2.463509 ; 2.000001 ; 2.463508 ; 2.0 ; 2.0 ; 2.000001 ] ; 
+  [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 4.0 ] ; [ -0.002889 ; 0.129699 ; -0.060316 ; 0.002264 ; -0.112116 ; 0.019214 ; 
+   -0.002264 ; -0.203309 ; 0.021887 ; 0.002264 ; -0.29619 ; 0.019214 ; -0.002264 ; 
+   -0.203309 ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.003328 ; 2.463509 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 
+   2.0 ] ; [ 0.00289 ; 2.463513 ; 2.0 ; 2.463508 ; 2.0 ; 2.000001 ; 2.0 ] ; 
+  [ 0.002889 ; 2.463509 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.002998 ; 2.519915 ; 2.000025 ; 2.000038 ; 2.000022 ; 2.463485 ; 2.000022 ] ] ; 
+ [ [ 4.0 ] ; [ -0.00289 ; 0.129913 ; -0.060416 ; 0.002372 ; -0.113134 ; 0.021777 ; 
+   -0.002372 ; -0.259166 ; 0.045166 ; 0.002372 ; -0.306092 ; 0.01764 ; -0.002372 ; 
+   -0.198777 ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.003326 ; 2.463509 ; 2.0 ; 2.0 ; 2.52 ; 
+   2.0 ; 2.0 ] ; [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.003534 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ; 2.463508 ; 2.0 ] ; 
+  [ 0.002915 ; 2.519935 ; 2.000027 ; 2.00004 ; 2.000024 ; 2.463484 ; 2.000025 ] ] ; 
+ [ [ 4.0 ] ; [ -0.000426 ; -0.114872 ; 0.133539 ; -0.080919 ; 0.532524 ; 0.148605 ; 
+   0.080919 ; -0.855148 ; 0.08743 ; -0.080919 ; 0.593722 ; 0.148605 ; 0.080919 ; 
+   -0.855148 ] ; [  ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.000426 ; 2.463509 ; 2.0 ; 2.0 ; 2.6508 ; 
+   2.0 ; 2.0 ] ; [ 0.000435 ; 2.463511 ; 2.000001 ; 2.000001 ; 2.000002 ; 2.000002 ; 
+   2.000002 ] ; [ 0.004824 ; 2.46351 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.000435 ; 2.463511 ; 2.000001 ; 2.000001 ; 2.000002 ; 2.000002 ; 2.000002 ] ] ; 
+ [ [ 3.0 ] ; [ -0.00272 ; 0.065103 ; -0.008732 ; -0.024884 ; 0.097156 ; 0.072591 ; 
+   0.024884 ; -0.464803 ; 0.042651 ; -0.024884 ; 0.008797 ; 0.055356 ; 0.024884 ; 
+   -0.458108 ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.002594 ; 2.52 ; 2.0 ; 2.0 ; 2.491729 ; 2.0 ; 
+   2.0 ] ; [ 0.00272 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.463509 ; 2.0 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 3.0 ] ; [ -0.00272 ; 0.065103 ; -0.029778 ; -0.027449 ; 0.170713 ; 0.072591 ; 
+   0.027449 ; -0.485323 ; 0.055356 ; -0.027449 ; -0.039438 ; 0.072591 ; 0.027449 ; 
+   -0.485323 ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.002594 ; 2.52 ; 2.0 ; 2.0 ; 2.491998 ; 2.0 ; 
+   2.0 ] ; [ 0.00272 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.463509 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 3.0 ] ; [ -0.00272 ; 0.065103 ; -0.008732 ; 0.025458 ; -0.30558 ; 0.055356 ; 
+   -0.025458 ; -0.055371 ; 0.072591 ; 0.025458 ; -0.469389 ; 0.037947 ; -0.025458 ; 
+   0.025236 ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.002612 ; 2.463509 ; 2.0 ; 2.0 ; 
+   2.489061 ; 2.0 ; 2.0 ] ; [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.00272 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ] ; [ [ 3.0 ] ; [ -0.00225 ; -0.114872 ; 0.116669 ; 0.080919 ; 
+   -0.7251449999999999 ; 0.08743 ; -0.080919 ; 0.595546 ; 0.148605 ; 0.080919 ; 
+   -0.853324 ; 0.08743 ; -0.080919 ; 0.595546 ] ; [  ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ] ; 
+  [ 0.00225 ; 2.519989 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.006648 ; 2.46351 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ; [ 0.002259 ; 2.463511 ; 2.000001 ; 2.000001 ; 2.000002 ; 
+   2.000002 ; 2.000002 ] ; [ 0.006648 ; 2.46351 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.00289 ; 0.129913 ; -0.09152 ; 0.002372 ; -0.034749 ; 0.347659 ; 
+   -0.002372 ; -1.030425 ; -0.105208 ; 0.002372 ; 0.072849 ; -0.150931 ; -0.002372 ; 
+   0.176057 ] ; [  ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; 
+  [ 0.00289 ; 2.52 ; 2.0 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.005089 ; 2.52 ; 2.0 ; 2.463509 ; 
+   2.0 ; 2.0 ; 2.0 ] ; [ 0.00289 ; 2.6508 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.00289 ; 0.129913 ; 0.340765 ; 0.002372 ; -1.124108 ; -0.094917 ; 
+   -0.002372 ; 0.084866 ; -0.150931 ; 0.002372 ; 0.138108 ; -0.094917 ; -0.002372 ; 
+   0.084866 ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; 
+  [ 0.00289 ; 2.52 ; 2.0 ; 2.463509 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.00289 ; 2.6508 ; 2.0 ; 2.0 ; 
+   2.231754 ; 2.0 ; 2.0 ] ; [ 0.00289 ; 2.520001 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.00289 ; 0.129913 ; -0.09152 ; 0.002372 ; -0.034749 ; 0.291645 ; 
+   -0.002372 ; -0.939234 ; -0.105208 ; 0.002372 ; 0.072849 ; -0.094917 ; -0.002372 ; 
+   0.084866 ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 
+   2.0 ] ; [ 0.00289 ; 2.52 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.005089 ; 2.520002 ; 2.000001 ; 2.000001 ; 2.000001 ; 2.463507 ; 2.000001 ] ; 
+  [ 0.00289 ; 2.520001 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.005361 ; 0.128506 ; 0.290371 ; 0.003287 ; -1.026581 ; -0.070878 ; 
+   -0.003287 ; 0.033394 ; -0.097658 ; 0.003287 ; 0.050047 ; -0.121835 ; -0.003287 ; 
+   0.13571 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.005361 ; 2.5854 ; 2.0 ; 2.0 ; 2.52 ; 
+   2.0 ; 2.0 ] ; [ 0.005361 ; 2.585401 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.008408 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.005361 ; 2.6508 ; 2.0 ; 2.0 ; 2.115877 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.005361 ; 0.128506 ; 0.263591 ; 0.003287 ; -0.957343 ; -0.070878 ; 
+   -0.003287 ; 0.033394 ; -0.121835 ; 0.003287 ; 0.083125 ; -0.070878 ; -0.003287 ; 
+   0.033394 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.005361 ; 2.5854 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.005361 ; 2.585401 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ; [ 0.005361 ; 2.6508 ; 2.0 ; 2.0 ; 2.115877 ; 2.0 ; 2.0 ] ; 
+  [ 0.005362 ; 2.585403 ; 2.0 ; 2.000001 ; 2.0 ; 2.463508 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.005361 ; 0.128506 ; -0.066254 ; 0.003287 ; -0.104563 ; 0.234791 ; 
+   -0.003287 ; -0.786309 ; -0.097658 ; 0.003287 ; 0.050047 ; -0.070878 ; -0.003287 ; 
+   0.033394 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.005361 ; 2.5854 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.005361 ; 2.5854 ; 2.0 ; 2.0 ; 
+   2.115877 ; 2.0 ; 2.0 ] ; [ 0.008409 ; 2.585403 ; 2.000001 ; 2.000001 ; 2.000001 ; 
+   2.463508 ; 2.000001 ] ; [ 0.005362 ; 2.585403 ; 2.0 ; 2.000001 ; 2.0 ; 2.463508 ; 
+   2.0 ] ] ; [ [ 2.0 ] ; [ -0.001637 ; 0.127166 ; -0.07331 ; 0.003788 ; -0.105909 ; 0.23984 ; 
+   -0.003788 ; -0.767737 ; -0.096981 ; 0.003788 ; 0.04248 ; -0.069548 ; -0.003788 ; 
+   0.032155 ] ; [ 1.0 ] ; [ 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.001637 ; 2.5854 ; 2.0 ; 2.0 ; 2.5854 ; 2.0 ; 2.0 ] ; [ 0.001637 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.005148 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001637 ; 2.585403 ; 2.0 ; 2.000001 ; 2.0 ; 2.463508 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.00125 ; 0.126777 ; -0.053069 ; 0.003525 ; -0.142652 ; 0.196466 ; 
+   -0.003525 ; -0.667227 ; -0.093532 ; 0.003525 ; 0.035622 ; -0.049865 ; -0.003525 ; 
+   -0.022307 ] ; [ 1.0 ; 1.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.00125 ; 2.6181 ; 2.0 ; 2.0 ; 2.52 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001388 ; 2.6181 ; 2.000001 ; 2.000001 ; 2.0 ; 2.463508 ; 2.0 ] ; 
+  [ 0.004482 ; 2.6508 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001388 ; 2.618101 ; 2.000001 ; 2.000002 ; 2.0 ; 2.463508 ; 2.000001 ] ] ; 
+ [ [ 2.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; 0.060747 ; -0.530637 ; -0.014413 ; 
+   -0.060747 ; 0.594377 ; -0.014413 ; 0.060747 ; -0.377571 ; -0.02241 ; -0.060747 ; 
+   0.608509 ] ; [ 1.0 ; 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; 
+  [ 0.001974 ; 2.5854 ; 2.0 ; 2.0 ; 2.520037 ; 2.0 ; 2.0 ] ; 
+  [ 0.005733 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001976 ; 2.618027 ; 2.000001 ; 2.000001 ; 2.000002 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.057939 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; 0.060747 ; -0.530636 ; -0.014413 ; 
+   -0.060747 ; 0.594377 ; -0.02241 ; 0.060747 ; -0.36344 ; -0.014413 ; -0.060747 ; 
+   0.594377 ] ; [ 1.0 ; 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.001974 ; 2.5854 ; 2.0 ; 2.0 ; 2.520037 ; 2.0 ; 2.0 ] ; 
+  [ 0.005733 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001975 ; 2.585404 ; 2.000001 ; 2.000001 ; 2.05794 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; 0.060747 ; -0.530637 ; -0.02241 ; 
+   -0.060747 ; 0.608509 ; -0.014413 ; 0.060747 ; -0.377571 ; -0.014413 ; -0.060747 ; 
+   0.594377 ] ; [ 1.0 ; 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.001974 ; 2.5854 ; 2.0 ; 2.0 ; 2.520037 ; 2.0 ; 2.0 ] ; 
+  [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.057939 ; 2.0 ; 2.0 ] ; 
+  [ 0.001975 ; 2.585402 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ] ; [ [ 2.0 ] ; [ -0.00033 ; -0.036939 ; 0.050064 ; -0.057593 ; 0.397884 ; 
+   -0.016688 ; 0.057593 ; -0.362427 ; -0.016688 ; -0.057593 ; 0.559062 ; -0.016688 ; 
+   -0.057593 ; 0.559062 ] ; [ 1.0 ; 0.0 ; 1.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.00033 ; 2.618094 ; 2.000003 ; 2.000003 ; 2.520014 ; 2.000003 ; 
+   2.000003 ] ; [ 0.00033 ; 2.601753 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.00033 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.00033 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ] ] ; [ [ 2.0 ] ; [ -0.000417 ; -0.049823 ; 0.047052 ; -0.061687 ; 0.463622 ; 
+   -0.015684 ; 0.061687 ; -0.379191 ; -0.015684 ; -0.061687 ; 0.607807 ; -0.015684 ; 
+   0.061687 ; -0.379191 ] ; [ 1.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.000417 ; 2.60175 ; 2.0 ; 2.0 ; 2.5527 ; 2.0 ; 2.0 ] ; 
+  [ 0.000418 ; 2.601748 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.000417 ; 2.60175 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.000418 ; 2.601748 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000396 ; -0.053582 ; 0.049452 ; -0.06302 ; 0.475514 ; -0.013853 ; 
+   0.06302 ; -0.389234 ; -0.020791 ; -0.06302 ; 0.637132 ; -0.013853 ; -0.062897 ; 
+   0.618101 ] ; [ 1.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.000359 ; 2.601749 ; 2.0 ; 2.0 ; 2.536279 ; 2.0 ; 2.0 ] ; 
+  [ 0.000396 ; 2.601748 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.000396 ; 2.60175 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.000396 ; 2.60175 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.002012 ; -0.066935 ; 0.079693 ; 0.066241 ; -0.605497 ; -0.021495 ; 
+   -0.066241 ; 0.685308 ; -0.021495 ; 0.066241 ; -0.374549 ; -0.036704 ; -0.066241 ; 
+   0.715304 ] ; [ 0.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.00141 ; 2.52 ; 2.0 ; 2.0 ; 
+   2.584895 ; 2.0 ; 2.0 ] ; [ 0.004908 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.002012 ; 2.585399 ; 2.000001 ; 2.000001 ; 2.000001 ; 2.000001 ; 2.0 ] ; 
+  [ 0.002012 ; 2.5854 ; 2.0 ; 2.0 ; 2.115877 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.002012 ; -0.066935 ; 0.028887 ; 0.066241 ; -0.477466 ; -0.021495 ; 
+   -0.066241 ; 0.685308 ; 0.014102 ; 0.066241 ; -0.472584 ; -0.021495 ; -0.066241 ; 
+   0.685308 ] ; [ 0.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.001651 ; 2.5854 ; 2.0 ; 2.0 ; 2.596115 ; 2.0 ; 2.0 ] ; 
+  [ 0.004908 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; [ 0.002012 ; 2.52 ; 2.0 ; 2.0 ; 
+   2.115878 ; 2.0 ; 2.0 ] ; [ 0.004908 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.002012 ; -0.066935 ; 0.028887 ; -0.066241 ; 0.582391 ; 0.014102 ; 
+   0.066241 ; -0.472584 ; -0.021495 ; -0.066241 ; 0.685308 ; -0.021495 ; 0.066241 ; 
+   -0.374549 ] ; [ 0.0 ] ; [  ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.00141 ; 2.520001 ; 2.000001 ; 2.000001 ; 2.58489 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.002012 ; 2.52 ; 2.0 ; 2.0 ; 2.115878 ; 2.0 ; 2.0 ] ; [ 0.004908 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ; [ 0.002012 ; 2.520001 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000405 ; -0.070081 ; 0.043025 ; 0.06775 ; -0.520998 ; -0.014342 ; 
+   -0.06775 ; 0.681778 ; -0.014342 ; 0.06775 ; -0.402228 ; -0.014342 ; -0.06775 ; 
+   0.681778 ] ; [ 0.0 ; 1.0 ] ; [ 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.000317 ; 2.585399 ; 2.0 ; 2.0 ; 2.612413 ; 2.0 ; 2.0 ] ; 
+  [ 0.004048 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.000405 ; 2.585391 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.004048 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ] ; [ [ 2.0 ] ; [ -0.001161 ; -0.074623 ; 0.079355 ; 0.068595 ; 
+   -0.608613 ; -0.023711 ; -0.068595 ; 0.719631 ; -0.023711 ; 0.068595 ; -0.37789 ; 
+   -0.031932 ; -0.068595 ; 0.735738 ] ; [ 0.0 ; 0.0 ] ; [ 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.001019 ; 2.52 ; 2.0 ; 2.0 ; 2.61793 ; 2.0 ; 2.0 ] ; 
+  [ 0.004236 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; [ 0.001162 ; 2.520001 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ; 2.0 ] ; [ 0.001161 ; 2.5527 ; 2.0 ; 2.0 ; 2.057939 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.001161 ; -0.074623 ; 0.019702 ; -0.081204 ; 0.740105 ; -0.023711 ; 
+   0.081204 ; -0.47876 ; -0.031932 ; -0.081204 ; 0.836608 ; 0.035942 ; 0.081204 ; 
+   -0.629086 ] ; [ 0.0 ; 0.0 ] ; [ 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.001084 ; 2.552699 ; 2.000001 ; 2.000001 ; 2.625659 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.001161 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.002657 ; 2.52 ; 2.0 ; 2.463509 ; 
+   2.057939 ; 2.0 ; 2.0 ] ; [ 0.001162 ; 2.52 ; 2.000001 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.001161 ; -0.074623 ; 0.019702 ; -0.068595 ; 0.639237 ; -0.031932 ; 
+   0.068595 ; -0.361784 ; -0.023711 ; -0.068595 ; 0.719631 ; 0.035942 ; 0.068595 ; 
+   -0.528217 ] ; [ 0.0 ; 0.0 ] ; [ 1.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.001084 ; 2.5527 ; 2.0 ; 2.0 ; 2.625659 ; 2.0 ; 2.0 ] ; 
+  [ 0.001161 ; 2.52 ; 2.0 ; 2.0 ; 2.057939 ; 2.0 ; 2.0 ] ; [ 0.004236 ; 2.52 ; 2.0 ; 2.463509 ; 
+   2.0 ; 2.0 ; 2.0 ] ; [ 0.001161 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000308 ; -0.090009 ; 0.04151 ; 0.073665 ; -0.523458 ; -0.013837 ; 
+   -0.073665 ; 0.755879 ; -0.013837 ; 0.073665 ; -0.422755 ; -0.013837 ; -0.073665 ; 
+   0.755879 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 1.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.000308 ; 2.53635 ; 2.0 ; 2.0 ; 2.650799 ; 2.0 ; 2.0 ] ; 
+  [ 0.000308 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.000308 ; 2.536357 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.000308 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000418 ; -0.17025 ; 0.094709 ; 0.098535 ; -0.692034 ; -0.021455 ; 
+   -0.098535 ; 1.087114 ; 0.009749 ; 0.098535 ; -0.568591 ; -0.021455 ; -0.098535 ; 
+   1.087114 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 1.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.000418 ; 2.52 ; 2.0 ; 2.0 ; 2.6508 ; 2.0 ; 2.0 ] ; 
+  [ 0.000418 ; 2.53635 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.000418 ; 2.536343 ; 2.0 ; 2.0 ; 
+   2.000004 ; 2.0 ; 2.0 ] ; [ 0.000418 ; 2.53635 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000644 ; -0.172166 ; 0.09973 ; -0.099785 ; 0.882284 ; 0.014169 ; 
+   0.099785 ; -0.586728 ; -0.017353 ; -0.099785 ; 1.0903 ; 0.014169 ; 0.099785 ; 
+   -0.586728 ] ; [ 0.0 ; 0.0 ] ; [ 1.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.000644 ; 2.5527 ; 2.0 ; 2.0 ; 2.6181 ; 2.0 ; 2.0 ] ; [ 0.000644 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.000644 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.000644 ; 2.5527 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 2.0 ] ; [ -0.000313 ; -0.084789 ; 0.039845 ; -0.071708 ; 0.632521 ; -0.013282 ; 
+   -0.071708 ; 0.731624 ; -0.013282 ; -0.071708 ; 0.731624 ; -0.013282 ; 0.071708 ; 
+   -0.415701 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.000313 ; 2.52 ; 2.0 ; 2.0 ; 2.5854 ; 2.0 ; 2.0 ] ; [ 0.003624 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ; [ 0.003624 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.000314 ; 2.520002 ; 2.000002 ; 2.000001 ; 2.000001 ; 2.000001 ; 2.000001 ] ] ; 
+ [ [ 1.0 ] ; [ -0.00272 ; 0.065103 ; -0.052337 ; -0.02292 ; 0.191326 ; 0.23854 ; 0.02292 ; 
+   -0.867278 ; -0.073933 ; -0.02292 ; 0.286871 ; -0.11227 ; 0.02292 ; -0.019974 ] ; 
+  [  ] ; [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.002703 ; 2.6508 ; 2.0 ; 2.0 ; 2.474335 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.004959 ; 2.6508 ; 2.0 ; 2.463509 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.002721 ; 2.650799 ; 2.0 ; 2.0 ; 2.231755 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.00272 ; 0.065103 ; -0.052337 ; 0.02292 ; -0.17539 ; 0.23854 ; -0.02292 ; 
+   -0.500562 ; -0.11227 ; 0.02292 ; -0.019974 ; -0.073933 ; -0.02292 ; 0.286871 ] ; 
+  [  ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.002703 ; 2.650799 ; 2.0 ; 2.000001 ; 2.474442 ; 
+   2.000001 ; 2.0 ] ; [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.002721 ; 2.650799 ; 2.0 ; 2.0 ; 2.231755 ; 2.0 ; 2.0 ] ; 
+  [ 0.003897 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.00272 ; 0.065103 ; -0.052337 ; 0.02292 ; -0.175391 ; -0.11227 ; 
+   -0.02292 ; 0.346743 ; 0.23854 ; 0.02292 ; -0.867278 ; -0.073933 ; -0.02292 ; 
+   0.286871 ] ; [  ] ; [  ] ; [ 1.0 ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.002703 ; 2.650799 ; 2.0 ; 2.000001 ; 
+   2.474442 ; 2.000001 ; 2.0 ] ; [ 0.00272 ; 2.6508 ; 2.0 ; 2.0 ; 2.231754 ; 2.0 ; 2.0 ] ; 
+  [ 0.00272 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.003897 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 
+   2.0 ] ] ; [ [ 1.0 ] ; [ -0.004545 ; 0.062681 ; -0.026929 ; 0.023742 ; -0.242815 ; 
+   -0.06441 ; -0.023742 ; 0.273568 ; 0.176245 ; 0.023742 ; -0.72849 ; -0.084906 ; 
+   -0.023742 ; 0.3039 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; 
+  [ 0.004424 ; 2.5854 ; 2.0 ; 2.0 ; 2.491903 ; 2.0 ; 2.0 ] ; 
+  [ 0.006469 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.004545 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.004545 ; 2.6508 ; 2.0 ; 2.0 ; 
+   2.115877 ; 2.0 ; 2.0 ] ] ; [ [ 1.0 ] ; [ -0.004545 ; 0.062681 ; -0.026929 ; 0.023742 ; 
+   -0.242815 ; 0.176245 ; -0.023742 ; -0.348621 ; -0.084906 ; 0.023742 ; -0.075969 ; 
+   -0.06441 ; -0.023742 ; 0.273568 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.004424 ; 2.5854 ; 2.0 ; 2.0 ; 2.491903 ; 2.0 ; 2.0 ] ; 
+  [ 0.004545 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.004545 ; 2.6508 ; 2.0 ; 2.0 ; 
+   2.115877 ; 2.0 ; 2.0 ] ; [ 0.006469 ; 2.585401 ; 2.0 ; 2.000001 ; 2.0 ; 2.463508 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.004545 ; 0.062681 ; -0.026929 ; 0.023742 ; -0.242815 ; -0.084906 ; 
+   -0.023742 ; 0.3039 ; 0.176245 ; 0.023742 ; -0.72849 ; -0.06441 ; -0.023742 ; 
+   0.273568 ] ; [ 1.0 ] ; [  ] ; [ 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.004424 ; 2.5854 ; 2.0 ; 2.0 ; 2.491903 ; 2.0 ; 2.0 ] ; 
+  [ 0.004545 ; 2.6508 ; 2.0 ; 2.0 ; 2.115877 ; 2.0 ; 2.0 ] ; 
+  [ 0.004545 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.006469 ; 2.585401 ; 2.0 ; 2.000001 ; 
+   2.0 ; 2.463508 ; 2.0 ] ] ; [ [ 1.0 ] ; [ -0.000884 ; 0.061714 ; -0.014502 ; -0.02407 ; 
+   0.104941 ; 0.134266 ; 0.02407 ; -0.631477 ; -0.059882 ; -0.02407 ; 0.261947 ; 
+   -0.059882 ; -0.02407 ; 0.261947 ] ; [ 1.0 ; 1.0 ] ; [  ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ] ; [ 0.000796 ; 2.6508 ; 2.0 ; 2.0 ; 2.488246 ; 2.0 ; 2.0 ] ; 
+  [ 0.000884 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.003066 ; 2.618101 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.463509 ; 2.0 ] ; [ 0.003066 ; 2.618101 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; 0.060747 ; -0.530637 ; -0.014413 ; 
+   -0.060747 ; 0.594377 ; -0.014413 ; 0.060747 ; -0.377571 ; -0.02241 ; -0.060747 ; 
+   0.608509 ] ; [ 1.0 ; 0.0 ] ; [  ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; 
+  [ 0.002084 ; 2.585663 ; 2.000116 ; 2.000116 ; 2.519822 ; 2.000113 ; 2.000116 ] ; 
+  [ 0.005733 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001976 ; 2.618027 ; 2.000001 ; 2.000001 ; 2.000002 ; 2.000001 ; 2.000001 ] ; 
+  [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.057939 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; -0.073427 ; 0.542756 ; -0.014413 ; 
+   0.073427 ; -0.479016 ; -0.02241 ; -0.073427 ; 0.709954 ; -0.014413 ; 0.073427 ; 
+   -0.479016 ] ; [ 1.0 ; 0.0 ] ; [  ] ; [ 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.001974 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ; 2.0 ] ; [ 0.004138 ; 2.5854 ; 2.0 ; 2.0 ; 2.057939 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001974 ; 2.585401 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.001974 ; -0.0469 ; 0.051237 ; -0.060747 ; 0.44131200000000004 ; 
+   -0.02241 ; 0.060747 ; -0.36344 ; -0.014413 ; -0.060747 ; 0.594377 ; -0.014413 ; 
+   0.060747 ; -0.377571 ] ; [ 1.0 ; 0.0 ] ; [  ] ; [ 0.0 ; 0.0 ; 1.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.002165 ; 2.585453 ; 2.000636 ; 2.000639 ; 2.51972 ; 2.000635 ; 
+   2.000606 ] ; [ 0.001975 ; 2.585404 ; 2.000001 ; 2.000001 ; 2.05794 ; 2.000001 ; 
+   2.000001 ] ; [ 0.001974 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; 
+  [ 0.001975 ; 2.585402 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.00033 ; -0.036939 ; 0.050064 ; 0.057593 ; -0.523604 ; -0.016688 ; 
+   -0.057593 ; 0.559062 ; -0.016688 ; 0.057593 ; -0.362427 ; -0.016688 ; -0.057593 ; 
+   0.559062 ] ; [ 1.0 ; 0.0 ; 1.0 ] ; [  ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.000403 ; 2.609586 ; 2.000023 ; 2.00002 ; 2.519733 ; 2.000019 ; 2.000024 ] ; 
+  [ 0.00033 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ; [ 0.00033 ; 2.601753 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ] ; [ 0.00033 ; 2.6181 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ; 
+ [ [ 1.0 ] ; [ -0.000886 ; -0.177145 ; 0.151334 ; -0.103308 ; 0.774954 ; 0.041584 ; 
+   0.103308 ; -0.677721 ; 0.00995 ; -0.103308 ; 1.057518 ; 0.041584 ; 0.103308 ; 
+   -0.677721 ] ; [ 1.0 ; 0.0 ; 0.0 ] ; [  ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; [ 0.0 ; 0.0 ; 0.0 ] ; 
+  [ 0.000886 ; 2.5854 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.000887 ; 2.601712 ; 2.000001 ; 
+   2.000001 ; 2.000015 ; 2.000001 ; 2.000001 ] ; [ 0.000886 ; 2.601749 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.000001 ; 2.0 ] ; [ 0.000887 ; 2.601712 ; 2.000001 ; 2.000001 ; 2.000015 ; 
+   2.000001 ; 2.000001 ] ] ; [ [ 1.0 ] ; [ -0.001328 ; -0.121189 ; 0.06473 ; -0.084657 ; 
+   0.741383 ; -0.016252 ; 0.084657 ; -0.45858 ; -0.022099 ; -0.084657 ; 0.911046 ; 
+   -0.016252 ; 0.084657 ; -0.45858 ] ; [ 0.0 ] ; [  ] ; [ 0.0 ] ; [ 0.0 ] ; [ 0.0 ] ; 
+  [ 0.001328 ; 2.52 ; 2.0 ; 2.0 ; 2.52 ; 2.0 ; 2.0 ] ; [ 0.001328 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 
+   2.0 ] ; [ 0.006318 ; 2.52 ; 2.0 ; 2.0 ; 2.0 ; 2.463509 ; 2.0 ] ; 
+  [ 0.001328 ; 2.5854 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ; 2.0 ] ] ];;
+*)</c>
+
+
+
+
+<c>(* 
+   raw data from Mathematica 
+   output /tmp/ineqdata3q1h.ml (with cutoff = 0.0003),
+   book_code/sphereBook.nb, svn version 1185.
+
+{{{4.}, {-0.00289, 0.129913, -0.060416, 0.002372, -0.113134, 0.01764, 
+   -0.002372, -0.198777, 0.045166, 0.002372, -0.306092, 0.021777, -0.002372, 
+   -0.259166}, {}, {}, {}, {}, {1.}, {0.003326, 2.463509, 2., 2., 2.52, 2., 
+   2.}, {0.00289, 2.463514, 2., 2.463508, 2., 2.000001, 2.000001}, 
+  {0.003534, 2.463509, 2.000001, 2.463508, 2., 2., 2.000001}, 
+  {0.00289, 2.52, 2., 2., 2.231754, 2., 2.}}, 
+ {{4.}, {-0.002889, 0.129699, -0.060316, 0.002264, -0.112116, 0.019214, 
+   -0.002264, -0.203309, 0.021887, 0.002264, -0.29619, 0.019214, -0.002264, 
+   -0.203309}, {}, {}, {}, {1.}, {0.}, {0.003328, 2.463509, 2., 2., 2.52, 2., 
+   2.}, {0.00289, 2.463513, 2., 2.463508, 2., 2.000001, 2.}, 
+  {0.002889, 2.463509, 2., 2., 2.231754, 2., 2.}, 
+  {0.002998, 2.519915, 2.000025, 2.000038, 2.000022, 2.463485, 2.000022}}, 
+ {{4.}, {-0.00289, 0.129913, -0.060416, 0.002372, -0.113134, 0.021777, 
+   -0.002372, -0.259166, 0.045166, 0.002372, -0.306092, 0.01764, -0.002372, 
+   -0.198777}, {}, {}, {1.}, {0.}, {0.}, {0.003326, 2.463509, 2., 2., 2.52, 
+   2., 2.}, {0.00289, 2.52, 2., 2., 2.231754, 2., 2.}, 
+  {0.003534, 2.463509, 2., 2., 2., 2.463508, 2.}, 
+  {0.002915, 2.519935, 2.000027, 2.00004, 2.000024, 2.463484, 2.000025}}, 
+ {{4.}, {-0.000426, -0.114872, 0.133539, -0.080919, 0.532524, 0.148605, 
+   0.080919, -0.855148, 0.08743, -0.080919, 0.593722, 0.148605, 0.080919, 
+   -0.855148}, {}, {}, {0.}, {0.}, {0.}, {0.000426, 2.463509, 2., 2., 2.6508, 
+   2., 2.}, {0.000435, 2.463511, 2.000001, 2.000001, 2.000002, 2.000002, 
+   2.000002}, {0.004824, 2.46351, 2., 2., 2., 2.463509, 2.}, 
+  {0.000435, 2.463511, 2.000001, 2.000001, 2.000002, 2.000002, 2.000002}}, 
+ {{3.}, {-0.00272, 0.065103, -0.008732, -0.024884, 0.097156, 0.072591, 
+   0.024884, -0.464803, 0.042651, -0.024884, 0.008797, 0.055356, 0.024884, 
+   -0.458108}, {}, {}, {}, {}, {1.}, {0.002594, 2.52, 2., 2., 2.491729, 2., 
+   2.}, {0.00272, 2.463509, 2., 2., 2., 2., 2.}, 
+  {0.00272, 2.463509, 2., 2.463509, 2., 2., 2.}, 
+  {0.00272, 2.52, 2., 2., 2.231754, 2., 2.}}, 
+ {{3.}, {-0.00272, 0.065103, -0.029778, -0.027449, 0.170713, 0.072591, 
+   0.027449, -0.485323, 0.055356, -0.027449, -0.039438, 0.072591, 0.027449, 
+   -0.485323}, {}, {}, {}, {1.}, {0.}, {0.002594, 2.52, 2., 2., 2.491998, 2., 
+   2.}, {0.00272, 2.463509, 2., 2., 2., 2., 2.}, 
+  {0.00272, 2.463509, 2., 2., 2.231754, 2., 2.}, 
+  {0.00272, 2.463509, 2., 2., 2., 2., 2.}}, 
+ {{3.}, {-0.00272, 0.065103, -0.008732, 0.025458, -0.30558, 0.055356, 
+   -0.025458, -0.055371, 0.072591, 0.025458, -0.469389, 0.037947, -0.025458, 
+   0.025236}, {}, {}, {1.}, {0.}, {0.}, {0.002612, 2.463509, 2., 2., 
+   2.489061, 2., 2.}, {0.00272, 2.52, 2., 2., 2.231754, 2., 2.}, 
+  {0.00272, 2.52, 2., 2., 2., 2., 2.}, {0.00272, 2.463509, 2., 2., 2., 
+   2.463509, 2.}}, {{3.}, {-0.00225, -0.114872, 0.116669, 0.080919, 
+   -0.7251449999999999, 0.08743, -0.080919, 0.595546, 0.148605, 0.080919, 
+   -0.853324, 0.08743, -0.080919, 0.595546}, {}, {}, {0.}, {0.}, {0.}, 
+  {0.00225, 2.519989, 2., 2., 2.52, 2., 2.}, {0.006648, 2.46351, 2., 2., 2., 
+   2.463509, 2.}, {0.002259, 2.463511, 2.000001, 2.000001, 2.000002, 
+   2.000002, 2.000002}, {0.006648, 2.46351, 2., 2., 2., 2.463509, 2.}}, 
+ {{2.}, {-0.00289, 0.129913, -0.09152, 0.002372, -0.034749, 0.347659, 
+   -0.002372, -1.030425, -0.105208, 0.002372, 0.072849, -0.150931, -0.002372, 
+   0.176057}, {}, {}, {}, {}, {1.}, {0.00289, 2.52, 2., 2., 2.52, 2., 2.}, 
+  {0.00289, 2.52, 2., 2.463509, 2., 2., 2.}, {0.005089, 2.52, 2., 2.463509, 
+   2., 2., 2.}, {0.00289, 2.6508, 2., 2., 2.231754, 2., 2.}}, 
+ {{2.}, {-0.00289, 0.129913, 0.340765, 0.002372, -1.124108, -0.094917, 
+   -0.002372, 0.084866, -0.150931, 0.002372, 0.138108, -0.094917, -0.002372, 
+   0.084866}, {}, {}, {}, {1.}, {0.}, {0.00289, 2.52, 2., 2., 2.52, 2., 2.}, 
+  {0.00289, 2.52, 2., 2.463509, 2., 2., 2.}, {0.00289, 2.6508, 2., 2., 
+   2.231754, 2., 2.}, {0.00289, 2.520001, 2., 2., 2., 2.463509, 2.}}, 
+ {{2.}, {-0.00289, 0.129913, -0.09152, 0.002372, -0.034749, 0.291645, 
+   -0.002372, -0.939234, -0.105208, 0.002372, 0.072849, -0.094917, -0.002372, 
+   0.084866}, {}, {}, {1.}, {0.}, {0.}, {0.00289, 2.52, 2., 2., 2.52, 2., 
+   2.}, {0.00289, 2.52, 2., 2., 2.231754, 2., 2.}, 
+  {0.005089, 2.520002, 2.000001, 2.000001, 2.000001, 2.463507, 2.000001}, 
+  {0.00289, 2.520001, 2., 2., 2., 2.463509, 2.}}, 
+ {{2.}, {-0.005361, 0.128506, 0.290371, 0.003287, -1.026581, -0.070878, 
+   -0.003287, 0.033394, -0.097658, 0.003287, 0.050047, -0.121835, -0.003287, 
+   0.13571}, {1.}, {}, {0.}, {0.}, {0., 1.}, {0.005361, 2.5854, 2., 2., 2.52, 
+   2., 2.}, {0.005361, 2.585401, 2., 2., 2., 2.463509, 2.}, 
+  {0.008408, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.005361, 2.6508, 2., 2., 2.115877, 2., 2.}}, 
+ {{2.}, {-0.005361, 0.128506, 0.263591, 0.003287, -0.957343, -0.070878, 
+   -0.003287, 0.033394, -0.121835, 0.003287, 0.083125, -0.070878, -0.003287, 
+   0.033394}, {1.}, {}, {0.}, {0., 1.}, {0., 0.}, 
+  {0.005361, 2.5854, 2., 2., 2.52, 2., 2.}, {0.005361, 2.585401, 2., 2., 2., 
+   2.463509, 2.}, {0.005361, 2.6508, 2., 2., 2.115877, 2., 2.}, 
+  {0.005362, 2.585403, 2., 2.000001, 2., 2.463508, 2.}}, 
+ {{2.}, {-0.005361, 0.128506, -0.066254, 0.003287, -0.104563, 0.234791, 
+   -0.003287, -0.786309, -0.097658, 0.003287, 0.050047, -0.070878, -0.003287, 
+   0.033394}, {1.}, {}, {0., 1.}, {0., 0.}, {0., 0.}, 
+  {0.005361, 2.5854, 2., 2., 2.52, 2., 2.}, {0.005361, 2.5854, 2., 2., 
+   2.115877, 2., 2.}, {0.008409, 2.585403, 2.000001, 2.000001, 2.000001, 
+   2.463508, 2.000001}, {0.005362, 2.585403, 2., 2.000001, 2., 2.463508, 
+   2.}}, {{2.}, {-0.001637, 0.127166, -0.07331, 0.003788, -0.105909, 0.23984, 
+   -0.003788, -0.767737, -0.096981, 0.003788, 0.04248, -0.069548, -0.003788, 
+   0.032155}, {1.}, {1.}, {0., 0.}, {0., 0.}, {0., 0.}, 
+  {0.001637, 2.5854, 2., 2., 2.5854, 2., 2.}, {0.001637, 2.5854, 2., 2., 2., 
+   2., 2.}, {0.005148, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.001637, 2.585403, 2., 2.000001, 2., 2.463508, 2.}}, 
+ {{2.}, {-0.00125, 0.126777, -0.053069, 0.003525, -0.142652, 0.196466, 
+   -0.003525, -0.667227, -0.093532, 0.003525, 0.035622, -0.049865, -0.003525, 
+   -0.022307}, {1., 1.}, {0.}, {0., 0.}, {0., 0.}, {0., 0.}, 
+  {0.00125, 2.6181, 2., 2., 2.52, 2.463509, 2.}, 
+  {0.001388, 2.6181, 2.000001, 2.000001, 2., 2.463508, 2.}, 
+  {0.004482, 2.6508, 2., 2., 2., 2.463509, 2.}, 
+  {0.001388, 2.618101, 2.000001, 2.000002, 2., 2.463508, 2.000001}}, 
+ {{2.}, {-0.001974, -0.0469, 0.051237, 0.060747, -0.530637, -0.014413, 
+   -0.060747, 0.594377, -0.014413, 0.060747, -0.377571, -0.02241, -0.060747, 
+   0.608509}, {1., 0.}, {0.}, {0., 0.}, {0., 0.}, {0., 0., 1.}, 
+  {0.001974, 2.5854, 2., 2., 2.520037, 2., 2.}, 
+  {0.005733, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.001976, 2.618027, 2.000001, 2.000001, 2.000002, 2.000001, 2.000001}, 
+  {0.001974, 2.6181, 2., 2., 2.057939, 2., 2.}}, 
+ {{2.}, {-0.001974, -0.0469, 0.051237, 0.060747, -0.530636, -0.014413, 
+   -0.060747, 0.594377, -0.02241, 0.060747, -0.36344, -0.014413, -0.060747, 
+   0.594377}, {1., 0.}, {0.}, {0., 0.}, {0., 0., 1.}, {0., 0., 0.}, 
+  {0.001974, 2.5854, 2., 2., 2.520037, 2., 2.}, 
+  {0.005733, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.001975, 2.585404, 2.000001, 2.000001, 2.05794, 2.000001, 2.000001}, 
+  {0.001974, 2.6181, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.001974, -0.0469, 0.051237, 0.060747, -0.530637, -0.02241, 
+   -0.060747, 0.608509, -0.014413, 0.060747, -0.377571, -0.014413, -0.060747, 
+   0.594377}, {1., 0.}, {0.}, {0., 0., 1.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0.001974, 2.5854, 2., 2., 2.520037, 2., 2.}, 
+  {0.001974, 2.6181, 2., 2., 2.057939, 2., 2.}, 
+  {0.001975, 2.585402, 2., 2., 2., 2., 2.}, {0.001974, 2.6181, 2., 2., 2., 
+   2., 2.}}, {{2.}, {-0.00033, -0.036939, 0.050064, -0.057593, 0.397884, 
+   -0.016688, 0.057593, -0.362427, -0.016688, -0.057593, 0.559062, -0.016688, 
+   -0.057593, 0.559062}, {1., 0., 1.}, {0.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.00033, 2.618094, 2.000003, 2.000003, 2.520014, 2.000003, 
+   2.000003}, {0.00033, 2.601753, 2., 2., 2., 2., 2.}, 
+  {0.00033, 2.6181, 2., 2., 2., 2., 2.}, {0.00033, 2.6181, 2., 2., 2., 2., 
+   2.}}, {{2.}, {-0.000417, -0.049823, 0.047052, -0.061687, 0.463622, 
+   -0.015684, 0.061687, -0.379191, -0.015684, -0.061687, 0.607807, -0.015684, 
+   0.061687, -0.379191}, {1., 0., 0.}, {0., 1.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.000417, 2.60175, 2., 2., 2.5527, 2., 2.}, 
+  {0.000418, 2.601748, 2., 2., 2., 2., 2.}, {0.000417, 2.60175, 2., 2., 2., 
+   2., 2.}, {0.000418, 2.601748, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000396, -0.053582, 0.049452, -0.06302, 0.475514, -0.013853, 
+   0.06302, -0.389234, -0.020791, -0.06302, 0.637132, -0.013853, -0.062897, 
+   0.618101}, {1., 0., 0.}, {0., 0.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.000359, 2.601749, 2., 2., 2.536279, 2., 2.}, 
+  {0.000396, 2.601748, 2., 2., 2., 2., 2.}, {0.000396, 2.60175, 2., 2., 2., 
+   2., 2.}, {0.000396, 2.60175, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.002012, -0.066935, 0.079693, 0.066241, -0.605497, -0.021495, 
+   -0.066241, 0.685308, -0.021495, 0.066241, -0.374549, -0.036704, -0.066241, 
+   0.715304}, {0.}, {}, {0.}, {0.}, {0., 1.}, {0.00141, 2.52, 2., 2., 
+   2.584895, 2., 2.}, {0.004908, 2.52, 2., 2., 2., 2.463509, 2.}, 
+  {0.002012, 2.585399, 2.000001, 2.000001, 2.000001, 2.000001, 2.}, 
+  {0.002012, 2.5854, 2., 2., 2.115877, 2., 2.}}, 
+ {{2.}, {-0.002012, -0.066935, 0.028887, 0.066241, -0.477466, -0.021495, 
+   -0.066241, 0.685308, 0.014102, 0.066241, -0.472584, -0.021495, -0.066241, 
+   0.685308}, {0.}, {}, {0.}, {0., 1.}, {0., 0.}, 
+  {0.001651, 2.5854, 2., 2., 2.596115, 2., 2.}, 
+  {0.004908, 2.52, 2., 2., 2., 2.463509, 2.}, {0.002012, 2.52, 2., 2., 
+   2.115878, 2., 2.}, {0.004908, 2.52, 2., 2., 2., 2.463509, 2.}}, 
+ {{2.}, {-0.002012, -0.066935, 0.028887, -0.066241, 0.582391, 0.014102, 
+   0.066241, -0.472584, -0.021495, -0.066241, 0.685308, -0.021495, 0.066241, 
+   -0.374549}, {0.}, {}, {0., 1.}, {0., 0.}, {0., 0.}, 
+  {0.00141, 2.520001, 2.000001, 2.000001, 2.58489, 2.000001, 2.000001}, 
+  {0.002012, 2.52, 2., 2., 2.115878, 2., 2.}, {0.004908, 2.52, 2., 2., 2., 
+   2.463509, 2.}, {0.002012, 2.520001, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000405, -0.070081, 0.043025, 0.06775, -0.520998, -0.014342, 
+   -0.06775, 0.681778, -0.014342, 0.06775, -0.402228, -0.014342, -0.06775, 
+   0.681778}, {0., 1.}, {1.}, {0., 0.}, {0., 0.}, {0., 0.}, 
+  {0.000317, 2.585399, 2., 2., 2.612413, 2., 2.}, 
+  {0.004048, 2.5527, 2., 2., 2., 2.463509, 2.}, 
+  {0.000405, 2.585391, 2., 2., 2., 2., 2.}, {0.004048, 2.5527, 2., 2., 2., 
+   2.463509, 2.}}, {{2.}, {-0.001161, -0.074623, 0.079355, 0.068595, 
+   -0.608613, -0.023711, -0.068595, 0.719631, -0.023711, 0.068595, -0.37789, 
+   -0.031932, -0.068595, 0.735738}, {0., 0.}, {1.}, {0., 0.}, {0., 0.}, 
+  {0., 0., 1.}, {0.001019, 2.52, 2., 2., 2.61793, 2., 2.}, 
+  {0.004236, 2.52, 2., 2., 2., 2.463509, 2.}, {0.001162, 2.520001, 2., 2., 
+   2., 2., 2.}, {0.001161, 2.5527, 2., 2., 2.057939, 2., 2.}}, 
+ {{2.}, {-0.001161, -0.074623, 0.019702, -0.081204, 0.740105, -0.023711, 
+   0.081204, -0.47876, -0.031932, -0.081204, 0.836608, 0.035942, 0.081204, 
+   -0.629086}, {0., 0.}, {1.}, {0., 0.}, {0., 0., 1.}, {0., 0., 0.}, 
+  {0.001084, 2.552699, 2.000001, 2.000001, 2.625659, 2.000001, 2.000001}, 
+  {0.001161, 2.52, 2., 2., 2., 2., 2.}, {0.002657, 2.52, 2., 2.463509, 
+   2.057939, 2., 2.}, {0.001162, 2.52, 2.000001, 2., 2., 2., 2.}}, 
+ {{2.}, {-0.001161, -0.074623, 0.019702, -0.068595, 0.639237, -0.031932, 
+   0.068595, -0.361784, -0.023711, -0.068595, 0.719631, 0.035942, 0.068595, 
+   -0.528217}, {0., 0.}, {1.}, {0., 0., 1.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0.001084, 2.5527, 2., 2., 2.625659, 2., 2.}, 
+  {0.001161, 2.52, 2., 2., 2.057939, 2., 2.}, {0.004236, 2.52, 2., 2.463509, 
+   2., 2., 2.}, {0.001161, 2.52, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000308, -0.090009, 0.04151, 0.073665, -0.523458, -0.013837, 
+   -0.073665, 0.755879, -0.013837, 0.073665, -0.422755, -0.013837, -0.073665, 
+   0.755879}, {0., 0., 1.}, {1., 1.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.000308, 2.53635, 2., 2., 2.650799, 2., 2.}, 
+  {0.000308, 2.5527, 2., 2., 2., 2., 2.}, {0.000308, 2.536357, 2., 2., 2., 
+   2., 2.}, {0.000308, 2.5527, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000418, -0.17025, 0.094709, 0.098535, -0.692034, -0.021455, 
+   -0.098535, 1.087114, 0.009749, 0.098535, -0.568591, -0.021455, -0.098535, 
+   1.087114}, {0., 0., 0.}, {1., 1.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.000418, 2.52, 2., 2., 2.6508, 2., 2.}, 
+  {0.000418, 2.53635, 2., 2., 2., 2., 2.}, {0.000418, 2.536343, 2., 2., 
+   2.000004, 2., 2.}, {0.000418, 2.53635, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000644, -0.172166, 0.09973, -0.099785, 0.882284, 0.014169, 
+   0.099785, -0.586728, -0.017353, -0.099785, 1.0903, 0.014169, 0.099785, 
+   -0.586728}, {0., 0.}, {1., 0.}, {0., 0., 0.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0.000644, 2.5527, 2., 2., 2.6181, 2., 2.}, {0.000644, 2.5527, 2., 2., 2., 
+   2., 2.}, {0.000644, 2.5527, 2., 2., 2., 2., 2.}, 
+  {0.000644, 2.5527, 2., 2., 2., 2., 2.}}, 
+ {{2.}, {-0.000313, -0.084789, 0.039845, -0.071708, 0.632521, -0.013282, 
+   -0.071708, 0.731624, -0.013282, -0.071708, 0.731624, -0.013282, 0.071708, 
+   -0.415701}, {0.}, {0.}, {0., 0.}, {0., 0.}, {0., 0.}, 
+  {0.000313, 2.52, 2., 2., 2.5854, 2., 2.}, {0.003624, 2.52, 2., 2., 2., 
+   2.463509, 2.}, {0.003624, 2.52, 2., 2., 2., 2.463509, 2.}, 
+  {0.000314, 2.520002, 2.000002, 2.000001, 2.000001, 2.000001, 2.000001}}, 
+ {{1.}, {-0.00272, 0.065103, -0.052337, -0.02292, 0.191326, 0.23854, 0.02292, 
+   -0.867278, -0.073933, -0.02292, 0.286871, -0.11227, 0.02292, -0.019974}, 
+  {}, {}, {}, {}, {1.}, {0.002703, 2.6508, 2., 2., 2.474335, 2., 2.}, 
+  {0.00272, 2.52, 2., 2., 2., 2., 2.}, {0.004959, 2.6508, 2., 2.463509, 2., 
+   2., 2.}, {0.002721, 2.650799, 2., 2., 2.231755, 2., 2.}}, 
+ {{1.}, {-0.00272, 0.065103, -0.052337, 0.02292, -0.17539, 0.23854, -0.02292, 
+   -0.500562, -0.11227, 0.02292, -0.019974, -0.073933, -0.02292, 0.286871}, 
+  {}, {}, {}, {1.}, {0.}, {0.002703, 2.650799, 2., 2.000001, 2.474442, 
+   2.000001, 2.}, {0.00272, 2.52, 2., 2., 2., 2., 2.}, 
+  {0.002721, 2.650799, 2., 2., 2.231755, 2., 2.}, 
+  {0.003897, 2.52, 2., 2., 2., 2.463509, 2.}}, 
+ {{1.}, {-0.00272, 0.065103, -0.052337, 0.02292, -0.175391, -0.11227, 
+   -0.02292, 0.346743, 0.23854, 0.02292, -0.867278, -0.073933, -0.02292, 
+   0.286871}, {}, {}, {1.}, {0.}, {0.}, {0.002703, 2.650799, 2., 2.000001, 
+   2.474442, 2.000001, 2.}, {0.00272, 2.6508, 2., 2., 2.231754, 2., 2.}, 
+  {0.00272, 2.52, 2., 2., 2., 2., 2.}, {0.003897, 2.52, 2., 2., 2., 2.463509, 
+   2.}}, {{1.}, {-0.004545, 0.062681, -0.026929, 0.023742, -0.242815, 
+   -0.06441, -0.023742, 0.273568, 0.176245, 0.023742, -0.72849, -0.084906, 
+   -0.023742, 0.3039}, {1.}, {}, {0.}, {0.}, {0., 1.}, 
+  {0.004424, 2.5854, 2., 2., 2.491903, 2., 2.}, 
+  {0.006469, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.004545, 2.5854, 2., 2., 2., 2., 2.}, {0.004545, 2.6508, 2., 2., 
+   2.115877, 2., 2.}}, {{1.}, {-0.004545, 0.062681, -0.026929, 0.023742, 
+   -0.242815, 0.176245, -0.023742, -0.348621, -0.084906, 0.023742, -0.075969, 
+   -0.06441, -0.023742, 0.273568}, {1.}, {}, {0.}, {0., 1.}, {0., 0.}, 
+  {0.004424, 2.5854, 2., 2., 2.491903, 2., 2.}, 
+  {0.004545, 2.5854, 2., 2., 2., 2., 2.}, {0.004545, 2.6508, 2., 2., 
+   2.115877, 2., 2.}, {0.006469, 2.585401, 2., 2.000001, 2., 2.463508, 2.}}, 
+ {{1.}, {-0.004545, 0.062681, -0.026929, 0.023742, -0.242815, -0.084906, 
+   -0.023742, 0.3039, 0.176245, 0.023742, -0.72849, -0.06441, -0.023742, 
+   0.273568}, {1.}, {}, {0., 1.}, {0., 0.}, {0., 0.}, 
+  {0.004424, 2.5854, 2., 2., 2.491903, 2., 2.}, 
+  {0.004545, 2.6508, 2., 2., 2.115877, 2., 2.}, 
+  {0.004545, 2.5854, 2., 2., 2., 2., 2.}, {0.006469, 2.585401, 2., 2.000001, 
+   2., 2.463508, 2.}}, {{1.}, {-0.000884, 0.061714, -0.014502, -0.02407, 
+   0.104941, 0.134266, 0.02407, -0.631477, -0.059882, -0.02407, 0.261947, 
+   -0.059882, -0.02407, 0.261947}, {1., 1.}, {}, {0., 0.}, {0., 0.}, 
+  {0., 0.}, {0.000796, 2.6508, 2., 2., 2.488246, 2., 2.}, 
+  {0.000884, 2.6181, 2., 2., 2., 2., 2.}, {0.003066, 2.618101, 2., 2., 2., 
+   2.463509, 2.}, {0.003066, 2.618101, 2., 2., 2., 2.463509, 2.}}, 
+ {{1.}, {-0.001974, -0.0469, 0.051237, 0.060747, -0.530637, -0.014413, 
+   -0.060747, 0.594377, -0.014413, 0.060747, -0.377571, -0.02241, -0.060747, 
+   0.608509}, {1., 0.}, {}, {0., 0.}, {0., 0.}, {0., 0., 1.}, 
+  {0.002084, 2.585663, 2.000116, 2.000116, 2.519822, 2.000113, 2.000116}, 
+  {0.005733, 2.5854, 2., 2., 2., 2.463509, 2.}, 
+  {0.001976, 2.618027, 2.000001, 2.000001, 2.000002, 2.000001, 2.000001}, 
+  {0.001974, 2.6181, 2., 2., 2.057939, 2., 2.}}, 
+ {{1.}, {-0.001974, -0.0469, 0.051237, -0.073427, 0.542756, -0.014413, 
+   0.073427, -0.479016, -0.02241, -0.073427, 0.709954, -0.014413, 0.073427, 
+   -0.479016}, {1., 0.}, {}, {0., 0.}, {0., 0., 1.}, {0., 0., 0.}, 
+  {0.001974, 2.6181, 2., 2., 2.52, 2., 2.}, {0.001974, 2.5854, 2., 2., 2., 
+   2., 2.}, {0.004138, 2.5854, 2., 2., 2.057939, 2.463509, 2.}, 
+  {0.001974, 2.585401, 2., 2., 2., 2., 2.}}, 
+ {{1.}, {-0.001974, -0.0469, 0.051237, -0.060747, 0.44131200000000004, 
+   -0.02241, 0.060747, -0.36344, -0.014413, -0.060747, 0.594377, -0.014413, 
+   0.060747, -0.377571}, {1., 0.}, {}, {0., 0., 1.}, {0., 0., 0.}, 
+  {0., 0., 0.}, {0.002165, 2.585453, 2.000636, 2.000639, 2.51972, 2.000635, 
+   2.000606}, {0.001975, 2.585404, 2.000001, 2.000001, 2.05794, 2.000001, 
+   2.000001}, {0.001974, 2.6181, 2., 2., 2., 2., 2.}, 
+  {0.001975, 2.585402, 2., 2., 2., 2., 2.}}, 
+ {{1.}, {-0.00033, -0.036939, 0.050064, 0.057593, -0.523604, -0.016688, 
+   -0.057593, 0.559062, -0.016688, 0.057593, -0.362427, -0.016688, -0.057593, 
+   0.559062}, {1., 0., 1.}, {}, {0., 0., 0.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0.000403, 2.609586, 2.000023, 2.00002, 2.519733, 2.000019, 2.000024}, 
+  {0.00033, 2.6181, 2., 2., 2., 2., 2.}, {0.00033, 2.601753, 2., 2., 2., 2., 
+   2.}, {0.00033, 2.6181, 2., 2., 2., 2., 2.}}, 
+ {{1.}, {-0.000886, -0.177145, 0.151334, -0.103308, 0.774954, 0.041584, 
+   0.103308, -0.677721, 0.00995, -0.103308, 1.057518, 0.041584, 0.103308, 
+   -0.677721}, {1., 0., 0.}, {}, {0., 0., 0.}, {0., 0., 0.}, {0., 0., 0.}, 
+  {0.000886, 2.5854, 2., 2., 2.52, 2., 2.}, {0.000887, 2.601712, 2.000001, 
+   2.000001, 2.000015, 2.000001, 2.000001}, {0.000886, 2.601749, 2., 2., 2., 
+   2.000001, 2.}, {0.000887, 2.601712, 2.000001, 2.000001, 2.000015, 
+   2.000001, 2.000001}}, {{1.}, {-0.001328, -0.121189, 0.06473, -0.084657, 
+   0.741383, -0.016252, 0.084657, -0.45858, -0.022099, -0.084657, 0.911046, 
+   -0.016252, 0.084657, -0.45858}, {0.}, {}, {0.}, {0.}, {0.}, 
+  {0.001328, 2.52, 2., 2., 2.52, 2., 2.}, {0.001328, 2.5854, 2., 2., 2., 2., 
+   2.}, {0.006318, 2.52, 2., 2., 2., 2.463509, 2.}, 
+  {0.001328, 2.5854, 2., 2., 2., 2., 2.}}}
+
+*)</c>
+
+
+
+<c>(* test that the data covers the entire 13-dimensional domain of octahedra *)</c>
+
+<k>let</k> <d s=72>get_cover</d> i =
+  <k>let</k> v = List.rev  <k>in</k>
+  <k>let</k> r = <a s=25>map</a> (<k>fun</k> t -&gt; (<a href="#L1115">v</a> t.branch1,<a href="#L1115">v</a> t.branch2,<a href="#L1115">v</a> t.branch3,<a href="#L1115">v</a> t.branch4,<a href="#L1115">v</a> t.branch5)) (<a s=73>filter</a> (<k>fun</k> t -&gt; t.caseno =<a href="#L1114">i</a> ) <a s=1>records</a>) <k>in</k> <a href="#L1116">r</a>;;
+
+<k>let</k> <d s=74>check</d> ((r1,r2,r3,r4,r5),(s1,s2,s3,s4,s5)) =  
+  not(<a href="#L1118">r1</a>=[]) &amp;&amp; not(<a href="#L1118">s1</a>=[]) &amp;&amp;
+  not(<a s=75>hd</a> <a href="#L1118">r1</a> = <a s=75>hd</a> <a href="#L1118">s1</a>) &amp;&amp; (<a s=76>tl</a> <a href="#L1118">r1</a> = <a s=76>tl</a> <a href="#L1118">s1</a>) &amp;&amp; 
+   (<a href="#L1118">r2</a> = <a href="#L1118">s2</a>) &amp;&amp; (<a href="#L1118">r3</a> = <a href="#L1118">s3</a>) &amp;&amp; (<a href="#L1118">r4</a>=<a href="#L1118">s4</a>) &amp;&amp;(<a href="#L1118">r5</a>=<a href="#L1118">s5</a>);;
+
+<k>let</k> <d s=5>combine</d> 
+   ((r1,r2,r3,r4,r5),(s1,s2,s3,s4,s5))=
+      <k>if</k> <m c=12>check</m>((<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>),(<a href="#L1124">s1</a>,<a href="#L1124">s2</a>,<a href="#L1124">s3</a>,<a href="#L1124">s4</a>,<a href="#L1124">s5</a>)) 
+      <k>then</k> (<a s=75>hd</a> <a href="#L1124">r1</a> &lt; <a s=75>hd</a> <a href="#L1124">s1</a>,0),(<a s=76>tl</a> <a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>)
+      <k>else</k> <k>if</k> <m c=12>check</m>((<a href="#L1124">r2</a>,<a href="#L1124">r1</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>),(<a href="#L1124">s2</a>,<a href="#L1124">s1</a>,<a href="#L1124">s3</a>,<a href="#L1124">s4</a>,<a href="#L1124">s5</a>)) 
+      <k>then</k> (<a s=75>hd</a> <a href="#L1124">r2</a> &lt; <a s=75>hd</a> <a href="#L1124">s2</a>,1),(<a href="#L1124">r1</a>,<a s=76>tl</a> <a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>)
+      <k>else</k> <k>if</k> <m c=12>check</m>((<a href="#L1124">r3</a>,<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>),(<a href="#L1124">s3</a>,<a href="#L1124">s1</a>,<a href="#L1124">s2</a>,<a href="#L1124">s4</a>,<a href="#L1124">s5</a>)) 
+      <k>then</k> (<a s=75>hd</a> <a href="#L1124">r3</a> &lt; <a s=75>hd</a> <a href="#L1124">s3</a>,2),(<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a s=76>tl</a> <a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a href="#L1124">r5</a>)
+      <k>else</k> <k>if</k> <m c=12>check</m>((<a href="#L1124">r4</a>,<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r5</a>),(<a href="#L1124">s4</a>,<a href="#L1124">s1</a>,<a href="#L1124">s2</a>,<a href="#L1124">s3</a>,<a href="#L1124">s5</a>)) 
+      <k>then</k> (<a s=75>hd</a> <a href="#L1124">r4</a> &lt; <a s=75>hd</a> <a href="#L1124">s4</a>,3),(<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a s=76>tl</a> <a href="#L1124">r4</a>,<a href="#L1124">r5</a>)
+      <k>else</k> <k>if</k> <m c=12>check</m>((<a href="#L1124">r5</a>,<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>),(<a href="#L1124">s5</a>,<a href="#L1124">s1</a>,<a href="#L1124">s2</a>,<a href="#L1124">s3</a>,<a href="#L1124">s4</a>)) 
+      <k>then</k> (<a s=75>hd</a> <a href="#L1124">r5</a> &lt; <a s=75>hd</a> <a href="#L1124">s5</a>,4),(<a href="#L1124">r1</a>,<a href="#L1124">r2</a>,<a href="#L1124">r3</a>,<a href="#L1124">r4</a>,<a s=76>tl</a> <a href="#L1124">r5</a>)
+      <k>else</k> failwith <g>"combine"</g>;;
+
+<k>let</k> <k>rec</k> <d s=78>combine_l</d> = <k>function</k>
+   [] -&gt; []
+  | [a] -&gt; [<a href="#L1139">a</a>]
+  | a::b::cs -&gt; <k>try</k> (snd(<m c=0>combine</m> (<a href="#L1140">a</a>,<a href="#L1140">b</a>))) :: <a href="#L1140">cs</a> <k>with</k> Failure _ -&gt; <a s=79>a</a>:: (<a s=78>combine_l</a> (<a s=80>b</a>::<m c=13>cs</m>));;
+
+<k>let</k> <k>rec</k> <d s=84>combine_r</d> x= 
+  <k>let</k> y = <a s=78>combine_l</a> <a href="#L1142">x</a> <k>in</k>
+   <k>if</k> (<a href="#L1143">y</a> = <a href="#L1142">x</a>) <k>then</k> <a href="#L1142">x</a> <k>else</k> <a s=84>combine_r</a> <a href="#L1143">y</a>;;
+
+<k>let</k> <d s=3>domain_cover_calculation</d> = ([[([],[],[],[],[])]] = 
+   <a s=85>Flyspeck_lib</a>.<a s=86>nub</a>(<a s=25>map</a> (<k>fun</k> t -&gt; <a s=84>combine_r</a> (<a s=72>get_cover</a> <a href="#L1147">t</a>)) ( 1 <a s=87>--</a> 4) ));;
+
+<c>(* for testing in cfsqp:
+
+let exec case r = 
+  let d = List.nth records r in
+  let f =  mk_ineq case d in
+   execute_cfsqp { ineq = f; id = "TEST"; tags = []; doc = ""; };;
+
+*)</c>
+
+
+<k>end</k>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[233,""],[493,"../../../hol-light/lib.ml.html"],[119,"../general/sphere.hl.html"],[477,"../../../hol-light/fusion.ml.html"],[474,"../../../hol-light/drule.ml.html"],[463,"../../../hol-light/basics.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[506,"../../../hol-light/printer.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[285,"../packing/pack_defs.hl.html"],[503,"../../../hol-light/pair.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[502,"../../../hol-light/nums.ml.html"],[459,"../../../hol-light/Multivariate/transcendentals.ml.html"],[504,"../../../hol-light/parser.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[41,"../../formal_lp/hypermap/main/test6.hl.html"],[42,"../../formal_lp/hypermap/main/test_hard.hl.html"],[108,"../general/flyspeck_lib.hl.html"]];window.HOLDOC_SYMBOLS=[[0,32,0],[0,542,16],[0,256,14],[0,1146,22],[1,679,107],[0,1123,19],[2,14,0],[0,131,1],[2,31,4],[3,423,43],[3,492,52],[4,61,6],[0,133,2],[5,106,12],[6,31,10],[5,366,59],[7,749,71],[0,137,3],[6,9,0],[6,49,18],[0,142,4],[6,14,4],[0,145,5],[6,18,5],[0,147,6],[1,48,12],[0,177,7],[8,87,568],[9,397,242],[8,130,572],[10,146,271],[11,54,373],[2,203,290],[12,147,89],[2,515,388],[12,132,86],[2,529,394],[12,153,92],[0,181,8],[0,191,9],[2,649,422],[2,651,423],[3,269,27],[0,196,10],[2,28,256],[13,68,70],[13,71,71],[2,566,402],[2,523,391],[12,151,91],[9,1783,261],[11,62,375],[8,105,570],[10,49,270],[14,2659,1253],[2,614,412],[2,159,279],[8,84,567],[9,1773,258],[10,285,276],[0,210,11],[15,238,27],[5,102,10],[0,235,12],[16,1182,781],[8,78,565],[9,1767,256],[10,278,274],[0,247,13],[0,265,15],[8,95,569],[14,2656,1252],[0,1114,17],[1,215,38],[0,1118,18],[1,38,10],[1,43,11],[1,95,20],[0,1137,20],[17,76,12],[18,982,124],[19,33,8],[19,43,13],[20,397,37],[0,1142,21],[21,17,0],[21,27,2],[1,188,33]];window.HOLDOC_SETS=[[4,5],[27,28],[29,30,31],[32,33],[34,35],[36,37],[48,49],[50,51],[52,53,54],[57,58,59],[65,66,67],[70,71],[74,77],[81,82,83]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.defs(125,[["module","Theorem_digest","","text_formalization/general/theorem_digest_empty.hl:1"],["value","Theorem_digest.digest_list_extern","","text_formalization/general/theorem_digest_empty.hl:3"]]);

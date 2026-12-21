@@ -1,0 +1,1 @@
+HOLDOC.shard("ew",[["EWITKLU","Trigonometry.EWITKLU","value","src/text_formalization/trigonometry/trig3.hl.html#L118","text_formalization/trigonometry/trig3.hl"],["EWYBJUA","Leaf_cell.EWYBJUA","value","src/text_formalization/packing/leaf_cell.hl.html#L4216","text_formalization/packing/leaf_cell.hl"]]);

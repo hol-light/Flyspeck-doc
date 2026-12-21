@@ -1,0 +1,1 @@
+HOLDOC.shard("sz",[["SZIPOAS","Cdtetat_tame.SZIPOAS","theorem","src/text_formalization/tame/CDTETAT.hl.html#L306","text_formalization/tame/CDTETAT.hl"],["SZIPOAS_concl","Tame_concl.SZIPOAS_concl","term","src/text_formalization/tame/tame_concl.hl.html#L83","text_formalization/tame/tame_concl.hl"]]);

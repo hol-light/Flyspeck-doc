@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/nonlinear/function_list.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/nonlinear/function_list.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/nonlinear/function_list.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-module"><a href="#L14" title="Function_list">Function_list</a></li>
+<li class="k-value"><a href="#L16" title="Function_list.function_list">function_list</a></li>
+<li class="k-value"><a href="#L358" title="Function_list.functions">functions</a></li>
+<li class="k-value"><a href="#L360" title="Function_list.function_remove">function_remove</a></li>
+<li class="k-value"><a href="#L364" title="Function_list.function_add">function_add</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="optimize.hl.html">text_formalization/nonlinear/optimize.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../../informal_code/build/auto_lib.hl.html">informal_code/build/auto_lib.hl</a></li><li><a href="merge_ineq.hl.html">text_formalization/nonlinear/merge_ineq.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="369"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                             *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Chapter: nonlinear inequalities                                           *)</c>
+<c>(* Author:  Thomas Hales      *)</c>
+<c>(* Date: 2013-05-16                                                          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(*
+
+Initialize the set of functions that are generated in interval calculations
+
+*)</c>
+<k>module</k> <d s=0>Function_list</d> = <k>struct</k>
+
+<k>let</k>    <d s=1>function_list</d>  = ref
+  [
+    <c>(* constants *)</c>
+    <a s=2>Float</a>.<a s=3>pi_atn</a>;
+    <a s=4>Functional_equation</a>.<a s=5>cos797</a>;
+   <a s=6>Sphere</a>.<a s=7>h0</a>;
+   <a s=6>Sphere</a>.<a s=8>hplus</a>;
+    <a s=6>Sphere</a>.<a s=9>sqrt3</a>;
+    <a s=6>Sphere</a>.<a s=10>sqrt8</a>;
+    <a s=6>Sphere</a>.<a s=11>sol0</a>;
+    <a s=6>Sphere</a>.<a s=12>tau0</a>;
+    <a s=6>Sphere</a>.<a s=13>mm1</a>;
+    <a s=6>Sphere</a>.<a s=14>mm2</a>;
+    <a s=4>Functional_equation</a>.<a s=15>rh0</a>;
+    <a s=16>SYM</a> <a s=17>Nonlinear_lemma</a>.<a s=18>sol0_over_pi_EQ_const1</a>;
+    <c>(* single variable *)</c>
+    <a s=6>Sphere</a>.<a s=19>gchi</a>;
+    <a s=6>Sphere</a>.<a s=20>matan</a>;
+    <a s=6>Sphere</a>.<a s=21>lfun</a>;
+    <a s=6>Sphere</a>.<a s=22>flat_term</a>;
+    <a s=17>Nonlinear_lemma</a>.<a s=23>rho_alt</a>;
+<c>(* deprecated 2013-08-17
+    Sphere.sqn;
+*)</c>
+    <a s=24>REWRITE_RULE</a>[<a s=6>Sphere</a>.<a s=22>flat_term</a>] <a s=6>Sphere</a>.<a s=25>flat_term_x</a>;
+  <c>(* 3 vars *)</c>
+    <a s=17>Nonlinear_lemma</a>.<a s=26>quad_root_plus_curry</a>;
+   <a s=6>Sphere</a>.<a s=27>ups_x</a>;
+   <a s=6>Sphere</a>.<a s=28>eta_x</a>;
+   <a s=6>Sphere</a>.<a s=29>arclength</a>;
+   <a s=6>Sphere</a>.<a s=30>arc_hhn</a>;
+    <c>(* general 6 *)</c>
+   <a s=4>Functional_equation</a>.<a s=31>scalar6</a>;
+   <a s=4>Functional_equation</a>.<a s=32>promote1_to_6</a>;
+   <a s=4>Functional_equation</a>.<a s=33>promote3_to_6</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=34>unit6</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=35>proj_x1</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=36>proj_x2</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=37>proj_x3</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=38>proj_x4</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=39>proj_x5</a>;
+   <a s=17>Nonlinear_lemma</a>.<a s=40>proj_x6</a>;
+   <a s=4>Functional_equation</a>.<a s=41>compose6</a>;
+   <a s=4>Functional_equation</a>.<a s=42>functional_rotate2</a>;
+   <a s=4>Functional_equation</a>.<a s=43>functional_rotate3</a>;
+   <a s=4>Functional_equation</a>.<a s=44>functional_rotate4</a>;
+   <a s=4>Functional_equation</a>.<a s=45>functional_rotate5</a>;
+   <a s=4>Functional_equation</a>.<a s=46>functional_rotate6</a>;
+   <a s=4>Functional_equation</a>.<a s=47>proj_y1</a>;
+   <a s=4>Functional_equation</a>.<a s=48>functional_proj_y2</a>;
+   <a s=4>Functional_equation</a>.<a s=49>functional_proj_y3</a>;
+   <a s=4>Functional_equation</a>.<a s=50>functional_proj_y4</a>;
+   <a s=4>Functional_equation</a>.<a s=51>functional_proj_y5</a>;
+   <a s=4>Functional_equation</a>.<a s=52>functional_proj_y6</a>;
+   <a s=6>Sphere</a>.<a s=53>delta_x</a>;
+   <a s=6>Sphere</a>.<a s=54>delta_y</a>;
+   <a s=6>Sphere</a>.<a s=55>delta_x4</a>;
+   <a s=6>Sphere</a>.<a s=56>dih_x</a>;
+<c>(*   Sphere.sol_x; *)</c>
+   <a s=6>Sphere</a>.<a s=57>dih_y</a>;
+   <a s=6>Sphere</a>.<a s=58>sol_y</a>;
+   <a s=6>Sphere</a>.<a s=59>rho_x</a>;
+   <a s=6>Sphere</a>.<a s=60>rad2_x</a>;
+   <a s=4>Functional_equation</a>.<a s=61>uni</a>;
+   <a s=4>Functional_equation</a>.<a s=62>constant6</a>;
+   <a s=4>Functional_equation</a>.<a s=63>two6</a>;
+   <a s=4>Functional_equation</a>.<a s=64>zero6</a>;
+   <a s=4>Functional_equation</a>.<a s=65>four6</a>;
+   <a s=4>Functional_equation</a>.<a s=66>dummy6</a>;
+   <a s=4>Functional_equation</a>.<a s=67>add6</a>;
+   <a s=4>Functional_equation</a>.<a s=68>sub6</a>;
+   <a s=4>Functional_equation</a>.<a s=69>mul6</a>;
+   <a s=4>Functional_equation</a>.<a s=70>div6</a>;
+   <a s=4>Functional_equation</a>.<a s=71>mk_126</a>;
+   <a s=4>Functional_equation</a>.<a s=72>mk_135</a>;
+   <a s=4>Functional_equation</a>.<a s=73>mk_456</a>;
+   <a s=4>Functional_equation</a>.<a s=74>rotate126</a>;
+ <c>(* by hand:  Functional_equation.domain6; *)</c>
+<c>(* deprecated:
+   Functional_equation.rotate234;
+   Functional_equation.rotate345;
+   *)</c>
+   <a s=4>Functional_equation</a>.<a s=75>functional_norm2hh_x</a>;
+<a s=4>Functional_equation</a>.<a s=76>functional_eta2_126</a>;
+<a s=4>Functional_equation</a>.<a s=77>functional_x1_delta_x</a>;
+<a s=4>Functional_equation</a>.<a s=78>functional_delta4_squared_x</a>;
+<a s=4>Functional_equation</a>.<a s=79>functional_vol_x</a>;
+<a s=4>Functional_equation</a>.<a s=80>functional_dih2_x</a>;
+<a s=4>Functional_equation</a>.<a s=81>functional_dih3_x</a>;
+<a s=4>Functional_equation</a>.<a s=82>functional_dih4_x</a>;
+<a s=4>Functional_equation</a>.<a s=83>functional_dih5_x</a>;
+<a s=4>Functional_equation</a>.<a s=84>functional_dih6_x</a>;
+<a s=4>Functional_equation</a>.<a s=85>functional_sol_x</a>;
+<a s=4>Functional_equation</a>.<a s=86>functional_lfun_y1</a>;
+<a s=4>Functional_equation</a>.<a s=87>functional_ldih_x</a>;
+<a s=4>Functional_equation</a>.<a s=88>functional_ldih2_x</a>;
+<a s=4>Functional_equation</a>.<a s=89>functional_ldih3_x</a>;
+<a s=4>Functional_equation</a>.<a s=90>functional_ldih6_x</a>;
+<a s=4>Functional_equation</a>.<a s=91>functional_eulerA_x</a>;
+<a s=4>Functional_equation</a>.<a s=92>functional_gchi1_x</a>;
+<a s=4>Functional_equation</a>.<a s=93>functional_gchi2_x</a>;
+<a s=4>Functional_equation</a>.<a s=94>functional_gchi3_x</a>;
+<a s=4>Functional_equation</a>.<a s=95>functional_gchi4_x</a>;
+<a s=4>Functional_equation</a>.<a s=96>functional_gchi5_x</a>;
+<a s=4>Functional_equation</a>.<a s=97>functional_gchi6_x</a>;
+<a s=6>Sphere</a>.<a s=98>bump</a>;
+<a s=17>Nonlinear_lemma</a>.<a s=99>halfbump_x</a>;
+<a s=4>Functional_equation</a>.<a s=100>functional_halfbump_x1</a>;
+<a s=4>Functional_equation</a>.<a s=101>functional_halfbump_x4</a>;
+<a s=4>Functional_equation</a>.<a s=102>functional_eta2_135</a>;
+<a s=4>Functional_equation</a>.<a s=103>functional_eta2_456</a>;
+<a s=4>Functional_equation</a>.<a s=104>functional_vol3_x_sqrt</a>;
+<a s=4>Functional_equation</a>.<a s=105>functional_vol3f_x_lfun</a>;
+<a s=4>Functional_equation</a>.<a s=106>functional_vol3f_x_sqrt2_lmplus</a>;
+<a s=4>Functional_equation</a>.<a s=107>functional_asn797k</a>;
+<a s=4>Functional_equation</a>.<a s=108>functional_asnFnhk</a>;
+<a s=4>Functional_equation</a>.<a s=109>functional_acs_sqrt_x1_d4</a>;
+<a s=4>Functional_equation</a>.<a s=110>functional_acs_sqrt_x2_d4</a>;
+<a s=4>Functional_equation</a>.<a s=111>functional_arclength_x_123</a>;
+<a s=4>Functional_equation</a>.<a s=112>functional_sol_euler_x_divsqrtdelta</a>;
+<a s=4>Functional_equation</a>.<a s=113>functional_sol246_euler_x_div_sqrtdelta</a>;
+<a s=4>Functional_equation</a>.<a s=114>functional_sol345_euler_x_div_sqrtdelta</a>;
+<a s=4>Functional_equation</a>.<a s=115>functional_sol156_euler_x_div_sqrtdelta</a>;
+<a s=4>Functional_equation</a>.<a s=116>functional_dih_x_div_sqrtdelta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=117>functional_dih3_x_div_sqrtdelta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=118>functional_dih4_x_div_sqrtdelta_posbranch</a>;
+
+<a s=4>Functional_equation</a>.<a s=119>functional_rhazim_x</a>;
+<a s=4>Functional_equation</a>.<a s=120>functional_rhazim2_x</a>;
+<a s=4>Functional_equation</a>.<a s=121>functional_rhazim3_x</a>;
+<a s=4>Functional_equation</a>.<a s=122>functional_taum_x</a>;
+<a s=4>Functional_equation</a>.<a s=123>functional_ldih_x_div_sqrtdelta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=124>functional_ldih2_x_div_sqrtdelta_posbranch</a>; 
+<a s=4>Functional_equation</a>.<a s=125>functional_ldih3_x_div_sqrtdelta_posbranch</a>; 
+<a s=4>Functional_equation</a>.<a s=126>functional_ldih5_x_div_sqrtdelta_posbranch</a>; 
+<a s=4>Functional_equation</a>.<a s=127>functional_ldih6_x_div_sqrtdelta_posbranch</a>; 
+<a s=4>Functional_equation</a>.<a s=128>functional_arclength_x1</a>;
+<a s=4>Functional_equation</a>.<a s=129>functional_arclength_x2</a>;
+<a s=4>Functional_equation</a>.<a s=130>functional_delta_126_x</a>;
+<a s=4>Functional_equation</a>.<a s=131>functional_delta_234_x</a>;
+<a s=4>Functional_equation</a>.<a s=132>functional_delta_135_x</a>;
+<a s=4>Functional_equation</a>.<a s=133>functional_rhazim_x_div_sqrt_delta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=134>functional_rhazim2_x_div_sqrt_delta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=135>functional_rhazim3_x_div_sqrt_delta_posbranch</a>;
+<a s=4>Functional_equation</a>.<a s=136>functional_tau_residual</a>;
+<a s=4>Functional_equation</a>.<a s=137>h0cut</a>;
+<c>(* Functional_equation.gamma2_x_div_azim;  deprecated =gamma2= *)</c>
+<a s=138>Nonlin_def</a>.<a s=139>gamma2_x_div_azim_v2</a>;
+  <c>(* Functional_equation.gamma2_x1_div_a;  deprecated =gamma2= *)</c>
+<a s=138>Nonlin_def</a>.<a s=140>gamma2_x1_div_a_v2</a>;
+<a s=4>Functional_equation</a>.<a s=141>gamma3f_x_div_sqrtdelta_alt</a>;
+<a s=4>Functional_equation</a>.<a s=142>vol3f_456</a>;
+<a s=4>Functional_equation</a>.<a s=143>gamma3_x</a>;
+<a s=4>Functional_equation</a>.<a s=144>gamma23_full8_x</a>;
+<a s=4>Functional_equation</a>.<a s=145>gamma23_keep135_x</a>;
+<a s=6>Sphere</a>.<a s=146>num1</a>;
+<a s=4>Functional_equation</a>.<a s=147>functional_dnum1</a>;
+<c>(* added 2013-05-13 *)</c>
+<a s=4>Functional_equation</a>.<a s=148>functional_delta_x1</a>;<a s=138>Nonlin_def</a>.<a s=149>mu6_x</a>;<a s=4>Functional_equation</a>.<a s=150>taud_x_ALT</a>;
+<a s=138>Nonlin_def</a>.<a s=151>taud_D2_num_x</a>;<a s=138>Nonlin_def</a>.<a s=152>taud_D1_num_x</a>;
+<a s=4>Functional_equation</a>.<a s=153>functional_mud_135_x</a>;<a s=4>Functional_equation</a>.<a s=154>functional_mud_126_x</a>;
+<a s=4>Functional_equation</a>.<a s=155>functional_mud_234_x</a>;<a s=138>Nonlin_def</a>.<a s=156>mudLs_234_x</a>;<a s=138>Nonlin_def</a>.<a s=157>mudLs_126_x</a>;
+<a s=138>Nonlin_def</a>.<a s=158>mudLs_135_x</a>;
+<a s=138>Nonlin_def</a>.<a s=159>ups_126</a>;
+<a s=4>Functional_equation</a>.<a s=160>functional_edge2_126_x</a>;<a s=4>Functional_equation</a>.<a s=161>functional_edge2_135_x</a>;
+<a s=4>Functional_equation</a>.<a s=162>functional_edge2_234_x</a>;
+<a s=138>Nonlin_def</a>.<a s=163>flat_term2_126_x</a>;<a s=138>Nonlin_def</a>.<a s=164>flat_term2_135_x</a>;<a s=138>Nonlin_def</a>.<a s=165>flat_term2_234_x</a>;
+<a s=4>Functional_equation</a>.<a s=166>functional_ups_126</a>;
+<c>(* added 2014-06-28 *)</c>
+<a s=4>Functional_equation</a>.<a s=167>functional_ups234_x</a>;
+<a s=4>Functional_equation</a>.<a s=168>functional_deltaL_x</a>;
+<a s=4>Functional_equation</a>.<a s=169>functional_deltaL_x4</a>;
+<a s=4>Functional_equation</a>.<a s=170>functional_cayleytr6u</a>;
+<a s=4>Functional_equation</a>.<a s=171>functional_cayleyR6u</a>;
+   ];;
+
+<c>(*
+
+(* Test code to determine which functions are actually used.
+  The list of rewrites are more accurate than the function list above in what is
+  acutally used.
+ *)
+
+
+flyspeck_needs "nonlinear/prep.hl";;
+#print_length 100;;
+let suppress = Print_types.suppress;;
+
+(* univariate functions *)
+map suppress ["matan";"acs";"asn";"sin";"pow2";"sqrt";];;
+(* constants *)
+map suppress ["cos797";"sqrt3";"pi";"hminus";"hplus";"h0";"const1";"mm1";"mm2";"sqrt8";"sol0"];;
+(* functional constants and operators *)
+map suppress ["two6";"dummy6"];;
+map suppress ["add6";"mul6";"compose6";"proj_x1";"proj_x2";"proj_x3";"proj_x4"];;
+map suppress ["proj_x5"; "proj_x6"; "proj_y1"; "scalar6"; "sub6"];;
+map suppress ["sqrt_x1";"sqrt_x2";"sqrt_x3";"sqrt_x4";"sqrt_x5";"sqrt_x6"];;
+map suppress ["unit6";"constant6";"uni"];;
+map suppress ["div6";"zero6";"promote1_to_6"];;  
+(* Lib.h univariate *)
+map suppress ["flat_term_x";"gamma2_x1_div_a_v2";"lfun";"halfbump_x";"rho";];;
+(* Lib.h multivariate *)
+map suppress ["delta_x";"delta_x4";"sol_x";"rad2_x";"eta2_126";"ups_126";"dih_x"];;
+
+let const_types i = setify (map fst (Print_types.get_const_types i));;
+
+let h1 = 
+  let p1 = !Prep.prep_ineqs in
+  let i1 = map (fun t -&gt; t.ineq) p1 in
+      fun k-&gt; (ASSUME (snd(strip_forall (List.nth i1 k))));;
+
+(* ignore domain6 constraints *)
+
+let domain6_assum = prove_by_refinement(
+  `!h g f. domain6 h f g ==&gt; (F ==&gt; (f = g))`,
+  (* {{{ proof *)
+  [
+  MESON_TAC[]
+  ]);;
+  (* }}} *)
+
+  let strip_domain6 thm = 
+    try 
+      UNDISCH (MATCH_MP domain6_assum (SPEC_ALL thm))
+    with Failure _ -&gt; thm;;
+
+  let rewrite_to_cpp_library_functions = map strip_domain6 [
+Sphere.ineq;
+    Sphere.gchi;
+   Functional_equation.uni;
+Functional_equation.functional_vol_x;
+Functional_equation.functional_dih2_x;
+Functional_equation.functional_dih3_x;
+Functional_equation.functional_dih4_x;
+Functional_equation.functional_dih5_x;
+Functional_equation.functional_dih6_x;
+Functional_equation.functional_gchi1_x;
+Functional_equation.functional_gchi2_x;
+Functional_equation.functional_gchi3_x;
+Functional_equation.functional_gchi4_x;
+Functional_equation.functional_gchi5_x;
+Functional_equation.functional_gchi6_x;
+Functional_equation.functional_ldih2_x;
+Functional_equation.functional_ldih3_x;
+Functional_equation.functional_eulerA_x;
+Functional_equation.functional_sol156_euler_x_div_sqrtdelta;
+Functional_equation.functional_sol246_euler_x_div_sqrtdelta;
+Functional_equation.functional_sol345_euler_x_div_sqrtdelta;
+   Functional_equation.add6;
+   Functional_equation.sub6;
+   Functional_equation.mul6;
+   Functional_equation.div6;
+   Functional_equation.mk_126;
+   Functional_equation.mk_135;
+   Functional_equation.mk_456;
+   Nonlinear_lemma.proj_x1;
+   Nonlinear_lemma.proj_x2;
+   Nonlinear_lemma.proj_x3;
+   Nonlinear_lemma.proj_x4;
+   Nonlinear_lemma.proj_x5;
+   Nonlinear_lemma.proj_x6;
+   Functional_equation.compose6;
+   Functional_equation.functional_rotate2;
+   Functional_equation.functional_rotate3;
+   Functional_equation.functional_rotate4;
+   Functional_equation.functional_rotate5;
+   Functional_equation.functional_rotate6;
+   Functional_equation.proj_y1;
+   Functional_equation.functional_proj_y2;
+   Functional_equation.functional_proj_y3;
+   Functional_equation.functional_proj_y4;
+   Functional_equation.functional_proj_y5;
+   Functional_equation.functional_proj_y6;
+Functional_equation.functional_delta_126_x;
+Functional_equation.functional_delta_234_x;
+Functional_equation.functional_delta_135_x;
+Nonlin_def.flat_term2_135_x;Nonlin_def.flat_term2_234_x;
+Functional_equation.functional_mud_135_x;Functional_equation.functional_mud_126_x;
+Functional_equation.functional_mud_234_x;
+Functional_equation.functional_ldih2_x_div_sqrtdelta_posbranch; 
+Functional_equation.functional_ldih3_x_div_sqrtdelta_posbranch; 
+Functional_equation.functional_ldih5_x_div_sqrtdelta_posbranch; 
+Functional_equation.functional_ldih6_x_div_sqrtdelta_posbranch; 
+   Sphere.delta_x;
+Functional_equation.functional_ldih_x_div_sqrtdelta_posbranch;
+Functional_equation.functional_sol_euler_x_divsqrtdelta;
+Functional_equation.functional_dih_x_div_sqrtdelta_posbranch;
+Functional_equation.functional_rhazim_x;
+Functional_equation.functional_rhazim2_x;
+Functional_equation.functional_rhazim3_x;
+    Functional_equation.rh0;
+Functional_equation.functional_delta4_squared_x;
+Functional_equation.functional_x1_delta_x;
+Functional_equation.functional_tau_residual;
+Nonlin_def.mu6_x;Functional_equation.taud_x_ALT;
+Nonlin_def.taud_D2_num_x;Nonlin_def.taud_D1_num_x;
+Functional_equation.functional_edge2_126_x;Functional_equation.functional_edge2_135_x;
+Functional_equation.functional_edge2_234_x;
+Nonlin_def.flat_term2_126_x;Nonlin_def.flat_term2_135_x;Nonlin_def.flat_term2_234_x;
+Functional_equation.functional_delta_x1;
+    REWRITE_RULE[Sphere.flat_term] Sphere.flat_term_x;
+Functional_equation.functional_rhazim_x_div_sqrt_delta_posbranch;
+Functional_equation.functional_rhazim2_x_div_sqrt_delta_posbranch;
+Functional_equation.functional_rhazim3_x_div_sqrt_delta_posbranch;
+Nonlin_def.mudLs_234_x;Nonlin_def.mudLs_126_x;
+Nonlin_def.mudLs_135_x;
+Functional_equation.functional_taum_x;
+Functional_equation.functional_dnum1;
+Nonlinear_lemma.halfbump_x;
+Functional_equation.functional_halfbump_x1;
+Functional_equation.functional_halfbump_x4;
+Functional_equation.functional_asn797k;
+Functional_equation.functional_asnFnhk;
+Functional_equation.functional_acs_sqrt_x1_d4;
+   Sphere.arc_hhn;
+Functional_equation.functional_arclength_x1;
+REWRITE_RULE[LET_DEF;LET_END_DEF] Functional_equation.functional_arclength_x_123;
+Functional_equation.vol3f_456;
+Functional_equation.functional_vol3_x_sqrt;
+Functional_equation.functional_vol3f_x_sqrt2_lmplus;
+Functional_equation.functional_vol3f_x_lfun;
+Functional_equation.functional_eta2_135;
+Functional_equation.functional_eta2_456;
+Functional_equation.gamma3_x;
+Functional_equation.gamma23_full8_x;
+Functional_equation.gamma23_keep135_x;
+Functional_equation.gamma3f_x_div_sqrtdelta_alt;
+Functional_equation.functional_dih4_x_div_sqrtdelta_posbranch;
+Functional_equation.functional_ldih6_x;
+Functional_equation.functional_ldih_x;
+   Functional_equation.functional_norm2hh_x;
+    ];;
+
+  let test k = 
+    let u = REWRITE_RULE rewrite_to_cpp_library_functions
+     (h1 k) in
+       (concl u);;
+
+let cons = (map (const_types o test) (0--(List.length !Prep.prep_ineqs - 1)));;
+let nubcons = Flyspeck_lib.nub cons;;
+*)</c>
+
+  <k>let</k> <d s=172>functions</d>() = (!<a s=1>function_list</a>);;
+
+  <k>let</k> <d s=173>function_remove</d> thm = 
+    <k>let</k> _ = (<a s=1>function_list</a>:= (<a s=174>filter</a> (<k>fun</k> t -&gt; not(<a href="#L361">t</a> = <a href="#L360">thm</a>)) !<a s=1>function_list</a>)) <k>in</k>
+      ();;
+
+  <k>let</k> <d s=175>function_add</d> thm = 
+    <k>let</k> _ = <a s=173>function_remove</a> <a href="#L364">thm</a> <k>in</k>
+    <k>let</k> _ = (<a s=1>function_list</a>:= (!<a s=1>function_list</a>) @ [<a href="#L364">thm</a>]) <k>in</k>
+      ();;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[230,""],[131,"../jordan/float.hl.html"],[231,"functional_equation.hl.html"],[119,"../general/sphere.hl.html"],[475,"../../../hol-light/equal.ml.html"],[238,"nonlinear_lemma.hl.html"],[514,"../../../hol-light/simp.ml.html"],[237,"nonlin_def.hl.html"],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,14,0],[0,16,1],[1,28,0],[1,925,82],[2,36,0],[2,729,101],[3,14,0],[3,203,38],[3,515,139],[3,77,12],[3,75,10],[3,207,40],[3,509,136],[3,511,137],[3,513,138],[2,105,12],[4,66,7],[5,19,0],[5,229,47],[3,698,189],[3,728,200],[3,525,143],[3,527,144],[5,578,81],[6,644,46],[3,825,224],[5,366,60],[3,122,21],[3,127,22],[3,258,58],[3,780,212],[2,127,21],[2,51,5],[2,48,4],[5,45,12],[5,47,13],[5,49,14],[5,51,15],[5,53,16],[5,55,17],[5,57,18],[2,188,43],[2,286,56],[2,294,57],[2,302,58],[2,310,59],[2,318,60],[2,139,25],[2,200,46],[2,208,47],[2,216,48],[2,224,49],[2,232,50],[3,86,14],[3,92,15],[3,110,19],[3,153,26],[3,159,27],[3,185,33],[3,137,24],[3,271,62],[2,43,2],[2,46,3],[2,107,13],[2,109,14],[2,113,16],[2,111,15],[2,124,20],[2,136,24],[2,130,22],[2,133,23],[2,115,17],[2,121,19],[2,118,18],[2,167,33],[2,248,52],[2,260,53],[2,326,61],[2,335,62],[2,343,63],[2,352,64],[2,362,65],[2,371,66],[2,401,69],[2,433,72],[2,463,75],[2,474,76],[2,485,77],[2,497,78],[2,507,79],[2,516,80],[2,545,83],[2,558,84],[2,566,85],[2,574,86],[2,582,87],[2,607,90],[2,632,93],[3,601,160],[5,39,9],[2,1203,147],[2,1211,148],[2,657,96],[2,666,97],[2,675,98],[2,687,99],[2,706,100],[2,731,102],[2,741,103],[2,754,104],[2,762,105],[2,772,106],[2,843,111],[2,860,112],[2,869,113],[2,878,114],[2,887,115],[2,907,116],[2,915,117],[2,1005,128],[2,1037,131],[2,1046,132],[2,1055,133],[2,951,120],[2,962,121],[2,965,122],[2,969,123],[2,972,124],[2,1086,136],[2,1126,139],[2,1140,140],[2,1149,141],[2,1158,142],[2,1167,143],[2,1176,144],[2,1185,145],[2,1194,146],[2,190,44],[7,14,0],[7,341,92],[7,346,93],[2,1273,155],[2,1297,156],[2,1312,157],[2,1315,158],[2,1322,159],[3,821,223],[2,1660,183],[2,1651,182],[7,404,101],[2,1448,167],[7,465,114],[7,457,113],[2,1565,176],[2,1578,177],[2,1591,178],[7,507,125],[7,511,126],[7,515,127],[7,446,111],[2,1476,170],[2,1505,171],[2,1516,172],[7,486,119],[7,489,120],[7,492,121],[2,1670,184],[2,1691,186],[2,1701,187],[2,1710,188],[2,2613,229],[2,2672,230],[0,358,2],[0,360,3],[8,215,38],[0,364,4]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

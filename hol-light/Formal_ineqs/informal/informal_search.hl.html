@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_search.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_search.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_search.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (11)</summary><ul class="outline"><li class="k-module"><a href="#L17" title="Informal_search">Informal_search</a></li>
+<li class="k-value"><a href="#L36" title="Informal_search.find_max">find_max</a></li>
+<li class="k-value"><a href="#L48" title="Informal_search.split_domain">split_domain</a></li>
+<li class="k-value"><a href="#L57" title="Informal_search.restrict_domain">restrict_domain</a></li>
+<li class="k-value"><a href="#L83" title="Informal_search.error">error</a></li>
+<li class="k-value"><a href="#L85" title="Informal_search.init_vol">init_vol</a></li>
+<li class="k-value"><a href="#L85" title="Informal_search.update_verified_vol">update_verified_vol</a></li>
+<li class="k-value"><a href="#L108" title="Informal_search.check_cell">check_cell</a></li>
+<li class="k-value"><a href="#L157" title="Informal_search.try_mono">try_mono</a></li>
+<li class="k-value"><a href="#L187" title="Informal_search.construct_certificate0">construct_certificate0</a></li>
+<li class="k-value"><a href="#L213" title="Informal_search.construct_certificate">construct_certificate</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="informal_taylor.hl.html">Formal_ineqs/informal/informal_taylor.hl</a></li><li><a href="../verifier/certificate.hl.html">Formal_ineqs/verifier/certificate.hl</a></li><li><a href="../verifier_options.hl.html">Formal_ineqs/verifier_options.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../verifier/m_verifier_main.hl.html">HOL Light: Formal_ineqs/verifier/m_verifier_main.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="304"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal certificate search                                                *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<a s=0>needs</a> <a href="informal_taylor.hl.html"><g>"Formal_ineqs/informal/informal_taylor.hl"</g></a>;;
+<a s=0>needs</a> <a href="../verifier/certificate.hl.html"><g>"Formal_ineqs/verifier/certificate.hl"</g></a>;;
+<a s=0>needs</a> <a href="../verifier_options.hl.html"><g>"Formal_ineqs/verifier_options.hl"</g></a>;;
+
+<k>module</k> <d s=1>Informal_search</d> = <k>struct</k>
+
+<k>open</k> List;;
+<k>open</k> <a s=2>Informal_float</a>;;
+<k>open</k> <a s=3>Informal_interval</a>;;
+<k>open</k> <a s=4>Informal_taylor</a>;;
+<k>open</k> <a s=5>Certificate</a>;;
+<k>open</k> <a s=6>Verifier_options</a>;;
+
+<k>type</k> search_options = {
+  raw_intervals0 : bool;
+  max_width : float;
+  max_depth : int;
+  mono_depth : int;
+  <a s=7>pp</a> : int;
+};;
+
+
+<c>(* Returns the maximum element of s and its index *)</c>
+<k>let</k> <d s=8>find_max</d> s =
+  <k>let</k> <k>rec</k> find m mi i s =
+    <k>match</k> <a href="#L37">s</a> <k>with</k>
+      | [] -&gt; <a href="#L37">m</a>, <a href="#L37">mi</a>
+      | x :: t -&gt;
+	  <k>if</k> <a href="#L40">x</a> &gt; <a href="#L37">m</a> <k>then</k>
+	    <a href="#L37">find</a> <a href="#L40">x</a> <a href="#L37">i</a> (<a href="#L37">i</a> + 1) <a href="#L40">t</a>
+	  <k>else</k>
+	    <a href="#L37">find</a> <a href="#L37">m</a> <a href="#L37">mi</a> (<a href="#L37">i</a> + 1) <a href="#L40">t</a> <k>in</k>
+    <a href="#L37">find</a> (<a s=9>hd</a> <a href="#L36">s</a>) 0 1 (<a s=10>tl</a> <a href="#L36">s</a>);;
+
+<c>(* split_domain *)</c>
+<k>let</k> <d s=11>split_domain</d> pp j domain = 
+  <k>let</k> n = <a s=12>length</a> domain.w <k>in</k>
+  <k>let</k> t = nth domain.y (<a href="#L48">j</a> - 1) <k>in</k>
+  <k>let</k> vv = <a s=13>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L51">i</a> = <a href="#L48">j</a> <k>then</k> <a href="#L50">t</a> <k>else</k> nth domain.hi (<a href="#L51">i</a> - 1)) (1<a s=14>--</a><a href="#L49">n</a>) <k>in</k>
+  <k>let</k> uu = <a s=13>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L52">i</a> = <a href="#L48">j</a> <k>then</k> <a href="#L50">t</a> <k>else</k> nth domain.lo (<a href="#L52">i</a> - 1)) (1<a s=14>--</a><a href="#L49">n</a>) <k>in</k>
+    <m c=0>mk_m_center_domain</m> <a href="#L48">pp</a> domain.lo <a href="#L51">vv</a>, <m c=0>mk_m_center_domain</m> <a href="#L48">pp</a> <a href="#L52">uu</a> domain.hi;;
+
+
+<c>(* restrict_domain *)</c>
+<k>let</k> <d s=17>restrict_domain</d> j left_flag domain =
+  <k>let</k> replace list j v = <a s=13>map</a> (<k>fun</k> i -&gt; <k>if</k> <a href="#L58">i</a> = <a href="#L58">j</a> <k>then</k> <a href="#L58">v</a> <k>else</k> nth <a href="#L58">list</a> (<a href="#L58">i</a> - 1)) (1<a s=14>--</a><a s=12>length</a> <a href="#L58">list</a>) <k>in</k>
+  <k>let</k> t = nth (<k>if</k> <a href="#L57">left_flag</a> <k>then</k> domain.lo <k>else</k> domain.hi) (<a href="#L57">j</a> - 1) <k>in</k>
+  <k>let</k> lo = <k>if</k> <a href="#L57">left_flag</a> <k>then</k> domain.lo <k>else</k> <a href="#L58">replace</a> domain.lo <a href="#L57">j</a> <a href="#L59">t</a> <k>in</k>
+  <k>let</k> hi = <k>if</k> <a href="#L57">left_flag</a> <k>then</k> <a href="#L58">replace</a> domain.hi <a href="#L57">j</a> <a href="#L59">t</a> <k>else</k> domain.hi <k>in</k>
+  <k>let</k> w = <a href="#L58">replace</a> domain.w <a href="#L57">j</a> <a s=18>float_0</a> <k>in</k>
+  <k>let</k> y = <a href="#L58">replace</a> domain.y <a href="#L57">j</a> <a href="#L59">t</a> <k>in</k>
+    {<a href="#L60">lo</a> = <a href="#L60">lo</a>; <a href="#L61">hi</a> = <a href="#L61">hi</a>; <a href="#L62">w</a> = <a href="#L62">w</a>; <a href="#L63">y</a> = <a href="#L63">y</a>};;
+
+
+<k>type</k> function_info = {
+  eval0 : int -&gt; ifloat list -&gt; ifloat list -&gt; <a s=19>interval</a>;
+  taylor : int -&gt; int -&gt; <a s=20>m_cell_domain</a> -&gt; <a s=21>m_taylor_interval</a>;
+  <a s=22>index</a> : int;
+};;
+
+<k>type</k> result = 
+  | Cell_inconclusive
+  | Cell_false
+  | Cell_result <k>of</k> result_tree
+  | Cell_pass <k>of</k> bool * function_info;;
+
+
+
+<k>exception</k> Construction_error <k>of</k> string * <a s=20>m_cell_domain</a> * function_info list;;
+
+<k>let</k> <d s=23>error</d> msg dom fs = raise (Construction_error (<a href="#L83">msg</a>, <a href="#L83">dom</a>, <a href="#L83">fs</a>));;
+
+<k>let</k> <d s=24>init_vol</d>, <d s=25>update_verified_vol</d> =
+  <k>let</k> compute_vol dom =
+    <k>let</k> fw = <a s=13>map</a> <a s=26>float_of_ifloat</a> dom.w <k>in</k>
+      <a s=27>itlist</a> ( *. ) <a href="#L87">fw</a> 1.0 <k>in</k>
+  <k>let</k> total_vol = ref 0.0 <k>and</k>
+      verified_vol = ref 0.0 <k>and</k>
+      last_report = ref 0 <k>in</k>
+  <k>let</k> init_vol dom =
+    <a href="#L89">total_vol</a> := <a href="#L86">compute_vol</a> <a href="#L92">dom</a>;
+    <a href="#L90">verified_vol</a> := 0.0;
+    <a href="#L91">last_report</a> := 0 <k>in</k>
+  <k>let</k> update_verified_vol dom =
+    <k>if</k> !<a s=28>info_print_level</a> &gt; 0 &amp;&amp; !<a href="#L89">total_vol</a> &gt; 0.0 <k>then</k>
+      <k>let</k> _ = <a href="#L90">verified_vol</a> := !<a href="#L90">verified_vol</a> +. <a href="#L86">compute_vol</a> <a href="#L96">dom</a> <k>in</k>
+      <k>let</k> verified = int_of_float (!<a href="#L90">verified_vol</a> /. !<a href="#L89">total_vol</a> *. 100.5) <k>in</k>
+	<k>if</k> <a href="#L99">verified</a> &gt; !<a href="#L91">last_report</a> <k>then</k>
+	  <k>let</k> _ = <a href="#L91">last_report</a> := <a href="#L99">verified</a> <k>in</k> <a s=29>report0</a> (Printf.sprintf <g>"%d "</g> !<a href="#L91">last_report</a>)
+	<k>else</k> ()
+    <k>else</k> () <k>in</k>
+    <a href="#L92">init_vol</a>, <a href="#L96">update_verified_vol</a>;;
+
+
+<c>(* Checks one cell *)</c>
+<k>let</k> <k>rec</k> <d s=30>check_cell</d> opt dom =
+  <k>let</k> pp = opt.pp <k>in</k>
+  <k>let</k> <k>rec</k> check flag fs =
+    <k>match</k> <a href="#L110">fs</a> <k>with</k>
+      | [] -&gt;
+	  <k>if</k> not <a href="#L110">flag</a> <k>then</k> Cell_false <k>else</k> Cell_inconclusive
+      | f :: rest -&gt;
+	  <k>begin</k>
+	    <k>try</k>
+	      <k>let</k> raw_fail, raw_pass =
+		<k>if</k> opt.raw_intervals0 <k>then</k>
+		  <k>begin</k>
+		    <k>try</k>
+		      <k>let</k> interval = f.eval0 <a href="#L109">pp</a> dom.lo dom.hi <k>in</k>
+		      <k>let</k> lo, hi = <a s=31>dest_interval</a> <a href="#L121">interval</a> <k>in</k>
+			<a s=32>ge0_float</a> <a href="#L122">lo</a>, <a s=33>lt0_float</a> hi
+		    <k>with</k> Failure _ | Division_by_zero -&gt;
+		      <k>false</k>, <k>false</k>
+		  <k>end</k>
+		<k>else</k>
+		  <k>false</k>, <k>false</k> <k>in</k>
+		<k>if</k> raw_pass <k>then</k>
+		  Cell_pass (<k>true</k>, <a href="#L114">f</a>)
+		<k>else</k> <k>if</k> <a href="#L117">raw_fail</a> <k>then</k>
+		  <a href="#L110">check</a> <a href="#L110">flag</a> <a href="#L114">rest</a>
+		<k>else</k>
+		  <k>let</k> ti = f.taylor <a href="#L109">pp</a> <a href="#L109">pp</a> <a href="#L108">dom</a> <k>in</k>
+		  <k>let</k> upper = <m c=1>eval_m_taylor_upper_bound</m> <a href="#L109">pp</a> <a href="#L134">ti</a> <k>in</k>
+		    <k>if</k> <a s=33>lt0_float</a> <a href="#L135">upper</a> <k>then</k>
+		      Cell_pass (<k>false</k>, <a href="#L114">f</a>)
+		    <k>else</k>
+		      <k>let</k> lower = <m c=2>eval_m_taylor_lower_bound</m> <a href="#L109">pp</a> <a href="#L134">ti</a> <k>in</k>
+			<k>if</k> <a s=32>ge0_float</a> <a href="#L139">lower</a> <k>then</k>
+			  <a href="#L110">check</a> <a href="#L110">flag</a> <a href="#L114">rest</a>
+			<k>else</k> 
+			  (<k>if</k> opt.mono_depth &gt; 0 <k>then</k>
+			     <k>try</k>
+			       <a s=38>try_mono</a> {<a href="#L108">opt</a> <k>with</k> max_depth = opt.mono_depth} <a href="#L108">dom</a> <a href="#L114">f</a> <a href="#L134">ti</a>
+			     <k>with</k> Failure _ | Division_by_zero | Construction_error _ -&gt;
+			       <a href="#L110">check</a> <k>true</k> <a href="#L114">rest</a>
+			   <k>else</k>
+			     <a href="#L110">check</a> <k>true</k> <a href="#L114">rest</a>)
+	    <k>with</k> Failure _ | Division_by_zero -&gt;
+	      <a href="#L110">check</a> <k>true</k> <a href="#L114">rest</a>
+	  <k>end</k>
+  <k>in</k>
+    <k>fun</k> fs -&gt;
+      <a href="#L110">check</a> <k>false</k> <a href="#L154">fs</a>
+<c>(* Tries monotonicity for a single function *)</c>
+<k>and</k> <d s=38>try_mono</d> opt dom f ti =
+  <k>let</k> pp = opt.pp <k>in</k>
+  <k>let</k> <k>rec</k> mono acc indices_ws =
+    <k>match</k> <a href="#L159">indices_ws</a> <k>with</k>
+      | [] -&gt; <a href="#L159">acc</a>
+      | (i, w) :: rest -&gt;
+	  <k>if</k> <a s=39>gt0_float</a> <a href="#L162">w</a> <k>then</k>
+	    <k>let</k> upper = <m c=3>eval_m_taylor_partial_upper</m> <a href="#L158">pp</a> <a href="#L162">i</a> <a href="#L157">ti</a> <k>in</k>
+	      <k>if</k> <a s=33>lt0_float</a> <a href="#L164">upper</a> <k>then</k>
+		<k>let</k> status = {variable = <a href="#L162">i</a>; decr_flag = <k>true</k>; df0_flag = <k>false</k>; ti_flag = <k>true</k>} <k>in</k>
+		  <a href="#L159">mono</a> (<a href="#L166">status</a> :: <a href="#L159">acc</a>) <a href="#L162">rest</a>
+	      <k>else</k>
+		<k>let</k> lower = <m c=4>eval_m_taylor_partial_lower</m> <a href="#L158">pp</a> <a href="#L162">i</a> <a href="#L157">ti</a> <k>in</k>
+		  <k>if</k> <a s=32>ge0_float</a> <a href="#L169">lower</a> <k>then</k>
+		    <k>let</k> status = {variable = <a href="#L162">i</a>; decr_flag = <k>false</k>; df0_flag = <k>false</k>; ti_flag = <k>true</k>} <k>in</k>
+		      <a href="#L159">mono</a> (<a href="#L171">status</a> :: <a href="#L159">acc</a>) <a href="#L162">rest</a>
+		  <k>else</k>
+		    <a href="#L159">mono</a> <a href="#L159">acc</a> <a href="#L162">rest</a>
+	  <k>else</k>
+	    <a href="#L159">mono</a> <a href="#L159">acc</a> <a href="#L162">rest</a> <k>in</k>
+  <k>let</k> restrict status dom =
+    <m c=5>restrict_domain</m> status.variable status.decr_flag <a href="#L177">dom</a> <k>in</k>
+  <k>let</k> st = <a href="#L159">mono</a> [] (<a s=45>zip</a> (1<a s=14>--</a>ti.n) dom.w) <k>in</k>
+    <k>if</k> <a s=12>length</a> <a href="#L179">st</a> = 0 <k>then</k>
+      failwith <g>"Not monotonic"</g>
+    <k>else</k>
+      <k>let</k> dom2 = <a s=27>itlist</a> (<k>fun</k> st d -&gt; <a href="#L177">restrict</a> <a href="#L183">st</a> <a href="#L183">d</a>) <a href="#L179">st</a> <a href="#L157">dom</a> <k>in</k>
+      <k>let</k> result = <a s=46>construct_certificate0</a> <a href="#L157">opt</a> <a href="#L183">dom2</a> [<a href="#L157">f</a>] <k>in</k>
+	Cell_result (Result_mono (<a href="#L179">st</a>, <a href="#L184">result</a>))
+<c>(* Splits the domain if necessary *)</c>
+<k>and</k> <d s=46>construct_certificate0</d> opt =
+  <k>let</k> pp = opt.pp <k>in</k>
+  <k>let</k> <k>rec</k> construct depth dom fs =
+    <k>if</k> <a href="#L189">depth</a> &gt;= opt.max_depth <k>then</k>
+      <m c=6>error</m> (Printf.sprintf <g>"depth (%d) &gt; max_depth (%d)"</g> <a href="#L189">depth</a> opt.max_depth) <a href="#L189">dom</a> <a href="#L189">fs</a>
+    <k>else</k>
+      <k>let</k> result = <a s=30>check_cell</a> <a href="#L187">opt</a> <a href="#L189">dom</a> <a href="#L189">fs</a> <k>in</k>
+	<k>match</k> <a href="#L193">result</a> <k>with</k>
+	  | Cell_false -&gt; 
+	      <m c=6>error</m> <g>"False result"</g> <a href="#L189">dom</a> <a href="#L189">fs</a>
+	  | Cell_result r -&gt; <a href="#L197">r</a>
+	  | Cell_pass (raw_flag, f) -&gt; 
+	      <k>let</k> _ = <a s=25>update_verified_vol</a> <a href="#L189">dom</a> <k>in</k>
+		Result_pass (f.index, <a href="#L198">raw_flag</a>)
+	  | Cell_inconclusive -&gt;
+	      <k>let</k> ws = <a s=13>map</a> <a s=26>float_of_ifloat</a> dom.w <k>in</k>
+	      <k>let</k> _, j = <a s=8>find_max</a> <a href="#L202">ws</a> <k>in</k>
+	      <k>let</k> dom1, dom2 = <m c=7>split_domain</m> <a href="#L188">pp</a> (j + 1) <a href="#L189">dom</a> <k>in</k>
+	      <k>let</k> r1 = <a href="#L189">construct</a> (<a href="#L189">depth</a> + 1) <a href="#L204">dom1</a> <a href="#L189">fs</a> <k>and</k>
+		  r2 = <a href="#L189">construct</a> (<a href="#L189">depth</a> + 1) <a href="#L183">dom2</a> <a href="#L189">fs</a> <k>in</k>
+		Result_glue (j, <k>false</k>, <a href="#L205">r1</a>, <a href="#L206">r2</a>)
+  <k>in</k>
+    <k>fun</k> dom fs -&gt;
+      <k>let</k> _ = <a s=24>init_vol</a> <a href="#L209">dom</a> <k>in</k>
+	<a href="#L189">construct</a> 0 <a href="#L209">dom</a> <a href="#L209">fs</a>;;
+
+<k>let</k> <d s=49>construct_certificate</d> opt dom fs_informal =
+  <k>let</k> mk_f (f0, ft) i = {
+    eval0 = <a href="#L214">f0</a>;
+    taylor = <a href="#L214">ft</a>; 
+    <a s=22>index</a> = <a href="#L214">i</a>
+  } <k>in</k>
+  <k>let</k> fs = <a s=50>map2</a> <a href="#L214">mk_f</a> <a href="#L213">fs_informal</a> (0<a s=14>--</a>(<a s=12>length</a> <a href="#L213">fs_informal</a> - 1)) <k>in</k>
+    <a s=46>construct_certificate0</a> <a href="#L213">opt</a> <a href="#L213">dom</a> <a href="#L219">fs</a>;;
+
+<k>end</k>;;
+
+
+
+<c>(*
+(*******************)
+
+needs "Formal_ineqs/informal/informal_taylor.hl";;
+needs "Formal_ineqs/verifier/m_verifier_build.hl";;
+open M_verifier_build;;
+
+#install_printer Informal_float.print_ifloat;;
+#install_printer Informal_interval.print_interval;;
+
+open M_taylor_arith2;;
+open M_taylor;;
+open More_float;;
+open Informal_search;;
+
+let opt = {
+  mono_depth = 0;
+  max_depth = 100;
+  max_width = 1e-10;
+  pp = 8;
+};;
+
+
+let x_list = mk_list ([mk_float (-10) 0; mk_float (-10) 0; mk_float (-10) 0], `:real`);;
+let z_list = mk_list ([mk_float 10 0; mk_float 10 0; mk_float 10 0], `:real`);;
+
+let x_inf = [Informal_float.mk_float (Num.num_of_int (-10)) 0; Informal_float.mk_float (Num.num_of_int (-10)) 0; Informal_float.mk_float (Num.num_of_int (-10)) 0];;
+let z_inf = [Informal_float.mk_float (Num.num_of_int 10) 0; Informal_float.mk_float (Num.num_of_int 10) 0; Informal_float.mk_float (Num.num_of_int 10) 0];;
+
+let dom_th = mk_m_center_domain 3 5 x_list z_list;;
+let dom_inf = Informal_taylor.mk_m_center_domain 5 x_inf z_inf;;
+
+let schwefel_poly = `\x:real^3. -- #0.0000001 - ((x$1 - x$2 pow 2) pow 2 + (x$2 - &amp;1) pow 2 + 
+  (x$1 - x$3 pow 2) pow 2 + (x$3 - &amp;1) pow 2)`;;
+
+let f1, f2 = mk_verification_functions_poly 5 schwefel_poly;;
+(*
+let _, _, f3 = mk_verification_functions_poly 5 `\x:real^2. #1.5 - x$1`;;
+let fs0 = [f2.Informal_verifier.taylor; f3.Informal_verifier.taylor];;
+*)
+
+let fs0 = [f2.Informal_verifier.taylor];;
+
+let mk_f f i = {taylor = f; index = i};;
+let fs = map2 mk_f fs0 (0--(length fs0 - 1));;
+
+let c = construct_certificate {opt with pp = 5; mono_depth = 200} dom_inf fs0;;
+result_stats c;;
+
+(***)
+
+let x_inf = [Informal_float.mk_float (Num.num_of_int 1) 0];;
+let y_inf = [Informal_float.mk_float (Num.num_of_int 3) 0];;
+
+let dom_inf = Informal_taylor.mk_m_center_domain 5 x_inf y_inf;;
+
+let f1, _, f2 = mk_verification_functions_poly 5 `\x:real^1. x$1 - &amp;2`;;
+let _, _, f3 = mk_verification_functions_poly 5 `\x:real^1. #1.5 - x$1`;;
+let fs0 = [f2.Informal_verifier.taylor; f3.Informal_verifier.taylor];;
+
+let mk_f f i = {taylor = f; index = i};;
+let fs = map2 mk_f fs0 (0--(length fs0 - 1));;
+
+construct_certificate {opt with pp = 3} dom_inf fs0;;
+
+
+0 &lt;= 100 || (1 / 0 = 0);;
+100 &lt;= 0 &amp;&amp; (1 / 0 = 0);;
+
+let t_th = f1.taylor 5 5 dom_th;;
+let t_inf = f2.Informal_verifier.taylor 5 5 dom_inf;;
+
+let pp = 5;;
+Informal_taylor.eval_m_taylor_lower_bound pp t_inf;;
+
+let ws = map float_of_ifloat dom_inf.w;;
+let _, j = find_max ws;;
+let dom1, dom2 = split_domain pp j dom_inf;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[387,""],[381,"informal_float.hl.html"],[382,"informal_interval.hl.html"],[389,"informal_taylor.hl.html"],[423,"../verifier/certificate.hl.html"],[427,"../verifier_options.hl.html"],[6,"../../../src/azure/flyspeck-nat/sharp_ineqs.hl.html"],[493,"../../lib.ml.html"],[402,"../taylor/m_taylor.hl.html"],[460,"../../Multivariate/vectors.ml.html"],[405,"../taylor/theory/multivariate_taylor-compiled.hl.html"],[424,"../verifier/m_verifier.hl.html"],[399,"../misc/misc_functions.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,17,0],[2,69,0],[3,51,0],[4,18,0],[5,15,0],[6,13,0],[7,257,14],[1,36,1],[8,38,10],[8,43,11],[1,48,2],[8,210,37],[8,48,12],[8,188,33],[4,67,6],[9,250,37],[1,57,3],[4,51,1],[10,9941,1170],[11,1349,167],[11,3007,538],[8,265,47],[1,83,4],[1,85,5],[1,85,6],[2,119,15],[8,118,23],[6,22,2],[6,15,1],[1,108,7],[3,81,10],[2,245,30],[2,233,27],[4,141,11],[9,1261,90],[4,152,12],[9,1264,91],[1,157,8],[2,236,28],[4,178,14],[9,1487,102],[4,191,15],[9,1490,103],[12,1227,80],[8,312,58],[1,187,9],[13,19,1],[12,1210,79],[1,213,10],[8,77,17]];window.HOLDOC_SETS=[[15,16],[34,35],[36,37],[40,41],[42,43],[17,44],[23,47],[11,48]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

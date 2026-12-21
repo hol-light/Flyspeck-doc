@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/computations/informal_computations.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/computations/informal_computations.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/computations/informal_computations.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (7)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="Lp_informal_computations">Lp_informal_computations</a></li>
+<li class="k-value"><a href="#L3" title="Lp_informal_computations.take">take</a></li>
+<li class="k-value"><a href="#L4" title="Lp_informal_computations.drop">drop</a></li>
+<li class="k-value"><a href="#L6" title="Lp_informal_computations.rotateL">rotateL</a></li>
+<li class="k-value"><a href="#L12" title="Lp_informal_computations.rotateR">rotateR</a></li>
+<li class="k-value"><a href="#L14" title="Lp_informal_computations.list_pairs">list_pairs</a></li>
+<li class="k-value"><a href="#L24" title="Lp_informal_computations.split_list">split_list</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../main/lp_certificate.hl.html">formal_lp/hypermap/main/lp_certificate.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../../glpk/build_certificates.hl.html">formal_lp/glpk/build_certificates.hl</a></li><li><a href="../main/prove_flyspeck_lp.hl.html">formal_lp/hypermap/main/prove_flyspeck_lp.hl</a></li><li><a href="../../more_arith/lin_f.hl.html">formal_lp/more_arith/lin_f.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="45"></pre><pre class="src"><k>module</k> <d s=0>Lp_informal_computations</d> = <k>struct</k>
+
+<k>let</k> <d s=1>take</d> n = fst <a s=2>o</a> <a s=3>chop_list</a> <a href="#L3">n</a>;;
+<k>let</k> <d s=4>drop</d> n = snd <a s=2>o</a> <a s=3>chop_list</a> <a href="#L4">n</a>;;
+
+<k>let</k> <k>rec</k> <d s=5>rotateL</d> i xs = 
+  <k>if</k> <a href="#L6">i</a>=0 <k>then</k> <a href="#L6">xs</a> 
+  <k>else</k> <k>match</k> <a href="#L6">xs</a> <k>with</k>
+    | x::xss -&gt; <a s=5>rotateL</a> ((<a href="#L6">i</a>-1) <k>mod</k> <a s=6>length</a> <a href="#L6">xs</a>) (<a href="#L9">xss</a> @ [<a href="#L9">x</a>])
+    | [] -&gt; [];;
+
+<k>let</k> <d s=7>rotateR</d> i = <a s=5>rotateL</a> (-<a href="#L12">i</a>);;
+
+<k>let</k> <d s=8>list_pairs</d> list =
+  <k>let</k> h = <a s=9>hd</a> <a href="#L14">list</a> <k>in</k>
+  <k>let</k> <k>rec</k> pairs list =
+    <k>match</k> <a href="#L16">list</a> <k>with</k>
+      | [] -&gt; []
+      | [h1] -&gt; [<a href="#L19">h1</a>, <a href="#L15">h</a>]
+      | h1 :: h2 :: t -&gt; (<a href="#L20">h1</a>,<a href="#L20">h2</a>) :: <a href="#L16">pairs</a> (<a href="#L20">h2</a> :: <a href="#L20">t</a>) <k>in</k>
+    <a href="#L16">pairs</a> <a href="#L14">list</a>;;
+
+
+<k>let</k> <d s=10>split_list</d> list dart =
+  <k>let</k> split_face f =
+    <k>if</k> <a s=6>length</a> <a href="#L25">f</a> &lt;= 3 <k>then</k>
+      [<a href="#L25">f</a>]
+    <k>else</k>
+      <k>let</k> t3, _ = <a s=3>chop_list</a> 3 <a href="#L25">f</a> <k>in</k>
+      <k>let</k> _, d2 = <a s=3>chop_list</a> 2 <a href="#L25">f</a> <k>in</k>
+	[<a href="#L29">t3</a>; <a s=9>hd</a> <a href="#L29">t3</a> :: d2] <k>in</k>
+
+  <k>let</k> <k>rec</k> split list = 
+    <k>match</k> <a href="#L33">list</a> <k>with</k>
+      | [] -&gt; []
+      | f :: t -&gt; 
+	  <k>let</k> pairs = <a s=8>list_pairs</a> <a href="#L36">f</a> <k>in</k>
+	    <k>if</k> <a s=11>mem</a> <a href="#L24">dart</a> <a href="#L37">pairs</a> <k>then</k>
+	      <k>let</k> i = <a s=12>index</a> <a href="#L24">dart</a> <a href="#L37">pairs</a> <k>in</k>
+		<a href="#L25">split_face</a> (<a s=7>rotateR</a> 1 (<a s=5>rotateL</a> <a href="#L39">i</a> <a href="#L36">f</a>)) @ <a href="#L36">t</a>
+	    <k>else</k>
+	      <a href="#L36">f</a> :: <a href="#L33">split</a> <a href="#L36">t</a> <k>in</k>
+    <a href="#L33">split</a> <a href="#L24">list</a>;;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[23,""],[493,"../../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,3,1],[1,28,7],[1,253,45],[0,4,2],[0,6,3],[1,210,37],[0,12,4],[0,14,5],[1,38,10],[0,24,6],[1,274,48],[1,265,47]];window.HOLDOC_SETS=[];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

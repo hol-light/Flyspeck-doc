@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/build/build.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/build/build.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/build/build.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (6)</summary><ul class="outline"><li class="k-module"><a href="#L35" title="Build">Build</a></li>
+<li class="k-value"><a href="#L37" title="Build.build_sequence_full">build_sequence_full</a></li>
+<li class="k-value"><a href="#L393" title="Build.cut_at">cut_at</a></li>
+<li class="k-value"><a href="#L403" title="Build.build_sequence_main_statement">build_sequence_main_statement</a></li>
+<li class="k-value"><a href="#L412" title="Build.build_sequence_the_nonlinear_inequalities">build_sequence_the_nonlinear_inequalities</a></li>
+<li class="k-value"><a href="#L415" title="Build.build_sequence_nonserial">build_sequence_nonserial</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="strictbuild.hl.html">text_formalization/build/strictbuild.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="strictbuild.hl.html">text_formalization/build/strictbuild.hl</a></li><li><a href="../general/hol_pervasives.hl.html">text_formalization/general/hol_pervasives.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="421"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: All Chapters                                                      *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-14                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(* 
+   Build file for Flyspeck project.
+
+   hol-light should already be loaded
+   #use "hol.ml";;
+
+  build/strictbuild.hl should be used to load the files here.
+
+   Make sure the reference load_path points to the
+   flyspeck/text_formalization dir. If the "FLYSPECK_DIR" environment
+   variable is set to this directory then this can be done with
+
+   let add_to_load_path path =
+   if mem path !load_path then ()
+   else load_path := path :: !load_path;;
+
+   map add_to_load_path
+   [flyspeck_dir;
+   (Filename.concat flyspeck_dir "../jHOLLight/")
+   ];;
+
+   Multivariate/flyspeck.ml is needed everywhere.
+   
+ *)</c>
+
+<k>module</k> <d s=0>Build</d> = <k>struct</k>
+ 
+<k>let</k> <d s=1>build_sequence_full</d> = 
+  [<g>"general/hol_pervasives.hl"</g>;
+   <g>"general/lib.hl"</g>;
+   <g>"general/flyspeck_lib.hl"</g>;
+   <g>"general/print_types.hl"</g>;
+   <g>"general/sphere.hl"</g>;
+   <g>"general/hales_tactic.hl"</g>;
+   <g>"general/truong_tactic.hl"</g>; 
+
+   <g>"leg/basics.hl"</g>;
+   <g>"leg/geomdetail.hl"</g>;
+   <g>"leg/AFF_SGN_TAC.hl"</g>;
+   <g>"leg/affprops.hl"</g>;
+   <g>"leg/cayleyR_def.hl"</g>;
+   <g>"leg/muR_def.hl"</g>;
+   <g>"leg/enclosed_def.hl"</g>;
+   <g>"leg/collect_geom.hl"</g>;
+   <g>"leg/collect_geom2.hl"</g>; 
+
+   <g>"jordan/refinement.hl"</g>; 
+   <g>"jordan/lib_ext.hl"</g>; 
+   <g>"jordan/hash_term.hl"</g>; 
+   <g>"jordan/parse_ext_override_interface.hl"</g>; 
+   <g>"jordan/goal_printer.hl"</g>; 
+   <g>"jordan/real_ext.hl"</g>;  
+   <g>"jordan/tactics_jordan.hl"</g>; 
+   <g>"jordan/num_ext_nabs.hl"</g>;   
+   <g>"jordan/taylor_atn.hl"</g>;
+   <g>"jordan/float.hl"</g>; 
+   <g>"jordan/flyspeck_constants.hl"</g>;
+   <g>"jordan/misc_defs_and_lemmas.hl"</g>; 
+
+   <g>"general/tactics.hl"</g>;
+   <g>"general/vukhacky_tactics.hl"</g> ;
+
+   <g>"trigonometry/trig1.hl"</g>;
+   <g>"trigonometry/trig2.hl"</g>;
+   <g>"trigonometry/delta_x.hl"</g>;
+   <g>"trigonometry/euler_complement.hl"</g>;
+   <g>"trigonometry/euler_multivariate.hl"</g>;
+   <g>"trigonometry/euler_main_theorem.hl"</g>;
+   <g>"trigonometry/trig3.hl"</g>;
+   <g>"trigonometry/HVIHVEC.hl"</g>;
+
+   <g>"nonlinear/calc_derivative.hl"</g>;
+   <g>"nonlinear/ineqdata3q1h.hl"</g>;
+   <g>"nonlinear/types.hl"</g>;
+   <g>"nonlinear/nonlin_def.hl"</g>;
+   <g>"nonlinear/ineq.hl"</g>;
+   <g>"nonlinear/main_estimate_ineq.hl"</g>;
+   <g>"nonlinear/nonlinear_lemma.hl"</g>;  <c>(* needs trig1, trig2 *)</c>
+   <g>"nonlinear/functional_equation.hl"</g>;
+   <g>"nonlinear/parse_ineq.hl"</g>;
+   <g>"nonlinear/optimize.hl"</g>;
+   <g>"nonlinear/function_list.hl"</g>;
+<c>(*   "nonlinear/auto_lib.hl"; removed Dec 22, 2015. *)</c>
+   <g>"nonlinear/merge_ineq.hl"</g>;
+
+   <g>"volume/vol1.hl"</g>;
+
+   <g>"hypermap/hypermap.hl"</g>;  
+
+   <g>"fan/fan_defs.hl"</g>;
+   <g>"fan/fan.hl"</g>;
+   <g>"fan/GMLWKPK.hl"</g>;
+   <g>"fan/topology.hl"</g>;
+   <g>"fan/fan_misc.hl"</g>;
+   <g>"fan/planarity.hl"</g>;   
+   <g>"fan/hypermap_and_fan.hl"</g>;
+   <g>"fan/Conforming.hl"</g>;
+   <g>"fan/polyhedron.hl"</g>;
+
+   <g>"packing/pack1.hl"</g>; 
+   <g>"packing/pack2.hl"</g>; 
+   <g>"packing/pack_defs.hl"</g>;
+   <g>"packing/pack_concl.hl"</g>;
+   <g>"packing/pack3.hl"</g>;  <c>(* needs pack_defs.hl *)</c>
+   <g>"packing/Rogers.hl"</g>;
+   <g>"packing/TARJJUW.hl"</g>; 
+   <g>"packing/marchal1.hl"</g>;
+   <g>"packing/UPFZBZM_support_lemmas.hl"</g>;
+   <g>"packing/EMNWUUS.hl"</g>;
+   <g>"packing/marchal2.hl"</g>; 
+   <g>"packing/SLTSTLO.hl"</g>;
+   <g>"packing/LEPJBDJ.hl"</g>;
+   <g>"packing/URRPHBZ1.hl"</g>;
+   <g>"packing/URRPHBZ2.hl"</g>;
+   <g>"packing/HDTFNFZ.hl"</g>;
+   <g>"packing/URRPHBZ3.hl"</g>;
+   <g>"packing/RVFXZBU.hl"</g>; 
+
+   <g>"local/WRGCVDR.hl"</g>;  <c>(* These 4 were moved up on Jan 1, 2013 *)</c>
+   <g>"local/LVDUCXU.hl"</g>;
+   <g>"local/LDURDPN.hl"</g>;
+   <g>"local/local_lemmas.hl"</g>; 
+   <g>"tame/Inequalities.hl"</g>; <c>(* moved Feb 6, 2013 *)</c>
+   
+   <g>"packing/YNHYJIT.hl"</g>;  
+   <g>"packing/NJIUTIU.hl"</g>;
+   <g>"packing/TEZFFSK.hl"</g>;
+   <g>"packing/QZKSYKG.hl"</g>;
+   <g>"packing/DDZUPHJ.hl"</g>;
+   <g>"packing/AJRIPQN.hl"</g>;
+   <g>"packing/QZYZMJC.hl"</g>;
+   <g>"packing/marchal3.hl"</g>;
+   <g>"packing/GRUTOTI.hl"</g>; 
+   <g>"packing/KIZHLTL.hl"</g>;
+   <g>"packing/bump.hl"</g>;
+   <g>"packing/sum_gamma.hl"</g>;
+   <g>"packing/UPFZBZM.hl"</g>;
+   <g>"packing/RDWKARC.hl"</g>;
+
+   <g>"local/local_lemmas1.hl"</g>;  
+   <g>"local/NKEZBFC.hl"</g>;
+   <g>"tame/arc_properties.hl"</g>; 
+   <g>"fan/CFYXFTY.hl"</g>;  <c>(* needs Nkezbfc_local and Local_lemmas *)</c>
+
+   <g>"packing/YSSKQOY.hl"</g>; <c>(* needs arc_properties.hl *)</c>
+   <g>"packing/counting_spheres.hl"</g>;
+   <g>"packing/REUHADY.hl"</g>;
+   <g>"packing/TSKAJXY1.hl"</g>;
+   <g>"packing/TSKAJXY2.hl"</g>;
+   <g>"packing/OXLZLEZ1.hl"</g>;
+   <g>"packing/OXLZLEZ2.hl"</g>; 
+   <g>"packing/leaf_cell.hl"</g>;
+   <g>"packing/TSKAJXY3.hl"</g>;
+   <g>"packing/OXLZLEZ3.hl"</g>;
+
+   <g>"local/dih2k.hl"</g>; 
+   <g>"local/WJSCPRO.hl"</g>;
+   <g>"local/TECOXBM.hl"</g>;
+   <g>"local/VPWSHTO.hl"</g>;
+   <g>"local/LFJCIXP.hl"</g>;
+   <g>"local/localization.hl"</g>;
+   <g>"local/polar_fan.hl"</g>; <c>(*  needs Tecoxbm *)</c>
+   <g>"local/HDPLYGY.hl"</g>;
+   <g>"local/GBYCPXS.hl"</g>;
+   <g>"local/MTUWLUN.hl"</g>;
+   <g>"local/PCRTTID.hl"</g>;
+   <g>"local/XIVPHKS.hl"</g>;  <c>(* added 2013-06-11 *)</c>
+
+   <g>"tame/tame_defs.hl"</g>;
+   <g>"tame/tame_concl.hl"</g>;  <c>(* not used *)</c>
+   <g>"../jHOLLight/caml/ssreflect.hl"</g>;
+   <g>"../jHOLLight/caml/sections.hl"</g>;
+   <g>"../jHOLLight/Examples/ssrfun-compiled.hl"</g>;
+   <g>"../jHOLLight/Examples/ssrbool-compiled.hl"</g>;
+   <g>"../jHOLLight/Examples/ssrnat-compiled.hl"</g>;
+   <g>"fan/hypermap_iso-compiled.hl"</g>;
+   <g>"tame/CKQOWSA_3.hl"</g>;
+   <g>"tame/CKQOWSA_4.hl"</g>;
+   <g>"tame/CKQOWSA.hl"</g>;
+   <g>"tame/tame_general.hl"</g>;
+   <g>"tame/JGTDEBU.hl"</g>;
+   <g>"tame/tame_opposite.hl"</g>;
+   <g>"tame/FATUGPD.hl"</g>; 
+   <g>"tame/CRTTXAT.hl"</g>;
+   <g>"tame/HRXEFDM.hl"</g>;  
+
+   <g>"../jHOLLight/Examples/seq-compiled.hl"</g>;
+   <g>"tame/ssreflect/seq2-compiled.hl"</g>;
+   <g>"tame/ssreflect/sort-compiled.hl"</g>;
+
+   <g>"tame/ssreflect/FNJLBXS-compiled.hl"</g>; 
+   <g>"../formal_lp/hypermap/ssreflect/add_triangle-compiled.hl"</g>;
+   <g>"tame/ssreflect/tame_lemmas-compiled.hl"</g>;
+   <g>"tame/CDTETAT.hl"</g>; <c>(* added to build 3/2014 *)</c>
+
+   <c>(* Local Fan Appendix *)</c>
+   <g>"local/appendix.hl"</g>; 
+   <g>"local/terminal.hl"</g>;
+   <g>"local/pent_hex.hl"</g>; <c>(* added 2013-06-13 *)</c>
+   <g>"local/lp_details.hl"</g>; <c>(* added 2013-06-19 *)</c>
+
+   <c>(* Linear programming results 
+      (could be moved down but it is better to load them here since
+      they require quite a lot of memory which is freed after the final
+      result is constructed) *)</c>
+
+<c>(* LP SECTION: *)</c>
+   <g>"../formal_lp/hypermap/arith_link.hl"</g>; 
+   <g>"../formal_lp/glpk/glpk_link.ml"</g>;
+   <g>"../formal_graph/archive/archive_all.ml"</g>;
+   <g>"../formal_lp/glpk/lpproc.ml"</g>;
+   <g>"../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl"</g>;
+   <g>"../formal_lp/ineqs/constants_approx.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl"</g>;
+   <g>"local/RNSYJXM-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl"</g>;
+   <g>"../formal_lp/ineqs/delta_ineq.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_proofs2-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_quads-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/computations/more_theory-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/computations/list_conversions2.hl"</g>;
+   <g>"../formal_lp/hypermap/computations/list_hypermap_computations.hl"</g>;
+   <g>"tame/good_list_archive.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_gen_ineqs.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_approx_ineqs.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_head_ineqs.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_body_ineqs_data.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_body_ineqs.hl"</g>;
+   <g>"../formal_lp/hypermap/main/lp_certificate.hl"</g>;
+   <g>"../formal_lp/hypermap/computations/informal_computations.hl"</g>;
+   <g>"../formal_lp/more_arith/lin_f.hl"</g>;
+   <g>"../formal_lp/more_arith/arith_int.hl"</g>;
+   <g>"../formal_lp/more_arith/prove_lp.hl"</g>;
+   <g>"../formal_lp/hypermap/main/prove_flyspeck_lp.hl"</g>;
+   <g>"../formal_lp/hypermap/verify_all.hl"</g>;
+   <g>"tame/linear_programming_results.hl"</g>;
+<c>(* END LP SECTION: *)</c>
+
+   <g>"local/ZITHLQN.hl"</g>;
+   <g>"local/XWITCCN.hl"</g>;  
+   <g>"local/AYQJTMD.hl"</g>;
+   <g>"local/JKQEWGV.hl"</g>;
+   <g>"local/UXCKFPE.hl"</g>;
+   <g>"local/SGTRNAF.hl"</g>;
+   <g>"local/QKNVMLB.hl"</g>;
+   <g>"local/YXIONXL.hl"</g>;
+   <g>"local/HXHYTIJ.hl"</g>; 
+   <g>"local/UAGHHBM.hl"</g>;
+   <g>"local/LKGRQUI.hl"</g>; <c>(* added 2013-06-13 *)</c>
+   <g>"local/deformation.hl"</g>;
+   <g>"local/ODXLSTC.hl"</g>; <c>(* added 2013-06-13 *)</c>
+   <g>"local/lunar_deform.hl"</g>; <c>(* updated 2013-06-11 *)</c>
+   <g>"local/OCBICBY.hl"</g>; <c>(* added 2013-06-27 *)</c>
+   <g>"local/YXIONXL2.hl"</g>; <c>(* 2013-06-26,. *)</c>
+   <g>"local/EYYPQDW.hl"</g>; <c>(* 2013-07-08 *)</c>
+   <g>"local/IMJXPHR.hl"</g>; 
+   <g>"local/ZLZTHIC.hl"</g>; <c>(* 2013-07-10 *)</c>
+   <g>"local/PQCSXWG.hl"</g>; <c>(* 2013-07-12 *)</c>
+   <g>"local/NUXCOEA.hl"</g>;  <c>(* 2013-07-14  *)</c>
+   <g>"local/FEKTYIY.hl"</g>; <c>(* 2013-07-21 *)</c>
+   <g>"local/AURSIPD.hl"</g>; <c>(* 2013-07-21 *)</c>
+   <g>"local/PPBTYDQ.hl"</g>; <c>(* 2013-07-21 *)</c>
+   <g>"local/AXJRPNC.hl"</g>; <c>(* 2013-07-21 *)</c>
+   <g>"local/CUXVZOZ.hl"</g>; <c>(* 2013-07-22 *)</c>
+   <g>"local/RRCWNSJ.hl"</g>; <c>(* 2013-07-27 *)</c>
+   <g>"local/JCYFMRP.hl"</g>;<c>(* 2013-07-27 *)</c>
+   <g>"local/TFITSKC.hl"</g>;<c>(* 2013-07-27 *)</c>
+   <g>"local/CQAOQLR.hl"</g>;<c>(* 2013-07-27 *)</c>
+   <g>"local/JLXFDMJ.hl"</g>;<c>(* 2013-07-27 *)</c>
+   <g>"local/YRTAFYH.hl"</g>;  <c>(* 2013-07-31 *)</c>
+   <g>"local/WKEIDFT.hl"</g>; <c>(* 2013-07-31 *)</c>
+   <g>"local/hexagons.hl"</g>; <c>(* 2013-07-31 *)</c>
+   <g>"local/IUNBUIG.hl"</g>; <c>(* 2013-07-31 *)</c>
+   <g>"local/OTMTOTJ.hl"</g>; <c>(* 2013-08-06 *)</c>
+   <g>"local/HIJQAHA.hl"</g>; <c>(* 2013-08-06 *)</c>
+   <g>"local/CNICGSF.hl"</g>; <c>(* 2013-08-06 *)</c>
+   <g>"local/BKOSSGE.hl"</g>; <c>(* 2013-08-07 *)</c>
+   <g>"local/JOTSWIX.hl"</g>; <c>(* 2013-08-11 *)</c>
+   <g>"local/ARDBZYE.hl"</g>; <c>(* 2013-08-15 *)</c>
+   <g>"local/AUEAHEH.hl"</g>; <c>(* 2013-08-15 *)</c>
+   <g>"local/VASYYAU.hl"</g>; <c>(* 2013-08-15 *)</c>
+   <g>"local/MIQMCSN.hl"</g>; <c>(* 2013-08-15 *)</c>
+   <g>"local/JEJTVGB.hl"</g>; <c>(* 2013-08-15 *)</c>
+
+   <c>(* these files are loaded earlier if LP files are loaded. 
+   Secondary load: *)</c>
+   <g>"../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/computations/more_theory-compiled.hl"</g>;
+   <g>"local/RNSYJXM-compiled.hl"</g>;
+   <c>(* end secondary load  *)</c>
+
+   <g>"tame/tame_defs2.hl"</g>;
+   <g>"tame/tame_list.hl"</g>;
+   <g>"tame/import_tame_classification.hl"</g>; 
+   <g>"tame/more_tame_concl.hl"</g>;
+   <g>"tame/OXAXUCS.hl"</g>;
+   <g>"tame/ASFUTBF.hl"</g>; 
+   <g>"tame/ELLLNYZ.hl"</g>;
+   <g>"tame/WMLNYMD.hl"</g>;
+   <g>"tame/DPZGBYF.hl"</g>;
+   <g>"tame/AUQTZYZ.hl"</g>;
+   <g>"tame/AUQTZYZ_list.hl"</g>; 
+   <g>"tame/RXOKSKC.hl"</g>;
+
+   <c>(* 2014-03, HLT , TCH *)</c>
+   <g>"tame/DANGEYJ.hl"</g>;
+   <g>"tame/JCAJYDU.hl"</g>;
+   <g>"tame/PWSSRAT.hl"</g>; 
+   <g>"tame/OHCGKFU.hl"</g>;
+   <g>"tame/PPLHULJ.hl"</g>;
+   <g>"tame/NCVIBWU.hl"</g>;
+   <g>"tame/QCDVKEA.hl"</g>;
+   <g>"tame/PBFLHET.hl"</g>;
+   <g>"tame/PNXVWFS.hl"</g>;
+   <g>"tame/DIOWAAS.hl"</g>;
+   <g>"tame/RYIUUVK.hl"</g>;
+   <g>"tame/KBWPBHQ.hl"</g>;
+   <g>"tame/MEEIXJO.hl"</g>;
+
+   <c>(* 2014-04 *)</c>
+   <g>"tame/OBDATYB.hl"</g>;
+   <g>"tame/LEBHIRJ.hl"</g>;   
+   <g>"tame/HOJODCM.hl"</g>;
+
+   <g>"tame/AQ1.hl"</g>;
+   <g>"tame/AQ23.hl"</g>;
+   <g>"tame/AQ4.hl"</g>;
+   <g>"tame/AQ56.hl"</g>;
+   <g>"tame/AQ7.hl"</g>;
+   <c>(* 2014-05 -- 2014-07 *)</c>
+   <g>"tame/AQ8.hl"</g>;
+   <g>"tame/AQ9.hl"</g>;
+   <g>"tame/AQ10.hl"</g>;
+   <g>"tame/AQ11.hl"</g>;
+   <g>"tame/AQ12.hl"</g>;
+   <g>"tame/AQ13.hl"</g>;
+
+   <c>(* backwards style proof extending over several files *)</c>
+   <g>"tame/reduction1.hl"</g>;
+   <g>"tame/reduction2.hl"</g>;
+   <g>"tame/more_lemma1.hl"</g>;
+   <g>"tame/reduction3.hl"</g>;
+   <g>"tame/more_lemma2.hl"</g>; 
+   <g>"tame/reduction4.hl"</g>;
+   <g>"tame/betwn_corek_z_x.hl"</g>;
+   <g>"tame/betwn_core0_z_y.hl"</g>;
+   <g>"tame/reduction5.hl"</g>;
+
+   <c>(* these files are loaded earlier if LP files are loaded. 
+   Secondary load: *)</c>
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl"</g>;
+   <g>"../formal_lp/ineqs/constants_approx.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl"</g>;
+   <g>"../formal_lp/hypermap/ineqs/lp_ineqs_quads-compiled.hl"</g>;
+   <c>(* end secondary load  *)</c>
+
+   <c>(* integration and compatibility checks *)</c>
+   <g>"tame/ssreflect/KCBLRQC-compiled.hl"</g>;
+   <g>"tame/ssreflect/MQMSMAB-compiled.hl"</g>;
+
+   <g>"packing/flyspeck_devol.hl"</g>;
+   <c>(* "general/serialization.hl"; *)</c>
+   <g>"general/kepler_spec.hl"</g>;
+   <g>"general/the_main_statement.hl"</g>; 
+   <g>"general/audit_formal_proof.hl"</g>;
+   <g>"general/the_kepler_conjecture.hl"</g>; 
+
+
+    <c>(*   This uses the "serialization" version of HOL Light to prove
+       |- the_nonlinear_inequalities *)</c>
+   <g>"general/serialization.hl"</g>;
+   <g>"nonlinear/mk_all_ineq.hl"</g>;
+
+
+  ];;
+
+<k>let</k> <k>rec</k> <d s=2>cut_at</d> s acc = <k>function</k>
+  | [] -&gt; (List.rev <a href="#L393">acc</a>,[])
+  | b::bs <k>as</k> a -&gt; <k>if</k> (<a href="#L393">s</a> =<a href="#L395">b</a>) <k>then</k> (List.rev <a href="#L393">acc</a>,<a href="#L395">a</a>) <k>else</k> <a s=2>cut_at</a> <a href="#L393">s</a> (<a href="#L395">b</a>::<a href="#L393">acc</a>) <a href="#L395">bs</a>;;
+
+<c>(* The main statement verification skips
+   the linear programming and proof of "goodness",
+   the definition of the archive,
+   the serialized nonlinear inequalities 
+*)</c>
+
+<k>let</k> <d s=3>build_sequence_main_statement</d> =
+  <k>let</k> (r1,r1') = <a s=2>cut_at</a> <g>"../formal_lp/hypermap/arith_link.hl"</g> [] <a s=1>build_sequence_full</a> <k>in</k>
+  <k>let</k> (r2,r2') = <a s=2>cut_at</a> <g>"tame/linear_programming_results.hl"</g> [] <a href="#L404">r1'</a> <k>in</k>
+  <k>let</k> b =     <a href="#L404">r1</a> @ (<k>if</k> <a href="#L405">r2'</a> = [] <k>then</k> [] <k>else</k> <a s=4>tl</a> <a href="#L405">r2'</a>) <k>in</k>
+  <k>let</k> skip = [   <g>"general/the_kepler_conjecture.hl"</g>; 
+		 <g>"nonlinear/mk_all_ineq.hl"</g>;
+	     ] <k>in</k>
+    <a s=5>filter</a> (<k>fun</k> t -&gt; not(<a s=6>mem</a> <a href="#L410">t</a> <a href="#L407">skip</a>)) <a href="#L406">b</a>;;
+
+<k>let</k> <d s=7>build_sequence_the_nonlinear_inequalities</d> =
+      <a s=3>build_sequence_main_statement</a> @  [<g>"nonlinear/mk_all_ineq.hl"</g>];;
+
+<k>let</k> <d s=8>build_sequence_nonserial</d> = 
+  <a s=5>filter</a> (<k>fun</k> t -&gt; not (<a href="#L416">t</a> =    <g>"nonlinear/mk_all_ineq.hl"</g>))
+    <a s=1>build_sequence_full</a>;;
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[90,""],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,35,0],[0,37,1],[0,393,2],[0,403,3],[1,43,11],[1,215,38],[1,274,48],[0,412,4],[0,415,5]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

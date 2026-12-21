@@ -1,0 +1,1 @@
+HOLDOC.defs(29,[["module","Lp_body_ineqs_data","","formal_lp/hypermap/ineqs/lp_body_ineqs_data.hl:1"],["value","Lp_body_ineqs_data.data","","formal_lp/hypermap/ineqs/lp_body_ineqs_data.hl:3"],["value","Lp_body_ineqs_data.sym_data","","formal_lp/hypermap/ineqs/lp_body_ineqs_data.hl:97"]]);

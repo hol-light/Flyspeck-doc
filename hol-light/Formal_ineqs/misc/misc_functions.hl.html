@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/misc/misc_functions.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/misc/misc_functions.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/misc/misc_functions.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-module"><a href="#L15" title="Misc_functions">Misc_functions</a></li>
+<li class="k-value"><a href="#L19" title="Misc_functions.error">error</a></li>
+<li class="k-value"><a href="#L21" title="Misc_functions.error_msg">error_msg</a></li>
+<li class="k-value"><a href="#L23" title="Misc_functions.error_fmt">error_fmt</a></li>
+<li class="k-value"><a href="#L28" title="Misc_functions.MY_PROVE_HYP">MY_PROVE_HYP</a></li>
+<li class="k-value"><a href="#L31" title="Misc_functions.MY_BETA_RULE">MY_BETA_RULE</a></li>
+<li class="k-value"><a href="#L43" title="Misc_functions.pair_of_list">pair_of_list</a></li>
+<li class="k-value"><a href="#L48" title="Misc_functions.test">test</a></li>
+<li class="k-value"><a href="#L57" title="Misc_functions.assert_msg">assert_msg</a></li>
+<li class="k-value"><a href="#L61" title="Misc_functions.gen_pow">gen_pow</a></li>
+<li class="k-value"><a href="#L73" title="Misc_functions.shape_list">shape_list</a></li>
+<li class="k-value"><a href="#L80" title="Misc_functions.my_map2">my_map2</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (8)</summary><ul><li><a href="../../../src/formal_lp/more_arith/arith_int.hl.html">formal_lp/more_arith/arith_int.hl</a></li><li><a href="../arith/arith_num.hl.html">HOL Light: Formal_ineqs/arith/arith_num.hl</a></li><li><a href="../arith/eval_interval.hl.html">HOL Light: Formal_ineqs/arith/eval_interval.hl</a></li><li><a href="../informal/informal_nat.hl.html">HOL Light: Formal_ineqs/informal/informal_nat.hl</a></li><li><a href="../informal/informal_taylor.hl.html">HOL Light: Formal_ineqs/informal/informal_taylor.hl</a></li><li><a href="../trig/cos_eval.hl.html">HOL Light: Formal_ineqs/trig/cos_eval.hl</a></li><li><a href="../trig/poly_eval.hl.html">HOL Light: Formal_ineqs/trig/poly_eval.hl</a></li><li><a href="../trig/sin_eval.hl.html">HOL Light: Formal_ineqs/trig/sin_eval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="88"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2012 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Miscellaneous functions                                                    *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+#load <g>"unix.cma"</g>;;
+
+<k>module</k> <d s=0>Misc_functions</d> = <k>struct</k>
+
+<k>exception</k> Error <k>of</k> string * term list * thm list;;
+
+<k>let</k> <d s=1>error</d> msg tms ths = raise (Error (<a href="#L19">msg</a>, <a href="#L19">tms</a>, <a href="#L19">ths</a>));;
+
+<k>let</k> <d s=2>error_msg</d> msg = raise (Error (<a href="#L21">msg</a>, [], []));;
+
+<k>let</k> <d s=3>error_fmt</d> str fmt =
+  <k>let</k> msg = sprintf <a href="#L23">str</a> <a href="#L23">fmt</a> <k>in</k>
+    <a s=2>error_msg</a> <a href="#L24">msg</a>;;
+
+<c>(* A little faster version of PROVE_HYP *)</c>
+<k>let</k> <d s=4>MY_PROVE_HYP</d> hyp th = <a s=5>EQ_MP</a> (<a s=6>DEDUCT_ANTISYM_RULE</a> <a href="#L28">hyp</a> <a href="#L28">th</a>) <a href="#L28">hyp</a>;;
+
+<c>(* A faster version of BETA_RULE *)</c>
+<k>let</k> <d s=7>MY_BETA_RULE</d> th =
+  <k>let</k> <k>rec</k> beta tm =
+    <k>let</k> op, arg = <a s=8>dest_comb</a> <a href="#L32">tm</a> <k>in</k>
+      <k>if</k> <a s=9>is_comb</a> <a href="#L33">op</a> <k>then</k>
+	<k>let</k> op_th = <a s=10>AP_THM</a> (<a href="#L32">beta</a> <a href="#L33">op</a>) <a s=11>arg</a> <k>in</k>
+	<k>let</k> beta_th = <a s=12>BETA_CONV</a> (<a s=13>rand</a> (<a s=14>concl</a> <a href="#L35">op_th</a>)) <k>in</k>
+	  <a s=15>TRANS</a> <a href="#L35">op_th</a> <a href="#L36">beta_th</a>
+      <k>else</k>
+	<a s=12>BETA_CONV</a> <a href="#L32">tm</a> <k>in</k>
+    <a s=5>EQ_MP</a> (<a href="#L32">beta</a> (<a s=14>concl</a> <a href="#L31">th</a>)) <a href="#L31">th</a>;;
+
+<c>(* Converts a list with two elements into a pair *)</c>
+<k>let</k> <d s=16>pair_of_list</d> = <k>function</k>
+  | [a; b] -&gt; <a href="#L44">a</a>, <a href="#L44">b</a>
+  | _ -&gt; failwith <g>"pair_of_list: list does not contain exactly two element"</g>;;
+
+<c>(* Applies f to arg n times and returns the total execution time *)</c>
+<k>let</k> <d s=17>test</d> n f arg =
+  <k>let</k> start = Unix.gettimeofday() <k>in</k>
+  <k>let</k> result = <a href="#L48">f</a> <a href="#L48">arg</a> <k>in</k>
+    <k>for</k> i = 1 <k>to</k> <a href="#L48">n</a> - 1 <k>do</k>
+      <k>let</k> _ = <a href="#L48">f</a> <a href="#L48">arg</a> <k>in</k> ()
+    <k>done</k>;
+    <a href="#L50">result</a>, Unix.gettimeofday() -. <a href="#L49">start</a>;;
+
+<c>(* Do not use when msg is not a fixed string *)</c>
+<k>let</k> <d s=18>assert_msg</d> (cond, msg) =
+  <k>if</k> <a href="#L57">cond</a> <k>then</k> () <k>else</k> failwith <a href="#L57">msg</a>;;
+
+<c>(* Generates a power function for the given binary operation *)</c>
+<k>let</k> <d s=19>gen_pow</d> op id =
+  <k>let</k> ( * ) = <a href="#L61">op</a> <k>in</k>
+  <k>let</k> <k>rec</k> pow n x =
+    <k>if</k> <a href="#L63">n</a> &lt;= 0 <k>then</k> <a href="#L61">id</a>
+    <k>else</k> <k>if</k> <a href="#L63">n</a> = 1 <k>then</k> <a href="#L63">x</a>
+    <k>else</k> <k>if</k> <a href="#L63">n</a> <k>land</k> 1 = 1 <k>then</k>
+      <a href="#L63">x</a> * <a href="#L63">pow</a> (<a href="#L63">n</a> - 1) <a href="#L63">x</a>
+    <k>else</k>
+      <k>let</k> t = <a href="#L63">pow</a> (<a href="#L63">n</a> <k>lsr</k> 1) <a href="#L63">x</a> <k>in</k>
+	<a href="#L69">t</a> * <a href="#L69">t</a> <k>in</k>
+    <a href="#L63">pow</a>;;
+
+<k>let</k> <k>rec</k> <d s=20>shape_list</d> n list =
+  <k>if</k> <a s=21>length</a> <a href="#L73">list</a> &lt;= <a href="#L73">n</a> <k>then</k> [<a href="#L73">list</a>]
+  <k>else</k>
+    <k>let</k> l1, l2 = <a s=22>chop_list</a> <a href="#L73">n</a> <a href="#L73">list</a> <k>in</k>
+      <a href="#L76">l1</a> :: <a s=20>shape_list</a> <a href="#L73">n</a> <a s=23>l2</a>;;
+	  
+<c>(* map2 which works for lists of any size (no requirement |l1| = |l2|) *)</c>
+<k>let</k> <k>rec</k> <d s=24>my_map2</d> f l1 l2 =
+  <k>match</k> <a href="#L80">l1</a> <k>with</k>
+    | [] -&gt; []
+    | (h1::t1) -&gt;
+	(<k>match</k> <a href="#L80">l2</a> <k>with</k>
+	   | [] -&gt; []
+	   | (h2::t2) -&gt; (<a href="#L80">f</a> <a href="#L83">h1</a> <a href="#L86">h2</a>) :: <a s=24>my_map2</a> <a href="#L80">f</a> <a href="#L83">t1</a> <a href="#L86">t2</a>);;
+  
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[399,""],[477,"../../fusion.ml.html"],[475,"../../equal.ml.html"],[42,"../../../src/formal_lp/hypermap/main/test_hard.hl.html"],[493,"../../lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,15,0],[0,19,1],[0,21,2],[0,23,3],[0,28,4],[1,545,58],[1,551,59],[0,31,5],[1,285,30],[1,251,23],[2,62,6],[3,397,35],[2,46,4],[1,410,41],[1,492,52],[1,501,54],[0,43,6],[0,48,7],[0,57,8],[0,61,9],[0,73,10],[4,210,37],[4,253,45],[3,528,75],[0,80,11]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

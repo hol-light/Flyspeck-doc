@@ -1,0 +1,1 @@
+HOLDOC.shard("ue",[["UEYETNI","Tame_list.UEYETNI","value","src/text_formalization/tame/tame_list.hl.html#L3639","text_formalization/tame/tame_list.hl"],["UEYETNI_concl","More_tame_concl.UEYETNI_concl","value","src/text_formalization/tame/more_tame_concl.hl.html#L164","text_formalization/tame/more_tame_concl.hl"]]);

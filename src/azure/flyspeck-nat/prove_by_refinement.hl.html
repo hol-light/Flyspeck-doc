@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/prove_by_refinement.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/prove_by_refinement.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/prove_by_refinement.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-value"><a href="#L62" title="prove_by_refinement">prove_by_refinement</a></li>
+<li class="k-value"><a href="#L75" title="prove_by_refinement_2">prove_by_refinement_2</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../native_verifier.hl.html">azure/native_verifier.hl</a></li><li><a href="../sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="127"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* prove_by_refinement                                                    *)</c>
+<c>(* Chapter: General                                                        *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-09                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(*
+
+This is an alternative to "prove"
+Instead of chaining tactics together with THEN and THENL,
+a list is given of all the tactics used, in the exact same order as the sequence of steps used with "e"
+
+The advantage of this over "prove" is that the list exactly matches the sequence of steps with "e".
+There is no need to reorganize the interactive proof by working out what branches were followed
+when multiple goals are in play.
+
+The navigation commands are for a proof set up with prove_by_step.  It allows one to step
+through the tactics in the tactic list one-by-one for purposes of debugging.
+
+*)</c>
+
+
+<c>(*
+module type Prove_by_refinement_type = sig
+
+  val prove_by_refinement : term*(tactic list) -&gt; thm
+  val prove_by_refinement_2 : string*term*(tactic list) -&gt; thm
+
+(*
+  val prove_by_step : term*(tactic list) -&gt; goalstack
+*)
+
+(* navigation of prove_by_step: *)
+
+(*
+  val e' : unit -&gt; goalstack (* one step forward *)
+  val f' : int -&gt; goalstack (* n steps forward *)
+  val b' : unit -&gt; goalstack (* one step backwards *)
+  val p' : unit -&gt; goalstack  (* print goalstack *)
+  val r' : unit -&gt; goalstack (* revert to original goal *)
+  val n' : unit -&gt; int (* number of next step *)
+  val l' : unit -&gt; int (* total number of steps *)
+  val x' : unit -&gt; int (* step position of next error *)
+*)
+
+end;;
+
+
+module Prove_by_refinement : Prove_by_refinement_type = struct
+*)</c>
+
+
+<c>(* adapted from 
+hol_til_2005/HOL_TIL_2005/FLYSPECK_PUB_9_2004/hol_light_o/hol-ext/tactics_2.ml
+:prove_by_refinement *)</c>
+
+
+
+  <k>let</k> <d s=0>prove_by_refinement</d>(t,(tacl:tactic list)) = 
+    <k>let</k> gstate = <a s=1>mk_goalstate</a> ([],<a href="#L62">t</a>) <k>in</k>
+    <k>let</k> _,sgs,just = <a s=2>rev_itlist</a> 
+      (<k>fun</k> tac gs -&gt; <a s=3>by</a> 
+	 (<a href="#L65">tac</a>) <a href="#L65">gs</a>)
+      <a href="#L62">tacl</a> <a href="#L63">gstate</a> <k>in</k>
+    <k>let</k> th = <k>if</k> sgs = [] <k>then</k> just <a s=4>null_inst</a> []
+    <k>else</k> failwith <g>"BY_REFINEMENT_PROOF: Unsolved goals"</g> <k>in</k>
+    <k>let</k> t' = <a s=5>concl</a> <a href="#L68">th</a> <k>in</k>
+      <k>if</k> <a href="#L70">t'</a> = <a href="#L62">t</a> <k>then</k> <a href="#L68">th</a> <k>else</k>
+	<k>try</k> <a s=6>EQ_MP</a> (<a s=7>ALPHA</a> <a href="#L70">t'</a> <a href="#L62">t</a>) <a href="#L68">th</a>
+	<k>with</k> Failure _ -&gt; failwith <g>"prove_by_refinement: generated wrong theorem"</g>;;
+
+  <k>let</k> <d s=8>prove_by_refinement_2</d>(thm_name,t,(tacl:tactic list)) = 
+    <k>let</k> gstate = <a s=1>mk_goalstate</a> ([],<a href="#L75">t</a>) <k>in</k>
+    <k>let</k> ctacl = <a s=9>zip</a> (0<a s=10>--</a>(List.length <a href="#L75">tacl</a> -1)) <a href="#L75">tacl</a> <k>in</k>
+    <k>let</k> _,sgs,just = <a s=2>rev_itlist</a> 
+      (<k>fun</k> (i,tac) gs -&gt; 
+	 <k>try</k> <a s=3>by</a> 
+	   (<a href="#L79">tac</a>) <a href="#L79">gs</a>
+         <k>with</k> Failure s -&gt; 
+	   <k>let</k> _ = <a s=11>print_goalstack</a> ([<a href="#L79">gs</a>]) <k>in</k>
+	   <k>let</k> _ = <a s=12>report</a> (<g>"Proof of "</g>^<a href="#L75">thm_name</a>^<g>" fails at step: "</g>^(string_of_int <a href="#L79">i</a>)) <k>in</k>
+	     failwith <a href="#L82">s</a>
+      )
+      <a href="#L77">ctacl</a> <a href="#L76">gstate</a> <k>in</k>
+    <k>let</k> th = <k>if</k> sgs = [] <k>then</k> just <a s=4>null_inst</a> []
+    <k>else</k> failwith <g>"BY_REFINEMENT_PROOF: Unsolved goals"</g> <k>in</k>
+    <k>let</k> t' = <a s=5>concl</a> <a href="#L88">th</a> <k>in</k>
+      <k>if</k> <a href="#L90">t'</a> = <a href="#L75">t</a> <k>then</k> <a href="#L88">th</a> <k>else</k>
+	<k>try</k> <a s=6>EQ_MP</a> (<a s=7>ALPHA</a> <a href="#L90">t'</a> <a href="#L75">t</a>) <a href="#L88">th</a>
+	<k>with</k> Failure _ -&gt; failwith <g>"prove_by_refinement: generated wrong theorem"</g>;;
+
+
+<c>(* replaying proof by refinement *)</c>
+
+<c>(*
+  let tl = ref ([]:tactic list);;
+  let step = ref 0;;
+  let gtm = ref `T`;;
+
+  let g_step t = (step:=0; gtm := t; g t);;
+  let e_step() = let gs = e(List.nth (!tl) (!step)) in (step:= (!step + 1);gs);; 
+  let rec f_step n = if (n&lt;=0) then p() else if (n=1) then e_step() else f_step (n-1);;
+  let p_step() =p();;
+  let get_step() = (!step);;
+  let get_steplength() = List.length (!tl);;
+
+  let b_step() =
+    if (!step &lt;= 0) then failwith "Can't back up any more"
+    else let gs = b() in (step:= (!step -1);gs);;
+
+  let rec next_error () = if (!step &gt;= List.length (!tl)) then (!step) else
+    try ((let _ = e(List.nth (!tl) (!step)) in () ) ; step:= (!step + 1);next_error())
+    with Failure _ -&gt; (!step);;
+
+  let prove_by_step (gl,t) =
+    (tl := t;g_step gl);;
+  let r_step () = (prove_by_step (!gtm,!tl));;  (* revert *)
+
+  let (e',f',b',p',r',n',l',x') = (e_step,f_step,b_step,p_step,r_step,get_step,get_steplength,next_error);;
+*)</c>
+
+<c>(*
+end;;
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[4,""],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[475,"../../../hol-light/equal.ml.html"]];window.HOLDOC_SYMBOLS=[[0,62,0],[1,893,113],[2,123,24],[1,852,111],[1,17,0],[3,492,52],[3,545,58],[4,72,8],[0,75,1],[2,312,58],[2,188,33],[1,842,107],[2,436,80]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

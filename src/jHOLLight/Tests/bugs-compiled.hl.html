@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jHOLLight/Tests/bugs-compiled.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">jHOLLight/Tests/bugs-compiled.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/jHOLLight/Tests/bugs-compiled.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-constant"><a href="#L1" title="gf_plus">gf_plus</a></li>
+<li class="k-definition"><a href="#L1" title="gf_plus">gf_plus</a></li>
+<li class="k-constant"><a href="#L2" title="gf_times">gf_times</a></li>
+<li class="k-definition"><a href="#L2" title="gf_times">gf_times</a></li>
+<li class="k-constant"><a href="#L3" title="gf_one">gf_one</a></li>
+<li class="k-definition"><a href="#L3" title="gf_one">gf_one</a></li>
+<li class="k-constant"><a href="#L4" title="gf_reciprocal">gf_reciprocal</a></li>
+<li class="k-definition"><a href="#L4" title="gf_reciprocal">gf_reciprocal</a></li>
+<li class="k-constant"><a href="#L5" title="recip">recip</a></li>
+<li class="k-definition"><a href="#L5" title="recip">recip</a></li>
+<li class="k-module"><a href="#L8" title="Test_1a">Test_1a</a></li>
+<li class="k-value"><a href="#L12" title="Test_1a.lemma">lemma</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="24"></pre><pre class="src"><k>let</k> <d s=0>gf_plus</d> = <m c=0>new_definition</m> <t>`<d s=3>gf_plus</d> = \(<v>f</v>:num-&gt;real) <v>g</v> <v>n</v>. <v>f</v> <v>n</v> <m c=1>+</m> <v>g</v> <v>n</v>`</t>;;
+<k>let</k> <d s=6>gf_times</d> = <m c=0>new_definition</m> <t>`<d s=7>gf_times</d> = \(<v>f</v>:num-&gt;real) <v>g</v> <v>n</v>. <a s=8>sum</a> (0<a s=9>..</a><v>n</v>) (\<v>k</v>. <v>f</v> <v>k</v> <m c=2>*</m> <v>g</v> (<v>n</v> <m c=3>-</m> <v>k</v>))`</t>;;
+<k>let</k> <d s=15>gf_one</d> = <m c=0>new_definition</m> <t>`<d s=16>gf_one</d> = \<v>n</v>. if <v>n</v> = 0 then <m c=4>&amp;</m>1 else <m c=4>&amp;</m>0`</t>;;
+<k>let</k> <d s=19>gf_reciprocal</d> = <m c=0>new_definition</m> <t>`<d s=20>gf_reciprocal</d> = \(<v>f</v>:num-&gt;real) <v>g</v>. <a s=7>gf_times</a> <v>f</v> <v>g</v> = <a s=16>gf_one</a>`</t>;;
+<k>let</k> <d s=21>recip</d> = <a s=22>define</a> <t>`<d s=23>recip</d> f 0 = <m c=4>&amp;</m>1 <a s=24>/</a> (f 0) <a s=25>/\</a> <a s=23>recip</a> f (n <m c=1>+</m> 1) = <a s=26>--</a>(<m c=4>&amp;</m>1 <a s=24>/</a> (f 0)) <m c=2>*</m> <a s=8>sum</a> (1<a s=9>..</a>(n <m c=1>+</m> 1)) (\<v>k</v>. (f <v>k</v>) <m c=2>*</m> <a s=23>recip</a> f ((n <m c=1>+</m> 1) <m c=3>-</m> <v>k</v>))`</t>;;
+
+<c>(* Module Test_1a*)</c>
+<k>module</k> <d s=27>Test_1a</d> = <k>struct</k>
+
+
+<c>(* Lemma lemma *)</c>
+<k>let</k> <d s=28>lemma</d> = section_proof [<g>"f"</g>]
+<t>`<a s=29>~</a>(f 0 = <m c=4>&amp;</m>0) <a s=30>==&gt;</a> <a s=20>gf_reciprocal</a> f (<a s=23>recip</a> f)`</t>
+[
+   (((((use_arg_then <g>"gf_reciprocal"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"gf_times"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"gf_one"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (simp_tac) <a s=31>THEN</a> (((use_arg_then <g>"FUN_EQ_THM"</g>)(thm_tac (new_rewrite [] []))))) <a s=31>THEN</a> (move [<g>"f0_n0"</g>]));
+   (((<a s=32>THENL</a>) case [<a s=33>ALL_TAC</a>; (move [<g>"n"</g>])]) <a s=31>THEN</a> (simp_tac));
+   (((((use_arg_then <g>"NUMSEG_SING"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"SUM_SING"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (simp_tac) <a s=31>THEN</a> (((use_arg_then <g>"SUB"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"recip"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"real_div"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"REAL_MUL_LID"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"REAL_MUL_RINV"</g>)(thm_tac (new_rewrite [] []))))) <a s=31>THEN</a> (done_tac));
+   ((((use_arg_then <g>"SUM_CLAUSES_LEFT"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (repeat_tactic 0 10 (((use_arg_then <g>"LE_0"</g>)(thm_tac (new_rewrite [] []))))) <a s=31>THEN</a> (simp_tac) <a s=31>THEN</a> (((use_arg_then <g>"SUB_0"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"ADD1"</g>)(thm_tac (new_rewrite [1; 2; 3] [])))) <a s=31>THEN</a> (((use_arg_then <g>"ADD"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"recip"</g>)(thm_tac (new_rewrite [] [])))));
+   (((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; <a href="#L19">arg_tac</a> (Arg_theorem (<a s=34>REAL_FIELD</a> <t>`<a s=35>!</a><v>x</v>. <a s=29>~</a>(<v>x</v> = <m c=4>&amp;</m>0) <a s=30>==&gt;</a> <a s=35>!</a><v>a</v>. <v>x</v> <m c=2>*</m> <a s=26>--</a> (<m c=4>&amp;</m>1 <a s=24>/</a> <v>x</v>) <m c=2>*</m> <v>a</v> = <a s=26>--</a><v>a</v>`</t>))) (<k>fun</k> fst_arg -&gt; (use_arg_then <g>"f0_n0"</g>) (<k>fun</k> snd_arg -&gt; combine_args_then <a href="#L19">arg_tac</a> <a href="#L19">fst_arg</a> <a href="#L19">snd_arg</a>)))(thm_tac (new_rewrite [] []))));
+   (((((use_arg_then <g>"REAL_ADD_LINV"</g>)(thm_tac (new_rewrite [] [])))) <a s=31>THEN</a> (((use_arg_then <g>"NOT_SUC"</g>)(thm_tac (new_rewrite [] []))))) <a s=31>THEN</a> (done_tac));
+];;
+
+<c>(* Close the module *)</c>
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[83,""],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[492,"../../../hol-light/iterate.ml.html"],[510,"../../../hol-light/realax.ml.html"],[473,"../../../hol-light/define.ml.html"],[465,"../../../hol-light/bool.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,1],[1,575,19],[2,150,27],[0,1,7],[3,105,570],[4,49,270],[0,2,2],[0,2,8],[5,2070,351],[5,19,341],[3,130,572],[4,146,271],[3,122,571],[6,1764,255],[4,842,281],[0,3,3],[0,3,9],[3,87,568],[6,397,242],[0,4,4],[0,4,10],[0,5,5],[7,960,40],[0,5,11],[6,1783,261],[8,98,68],[3,95,569],[0,8,0],[0,12,6],[8,429,74],[8,159,69],[9,134,8],[9,134,9],[9,177,14],[10,645,47],[8,244,70]];window.HOLDOC_SETS=[[1,2],[4,5],[10,11],[12,13,14],[17,18]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

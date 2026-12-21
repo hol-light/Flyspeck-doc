@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/line_interval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/line_interval.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/line_interval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L12" title="Line_interval">Line_interval</a></li>
+<li class="k-value"><a href="#L19" title="Line_interval.iter6">iter6</a></li>
+<li class="k-value"><a href="#L21" title="Line_interval.table">table</a></li>
+<li class="k-value"><a href="#L23" title="Line_interval.table2">table2</a></li>
+<li class="k-value"><a href="#L25" title="Line_interval.rth">rth</a></li>
+<li class="k-value"><a href="#L28" title="Line_interval.mth">mth</a></li>
+<li class="k-value"><a href="#L31" title="Line_interval.mth2">mth2</a></li>
+<li class="k-value"><a href="#L33" title="Line_interval.maxl">maxl</a></li>
+<li class="k-value"><a href="#L35" title="Line_interval.minl">minl</a></li>
+<li class="k-value"><a href="#L39" title="Line_interval.partial">partial</a></li>
+<li class="k-value"><a href="#L41" title="Line_interval.mk_line">mk_line</a></li>
+<li class="k-value"><a href="#L43" title="Line_interval.line_zero">line_zero</a></li>
+<li class="k-value"><a href="#L47" title="Line_interval.line_unit">line_unit</a></li>
+<li class="k-value"><a href="#L50" title="Line_interval.lmul">lmul</a></li>
+<li class="k-value"><a href="#L55" title="Line_interval.smul">smul</a></li>
+<li class="k-value"><a href="#L59" title="Line_interval.ldiv">ldiv</a></li>
+<li class="k-value"><a href="#L70" title="Line_interval.ladd">ladd</a></li>
+<li class="k-value"><a href="#L75" title="Line_interval.lsub">lsub</a></li>
+<li class="k-value"><a href="#L80" title="Line_interval.lneg">lneg</a></li>
+<li class="k-value"><a href="#L85" title="Line_interval.lsqrt">lsqrt</a></li>
+<li class="k-value"><a href="#L95" title="Line_interval.latan">latan</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="interval.hl.html">../informal_code/port_interval/interval.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="107"></pre><pre class="src"><c>(* port of lineInterval.cc.  
+   Only the top section has been translated.  The rest should be
+   automatically generated from HOL Light specs.
+
+   This impements basic operations on the type line,
+   such as addition and scalar multiplication.
+
+ *)</c>
+
+flyspeck_needs <a href="interval.hl.html"><g>"../informal_code/port_interval/interval.hl"</g></a>;;
+
+<k>module</k> <d s=0>Line_interval</d> = <k>struct</k>
+
+  <k>open</k> List;;
+  <k>open</k> <a s=1>Interval</a>;;
+
+
+<c>(* general utilities *)</c>
+  <k>let</k> <d s=2>iter6</d> = 0<a s=3>--</a>5;;
+
+  <k>let</k> <d s=4>table</d> f = <a s=5>map</a> <a href="#L21">f</a> <a s=2>iter6</a>;;
+  
+  <k>let</k> <d s=6>table2</d> f = <a s=5>map</a> (<k>fun</k> i -&gt; <a s=5>map</a> (<k>fun</k> j-&gt; <a href="#L23">f</a> <a href="#L23">i</a> <a href="#L23">j</a>) <a s=2>iter6</a>) <a s=2>iter6</a>;;
+
+  <k>let</k> <d s=7>rth</d> m x i  = <k>if</k> (<a href="#L25">i</a> &gt;=0) &amp;&amp; (<a href="#L25">i</a> &lt; <a href="#L25">m</a>) <k>then</k> List.nth <a href="#L25">x</a> <a href="#L25">i</a> <k>else</k>
+		      failwith (Printf.sprintf <g>"index %d not in 0..%d"</g> <a href="#L25">i</a> (<a href="#L25">m</a>-1));;
+
+  <k>let</k> <d s=8>mth</d> x i =  <k>if</k> (<a href="#L28">i</a> &gt;=0) &amp;&amp; (<a href="#L28">i</a> &lt; 6) <k>then</k> List.nth <a href="#L28">x</a> <a href="#L28">i</a> <k>else</k>
+		      failwith (Printf.sprintf <g>"index %d not in 0..6"</g> <a href="#L28">i</a> );;
+
+  <k>let</k> <d s=9>mth2</d> a i j = <a s=8>mth</a> (<a s=8>mth</a> <a href="#L31">a</a> <a href="#L31">i</a>) <a href="#L31">j</a>;;
+
+  <k>let</k> <d s=10>maxl</d> xs = <a s=11>end_itlist</a> max <a href="#L33">xs</a>;;
+
+  <k>let</k> <d s=12>minl</d> xs = <a s=11>end_itlist</a> min <a href="#L35">xs</a>;;
+
+<c>(* line interval proper *)</c>
+
+<k>let</k> <d s=13>partial</d> line i = <a s=8>mth</a> line.df <a href="#L39">i</a> ;; 
+
+<k>let</k> <d s=14>mk_line</d>(f1,df1) = { f = <a href="#L41">f1</a>; df =<a href="#L41">df1</a>};;
+
+<k>let</k> <d s=15>line_zero</d> = 
+  <k>let</k> z = <a s=16>zero</a> <k>in</k>
+  <a s=14>mk_line</a>(<a href="#L44">z</a>,<a s=17>replicate</a> <a href="#L44">z</a> 6);;
+
+<k>let</k> <d s=18>line_unit</d> = 
+  <a s=14>mk_line</a>(<m c=0>one</m>,<a s=17>replicate</a> <a s=16>zero</a> 6);;
+
+<k>let</k> <d s=21>lmul</d> =
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+  <k>let</k> ( + ) = <a s=23>iadd</a> <k>in</k>
+  <k>fun</k> a b -&gt; <a s=14>mk_line</a> ( a.f * b.f, <a s=5>map</a> (<k>fun</k> i -&gt; a.f * <a s=8>mth</a> b.df <a href="#L53">i</a> + b.f * <a s=8>mth</a> a.df <a href="#L53">i</a>) <a s=2>iter6</a>);;
+
+<k>let</k> <d s=24>smul</d> = 
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+  <k>fun</k> a b -&gt; <a s=14>mk_line</a> ( a.f * <a href="#L57">b</a>, <a s=5>map</a> (<k>fun</k> x -&gt; <a href="#L57">x</a> * <a href="#L57">b</a>) a.df);;
+  
+<k>let</k> <d s=25>ldiv</d> = 
+  <k>let</k> one = <a s=26>mk_interval</a>(1.0,1.0) <k>in</k>
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+  <k>let</k> ( - ) = <a s=27>isub</a> <k>in</k>
+  <k>let</k> ( / ) = <a s=28>idiv</a> <k>in</k>
+  <k>fun</k> b a -&gt; 
+    <k>let</k> r = <a href="#L60">one</a>/a.f <k>in</k>
+    <k>let</k> f = b.f * <a href="#L65">r</a> <k>in</k>
+    <k>let</k> r2 = <a href="#L65">r</a> * <a href="#L65">r</a> <k>in</k>
+    <a s=14>mk_line</a> ( <a href="#L66">f</a>, <a s=5>map</a> (<k>fun</k> i -&gt; ((<a s=8>mth</a> b.df <a href="#L68">i</a>) * a.f - (<a s=8>mth</a> a.df <a href="#L68">i</a>) * b.f)* <a href="#L67">r2</a>) <a s=2>iter6</a>);;
+  
+<k>let</k> <d s=29>ladd</d> = 
+  <k>let</k> ( + ) = <a s=23>iadd</a> <k>in</k>
+    <k>fun</k> b a -&gt;
+      <a s=14>mk_line</a>(b.f + a.f, <a s=5>map</a> (<k>fun</k> i -&gt; <a s=8>mth</a> b.df <a href="#L73">i</a> + <a s=8>mth</a> a.df <a href="#L73">i</a>) <a s=2>iter6</a>);;
+
+<k>let</k> <d s=30>lsub</d> = 
+  <k>let</k> ( - ) = <a s=27>isub</a> <k>in</k>
+    <k>fun</k> b a -&gt;
+      <a s=14>mk_line</a>(b.f - a.f, <a s=5>map</a> (<k>fun</k> i -&gt; <a s=8>mth</a> b.df <a href="#L78">i</a> - <a s=8>mth</a> a.df <a href="#L78">i</a>) <a s=2>iter6</a>);;
+
+<k>let</k> <d s=31>lneg</d> = 
+  <k>let</k> ineg = <a s=32>ineg</a> <k>in</k>
+    <k>fun</k> a -&gt;
+      <a s=14>mk_line</a>(<a href="#L81">ineg</a> a.f, <a s=5>map</a> <a href="#L81">ineg</a> a.df);;
+
+<k>let</k> <d s=33>lsqrt</d> =
+  <k>let</k> one = <a s=26>mk_interval</a>(1.0,1.0) <k>in</k>
+  <k>let</k> two = <a s=26>mk_interval</a>(2.0,2.0) <k>in</k>
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+  <k>let</k> ( / ) = <a s=28>idiv</a> <k>in</k>
+  <k>fun</k> a -&gt; 
+    <k>let</k> f = <a s=34>isqrt</a> a.f <k>in</k>
+    <k>let</k> rs = <a href="#L86">one</a> / (<a href="#L87">two</a> * <a href="#L91">f</a>) <k>in</k>
+      <a s=14>mk_line</a>(<a href="#L91">f</a>, <a s=5>map</a> (<k>fun</k> i -&gt; <a s=8>mth</a> a.df <a href="#L93">i</a> * <a href="#L92">rs</a>) <a s=2>iter6</a>);;
+
+<k>let</k> <d s=35>latan</d> = <c>(* arctan (a/b) *)</c>
+  <k>let</k> one = <a s=26>mk_interval</a>(1.0,1.0) <k>in</k>
+  <k>let</k> ( * ) = <a s=22>imul</a> <k>in</k>
+  <k>let</k> ( + ) = <a s=23>iadd</a> <k>in</k>
+  <k>let</k> ( - ) = <a s=27>isub</a> <k>in</k>
+  <k>let</k> ( / ) = <a s=28>idiv</a> <k>in</k>
+  <k>fun</k> a b -&gt; 
+    <k>let</k> f = <a s=36>iatan</a> (a.f/b.f) <k>in</k>
+    <k>let</k> rden = <a href="#L96">one</a>/ (a.f * a.f + b.f * b.f) <k>in</k>
+      <a s=14>mk_line</a>(<a href="#L102">f</a>, <a s=5>map</a> (<k>fun</k> i -&gt; <a href="#L103">rden</a> * (<a s=8>mth</a> a.df <a href="#L104">i</a> * b.f - <a s=8>mth</a> b.df <a href="#L104">i</a> * a.f)) <a s=2>iter6</a>);;
+
+
+ <k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[70,""],[69,"interval.hl.html"],[493,"../../../hol-light/lib.ml.html"],[520,"../../../hol-light/trivia.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[1,16,0],[0,19,1],[2,188,33],[0,21,2],[2,48,12],[0,23,3],[0,25,4],[0,28,5],[0,31,6],[0,33,7],[2,128,25],[0,35,8],[0,39,9],[0,41,10],[0,43,11],[1,26,3],[2,184,32],[0,47,12],[3,60,9],[1,27,4],[0,50,13],[1,138,39],[1,104,36],[0,55,14],[0,59,15],[1,19,1],[1,141,40],[1,164,46],[0,70,16],[0,75,17],[0,80,18],[1,102,35],[0,85,19],[1,143,41],[0,95,20],[1,149,42]];window.HOLDOC_SETS=[[19,20]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

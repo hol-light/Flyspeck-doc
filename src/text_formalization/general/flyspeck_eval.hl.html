@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/flyspeck_eval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/flyspeck_eval.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/flyspeck_eval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-module"><a href="#L1" title="Flyspeck_eval">Flyspeck_eval</a></li>
+<li class="k-value"><a href="#L13" title="Flyspeck_eval.eval_command">eval_command</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="30"></pre><pre class="src"><k>module</k> <d s=0>Flyspeck_eval</d> = <k>struct</k>
+
+<c>(*
+eval_command comes from
+
+http://solaria.dimino.org/cgi-bin/darcsweb.cgi?r=peps;a=headblob;f=/src/core/peps_top.ml
+License: BSD3
+
+If the expression is syntactically correct 
+and the evaluation raises an exception, then the return value is true.
+*)</c>
+
+<k>let</k> <d s=1>eval_command</d> ?(silent=<k>false</k>) command =
+   <k>let</k> buffer = Buffer.create 512 <k>in</k>
+   <k>let</k> pp = Format.formatter_of_buffer <a href="#L14">buffer</a> <k>in</k>
+   Format.pp_set_margin <a href="#L15">pp</a> max_int;
+   <k>try</k>
+     <k>let</k> _ =
+       Toploop.execute_phrase (not <a href="#L13">silent</a>) <a href="#L15">pp</a>
+         (!Toploop.parse_toplevel_phrase (Lexing.from_string (<a href="#L13">command</a> ^ <g>";;"</g>)))
+     <k>in</k>
+     (<k>true</k>, Buffer.contents <a href="#L14">buffer</a>)
+   <k>with</k> exn -&gt;
+     <k>let</k> save = !Toploop.parse_use_file <k>in</k>
+     Toploop.parse_use_file := (<k>fun</k> _ -&gt; raise <a href="#L23">exn</a>);
+     Stdlib.ignore (Toploop.use_silently <a href="#L15">pp</a> <g>"/dev/null"</g>);
+     Toploop.parse_use_file := <a href="#L24">save</a>;
+     (<k>false</k>,  Buffer.contents <a href="#L14">buffer</a>);;
+
+<k>end</k>;;</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[106,""]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,13,1]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

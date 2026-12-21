@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/leg/affprops.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/leg/affprops.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/leg/affprops.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (15)</summary><ul class="outline"><li class="k-module"><a href="#L25" title="Affprops">Affprops</a></li>
+<li class="k-value"><a href="#L28" title="Affprops.AFF_SGN_TAC">AFF_SGN_TAC</a></li>
+<li class="k-term"><a href="#L30" title="Affprops.affprops_goal">affprops_goal</a></li>
+<li class="k-term"><a href="#L57" title="Affprops.affprops_2_1_goal">affprops_2_1_goal</a></li>
+<li class="k-theorem"><a href="#L62" title="Affprops.affprops_2_1">affprops_2_1</a></li>
+<li class="k-term"><a href="#L65" title="Affprops.affprops_ge_2_1_goal">affprops_ge_2_1_goal</a></li>
+<li class="k-theorem"><a href="#L73" title="Affprops.affprops_ge_2_1">affprops_ge_2_1</a></li>
+<li class="k-term"><a href="#L75" title="Affprops.affprops_0_3_goal">affprops_0_3_goal</a></li>
+<li class="k-theorem"><a href="#L84" title="Affprops.affprops_0_3">affprops_0_3</a></li>
+<li class="k-term"><a href="#L86" title="Affprops.affprops_3_0_goal">affprops_3_0_goal</a></li>
+<li class="k-theorem"><a href="#L90" title="Affprops.affprops_3_0">affprops_3_0</a></li>
+<li class="k-term"><a href="#L93" title="Affprops.affprops_lt_2_1_goal">affprops_lt_2_1_goal</a></li>
+<li class="k-theorem"><a href="#L100" title="Affprops.affpropos_lt_2_1">affpropos_lt_2_1</a></li>
+<li class="k-term"><a href="#L103" title="Affprops.affprops_goal">affprops_goal</a></li>
+<li class="k-theorem"><a href="#L130" title="Affprops.affprops">affprops</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="AFF_SGN_TAC.hl.html">text_formalization/leg/AFF_SGN_TAC.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="AFF_SGN_TAC.hl.html">leg/AFF_SGN_TAC.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="cayleyR_def.hl.html">text_formalization/leg/cayleyR_def.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="collect_geom.hl.html">text_formalization/leg/collect_geom.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="136"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Definition: affprops                                                       *)</c>
+<c>(* Chapter: LEG                                                               *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-02-07                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<k>module</k> <k>type</k> Affprops_def_type = <k>sig</k>
+  <k>val</k> affprops_goal : term
+  <k>val</k> affprops : thm
+<k>end</k>;;
+
+<c>(*
+ simp_def2 was assumed as an axiom in collect_geom.ml.
+ Here is a proof.
+ The first and last clauses were corrected  by inserting DISJOINT.
+*)</c>
+
+<a s=0>flyspeck_needs</a> <a href="AFF_SGN_TAC.hl.html"><g>"leg/AFF_SGN_TAC.hl"</g></a>;;
+
+
+<k>module</k> <d s=1>Affprops</d> : Affprops_def_type = <k>struct</k>
+
+
+  <k>let</k> <d s=2>AFF_SGN_TAC</d> = <a s=3>Aff_sgn_tac</a>.<a s=4>AFF_SGN_TAC</a>;;
+
+  <k>let</k> <d s=5>affprops_goal</d> = <t>`(<a s=6>!</a><v>a</v> <v>b</v> <v>v0</v>.
+          <a s=7>DISJOINT</a> {<v>a</v>,<v>b</v>} {<v>v0</v>} <a s=8>==&gt;</a> <m c=0>aff_gt</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>t</v> <a s=17>/\</a> x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>} <a s=17>/\</a>
+          <m c=4>aff_ge</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=5>&lt;=</m> <v>t</v> <a s=17>/\</a>
+                   x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>}) <a s=17>/\</a>
+     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <m c=6>conv0</m> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>.
+                   <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>a</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>b</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>c</v> <a s=17>/\</a>
+                   t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>}) <a s=17>/\</a>
+     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <a s=29>affine</a> <a s=30>hull</a> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>. <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>})<a s=17>/\</a>
+ (<a s=6>!</a><v>v1</v> <v>v2</v> <v>v3</v>.
+          <a s=7>DISJOINT</a> {<v>v2</v>,<v>v3</v>} {<v>v1</v>} <a s=8>==&gt;</a> <m c=7>aff_lt</m> {<v>v2</v>, <v>v3</v>} {<v>v1</v>} =
+          {x | <a s=11>?</a><v>t2</v> <v>t3</v> <v>t1</v>.
+                   <v>t2</v> <m c=1>+</m> <v>t3</v> <m c=1>+</m> <v>t1</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <v>t1</v> <m c=3>&lt;</m> <m c=2>&amp;</m>0 <a s=17>/\</a>
+                   x = <v>t2</v> <a s=21>%</a> <v>v2</v> <m c=1>+</m> <v>t3</v> <a s=21>%</a> <v>v3</v> <m c=1>+</m> <v>t1</v> <a s=21>%</a> <v>v1</v>}) `</t>;;
+
+<k>let</k> <d s=33>affprops_2_1_goal</d> = <t>`<a s=6>!</a><v>a</v> <v>b</v> <v>v0</v>.
+          <a s=7>DISJOINT</a> {<v>a</v>,<v>b</v>} {<v>v0</v>} <a s=8>==&gt;</a>  <m c=0>aff_gt</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>t</v> <a s=17>/\</a> x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>} `</t>;;
+
+ <k>let</k> <d s=34>affprops_2_1</d> = <m c=8>prove</m>(<a s=33>affprops_2_1_goal</a>,<a s=2>AFF_SGN_TAC</a>);;
+
+
+<k>let</k> <d s=38>affprops_ge_2_1_goal</d> = <t>`(<a s=6>!</a><v>a</v> <v>b</v> <v>v0</v>.
+          <a s=7>DISJOINT</a> {<v>a</v>,<v>b</v>} {<v>v0</v>} <a s=8>==&gt;</a>  
+          <m c=4>aff_ge</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=5>&lt;=</m> <v>t</v> <a s=17>/\</a>
+                   x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>})`</t>;;
+
+<k>let</k> <d s=39>affprops_ge_2_1</d> = <m c=8>prove</m>(<a s=38>affprops_ge_2_1_goal</a>,<a s=2>AFF_SGN_TAC</a>);;
+
+  <k>let</k> <d s=40>affprops_0_3_goal</d> = <t>`     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <m c=6>conv0</m> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>.
+                   <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>a</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>b</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>c</v> <a s=17>/\</a>
+                   t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>})`</t>;;
+
+<k>let</k> <d s=41>affprops_0_3</d> = <m c=8>prove</m>(<a s=40>affprops_0_3_goal</a>,<a s=42>REWRITE_TAC</a>[<a s=43>conv0</a>] <a s=44>THEN</a> <a s=2>AFF_SGN_TAC</a>);;
+
+  <k>let</k> <d s=45>affprops_3_0_goal</d> = <t>`     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <a s=29>affine</a> <a s=30>hull</a> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>. <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>}) `</t>;;
+
+<k>let</k> <d s=46>affprops_3_0</d> = <m c=8>prove</m>(<a s=45>affprops_3_0_goal</a>,
+    <a s=42>REWRITE_TAC</a>[<a s=47>AFFINE_HULL_3</a>] <a s=44>THEN</a> <a s=48>SET_TAC</a>[]);;
+
+  <k>let</k> <d s=49>affprops_lt_2_1_goal</d> = <t>` (<a s=6>!</a><v>v1</v> <v>v2</v> <v>v3</v>.
+          <a s=7>DISJOINT</a> {<v>v2</v>,<v>v3</v>} {<v>v1</v>} <a s=8>==&gt;</a> <m c=7>aff_lt</m> {<v>v2</v>, <v>v3</v>} {<v>v1</v>} =
+          {x | <a s=11>?</a><v>t2</v> <v>t3</v> <v>t1</v>.
+                   <v>t2</v> <m c=1>+</m> <v>t3</v> <m c=1>+</m> <v>t1</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <v>t1</v> <m c=3>&lt;</m> <m c=2>&amp;</m>0 <a s=17>/\</a>
+                   x = <v>t2</v> <a s=21>%</a> <v>v2</v> <m c=1>+</m> <v>t3</v> <a s=21>%</a> <v>v3</v> <m c=1>+</m> <v>t1</v> <a s=21>%</a> <v>v1</v>}) `</t>;;
+
+<k>let</k> <d s=50>affpropos_lt_2_1</d> = <m c=8>prove</m>(<a s=49>affprops_lt_2_1_goal</a>,<a s=2>AFF_SGN_TAC</a>);;
+
+
+ <k>let</k> <d s=51>affprops_goal</d> = <t>`(<a s=6>!</a><v>a</v> <v>b</v> <v>v0</v>.
+          <a s=7>DISJOINT</a> {<v>a</v>,<v>b</v>} {<v>v0</v>} <a s=8>==&gt;</a> <m c=0>aff_gt</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>t</v> <a s=17>/\</a> x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>} <a s=17>/\</a>
+          <m c=4>aff_ge</m> {<v>a</v>, <v>b</v>} {<v>v0</v>} =
+          {x | <a s=11>?</a><v>ta</v> <v>tb</v> <v>t</v>.
+                   <v>ta</v> <m c=1>+</m> <v>tb</v> <m c=1>+</m> <v>t</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=5>&lt;=</m> <v>t</v> <a s=17>/\</a>
+                   x = <v>ta</v> <a s=21>%</a> <v>a</v> <m c=1>+</m> <v>tb</v> <a s=21>%</a> <v>b</v> <m c=1>+</m> <v>t</v> <a s=21>%</a> <v>v0</v>}) <a s=17>/\</a>
+     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <m c=6>conv0</m> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>.
+                   <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>a</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>b</v> <a s=17>/\</a>
+                   <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>c</v> <a s=17>/\</a>
+                   t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>}) <a s=17>/\</a>
+     (<a s=6>!</a><v>x</v> <v>y</v> <v>z</v>.
+          <a s=29>affine</a> <a s=30>hull</a> {<v>x</v>, <v>y</v>, <v>z</v>} =
+          {t | <a s=11>?</a><v>a</v> <v>b</v> <v>c</v>. <v>a</v> <m c=1>+</m> <v>b</v> <m c=1>+</m> <v>c</v> = <m c=2>&amp;</m>1 <a s=17>/\</a> t = <v>a</v> <a s=21>%</a> <v>x</v> <m c=1>+</m> <v>b</v> <a s=21>%</a> <v>y</v> <m c=1>+</m> <v>c</v> <a s=21>%</a> <v>z</v>})<a s=17>/\</a>
+ (<a s=6>!</a><v>v1</v> <v>v2</v> <v>v3</v>.
+          <a s=7>DISJOINT</a> {<v>v2</v>,<v>v3</v>} {<v>v1</v>} <a s=8>==&gt;</a> <m c=7>aff_lt</m> {<v>v2</v>, <v>v3</v>} {<v>v1</v>} =
+          {x | <a s=11>?</a><v>t2</v> <v>t3</v> <v>t1</v>.
+                   <v>t2</v> <m c=1>+</m> <v>t3</v> <m c=1>+</m> <v>t1</v> = <m c=2>&amp;</m>1 <a s=17>/\</a>
+                   <v>t1</v> <m c=3>&lt;</m> <m c=2>&amp;</m>0 <a s=17>/\</a>
+                   x = <v>t2</v> <a s=21>%</a> <v>v2</v> <m c=1>+</m> <v>t3</v> <a s=21>%</a> <v>v3</v> <m c=1>+</m> <v>t1</v> <a s=21>%</a> <v>v1</v>}) `</t>;;
+
+<k>let</k> <d s=52>affprops</d>  = <m c=8>prove</m>(<m c=9>affprops_goal</m>,
+  <a s=42>REWRITE_TAC</a>[<a s=41>affprops_0_3</a>;<a s=46>affprops_3_0</a> ;<a s=50>affpropos_lt_2_1</a>] <a s=44>THEN</a>
+  <a s=53>REPEAT</a> <a s=54>STRIP_TAC</a> <a s=44>THEN</a>
+  <a s=55>ASM_SIMP_TAC</a>[<a s=34>affprops_2_1</a>;<a s=39>affprops_ge_2_1</a>]);;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[91,"../build/strictbuild.hl.html"],[148,""],[147,"AFF_SGN_TAC.hl.html"],[465,"../../../hol-light/bool.ml.html"],[513,"../../../hol-light/sets.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[119,"../general/sphere.hl.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[510,"../../../hol-light/realax.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[443,"../../../hol-light/Multivariate/convex.ml.html"],[454,"../../../hol-light/Multivariate/misc.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[92,"../build/use_serialization.hl.html"],[514,"../../../hol-light/simp.ml.html"]];window.HOLDOC_SYMBOLS=[[0,238,37],[1,25,0],[1,28,1],[2,27,0],[2,30,1],[1,30,2],[3,244,70],[4,123,694],[3,159,69],[5,700,348],[6,296,325],[3,326,71],[7,105,570],[8,49,270],[9,2659,1253],[7,87,568],[10,397,242],[3,98,68],[7,78,565],[10,1767,256],[8,278,274],[9,80,1240],[5,701,349],[6,298,326],[7,75,564],[8,274,273],[11,44795,2797],[5,1787,352],[6,294,324],[12,44,933],[13,576,199],[5,702,350],[6,300,327],[1,57,3],[1,62,4],[14,907,115],[0,150,22],[15,4,0],[1,65,5],[1,73,6],[1,75,7],[1,84,8],[16,666,55],[5,1787,137],[14,134,8],[1,86,9],[1,90,10],[12,619,55],[4,334,54],[1,93,11],[1,100,12],[1,103,13],[1,130,14],[14,183,16],[14,688,89],[16,738,76]];window.HOLDOC_SETS=[[9,10],[12,13,14],[15,16],[18,19,20],[22,23],[24,25,26],[27,28],[31,32],[35,36,37],[5,51]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

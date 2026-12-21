@@ -1,0 +1,1 @@
+HOLDOC.shard("dw",[["DWFBRQY","Conforming.DWFBRQY","theorem","src/text_formalization/fan/Conforming.hl.html#L550","text_formalization/fan/Conforming.hl"],["DWWUTKW","Planarity.DWWUTKW","theorem","src/text_formalization/fan/planarity.hl.html#L11377","text_formalization/fan/planarity.hl"]]);

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/sharp_verifier.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">azure/sharp_verifier.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/sharp_verifier.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details open><summary>Loads (10)</summary><ul><li><a href="../../hol-light/Formal_ineqs/arith_options.hl.html">Formal_ineqs/arith_options.hl</a></li><li><a href="../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html">Formal_ineqs/verifier/m_verifier_main.hl</a></li><li><a href="../../hol-light/Formal_ineqs/verifier_options.hl.html">Formal_ineqs/verifier_options.hl</a></li><li><a href="flyspeck-nat/prove_by_refinement.hl.html">flyspeck-nat/prove_by_refinement.hl</a></li><li><a href="flyspeck-nat/definitions.hl.html">flyspeck-nat/definitions.hl</a></li><li><a href="flyspeck-nat/serialization.hl.html">flyspeck-nat/serialization.hl</a></li><li><a href="flyspeck-nat/break_case.hl.html">flyspeck-nat/break_case.hl</a></li><li><a href="flyspeck-nat/hminus.hl.html">flyspeck-nat/hminus.hl</a></li><li><a href="flyspeck-nat/sharp_theorems.hl.html">flyspeck-nat/sharp_theorems.hl</a></li><li><a href="flyspeck-nat/sharp_ineqs.hl.html">flyspeck-nat/sharp_ineqs.hl</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="45"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Verification of the five sharp Flyspeck nonlinear inequalities, and of the *)</c>
+<c>(* md5 digest of each resulting theorem, against the HOL Light in             *)</c>
+<c>(* HOLLIGHT_DIR.                                                             *)</c>
+<c>(*                                                                          *)</c>
+<c>(* These five hold with equality somewhere on their domain, so the interval   *)</c>
+<c>(* arithmetic that settles the other 23237 cannot settle them, and they are   *)</c>
+<c>(* absent from ineqs.txt.  flyspeck-nat/sharp_theorems.hl proves the exact    *)</c>
+<c>(* equality each one needs, and flyspeck-nat/sharp_ineqs.hl verifies the      *)</c>
+<c>(* cases, one block per case, printing one line per case:                     *)</c>
+<c>(*                                                                          *)</c>
+<c>(*   Hash &lt;n&gt;,(&lt;name&gt;): &lt;md5&gt;                                                *)</c>
+<c>(*                                                                          *)</c>
+<c>(* All five run in a single process, taking nothing from the environment.      *)</c>
+<c>(*                                                                          *)</c>
+<c>(* Compiled: "make sharp_verifier", which inlines the loads with              *)</c>
+<c>(* "hol.sh inline-load" and then compiles and links the result.  Only literal *)</c>
+<c>(* needs/loadt statements on a line of their own are inlined, so the loads     *)</c>
+<c>(* below are written that way.                                                *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* The prelude is that of native_verifier.hl, so that the two drivers give
+   their theorems the same definitional history and hence comparable digests. *)</c>
+
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/arith_options.hl.html"><g>"Formal_ineqs/arith_options.hl"</g></a>;;
+<a s=1>Arith_options</a>.<a s=2>base</a> := 200;;
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"><g>"Formal_ineqs/verifier/m_verifier_main.hl"</g></a>;;
+<a s=0>needs</a> <a href="../../hol-light/Formal_ineqs/verifier_options.hl.html"><g>"Formal_ineqs/verifier_options.hl"</g></a>;;
+<a s=3>Verifier_options</a>.<a s=4>info_print_level</a> := 1;;
+
+<c>(* The flyspeck-nat sources load into this one flat scope, in dependency
+   order, and reach each other's names unqualified. *)</c>
+
+<a s=5>loadt</a> <a href="flyspeck-nat/prove_by_refinement.hl.html"><g>"flyspeck-nat/prove_by_refinement.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/definitions.hl.html"><g>"flyspeck-nat/definitions.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/serialization.hl.html"><g>"flyspeck-nat/serialization.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/break_case.hl.html"><g>"flyspeck-nat/break_case.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/hminus.hl.html"><g>"flyspeck-nat/hminus.hl"</g></a>;;
+<a s=5>loadt</a> <a href="flyspeck-nat/sharp_theorems.hl.html"><g>"flyspeck-nat/sharp_theorems.hl"</g></a>;;
+
+<k>open</k> <a s=6>M_verifier_main</a>;;
+
+<a s=5>loadt</a> <a href="flyspeck-nat/sharp_ineqs.hl.html"><g>"flyspeck-nat/sharp_ineqs.hl"</g></a>;;
+
+print_endline <g>"Verification of the sharp inequalities finished"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol-light/hol_loader.ml.html"],[376,"../../hol-light/Formal_ineqs/arith_options.hl.html"],[427,"../../hol-light/Formal_ineqs/verifier_options.hl.html"],[426,"../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,13,0],[1,17,1],[2,13,0],[2,22,2],[0,113,11],[3,23,0]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("fm",[["FM_DEMOD","Oxlzlez.FM_DEMOD","value","src/text_formalization/packing/OXLZLEZ3.hl.html#L319","text_formalization/packing/OXLZLEZ3.hl"],["FMGMALU","Trigonometry.FMGMALU","value","src/text_formalization/trigonometry/trig3.hl.html#L133","text_formalization/trigonometry/trig3.hl"]]);

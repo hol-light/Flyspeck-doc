@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/trigonometry/HVIHVEC.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/trigonometry/HVIHVEC.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/trigonometry/HVIHVEC.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-module"><a href="#L13" title="Hvihvec">Hvihvec</a></li>
+<li class="k-theorem"><a href="#L15" title="Hvihvec.VECTOR_ANGLE_DOUBLECROSS">VECTOR_ANGLE_DOUBLECROSS</a></li>
+<li class="k-theorem"><a href="#L34" title="Hvihvec.HVIHVEC">HVIHVEC</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="trig3.hl.html">text_formalization/trigonometry/trig3.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../nonlinear/calc_derivative.hl.html">text_formalization/nonlinear/calc_derivative.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="53"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Trigonometry                                                             *)</c>
+<c>(* Author: John Harrison                                                    *)</c>
+<c>(* Date: 2011-07-01                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* ========================================================================= *)</c>
+<c>(* A missing lemma from the trig chapter.                                    *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>module</k> <d s=0>Hvihvec</d> = <k>struct</k>
+
+<k>let</k> <d s=1>VECTOR_ANGLE_DOUBLECROSS</d> = <m c=0>prove</m>
+ (<t>`<a s=5>!</a><v>u</v> <v>v</v> <v>w</v>. 
+        <a s=6>~</a>(<v>w</v> = <a s=7>vec</a> 0) <a s=8>/\</a> <v>u</v> <a s=9>dot</a> <v>w</v> = <m c=1>&amp;</m>0 <a s=8>/\</a> <v>v</v> <a s=9>dot</a> <v>w</v> = <m c=1>&amp;</m>0
+        <a s=12>==&gt;</a> <a s=13>vector_angle</a> (<v>u</v> <a s=14>cross</a> <v>w</v>) (<v>v</v> <a s=14>cross</a> <v>w</v>) = <a s=13>vector_angle</a> <v>u</v> <v>v</v>`</t>,
+  <a s=15>REPEAT</a> <a s=16>GEN_TAC</a> <a s=17>THEN</a> <a s=18>ASM_CASES_TAC</a> <t>`u:<a s=19>real</a>^3 = <a s=7>vec</a> 0`</t> <a s=20>THENL</a>
+   [<a s=21>ASM_REWRITE_TAC</a>[<a s=22>vector_angle</a>; <a s=23>CROSS_0</a>]; <a s=24>ALL_TAC</a>] <a s=17>THEN</a>
+  <a s=18>ASM_CASES_TAC</a> <t>`v:<a s=19>real</a>^3 = <a s=7>vec</a> 0`</t> <a s=20>THENL</a>
+   [<a s=21>ASM_REWRITE_TAC</a>[<a s=22>vector_angle</a>; <a s=23>CROSS_0</a>]; <a s=24>ALL_TAC</a>] <a s=17>THEN</a>
+  <a s=25>STRIP_TAC</a> <a s=17>THEN</a>
+  <a s=26>SUBGOAL_THEN</a> <t>`<a s=6>~</a>(u <a s=14>cross</a> w = <a s=7>vec</a> 0) <a s=8>/\</a> <a s=6>~</a>(v <a s=14>cross</a> w = <a s=7>vec</a> 0)`</t> <a s=27>ASSUME_TAC</a> <a s=20>THENL</a>
+   [<a s=15>REPEAT</a>(<a s=28>POP_ASSUM</a> <a s=29>MP_TAC</a>) <a s=17>THEN</a> <a s=30>REWRITE_TAC</a>[<a s=31>GSYM</a> <a s=32>DOT_EQ_0</a>] <a s=17>THEN</a> <a s=33>VEC3_TAC</a>;
+    <a s=24>ALL_TAC</a>] <a s=17>THEN</a>
+  <a s=34>ASM_SIMP_TAC</a>[<a s=35>VECTOR_ANGLE_EQ</a>] <a s=17>THEN</a>
+  <a s=36>SIMP_TAC</a>[<a s=37>vector_norm</a>; <a s=31>GSYM</a> <a s=38>SQRT_MUL</a>; <a s=39>DOT_POS_LE</a>] <a s=17>THEN</a>
+  <a s=21>ASM_REWRITE_TAC</a>[<a s=40>DOT_CROSS</a>; <a s=41>REAL_MUL_LZERO</a>; <a s=42>REAL_SUB_RZERO</a>] <a s=17>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<m c=2>REAL_ARITH</m> <t>`(x <m c=3>*</m> y) <m c=3>*</m> (z <m c=3>*</m> y):<a s=19>real</a> = (y <m c=3>*</m> y) <m c=3>*</m> x <m c=3>*</m> z`</t>] <a s=17>THEN</a>
+  <a s=36>SIMP_TAC</a>[<a s=38>SQRT_MUL</a>; <a s=39>DOT_POS_LE</a>; <a s=51>REAL_LE_SQUARE</a>; <a s=52>REAL_LE_MUL</a>] <a s=17>THEN</a>
+  <a s=36>SIMP_TAC</a>[<a s=53>SQRT_POW_2</a>; <a s=39>DOT_POS_LE</a>; <a s=31>GSYM</a> <a s=54>REAL_POW_2</a>] <a s=17>THEN</a> <m c=4>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=57>HVIHVEC</d> = <m c=0>prove</m>
+ (<t>`<a s=5>!</a><v>v0</v> <v>v1</v> <v>v2</v> <v>v3</v>.
+        <a s=6>~</a>(<v>v0</v> = <v>v1</v>)
+        <a s=12>==&gt;</a> <m c=5>dihV</m> <v>v0</v> <v>v1</v> <v>v2</v> <v>v3</v> =
+            let w1 = <v>v1</v> <m c=6>-</m> <v>v0</v>
+            and w2 = <v>v2</v> <m c=6>-</m> <v>v0</v> 
+            and w3 = <v>v3</v> <m c=6>-</m> <v>v0</v> in
+            <a s=13>vector_angle</a> (w1 <a s=14>cross</a> w2) (w1 <a s=14>cross</a> w3)`</t>,
+  <k>let</k> lemma = <m c=0>prove</m>  
+   (<t>`(v1 <a s=9>dot</a> v1) <a s=64>%</a> v2 <m c=6>-</m> (v2 <a s=9>dot</a> v1) <a s=64>%</a> v1 = (v1 <a s=14>cross</a> v2) <a s=14>cross</a> v1`</t>,<a s=33>VEC3_TAC</a>) <k>in</k>
+  <a s=15>REPEAT</a> <a s=16>GEN_TAC</a> <a s=17>THEN</a> <a s=65>CONV_TAC</a>(<a s=66>ONCE_DEPTH_CONV</a> <a s=67>let_CONV</a>) <a s=17>THEN</a>
+  <a s=68>GEN_GEOM_ORIGIN_TAC</a> <t>`v0:<a s=19>real</a>^3`</t> [] <a s=17>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=69>dihV</a>] <a s=17>THEN</a> <a s=65>CONV_TAC</a>(<a s=70>TOP_DEPTH_CONV</a> <a s=67>let_CONV</a>) <a s=17>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=71>VECTOR_SUB_RZERO</a>] <a s=17>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=72>ARCV_ANGLE</a>; <a s=73>angle</a>; <a s=71>VECTOR_SUB_RZERO</a>] <a s=17>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a href="#L42">lemma</a>] <a s=17>THEN</a>
+  <a s=15>REPEAT</a> <a s=25>STRIP_TAC</a> <a s=17>THEN</a> <a s=74>MATCH_MP_TAC</a> <a s=1>VECTOR_ANGLE_DOUBLECROSS</a> <a s=17>THEN</a>
+  <a s=21>ASM_REWRITE_TAC</a>[] <a s=17>THEN</a> <a s=33>VEC3_TAC</a>);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[357,""],[517,"../../../hol-light/tactics.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[490,"../../../hol-light/int.ml.html"],[510,"../../../hol-light/realax.ml.html"],[449,"../../../hol-light/Multivariate/geom.ml.html"],[444,"../../../hol-light/Multivariate/cross.ml.html"],[471,"../../../hol-light/class.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[475,"../../../hol-light/equal.ml.html"],[508,"../../../hol-light/real.ml.html"],[466,"../../../hol-light/calc_int.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[462,"../../../hol-light/arith.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[119,"../general/sphere.hl.html"],[503,"../../../hol-light/pair.ml.html"],[447,"../../../hol-light/Multivariate/determinants.ml.html"]];window.HOLDOC_SYMBOLS=[[0,13,0],[0,15,1],[1,907,115],[2,150,22],[3,4,0],[4,244,70],[4,429,74],[5,87,1241],[4,98,68],[5,96,1242],[6,87,568],[7,397,242],[4,159,69],[8,25,103],[9,16,43],[1,183,16],[1,518,65],[1,134,8],[10,165,18],[11,1556,379],[1,134,9],[12,675,59],[8,24,1],[9,170,30],[1,177,14],[1,688,89],[1,705,92],[1,249,32],[1,259,34],[1,446,58],[12,666,55],[13,373,43],[5,323,76],[9,25,1],[12,738,76],[8,297,30],[12,732,73],[5,410,89],[14,1795,309],[5,319,75],[9,152,27],[15,90,11],[14,323,68],[16,557,40],[17,536,31],[17,690,33],[2,155,27],[3,9,5],[6,130,572],[18,146,271],[11,54,373],[17,110,21],[7,1724,218],[14,1787,307],[17,120,23],[16,566,41],[14,101,13],[0,34,2],[19,2987,356],[20,377,353],[6,122,571],[7,1764,255],[18,842,281],[5,2662,1254],[5,80,1240],[1,350,46],[13,214,31],[21,486,57],[22,4742,325],[19,2986,197],[13,217,34],[5,234,48],[19,1969,159],[8,494,48],[1,582,73]];window.HOLDOC_SETS=[[2,3,4],[10,11],[43,44,45,46,47],[48,49,50],[55,56],[58,59],[60,61,62,63]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

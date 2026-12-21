@@ -1,0 +1,1 @@
+HOLDOC.shard("fy",[["FYSSVEV","Ardbzye.FYSSVEV","theorem","src/text_formalization/local/ARDBZYE.hl.html#L2881","text_formalization/local/ARDBZYE.hl"],["FYSSVEV_concl","Appendix.FYSSVEV_concl","term","src/text_formalization/local/appendix.hl.html#L1427","text_formalization/local/appendix.hl"]]);

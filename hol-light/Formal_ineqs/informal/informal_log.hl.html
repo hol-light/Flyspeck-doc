@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Formal_ineqs/informal/informal_log.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Formal_ineqs/informal/informal_log.hl</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Formal_ineqs/informal/informal_log.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (4)</summary><ul class="outline"><li class="k-module"><a href="#L24" title="Informal_log">Informal_log</a></li>
+<li class="k-value"><a href="#L32" title="Informal_log.log_float_hi">log_float_hi</a></li>
+<li class="k-value"><a href="#L44" title="Informal_log.log_float_lo">log_float_lo</a></li>
+<li class="k-value"><a href="#L51" title="Informal_log.log_interval">log_interval</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="informal_interval.hl.html">Formal_ineqs/informal/informal_interval.hl</a></li><li><a href="informal_exp.hl.html">Formal_ineqs/informal/informal_exp.hl</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="informal_eval_interval.hl.html">HOL Light: Formal_ineqs/informal/informal_eval_interval.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="129"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(*      Formal verification of nonlinear inequalities in HOL Light            *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      Copyright (c) 2014 Alexey Solovyev                                    *)</c>
+<c>(*                                                                            *)</c>
+<c>(*      This file is distributed under the terms of the MIT licence           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* -------------------------------------------------------------------------- *)</c>
+<c>(* Informal arithmetic procedures: log                                        *)</c>
+<c>(* -------------------------------------------------------------------------- *)</c>
+
+<c>(* Dependencies *)</c>
+<a s=0>needs</a> <a href="informal_interval.hl.html"><g>"Formal_ineqs/informal/informal_interval.hl"</g></a>;;
+<a s=0>needs</a> <a href="informal_exp.hl.html"><g>"Formal_ineqs/informal/informal_exp.hl"</g></a>;;
+
+<k>module</k> <k>type</k> Informal_log_sig =
+  <k>sig</k>
+    <k>val</k> log_float_lo : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> log_float_hi : int -&gt; <a s=1>Informal_float</a>.ifloat -&gt; <a s=1>Informal_float</a>.ifloat
+    <k>val</k> log_interval : int -&gt; <a s=2>Informal_interval</a>.interval -&gt; <a s=2>Informal_interval</a>.interval
+  <k>end</k>;;
+
+<k>module</k> <d s=3>Informal_log</d> : Informal_log_sig = <k>struct</k>
+
+<k>open</k> <a s=4>Num</a>;;
+<k>open</k> <a s=1>Informal_float</a>;;
+<k>open</k> <a s=2>Informal_interval</a>;;
+<k>open</k> <a s=5>Informal_exp</a>;;
+<k>open</k> <a s=6>Misc_functions</a>;;
+
+<k>let</k> <d s=7>log_float_hi</d> pp x =
+  <k>let</k> pp = <a href="#L32">pp</a> + 1 <k>in</k>
+  <k>let</k> _ = <a s=8>assert_msg</a> (<a s=9>gt0_float</a> <a href="#L32">x</a>, <g>"Informal.log_float_hi: x &lt;= 0"</g>) <k>in</k>
+  <k>let</k> f = log (<a s=10>float_of_ifloat</a> <a href="#L32">x</a>) <k>in</k>
+  <k>let</k> b = <a s=11>ifloat_of_float</a> <a href="#L33">pp</a> <a href="#L35">f</a> <k>in</k>
+  <k>let</k> t = <a s=12>exp_float_lo</a> <a href="#L33">pp</a> <a href="#L36">b</a> <k>in</k>
+  <k>let</k> _ = <a s=8>assert_msg</a> (<a s=9>gt0_float</a> <a href="#L37">t</a>, <g>"Informal.log_float_hi: t &lt;= 0"</g>) <k>in</k>
+  <k>let</k> r = <a s=13>div_float_hi</a> <a href="#L33">pp</a> <a href="#L32">x</a> <a href="#L37">t</a> <k>in</k>
+  <k>let</k> a = <a s=14>sub_float_hi</a> <a href="#L33">pp</a> <a href="#L39">r</a> <m c=0>float1</m> <k>in</k>
+  <k>let</k> high = <a s=17>add_float_hi</a> <a href="#L33">pp</a> <a href="#L40">a</a> <a href="#L36">b</a> <k>in</k>
+    <a href="#L41">high</a>;;
+
+<k>let</k> <d s=18>log_float_lo</d> pp x =
+  <k>let</k> _ = <a s=8>assert_msg</a> (<a s=9>gt0_float</a> <a href="#L44">x</a>, <g>"Informal.log_float_lo: x &lt;= 0"</g>) <k>in</k>
+  <k>let</k> t = <a s=19>inv_float_hi</a> (<a href="#L44">pp</a> + 1) <a href="#L44">x</a> <k>in</k>
+  <k>let</k> r = <a s=7>log_float_hi</a> <a href="#L44">pp</a> <a href="#L46">t</a> <k>in</k>
+  <k>let</k> low = <a s=20>neg_float</a> <a href="#L47">r</a> <k>in</k>
+    <a href="#L48">low</a>;;
+
+<k>let</k> <d s=21>log_interval</d> pp i =
+  <k>let</k> a, b = <a s=22>dest_interval</a> <a href="#L51">i</a> <k>in</k>
+  <k>let</k> _ = <a s=8>assert_msg</a> (<a s=9>gt0_float</a> <a href="#L52">a</a>, <g>"Informal.log_interval: a &lt;= 0"</g>) <k>in</k>
+  <k>let</k> lo = <a s=18>log_float_lo</a> <a href="#L51">pp</a> <a href="#L52">a</a> <k>and</k>
+      hi = <a s=7>log_float_hi</a> <a href="#L51">pp</a> <a s=23>b</a> <k>in</k>
+    <m c=1>mk_interval</m> (<a href="#L54">lo</a>, <a href="#L55">hi</a>);;
+
+<k>end</k>;;
+
+<c>(******************)</c>
+
+<c>(*
+
+needs "Formal_ineqs/trig/log_eval.hl";;
+
+open Informal_float;;
+open Informal_interval;;
+open Informal_poly;;
+open Informal_log;;
+
+#install_printer print_ifloat;;
+#install_printer print_interval;;
+
+let x = mk_float 1 0 and
+    y = mk_float 3 (-2) and
+    z = mk_float 2345 (-1) and
+    r = mk_float 100 0;;
+
+let i1 = mk_interval (mk_float 10 0, mk_float 20 0) and
+    i2 = mk_interval (mk_float 13 0, mk_float 14 0) and
+    i3 = mk_interval (mk_float (-1) 0, mk_float 1 0);;
+
+let x_tm, y_tm, z_tm, r_tm =
+  let mk = Arith_float.mk_float in
+    mk 1 0, mk 3 (-2), mk 2345 (-1), mk 100 0;;
+
+let i1_th, i2_th, i3_th =
+  let mk = (PURE_REWRITE_RULE[GSYM Float_theory.FLOAT_NEG_T] o More_float.RULE o ASSUME) in
+    mk `interval_arith y (&amp;10, &amp;20)`,
+    mk `interval_arith z (&amp;13, &amp;14)`,
+    mk `interval_arith u (-- &amp;1, &amp;1)`;;
+
+
+let pp = 3;;
+
+log_float_hi pp x;;
+Log_eval.float_log_hi pp x_tm;;
+
+log_float_lo pp x;;
+Log_eval.float_log_lo pp x_tm;;
+
+log_float_hi pp y;;
+Log_eval.float_log_hi pp y_tm;;
+
+log_float_lo pp y;;
+Log_eval.float_log_lo pp y_tm;;
+
+log_float_hi pp z;;
+Log_eval.float_log_hi pp z_tm;;
+
+log_float_lo pp z;;
+Log_eval.float_log_lo pp z_tm;;
+
+log_float_hi pp r;;
+Log_eval.float_log_hi pp r_tm;;
+
+log_float_lo pp r;;
+Log_eval.float_log_lo pp r_tm;;
+
+log_interval pp i1;;
+Log_eval.float_interval_log pp i1_th;;
+
+log_interval pp i2;;
+Log_eval.float_interval_log pp i2_th;;
+
+log_interval pp i3;;
+Log_eval.float_interval_log pp i3_th;;
+
+*)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../hol_loader.ml.html"],[381,"informal_float.hl.html"],[382,"informal_interval.hl.html"],[383,""],[464,"../../bignum_zarith.ml.html"],[380,"informal_exp.hl.html"],[399,"../misc/misc_functions.hl.html"],[6,"../../../src/azure/flyspeck-nat/sharp_ineqs.hl.html"],[517,"../../tactics.ml.html"],[373,"../arith/interval_arith.hl.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,69,0],[2,51,0],[3,24,0],[4,9,0],[5,25,0],[6,15,0],[3,32,1],[6,57,8],[1,236,28],[1,119,15],[1,123,16],[5,157,18],[1,342,40],[1,419,46],[1,104,8],[7,183,10],[1,392,44],[3,44,2],[1,362,42],[1,222,25],[3,51,3],[2,81,10],[8,982,124],[2,67,3],[9,67,15]];window.HOLDOC_SETS=[[15,16],[24,25]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

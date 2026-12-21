@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/general/parser_verbose.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/general/parser_verbose.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/general/parser_verbose.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (6)</summary><ul class="outline"><li class="k-module"><a href="#L16" title="Parser_verbose">Parser_verbose</a></li>
+<li class="k-value"><a href="#L18" title="Parser_verbose.string_of_lexcode">string_of_lexcode</a></li>
+<li class="k-value"><a href="#L22" title="Parser_verbose.string_of_lexcodel">string_of_lexcodel</a></li>
+<li class="k-value"><a href="#L24" title="Parser_verbose.err_lex_rest">err_lex_rest</a></li>
+<li class="k-value"><a href="#L28" title="Parser_verbose.parse_pretype_verbose">parse_pretype_verbose</a></li>
+<li class="k-value"><a href="#L70" title="Parser_verbose.parse_preterm_verbose">parse_preterm_verbose</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="327"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Lexical analyzer, type and preterm parsers.                               *)</c>
+<c>(*                                                                           *)</c>
+<c>(*       John Harrison, University of Cambridge Computer Laboratory          *)</c>
+<c>(*                                                                           *)</c>
+<c>(*            (c) Copyright, University of Cambridge 1998                    *)</c>
+<c>(*              (c) Copyright, John Harrison 1998-2007                       *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(*
+Slightly more verbose error messages added by thales, July 2010
+*)</c>
+
+
+
+<k>module</k> <d s=0>Parser_verbose</d> = <k>struct</k>
+
+<k>let</k> <d s=1>string_of_lexcode</d> = <k>function</k>
+   Ident s -&gt; <a href="#L19">s</a>
+   |Resword s -&gt; <a href="#L20">s</a>;;
+
+ <k>let</k> <d s=2>string_of_lexcodel</d> r = <a s=3>itlist</a> (<k>fun</k> a b -&gt; <a s=1>string_of_lexcode</a> <a href="#L22">a</a>^<g>"   "</g>^<a href="#L22">b</a>) <a href="#L22">r</a> <g>""</g>;;
+
+<k>let</k> <d s=4>err_lex_rest</d> prs i =
+    <k>try</k> <a href="#L24">prs</a> <a href="#L24">i</a> <k>with</k>
+      Failure s -&gt; failwith (<a href="#L26">s</a>^ <g>"\n unread tokens:\n"</g>^<a s=2>string_of_lexcodel</a> <a href="#L24">i</a>);;
+
+<k>let</k> <d s=5>parse_pretype_verbose</d> =
+  <k>let</k> mk_prefinty:<a s=6>num</a>-&gt;pretype =
+    <k>let</k> <k>rec</k> prefinty n =
+      <k>if</k> <a href="#L30">n</a> <a s=7>=/</a> <a s=8>num_1</a> <k>then</k> Ptycon(<g>"1"</g>,[]) <k>else</k>
+      <k>let</k> c = <k>if</k> <a s=9>Num</a>.<a s=10>mod_num</a> <a href="#L30">n</a> <a s=11>num_2</a> <a s=7>=/</a> <a s=12>num_0</a> <k>then</k> <g>"tybit0"</g> <k>else</k> <g>"tybit1"</g> <k>in</k>
+      Ptycon(<a href="#L32">c</a>,[<a href="#L30">prefinty</a>(<a s=9>Num</a>.<a s=13>quo_num</a> <a href="#L30">n</a> <a s=11>num_2</a>)]) <k>in</k>
+    <k>fun</k> n -&gt;
+      <k>if</k> not(<a s=14>is_integer_num</a> <a href="#L34">n</a>) || <a href="#L34">n</a> <a s=15>&lt;/</a> <a s=8>num_1</a> <k>then</k> 
+        failwith (sprintf <g>"parse_pretype_verbose: mk_prefinty, n = %s"</g> (<a s=16>string_of_num</a> <a href="#L34">n</a>))
+      <k>else</k> <a href="#L30">prefinty</a> <a href="#L34">n</a> <k>in</k>
+  <k>let</k> btyop n n' x y = Ptycon(<a href="#L38">n</a>,[<a href="#L38">x</a>;<a href="#L38">y</a>])
+  <k>and</k> mk_apptype =
+    <k>function</k>
+        ([s],[]) -&gt; <a href="#L41">s</a>
+      | (tys,[c]) -&gt; Ptycon(<a href="#L42">c</a>,<a href="#L42">tys</a>)
+      | _ -&gt; failwith <g>"Bad type construction"</g>
+  <k>and</k> type_atom input =
+    <k>match</k> <a href="#L44">input</a> <k>with</k>
+      (Ident s)::rest -&gt;
+          (<k>try</k> <a s=17>pretype_of_type</a>(<a s=18>assoc</a> <a href="#L46">s</a> (<a s=19>type_abbrevs</a>())) <k>with</k> Failure _ -&gt;
+           <k>try</k> <a href="#L29">mk_prefinty</a> (<m c=0>num_of_string</m> <a href="#L46">s</a>) <k>with</k> Failure _ -&gt;
+           <k>if</k> <k>try</k> <a s=22>get_type_arity</a> <a href="#L46">s</a> = 0 <k>with</k> Failure _ -&gt; <k>false</k>
+           <k>then</k> Ptycon(<a href="#L46">s</a>,[]) <k>else</k> Utv(<a href="#L46">s</a>)),<a href="#L46">rest</a>
+    | _ -&gt; raise Noparse
+  <k>and</k> type_constructor input =
+    <k>match</k> <a href="#L52">input</a> <k>with</k>
+      (Ident s)::rest -&gt; <k>if</k> <k>try</k> <a s=22>get_type_arity</a> <a href="#L54">s</a> &gt; 0 <k>with</k> Failure _ -&gt; <k>false</k>
+                         <k>then</k> s,rest <k>else</k> raise Noparse
+    | _ -&gt; raise Noparse <k>in</k>
+  <k>let</k> <k>rec</k> pretype i =
+    <a s=23>rightbin</a> sumtype (<a s=24>a</a> (Resword <g>"-&gt;"</g>)) (<a href="#L38">btyop</a> <g>"fun"</g>) <g>"proper use of type operator (-&gt;)"</g> <a href="#L57">i</a>
+  <k>and</k> sumtype i = <a s=23>rightbin</a> prodtype (<a s=24>a</a> (Ident <g>"+"</g>)) (<a href="#L38">btyop</a> <g>"sum"</g>) <g>"proper use of type operator (+)"</g> <a href="#L59">i</a>
+  <k>and</k> prodtype i = <a s=23>rightbin</a> carttype (<a s=24>a</a> (Ident <g>"#"</g>)) (<a href="#L38">btyop</a> <g>"prod"</g>) <g>"proper use of type operator (#)"</g> <a href="#L60">i</a>
+  <k>and</k> carttype i = <a s=25>leftbin</a> apptype (<a s=24>a</a> (Ident <g>"^"</g>)) (<a href="#L38">btyop</a> <g>"cart"</g>) <g>" proper use of type operator (^) "</g> <a href="#L61">i</a>
+  <k>and</k> apptype i = (atomictypes <a s=26>++</a> (<a href="#L52">type_constructor</a> <a s=27>&gt;&gt;</a> (<k>fun</k> x -&gt; [<a href="#L62">x</a>])
+                                <a s=28>|||</a> <a s=29>nothing</a>) <a s=27>&gt;&gt;</a> <a href="#L39">mk_apptype</a>) <a href="#L62">i</a>
+  <k>and</k> atomictypes i =
+        (((<a s=24>a</a> (Resword <g>"("</g>)) <a s=26>++</a> typelist <a s=26>++</a> <a s=24>a</a> (Resword <g>")"</g>) <a s=27>&gt;&gt;</a> (snd <a s=30>o</a> fst))
+      <a s=28>|||</a> (type_atom <a s=27>&gt;&gt;</a> (<k>fun</k> x -&gt; [x]))) <a href="#L64">i</a>
+  <k>and</k> typelist i = <a s=31>listof</a> <a href="#L57">pretype</a> (<a s=24>a</a> (Ident <g>","</g>)) <g>"comma separated list for type constructor"</g> <a href="#L67">i</a> <k>in</k>
+  <a href="#L57">pretype</a>;;
+
+<k>let</k> <d s=32>parse_preterm_verbose</d> =
+  <k>let</k> <k>rec</k> pairwise r l =
+    <k>match</k> <a href="#L71">l</a> <k>with</k>
+      [] -&gt; <k>true</k>
+    | h::t -&gt; <a s=33>forall</a> (<a href="#L71">r</a> <a href="#L74">h</a>) <a href="#L74">t</a> &amp;&amp; <a href="#L71">pairwise</a> <a href="#L71">r</a> <a href="#L74">t</a> <k>in</k>
+  <k>let</k> <k>rec</k> pfrees ptm =
+    <k>match</k> <a href="#L75">ptm</a> <k>with</k>
+      Varp(v,pty) -&gt;
+        <k>if</k> <a href="#L77">v</a> = <g>""</g> &amp;&amp; <a href="#L77">pty</a> = <a s=34>dpty</a> <k>then</k> []
+        <k>else</k> <k>if</k> <a s=35>can</a> <a s=36>get_const_type</a> <a href="#L77">v</a> || <a s=35>can</a> <m c=0>num_of_string</m> <a href="#L77">v</a>
+                || <a s=37>exists</a> (<k>fun</k> (w,_) -&gt; <a href="#L77">v</a> = <a href="#L80">w</a>) (!<a s=38>the_interface</a>) <k>then</k> []
+        <k>else</k> [<a href="#L75">ptm</a>]
+    | Constp(_,_) -&gt; []
+    | Combp(p1,p2) -&gt; <a s=39>union</a> (<a href="#L75">pfrees</a> <a href="#L83">p1</a>) (<a href="#L75">pfrees</a> <a href="#L83">p2</a>)
+    | Absp(p1,p2) -&gt; <a s=40>subtract</a> (<a href="#L75">pfrees</a> <a href="#L84">p2</a>) (<a href="#L75">pfrees</a> <a href="#L84">p1</a>)
+    | Typing(p,_) -&gt; <a href="#L75">pfrees</a> <a href="#L85">p</a> <k>in</k>
+  <k>let</k> pdest_eq (Combp(Combp(Varp((<g>"="</g>|<g>"&lt;=&gt;"</g>),_),l),r)) = <a href="#L86">l</a>,<a href="#L86">r</a> <k>in</k>
+  <k>let</k> pmk_let (letbindings,body) =
+    <k>let</k> vars,tms = <a s=41>unzip</a> (<a s=42>map</a> <a href="#L86">pdest_eq</a> <a href="#L87">letbindings</a>) <k>in</k>
+    <k>let</k> _ = <a s=43>warn</a>(not
+     (<a href="#L71">pairwise</a> (<k>fun</k> s t -&gt; <a s=44>intersect</a>(<a href="#L75">pfrees</a> <a href="#L90">s</a>) (<a href="#L75">pfrees</a> <a href="#L90">t</a>) = []) <a href="#L88">vars</a>))
+     <g>"duplicate names on left of let-binding: latest is used"</g> <k>in</k>
+    <k>let</k> lend = Combp(Varp(<g>"LET_END"</g>,<a s=34>dpty</a>),<a href="#L87">body</a>) <k>in</k>
+    <k>let</k> abs = <a s=3>itlist</a> (<k>fun</k> v t -&gt; Absp(<a href="#L93">v</a>,<a href="#L93">t</a>)) <a href="#L88">vars</a> <a href="#L92">lend</a> <k>in</k>
+    <k>let</k> labs = Combp(Varp(<g>"LET"</g>,<a s=34>dpty</a>),<a href="#L93">abs</a>) <k>in</k>
+    <a s=45>rev_itlist</a> (<k>fun</k> x f -&gt; Combp(<a href="#L95">f</a>,<a href="#L95">x</a>)) tms <a href="#L94">labs</a> <k>in</k>
+  <k>let</k> pmk_vbinder(n,v,bod) =
+    <k>if</k> <a href="#L96">n</a> = <g>"\\"</g> <k>then</k> Absp(<a href="#L96">v</a>,<a href="#L96">bod</a>)
+    <k>else</k> Combp(Varp(<a href="#L96">n</a>,<a s=34>dpty</a>),Absp(<a href="#L96">v</a>,<a href="#L96">bod</a>)) <k>in</k>
+  <k>let</k> pmk_binder(n,vs,bod) =
+    <a s=3>itlist</a> (<k>fun</k> v b -&gt; <a href="#L96">pmk_vbinder</a>(<a href="#L99">n</a>,<a href="#L100">v</a>,<a href="#L100">b</a>)) <a href="#L99">vs</a> <a href="#L99">bod</a> <k>in</k>
+  <k>let</k> pmk_set_enum ptms =
+    <a s=3>itlist</a> (<k>fun</k> x t -&gt; Combp(Combp(Varp(<g>"INSERT"</g>,<a s=34>dpty</a>),<a href="#L102">x</a>),<a href="#L102">t</a>)) <a href="#L101">ptms</a>
+           (Varp(<g>"EMPTY"</g>,<a s=34>dpty</a>)) <k>in</k>
+  <k>let</k> pgenvar =
+    <k>let</k> gcounter = ref 0 <k>in</k>
+    <k>fun</k> () -&gt; <k>let</k> count = !<a href="#L105">gcounter</a> <k>in</k>
+              (<a href="#L105">gcounter</a> := <a href="#L106">count</a> + 1;
+               Varp(<g>"GEN%PVAR%"</g>^(string_of_int <a href="#L106">count</a>),<a s=34>dpty</a>)) <k>in</k>
+  <k>let</k> pmk_exists(v,ptm) = Combp(Varp(<g>"?"</g>,<a s=34>dpty</a>),Absp(<a href="#L109">v</a>,<a href="#L109">ptm</a>)) <k>in</k>
+  <k>let</k> pmk_list els =
+    <a s=3>itlist</a> (<k>fun</k> x y -&gt; Combp(Combp(Varp(<g>"CONS"</g>,<a s=34>dpty</a>),<a href="#L111">x</a>),<a href="#L111">y</a>))
+           <a href="#L110">els</a> (Varp(<g>"NIL"</g>,<a s=34>dpty</a>)) <k>in</k>
+  <k>let</k> pmk_bool =
+    <k>let</k> tt = Varp(<g>"T"</g>,<a s=34>dpty</a>) <k>and</k> ff = Varp(<g>"F"</g>,<a s=34>dpty</a>) <k>in</k>
+    <k>fun</k> b -&gt; <k>if</k> <a href="#L115">b</a> <k>then</k> <a href="#L114">tt</a> <k>else</k> <a href="#L114">ff</a> <k>in</k>
+  <k>let</k> pmk_char c =
+    <k>let</k> lis = <a s=42>map</a> (<k>fun</k> i -&gt; <a href="#L113">pmk_bool</a>((<a href="#L116">c</a> / (1 <k>lsl</k> <a href="#L117">i</a>)) <k>mod</k> 2 = 1)) (0<a s=46>--</a>7) <k>in</k>
+    <a s=3>itlist</a> (<k>fun</k> x y -&gt; Combp(<a href="#L118">y</a>,<a href="#L118">x</a>)) <a href="#L117">lis</a> (Varp(<g>"ASCII"</g>,<a s=34>dpty</a>)) <k>in</k>
+  <k>let</k> pmk_string s =
+    <k>let</k> ns = <a s=42>map</a> (<k>fun</k> i -&gt; Char.code(String.get <a href="#L119">s</a> <a href="#L120">i</a>))
+                 (0<a s=46>--</a>(String.length <a href="#L119">s</a> - 1)) <k>in</k>
+    <a href="#L110">pmk_list</a>(<a s=42>map</a> <a href="#L116">pmk_char</a> <a href="#L120">ns</a>) <k>in</k>
+  <k>let</k> pmk_setcompr (fabs,bvs,babs) =
+    <k>let</k> v = <a href="#L104">pgenvar</a>() <k>in</k>
+    <k>let</k> bod = <a s=3>itlist</a> (<a s=47>curry</a> <a href="#L109">pmk_exists</a>) <a href="#L123">bvs</a>
+                     (Combp(Combp(Combp(Varp(<g>"SETSPEC"</g>,<a s=34>dpty</a>),<a href="#L124">v</a>),<a href="#L123">babs</a>),<a href="#L123">fabs</a>)) <k>in</k>
+    Combp(Varp(<g>"GSPEC"</g>,<a s=34>dpty</a>),Absp(<a href="#L124">v</a>,<a href="#L125">bod</a>)) <k>in</k>
+  <k>let</k> pmk_setabs (fabs,babs) =
+    <k>let</k> evs =
+      <k>let</k> fvs = <a href="#L75">pfrees</a> <a href="#L128">fabs</a>
+      <k>and</k> bvs = <a href="#L75">pfrees</a> <a href="#L128">babs</a> <k>in</k>
+      <k>if</k> <a s=48>length</a> <a href="#L130">fvs</a> &lt;= 1 || <a href="#L131">bvs</a> = [] <k>then</k> <a href="#L130">fvs</a>
+      <k>else</k> <a s=44>intersect</a> <a href="#L130">fvs</a> <a href="#L131">bvs</a> <k>in</k>
+    <a href="#L123">pmk_setcompr</a> (<a href="#L128">fabs</a>,<a href="#L129">evs</a>,<a href="#L128">babs</a>) <k>in</k>
+  <k>let</k> <k>rec</k> mk_precedence infxs prs inp =
+    <k>match</k> <a href="#L135">infxs</a> <k>with</k>
+      (s,(p,at))::_ -&gt;
+          <k>let</k> topins,rest = <a s=49>partition</a> (<k>fun</k> (s',pat') -&gt; <a href="#L138">pat'</a> = (<a href="#L137">p</a>,<a href="#L137">at</a>)) <a href="#L135">infxs</a> <k>in</k>
+          (<k>if</k> <a href="#L137">at</a> = <g>"right"</g> <k>then</k> <a s=23>rightbin</a> <k>else</k> <a s=25>leftbin</a>)
+          (<a href="#L135">mk_precedence</a> rest <a href="#L135">prs</a>)
+          (<a s=50>end_itlist</a> (<a s=28>|||</a>) (<a s=42>map</a> (<k>fun</k> (s,_) -&gt; <a s=24>a</a> (Ident <a href="#L141">s</a>)) <a href="#L138">topins</a>))
+          (<k>fun</k> (Ident op) x y -&gt; Combp(Combp(Varp(<a href="#L142">op</a>,<a s=34>dpty</a>),<a href="#L142">x</a>),<a href="#L142">y</a>))
+          (<g>"preterm after binary operator ("</g>^<a href="#L137">s</a>^<g>")"</g>)
+          <a href="#L135">inp</a>
+    | _ -&gt; <a href="#L135">prs</a> <a href="#L135">inp</a> <k>in</k>
+  <k>let</k> pmk_geq s t = Combp(Combp(Varp(<g>"GEQ"</g>,<a s=34>dpty</a>),<a href="#L146">s</a>),<a href="#L146">t</a>) <k>in</k>
+  <k>let</k> pmk_pattern ((pat,guards),res) =
+    <k>let</k> x = <a href="#L104">pgenvar</a>() <k>and</k> y = <a href="#L104">pgenvar</a>() <k>in</k>
+    <k>let</k> vs = <a href="#L75">pfrees</a> <a href="#L147">pat</a>
+    <k>and</k> bod =
+     <k>if</k> <a href="#L147">guards</a> = [] <k>then</k>
+       Combp(Combp(Varp(<g>"_UNGUARDED_PATTERN"</g>,<a s=34>dpty</a>),<a href="#L146">pmk_geq</a> <a href="#L147">pat</a> <a href="#L148">x</a>),
+             <a href="#L146">pmk_geq</a> <a href="#L147">res</a> <a href="#L148">y</a>)
+     <k>else</k>
+       Combp(Combp(Combp(Varp(<g>"_GUARDED_PATTERN"</g>,<a s=34>dpty</a>),<a href="#L146">pmk_geq</a> <a href="#L147">pat</a> <a href="#L148">x</a>),
+                   <a s=51>hd</a> <a href="#L147">guards</a>),
+             <a href="#L146">pmk_geq</a> <a href="#L147">res</a> <a href="#L148">y</a>) <k>in</k>
+    Absp(<a href="#L148">x</a>,Absp(<a href="#L148">y</a>,<a s=3>itlist</a> (<a s=47>curry</a> <a href="#L109">pmk_exists</a>) <a href="#L149">vs</a> <a href="#L150">bod</a>)) <k>in</k>
+  <k>let</k> pretype = <a s=52>parse_pretype</a>
+  <k>and</k> string inp =
+    <k>match</k> <a href="#L160">inp</a> <k>with</k>
+      Ident s::rst <k>when</k> String.length s &gt;= 2 &amp;&amp;
+                        String.sub s 0 1 = <g>"\""</g> &amp;&amp;
+                        String.sub s (String.length s - 1) 1 = <g>"\""</g>
+       -&gt; String.sub <a href="#L162">s</a> 1 (String.length <a href="#L162">s</a> - 2),<a href="#L162">rst</a>
+    | _ -&gt; raise Noparse
+  <k>and</k> singleton1 x = [<a href="#L167">x</a>]
+  <k>and</k> lmk_ite (((((_,b),_),l),_),r) =
+          Combp(Combp(Combp(Varp(<g>"COND"</g>,<a s=34>dpty</a>),<a href="#L168">b</a>),<a href="#L168">l</a>),<a href="#L168">r</a>)
+  <k>and</k> lmk_typed =
+    <k>function</k> (p,[]) -&gt; <a href="#L171">p</a> | (p,[ty]) -&gt; Typing(<a href="#L171">p</a>,<a href="#L171">ty</a>) | _ -&gt; <a s=53>fail</a>()
+  <k>and</k> lmk_let (((_,bnds),_),ptm) = <a href="#L87">pmk_let</a> (<a href="#L172">bnds</a>,<a href="#L172">ptm</a>)
+  <k>and</k> lmk_binder ((((s,h),t),_),p) = <a href="#L99">pmk_binder</a>(<a href="#L173">s</a>,<a href="#L173">h</a>::<a href="#L173">t</a>,<a href="#L173">p</a>)
+  <k>and</k> lmk_setenum(l,_) = <a href="#L101">pmk_set_enum</a> <a href="#L174">l</a>
+  <k>and</k> lmk_setabs(((l,_),r),_) = <a href="#L128">pmk_setabs</a>(<a href="#L175">l</a>,<a href="#L175">r</a>)
+  <k>and</k> lmk_setcompr(((((f,_),vs),_),b),_) =
+     <a href="#L123">pmk_setcompr</a>(<a href="#L176">f</a>,<a href="#L75">pfrees</a> <a href="#L176">vs</a>,<a href="#L176">b</a>)
+  <k>and</k> lmk_decimal ((_,l0),ropt) =
+    <k>let</k> l,r = <k>if</k> <a href="#L178">ropt</a> = [] <k>then</k> <a href="#L178">l0</a>,<g>"1"</g> <k>else</k>
+              <k>let</k> r0 = <a s=51>hd</a> <a href="#L178">ropt</a> <k>in</k>
+              <k>let</k> n_l = <m c=0>num_of_string</m> <a href="#L178">l0</a>
+              <k>and</k> n_r = <m c=0>num_of_string</m> <a href="#L180">r0</a> <k>in</k>
+              <k>let</k> n_d = <a s=54>power_num</a> (<a s=6>num</a> 10) (<a s=6>num</a> (String.length <a href="#L180">r0</a>)) <k>in</k>
+              <k>let</k> n_n = <a href="#L181">n_l</a> <a s=55>*/</a> <a href="#L183">n_d</a> <a s=56>+/</a> <a href="#L182">n_r</a> <k>in</k>
+              <a s=16>string_of_num</a> <a href="#L184">n_n</a>,<a s=16>string_of_num</a> <a href="#L183">n_d</a> <k>in</k>
+     Combp(Combp(Varp(<g>"DECIMAL"</g>,<a s=34>dpty</a>),Varp(<a href="#L179">l</a>,<a s=34>dpty</a>)),Varp(<a s=57>r</a>,<a s=34>dpty</a>))
+  <k>and</k> lmk_univ((_,pty),_) =
+    Typing(Varp(<g>"UNIV"</g>,<a s=34>dpty</a>),Ptycon(<g>"fun"</g>,[<a href="#L187">pty</a>;Ptycon(<g>"bool"</g>,[])]))
+  <k>and</k> any_identifier =
+    <k>function</k>
+        ((Ident s):: rest) -&gt; <a href="#L191">s</a>,<a href="#L191">rest</a>
+      | _ -&gt; raise Noparse
+  <k>and</k> identifier =
+    <k>function</k>
+       ((Ident s):: rest) -&gt;
+        <k>if</k> <a s=35>can</a> <a s=58>get_infix_status</a> <a href="#L195">s</a> || <a s=59>is_prefix</a> <a href="#L195">s</a> || <a s=60>parses_as_binder</a> <a href="#L195">s</a>
+        <k>then</k> raise Noparse <k>else</k> <a href="#L195">s</a>,<a href="#L195">rest</a>
+      | _ -&gt; raise Noparse
+  <k>and</k> binder =
+    <k>function</k>
+        ((Ident s):: rest) -&gt;
+        <k>if</k> <a s=60>parses_as_binder</a> <a href="#L201">s</a> <k>then</k> <a href="#L201">s</a>,<a href="#L201">rest</a> <k>else</k> raise Noparse
+      | _ -&gt; raise Noparse
+  <k>and</k> pre_fix =
+    <k>function</k>
+        ((Ident s):: rest) -&gt;
+        <k>if</k> <a s=59>is_prefix</a> <a href="#L206">s</a> <k>then</k> <a href="#L206">s</a>,<a href="#L206">rest</a> <k>else</k> raise Noparse
+      | _ -&gt; raise Noparse <k>in</k>
+  <k>let</k> <k>rec</k> preterm i =
+    <a href="#L135">mk_precedence</a> (<a s=61>infixes</a>()) typed_appl_preterm <a href="#L209">i</a>
+  <k>and</k> nocommapreterm i =
+    <k>let</k> infs = <a s=62>filter</a> (<k>fun</k> (s,_) -&gt; <a href="#L212">s</a> &lt;&gt; <g>","</g>) (<a s=61>infixes</a>()) <k>in</k>
+    <a href="#L135">mk_precedence</a> <a href="#L212">infs</a> typed_appl_preterm <a href="#L211">i</a>
+  <k>and</k> typed_appl_preterm i =
+    (appl_preterm <a s=26>++</a>
+     <a s=63>possibly</a> (<a s=24>a</a> (Resword <g>":"</g>) <a s=26>++</a> <a href="#L159">pretype</a> <a s=27>&gt;&gt;</a> snd)
+    <a s=27>&gt;&gt;</a> <a href="#L170">lmk_typed</a>) <a href="#L214">i</a>
+  <k>and</k> appl_preterm i =
+    (<a href="#L204">pre_fix</a> <a s=26>++</a> appl_preterm
+    <a s=27>&gt;&gt;</a> (<k>fun</k> (x,y) -&gt; Combp(Varp(<a href="#L220">x</a>,<a s=34>dpty</a>),<a href="#L220">y</a>))
+  <a s=28>|||</a> (binder_preterm <a s=26>++</a> <a s=64>many</a> binder_preterm <a s=27>&gt;&gt;</a>
+        (<k>fun</k> (h,t) -&gt; <a s=3>itlist</a> (<k>fun</k> x y -&gt; Combp(y,x)) (<a s=65>rev</a> t) h))) <a href="#L218">i</a>
+  <k>and</k> binder_preterm i =
+   ((<a s=24>a</a> (Resword <g>"let"</g>) <a s=26>++</a>
+     <a s=25>leftbin</a> (<a href="#L209">preterm</a> <a s=27>&gt;&gt;</a> <a href="#L167">singleton1</a>) (<a s=24>a</a> (Resword <g>"and"</g>)) (<a s=66>K</a> (@)) <g>"binding"</g> <a s=26>++</a>
+     <a s=24>a</a> (Resword <g>"in"</g>) <a s=26>++</a>
+     <a href="#L209">preterm</a>
+    <a s=27>&gt;&gt;</a> <a href="#L172">lmk_let</a>)
+  <a s=28>|||</a> (binder <a s=26>++</a>
+       typed_apreterm <a s=26>++</a>
+       <a s=64>many</a> typed_apreterm <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>"."</g>) <a s=26>++</a>
+       preterm
+       <a s=27>&gt;&gt;</a> lmk_binder)
+  <a s=28>|||</a> atomic_preterm) <a href="#L223">i</a>
+  <k>and</k> typed_apreterm i =
+    (atomic_preterm <a s=26>++</a>
+     <a s=63>possibly</a> (<a s=24>a</a> (Resword <g>":"</g>) <a s=26>++</a> <a href="#L159">pretype</a> <a s=27>&gt;&gt;</a> snd)
+    <a s=27>&gt;&gt;</a> <a href="#L170">lmk_typed</a>) <a href="#L236">i</a>
+  <k>and</k> atomic_preterm i =
+    (<a s=67>try_user_parser</a>
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"("</g>) <a s=26>++</a> <a s=24>a</a> (Resword <g>":"</g>)) <a s=26>++</a> pretype <a s=26>++</a> <a s=24>a</a> (Resword <g>")"</g>)
+       <a s=27>&gt;&gt;</a> lmk_univ)
+  <c>(* Extra error messages *)</c>
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"("</g>) <a s=26>++</a> <a s=24>a</a> (Resword <g>":"</g>)) <a s=26>++</a> pretype
+       <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"closing right parenthesis on universe expected"</g>))
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"("</g>) <a s=26>++</a> <a s=24>a</a> (Resword <g>":"</g>))
+       <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"pretype in universe construction expected"</g>))
+  <c>(* Extra End *)</c>
+  <a s=28>|||</a> (string <a s=27>&gt;&gt;</a> pmk_string)
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"("</g>) <a s=26>++</a>
+       (any_identifier <a s=27>&gt;&gt;</a> (<k>fun</k> s -&gt; Varp(s,<a s=34>dpty</a>))) <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>")"</g>)
+       <a s=27>&gt;&gt;</a> (snd <a s=30>o</a> fst))
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"("</g>) <a s=26>++</a>
+       preterm <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>")"</g>)
+      <a s=27>&gt;&gt;</a> (snd <a s=30>o</a> fst))
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"if"</g>) <a s=26>++</a>
+       preterm <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>"then"</g>) <a s=26>++</a>
+       preterm <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>"else"</g>) <a s=26>++</a>
+       preterm
+       <a s=27>&gt;&gt;</a> lmk_ite)
+  <c>(* Extra error messages *)</c>
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"if"</g>) ) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"then"</g>) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"else"</g>) 
+      <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed else clause"</g>))
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"if"</g>) ) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"then"</g>) <a s=26>++</a> preterm
+      <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"missing else following then clause"</g>))
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"if"</g>) ) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"then"</g>)
+      <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed then clause in if-then-else statement"</g>))
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"if"</g>) ) <a s=26>++</a> preterm
+      <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"missing 'then' reserved word if-then-else statement"</g>))
+  <a s=28>|||</a> ((<a s=24>a</a> (Resword <g>"if"</g>) )
+      <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed if-then-else"</g>))
+  <c>(* Extra End *)</c>
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"["</g>) <a s=26>++</a>
+       <a s=68>elistof</a> preterm (<a s=24>a</a> (Resword <g>";"</g>)) <g>"semicolon separated list of preterms"</g> <a s=26>++</a>
+       <a s=24>a</a> (Resword <g>"]"</g>)
+       <a s=27>&gt;&gt;</a> (pmk_list <a s=30>o</a> snd <a s=30>o</a> fst))
+  <c>(* Extra error messages *)</c>
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"["</g>) <a s=26>++</a>
+       <a s=68>elistof</a> preterm (<a s=24>a</a> (Resword <g>";"</g>)) <g>"semicolon separated list of preterms"</g>
+        <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"closing square bracket on list expected"</g>))
+  <c>(* Extra End *)</c>
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"{"</g>) <a s=26>++</a>
+       (<a s=68>elistof</a> nocommapreterm (<a s=24>a</a> (Ident <g>","</g>)) <g>"comma separated list of preterms"</g> <a s=26>++</a>  <a s=24>a</a> (Resword <g>"}"</g>)
+              <a s=27>&gt;&gt;</a> lmk_setenum
+        <a s=28>|||</a> (preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"|"</g>) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"}"</g>)
+              <a s=27>&gt;&gt;</a> lmk_setabs)
+        <a s=28>|||</a> (preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"|"</g>) <a s=26>++</a> preterm <a s=26>++</a>
+             <a s=24>a</a> (Resword <g>"|"</g>) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"}"</g>)
+             <a s=27>&gt;&gt;</a> lmk_setcompr))
+      <a s=27>&gt;&gt;</a> snd)
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"match"</g>) <a s=26>++</a> preterm <a s=26>++</a> <a s=24>a</a> (Resword <g>"with"</g>) <a s=26>++</a> clauses
+       <a s=27>&gt;&gt;</a> (<k>fun</k> (((_,<a s=69>e</a>),_),c) -&gt; Combp(Combp(Varp(<g>"_MATCH"</g>,<a s=34>dpty</a>),<a s=69>e</a>),c)))
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"function"</g>) <a s=26>++</a> clauses
+       <a s=27>&gt;&gt;</a> (<k>fun</k> (_,c) -&gt; Combp(Varp(<g>"_FUNCTION"</g>,<a s=34>dpty</a>),c)))
+  <a s=28>|||</a> (<a s=24>a</a> (Ident <g>"#"</g>) <a s=26>++</a> identifier <a s=26>++</a>
+       <a s=63>possibly</a> (<a s=24>a</a> (Resword <g>"."</g>) <a s=26>++</a> identifier <a s=27>&gt;&gt;</a> snd)
+       <a s=27>&gt;&gt;</a> lmk_decimal)
+  <c>(* Extra error messages *)</c>
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"{"</g>) <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed set {}"</g>))
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"match"</g>)  <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed match-with statement"</g>))
+  <a s=28>|||</a> (<a s=24>a</a> (Resword <g>"function"</g>)  <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed function and pattern clauses"</g>))
+  <a s=28>|||</a> (<a s=24>a</a> (Ident <g>"#"</g>)  <a s=27>&gt;&gt;</a> (<k>fun</k> _ -&gt; failwith <g>"malformed numerical # identifier"</g>))
+  <c>(* Extra End *)</c>
+  <a s=28>|||</a> (identifier <a s=27>&gt;&gt;</a> (<k>fun</k> s -&gt; Varp(s,<a s=34>dpty</a>)))) i
+  <k>and</k> pattern i =
+    (preterm <a s=26>++</a> <a s=63>possibly</a> (<a s=24>a</a> (Resword <g>"when"</g>) <a s=26>++</a> preterm <a s=27>&gt;&gt;</a> snd)) i
+  <k>and</k> clause i =
+   ((pattern <a s=26>++</a> (<a s=24>a</a> (Resword <g>"-&gt;"</g>) <a s=26>++</a> preterm <a s=27>&gt;&gt;</a> snd)) <a s=27>&gt;&gt;</a> pmk_pattern) i
+  <k>and</k> clauses i =
+   ((<a s=63>possibly</a> (<a s=24>a</a> (Resword <g>"|"</g>)) <a s=26>++</a>
+     <a s=31>listof</a> clause (<a s=24>a</a> (Resword <g>"|"</g>)) <g>"pattern-match clause"</g> <a s=27>&gt;&gt;</a> snd)
+    <a s=27>&gt;&gt;</a> <a s=50>end_itlist</a> (<k>fun</k> s t -&gt; Combp(Combp(Varp(<g>"_SEQPATTERN"</g>,<a s=34>dpty</a>),<a href="#L317">s</a>),<a href="#L317">t</a>))) i <k>in</k>
+  (<k>fun</k> inp -&gt;
+    <k>match</k> <a href="#L318">inp</a> <k>with</k>
+      [Ident s] <k>when</k>
+        not(String.length s &gt;= 2 &amp;&amp;
+            String.sub s 0 1 = <g>"\""</g> &amp;&amp;
+            String.sub s (String.length s - 1) 1 = <g>"\""</g>)
+      -&gt; Varp(<a href="#L320">s</a>,<a s=34>dpty</a>),[]
+    | _ -&gt; preterm <a href="#L318">inp</a>);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[115,""],[493,"../../../hol-light/lib.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[504,"../../../hol-light/parser.ml.html"],[506,"../../../hol-light/printer.ml.html"],[517,"../../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,16,0],[0,18,1],[0,22,2],[1,118,23],[0,24,3],[0,28,4],[2,154,47],[2,122,34],[1,396,69],[2,9,0],[2,53,20],[1,397,70],[1,395,68],[2,79,25],[2,82,26],[2,134,40],[2,88,28],[3,121,17],[1,298,56],[3,81,12],[1,819,117],[2,91,29],[4,126,3],[5,61,9],[5,76,12],[5,56,8],[5,29,1],[5,40,3],[5,25,0],[5,51,6],[1,28,7],[5,48,5],[0,70,5],[1,194,34],[3,115,16],[1,93,19],[4,219,17],[1,205,36],[6,99,23],[1,282,50],[1,288,53],[1,318,59],[1,48,12],[1,443,81],[1,286,52],[1,123,24],[1,188,33],[1,16,1],[1,210,37],[1,222,39],[1,128,25],[1,38,10],[5,181,17],[1,10,0],[2,114,33],[2,132,39],[2,126,36],[7,936,120],[6,85,21],[6,78,17],[6,71,13],[6,85,22],[1,215,38],[5,67,10],[5,34,2],[1,70,16],[1,22,4],[5,226,21],[5,53,7],[7,934,119]];window.HOLDOC_SETS=[[20,21]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

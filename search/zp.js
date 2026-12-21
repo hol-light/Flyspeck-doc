@@ -1,0 +1,1 @@
+HOLDOC.shard("zp",[["zpoint_in_yfan","Planarity.zpoint_in_yfan","theorem","src/text_formalization/fan/planarity.hl.html#L11787","text_formalization/fan/planarity.hl"],["zpow","zpow","constant","hol-light/int.ml.html#L2687","HOL Light: int.ml"]]);

@@ -1,0 +1,1 @@
+HOLDOC.shard("jn",[["JNVXCRC","Localization.JNVXCRC","definition","src/text_formalization/local/localization.hl.html#L141","text_formalization/local/localization.hl"],["JNVXCRC","Polar_fan.JNVXCRC","definition","src/text_formalization/local/polar_fan.hl.html#L1053","text_formalization/local/polar_fan.hl"]]);

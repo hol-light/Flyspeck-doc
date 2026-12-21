@@ -1,0 +1,1 @@
+HOLDOC.shard("zn",[["ZNLLLDL","Aueaheh.ZNLLLDL","theorem","src/text_formalization/local/AUEAHEH.hl.html#L539","text_formalization/local/AUEAHEH.hl"],["ZNLLLDL_concl","Appendix.ZNLLLDL_concl","term","src/text_formalization/local/appendix.hl.html#L1431","text_formalization/local/appendix.hl"]]);

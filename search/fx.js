@@ -1,0 +1,1 @@
+HOLDOC.shard("fx",[["FX_IN_S_IMP_F_POWER_TOO","Lvducxu.FX_IN_S_IMP_F_POWER_TOO","theorem","src/text_formalization/local/LVDUCXU.hl.html#L1373","text_formalization/local/LVDUCXU.hl"],["FX_IN_S_IMP_ORBIT_SUBSET","Lvducxu.FX_IN_S_IMP_ORBIT_SUBSET","theorem","src/text_formalization/local/LVDUCXU.hl.html#L1380","text_formalization/local/LVDUCXU.hl"]]);

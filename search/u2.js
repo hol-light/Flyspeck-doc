@@ -1,0 +1,1 @@
+HOLDOC.shard("u2",[["U2_IN_AFF_GT","Leaf_cell.U2_IN_AFF_GT","value","src/text_formalization/packing/leaf_cell.hl.html#L1251","text_formalization/packing/leaf_cell.hl"],["U2_IN_CC_CELL","Leaf_cell.U2_IN_CC_CELL","value","src/text_formalization/packing/leaf_cell.hl.html#L1236","text_formalization/packing/leaf_cell.hl"]]);

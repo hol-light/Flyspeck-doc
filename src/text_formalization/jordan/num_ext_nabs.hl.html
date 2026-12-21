@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/num_ext_nabs.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/num_ext_nabs.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/num_ext_nabs.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (11)</summary><ul class="outline"><li class="k-module"><a href="#L14" title="Num_ext_nabs">Num_ext_nabs</a></li>
+<li class="k-theorem"><a href="#L20" title="Num_ext_nabs.INT_NUM">INT_NUM</a></li>
+<li class="k-theorem"><a href="#L24" title="Num_ext_nabs.INT_NUM_REAL">INT_NUM_REAL</a></li>
+<li class="k-theorem"><a href="#L28" title="Num_ext_nabs.INT_IS_INT">INT_IS_INT</a></li>
+<li class="k-theorem"><a href="#L31" title="Num_ext_nabs.INT_OF_NUM_DEST">INT_OF_NUM_DEST</a></li>
+<li class="k-theorem"><a href="#L40" title="Num_ext_nabs.INT_REP">INT_REP</a></li>
+<li class="k-theorem"><a href="#L54" title="Num_ext_nabs.INT_REP2">INT_REP2</a></li>
+<li class="k-constant"><a href="#L74" title="nabs">nabs</a></li>
+<li class="k-definition"><a href="#L74" title="Num_ext_nabs.nabs">nabs</a></li>
+<li class="k-theorem"><a href="#L77" title="Num_ext_nabs.NABS_POS">NABS_POS</a></li>
+<li class="k-theorem"><a href="#L95" title="Num_ext_nabs.NABS_NEG">NABS_NEG</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="tactics_jordan.hl.html">text_formalization/jordan/tactics_jordan.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="taylor_atn.hl.html">text_formalization/jordan/taylor_atn.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../packing/UPFZBZM_support_lemmas.hl.html">text_formalization/packing/UPFZBZM_support_lemmas.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="114"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+ 
+
+<c>(* needs tactics_ext.ml *)</c>
+
+<k>module</k> <d s=0>Num_ext_nabs</d> = <k>struct</k>
+
+<k>open</k> <a s=1>Tactics_jordan</a>;;
+
+<a s=2>Parse_ext_override_interface</a>.<a s=3>unambiguous_interface</a>();;
+
+<k>let</k> <d s=4>INT_NUM</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>u</v>. (<a s=9>integer</a> (real_of_num <v>u</v>))`</t>,
+        (<a s=10>REWRITE_TAC</a>[<a s=11>is_int</a>]) <a s=12>THEN</a> <a s=13>GEN_TAC</a> <a s=12>THEN</a>
+        (<m c=1>EXISTS_TAC</m> (<t>`u:num`</t>)) <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[]));;
+
+<k>let</k> <d s=17>INT_NUM_REAL</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>u</v>. (real_of_int (int_of_num <v>u</v>) = real_of_num <v>u</v>)`</t>,
+        (<a s=10>REWRITE_TAC</a>[<m c=2>int_of_num</m>]) <a s=12>THEN</a>
+        <a s=13>GEN_TAC</a> <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[<a s=4>INT_NUM</a>;<a s=20>int_rep</a>]));;
+
+<k>let</k> <d s=21>INT_IS_INT</d> = <m c=0>prove</m>(<t>`<a s=8>!</a>(<v>a</v>:int). (<a s=9>integer</a> (real_of_int <v>a</v>))`</t>,
+        <a s=10>REWRITE_TAC</a>[<a s=20>int_rep</a>;<a s=22>int_abstr</a>]);;
+
+<k>let</k> <d s=23>INT_OF_NUM_DEST</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>a</v> <v>n</v>. ((real_of_int <v>a</v> = (real_of_num <v>n</v>)) =
+                (<v>a</v> = int_of_num <v>n</v>))`</t>,
+        (<a s=10>REWRITE_TAC</a>[<a s=24>int_eq</a>])
+        <a s=12>THEN</a> (<a s=25>REPEAT</a> <a s=13>GEN_TAC</a>)
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<m c=2>int_of_num</m>])
+        <a s=12>THEN</a> (<a s=26>ASSUME_TAC</a> (<a s=27>SPEC</a> (<t>`n:num`</t>) <a s=4>INT_NUM</a>))
+        <a s=12>THEN</a> (<a s=28>UNDISCH_EL_TAC</a> 0)
+        <a s=12>THEN</a> (<a s=29>SIMP_TAC</a>[<a s=20>int_rep</a>]));;
+
+<k>let</k> <d s=30>INT_REP</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>a</v>. <a s=31>?</a><v>n</v> <v>m</v>. (<v>a</v> = (int_of_num <v>n</v>) <m c=3>-</m> (int_of_num <v>m</v>))`</t>,
+        <a s=13>GEN_TAC</a> 
+        <a s=12>THEN</a> (<k>let</k> tt =(<a s=36>REWRITE_RULE</a>[<a s=11>is_int</a>] (<a s=27>SPEC</a> (<t>`a:int`</t>) <a s=21>INT_IS_INT</a>)) <k>in</k>
+                (<a s=37>CHOOSE_TAC</a> <a href="#L42">tt</a>))
+        <a s=12>THEN</a> (<a s=38>POP_ASSUM</a> <a s=39>DISJ_CASES_TAC</a>)
+        <a s=40>THENL</a> [
+         (<m c=1>EXISTS_TAC</m> (<t>`n:num`</t>)) <a s=12>THEN</a> (<m c=1>EXISTS_TAC</m> (<t>`0`</t>)) <a s=12>THEN</a>
+         (<a s=41>ASM_REWRITE_TAC</a>[<a s=42>INT_SUB_RZERO</a>;<a s=43>GSYM</a> <a s=23>INT_OF_NUM_DEST</a>]);
+         (<m c=1>EXISTS_TAC</m> (<t>`0`</t>)) <a s=12>THEN</a> (<m c=1>EXISTS_TAC</m> (<t>`n:num`</t>)) <a s=12>THEN</a>
+         (<a s=10>REWRITE_TAC</a>[<a s=44>INT_SUB_LZERO</a>]) <a s=12>THEN</a>
+         (<a s=28>UNDISCH_EL_TAC</a> 0) <a s=12>THEN</a>
+         (<a s=10>REWRITE_TAC</a>[<a s=43>GSYM</a> <a s=45>REAL_NEG_EQ</a>;<a s=43>GSYM</a> <a s=46>INT_NEG_EQ</a>;<a s=43>GSYM</a> <a s=47>int_neg_th</a>;<a s=43>GSYM</a>
+        <a s=23>INT_OF_NUM_DEST</a>])]);;
+
+<k>let</k> <d s=48>INT_REP2</d> = <m c=0>prove</m>( <t>`<a s=8>!</a><v>a</v>. <a s=31>?</a><v>n</v>. ((<v>a</v> = (&amp;: <v>n</v>)) <a s=49>\/</a> (<v>a</v> = (--: (&amp;: <v>n</v>))))`</t>,
+(<a s=13>GEN_TAC</a>)
+   <a s=12>THEN</a> ((<k>let</k> tt =(<a s=36>REWRITE_RULE</a>[<a s=11>is_int</a>] (<a s=27>SPEC</a> (<t>`a:int`</t>) <a s=21>INT_IS_INT</a>)) <k>in</k> 
+      (<a s=37>CHOOSE_TAC</a> <a href="#L56">tt</a>)))
+   <a s=12>THEN</a> ((<a s=38>POP_ASSUM</a> <a s=39>DISJ_CASES_TAC</a>))
+   <a s=40>THENL</a>
+   [ ((<m c=1>EXISTS_TAC</m> (<t>`n:num`</t>)))
+   <a s=12>THEN</a> ((<a s=41>ASM_REWRITE_TAC</a>[<a s=43>GSYM</a> <a s=23>INT_OF_NUM_DEST</a>]));
+     ((<m c=1>EXISTS_TAC</m> (<t>`n:num`</t>)))  
+   <c>(* THEN ((RULE_EL 0 (REWRITE_RULE[GSYM REAL_NEG_EQ;GSYM int_neg_th]))) *)</c>
+   <a s=12>THEN</a> (<a s=50>H_REWRITE_RULE</a>[<a s=51>THM</a> (<a s=43>GSYM</a> <a s=45>REAL_NEG_EQ</a>);<a s=51>THM</a> (<a s=43>GSYM</a> <a s=47>int_neg_th</a>)] (<a s=52>HYP_INT</a> 0))
+   <a s=12>THEN</a> ((<a s=41>ASM_REWRITE_TAC</a>[<a s=43>GSYM</a> <a s=46>INT_NEG_EQ</a>;<a s=43>GSYM</a> <a s=23>INT_OF_NUM_DEST</a>]))]);;
+
+
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* nabs : int -&gt; num gives the natural number abs. value of an int *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+
+<k>let</k> <d s=53>nabs</d> = <m c=4>new_definition</m>(<t>`<d s=57>nabs</d> n = @<v>u</v>. ((n = int_of_num <v>u</v>) <a s=49>\/</a> (n =
+        int_neg (int_of_num <v>u</v>)))`</t>);;
+
+<k>let</k> <d s=58>NABS_POS</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>u</v>. (<a s=57>nabs</a> (int_of_num <v>u</v>)) = <v>u</v>`</t>,
+        <a s=13>GEN_TAC</a>
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a> [<a s=53>nabs</a>])
+        <a s=12>THEN</a> (<a s=59>MATCH_MP_TAC</a> <a s=60>SELECT_UNIQUE</a>)
+        <a s=12>THEN</a> (<a s=13>GEN_TAC</a> <a s=12>THEN</a> <a s=61>BETA_TAC</a>)
+        <a s=12>THEN</a> (<a s=62>EQ_TAC</a>)
+        <a s=40>THENL</a> [(<a s=63>TAUT_TAC</a> (<t>` ((A<a s=64>==&gt;</a>C)<a s=65>/\</a> (B<a s=64>==&gt;</a>C)) <a s=64>==&gt;</a> (A<a s=49>\/</a>B <a s=64>==&gt;</a>C) `</t>));
+                <a s=16>MESON_TAC</a>[]]
+        <a s=12>THEN</a> <a s=66>CONJ_TAC</a> <a s=40>THENL</a>
+        (<k>let</k> branch2 =  (<a s=10>REWRITE_TAC</a>[<a s=24>int_eq</a>;<a s=47>int_neg_th</a>;<a s=17>INT_NUM_REAL</a>])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<m c=0>prove</m> (<t>`<a s=8>!</a> <v>u</v> <v>y</v>.(((real_of_num <v>u</v>) = <m c=5>--</m>(real_of_num <v>y</v>))=
+                ((real_of_num <v>u</v>) <m c=6>+</m>(real_of_num <v>y</v>) = (<m c=7>&amp;</m>0)))`</t>,<m c=8>REAL_ARITH_TAC</m>)])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<a s=76>REAL_OF_NUM_ADD</a>;<a s=77>REAL_OF_NUM_EQ</a>])
+        <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[<a s=78>ADD_EQ_0</a>]) <k>in</k>
+        [(<a s=10>REWRITE_TAC</a>[<a s=24>int_eq</a>;<a s=17>INT_NUM_REAL</a>]);<a href="#L86">branch2</a>])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<a s=17>INT_NUM_REAL</a>])
+        <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[<a s=77>REAL_OF_NUM_EQ</a>]));;
+
+<k>let</k> <d s=79>NABS_NEG</d> = <m c=0>prove</m>(<t>`<a s=8>!</a><v>n</v>. (<a s=57>nabs</a> (<m c=5>--</m> (int_of_num <v>n</v>))) = <v>n</v>`</t>,
+        <a s=13>GEN_TAC</a>
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a> [<a s=53>nabs</a>])
+        <a s=12>THEN</a> (<a s=59>MATCH_MP_TAC</a> <a s=60>SELECT_UNIQUE</a>)
+        <a s=12>THEN</a> (<a s=13>GEN_TAC</a> <a s=12>THEN</a> <a s=61>BETA_TAC</a>)
+        <a s=12>THEN</a> (<a s=62>EQ_TAC</a>)
+        <a s=40>THENL</a> [(<a s=63>TAUT_TAC</a> (<t>` ((A<a s=64>==&gt;</a>C)<a s=65>/\</a> (B<a s=64>==&gt;</a>C)) <a s=64>==&gt;</a> (A<a s=49>\/</a>B <a s=64>==&gt;</a>C) `</t>));
+                <a s=16>MESON_TAC</a>[]]
+        <a s=12>THEN</a> <a s=66>CONJ_TAC</a> <a s=40>THENL</a>
+        (<k>let</k> branch1 =  (<a s=10>REWRITE_TAC</a>[<a s=24>int_eq</a>;<a s=47>int_neg_th</a>;<a s=17>INT_NUM_REAL</a>])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<m c=0>prove</m> (<t>`<a s=8>!</a> <v>u</v> <v>y</v>.((<m c=5>--</m>(real_of_num <v>u</v>) = (real_of_num <v>y</v>))=
+                ((real_of_num <v>u</v>) <m c=6>+</m>(real_of_num <v>y</v>) = (<m c=7>&amp;</m>0)))`</t>,<m c=8>REAL_ARITH_TAC</m>)])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<a s=76>REAL_OF_NUM_ADD</a>;<a s=77>REAL_OF_NUM_EQ</a>])
+        <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[<a s=78>ADD_EQ_0</a>]) <k>in</k>
+        [<a href="#L104">branch1</a>;(<a s=10>REWRITE_TAC</a>[<a s=24>int_eq</a>;<a s=17>INT_NUM_REAL</a>])])
+        <a s=12>THEN</a> (<a s=10>REWRITE_TAC</a>[<a s=17>INT_NUM_REAL</a>;<a s=47>int_neg_th</a>;<a s=45>REAL_NEG_EQ</a>;<a s=80>REAL_NEG_NEG</a>])
+        <a s=12>THEN</a> (<a s=16>MESON_TAC</a>[<a s=77>REAL_OF_NUM_EQ</a>]));;
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[140,""],[145,"tactics_jordan.hl.html"],[141,"parse_ext_override_interface.hl.html"],[517,"../../../hol-light/tactics.ml.html"],[91,"../build/strictbuild.hl.html"],[92,"../build/use_serialization.hl.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[514,"../../../hol-light/simp.ml.html"],[498,"../../../hol-light/meson.ml.html"],[464,"../../../hol-light/bignum_zarith.ml.html"],[510,"../../../hol-light/realax.ml.html"],[462,"../../../hol-light/arith.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[475,"../../../hol-light/equal.ml.html"],[508,"../../../hol-light/real.ml.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[471,"../../../hol-light/class.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[466,"../../../hol-light/calc_int.ml.html"]];window.HOLDOC_SYMBOLS=[[0,14,0],[1,10,0],[2,10,0],[2,49,1],[0,20,1],[3,907,115],[4,150,22],[5,4,0],[6,244,70],[7,21,563],[8,666,55],[7,23,1],[3,134,8],[3,518,65],[3,474,64],[4,256,44],[9,981,71],[0,24,2],[7,86,13],[10,14,4],[7,36,4],[0,28,3],[7,36,3],[0,31,4],[7,51,7],[3,183,16],[3,249,32],[6,249,31],[1,47,5],[8,732,73],[0,40,5],[6,326,71],[7,122,571],[11,1764,255],[12,842,281],[13,2662,1254],[8,644,46],[3,528,66],[3,259,34],[3,556,70],[3,134,9],[8,675,59],[7,594,315],[14,373,43],[7,589,310],[15,263,53],[7,496,217],[7,97,16],[0,54,6],[6,373,72],[1,130,21],[1,90,10],[1,78,8],[0,74,7],[16,575,19],[17,150,27],[4,254,42],[0,74,10],[0,77,8],[3,582,73],[18,107,12],[3,410,55],[3,451,59],[1,31,1],[6,159,69],[6,98,68],[3,538,67],[7,95,569],[13,2656,1252],[7,105,570],[12,49,270],[13,2659,1253],[7,87,568],[11,397,242],[19,566,41],[15,101,13],[11,1726,223],[11,1726,221],[12,81,8],[0,95,9],[20,94,12]];window.HOLDOC_SETS=[[5,6,7],[14,15],[18,19],[32,33,34,35],[54,55,56],[67,68],[69,70,71],[72,73],[74,75]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

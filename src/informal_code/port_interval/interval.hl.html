@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/interval.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/interval.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/interval.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (47)</summary><ul class="outline"><li class="k-module"><a href="#L16" title="Interval">Interval</a></li>
+<li class="k-value"><a href="#L19" title="Interval.mk_interval">mk_interval</a></li>
+<li class="k-value"><a href="#L23" title="Interval.string_of_interval">string_of_interval</a></li>
+<li class="k-value"><a href="#L26" title="Interval.zero">zero</a></li>
+<li class="k-value"><a href="#L27" title="Interval.one">one</a></li>
+<li class="k-value"><a href="#L28" title="Interval.two">two</a></li>
+<li class="k-value"><a href="#L29" title="Interval.four">four</a></li>
+<li class="k-value"><a href="#L31" title="Interval.is_zero">is_zero</a></li>
+<li class="k-value"><a href="#L33" title="Interval.icheck">icheck</a></li>
+<li class="k-value"><a href="#L35" title="Interval.pos">pos</a></li>
+<li class="k-value"><a href="#L38" title="Interval.imax">imax</a></li>
+<li class="k-value"><a href="#L40" title="Interval.imin">imin</a></li>
+<li class="k-value"><a href="#L42" title="Interval.imin3">imin3</a></li>
+<li class="k-value"><a href="#L44" title="Interval.imax3">imax3</a></li>
+<li class="k-value"><a href="#L46" title="Interval.imax4">imax4</a></li>
+<li class="k-value"><a href="#L48" title="Interval.sup">sup</a></li>
+<li class="k-value"><a href="#L50" title="Interval.inf">inf</a></li>
+<li class="k-value"><a href="#L52" title="Interval.iabs">iabs</a></li>
+<li class="k-value"><a href="#L54" title="Interval.ilt">ilt</a></li>
+<li class="k-value"><a href="#L56" title="Interval.igt">igt</a></li>
+<li class="k-value"><a href="#L58" title="Interval.ieq">ieq</a></li>
+<li class="k-value"><a href="#L62" title="Interval.isect">isect</a></li>
+<li class="k-value"><a href="#L77" title="Interval.up">up</a></li>
+<li class="k-value"><a href="#L78" title="Interval.down">down</a></li>
+<li class="k-value"><a href="#L79" title="Interval.nearest">nearest</a></li>
+<li class="k-value"><a href="#L80" title="Interval.upadd">upadd</a></li>
+<li class="k-value"><a href="#L81" title="Interval.upmul">upmul</a></li>
+<li class="k-value"><a href="#L82" title="Interval.updiv">updiv</a></li>
+<li class="k-value"><a href="#L83" title="Interval.upsub">upsub</a></li>
+<li class="k-value"><a href="#L84" title="Interval.downadd">downadd</a></li>
+<li class="k-value"><a href="#L85" title="Interval.downmul">downmul</a></li>
+<li class="k-value"><a href="#L86" title="Interval.downdiv">downdiv</a></li>
+<li class="k-value"><a href="#L87" title="Interval.downsub">downsub</a></li>
+<li class="k-value"><a href="#L91" title="Interval.interval_of_string">interval_of_string</a></li>
+<li class="k-value"><a href="#L100" title="Interval.interval_of_single">interval_of_single</a></li>
+<li class="k-value"><a href="#L102" title="Interval.ineg">ineg</a></li>
+<li class="k-value"><a href="#L104" title="Interval.iadd">iadd</a></li>
+<li class="k-value"><a href="#L106" title="Interval.slowcases">slowcases</a></li>
+<li class="k-value"><a href="#L119" title="Interval.slowmul">slowmul</a></li>
+<li class="k-value"><a href="#L138" title="Interval.imul">imul</a></li>
+<li class="k-value"><a href="#L141" title="Interval.isub">isub</a></li>
+<li class="k-value"><a href="#L143" title="Interval.isqrt">isqrt</a></li>
+<li class="k-value"><a href="#L149" title="Interval.iatan">iatan</a></li>
+<li class="k-value"><a href="#L153" title="Interval.combine">combine</a></li>
+<li class="k-value"><a href="#L155" title="Interval.rand01">rand01</a></li>
+<li class="k-value"><a href="#L160" title="Interval.bounded_from_zero">bounded_from_zero</a></li>
+<li class="k-value"><a href="#L164" title="Interval.idiv">idiv</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="line_interval.hl.html">informal_code/port_interval/line_interval.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="177"></pre><pre class="src">
+<c>(* port of interval.hl,
+
+This file gives a simple implementation of interval arithmetic,
+together with the basic arithmetic operations on intervals.
+
+It has been incompletely implemented.
+
+For now, I am not implementing directed roundings.
+However, McLaughlin implemented directed rounding several years ago:
+See http://perso.ens-lyon.fr/nathalie.revol/mpfi.html
+ ~/Library/McLaughlinOCAML/ocaml/src/extensions/ocaml-mpfi/
+
+ *)</c>
+
+<k>module</k> <d s=0>Interval</d> =<k>struct</k>
+
+
+  <k>let</k> <d s=1>mk_interval</d> (a,b) = 
+    <k>let</k> _ = <a href="#L19">a</a> &lt;= <a href="#L19">b</a> <k>or</k> failwith <g>"mk_interval"</g> <k>in</k>
+      { lo = <a href="#L19">a</a>; hi = <a href="#L19">b</a>; };;
+
+<k>let</k> <d s=2>string_of_interval</d> x = Printf.sprintf <g>"[%f;%f]"</g> x.lo x.hi;;
+
+<c>(* let izero = mk_interval(0.0,0.0);; *)</c>
+<k>let</k> <d s=3>zero</d> = <a s=1>mk_interval</a>(0.0,0.0);;
+<k>let</k> <d s=4>one</d> = <a s=1>mk_interval</a>(1.0,1.0);;
+<k>let</k> <d s=5>two</d> = <a s=1>mk_interval</a>(2.0,2.0);;
+<k>let</k> <d s=6>four</d> = <a s=1>mk_interval</a>(4.0,4.0);;
+
+<k>let</k> <d s=7>is_zero</d> x =(x.lo=0.0)&amp;&amp;(x.hi=0.0);;
+
+<k>let</k> <d s=8>icheck</d> x = (x.lo &lt;= x.hi);;
+
+<k>let</k> <d s=9>pos</d> x = <k>if</k> (x.lo &gt;= 0.0) <k>then</k> <a href="#L35">x</a> <k>else</k>
+   <a s=1>mk_interval</a>(0.0,   <k>if</k> (x.hi &lt; 0.0) <k>then</k> 0.0 <k>else</k> x.hi );;
+
+<k>let</k> <d s=10>imax</d> (x,y) = <k>let</k> t=max x.hi y.hi <k>in</k> <a s=1>mk_interval</a>(<a href="#L38">t</a>,<a href="#L38">t</a>);;
+
+<k>let</k> <d s=11>imin</d> (x,y) = <k>let</k> t = min x.lo y.lo <k>in</k> <a s=1>mk_interval</a>(<a href="#L40">t</a>,<a href="#L40">t</a>);;
+
+<k>let</k> <d s=12>imin3</d>(x,y,z) = <a s=11>imin</a>(<a href="#L42">x</a>,<a s=11>imin</a>(<a href="#L42">y</a>,<a href="#L42">z</a>));;
+
+<k>let</k> <d s=13>imax3</d>(x,y,z) = <a s=10>imax</a>(<a href="#L44">x</a>,<a s=10>imax</a>(<a href="#L44">y</a>,<a href="#L44">z</a>));;
+
+<k>let</k> <d s=14>imax4</d>(w,x,y,z) = <a s=10>imax</a>(<a s=10>imax</a>(<a href="#L46">w</a>,<a href="#L46">x</a>),<a s=10>imax</a>(<a href="#L46">y</a>,<a href="#L46">z</a>));;
+
+<k>let</k> <d s=15>sup</d> x = x.hi;;
+
+<k>let</k> <d s=16>inf</d> x = x.lo;;
+
+<k>let</k> <d s=17>iabs</d> x = max x.hi (~-. (x.lo));;
+
+<k>let</k> <d s=18>ilt</d> x y = (x.hi &lt; y.lo);;
+
+<k>let</k> <d s=19>igt</d> x y = (x.lo &gt; y.hi);;
+
+<k>let</k> <d s=20>ieq</d> x y = (x.lo = y.lo &amp;&amp; x.hi = y.hi);;
+
+<c>(* interval intersection *)</c>
+
+<k>let</k> <d s=21>isect</d> ix iy = 
+  <a s=1>mk_interval</a> (max ix.lo iy.lo,min ix.hi iy.hi);;
+
+<c>(* test isect: *)</c>
+<a s=21>isect</a> (<a s=1>mk_interval</a> (1.0,2.0)) (<a s=1>mk_interval</a>(1.5,2.5));;
+<a s=21>isect</a> (<a s=1>mk_interval</a> (1.0,4.0)) (<a s=1>mk_interval</a>(1.5,2.5));;
+<c>(* raises Faillure "mk_interval" *)</c>
+<a s=22>can</a> (<a s=21>isect</a> (<a s=1>mk_interval</a> (1.0,2.0))) (<a s=1>mk_interval</a>(3.0,4.5));;
+
+
+<c>(* need rounding modes -- BUG *)</c>
+
+
+<c>(* start of bug section *)</c>
+
+<k>let</k> <d s=23>up</d>() = (  <c>(* bug *)</c> );;
+<k>let</k> <d s=24>down</d>() = ( <c>(* bug *)</c> );;
+<k>let</k> <d s=25>nearest</d>() = ( <c>(* bug *)</c> );;
+<k>let</k> <d s=26>upadd</d> x y = ( <a href="#L80">x</a> +. <a href="#L80">y</a>);;  <c>(* bug *)</c>
+<k>let</k> <d s=27>upmul</d> x y = (<a href="#L81">x</a> *. <a href="#L81">y</a>);;
+<k>let</k> <d s=28>updiv</d> x y = (<a href="#L82">x</a> /. <a href="#L82">y</a>);;
+<k>let</k> <d s=29>upsub</d> x y = (<a href="#L83">x</a> -. <a href="#L83">y</a>);;
+<k>let</k> <d s=30>downadd</d> x y = (<a href="#L84">x</a> +. <a href="#L84">y</a>);;
+<k>let</k> <d s=31>downmul</d> x y = (<a href="#L85">x</a> *. <a href="#L85">y</a>);;
+<k>let</k> <d s=32>downdiv</d> x y = (<a href="#L86">x</a> /. <a href="#L86">y</a>);;
+<k>let</k> <d s=33>downsub</d> x y = (<a href="#L87">x</a> -. <a href="#L87">y</a>);;
+
+<c>(* end of bug section *)</c>
+
+<k>let</k> <d s=34>interval_of_string</d> =
+  <k>let</k> dbl_min =1.0e-300 <k>in</k>
+    <k>fun</k> (s1,s2) -&gt;
+      <k>let</k> ( - ) = (<a s=24>down</a>(); <a s=33>downsub</a>) <k>in</k>
+      <k>let</k> lo = float_of_string <a href="#L93">s1</a> - <a href="#L92">dbl_min</a> <k>in</k>
+      <k>let</k> ( + ) = (<a s=23>up</a>(); <a s=26>upadd</a>) <k>in</k>
+      <k>let</k> hi = float_of_string <a href="#L93">s2</a> + <a href="#L92">dbl_min</a> <k>in</k>
+	<a s=1>mk_interval</a>(<a href="#L95">lo</a>,<a href="#L97">hi</a>);;
+
+<k>let</k> <d s=35>interval_of_single</d> s = <a s=34>interval_of_string</a> (<a href="#L100">s</a>,<a href="#L100">s</a>);;
+
+<k>let</k> <d s=36>ineg</d> x = <a s=1>mk_interval</a>(~-. (x.hi), ~-. (x.lo));;
+
+<k>let</k> <d s=37>iadd</d> x y = <a s=1>mk_interval</a>((<a s=24>down</a>(); <a s=30>downadd</a> x.lo  y.lo), (<a s=23>up</a>(); <a s=26>upadd</a> x.hi y.hi));;
+
+<k>let</k> <d s=38>slowcases</d> x y = 
+  <k>if</k> (x.lo &gt;= 0.0) <k>then</k>
+    (<k>if</k> (y.lo &gt;= 0.0) <k>then</k> (x.lo,y.lo,x.hi,y.hi)
+    <k>else</k> <k>if</k> (y.hi &lt;= 0.0) <k>then</k> (x.hi,y.lo,x.lo,y.hi ) <k>else</k> (x.hi,y.lo,x.hi,y.hi))
+  <k>else</k> <k>if</k> (x.hi &lt;= 0.0) <k>then</k>
+    (<k>if</k> (y.hi &lt;= 0.0) <k>then</k> (x.hi,y.hi,x.lo,y.lo)
+     <k>else</k> <k>if</k> (y.lo &gt;= 0.0) <k>then</k> (x.lo,y.hi,x.hi,y.lo) <k>else</k> (x.lo,y.hi,x.lo,y.lo))
+  <k>else</k> 
+    (<k>if</k> (y.lo &gt;=0.0) <k>then</k> (x.lo,y.hi,x.hi,y.hi)
+     <k>else</k> <k>if</k> (y.hi &lt;=0.0) <k>then</k> (x.hi,y.lo,x.lo,y.lo) 
+     <k>else</k> (<k>let</k> lo = (<a s=24>down</a>(); min (<a s=31>downmul</a> x.hi  y.lo) (<a s=31>downmul</a> x.lo  y.hi)) <k>in</k>
+	   <k>let</k> hi = (<a s=23>up</a>(); max (<a s=27>upmul</a> x.hi  y.hi) (<a s=27>upmul</a> x.lo  y.lo)) <k>in</k> (<a href="#L116">lo</a>,1.0,<a href="#L117">hi</a>,1.0)));;
+
+<k>let</k> <d s=39>slowmul</d> x y = 
+  <k>let</k> (xlo,ylo,xhi,yhi) = <a s=38>slowcases</a> <a href="#L119">x</a> <a href="#L119">y</a> <k>in</k>
+  <a s=1>mk_interval</a>((<a s=24>down</a>(); <a s=31>downmul</a> <a href="#L120">xlo</a>  <a href="#L120">ylo</a>),(<a s=23>up</a>(); <a s=27>upmul</a> <a href="#L120">xhi</a>  <a href="#L120">yhi</a>));;
+
+<k>let</k>  _ = 
+  <k>let</k> test_slowmul x y = 
+    <k>let</k> all = [x.lo *. y.lo; x.hi *. y.lo; x.lo *. y.hi; x.hi *. y.hi] <k>in</k>
+    <k>let</k> m = <a s=40>end_itlist</a> min all <k>in</k>
+    <k>let</k> M = <a s=40>end_itlist</a> max all <k>in</k> 
+      ( <a s=1>mk_interval</a>(m,M) = <a s=39>slowmul</a> x  y) <k>in</k>
+  <k>let</k> xs = <a s=41>map</a> <a s=1>mk_interval</a> [(~-. 7.0, ~-. 5.0);(~-. 3.0,9.0);(11.0,13.0)] <k>in</k>
+  <k>let</k> ys = <a s=41>map</a> <a s=1>mk_interval</a> [(~-. 16.0, ~-. 14.0);(~-. 10.0,12.0); (18.0,22.0)] <k>in</k>
+  <k>let</k> test i j = test_slowmul (List.nth xs i) (List.nth ys j) <k>or</k> 
+    failwith (Printf.sprintf <g>"%d %d"</g> i j) <k>in</k>
+    <k>for</k>  i=0 <k>to</k> 2 <k>do</k>
+      <k>for</k> j= 0 <k>to</k> 2 <k>do</k>
+	<k>let</k> _ = test i j <k>in</k> ();
+      <k>done</k>; <k>done</k>;;
+
+<k>let</k> <d s=42>imul</d> x y = <k>if</k> (x.lo &gt; 0.0 &amp;&amp; y.lo &gt; 0.0) <k>then</k>
+  <a s=1>mk_interval</a>((<a s=24>down</a>(); <a s=31>downmul</a> x.lo  y.lo, (<a s=23>up</a>(); <a s=27>upmul</a> x.hi  y.hi))) <k>else</k> <a s=39>slowmul</a> <a href="#L138">x</a> <a href="#L138">y</a>;;
+
+<k>let</k> <d s=43>isub</d> x y = <a s=1>mk_interval</a>((<a s=24>down</a>();<a s=33>downsub</a> x.lo  y.hi),(<a s=23>up</a>(); <a s=29>upsub</a> x.hi  y.lo));;
+
+<k>let</k> <d s=44>isqrt</d>   = 
+  <k>let</k> sqrt = Stdlib.sqrt <k>in</k>
+    <k>fun</k> x -&gt; <a s=1>mk_interval</a>(
+  (<k>if</k> (x.lo &lt;= 0.0) <k>then</k> 0.0 <k>else</k> (<a s=24>down</a>(); <a href="#L144">sqrt</a>(x.lo))),
+  (<k>if</k> (x.hi &lt;= 0.0) <k>then</k> 0.0 <k>else</k> (<a s=23>up</a>(); <a href="#L144">sqrt</a>(x.hi))));;
+
+<k>let</k> <d s=45>iatan</d> x = 
+  <k>let</k> _ = <a s=25>nearest</a>() <k>in</k>
+    <a s=1>mk_interval</a>((<a s=24>down</a>(); atan x.lo),(<a s=23>up</a>(); atan x.hi));;
+
+<k>let</k> <d s=46>combine</d> x y = <a s=1>mk_interval</a>(<m c=0>inf</m>(<a s=11>imin</a>(<a href="#L153">x</a>,<a href="#L153">y</a>)),<m c=1>sup</m>(<a s=10>imax</a>(<a href="#L153">x</a>,<a href="#L153">y</a>)));;
+
+<k>let</k> <d s=49>rand01</d> =
+  <k>let</k> random_int_seed = 81757 <k>in</k>
+  <k>let</k> _ = Random.init(<a href="#L156">random_int_seed</a>) <k>in</k>
+    <k>fun</k> _ -&gt; Random.float(1.0);;
+
+<k>let</k> <d s=50>bounded_from_zero</d>  =
+  <k>let</k>  dbl_epsilon = 1.0e-8 <k>in</k>
+    <k>fun</k> x-&gt; (x.hi &lt; ~-. <a href="#L161">dbl_epsilon</a> <k>or</k>  x.lo &gt; <a href="#L161">dbl_epsilon</a>);;
+
+<k>let</k> <d s=51>idiv</d> x y = <k>if</k> (<a s=50>bounded_from_zero</a> <a href="#L164">y</a>) <k>then</k>
+		     <a s=42>imul</a> <a href="#L164">x</a>  (<a s=1>mk_interval</a>((<a s=24>down</a>(); <a s=32>downdiv</a> 1.0 y.hi),(<a s=23>up</a>(); <a s=28>updiv</a> 1.0 y.lo)))
+		   <k>else</k> raise Unstable;;
+
+<c>(* overload arithmetic ops *)</c>
+
+<c>(*
+let (+) = iadd;;
+let (-) = isub;;
+let (/) = idiv;;
+let (~-) = ineg;;
+*)</c>
+		   
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[69,""],[493,"../../../hol-light/lib.ml.html"],[513,"../../../hol-light/sets.ml.html"]];window.HOLDOC_SYMBOLS=[[0,16,0],[0,19,1],[0,23,2],[0,26,3],[0,27,4],[0,28,5],[0,29,6],[0,31,7],[0,33,8],[0,35,9],[0,38,10],[0,40,11],[0,42,12],[0,44,13],[0,46,14],[0,48,15],[0,50,16],[0,52,17],[0,54,18],[0,56,19],[0,58,20],[0,62,21],[1,93,19],[0,77,22],[0,78,23],[0,79,24],[0,80,25],[0,81,26],[0,82,27],[0,83,28],[0,84,29],[0,85,30],[0,86,31],[0,87,32],[0,91,33],[0,100,34],[0,102,35],[0,104,36],[0,106,37],[0,119,38],[1,128,25],[1,48,12],[0,138,39],[0,141,40],[0,143,41],[0,149,42],[0,153,43],[2,5032,637],[2,4884,611],[0,155,44],[0,160,45],[0,164,46]];window.HOLDOC_SETS=[[16,47],[15,48]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

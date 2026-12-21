@@ -1,0 +1,1 @@
+HOLDOC.shard("vf",[["VFPCZBI","Trigonometry.VFPCZBI","value","src/text_formalization/trigonometry/trig3.hl.html#L149","text_formalization/trigonometry/trig3.hl"],["vfree_in","Hol.vfree_in","value","hol-light/fusion.ml.html#L319","HOL Light: fusion.ml"]]);

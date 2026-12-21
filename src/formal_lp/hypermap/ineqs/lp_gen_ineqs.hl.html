@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>formal_lp/hypermap/ineqs/lp_gen_ineqs.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../../static/style.css">
+</head>
+<body data-root="../../../..">
+<header>
+<a class="home" href="../../../../index.html">Flyspeck</a>
+<span class="path">formal_lp/hypermap/ineqs/lp_gen_ineqs.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/formal_lp/hypermap/ineqs/lp_gen_ineqs.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (6)</summary><ul class="outline"><li class="k-module"><a href="#L4" title="Lp_gen_ineqs">Lp_gen_ineqs</a></li>
+<li class="k-value"><a href="#L16" title="Lp_gen_ineqs.var_inst_list">var_inst_list</a></li>
+<li class="k-value"><a href="#L57" title="Lp_gen_ineqs.get_iso_thm">get_iso_thm</a></li>
+<li class="k-value"><a href="#L85" title="Lp_gen_ineqs.build_iso_th">build_iso_th</a></li>
+<li class="k-value"><a href="#L121" title="Lp_gen_ineqs.build_list_th">build_list_th</a></li>
+<li class="k-value"><a href="#L184" title="Lp_gen_ineqs.generate_ineq">generate_ineq</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../../text_formalization/tame/good_list_archive.hl.html">text_formalization/tame/good_list_archive.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="lp_ineqs_defs.hl.html">../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl</a></li><li><a href="lp_gen_theory-compiled.hl.html">../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="lp_approx_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_approx_ineqs.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="lp_ineqs.hl.html">formal_lp/hypermap/ineqs/lp_ineqs.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="235"></pre><pre class="src"><m c=0>needs</m> <a href="lp_ineqs_defs.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl"</g></a>;;
+<m c=0>needs</m> <a href="lp_gen_theory-compiled.hl.html"><g>"../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl"</g></a>;;
+
+<k>module</k> <d s=2>Lp_gen_ineqs</d> = <k>struct</k>
+
+
+<k>open</k> <a s=3>Lp_ineqs_def</a>;;
+<k>open</k> <a s=4>Hypermap_and_fan</a>;;
+<k>open</k> <a s=5>Hypermap_iso</a>;;
+<k>open</k> <a s=6>List_hypermap</a>;;
+<k>open</k> <a s=7>Lp_gen_theory</a>;;
+
+
+<c>(* mod-file variables and definitions *)</c>
+
+<k>let</k> <d s=8>var_inst_list</d> =
+  <k>let</k> sets =
+    [
+      <g>"dart"</g>, <t>`:<a s=9>real</a>^3#<a s=9>real</a>^3`</t>;
+      <g>"face"</g>, <t>`:<a s=9>real</a>^3#<a s=9>real</a>^3-&gt;bool`</t>;
+      <g>"node"</g>, <t>`:<a s=9>real</a>^3`</t>;
+    ] <k>in</k>
+  <k>let</k> mk_mod name set = <a s=10>mk_var</a> (<a href="#L23">name</a>, <a s=11>mk_fun_ty</a> (<a s=12>assoc</a> <a href="#L23">set</a> <a href="#L17">sets</a>) <t>`:<a s=9>real</a>`</t>) <k>in</k>
+    [
+      <t>`<m c=1>hypermap_of_fan</m> (V,E)`</t>, <t>`H:(<a s=9>real</a>^3#<a s=9>real</a>^3)hypermap`</t>;
+      <t>`<a s=15>FST</a>:<a s=9>real</a>^3#<a s=9>real</a>^3-&gt;<a s=9>real</a>^3`</t>, <t>`node_mod:<a s=9>real</a>^3#<a s=9>real</a>^3-&gt;<a s=9>real</a>^3`</t>;
+      <t>`<a s=16>azim_dart</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"azim_mod"</g> <g>"dart"</g>;
+      <t>`<a s=17>azim2_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"azim2_mod"</g> <g>"dart"</g>;
+      <t>`<a s=18>azim3_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"azim3_mod"</g> <g>"dart"</g>;
+      <t>`<a s=19>rhazim_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"rhazim_mod"</g> <g>"dart"</g>;
+      <t>`<a s=20>rhazim2_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"rhazim2_mod"</g> <g>"dart"</g>;
+      <t>`<a s=21>rhazim3_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"rhazim3_mod"</g> <g>"dart"</g>;
+      <t>`<a s=22>ln_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"ln_mod"</g> <g>"node"</g>;
+      <t>`<a s=23>yn_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"yn_mod"</g> <g>"node"</g>;
+      <t>`<a s=24>rho_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"rho_mod"</g> <g>"node"</g>;
+      <t>`<a s=25>ye_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"ye_mod"</g> <g>"dart"</g>;
+      <t>`<a s=26>y1_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"y1_mod"</g> <g>"dart"</g>;
+      <t>`<a s=27>y2_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"y2_mod"</g> <g>"dart"</g>;
+      <t>`<a s=28>y3_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y3_mod"</g> <g>"dart"</g>;
+      <t>`<a s=29>y4_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y4_mod"</g> <g>"dart"</g>;
+      <t>`<a s=30>y5_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y5_mod"</g> <g>"dart"</g>;
+      <t>`<a s=31>y6_fan</a>`</t>, <a href="#L23">mk_mod</a> <g>"y6_mod"</g> <g>"dart"</g>;
+      <t>`<a s=32>y8_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y8_mod"</g> <g>"dart"</g>;
+      <t>`<a s=33>y9_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y9_mod"</g> <g>"dart"</g>;
+      <t>`<a s=34>y4'_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"y4'_mod"</g> <g>"dart"</g>;
+      <t>`<a s=35>sol_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"sol_mod"</g> <g>"face"</g>;
+      <t>`<a s=36>tau_fan</a> (V,E)`</t>, <a href="#L23">mk_mod</a> <g>"tau_mod"</g> <g>"face"</g>;
+    ];;
+
+
+<c>(*****************)</c>
+
+
+
+<c>(* For a term in the form `!x. x IN set H ==&gt; P x` returns a theorem
+   hyp_iso g (G,H), !x. x IN set H ==&gt; P x |- !y. y IN set G ==&gt; P (g y) *)</c>
+<k>let</k> <d s=37>get_iso_thm</d> =
+  <k>let</k> iso_list0 =
+    [
+      <t>`<a s=38>darts_k</a> 6 (H:(A)hypermap)`</t>, <a s=39>spec_var_th</a> <m c=2>iso_darts_k_trans</m> 0 <t>`6`</t>;
+      <t>`<a s=38>darts_k</a> 5 (H:(A)hypermap)`</t>, <a s=39>spec_var_th</a> <m c=2>iso_darts_k_trans</m> 0 <t>`5`</t>;
+      <t>`<a s=38>darts_k</a> 4 (H:(A)hypermap)`</t>, <a s=39>spec_var_th</a> <m c=2>iso_darts_k_trans</m> 0 <t>`4`</t>;
+      <t>`<a s=38>darts_k</a> 3 (H:(A)hypermap)`</t>, <a s=39>spec_var_th</a> <m c=2>iso_darts_k_trans</m> 0 <t>`3`</t>;
+      <t>`<a s=42>dart</a> (H:(A)hypermap)`</t>, <m c=3>iso_dart_trans</m>;
+      <t>`<a s=45>face_set</a> (H:(A)hypermap)`</t>, <m c=4>iso_face_trans</m>;
+      <t>`<a s=48>node_set</a> (H:(A)hypermap)`</t>, <m c=5>iso_node_trans</m>;
+      <t>`V:C-&gt;bool`</t>, <m c=6>bij_trans</m>;
+    ] <k>in</k>
+  <k>let</k> cty = <t>`:C`</t> <k>in</k>
+    <k>fun</k> ineq -&gt;
+      <k>let</k> x_tm, tm = <a s=53>dest_forall</a> <a href="#L70">ineq</a> <k>in</k>
+      <k>let</k> x_ty =
+	<k>try</k> (fst <a s=54>o</a> <a s=55>dest_fun_ty</a> <a s=54>o</a> <a s=56>type_of</a>) <a href="#L71">x_tm</a> <k>with</k> Failure _ -&gt; <a s=56>type_of</a> <a href="#L71">x_tm</a> <k>in</k>
+      <k>let</k> ty_list = [<a href="#L72">x_ty</a>, <a s=57>aty</a>; <a href="#L72">x_ty</a>, <a href="#L69">cty</a>] <k>in</k>
+      <k>let</k> iso_list = <a s=58>map</a> (<k>fun</k> tm, th -&gt; <a s=59>inst</a> <a href="#L74">ty_list</a> <a href="#L75">tm</a>, <a s=60>INST_TYPE</a> <a href="#L74">ty_list</a> <a href="#L75">th</a>) <a href="#L58">iso_list0</a> <k>in</k>
+      <k>let</k> set, p_tm' = <a s=61>dest_binary</a> <g>"==&gt;"</g> tm <k>in</k>
+      <k>let</k> set_th = <a s=12>assoc</a> (<a s=62>rand</a> <a href="#L76">set</a>) <a href="#L75">iso_list</a> <k>in</k>
+      <k>let</k> p_tm = <a s=63>mk_abs</a> (<a href="#L71">x_tm</a>, p_tm') <k>in</k>
+      <k>let</k> p_var = <a s=10>mk_var</a> (<g>"P"</g>, <a s=56>type_of</a> (<a s=62>rand</a> <a href="#L76">set</a>)) <k>in</k>
+      <k>let</k> th1 = (<a s=64>SPEC_ALL</a> <a s=54>o</a> <a s=65>ONCE_REWRITE_RULE</a>[<a s=66>RIGHT_IMP_FORALL_THM</a>] <a s=54>o</a> <a s=67>REWRITE_RULE</a>[<a s=68>IMP_IMP</a>]) <a href="#L77">set_th</a> <k>in</k>
+	<a s=69>BETA_RULE</a> (<a s=70>INST</a>[<a href="#L78">p_tm</a>, <a href="#L79">p_var</a>] <a href="#L80">th1</a>), <a href="#L74">ty_list</a>;;
+
+
+<c>(* For an inequality term returns an isomorphism theorem *)</c>
+<k>let</k> <d s=71>build_iso_th</d> =
+  <k>let</k> th_rule th = (<a s=72>UNDISCH_ALL</a> <a s=54>o</a> <a s=64>SPEC_ALL</a> <a s=54>o</a> <a s=67>REWRITE_RULE</a>[<a s=66>RIGHT_IMP_FORALL_THM</a>]) <a href="#L86">th</a> <k>in</k>
+  <k>let</k> ths0 = [
+    <a href="#L86">th_rule</a> <m c=7>components_iso_image</m>;
+    <a href="#L86">th_rule</a> <m c=8>hyp_iso_comm_special</m>;
+    <a href="#L86">th_rule</a> <m c=9>hyp_iso_inv_comm</m>;
+    <a href="#L86">th_rule</a> <m c=10>card_face_iso</m>;
+    <a href="#L86">th_rule</a> <m c=11>card_face_dart_iso</m>;
+    <a href="#L86">th_rule</a> <m c=12>sum_node_iso</m>;
+    <a href="#L86">th_rule</a> <m c=13>sum_face_iso</m>;
+  ] <k>in</k>
+  <k>let</k> sub_ths0 = [
+    <t>`d <a s=87>IN</a> <a s=38>darts_k</a> 3 (G:(B)hypermap)`</t>, (<a s=70>INST</a>[<t>`3`</t>, <t>`k:num`</t>] <a s=54>o</a> <a href="#L86">th_rule</a>) <m c=14>darts_k_subset</m>;
+    <t>`d <a s=87>IN</a> <a s=38>darts_k</a> 4 (G:(B)hypermap)`</t>, (<a s=70>INST</a>[<t>`4`</t>, <t>`k:num`</t>] <a s=54>o</a> <a href="#L86">th_rule</a>) <m c=14>darts_k_subset</m>;
+    <t>`d <a s=87>IN</a> <a s=38>darts_k</a> 5 (G:(B)hypermap)`</t>, (<a s=70>INST</a>[<t>`5`</t>, <t>`k:num`</t>] <a s=54>o</a> <a href="#L86">th_rule</a>) <m c=14>darts_k_subset</m>;
+    <t>`d <a s=87>IN</a> <a s=38>darts_k</a> 6 (G:(B)hypermap)`</t>, (<a s=70>INST</a>[<t>`6`</t>, <t>`k:num`</t>] <a s=54>o</a> <a href="#L86">th_rule</a>) <m c=14>darts_k_subset</m>;
+  ] <k>in</k>
+
+    <k>fun</k> ineq -&gt;
+      <k>let</k> iso_trans_th, ty_list = <a s=37>get_iso_thm</a> <a href="#L103">ineq</a> <k>in</k>
+      <k>let</k> th0 = <a s=72>UNDISCH_ALL</a> (<a s=90>PURE_REWRITE_RULE</a>[<a s=91>GSYM</a> <a s=68>IMP_IMP</a>] <a href="#L104">iso_trans_th</a>) <k>in</k>
+      <k>let</k> gen_var, rtm = <a s=53>dest_forall</a>(<a s=92>concl</a> <a href="#L105">th0</a>) <k>in</k>
+      <k>let</k> ths = <a s=58>map</a> (<a s=60>INST_TYPE</a> ty_list) <a href="#L87">ths0</a> <k>and</k>
+	  sub_ths = <a s=58>map</a> (<k>fun</k> tm, th -&gt; <a s=59>inst</a> ty_list <a href="#L108">tm</a>, <a s=60>INST_TYPE</a> ty_list <a href="#L108">th</a>) <a href="#L96">sub_ths0</a> <k>in</k>
+      <k>let</k> ants = <a s=93>lhand</a> rtm <k>in</k>
+      <k>let</k> th1 = <a s=94>UNDISCH</a> (<a s=64>SPEC_ALL</a> <a href="#L105">th0</a>) <k>in</k>
+	<c>(* General isomorphism rewrites *)</c>
+      <k>let</k> th2 = <a s=90>PURE_REWRITE_RULE</a> <a href="#L107">ths</a> <a href="#L110">th1</a> <k>in</k>
+      <k>let</k> th3 =
+	<k>try</k>
+	  <k>let</k> sub_th = <a s=12>assoc</a> <a href="#L109">ants</a> <a href="#L108">sub_ths</a> <k>in</k>
+	    <a s=95>PROVE_HYP</a> <a href="#L115">sub_th</a> <a href="#L112">th2</a>
+	<k>with</k> Failure _ -&gt; <a href="#L112">th2</a> <k>in</k>
+	<a s=96>GEN</a> <a href="#L106">gen_var</a> (<a s=97>DISCH</a> <a href="#L109">ants</a> <a href="#L113">th3</a>);;
+
+
+<k>let</k> <d s=98>build_list_th</d> =
+  <k>let</k> th_rule = (<a s=72>UNDISCH_ALL</a> <a s=54>o</a> <a s=60>INST_TYPE</a> [<t>`:num`</t>, <a s=57>aty</a>; <t>`:num`</t>, <t>`:D`</t>; <t>`:<a s=9>real</a>^3`</t>, <t>`:C`</t>] <a s=54>o</a> 
+		   <a s=64>SPEC_ALL</a> <a s=54>o</a> <a s=67>REWRITE_RULE</a>[<a s=91>GSYM</a> <a s=68>IMP_IMP</a>; <a s=66>RIGHT_IMP_FORALL_THM</a>]) <k>in</k>
+  <c>(* |- !d. d IN set_of_list s ==&gt; P d &lt;=&gt; !d. MEM d s ==&gt; P d *)</c>
+  <k>let</k> ths_all = <a s=58>map</a> <a href="#L122">th_rule</a> 
+    [
+      <m c=15>sum_node_list_all</m>;
+      <m c=16>sum_face_list_all</m>;
+      <m c=17>dart_list_all</m>;
+      <m c=18>dart3_list_all</m>;
+      <m c=19>dart4_list_all</m>;
+      <m c=20>dart5_list_all</m>;
+      <m c=21>dart6_list_all</m>;
+      <m c=22>elements_list_all</m>;
+    ] <k>in</k>
+
+  <k>let</k> ths_more =
+  [
+    <a href="#L122">th_rule</a> <m c=23>card_face_eq_length_find_face</m>;
+    <a href="#L122">th_rule</a> <m c=24>card_set_of_list_face</m>;
+    <a href="#L122">th_rule</a> <m c=25>card_set_of_list_node</m>;
+    <a href="#L122">th_rule</a> <m c=26>fst_choice_of_list_node</m>;
+    <a s=72>UNDISCH_ALL</a> (<a s=123>ISPEC</a> <t>`L:((num)list)list`</t> <a s=124>components_hypermap_of_list</a>);
+    <a href="#L122">th_rule</a> <m c=27>e_list_ext_eq_e_list</m>;
+    <a href="#L122">th_rule</a> <m c=28>fst_iso_trans</m>;
+  ] <k>in</k>
+
+  <k>let</k> ths_mem =
+    [
+      <t>`<a s=129>MEM</a> (d:num#num) (<a s=130>list_of_darts3</a> L)`</t>, <a href="#L122">th_rule</a> <m c=29>list_of_darts3_subset</m>;
+      <t>`<a s=129>MEM</a> (d:num#num) (<a s=133>list_of_darts4</a> L)`</t>, <a href="#L122">th_rule</a> <m c=30>list_of_darts4_subset</m>;
+      <t>`<a s=129>MEM</a> (d:num#num) (<a s=136>list_of_darts5</a> L)`</t>, <a href="#L122">th_rule</a> <m c=31>list_of_darts5_subset</m>;
+      <t>`<a s=129>MEM</a> (d:num#num) (<a s=139>list_of_darts6</a> L)`</t>, <a href="#L122">th_rule</a> <m c=32>list_of_darts6_subset</m>;
+    ] <k>in</k>
+
+    <k>fun</k> iso_th -&gt;
+      <c>(* G -&gt; hypermap_of_list (L:((num)list)list) *)</c>
+      <k>let</k> s1 = <a s=60>INST_TYPE</a> [<t>`:<a s=9>real</a>^3#<a s=9>real</a>^3`</t>, <a s=57>aty</a>; <t>`:num#num`</t>, <a s=142>bty</a>; <t>`:<a s=9>real</a>^3`</t>, <t>`:C`</t>; <t>`:num`</t>, <t>`:D`</t>] <a href="#L156">iso_th</a> <k>in</k>
+      <k>let</k> s2 = <a s=70>INST</a>[<t>`<a s=143>hypermap_of_list</a> (L:((num)list)list)`</t>, <t>`G:(num#num)hypermap`</t>; <t>`<a s=144>elements_of_list</a> L:num-&gt;bool`</t>, <t>`R:num-&gt;bool`</t>] <a href="#L158">s1</a> <k>in</k>
+	<c>(* Convert conditions in the form !d. d IN set_of_list s to !d. MEM d s *)</c>
+      <k>let</k> s3 = <a s=90>PURE_REWRITE_RULE</a> <a href="#L125">ths_all</a> <a href="#L159">s2</a> <k>in</k>
+      <k>let</k> gen_var2, rtm = <a s=53>dest_forall</a> (<a s=92>concl</a> <a href="#L161">s3</a>) <k>in</k>
+      <k>let</k> ants2 = <a s=93>lhand</a> rtm <k>in</k>
+      <k>let</k> s4 = <a s=94>UNDISCH</a> (<a s=64>SPEC_ALL</a> <a href="#L161">s3</a>) <k>in</k>
+	<c>(* Instantiate all variables *)</c>
+      <k>let</k> s5 = <a s=70>INST</a> <a s=8>var_inst_list</a> <a href="#L164">s4</a> <k>in</k>
+	<c>(* Additional rewrites *)</c>
+      <k>let</k> s6 = <a s=90>PURE_REWRITE_RULE</a> <a href="#L137">ths_more</a> <a href="#L166">s5</a> <k>in</k>
+      <k>let</k> s7 =
+	<k>try</k>
+	  <k>let</k> mem_th = <a s=12>assoc</a> <a href="#L163">ants2</a> <a href="#L148">ths_mem</a> <k>in</k>
+	    <a s=95>PROVE_HYP</a> <a href="#L171">mem_th</a> <a href="#L168">s6</a>
+	<k>with</k> Failure _ -&gt; <a href="#L168">s6</a> <k>in</k>
+      <k>let</k> s8 = <a s=96>GEN</a> <a href="#L162">gen_var2</a> (<a s=97>DISCH</a> <a href="#L163">ants2</a> <a href="#L169">s7</a>) <k>in</k>
+      <k>let</k> s9 = <a s=90>PURE_REWRITE_RULE</a> <a s=145>list_var_rewrites</a> <a href="#L174">s8</a> <k>in</k>
+      <k>let</k> s10 = <a s=90>PURE_REWRITE_RULE</a>[<a s=146>ALL_MEM</a>] <a href="#L175">s9</a> <k>in</k>
+	<c>(* Rewrite the main inequality hypothesis with the COMPONENTS_HYPERMAP_OF_FAN theorem *)</c>
+      <k>let</k> gen_hyp = <a s=147>find</a> <a s=148>is_forall</a> (<a s=149>hyp</a> <a href="#L176">s10</a>) <k>in</k>
+      <k>let</k> eq_th = <a s=150>REWRITE_CONV</a>[<a s=72>UNDISCH_ALL</a> (<a s=151>ISPECL</a> [<t>`V:<a s=9>real</a>^3-&gt;bool`</t>; <t>`E:(<a s=9>real</a>^3-&gt;bool)-&gt;bool`</t>] <a s=152>COMPONENTS_HYPERMAP_OF_FAN</a>)] <a href="#L178">gen_hyp</a> <k>in</k>
+      <k>let</k> imp_th = <k>if</k> (<a s=62>rand</a> (<a s=92>concl</a> <a href="#L179">eq_th</a>) = <t>`<a s=153>T</a>`</t>) <k>then</k> <a s=154>EQT_ELIM</a> <a href="#L179">eq_th</a> <k>else</k> <a s=94>UNDISCH</a> (<a s=155>MATCH_MP</a> <a s=156>EQ_IMP</a> (<a s=157>SYM</a> <a href="#L179">eq_th</a>)) <k>in</k>
+	<a s=95>PROVE_HYP</a> <a href="#L180">imp_th</a> <a href="#L176">s10</a>;;
+
+
+<k>let</k> <d s=158>generate_ineq</d> ineq_tm =
+  <k>let</k> th1 = <a s=71>build_iso_th</a> <a href="#L184">ineq_tm</a> <k>in</k>
+    <a s=98>build_list_th</a> <a href="#L185">th1</a>;;
+
+
+
+<k>end</k>;;
+
+
+<c>(*
+open Lp_gen_ineqs;;
+
+let test_ineq1 = `!d. d IN dart (H:(A)hypermap) ==&gt; rhazim3_mod d &lt;= pi + sol0`;;
+let test_ineq2 = `!f. f IN face_set (H:(A)hypermap) ==&gt; sol_mod f &lt;= &amp;4 * pi`;;
+let test_ineq3 = `!f. f IN face_set (H:(A)hypermap) ==&gt; (CARD f = 5 ==&gt;
+    sum f azim_mod = sol_mod f + &amp;3 * pi)`;;
+let test_ineq4 = `!n. n IN node_set (H:(A)hypermap) ==&gt; sum n azim_mod = &amp;2 * pi`;;
+let test_ineq5 = `!x. x IN (V:C-&gt;bool) ==&gt; ln_mod x = (#2.52 - yn_mod x) / #0.52`;;
+let edge_sym = `!d. d IN dart (H:(A)hypermap) ==&gt; ye_mod d = ye_mod (edge_map H d):real`;;
+let y1_def = `!d. d IN dart (H:(A)hypermap) ==&gt; y1_mod d = yn_mod (node_mod d:C):real`;;
+let y2_def = `!d. d IN dart (H:(A)hypermap) ==&gt; y2_mod d = yn_mod (node_mod (face_map H d):C):real`;;
+let y8_def = `!d. d IN dart (H:(A)hypermap) ==&gt; y8_mod d = y5_mod (inverse (face_map H) d):real`;;
+let rhazim_sum = `!n. n IN node_set (H:(A)hypermap) ==&gt; sum n rhazim_mod = &amp;2 * pi * rho_mod (node_mod (CHOICE n):C)`;;
+let test_ineq6 = `!d. d IN darts_k 4 (H:(A)hypermap) ==&gt;
+        (((tau_mod (face H d)) + ((#4.72 * (azim_mod d)) - #6.248)) - #0.0) &gt;= #0.0`;;
+let test_ineq7 = `!d. d IN dart (H:(A)hypermap) ==&gt; CARD (face H d) = 3 ==&gt; y4_mod d = y8_mod d:real`;;
+let test_ineq8 = `!d. d IN dart (H:(A)hypermap) ==&gt; &amp;2 &lt;= y4'_mod d`;;
+let test_ineq9 = `!d. d IN darts_k 3 (H:(A)hypermap) ==&gt; y4_mod d = ye_mod (face_map H d):real`;;
+let test_ineq10 = `!d. d IN darts_k 3 (H:(A)hypermap) ==&gt; ye_mod d = ye_mod (edge_map H d):real`;;
+let test_ineq11 = `!d. d IN darts_k 5 (H:(A)hypermap) ==&gt; tau_mod (face H d) &gt;= #0.4819`;;
+let test_ineq12 = `!d. d IN dart (H:(A)hypermap) ==&gt; 3 &lt; CARD (face H d) ==&gt; #2.52 &lt;= y4_mod d`;;
+
+generate_ineq test_ineq1;;
+generate_ineq test_ineq2;;
+generate_ineq test_ineq3;;
+generate_ineq test_ineq4;;
+generate_ineq test_ineq5;;
+generate_ineq test_ineq6;;
+generate_ineq test_ineq7;;
+generate_ineq test_ineq8;;
+generate_ineq test_ineq9;;
+generate_ineq test_ineq10;;
+generate_ineq test_ineq11;;
+generate_ineq test_ineq12;;
+
+generate_ineq edge_sym;;
+generate_ineq y1_def;;
+generate_ineq y2_def;;
+generate_ineq y8_def;;
+generate_ineq rhazim_sum;;
+*)</c>
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[485,"../../../../hol-light/hol_loader.ml.html"],[91,"../../../text_formalization/build/strictbuild.hl.html"],[30,""],[34,"lp_ineqs_defs.hl.html"],[99,"../../../text_formalization/fan/hypermap_and_fan.hl.html"],[100,"../../../text_formalization/fan/hypermap_iso-compiled.hl.html"],[44,"../ssreflect/list_hypermap-compiled.hl.html"],[31,"lp_gen_theory-compiled.hl.html"],[441,"../../../../hol-light/Multivariate/complex_algebra.ml.html"],[477,"../../../../hol-light/fusion.ml.html"],[493,"../../../../hol-light/lib.ml.html"],[97,"../../../text_formalization/fan/fan_defs.hl.html"],[352,"../../../text_formalization/tame/tame_defs.hl.html"],[503,"../../../../hol-light/pair.ml.html"],[88,"../../../jHOLLight/caml/ssreflect.hl.html"],[130,"../../../text_formalization/hypermap/hypermap.hl.html"],[463,"../../../../hol-light/basics.ml.html"],[465,"../../../../hol-light/bool.ml.html"],[514,"../../../../hol-light/simp.ml.html"],[519,"../../../../hol-light/theorems.ml.html"],[475,"../../../../hol-light/equal.ml.html"],[513,"../../../../hol-light/sets.ml.html"],[494,"../../../../hol-light/lists.ml.html"],[474,"../../../../hol-light/drule.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,139,21],[2,4,0],[3,1,0],[4,18,0],[5,4,0],[6,7,0],[7,4,0],[2,16,1],[8,1556,379],[9,257,24],[9,649,69],[10,298,56],[11,129,62],[12,231,111],[13,68,70],[11,210,70],[3,8,30],[3,9,31],[3,25,44],[3,26,45],[3,27,46],[3,12,33],[3,11,32],[3,13,34],[3,14,35],[3,16,36],[3,17,37],[3,18,38],[3,19,39],[3,20,40],[3,21,41],[3,22,42],[3,23,43],[3,34,49],[3,30,47],[3,31,48],[2,57,2],[6,19,135],[14,609,39],[7,175,19],[7,230,38],[15,95,696],[7,168,18],[7,229,37],[15,167,713],[7,192,21],[7,232,40],[15,165,712],[7,200,22],[7,233,41],[7,242,43],[7,258,45],[16,331,43],[10,28,7],[16,75,5],[9,234,19],[9,197,14],[10,48,12],[9,377,39],[9,559,60],[16,121,15],[9,410,41],[9,264,26],[17,277,34],[18,648,48],[19,325,52],[18,644,46],[19,95,15],[20,371,42],[9,563,61],[2,85,3],[17,200,23],[7,68,7],[7,218,26],[7,88,9],[7,220,28],[7,101,10],[7,221,29],[7,110,11],[7,222,30],[7,118,12],[7,223,31],[7,150,16],[7,227,35],[7,159,17],[7,228,36],[21,39,680],[7,53,5],[7,216,24],[18,642,45],[20,373,43],[9,492,52],[20,22,0],[17,196,22],[17,67,4],[17,302,37],[17,181,20],[2,121,4],[7,448,69],[7,492,92],[7,460,70],[7,493,93],[7,392,62],[7,485,85],[7,400,63],[7,486,86],[7,408,64],[7,487,87],[7,416,65],[7,488,88],[7,424,66],[7,489,89],[7,440,68],[7,491,91],[7,383,61],[7,484,84],[7,376,60],[7,483,83],[7,369,59],[7,482,82],[7,349,58],[7,481,81],[17,286,35],[6,630,78],[7,342,57],[7,480,80],[7,250,44],[7,259,46],[22,78,162],[6,41,150],[7,302,52],[7,475,75],[6,43,151],[7,310,53],[7,476,76],[6,45,152],[7,318,54],[7,477,77],[6,47,153],[7,326,55],[7,478,78],[9,650,70],[6,61,161],[6,29,143],[3,81,26],[22,314,62],[10,235,41],[16,330,42],[9,490,51],[18,627,41],[17,294,36],[4,495,28],[17,77,67],[17,81,7],[23,501,17],[19,129,21],[20,66,7],[2,184,5]];window.HOLDOC_SETS=[[0,1],[13,14],[40,41],[43,44],[46,47],[49,50],[51,52],[73,74],[75,76],[77,78],[79,80],[81,82],[83,84],[85,86],[88,89],[99,100],[101,102],[103,104],[105,106],[107,108],[109,110],[111,112],[113,114],[115,116],[117,118],[119,120],[121,122],[125,126],[127,128],[131,132],[134,135],[137,138],[140,141]];</script>
+<script src="../../../../static/app.js"></script>
+</body>
+</html>

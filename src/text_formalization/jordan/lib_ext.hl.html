@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/lib_ext.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/lib_ext.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/lib_ext.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-module"><a href="#L10" title="Lib_ext">Lib_ext</a></li>
+<li class="k-value"><a href="#L12" title="Lib_ext.drop">drop</a></li>
+<li class="k-value"><a href="#L17" title="Lib_ext.take">take</a></li>
+<li class="k-value"><a href="#L25" title="Lib_ext.cannot">cannot</a></li>
+<li class="k-value"><a href="#L31" title="Lib_ext.new_test_suite">new_test_suite</a></li>
+<li class="k-value"><a href="#L38" title="Lib_ext.add_test">add_test</a></li>
+<li class="k-value"><a href="#L38" title="Lib_ext.test">test</a></li>
+<li class="k-value"><a href="#L45" title="Lib_ext.local_defs">local_defs</a></li>
+<li class="k-value"><a href="#L47" title="Lib_ext.add_interface">add_interface</a></li>
+<li class="k-value"><a href="#L52" title="Lib_ext.local_definition">local_definition</a></li>
+<li class="k-value"><a href="#L69" title="Lib_ext.reduce_local_interface">reduce_local_interface</a></li>
+<li class="k-value"><a href="#L73" title="Lib_ext.mk_local_interface">mk_local_interface</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="refinement.hl.html">text_formalization/jordan/refinement.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="hash_term.hl.html">text_formalization/jordan/hash_term.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../packing/UPFZBZM_support_lemmas.hl.html">text_formalization/packing/UPFZBZM_support_lemmas.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="79"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<k>module</k> <d s=0>Lib_ext</d> = <k>struct</k>
+
+<k>let</k> <k>rec</k> <d s=1>drop</d> i list =
+        <k>match</k> (<a href="#L12">i</a>,<a href="#L12">list</a>) <k>with</k> (_,[]) -&gt; failwith <g>"drop null"</g>
+                | (0,a::b) -&gt; <a href="#L14">b</a>
+                | (i,a::b) -&gt; <a href="#L15">a</a>::(<m c=0>drop</m> (<a href="#L15">i</a>-1) <a href="#L15">b</a>);;
+
+<k>let</k> <k>rec</k> <d s=4>take</d> i j =
+  <k>function</k>
+  [] -&gt; [] |
+  a::b -&gt; <k>match</k> (<a href="#L17">i</a>,<a href="#L17">j</a>) <k>with</k>
+      (0,0) -&gt; [] |
+      (0,j) -&gt; <a s=5>a</a>::(<m c=1>take</m> 0 (<a href="#L22">j</a>-1) <a s=7>b</a>) |
+      _ -&gt; <m c=1>take</m> (<a href="#L17">i</a>-1) (<a href="#L17">j</a>-1) <a s=7>b</a>;;
+
+<k>let</k> <d s=8>cannot</d> f x = <k>try</k> (<a href="#L25">f</a> <a href="#L25">x</a>; <k>false</k>) <k>with</k> Failure _ -&gt; <k>true</k>;;
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* UNIT TESTS *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+<k>let</k> <d s=9>new_test_suite</d>() =
+  <k>let</k> t = ref ([]:(string*bool) list) <k>in</k>
+  <k>let</k> add_test (s,f) = (<a href="#L32">t</a>:= ((<a href="#L33">s</a>,<a href="#L33">f</a>)::!<a href="#L32">t</a>)) <k>in</k>
+  <k>let</k> eval (s,f) = <k>if</k> <a href="#L34">f</a> <k>then</k> () <k>else</k> failwith (<g>"test suite: "</g>^<a href="#L34">s</a>) <k>in</k>
+  <k>let</k> test() = (ignore (List.map <a href="#L34">eval</a>  (!<a href="#L32">t</a>));()) <k>in</k>
+  <a href="#L33">add_test</a>,<a href="#L35">test</a>;;
+
+<k>let</k> <d s=10>add_test</d>,<d s=11>test</d> = <a s=9>new_test_suite</a>();;
+
+
+<c>(* ------------------------------------------------------------------ *)</c>
+<c>(* LOCAL DEFINITIONS *)</c>
+<c>(* ------------------------------------------------------------------ *)</c>
+
+<k>let</k> <d s=12>local_defs</d> = ref ([]:(string * (string * term)) list);;
+
+<k>let</k> <d s=13>add_interface</d> (sym,tm) =
+  <k>if</k> (<a s=14>can</a> (<a s=15>assoc</a> <a href="#L47">sym</a>) (!<a s=16>the_overload_skeletons</a>)) <k>then</k>
+    (<a s=17>overload_interface</a> (<a href="#L47">sym</a>,<a href="#L47">tm</a>))
+  <k>else</k> (<a s=18>override_interface</a>(<a href="#L47">sym</a>,<a href="#L47">tm</a>));;
+
+<k>let</k> <d s=19>local_definition</d> package_name tm =
+  <k>let</k> list_mk_forall(vars,bod) = <a s=20>itlist</a> (<a s=21>curry</a> <a s=22>mk_forall</a>) <a href="#L53">vars</a> <a href="#L53">bod</a> <k>in</k>
+  <k>let</k> avs,bod = <a s=23>strip_forall</a> <a href="#L52">tm</a> <k>in</k>
+  <k>let</k> l,r = <k>try</k> <a s=24>dest_eq</a> bod
+    <k>with</k> Failure _ -&gt; failwith <g>"new_local_definition: Not an equation"</g> <k>in</k>
+  <k>let</k> lv,largs = <a s=25>strip_comb</a> <a href="#L55">l</a> <k>in</k>
+  <k>let</k> cname,ty = <a s=26>dest_var</a> <a href="#L57">lv</a> <k>in</k>
+  <k>let</k> cname' = <a href="#L52">package_name</a>^<g>"'"</g>^<a href="#L58">cname</a> <k>in</k>
+  <k>let</k> lv' = <a s=27>mk_var</a>(<a href="#L59">cname'</a>,ty) <k>in</k>
+  <k>let</k> l' = <a s=28>list_mk_comb</a>(<a href="#L60">lv'</a>,largs) <k>in</k>
+  <k>let</k> bod' = <a s=29>mk_eq</a>(<a href="#L61">l'</a>,<m c=2>r</m>) <k>in</k>
+  <k>let</k> tm'= <a href="#L53">list_mk_forall</a>(<a href="#L54">avs</a>,<a href="#L62">bod'</a>) <k>in</k>
+  <k>let</k> thm = <m c=3>new_definition</m> <a href="#L63">tm'</a> <k>in</k>
+  <k>let</k> _ = (<a s=12>local_defs</a> := (<a href="#L52">package_name</a>,(<a href="#L58">cname</a>,<a href="#L60">lv'</a>))::(!<a s=12>local_defs</a>)) <k>in</k>
+  <k>let</k> _ = <a s=13>add_interface</a>(<a href="#L58">cname</a>,<a href="#L60">lv'</a>) <k>in</k>
+  <a href="#L64">thm</a>;;
+
+<k>let</k> <d s=35>reduce_local_interface</d>(package_name) =
+  <a s=36>map</a> (<a s=37>reduce_interface</a> <a s=38>o</a> snd)
+    (<a s=39>filter</a> (<k>fun</k> x -&gt; ((fst <a href="#L71">x</a>) = <a href="#L69">package_name</a>)) !<a s=12>local_defs</a>);;
+
+<k>let</k> <d s=40>mk_local_interface</d>(package_name) =
+  <a s=36>map</a> (<a s=13>add_interface</a> <a s=38>o</a> snd)
+    (<a s=39>filter</a> (<k>fun</k> x -&gt; ((fst <a href="#L75">x</a>) = <a href="#L73">package_name</a>)) !<a s=12>local_defs</a>);;
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[135,""],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[23,"../../formal_lp/hypermap/computations/informal_computations.hl.html"],[504,"../../../hol-light/parser.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[493,"../../../hol-light/lib.ml.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[465,"../../../hol-light/bool.ml.html"],[463,"../../../hol-light/basics.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[42,"../../formal_lp/hypermap/main/test_hard.hl.html"],[474,"../../../hol-light/drule.ml.html"],[503,"../../../hol-light/pair.ml.html"],[91,"../build/strictbuild.hl.html"]];window.HOLDOC_SYMBOLS=[[0,10,0],[0,12,1],[1,3809,548],[2,4,2],[0,17,2],[3,76,12],[2,3,1],[4,982,124],[0,25,3],[0,31,4],[0,38,5],[0,38,6],[0,45,7],[0,47,8],[5,93,19],[5,298,56],[6,101,24],[7,58,8],[7,53,7],[0,52,9],[5,118,23],[5,16,1],[8,246,29],[9,332,44],[10,423,43],[9,106,12],[10,279,28],[10,257,24],[9,102,10],[10,657,72],[4,936,120],[11,461,53],[12,575,19],[13,150,27],[14,254,42],[0,69,10],[5,48,12],[7,49,6],[5,28,7],[5,215,38],[0,73,11]];window.HOLDOC_SETS=[[1,2,3],[4,6],[30,31],[32,33,34]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("yw",[["yw_pair_var","Misc_vars.yw_pair_var","value","hol-light/Formal_ineqs/misc/misc_vars.hl.html#L131","HOL Light: Formal_ineqs/misc/misc_vars.hl"],["yw_var","Misc_vars.yw_var","value","hol-light/Formal_ineqs/misc/misc_vars.hl.html#L128","HOL Light: Formal_ineqs/misc/misc_vars.hl"]]);

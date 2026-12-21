@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HOL Light: Rqe/num_calc_simp.ml — Flyspeck</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Flyspeck</a>
+<span class="path">HOL Light: Rqe/num_calc_simp.ml</span> <a class="upstream" href="https://github.com/jrh13/hol-light/blob/18bf208633d206f69a63d7691630ed5ade0626fb/Rqe/num_calc_simp.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-value"><a href="#L7" title="arith_ss">arith_ss</a></li>
+<li class="k-value"><a href="#L26" title="ARITH_SIMP_CONV">ARITH_SIMP_CONV</a></li>
+<li class="k-value"><a href="#L28" title="arith_net">arith_net</a></li>
+<li class="k-value"><a href="#L47" title="ARITH_REWRITE_CONV">ARITH_REWRITE_CONV</a></li>
+<li class="k-value"><a href="#L50" title="ARITH_SIMP_TAC">ARITH_SIMP_TAC</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../../src/text_formalization/build/strictbuild.hl.html">text_formalization/build/strictbuild.hl</a></li><li><a href="../../src/text_formalization/jordan/make.hl.html">text_formalization/jordan/make.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="50"></pre><pre class="src">
+
+<c>(* PUT BASIC ARITHMETIC OF THE NATURALS INTO THE SIMPLIFIER *)</c>
+
+<c>(* based on NUM_RED_CONV in num_calc *)</c>
+
+<k>let</k> <d s=0>arith_ss</d> thml  = <a s=1>itlist</a> (<k>fun</k> (x,y) ss -&gt; <a s=2>ss_of_conv</a> <a href="#L7">x</a> <a href="#L7">y</a> <a href="#L7">ss</a>)
+    [<t>`<a s=3>SUC</a>(NUMERAL n)`</t>,<a s=4>NUM_SUC_CONV</a>;
+     <t>`<a s=5>PRE</a>(NUMERAL n)`</t>,<a s=6>NUM_PRE_CONV</a>;
+     <t>`<a s=7>FACT</a>(NUMERAL n)`</t>,<a s=8>NUM_FACT_CONV</a>;
+     <t>`NUMERAL m <m c=0>&lt;</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=1>&lt;=</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=2>&gt;</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=3>&gt;=</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m = NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`<a s=22>EVEN</a>(NUMERAL n)`</t>,<a s=23>NUM_EVEN_CONV</a>;
+     <t>`<a s=24>ODD</a>(NUMERAL n)`</t>,<a s=25>NUM_ODD_CONV</a>;
+     <t>`NUMERAL m <m c=4>+</m> NUMERAL n`</t>,<a s=29>NUM_ADD_CONV</a>;
+     <t>`NUMERAL m <m c=5>-</m> NUMERAL n`</t>,<a s=34>NUM_SUB_CONV</a>;
+     <t>`NUMERAL m <m c=6>*</m> NUMERAL n`</t>,<a s=38>NUM_MULT_CONV</a>;
+     <t>`(NUMERAL m) <a s=39>EXP</a> (NUMERAL n)`</t>,<a s=40>NUM_EXP_CONV</a>;
+     <t>`(NUMERAL m) DIV (NUMERAL n)`</t>,<a s=41>NUM_DIV_CONV</a>;
+     <t>`(NUMERAL m) MOD (NUMERAL n)`</t>,<a s=42>NUM_MOD_CONV</a>]
+    (<a s=43>basic_ss</a> <a href="#L7">thml</a>);;
+
+<k>let</k> <d s=44>ARITH_SIMP_CONV</d> thl = <a s=45>SIMPLIFY_CONV</a> (<a s=0>arith_ss</a> []) <a href="#L26">thl</a>;;
+
+<k>let</k> <d s=46>arith_net</d>() = <a s=1>itlist</a> (<a s=47>uncurry</a> <a s=48>net_of_conv</a>)
+    [<t>`<a s=3>SUC</a>(NUMERAL n)`</t>,<a s=4>NUM_SUC_CONV</a>;
+     <t>`<a s=5>PRE</a>(NUMERAL n)`</t>,<a s=6>NUM_PRE_CONV</a>;
+     <t>`<a s=7>FACT</a>(NUMERAL n)`</t>,<a s=8>NUM_FACT_CONV</a>;
+     <t>`NUMERAL m <m c=0>&lt;</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=1>&lt;=</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=2>&gt;</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m <m c=3>&gt;=</m> NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`NUMERAL m = NUMERAL n`</t>,<a s=12>NUM_REL_CONV</a>;
+     <t>`<a s=22>EVEN</a>(NUMERAL n)`</t>,<a s=23>NUM_EVEN_CONV</a>;
+     <t>`<a s=24>ODD</a>(NUMERAL n)`</t>,<a s=25>NUM_ODD_CONV</a>;
+     <t>`NUMERAL m <m c=4>+</m> NUMERAL n`</t>,<a s=29>NUM_ADD_CONV</a>;
+     <t>`NUMERAL m <m c=5>-</m> NUMERAL n`</t>,<a s=34>NUM_SUB_CONV</a>;
+     <t>`NUMERAL m <m c=6>*</m> NUMERAL n`</t>,<a s=38>NUM_MULT_CONV</a>;
+     <t>`(NUMERAL m) <a s=39>EXP</a> (NUMERAL n)`</t>,<a s=40>NUM_EXP_CONV</a>;
+     <t>`(NUMERAL m) DIV (NUMERAL n)`</t>,<a s=41>NUM_DIV_CONV</a>;
+     <t>`(NUMERAL m) MOD (NUMERAL n)`</t>,<a s=42>NUM_MOD_CONV</a>]
+    (<a s=49>basic_net</a>());;
+
+<k>let</k> <d s=50>ARITH_REWRITE_CONV</d> thl =
+  <a s=51>GENERAL_REWRITE_CONV</a> <k>true</k> <a s=52>TOP_DEPTH_CONV</a> (<a s=46>arith_net</a>()) <a href="#L47">thl</a>;;
+
+<k>let</k> <d s=53>ARITH_SIMP_TAC</d> thl = <a s=54>CONV_TAC</a> (<a s=44>ARITH_SIMP_CONV</a> <a href="#L50">thl</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[461,""],[493,"../lib.ml.html"],[514,"../simp.ml.html"],[502,"../nums.ml.html"],[467,"../calc_num.ml.html"],[462,"../arith.ml.html"],[490,"../int.ml.html"],[510,"../realax.ml.html"],[453,"../Multivariate/metric.ml.html"],[460,"../Multivariate/vectors.ml.html"],[441,"../Multivariate/complex_algebra.ml.html"],[475,"../equal.ml.html"],[517,"../tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,7,0],[1,118,23],[2,334,17],[3,69,36],[4,219,21],[5,41,269],[4,1324,30],[5,926,282],[4,1397,34],[6,78,565],[7,1767,256],[5,278,274],[4,1443,37],[6,75,564],[5,274,273],[8,44795,2797],[6,84,567],[7,1773,258],[5,285,276],[6,81,566],[7,1770,257],[5,282,275],[5,717,279],[4,211,19],[5,721,280],[4,215,20],[6,105,570],[5,49,270],[9,2659,1253],[4,219,22],[6,122,571],[7,1764,255],[5,842,281],[9,2662,1254],[4,1343,31],[6,130,572],[5,146,271],[10,54,373],[4,219,23],[5,219,272],[4,219,24],[4,1370,32],[4,1370,33],[2,703,66],[0,26,1],[2,694,64],[0,28,2],[1,18,2],[2,123,6],[2,576,34],[0,47,3],[2,616,38],[11,217,34],[0,50,4],[12,350,46]];window.HOLDOC_SETS=[[9,10,11],[13,14,15],[16,17,18],[19,20,21],[26,27,28],[30,31,32,33],[35,36,37]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

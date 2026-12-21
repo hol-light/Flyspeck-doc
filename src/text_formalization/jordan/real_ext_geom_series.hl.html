@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/jordan/real_ext_geom_series.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/jordan/real_ext_geom_series.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/jordan/real_ext_geom_series.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-module"><a href="#L12" title="Real_ext_geom_series">Real_ext_geom_series</a></li>
+<li class="k-value"><a href="#L18" title="Real_ext_geom_series.TRY_RULE">TRY_RULE</a></li>
+<li class="k-theorem"><a href="#L22" title="Real_ext_geom_series.REAL_MUL_RTIMES">REAL_MUL_RTIMES</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="66"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Jordan                                                               *)</c>
+<c>(* Copied from HOL Light jordan directory *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-07-08                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* needs tactics_ext.ml *)</c>
+
+<k>module</k> <d s=0>Real_ext_geom_series</d> = <k>struct</k>
+
+<k>open</k> Tactics_jordan;;
+
+<a s=1>prioritize_real</a>();;
+
+<k>let</k> (<d s=2>TRY_RULE</d>:(thm-&gt;thm) -&gt; (thm-&gt;thm)) = 
+        <k>fun</k> rl t -&gt; <k>try</k> (<a href="#L19">rl</a> <a href="#L19">t</a>) <k>with</k> _ -&gt; <a href="#L19">t</a>;;
+
+
+<k>let</k> <d s=3>REAL_MUL_RTIMES</d> =
+        <a s=4>prove</a> ((<t>`<a s=5>!</a><v>x</v> <v>a</v> <v>b</v>. 
+                (((<a s=6>~</a>(<v>x</v>=(<m c=0>&amp;</m>0))<a s=9>==&gt;</a>(<v>a</v><m c=1>*</m><v>x</v> = <v>b</v><m c=1>*</m><v>x</v>)) <a s=12>/\</a> <a s=6>~</a>(<v>x</v>=(<m c=0>&amp;</m>0))) <a s=9>==&gt;</a>  (<v>a</v> = <v>b</v>))`</t>),
+                <a s=13>MESON_TAC</a>[<a s=14>REAL_EQ_MUL_RCANCEL</a>]);;
+
+<c>(*
+let GEOMETRIC_SUM = prove(
+        `!m n x.(~(x=(&amp;1)) ==&gt; 
+        (sum(m,n) (\k.(x pow k)) = ((x pow m) - (x pow (m+n)))/((&amp;1)-x)))`,
+        let tac1 = 
+        GEN_TAC
+        THEN INDUCT_TAC
+        THEN GEN_TAC
+        THEN DISCH_TAC
+        THEN (REWRITE_TAC
+          [sum_DEF;real_pow;ADD_CLAUSES;real_div;REAL_SUB_RDISTRIB; 
+                REAL_SUB_REFL]) in
+        let tac2 = 
+         (RULE_ASSUM_TAC (TRY_RULE (SPEC (`x:real`))))
+        THEN (UNDISCH_EL_TAC 1)
+        THEN (UNDISCH_EL_TAC 0)
+        THEN (TAUT_TAC (`(A==&gt;(B==&gt;C))    ==&gt; (A ==&gt; ((A==&gt;B) ==&gt;C))`))
+        THEN (REPEAT DISCH_TAC)
+        THEN (ASM_REWRITE_TAC[real_div])
+        THEN (ABBREV_TAC (`a:real = x pow m`))
+        THEN (ABBREV_TAC (`b:real = x pow (m+n)`)) in
+        let tac3 =
+             (MATCH_MP_TAC (SPEC (`&amp;1 - x`) REAL_MUL_RTIMES))
+        THEN CONJ_TAC 
+        THENL [ALL_TAC; (UNDISCH_TAC (`~(x = (&amp;1))`))
+          THEN (ACCEPT_TAC (REAL_ARITH (`~(x=(&amp;1)) ==&gt; ~((&amp;1 - x = (&amp;0)))`)))]
+        THEN (REWRITE_TAC
+          [GSYM REAL_MUL_ASSOC;REAL_ADD_RDISTRIB;REAL_SUB_RDISTRIB])
+        THEN (SIMP_TAC[REAL_MUL_LINV])
+        THEN DISCH_TAC
+        THEN (REWRITE_TAC
+          [REAL_SUB_LDISTRIB;REAL_MUL_LID;REAL_MUL_RID;REAL_MUL_ASSOC])
+        THEN (ACCEPT_TAC (REAL_ARITH (`a - b + b - b*x = a - x*b`))) in
+        (tac1 THEN tac2 THEN tac3));;
+
+
+(* pop_priority();; *)
+*)</c>
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[143,""],[510,"../../../hol-light/realax.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[465,"../../../hol-light/bool.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[498,"../../../hol-light/meson.ml.html"],[508,"../../../hol-light/real.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[1,1757,225],[0,18,1],[0,22,2],[2,907,115],[3,244,70],[3,429,74],[4,87,568],[1,397,242],[3,159,69],[4,130,572],[5,146,271],[3,98,68],[6,981,71],[7,663,141]];window.HOLDOC_SETS=[[7,8],[10,11]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

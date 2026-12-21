@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/hminus.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/hminus.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/hminus.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (27)</summary><ul class="outline"><li class="k-value"><a href="#L9" title="lmfun_cond_le">lmfun_cond_le</a></li>
+<li class="k-value"><a href="#L12" title="lmfun_cond_ge">lmfun_cond_ge</a></li>
+<li class="k-term"><a href="#L17" title="eq_tm">eq_tm</a></li>
+<li class="k-value"><a href="#L18" title="eq_th1">eq_th1</a></li>
+<li class="k-value"><a href="#L18" title="eq_th2">eq_th2</a></li>
+<li class="k-value"><a href="#L23" title="eq_tm1">eq_tm1</a></li>
+<li class="k-value"><a href="#L24" title="eq_tm2">eq_tm2</a></li>
+<li class="k-value"><a href="#L26" title="ineq1_concl">ineq1_concl</a></li>
+<li class="k-value"><a href="#L27" title="ineq2_concl">ineq2_concl</a></li>
+<li class="k-value"><a href="#L28" title="ineq3_concl">ineq3_concl</a></li>
+<li class="k-term"><a href="#L31" title="bounds1">bounds1</a></li>
+<li class="k-term"><a href="#L32" title="bounds2">bounds2</a></li>
+<li class="k-term"><a href="#L33" title="bounds3">bounds3</a></li>
+<li class="k-value"><a href="#L35" title="ineq1_tm">ineq1_tm</a></li>
+<li class="k-value"><a href="#L36" title="ineq2_tm">ineq2_tm</a></li>
+<li class="k-value"><a href="#L37" title="ineq3_tm">ineq3_tm</a></li>
+<li class="k-value"><a href="#L39" title="ineq1_th">ineq1_th</a></li>
+<li class="k-value"><a href="#L40" title="ineq2_th">ineq2_th</a></li>
+<li class="k-value"><a href="#L41" title="ineq3_th">ineq3_th</a></li>
+<li class="k-theorem"><a href="#L43" title="ineq_th">ineq_th</a></li>
+<li class="k-theorem"><a href="#L71" title="marchal_quartic_continuous_at">marchal_quartic_continuous_at</a></li>
+<li class="k-value"><a href="#L99" title="piecewise_real_continuous">piecewise_real_continuous</a></li>
+<li class="k-value"><a href="#L128" title="piecewise_real_continuous_univ">piecewise_real_continuous_univ</a></li>
+<li class="k-value"><a href="#L145" title="lmfun_continuous">lmfun_continuous</a></li>
+<li class="k-theorem"><a href="#L158" title="root_th">root_th</a></li>
+<li class="k-theorem"><a href="#L200" title="root_lemma">root_lemma</a></li>
+<li class="k-theorem"><a href="#L205" title="hminus_interval">hminus_interval</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../native_verifier.hl.html">azure/native_verifier.hl</a></li><li><a href="../sharp_verifier.hl.html">azure/sharp_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="221"></pre><pre class="src"><c>(* Gives an interval approximation of hminus *)</c>
+<c>(* hminus ~ 1.2317544220903043901 *)</c>
+
+<k>open</k> <a s=0>M_verifier_main</a>;;
+<k>open</k> <a s=1>Ssrfun</a>;;
+<k>open</k> <a s=2>Interval_arith</a>;;
+<k>open</k> <a s=3>Ssreflect</a>;;
+
+<k>let</k> <d s=4>lmfun_cond_le</d> = (<a s=5>UNDISCH_ALL</a> <a s=6>o</a> <a s=7>prove</a>)(<t>`x <m c=0>&lt;=</m> <a s=11>h0</a> <a s=12>==&gt;</a> <a s=13>lmfun</a> x = (<a s=11>h0</a> <m c=1>-</m> x) <m c=2>/</m> (<a s=11>h0</a> <m c=1>-</m> <m c=3>&amp;</m>1)`</t>,
+					  <a s=22>REWRITE_TAC</a>[<a s=23>lmfun</a>] <a s=24>THEN</a> <m c=4>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=27>lmfun_cond_ge</d> = (<a s=5>UNDISCH_ALL</a> <a s=6>o</a> <a s=7>prove</a>)(<t>`<a s=11>h0</a> <m c=0>&lt;=</m> x <a s=12>==&gt;</a> <a s=13>lmfun</a> x = <m c=3>&amp;</m>0`</t>,
+					  <a s=28>ONCE_REWRITE_TAC</a>[<m c=5>REAL_ARITH</m> <t>`a <m c=0>&lt;=</m> b &lt;=&gt; <a s=32>~</a>(b <m c=0>&lt;=</m> a) <a s=33>\/</a> a = b`</t>] <a s=24>THEN</a>
+					    <a s=34>STRIP_TAC</a> <a s=24>THEN</a> <a s=35>ASM_REWRITE_TAC</a>[<a s=23>lmfun</a>] <a s=24>THEN</a>
+					    <m c=4>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=36>eq_tm</d> = <t>`<a s=37>marchal_quartic</a> x <m c=1>-</m> <a s=13>lmfun</a> x`</t>;;
+<k>let</k> <d s=38>eq_th1</d>, <d s=39>eq_th2</d> = 
+  <k>let</k> ths = [<a s=40>marchal_quartic</a>; <a s=41>h0</a>; <a s=42>hplus</a>] <k>in</k>
+    <a s=43>REWRITE_CONV</a> (<a s=4>lmfun_cond_le</a> :: <a href="#L19">ths</a>) <a s=36>eq_tm</a>,
+  <a s=43>REWRITE_CONV</a> (<a s=44>REAL_SUB_RZERO</a> :: <a s=27>lmfun_cond_ge</a> :: <a href="#L19">ths</a>) <a s=36>eq_tm</a>;;
+
+<k>let</k> <d s=45>eq_tm1</d> = (<a s=46>rand</a> <a s=6>o</a> <a s=47>concl</a>) <a s=38>eq_th1</a> <k>and</k>
+    <d s=48>eq_tm2</d> = (<a s=46>rand</a> <a s=6>o</a> <a s=47>concl</a>) <a s=39>eq_th2</a>;;
+
+<k>let</k> <d s=49>ineq1_concl</d> = <a s=50>mk_binary</a> <g>"real_lt"</g> (<a s=45>eq_tm1</a>, <t>`<m c=3>&amp;</m>0`</t>) <k>and</k>
+    <d s=51>ineq2_concl</d> = <a s=50>mk_binary</a> <g>"real_lt"</g> (<t>`<m c=3>&amp;</m>0`</t>, <a s=45>eq_tm1</a>) <k>and</k>
+    <d s=52>ineq3_concl</d> = <a s=50>mk_binary</a> <g>"real_lt"</g> (<t>`<m c=3>&amp;</m>0`</t>, <a s=48>eq_tm2</a>);;
+
+<c>(* A better approximation cannot be achieved directly *)</c>
+<k>let</k> <d s=53>bounds1</d> = <t>`#1.2 <m c=0>&lt;=</m> x <a s=54>/\</a> x <m c=0>&lt;=</m> #1.2317544220903043901`</t> <k>and</k>
+    <d s=55>bounds2</d> = <t>`#1.2317544220903043906 <m c=0>&lt;=</m> x <a s=54>/\</a> x <m c=0>&lt;=</m> #1.26`</t> <k>and</k>
+    <d s=56>bounds3</d> = <t>`#1.26 <m c=0>&lt;=</m> x <a s=54>/\</a> x <m c=0>&lt;=</m> #1.3`</t>;;
+
+<k>let</k> <d s=57>ineq1_tm</d> = <a s=58>mk_imp</a> (<a s=53>bounds1</a>, <a s=49>ineq1_concl</a>) <k>and</k>
+    <d s=59>ineq2_tm</d> = <a s=58>mk_imp</a> (<a s=55>bounds2</a>, <a s=51>ineq2_concl</a>) <k>and</k>
+    <d s=60>ineq3_tm</d> = <a s=58>mk_imp</a> (<a s=56>bounds3</a>, <a s=52>ineq3_concl</a>);;
+
+<k>let</k> <d s=61>ineq1_th</d>, _ = <a s=62>verify_ineq</a> {<a s=63>default_params</a> <k>with</k> eps = 0.; allow_derivatives = <k>true</k>} 12 <a s=57>ineq1_tm</a>;;
+<k>let</k> <d s=64>ineq2_th</d>, _ = <a s=62>verify_ineq</a> {<a s=63>default_params</a> <k>with</k> eps = 0.; allow_derivatives = <k>true</k>} 12 <a s=59>ineq2_tm</a>;;
+<k>let</k> <d s=65>ineq3_th</d>, _ = <a s=62>verify_ineq</a> <a s=63>default_params</a> 12 <a s=60>ineq3_tm</a>;;
+
+<k>let</k> <d s=66>ineq_th</d> = <a s=7>prove</a>(<t>`(#1.2 <m c=0>&lt;=</m> x <a s=54>/\</a> x <m c=6>&lt;</m> #1.3) <a s=54>/\</a> 
+		      <a s=32>~</a>(#1.2317544220903043901 <m c=0>&lt;=</m> x <a s=54>/\</a> x <m c=0>&lt;=</m> #1.2317544220903043906) <a s=12>==&gt;</a>
+		      <a s=32>~</a>(<a s=37>marchal_quartic</a> x = <a s=13>lmfun</a> x)`</t>,
+		    <a s=22>REWRITE_TAC</a>[<a s=70>DE_MORGAN_THM</a>; <a s=71>REAL_NOT_LE</a>] <a s=24>THEN</a>
+		      <a s=28>ONCE_REWRITE_TAC</a>[<m c=5>REAL_ARITH</m> <t>`a = b &lt;=&gt; a <m c=1>-</m> b = <m c=3>&amp;</m>0`</t>] <a s=24>THEN</a>
+		      <a s=34>STRIP_TAC</a> <a s=72>THENL</a> [
+			<a s=73>MP_TAC</a> (<a s=74>SPEC_ALL</a> <a s=61>ineq1_th</a>) <a s=24>THEN</a> <a s=75>ASM_SIMP_TAC</a>[<a s=76>REAL_LT_IMP_LE</a>] <a s=24>THEN</a>
+			  <a s=73>MP_TAC</a> (<a s=77>DISCH_ALL</a> <a s=38>eq_th1</a>) <a s=24>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=41>h0</a>] <a s=24>THEN</a> <a s=78>ANTS_TAC</a> <a s=72>THENL</a> [
+			    <a s=79>REPEAT</a> (<a s=80>POP_ASSUM</a> <a s=73>MP_TAC</a>) <a s=24>THEN</a> <m c=4>REAL_ARITH_TAC</m>;
+			    <a s=81>ALL_TAC</a>
+			  ] <a s=24>THEN</a>
+			  <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a href="#L54">th</a>]) <a s=24>THEN</a>
+			  <m c=4>REAL_ARITH_TAC</m>;
+			<a s=81>ALL_TAC</a>
+		      ] <a s=24>THEN</a>
+		      <a s=84>DISJ_CASES_TAC</a> (<m c=5>REAL_ARITH</m> <t>`x <m c=0>&lt;=</m> #1.26 <a s=33>\/</a> #1.26 <m c=0>&lt;=</m> x`</t>) <a s=72>THENL</a> [
+			<a s=73>MP_TAC</a> (<a s=74>SPEC_ALL</a> <a s=64>ineq2_th</a>) <a s=24>THEN</a> <a s=75>ASM_SIMP_TAC</a>[<a s=76>REAL_LT_IMP_LE</a>] <a s=24>THEN</a>
+			  <a s=73>MP_TAC</a> (<a s=77>DISCH_ALL</a> <a s=38>eq_th1</a>) <a s=24>THEN</a> <a s=35>ASM_REWRITE_TAC</a>[<a s=41>h0</a>] <a s=24>THEN</a>
+			  <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a href="#L61">th</a>]) <a s=24>THEN</a>
+			  <m c=4>REAL_ARITH_TAC</m>;
+			<a s=81>ALL_TAC</a>
+		      ] <a s=24>THEN</a>
+		      <a s=73>MP_TAC</a> (<a s=74>SPEC_ALL</a> <a s=65>ineq3_th</a>) <a s=24>THEN</a> <a s=75>ASM_SIMP_TAC</a>[<a s=76>REAL_LT_IMP_LE</a>] <a s=24>THEN</a>
+		      <a s=73>MP_TAC</a> (<a s=77>DISCH_ALL</a> <a s=39>eq_th2</a>) <a s=24>THEN</a> <a s=35>ASM_REWRITE_TAC</a>[<a s=41>h0</a>] <a s=24>THEN</a>
+		      <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a href="#L67">th</a>]) <a s=24>THEN</a>
+		      <m c=4>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=85>marchal_quartic_continuous_at</d> = <a s=7>prove</a>(<t>`<a s=86>!</a><v>x</v>. <a s=37>marchal_quartic</a> <a s=87>real_continuous</a> <a s=88>atreal</a> <v>x</v>`</t>,
+				       <a s=89>GEN_TAC</a> <a s=24>THEN</a>
+					 <a s=90>new_rewrite</a> [] [<t>`<a s=37>marchal_quartic</a>`</t>] (<a s=83>GSYM</a> <a s=91>ETA_AX</a>) <a s=24>THEN</a>
+					 <a s=92>PURE_REWRITE_TAC</a>[<a s=40>marchal_quartic</a>] <a s=24>THEN</a>
+					 <a s=93>MATCH_MP_TAC</a> <a s=94>REAL_CONTINUOUS_MUL</a> <a s=24>THEN</a> <a s=95>CONJ_TAC</a> <a s=72>THENL</a> [
+					   <a s=93>MATCH_MP_TAC</a> <a s=96>REAL_CONTINUOUS_SUB</a> <a s=24>THEN</a>
+					     <a s=22>REWRITE_TAC</a>[<a s=97>REAL_CONTINUOUS_CONST</a>; <a s=98>REAL_CONTINUOUS_AT_ID</a>];
+					   <a s=81>ALL_TAC</a>
+					 ] <a s=24>THEN</a>
+					 <a s=93>MATCH_MP_TAC</a> <a s=94>REAL_CONTINUOUS_MUL</a> <a s=24>THEN</a> <a s=95>CONJ_TAC</a> <a s=72>THENL</a> [
+					   <a s=93>MATCH_MP_TAC</a> <a s=96>REAL_CONTINUOUS_SUB</a> <a s=24>THEN</a>
+					     <a s=22>REWRITE_TAC</a>[<a s=97>REAL_CONTINUOUS_CONST</a>; <a s=98>REAL_CONTINUOUS_AT_ID</a>];
+					   <a s=81>ALL_TAC</a>
+					 ] <a s=24>THEN</a>
+					 <a s=22>REWRITE_TAC</a>[<a s=99>real_div</a>] <a s=24>THEN</a> <a s=93>MATCH_MP_TAC</a> <a s=94>REAL_CONTINUOUS_MUL</a> <a s=24>THEN</a>
+					 <a s=22>REWRITE_TAC</a>[<a s=97>REAL_CONTINUOUS_CONST</a>] <a s=24>THEN</a>
+					 <a s=93>MATCH_MP_TAC</a> <a s=100>REAL_CONTINUOUS_ADD</a> <a s=24>THEN</a>
+					 <a s=22>REWRITE_TAC</a>[<a s=97>REAL_CONTINUOUS_CONST</a>] <a s=24>THEN</a>
+					 <a s=93>MATCH_MP_TAC</a> <a s=96>REAL_CONTINUOUS_SUB</a> <a s=24>THEN</a> <a s=95>CONJ_TAC</a> <a s=72>THENL</a> [
+					   <a s=93>MATCH_MP_TAC</a> <a s=101>REAL_CONTINUOUS_LMUL</a> <a s=24>THEN</a>
+					     <a s=93>MATCH_MP_TAC</a> <a s=102>REAL_CONTINUOUS_POW</a> <a s=24>THEN</a>
+					     <a s=22>REWRITE_TAC</a>[<a s=98>REAL_CONTINUOUS_AT_ID</a>];
+					   <a s=81>ALL_TAC</a>
+					 ] <a s=24>THEN</a>
+					 <a s=93>MATCH_MP_TAC</a> <a s=101>REAL_CONTINUOUS_LMUL</a> <a s=24>THEN</a>
+					 <a s=22>REWRITE_TAC</a>[<a s=98>REAL_CONTINUOUS_AT_ID</a>]);;
+
+<c>(* Lemma piecewise_real_continuous *)</c>
+<k>let</k> <d s=103>piecewise_real_continuous</d> = <a s=104>Sections</a>.<a s=105>section_proof</a> [<g>"a"</g>;<g>"b"</g>;<g>"t"</g>;<g>"f1"</g>;<g>"f2"</g>;<g>"f"</g>]
+<t>`f1 <a s=106>real_continuous_on</a> (real_interval [a,t]) <a s=54>/\</a> f2 <a s=106>real_continuous_on</a> (real_interval [t,b]) <a s=54>/\</a>
+        f1 t = f2 t <a s=54>/\</a> f = (\<v>x</v>. if <v>x</v> <m c=0>&lt;=</m> t then f1 <v>x</v> else f2 <v>x</v>) <a s=12>==&gt;</a>
+        f <a s=106>real_continuous_on</a> (real_interval [a,b])`</t>
+[
+   (((<a s=107>repeat_tactic</a> 1 9 (((<a s=108>use_arg_then2</a> (<g>"real_continuous_on"</g>, [<a s=109>real_continuous_on</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 1 9 (((<a s=108>use_arg_then2</a> (<g>"IN_REAL_INTERVAL"</g>, [<a s=111>IN_REAL_INTERVAL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))))) <a s=24>THEN</a> <a s=81>ALL_TAC</a> <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f1_cont"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f2_cont"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f12_eq"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"f_eq"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"x"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"e"</g>]) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> ((<a s=113>move</a> [<g>"x_in"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"e_gt0"</g>]))));
+   ((<a s=72>THENL</a>) (((<k>fun</k> arg_tac -&gt; <a href="#L105">arg_tac</a> (Arg_theorem (<m c=5>REAL_ARITH</m> <t>`x <m c=6>&lt;</m> t <a s=33>\/</a> t <m c=6>&lt;</m> x <a s=33>\/</a> x = t`</t>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=112>case</a>) [(<a s=113>move</a> [<g>"h"</g>]); <a s=81>ALL_TAC</a>]);
+   ((((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"f1_cont"</g>, [])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"e_gt0"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L106">arg_tac</a> <a href="#L106">fst_arg</a> <a href="#L106">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"REAL_LT_IMP_LE"</g>, [<a s=76>REAL_LT_IMP_LE</a>])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L106">arg_tac</a> <a href="#L106">fst_arg</a> <a href="#L106">snd_arg</a>))) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L106">arg_tac</a> <a href="#L106">fst_arg</a> <a href="#L106">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (((((<a s=108>use_arg_then2</a> (<g>"x_in"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> ((<a s=117>simp_tac</a> <a s=24>THEN</a> <a s=118>TRY</a> <a s=119>done_tac</a>))) <a s=24>THEN</a> <a s=81>ALL_TAC</a> <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d_gt0"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"ineq"</g>])));
+   ((<a s=120>THENL_FIRST</a>) (((<k>fun</k> arg_tac -&gt; <a href="#L107">arg_tac</a> (Arg_term (<t>`min d (t <m c=1>-</m> x)`</t>))) (<a s=121>term_tac</a> <a s=122>exists_tac</a>)) <a s=24>THEN</a> (<a s=123>split_tac</a>)) ((((<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"h"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"d_gt0"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"d_gt0"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>)));
+   (<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"y"</g>]) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> ((<a s=113>move</a> [<g>"y_ineq"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"xy_lt"</g>]))));
+   ((<a s=120>THENL_FIRST</a>) ((<k>fun</k> arg_tac -&gt; <a href="#L109">arg_tac</a> (Arg_term (<t>`y <m c=6>&lt;</m> t`</t>))) (<a s=121>term_tac</a> (<a s=126>have_gen_tac</a> [](<a s=113>move</a> [<g>"y_lt"</g>])))) ((((<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"h"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>)));
+   (((((<a s=108>use_arg_then2</a> (<g>"f_eq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 1 9 (((<a s=108>use_arg_then2</a> (<g>"REAL_LT_IMP_LE"</g>, [<a s=76>REAL_LT_IMP_LE</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> ((<a s=117>simp_tac</a> <a s=24>THEN</a> <a s=118>TRY</a> <a s=119>done_tac</a>)) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"y_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"y_lt"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"y_ineq"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"y_ineq"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"h"</g>]));
+   ((((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"f2_cont"</g>, [])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"e_gt0"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L112">arg_tac</a> <a href="#L112">fst_arg</a> <a href="#L112">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"REAL_LT_IMP_LE"</g>, [<a s=76>REAL_LT_IMP_LE</a>])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L112">arg_tac</a> <a href="#L112">fst_arg</a> <a href="#L112">snd_arg</a>))) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L112">arg_tac</a> <a href="#L112">fst_arg</a> <a href="#L112">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (((((<a s=108>use_arg_then2</a> (<g>"x_in"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> ((<a s=117>simp_tac</a> <a s=24>THEN</a> <a s=118>TRY</a> <a s=119>done_tac</a>))) <a s=24>THEN</a> <a s=81>ALL_TAC</a> <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d_gt0"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"ineq"</g>])));
+   ((<a s=120>THENL_FIRST</a>) (((<k>fun</k> arg_tac -&gt; <a href="#L113">arg_tac</a> (Arg_term (<t>`min d (x <m c=1>-</m> t)`</t>))) (<a s=121>term_tac</a> <a s=122>exists_tac</a>)) <a s=24>THEN</a> (<a s=123>split_tac</a>)) ((((<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"h"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"d_gt0"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"d_gt0"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>)));
+   (<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"y"</g>]) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> ((<a s=113>move</a> [<g>"y_ineq"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"xy_lt"</g>]))));
+   ((<a s=120>THENL_FIRST</a>) ((<k>fun</k> arg_tac -&gt; <a href="#L115">arg_tac</a> (Arg_term (<t>`t <m c=6>&lt;</m> y`</t>))) (<a s=121>term_tac</a> (<a s=126>have_gen_tac</a> [](<a s=113>move</a> [<g>"y_lt"</g>])))) ((((<a s=108>use_arg_then2</a> (<g>"h"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"h"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>)));
+   (((((<a s=108>use_arg_then2</a> (<g>"f_eq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 1 9 (((<a s=108>use_arg_then2</a> (<g>"REAL_NOT_LT"</g>, [<a s=127>REAL_NOT_LT</a>]))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"y_lt"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"y_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"y_lt"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"y_ineq"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"y_ineq"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   ((((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"f2_cont"</g>, [])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"t"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L117">arg_tac</a> <a href="#L117">fst_arg</a> <a href="#L117">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"e_gt0"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L117">arg_tac</a> <a href="#L117">fst_arg</a> <a href="#L117">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> ((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"f1_cont"</g>, [])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"t"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L117">arg_tac</a> <a href="#L117">fst_arg</a> <a href="#L117">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"e_gt0"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L117">arg_tac</a> <a href="#L117">fst_arg</a> <a href="#L117">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> ((((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_LE_REFL"</g>, [<a s=129>REAL_LE_REFL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 1 9 (((<a s=108>use_arg_then2</a> (<g>"x_in"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (<a s=117>simp_tac</a>)));
+   (<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d1"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d1_gt0"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"ineq1"</g>]) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d2"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"d2_gt0"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"ineq2"</g>]));
+   ((<a s=120>THENL_FIRST</a>) (((<k>fun</k> arg_tac -&gt; <a href="#L119">arg_tac</a> (Arg_term (<t>`min d1 d2`</t>))) (<a s=121>term_tac</a> <a s=122>exists_tac</a>)) <a s=24>THEN</a> (<a s=123>split_tac</a>)) ((((<a s=108>use_arg_then2</a> (<g>"d2_gt0"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"d2_gt0"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"d1_gt0"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"d1_gt0"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>)));
+   (<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"y"</g>]) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> ((<a s=113>move</a> [<g>"y_ineq"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"xy_lt"</g>]))));
+   (((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"REAL_LET_TOTAL"</g>, [<a s=130>REAL_LET_TOTAL</a>])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"y"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L121">arg_tac</a> <a href="#L121">fst_arg</a> <a href="#L121">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"x"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L121">arg_tac</a> <a href="#L121">fst_arg</a> <a href="#L121">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"xy_ineq"</g>]));
+   (((((<a s=108>use_arg_then2</a> (<g>"f_eq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_LE_REFL"</g>, [<a s=129>REAL_LE_REFL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"ineq1"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"y_ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   ((((<a s=108>use_arg_then2</a> (<g>"f_eq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_LE_REFL"</g>, [<a s=129>REAL_LE_REFL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_NOT_LT"</g>, [<a s=127>REAL_NOT_LT</a>]))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_ineq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=117>simp_tac</a>) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"f12_eq"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"h"</g>, []))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))));
+   ((((<a s=108>use_arg_then2</a> (<g>"ineq2"</g>, []))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"xy_lt"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_lt"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"y_ineq"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"y_ineq"</g>) <a s=24>THEN</a> ((<a s=108>use_arg_then2</a> (<g>"xy_ineq"</g>, [])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"xy_ineq"</g>) <a s=24>THEN</a> <a s=116>BETA_TAC</a>) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+];;
+
+<c>(* Lemma piecewise_real_continuous_univ *)</c>
+<k>let</k> <d s=131>piecewise_real_continuous_univ</d> = <a s=104>Sections</a>.<a s=105>section_proof</a> [<g>"t"</g>;<g>"f1"</g>;<g>"f2"</g>;<g>"f"</g>]
+<t>`f1 <a s=106>real_continuous_on</a> <a s=132>UNIV</a> <a s=54>/\</a> f2 <a s=106>real_continuous_on</a> <a s=132>UNIV</a> <a s=54>/\</a> f1 t = f2 t <a s=54>/\</a>
+        f = (\<v>x</v>. if <v>x</v> <m c=0>&lt;=</m> t then f1 <v>x</v> else f2 <v>x</v>) <a s=12>==&gt;</a>
+        f <a s=106>real_continuous_on</a> <a s=132>UNIV</a>`</t>
+[
+   (<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f1_cont"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f2_con"</g>])) <a s=24>THEN</a> (<a s=112>case</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"f12_eq"</g>])) <a s=24>THEN</a> (<a s=113>move</a> [<g>"f_eq"</g>]));
+   (((<a s=133>THENL_ROT</a> 1)) ((<k>fun</k> arg_tac -&gt; <a href="#L134">arg_tac</a> (Arg_term (<t>`<a s=86>!</a><v>a</v> <v>b</v>. f <a s=106>real_continuous_on</a> real_interval (<v>a</v>,<v>b</v>)`</t>))) (<a s=121>term_tac</a> (<a s=126>have_gen_tac</a> [](<a s=113>move</a> [<g>"cont_int"</g>])))));
+   (((((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT"</g>, [<a s=134>REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 0 10 (((<a s=108>use_arg_then2</a> (<g>"REAL_OPEN_UNIV"</g>, [<a s=135>REAL_OPEN_UNIV</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> ((<a s=118>TRY</a> <a s=119>done_tac</a>))) <a s=24>THEN</a> (<a s=113>move</a> [<g>"x"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"_"</g>]));
+   (((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"cont_int"</g>, [])) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; <a href="#L136">arg_tac</a> (Arg_term (<t>`x <m c=1>-</m> <m c=3>&amp;</m>1`</t>))) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L136">arg_tac</a> <a href="#L136">fst_arg</a> <a href="#L136">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; <a href="#L136">arg_tac</a> (Arg_term (<t>`x <m c=7>+</m> <m c=3>&amp;</m>1`</t>))) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L136">arg_tac</a> <a href="#L136">fst_arg</a> <a href="#L136">snd_arg</a>))) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> <a s=116>BETA_TAC</a>);
+   (((((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT"</g>, [<a s=134>REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=107>repeat_tactic</a> 0 10 (((<a s=108>use_arg_then2</a> (<g>"REAL_OPEN_REAL_INTERVAL"</g>, [<a s=139>REAL_OPEN_REAL_INTERVAL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> ((<a s=118>TRY</a> <a s=119>done_tac</a>))) <a s=24>THEN</a> (<a s=82>DISCH_THEN</a> <a s=140>apply_tac</a>));
+   ((((<a s=108>use_arg_then2</a> (<g>"IN_REAL_INTERVAL"</g>, [<a s=111>IN_REAL_INTERVAL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   ((<a s=116>BETA_TAC</a> <a s=24>THEN</a> (<a s=113>move</a> [<g>"a"</g>]) <a s=24>THEN</a> (<a s=113>move</a> [<g>"b"</g>])) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_SUBSET"</g>, [<a s=141>REAL_CONTINUOUS_ON_SUBSET</a>])) (<a s=114>disch_tac</a> [])) <a s=24>THEN</a> (<a s=124>clear_assumption</a> <g>"REAL_CONTINUOUS_ON_SUBSET"</g>) <a s=24>THEN</a> (<a s=82>DISCH_THEN</a> <a s=140>apply_tac</a>)) <a s=24>THEN</a> ((<k>fun</k> arg_tac -&gt; <a href="#L139">arg_tac</a> (Arg_term (<t>`real_interval [a,b]`</t>))) (<a s=121>term_tac</a> <a s=122>exists_tac</a>)));
+   ((((<a s=108>use_arg_then2</a> (<g>"REAL_INTERVAL_OPEN_SUBSET_CLOSED"</g>, [<a s=142>REAL_INTERVAL_OPEN_SUBSET_CLOSED</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<k>fun</k> arg_tac -&gt; (<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"piecewise_real_continuous"</g>, [<a s=103>piecewise_real_continuous</a>])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"f_eq"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L140">arg_tac</a> <a href="#L140">fst_arg</a> <a href="#L140">snd_arg</a>))) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"f12_eq"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L140">arg_tac</a> <a href="#L140">fst_arg</a> <a href="#L140">snd_arg</a>)))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> ((<a s=118>TRY</a> <a s=119>done_tac</a>)));
+   ((<a s=123>split_tac</a>) <a s=24>THEN</a> ((((<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_SUBSET"</g>, [<a s=141>REAL_CONTINUOUS_ON_SUBSET</a>])) (<k>fun</k> fst_arg -&gt; (<k>fun</k> arg_tac -&gt; <a href="#L141">arg_tac</a> (Arg_term (<t>`(:<a s=143>real</a>)`</t>))) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L141">arg_tac</a> <a href="#L141">fst_arg</a> <a href="#L141">snd_arg</a>)))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"SUBSET_UNIV"</g>, [<a s=144>SUBSET_UNIV</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+];;
+
+<c>(* Lemma lmfun_continuous *)</c>
+<k>let</k> <d s=145>lmfun_continuous</d> = <a s=104>Sections</a>.<a s=105>section_proof</a> []
+<t>`<a s=13>lmfun</a> <a s=106>real_continuous_on</a> <a s=132>UNIV</a>`</t>
+[
+   ((<k>fun</k> arg_tac -&gt; <a href="#L148">arg_tac</a> (Arg_term (<t>`<a s=13>lmfun</a> = (\<v>x</v>. if <v>x</v> <m c=0>&lt;=</m> <a s=11>h0</a> then (<a s=11>h0</a> <m c=1>-</m> <v>x</v>) <m c=2>/</m> (<a s=11>h0</a> <m c=1>-</m> <m c=3>&amp;</m>1) else <m c=3>&amp;</m>0)`</t>))) (<a s=121>term_tac</a> (<a s=126>have_gen_tac</a> [](<a s=113>move</a> [<g>"eq"</g>]))));
+   (((((<a s=108>use_arg_then2</a> (<g>"eq_ext"</g>, [<a s=146>eq_ext</a>]))(<a s=128>gsym_then</a> (<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"Sphere.lmfun"</g>, [<a s=23>lmfun</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   ((<a s=133>THENL_ROT</a> (1)) ((((<k>fun</k> arg_tac -&gt; (<a s=108>use_arg_then2</a> (<g>"piecewise_real_continuous_univ"</g>, [<a s=131>piecewise_real_continuous_univ</a>])) (<k>fun</k> fst_arg -&gt; (<a s=108>use_arg_then2</a> (<g>"eq"</g>, [])) (<k>fun</k> snd_arg -&gt; <a s=115>combine_args_then</a> <a href="#L150">arg_tac</a> <a href="#L150">fst_arg</a> <a href="#L150">snd_arg</a>)))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=123>split_tac</a>)));
+   ((((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_CONST"</g>, [<a s=147>REAL_CONTINUOUS_ON_CONST</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (<a s=125>arith_tac</a>) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+   ((((<a s=108>use_arg_then2</a> (<g>"real_div"</g>, [<a s=99>real_div</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_RMUL"</g>, [<a s=148>REAL_CONTINUOUS_ON_RMUL</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_SUB"</g>, [<a s=149>REAL_CONTINUOUS_ON_SUB</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))));
+   (((((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_ID"</g>, [<a s=150>REAL_CONTINUOUS_ON_ID</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] [])))) <a s=24>THEN</a> (((<a s=108>use_arg_then2</a> (<g>"REAL_CONTINUOUS_ON_CONST"</g>, [<a s=147>REAL_CONTINUOUS_ON_CONST</a>]))(<a s=110>thm_tac</a> (<a s=90>new_rewrite</a> [] []))))) <a s=24>THEN</a> (<a s=119>done_tac</a>));
+];;
+
+
+
+<k>let</k> <d s=151>root_th</d> = <a s=7>prove</a>(<t>`<a s=152>?</a><v>x</v>. (#1.2317544220903043901 <m c=0>&lt;=</m> <v>x</v> <a s=54>/\</a> <v>x</v> <m c=0>&lt;=</m> #1.2317544220903043906) <a s=54>/\</a>
+		      <a s=37>marchal_quartic</a> <v>x</v> = <a s=13>lmfun</a> <v>x</v>`</t>,
+		    <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a s=111>IN_REAL_INTERVAL</a>] <a s=24>THEN</a>
+		      <a s=28>ONCE_REWRITE_TAC</a>[<m c=5>REAL_ARITH</m> <t>`a = b &lt;=&gt; a <m c=1>-</m> b = <m c=3>&amp;</m>0`</t>] <a s=24>THEN</a>
+		      <a s=93>MATCH_MP_TAC</a> <a s=153>REAL_IVT_INCREASING</a> <a s=24>THEN</a> <a s=79>REPEAT</a> <a s=34>STRIP_TAC</a> <a s=72>THENL</a> [
+			<m c=4>REAL_ARITH_TAC</m>;
+			<a s=93>MATCH_MP_TAC</a> <a s=149>REAL_CONTINUOUS_ON_SUB</a> <a s=24>THEN</a> <a s=95>CONJ_TAC</a> <a s=72>THENL</a> [
+			  <a s=22>REWRITE_TAC</a>[<a s=154>REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN</a>] <a s=24>THEN</a>
+			    <a s=79>REPEAT</a> <a s=34>STRIP_TAC</a> <a s=24>THEN</a>
+			    <a s=93>MATCH_MP_TAC</a> <a s=155>REAL_CONTINUOUS_ATREAL_WITHINREAL</a> <a s=24>THEN</a>
+			    <a s=22>REWRITE_TAC</a>[<a s=85>marchal_quartic_continuous_at</a>];
+			  <a s=81>ALL_TAC</a>
+			] <a s=24>THEN</a>
+			  <a s=93>MATCH_MP_TAC</a> <a s=141>REAL_CONTINUOUS_ON_SUBSET</a> <a s=24>THEN</a>
+			  <a s=156>EXISTS_TAC</a> <t>`(:<a s=143>real</a>)`</t> <a s=24>THEN</a>
+			  <a s=22>REWRITE_TAC</a>[<a s=144>SUBSET_UNIV</a>; <a s=145>lmfun_continuous</a>];
+			<a s=73>MP_TAC</a> (<a s=157>SPEC</a> <t>`#1.2317544220903043901`</t> <a s=61>ineq1_th</a>) <a s=24>THEN</a> <a s=78>ANTS_TAC</a> <a s=72>THENL</a> [
+			  <m c=4>REAL_ARITH_TAC</m>;
+			  <a s=81>ALL_TAC</a>
+			] <a s=24>THEN</a>
+			  <a s=73>MP_TAC</a> ((<a s=157>SPEC</a> <t>`#1.2317544220903043901`</t> <a s=6>o</a> <a s=158>GEN_ALL</a> <a s=6>o</a> <a s=77>DISCH_ALL</a>) <a s=38>eq_th1</a>) <a s=24>THEN</a>
+			  <a s=78>ANTS_TAC</a> <a s=72>THENL</a> [
+			    <a s=22>REWRITE_TAC</a>[<a s=41>h0</a>] <a s=24>THEN</a> <m c=4>REAL_ARITH_TAC</m>;
+			    <a s=81>ALL_TAC</a>
+			  ] <a s=24>THEN</a>
+			  <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a href="#L183">th</a>]) <a s=24>THEN</a>
+			  <m c=4>REAL_ARITH_TAC</m>;
+			<a s=81>ALL_TAC</a>
+		      ] <a s=24>THEN</a>
+		      <a s=73>MP_TAC</a> (<a s=157>SPEC</a> <t>`#1.2317544220903043906`</t> <a s=64>ineq2_th</a>) <a s=24>THEN</a> <a s=78>ANTS_TAC</a> <a s=72>THENL</a> [
+			<m c=4>REAL_ARITH_TAC</m>;
+			<a s=81>ALL_TAC</a>
+		      ] <a s=24>THEN</a>
+		      <a s=73>MP_TAC</a> ((<a s=157>SPEC</a> <t>`#1.2317544220903043906`</t> <a s=6>o</a> <a s=158>GEN_ALL</a> <a s=6>o</a> <a s=77>DISCH_ALL</a>) <a s=38>eq_th1</a>) <a s=24>THEN</a>
+		      <a s=78>ANTS_TAC</a> <a s=72>THENL</a> [
+			<a s=22>REWRITE_TAC</a>[<a s=41>h0</a>] <a s=24>THEN</a> <m c=4>REAL_ARITH_TAC</m>;
+			<a s=81>ALL_TAC</a>
+		      ] <a s=24>THEN</a>
+		      <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=22>REWRITE_TAC</a>[<a s=83>GSYM</a> <a href="#L196">th</a>]) <a s=24>THEN</a>
+		      <m c=4>REAL_ARITH_TAC</m>);;
+
+
+<k>let</k> <d s=159>root_lemma</d> = <a s=7>prove</a>(<t>`<a s=86>!</a><v>P</v> <v>Q</v> <v>P2</v> <v>y</v>. <v>y</v> = (@<v>x</v>. <v>P</v> <v>x</v> <a s=54>/\</a> <v>Q</v> <v>x</v>) <a s=54>/\</a>
+    (<a s=86>!</a><v>x</v>. <v>P2</v> <v>x</v> <a s=12>==&gt;</a> <v>P</v> <v>x</v>) <a s=54>/\</a> (<a s=152>?</a><v>z</v>. <v>P2</v> <v>z</v> <a s=54>/\</a> <v>Q</v> <v>z</v>) <a s=54>/\</a> (<a s=86>!</a><v>x</v>. <v>P</v> <v>x</v> <a s=54>/\</a> <a s=32>~</a>(<v>P2</v> <v>x</v>) <a s=12>==&gt;</a> <a s=32>~</a>(<v>Q</v> <v>x</v>)) <a s=12>==&gt;</a>
+    <v>P2</v> <v>y</v>`</t>, <a s=160>MESON_TAC</a>[]);;
+
+
+<k>let</k> <d s=161>hminus_interval</d> = <a s=7>prove</a>(<t>`<a s=162>interval_arith</a> <a s=163>hminus</a> (#1.2317544220903043901, #1.2317544220903043906)`</t>,
+   <a s=164>SUBGOAL_THEN</a> <t>`<a s=86>!</a><v>x</v> <v>lo</v> <v>hi</v>. <a s=162>interval_arith</a> <v>x</v> (<v>lo</v>,<v>hi</v>) = (\<v>x</v>. <a s=162>interval_arith</a> <v>x</v> (<v>lo</v>, <v>hi</v>)) <v>x</v>`</t> <a s=73>MP_TAC</a> <a s=72>THENL</a> [
+     <a s=35>ASM_REWRITE_TAC</a>[];
+     <a s=81>ALL_TAC</a>
+   ] <a s=24>THEN</a>
+    <a s=82>DISCH_THEN</a> (<k>fun</k> th -&gt; <a s=165>PURE_ONCE_REWRITE_TAC</a>[<a href="#L210">th</a>]) <a s=24>THEN</a>
+     <a s=93>MATCH_MP_TAC</a> <a s=159>root_lemma</a> <a s=24>THEN</a> <a s=22>REWRITE_TAC</a>[<a s=166>interval_arith</a>] <a s=24>THEN</a>
+     <a s=156>EXISTS_TAC</a> <t>`\<v>x</v>. #1.2 <m c=0>&lt;=</m> <v>x</v> <a s=54>/\</a> <v>x</v> <m c=6>&lt;</m> #1.3`</t> <a s=24>THEN</a>
+     <a s=156>EXISTS_TAC</a> <t>`\<v>x</v>. <a s=37>marchal_quartic</a> <v>x</v> = <a s=13>lmfun</a> <v>x</v>`</t> <a s=24>THEN</a>
+     <a s=35>ASM_REWRITE_TAC</a>[<a s=167>hminus</a>; <a s=168>CONJ_ASSOC</a>] <a s=24>THEN</a>
+     <a s=22>REWRITE_TAC</a>[<a s=151>root_th</a>; <a s=66>ineq_th</a>] <a s=24>THEN</a>
+     <m c=4>REAL_ARITH_TAC</m>);;
+
+
+<a s=169>add_constant_interval</a> <a s=161>hminus_interval</a>;;
+
+<c>(* end;; *)</c>
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[426,"../../../hol-light/Formal_ineqs/verifier/m_verifier_main.hl.html"],[394,"../../../hol-light/Formal_ineqs/lib/ssrfun.hl.html"],[373,"../../../hol-light/Formal_ineqs/arith/interval_arith.hl.html"],[393,"../../../hol-light/Formal_ineqs/lib/ssreflect/ssreflect.hl.html"],[2,""],[465,"../../../hol-light/bool.ml.html"],[493,"../../../hol-light/lib.ml.html"],[517,"../../../hol-light/tactics.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[1,"definitions.hl.html"],[510,"../../../hol-light/realax.ml.html"],[460,"../../../hol-light/Multivariate/vectors.ml.html"],[441,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[514,"../../../hol-light/simp.ml.html"],[468,"../../../hol-light/calc_rat.ml.html"],[508,"../../../hol-light/real.ml.html"],[509,"../../../hol-light/realarith.ml.html"],[477,"../../../hol-light/fusion.ml.html"],[463,"../../../hol-light/basics.ml.html"],[471,"../../../hol-light/class.ml.html"],[475,"../../../hol-light/equal.ml.html"],[457,"../../../hol-light/Multivariate/realanalysis.ml.html"],[392,"../../../hol-light/Formal_ineqs/lib/ssreflect/sections.hl.html"],[454,"../../../hol-light/Multivariate/misc.ml.html"],[513,"../../../hol-light/sets.ml.html"],[498,"../../../hol-light/meson.ml.html"],[519,"../../../hol-light/theorems.ml.html"]];window.HOLDOC_SYMBOLS=[[0,23,0],[1,5,0],[2,15,0],[3,1,0],[4,9,0],[5,200,23],[6,28,7],[7,907,115],[8,75,564],[9,274,273],[10,44795,2797],[11,66,217],[5,159,69],[11,77,224],[8,122,571],[12,1764,255],[9,842,281],[13,2662,1254],[12,1783,261],[14,62,375],[8,87,568],[12,397,242],[15,666,55],[11,77,27],[7,134,8],[16,566,41],[17,101,13],[4,12,1],[15,670,57],[16,557,40],[18,536,31],[18,690,33],[5,429,74],[5,373,72],[7,688,89],[15,675,59],[4,17,2],[11,73,223],[4,18,3],[4,18,4],[11,73,26],[11,66,20],[11,71,25],[15,627,41],[17,323,68],[4,23,5],[19,410,41],[19,492,52],[4,24,6],[4,26,7],[20,126,16],[4,27,8],[4,28,9],[4,31,10],[5,98,68],[4,32,11],[4,33,12],[4,35,13],[5,161,18],[4,36,14],[4,37,15],[4,39,16],[0,720,20],[0,66,1],[4,40,17],[4,41,18],[4,43,19],[8,78,565],[12,1767,256],[9,278,274],[21,185,20],[17,155,26],[7,134,9],[7,446,58],[5,277,34],[15,738,76],[18,24,2],[5,192,21],[7,762,100],[7,183,16],[7,259,34],[7,177,14],[7,639,79],[22,373,43],[7,556,70],[4,71,20],[5,244,70],[23,1912,1417],[23,1391,1416],[7,518,65],[3,334,26],[21,16,0],[15,664,54],[7,582,73],[23,2126,267],[7,538,67],[23,2121,266],[23,2100,261],[23,2170,275],[12,1782,232],[23,2116,265],[23,2104,262],[23,2144,270],[4,99,21],[24,1,0],[24,300,30],[23,2381,1418],[3,106,13],[3,760,49],[23,2380,298],[3,46,6],[25,354,39],[3,917,75],[3,127,16],[3,548,37],[3,779,50],[7,410,55],[3,480,29],[7,180,15],[3,477,28],[3,59,10],[3,47,7],[3,690,45],[3,488,31],[3,122,15],[3,484,30],[3,663,42],[18,66,12],[3,823,57],[12,1723,213],[18,20,1],[4,128,22],[26,88,685],[3,99,12],[23,2583,329],[10,17836,1438],[8,105,570],[9,49,270],[13,2659,1253],[10,17939,1459],[3,828,58],[23,2392,300],[25,363,41],[14,1556,379],[26,422,69],[4,145,23],[1,70,18],[23,2411,303],[23,2424,306],[23,2438,309],[23,2415,304],[4,158,24],[5,326,71],[23,4823,592],[23,2387,299],[23,1997,248],[7,474,64],[5,249,31],[5,316,39],[4,200,25],[27,981,71],[4,205,26],[2,22,17],[11,79,225],[7,705,92],[15,668,56],[2,21,1],[11,79,28],[28,59,8],[0,98,3]];window.HOLDOC_SETS=[[8,9,10],[14,15,16,17],[18,19],[20,21],[25,26],[29,30,31],[67,68,69],[136,137,138]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

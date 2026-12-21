@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/linear_program/tame_scaffolding.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/linear_program/tame_scaffolding.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/linear_program/tame_scaffolding.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-module"><a href="#L17" title="Tame_scaffolding">Tame_scaffolding</a></li>
+<li class="k-value"><a href="#L20" title="Tame_scaffolding.libsort">libsort</a></li>
+<li class="k-value"><a href="#L31" title="Tame_scaffolding.add_hints">add_hints</a></li>
+<li class="k-value"><a href="#L36" title="Tame_scaffolding.filter_feas_hint">filter_feas_hint</a></li>
+<li class="k-value"><a href="#L38" title="Tame_scaffolding.onepass_hint">onepass_hint</a></li>
+<li class="k-value"><a href="#L50" title="Tame_scaffolding.mk_gif">mk_gif</a></li>
+<li class="k-value"><a href="#L59" title="Tame_scaffolding.get_azim_table">get_azim_table</a></li>
+<li class="k-value"><a href="#L68" title="Tame_scaffolding.testval">testval</a></li>
+<li class="k-value"><a href="#L72" title="Tame_scaffolding.testvalsym">testvalsym</a></li>
+<li class="k-value"><a href="#L76" title="Tame_scaffolding.check_basic_format">check_basic_format</a></li>
+<li class="k-value"><a href="#L85" title="Tame_scaffolding.random_elt">random_elt</a></li>
+<li class="k-value"><a href="#L90" title="Tame_scaffolding.random_elts">random_elts</a></li>
+<li class="k-value"><a href="#L95" title="Tame_scaffolding.get_highest">get_highest</a></li>
+<li class="k-value"><a href="#L99" title="Tame_scaffolding.prune_results">prune_results</a></li>
+<li class="k-value"><a href="#L104" title="Tame_scaffolding.allpass_prune_hint">allpass_prune_hint</a></li>
+<li class="k-value"><a href="#L109" title="Tame_scaffolding.tmpfile">tmpfile</a></li>
+<li class="k-value"><a href="#L111" title="Tame_scaffolding.display_ampl">display_ampl</a></li>
+<li class="k-value"><a href="#L114" title="Tame_scaffolding.display_lp">display_lp</a></li>
+<li class="k-value"><a href="#L117" title="Tame_scaffolding.remake_model">remake_model</a></li>
+<li class="k-value"><a href="#L129" title="Tame_scaffolding.clone">clone</a></li>
+<li class="k-value"><a href="#L131" title="Tame_scaffolding.unset_edge">unset_edge</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../build/computational_build.hl.html">informal_code/build/computational_build.hl</a></li><li><a href="build_lp.hl.html">informal_code/linear_program/build_lp.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="138"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - CODE FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Program: Linear Programs                                                   *)</c>
+<c>(* Author: Thomas C. Hales                                                    *)</c>
+<c>(* Date: 2010-08-01                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+
+<c>(* 
+   This file contains code that has been used in the interaction to
+   find inequalities and branching that work.  Once the working system
+   has been designed, this file is no longer required.
+*)</c>
+
+
+<k>module</k> <d s=0>Tame_scaffolding</d> = <k>struct</k>
+
+
+  <k>let</k> <d s=1>libsort</d> = <a s=2>sort</a>;;  <c>(* from Hol light lib.ml, before we open List *)</c>
+
+  <k>open</k> <a s=3>Glpk_link</a>;;
+  <k>open</k> <a s=4>Lpproc</a>;;
+  <k>open</k> <a s=5>Hard_lp</a>;;
+  <k>open</k> List;;
+
+<c>(* Old results from hard_lp.hl *)</c>
+
+<c>(* preliminary version *)</c>
+
+<k>let</k> <d s=6>add_hints</d> bb = 
+  <k>if</k> not(<a s=7>is_feas</a> <a href="#L31">bb</a>) <k>then</k> () <k>else</k>
+  <k>if</k> not(bb.hints = []) <k>then</k> () <k>else</k>
+    <a s=8>add_hints_force</a> <a href="#L31">bb</a>;;
+
+<k>let</k> <d s=9>filter_feas_hint</d> bbs = <a s=10>filter_feas_f</a> <a s=6>add_hints</a> <a href="#L36">bbs</a>;;
+
+<k>let</k> <d s=11>onepass_hint</d> = <k>function</k> 
+  [] -&gt; []
+  | bb::bbss <k>as</k> bbs -&gt; 
+  <k>let</k> _ = <a s=12>onepass_backup</a> := <a href="#L40">bbs</a> <k>in</k>
+  <k>let</k> brs =  <a s=13>switch_hint</a> <a href="#L40">bb</a> <k>in</k>
+  <k>let</k> brs1 = <a s=14>map</a> <a s=15>set_face_numerics</a> <a href="#L42">brs</a> <k>in</k>
+  <k>let</k> brs2 = <a s=14>map</a> <a s=16>set_node_numerics</a> <a href="#L43">brs1</a> <k>in</k>
+  <k>let</k> _ = <a s=17>echo</a> <a href="#L40">bbs</a> <k>in</k>
+    <a s=18>sortbb</a> ((<a s=9>filter_feas_hint</a> <a href="#L44">brs2</a>) @ <a href="#L40">bbss</a>);;
+
+<c>(* Generate graphics files of a branchnbound, save gif as a /tmp file.  *)</c>
+
+<k>let</k> <d s=19>mk_gif</d> bb = (Sys.chdir 
+ <g>"/Users/thomashales/Desktop/googlecode/flyspeck/graph_generator/classes"</g>; 
+ Sys.command 
+    (<g>"java render/Gendot \""</g>^bb.string_rep ^
+      <g>"\" | neato -s -n -Tgif -o "</g>^ 
+    (Filename.temp_file (<g>"render"</g>^bb.hypermap_id^<g>"_"</g>) (<g>".gif"</g>))));;
+
+
+
+<k>let</k> <d s=20>get_azim_table</d> xs bb = 
+   <k>let</k> [y1;y2;y3] = <a s=14>map</a> (<a s=21>yn</a> <a href="#L59">bb</a>) <a href="#L59">xs</a> <k>in</k>
+   <k>let</k> [y6;y4;y5] = <a s=14>map</a> (<k>fun</k> i -&gt; <a s=22>ye</a> <a href="#L59">bb</a> ( <a href="#L61">i</a>, <a s=23>int_of_face</a> <a href="#L59">xs</a> <a href="#L59">bb</a>)) <a href="#L59">xs</a> <k>in</k>
+   <k>let</k> [a1;a2;a3] = <a s=14>map</a> (<k>fun</k> i -&gt; <m c=0>azim</m> <a href="#L59">bb</a> (<a href="#L62">i</a>, <a s=23>int_of_face</a> <a href="#L59">xs</a> <a href="#L59">bb</a>)) <a href="#L59">xs</a> <k>in</k>
+   <k>let</k> b1 = <a s=26>dih_y</a> <a href="#L60">y1</a> <a href="#L60">y2</a> <a href="#L60">y3</a> <a href="#L61">y4</a> <a href="#L61">y5</a> <a href="#L61">y6</a> <k>in</k>
+   <k>let</k> b2 = <a s=26>dih_y</a> <a href="#L60">y2</a> <a href="#L60">y3</a> <a href="#L60">y1</a> <a href="#L61">y5</a> <a href="#L61">y6</a> <a href="#L61">y4</a> <k>in</k>
+   <k>let</k> b3 = <a s=26>dih_y</a> <a href="#L60">y3</a> <a href="#L60">y1</a> <a href="#L60">y2</a> <a href="#L61">y6</a> <a href="#L61">y4</a> <a href="#L61">y5</a> <k>in</k>
+   (<a href="#L60">y1</a>,<a href="#L60">y2</a>,<a href="#L60">y3</a>,<a href="#L61">y4</a>,<a href="#L61">y5</a>,<a href="#L61">y6</a>,(<g>"dih_lp"</g>,<a href="#L62">a1</a>,<g>"dih_y"</g>,<a href="#L63">b1</a>,<a href="#L62">a1</a>-. <a href="#L63">b1</a>),(<g>"dih2_lp"</g>,<a href="#L62">a2</a>,<g>"dih2_y"</g>,<a href="#L64">b2</a>,<a href="#L62">a2</a>-. <a href="#L64">b2</a>),(<g>"dih3_lp"</g>,<a href="#L62">a3</a>,<g>"dih3_y"</g>,<a href="#L65">b3</a>,<a href="#L62">a3</a> -. <a href="#L65">b3</a>),<g>"soldiff"</g>,<a href="#L62">a1</a>+. <a href="#L62">a2</a> +. <a href="#L62">a3</a> -.( <a href="#L63">b1</a> +. <a href="#L64">b2</a> +. <a href="#L65">b3</a>));;
+
+<k>let</k> <d s=27>testval</d> f xs bb = 
+  <k>let</k> (y1,y2,y3,y4,y5,y6,_,_,_,_,_) = <a s=20>get_azim_table</a> <a href="#L68">xs</a> <a href="#L68">bb</a> <k>in</k>
+  <a href="#L68">f</a> <a href="#L69">y1</a> <a href="#L69">y2</a> <a href="#L69">y3</a> <a href="#L69">y4</a> <a href="#L69">y5</a> <a href="#L69">y6</a>;;
+
+<k>let</k> <d s=28>testvalsym</d> d  = <a s=27>testval</a> (<k>fun</k> y1 y2 y3 y4 y5 y6 -&gt; <a href="#L72">d</a> <a href="#L72">y1</a> <a href="#L72">y3</a> <a href="#L72">y2</a> <a href="#L72">y4</a> <a href="#L72">y6</a> <a href="#L72">y5</a>);;
+
+<c>(* for the purpose of debugging    *)</c>
+
+<k>let</k> <d s=29>check_basic_format</d> bb =
+    (<a s=30>subset</a> bb.std3_small  (<a s=31>rotation</a> bb.std_faces_not_super)) &amp;
+    (<a s=30>subset</a> bb.std3_big (<a s=31>rotation</a> bb.std_faces_not_super)) &amp;
+    (<a s=32>intersect</a> (<a s=31>rotation</a> bb.std3_small) (<a s=31>rotation</a> bb.std3_big) = []) &amp;
+    (<a s=30>subset</a> bb.node_218_236 bb.node_218_252) &amp;
+    (<a s=30>subset</a> bb.node_236_252 bb.node_218_252);;
+
+<c>(* for debugging, we don't want overly long lists. Pick out random elts. *)</c>
+
+<k>let</k> <d s=33>random_elt</d> xs = 
+  <k>let</k> i = Random.int (<a s=34>length</a> <a href="#L85">xs</a>) <k>in</k>
+  <k>let</k> r = nth <a href="#L85">xs</a> <a href="#L86">i</a> <k>in</k>
+   <a href="#L87">r</a>, (<a s=35>subtract</a> <a href="#L85">xs</a> [<a href="#L87">r</a>]);;
+
+<k>let</k> <k>rec</k> <d s=36>random_elts</d> n xs =
+  <k>if</k> <a href="#L90">n</a>=0 <k>then</k> ([],<a href="#L90">xs</a>) <k>else</k> 
+    <k>let</k> (a,b) = <a s=36>random_elts</a> (<a href="#L90">n</a>-1)  <a href="#L90">xs</a> <k>in</k>
+    <k>let</k> (r,s) = <a s=33>random_elt</a> <a href="#L92">b</a> <k>in</k> (<a href="#L93">r</a>::<a href="#L92">a</a>,<a href="#L93">s</a>);;
+
+<k>let</k> <d s=37>get_highest</d> n bbs =
+  <k>let</k> eval bb = (<k>match</k> bb.lpvalue <k>with</k> Lp_value r -&gt; <a href="#L96">r</a> | _ -&gt; 0.0  ) <k>in</k>
+  (<a s=38>chop_list</a> <a href="#L95">n</a> (<a s=1>libsort</a> (<k>fun</k> b1 b2 -&gt; <a href="#L96">eval</a> <a href="#L97">b1</a> &gt; <a href="#L96">eval</a> <a href="#L97">b2</a>) <a href="#L95">bbs</a>));;
+
+<k>let</k> <d s=39>prune_results</d> n bbs = 
+   <k>if</k> <a s=34>length</a> <a href="#L99">bbs</a> &lt;= 2*<a href="#L99">n</a> <k>then</k> <a href="#L99">bbs</a> <k>else</k>
+     <k>let</k> (b1,b2) = <a s=37>get_highest</a> <a href="#L99">n</a> <a href="#L99">bbs</a> <k>in</k>
+     <a href="#L101">b1</a> @ fst (<a s=36>random_elts</a> <a href="#L99">n</a> <a href="#L101">b2</a>);;
+     
+<k>let</k> <k>rec</k> <d s=40>allpass_prune_hint</d> prune count bbs = 
+   <k>if</k>  <a href="#L104">count</a> &lt;= 0 <k>then</k> <a href="#L104">bbs</a> <k>else</k> <a s=40>allpass_prune_hint</a> <a href="#L104">prune</a> (<a href="#L104">count</a> - 1) (<a s=39>prune_results</a> <a href="#L104">prune</a> (<a s=11>onepass_hint</a> <a href="#L104">bbs</a>));;
+
+<c>(* Code to help eliminate final cases. *)</c>
+
+  <k>let</k> <d s=41>tmpfile</d> = Filename.temp_file <g>"display_ampl_"</g> <g>".dat"</g>;;
+
+<k>let</k> <d s=42>display_ampl</d> =
+   <k>fun</k> bb -&gt; <a s=3>Glpk_link</a>.<a s=43>display_ampl</a> <a s=41>tmpfile</a> <a s=4>Lpproc</a>.<a s=44>ampl_of_bb</a> <a href="#L112">bb</a>;;
+
+<k>let</k> <d s=45>display_lp</d> bb = <a s=3>Glpk_link</a>.<a s=46>display_lp</a> 
+  <a s=4>Lpproc</a>.<a s=47>model</a> <a s=41>tmpfile</a> <a s=4>Lpproc</a>.<a s=48>glpk_outfile</a> <a s=4>Lpproc</a>.<a s=44>ampl_of_bb</a> <a href="#L114">bb</a> ;;
+
+<k>let</k> <d s=49>remake_model</d> = 
+  <k>let</k> bodyfile =  Filename.temp_file <g>"body_"</g> <g>".mod"</g> <k>in</k>
+  <k>let</k> m = <a s=4>Lpproc</a>.<a s=47>model</a> <k>in</k>
+  <k>fun</k> () -&gt;
+    <k>let</k> _ = <a s=4>Lpproc</a>.<a s=50>modelbody</a> := <a href="#L118">bodyfile</a> <k>in</k>
+    <k>let</k> _ = <a s=51>Parse_ineq</a>.<a s=52>output_filestring</a> <a href="#L118">bodyfile</a> (<a s=51>Parse_ineq</a>.<a s=53>lpstring</a>()) <k>in</k>    
+    <k>let</k> _ = Sys.chdir(<a s=54>tame_dir</a>) <k>in</k>
+      Sys.command(<g>"cp head.mod "</g>^<a href="#L119">m</a>^<g>"; cat "</g>^<a href="#L118">bodyfile</a>^<g>" &gt;&gt; "</g>^
+                     <a href="#L119">m</a>^<g>"; cat tail.mod &gt;&gt; "</g>^<a href="#L119">m</a>);;
+
+<c>(* remake_model();; *)</c>
+
+<k>let</k> <d s=55>clone</d> bb = <a s=56>modify_bb</a> <a href="#L129">bb</a> <k>false</k> [] [];;
+
+<k>let</k> <d s=57>unset_edge</d> bb = 
+  <k>let</k> f = <a s=31>rotation</a> (<a s=58>faces</a> <a href="#L131">bb</a>) <k>in</k>
+  <k>let</k> g x = <a s=14>map</a> (<k>fun</k> t -&gt; [nth <a href="#L133">t</a> 0; nth <a href="#L133">t</a> 1]) <a href="#L133">x</a> <k>in</k>
+  <a s=1>libsort</a> (&lt;) (<a s=59>nub</a>(<a s=35>subtract</a> (<a href="#L133">g</a> <a href="#L132">f</a>) (<a href="#L133">g</a> bb.d_edge_200_225 @ <a href="#L133">g</a> bb.d_edge_225_252)));;
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[65,""],[493,"../../../hol-light/lib.ml.html"],[16,"../../formal_lp/glpk/glpk_link.ml.html"],[19,"../../formal_lp/glpk/lpproc.ml.html"],[17,"../../formal_lp/glpk/hard_lp.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[240,"../../text_formalization/nonlinear/parse_ineq.hl.html"]];window.HOLDOC_SYMBOLS=[[0,17,0],[0,20,1],[1,345,62],[2,16,0],[3,56,0],[4,17,0],[0,31,2],[3,369,27],[4,157,24],[0,36,3],[3,376,28],[0,38,4],[4,329,43],[4,322,42],[1,48,12],[4,257,35],[4,223,33],[3,433,37],[4,331,44],[0,50,5],[0,59,6],[4,50,9],[4,51,10],[4,97,15],[5,2157,165],[4,52,11],[4,29,3],[0,68,7],[0,72,8],[0,76,9],[1,290,54],[2,75,11],[1,286,52],[0,85,10],[1,210,37],[1,288,53],[0,90,11],[0,95,12],[1,253,45],[0,99,13],[0,104,14],[0,109,15],[0,111,16],[2,189,24],[3,304,23],[0,114,17],[2,235,29],[3,70,7],[3,76,8],[0,117,18],[3,68,6],[6,38,0],[6,67,7],[6,580,51],[3,51,5],[0,129,19],[3,219,14],[0,131,20],[3,274,17],[2,109,16]];window.HOLDOC_SETS=[[24,25]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

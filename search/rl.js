@@ -1,0 +1,1 @@
+HOLDOC.shard("rl",[["RLXWSTK","Trigonometry2.RLXWSTK","theorem","src/text_formalization/trigonometry/trig2.hl.html#L217","text_formalization/trigonometry/trig2.hl"],["RLXWSTK","Trigonometry.RLXWSTK","value","src/text_formalization/trigonometry/trig3.hl.html#L264","text_formalization/trigonometry/trig3.hl"]]);

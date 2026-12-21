@@ -1,0 +1,1 @@
+HOLDOC.shard("qq",[["QQZKTXU","Trigonometry2.QQZKTXU","theorem","src/text_formalization/trigonometry/trig2.hl.html#L2805","text_formalization/trigonometry/trig2.hl"],["QQZKTXU","Trigonometry.QQZKTXU","value","src/text_formalization/trigonometry/trig3.hl.html#L286","text_formalization/trigonometry/trig3.hl"]]);

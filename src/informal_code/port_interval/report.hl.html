@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>informal_code/port_interval/report.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">informal_code/port_interval/report.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/informal_code/port_interval/report.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (13)</summary><ul class="outline"><li class="k-module"><a href="#L7" title="Report">Report</a></li>
+<li class="k-value"><a href="#L9" title="Report.time_string">time_string</a></li>
+<li class="k-value"><a href="#L11" title="Report.get_error_count">get_error_count</a></li>
+<li class="k-value"><a href="#L11" title="Report.inc_error_count">inc_error_count</a></li>
+<li class="k-value"><a href="#L11" title="Report.reset_error_count">reset_error_count</a></li>
+<li class="k-value"><a href="#L16" title="Report.get_corner_count">get_corner_count</a></li>
+<li class="k-value"><a href="#L16" title="Report.inc_corner_count">inc_corner_count</a></li>
+<li class="k-value"><a href="#L16" title="Report.reset_corner_count">reset_corner_count</a></li>
+<li class="k-value"><a href="#L21" title="Report.diagnostic_string">diagnostic_string</a></li>
+<li class="k-value"><a href="#L25" title="Report.report">report</a></li>
+<li class="k-value"><a href="#L28" title="Report.report_timed">report_timed</a></li>
+<li class="k-value"><a href="#L30" title="Report.report_error">report_error</a></li>
+<li class="k-value"><a href="#L37" title="Report.report_fatal">report_fatal</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="function_data.hl.html">informal_code/port_interval/function_data.hl</a></li><li><a href="recurse.hl.html">informal_code/port_interval/recurse.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="40"></pre><pre class="src"><c>(* port of error.cc 
+    basic procedures to print messages to the standard output
+   and to count errors.
+
+*)</c>
+
+<k>module</k> <d s=0>Report</d> = <k>struct</k>
+
+<k>let</k> <d s=1>time_string</d> () =   Printf.sprintf <g>"time(%.0f)"</g> (Sys.time());;
+
+<k>let</k> (<d s=2>get_error_count</d>,<d s=3>reset_error_count</d>,<d s=4>inc_error_count</d>) =
+  <k>let</k> error_count = ref 0 <k>in</k>
+    ((<k>fun</k> _ -&gt; !<a href="#L12">error_count</a>),(<k>fun</k> _ -&gt; <a href="#L12">error_count</a> := 0),
+   (<k>fun</k> _ -&gt; <a href="#L12">error_count</a>:= !<a href="#L12">error_count</a> + 1));;
+
+<k>let</k> (<d s=5>get_corner_count</d>,<d s=6>reset_corner_count</d>,<d s=7>inc_corner_count</d>) =
+  <k>let</k> corner_count = ref 0 <k>in</k>
+    ((<k>fun</k> _ -&gt; !<a href="#L17">corner_count</a>),(<k>fun</k> _ -&gt; <a href="#L17">corner_count</a> := 0),
+   (<k>fun</k> _ -&gt; <a href="#L17">corner_count</a>:= !<a href="#L17">corner_count</a> + 1));;
+
+<k>let</k> <d s=8>diagnostic_string</d> () = 
+  <k>let</k> d = <a s=2>get_error_count</a>() <k>in</k>
+  <k>if</k> (<a href="#L22">d</a>&gt;0) <k>then</k> Printf.sprintf <g>"(errors %d)"</g> (<a s=2>get_error_count</a>())  <k>else</k> <g>"(no errors)"</g>;;
+
+<k>let</k> <d s=9>report</d> s =
+  Format.print_string <a href="#L25">s</a>; Format.print_newline(); Format.print_flush();;
+
+<k>let</k> <d s=10>report_timed</d> s = <m c=0>report</m> (<a href="#L28">s</a>^<g>" "</g>^(<a s=1>time_string</a>()));;
+
+<k>let</k> <d s=12>report_error</d> = 
+  <k>let</k> error_max = 25 <k>in</k>  <c>(* was 200, recurse.cc had a separate counter limit at 25 *)</c>
+    <k>fun</k> s -&gt;
+      <k>let</k> ec = <a s=2>get_error_count</a>() <k>in</k>
+      (<a s=4>inc_error_count</a>(); <a s=10>report_timed</a> (Printf.sprintf <g>"error(%d) --\n%s"</g> <a href="#L33">ec</a> <a href="#L32">s</a>); 
+       Stdlib.ignore(<a s=2>get_error_count</a>() &lt; <a href="#L31">error_max</a> <k>or</k> raise Fatal));;
+  
+<k>let</k> <d s=13>report_fatal</d> s = 
+  ( <a s=4>inc_error_count</a>(); <a s=10>report_timed</a> (<g>"error --\n"</g>^<a href="#L37">s</a>); raise Fatal);;
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[72,""],[493,"../../../hol-light/lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,7,0],[0,9,1],[0,11,2],[0,11,3],[0,11,4],[0,16,5],[0,16,6],[0,16,7],[0,21,8],[0,25,9],[0,28,10],[1,436,80],[0,30,11],[0,37,12]];window.HOLDOC_SETS=[[9,11]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("wj",[["WJSCPRO","Wjscpro.WJSCPRO","theorem","src/text_formalization/local/WJSCPRO.hl.html#L3194","text_formalization/local/WJSCPRO.hl"],["Wjscpro","Wjscpro","module","src/text_formalization/local/WJSCPRO.hl.html#L13","text_formalization/local/WJSCPRO.hl"]]);

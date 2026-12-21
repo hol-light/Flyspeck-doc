@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>text_formalization/tame/import_tame_classification.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">text_formalization/tame/import_tame_classification.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/text_formalization/tame/import_tame_classification.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (31)</summary><ul class="outline"><li class="k-module"><a href="#L12" title="Import_tame_classification">Import_tame_classification</a></li>
+<li class="k-value"><a href="#L26" title="Import_tame_classification.parse_as_infix&#x27;">parse_as_infix&#x27;</a></li>
+<li class="k-value"><a href="#L33" title="Import_tame_classification.degree">degree</a></li>
+<li class="k-value"><a href="#L35" title="Import_tame_classification.tri">tri</a></li>
+<li class="k-value"><a href="#L38" title="Import_tame_classification.quad">quad</a></li>
+<li class="k-value"><a href="#L41" title="Import_tame_classification.except">except</a></li>
+<li class="k-value"><a href="#L44" title="Import_tame_classification.vertextype">vertextype</a></li>
+<li class="k-value"><a href="#L47" title="Import_tame_classification.exceptionalVertex">exceptionalVertex</a></li>
+<li class="k-value"><a href="#L50" title="Import_tame_classification.squanderTarget">squanderTarget</a></li>
+<li class="k-value"><a href="#L52" title="Import_tame_classification.excessTCount">excessTCount</a></li>
+<li class="k-value"><a href="#L54" title="Import_tame_classification.squanderVertex">squanderVertex</a></li>
+<li class="k-value"><a href="#L71" title="Import_tame_classification.squanderFace">squanderFace</a></li>
+<li class="k-value"><a href="#L77" title="Import_tame_classification.admissible1">admissible1</a></li>
+<li class="k-value"><a href="#L80" title="Import_tame_classification.admissible2">admissible2</a></li>
+<li class="k-value"><a href="#L84" title="Import_tame_classification.triangle">triangle</a></li>
+<li class="k-value"><a href="#L86" title="Import_tame_classification.admissible3">admissible3</a></li>
+<li class="k-value"><a href="#L90" title="Import_tame_classification.admissible&#x27;">admissible&#x27;</a></li>
+<li class="k-value"><a href="#L94" title="Import_tame_classification.tame9a">tame9a</a></li>
+<li class="k-value"><a href="#L98" title="Import_tame_classification.tame10">tame10</a></li>
+<li class="k-value"><a href="#L102" title="Import_tame_classification.tame11a">tame11a</a></li>
+<li class="k-value"><a href="#L105" title="Import_tame_classification.tame11b">tame11b</a></li>
+<li class="k-value"><a href="#L109" title="Import_tame_classification.tame12o">tame12o</a></li>
+<li class="k-value"><a href="#L113" title="Import_tame_classification.tame13a">tame13a</a></li>
+<li class="k-value"><a href="#L116" title="Import_tame_classification.tame">tame</a></li>
+<li class="k-value"><a href="#L120" title="Import_tame_classification.EQ_CLASS">EQ_CLASS</a></li>
+<li class="k-value"><a href="#L124" title="Import_tame_classification.IMAGE_INFIX">IMAGE_INFIX</a></li>
+<li class="k-value"><a href="#L128" title="Import_tame_classification.is_pr_Hom">is_pr_Hom</a></li>
+<li class="k-value"><a href="#L131" title="Import_tame_classification.is_pr_Iso">is_pr_Iso</a></li>
+<li class="k-value"><a href="#L134" title="Import_tame_classification.is_Iso">is_Iso</a></li>
+<li class="k-value"><a href="#L137" title="Import_tame_classification.is_iso">is_iso</a></li>
+<li class="k-value"><a href="#L140" title="Import_tame_classification.iso_fgraph">iso_fgraph</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="tame_list.hl.html">text_formalization/tame/tame_list.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="more_tame_concl.hl.html">text_formalization/tame/more_tame_concl.hl</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="146"></pre><pre class="src"><c>(* ========================================================================== *)</c>
+<c>(* FLYSPECK - BOOK FORMALIZATION                                              *)</c>
+<c>(*                                                                            *)</c>
+<c>(* Chapter: Hypermap, Tame Hypermap                                           *)</c>
+<c>(* Author:  Thomas Hales     *)</c>
+<c>(* Date: 2014-07-24                                                           *)</c>
+<c>(* ========================================================================== *)</c>
+
+<c>(* Definitions from the Isabelle tame graph classification *)</c>
+
+
+<k>module</k> <d s=0>Import_tame_classification</d> = <k>struct</k>
+
+  <k>open</k> <a s=1>Hales_tactic</a>;;
+  <k>open</k> <a s=2>Tame_defs</a>;;
+  <k>open</k> <a s=3>Tame_list</a>;;
+  <k>open</k> <a s=4>Tame_defs2</a>;;
+
+<c>(*
+  let new_definition' t = 
+    if has_stv t 
+    then (Print_types.print_term_types t; failwith "new_definition has stv") 
+    else new_definition t;;
+*)</c>
+
+  <k>let</k> <d s=5>parse_as_infix'</d> = <a s=6>parse_as_infix</a>;;
+
+<a s=7>make_overloadable</a> <g>"vertices"</g> <t>`:B -&gt; (num list)`</t>;;
+
+<a s=8>overload_interface</a> (<g>"vertices"</g>,<t>`<a s=9>FST</a>:num list # bool -&gt; num list`</t>);;
+
+
+<k>let</k> <d s=10>degree</d> = <m c=0>new_definition'</m> <t>`degree g v = <a s=14>LENGTH</a>(facesAt g v)`</t>;;
+
+<k>let</k> <d s=15>tri</d> = <m c=0>new_definition'</m>  <t>`tri g v =
+    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)=3) (facesAt g v))`</t>;;
+
+<k>let</k> <d s=20>quad</d> = <m c=0>new_definition'</m>  <t>`quad g v =
+    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)=4) (facesAt g v))`</t>;;
+
+<k>let</k> <d s=21>except</d> = <m c=0>new_definition'</m>  <t>`except g v =
+    <a s=14>LENGTH</a>(<a s=16>FILTER</a> (\<v>f</v>. <a s=17>SND</a> <v>f</v> <a s=18>/\</a> 5 <m c=1>&lt;=</m> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>)) (facesAt g v))`</t>;;
+
+<k>let</k> <d s=25>vertextype</d> = <m c=0>new_definition'</m> <t>`vertextype g v = 
+    (tri g v, quad g v, except g v)`</t>;;
+
+<k>let</k> <d s=26>exceptionalVertex</d> = <m c=0>new_definition'</m> <t>`exceptionalVertex g v = 
+  ((~=) (except g v) 0)`</t>;;
+
+<k>let</k> <d s=27>squanderTarget</d> = <m c=0>new_definition'</m> <t>`squanderTarget = 15410`</t>;;
+
+<k>let</k> <d s=28>excessTCount</d> = <m c=0>new_definition'</m> <t>`excessTCount = 6295`</t>;; <c>(* was 6300 *)</c>
+
+<k>let</k> <d s=29>squanderVertex</d> = <m c=0>new_definition'</m> <t>`squanderVertex p q = 
+  if (p=0 <a s=18>/\</a> q=3) then 6177 else
+    if (p=0 <a s=18>/\</a> q=4) then 9696 else
+      if (p=1 <a s=18>/\</a> q=2) then 6557 else
+	if (p=1 <a s=18>/\</a> q=3) then 6176 else
+	  if (p=2 <a s=18>/\</a> q=1) then 7967 else
+	    if (p=2 <a s=18>/\</a> q=2) then 4116 else
+	      if (p=2 <a s=18>/\</a> q=3) then 12846 else
+		if (p=3 <a s=18>/\</a> q=1) then 3106 else
+		  if (p=3 <a s=18>/\</a> q=2) then 8165 else
+		    if (p=4 <a s=18>/\</a> q=0) then 3466 else
+		      if (p=4 <a s=18>/\</a> q=1) then 3655 else
+			if (p=5 <a s=18>/\</a> q=0) then 395 else
+			  if (p=5 <a s=18>/\</a> q=1) then 11354 else
+			    if (p=6 <a s=18>/\</a> q=0) then 6854 else
+			      if (p=7 <a s=18>/\</a> q=0) then 14493 else squanderTarget`</t>;;
+
+<k>let</k> <d s=30>squanderFace</d> = <m c=0>new_definition'</m> <t>`squanderFace n = 
+  if (n=3) then 0 else
+    if (n=4) then 2058 else
+      if (n=5) then 4819 else
+	if (n=6) then 7120 else squanderTarget`</t>;;
+
+<k>let</k> <d s=31>admissible1</d> = <m c=0>new_definition'</m> <t>`admissible1 w g =
+  (<a s=32>!</a><v>f</v>. <v>f</v> <a s=33>IN</a> Faces g <a s=34>==&gt;</a> squanderFace (<a s=14>LENGTH</a> (<a s=19>vertices</a> (<v>f</v>:num list # bool))) <m c=1>&lt;=</m> w <v>f</v>)`</t>;;
+
+<k>let</k> <d s=35>admissible2</d> = <m c=0>new_definition'</m>  <t>`admissible2 w g = 
+  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a> (except g <v>v</v> = 0) <a s=34>==&gt;</a> 
+     squanderVertex (tri g <v>v</v>) (quad g <v>v</v>) <m c=1>&lt;=</m> <a s=36>sumn</a> (<a s=37>MAP</a> (\ <v>f</v>. w <v>f</v>) (facesAt g <v>v</v>)))`</t>;;
+
+<k>let</k> <d s=38>triangle</d> = <m c=0>new_definition'</m> <t>`triangle (f:num list # bool) = (<a s=14>LENGTH</a> (<a s=19>vertices</a> f) = 3)`</t>;;
+
+<k>let</k> <d s=39>admissible3</d> = <m c=0>new_definition'</m> <t>`admissible3 w g = 
+  (<a s=32>!</a><v>v</v>. (<v>v</v> <a s=33>IN</a> vertices_set2 g) <a s=34>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)) <a s=34>==&gt;</a>
+     (<a s=36>sumn</a> (<a s=40>map</a> (\ <v>f</v>. w <v>f</v>) (<a s=16>FILTER</a> triangle (facesAt g <v>v</v>))) <m c=2>&gt;=</m> excessTCount))`</t>;;
+
+<k>let</k> <d s=44>admissible'</d> = <m c=0>new_definition'</m> <t>`admissible' w g = 
+  (admissible1 w g <a s=18>/\</a> 
+  admissible2 w g <a s=18>/\</a> admissible3 w g) `</t>;;
+
+<k>let</k> <d s=45>tame9a</d> = <m c=0>new_definition'</m> <t>`tame9a g = 
+  (<a s=32>!</a><v>f</v>. (<v>f</v> <a s=33>IN</a> Faces g) <a s=34>==&gt;</a> 
+     3 <m c=1>&lt;=</m> <a s=14>LENGTH</a>(<a s=19>vertices</a> <v>f</v>) <a s=18>/\</a> <a s=14>LENGTH</a>(<a s=19>vertices</a> (<v>f</v>:num list # bool)) <m c=1>&lt;=</m> 6)`</t>;;
+
+<k>let</k> <d s=46>tame10</d> = <m c=0>new_definition'</m> <t>`tame10 g = 
+  (let n = countVertices g in
+     13 <m c=1>&lt;=</m> n <a s=18>/\</a> n <m c=1>&lt;=</m> 15)`</t>;;
+
+<k>let</k> <d s=47>tame11a</d> = <m c=0>new_definition'</m>  <t>`tame11a g = 
+  (<a s=32>!</a><v>v</v>. (<v>v</v> <a s=33>IN</a> vertices_set2 g) <a s=34>==&gt;</a>  3 <m c=1>&lt;=</m> degree g <v>v</v>)`</t>;;
+
+<k>let</k> <d s=48>tame11b</d> = <m c=0>new_definition'</m>  <t>`tame11b g = 
+  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a> 
+     degree g <v>v</v> <m c=1>&lt;=</m> (if (except g <v>v</v> = 0) then 7 else 6))`</t>;;
+
+<k>let</k> <d s=49>tame12o</d> = <m c=0>new_definition'</m> <t>`tame12o g = 
+  (<a s=32>!</a><v>v</v>. <v>v</v> <a s=33>IN</a> vertices_set2 g <a s=34>==&gt;</a>
+     ((~=) (except g <v>v</v>) 0 <a s=18>/\</a> degree g <v>v</v> = 6) <a s=34>==&gt;</a> (vertextype g <v>v</v> = (5,0,1)))`</t>;;
+
+<k>let</k> <d s=50>tame13a</d> = <m c=0>new_definition'</m> <t>`tame13a g = 
+  (<a s=51>?</a><v>w</v>. admissible' <v>w</v> g <a s=18>/\</a> <a s=36>sumn</a> (<a s=37>MAP</a> (\ <v>f</v>. <v>w</v> <v>f</v>) (faces g)) <m c=3>&lt;</m> squanderTarget)`</t>;;
+
+<k>let</k> <d s=55>tame</d> = <m c=0>new_definition'</m> <t>`tame g = 
+  (tame9a g <a s=18>/\</a> tame10 g<a s=18>/\</a> tame11a g<a s=18>/\</a> 
+    tame11b g<a s=18>/\</a> tame12o g<a s=18>/\</a> tame13a g)`</t>;;
+
+<k>let</k> <d s=56>EQ_CLASS</d> = <m c=0>new_definition'</m> <t>` ( //// ) A f = <a s=57>IMAGE</a> (f:A-&gt;B) A`</t>;;
+
+<a s=5>parse_as_infix'</a> (<g>"////"</g>, (14, <g>"right"</g>));;
+
+<k>let</k> <d s=58>IMAGE_INFIX</d> = <m c=0>new_definition'</m> <t>`(  #?# ) f X = <a s=57>IMAGE</a> (f:A-&gt;B) X`</t>;;
+
+<a s=5>parse_as_infix'</a> (<g>"#?#"</g>,(16,<g>"right"</g>));;
+
+<k>let</k> <d s=59>is_pr_Hom</d> = <m c=0>new_definition'</m> <t>`is_pr_Hom (phi:A-&gt;B) Fs1 Fs2 =
+  ((( (<a s=37>MAP</a> phi) #?# Fs1) //// (__cong)) = (Fs2 //// (__cong)))`</t>;;
+
+<k>let</k> <d s=60>is_pr_Iso</d> = <m c=0>new_definition'</m> <t>`is_pr_Iso (phi:A-&gt;B) Fs1 Fs2 = 
+ (is_pr_Hom phi Fs1 Fs2 <a s=18>/\</a> inj_on phi (<a s=61>UNIONS</a> (<a s=57>IMAGE</a> (\ <v>f</v>. <a s=62>set_of_list</a> <v>f</v>) Fs1  )))`</t>;;
+
+<k>let</k> <d s=63>is_Iso</d> = <m c=0>new_definition'</m> <t>`is_Iso (phi:A-&gt;B) Fs1 Fs2 = 
+ (is_pr_Iso phi Fs1 Fs2 <a s=64>\/</a> is_pr_Iso phi Fs1 (<a s=65>REVERSE</a> #?# Fs2))`</t>;;
+
+<k>let</k> <d s=66>is_iso</d> = <m c=0>new_definition'</m> <t>`is_iso (phi:A-&gt;B) Fs1 Fs2 = 
+  is_Iso phi (<a s=62>set_of_list</a> Fs1) (<a s=62>set_of_list</a> Fs2)`</t>;;
+
+<k>let</k> <d s=67>iso_fgraph</d> = <m c=0>new_definition'</m> <t>`iso_fgraph g1 g2 = 
+  (<a s=51>?</a> (<v>phi</v>:A-&gt;B). is_iso <v>phi</v> g1 g2)`</t>;;
+
+
+
+
+<k>end</k>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[335,""],[109,"../general/hales_tactic.hl.html"],[352,"tame_defs.hl.html"],[355,"tame_list.hl.html"],[353,"tame_defs2.hl.html"],[506,"../../../hol-light/printer.ml.html"],[505,"../../../hol-light/preterm.ml.html"],[503,"../../../hol-light/pair.ml.html"],[494,"../../../hol-light/lists.ml.html"],[465,"../../../hol-light/bool.ml.html"],[448,"../../../hol-light/Multivariate/flyspeck.ml.html"],[490,"../../../hol-light/int.ml.html"],[462,"../../../hol-light/arith.ml.html"],[453,"../../../hol-light/Multivariate/metric.ml.html"],[513,"../../../hol-light/sets.ml.html"],[77,"../../jHOLLight/Examples/seq-compiled.hl.html"],[510,"../../../hol-light/realax.ml.html"]];window.HOLDOC_SYMBOLS=[[0,12,0],[1,10,0],[2,18,0],[3,12,0],[4,15,0],[0,26,1],[5,85,20],[6,39,4],[6,58,8],[7,68,70],[0,33,2],[1,106,33],[2,20,1],[4,20,1],[8,43,153],[0,35,3],[8,108,166],[7,71,71],[9,98,68],[10,6861,384],[0,38,4],[0,41,5],[11,75,564],[12,274,273],[13,44795,2797],[0,44,6],[0,47,7],[0,50,8],[0,52,9],[0,54,10],[0,71,11],[0,77,12],[9,244,70],[14,39,680],[9,159,69],[0,80,13],[15,3408,865],[8,47,154],[0,84,14],[0,86,15],[15,2854,860],[11,81,566],[16,1770,257],[12,282,275],[0,90,16],[0,94,17],[0,98,18],[0,102,19],[0,105,20],[0,109,21],[0,113,22],[9,326,71],[11,78,565],[16,1767,256],[12,278,274],[0,116,23],[0,120,24],[14,145,698],[0,124,25],[0,128,26],[0,131,27],[14,94,687],[14,3941,715],[0,134,28],[9,373,72],[8,39,152],[0,137,29],[0,140,30]];window.HOLDOC_SETS=[[11,12,13],[22,23,24],[41,42,43],[52,53,54]];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

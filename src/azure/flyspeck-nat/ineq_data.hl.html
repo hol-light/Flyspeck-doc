@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>azure/flyspeck-nat/ineq_data.hl — Flyspeck</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">Flyspeck</a>
+<span class="path">azure/flyspeck-nat/ineq_data.hl</span> <a class="upstream" href="https://github.com/hol-light-family/Flyspeck/blob/5915ddc0eeaa3f29470c8d5b594798e4b6aea29a/azure/flyspeck-nat/ineq_data.hl#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-value"><a href="#L1" title="read_cases">read_cases</a></li>
+<li class="k-value"><a href="#L26" title="get_ineqs">get_ineqs</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../native_verifier.hl.html">azure/native_verifier.hl</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="45"></pre><pre class="src"><k>let</k> <d s=0>read_cases</d> fname first last =
+  <k>let</k> ic = Stdlib.open_in <a href="#L1">fname</a> <k>in</k>
+  <k>let</k> split = Str.regexp <g>":"</g> <k>in</k>
+  <k>let</k> <k>rec</k> read acc =
+    <k>try</k>
+      <k>let</k> line = input_line <a href="#L2">ic</a> <k>in</k>
+      <k>let</k> strs = Str.bounded_split <a href="#L3">split</a> <a href="#L6">line</a> 3 <k>in</k>
+	<k>if</k> List.length <a href="#L7">strs</a> &lt;&gt; 3 <k>then</k>
+	  <a href="#L4">read</a> <a href="#L4">acc</a>
+	<k>else</k>
+	  <k>let</k> n = int_of_string (List.nth <a href="#L7">strs</a> 0) <k>and</k>
+	      id = List.nth <a href="#L7">strs</a> 1 <k>and</k>
+	      str = List.nth <a href="#L7">strs</a> 2 <k>in</k>
+	    <k>if</k> <a href="#L11">n</a> &gt;= <a href="#L1">first</a> &amp;&amp; <a href="#L11">n</a> &lt;= <a href="#L1">last</a> <k>then</k>
+	      <a href="#L4">read</a> ((<a href="#L11">n</a>, <a href="#L12">id</a>, <a href="#L13">str</a>) :: <a href="#L4">acc</a>)
+	    <k>else</k> <k>if</k> <a href="#L11">n</a> &gt; <a href="#L1">last</a> <k>then</k>
+	      <a href="#L4">acc</a>
+	    <k>else</k>
+	      <a href="#L4">read</a> <a href="#L4">acc</a>
+    <k>with</k> End_of_file -&gt; <a href="#L4">acc</a>
+  <k>in</k>
+  <k>let</k> r = <a href="#L4">read</a> [] <k>in</k>
+  <k>let</k> _ = close_in <a href="#L2">ic</a> <k>in</k>
+    List.rev <a href="#L22">r</a>;;
+
+<k>let</k> <d s=1>get_ineqs</d> fname first last =
+  <k>let</k> cs = <a s=0>read_cases</a> <a href="#L26">fname</a> <a href="#L26">first</a> <a href="#L26">last</a> <k>in</k>
+  <k>let</k> exp = Str.regexp <g>"--#"</g> <k>in</k>
+  <k>let</k> f_exp = Str.regexp <g>"FAIL"</g> <k>in</k>
+  <k>let</k> <k>rec</k> parse cs acc =
+    <k>match</k> <a href="#L30">cs</a> <k>with</k>
+      | [] -&gt; List.rev <a href="#L30">acc</a>
+      | (n, id, str) :: cs -&gt;
+	  <k>try</k>
+	    <k>if</k> Str.string_match <a href="#L29">f_exp</a> <a href="#L33">str</a> 1 <k>then</k>
+	      failwith <g>"bad input"</g>
+	    <k>else</k>
+	      <k>let</k> str = Str.global_replace <a href="#L28">exp</a> <g>"-- #"</g> <a href="#L33">str</a> <k>in</k>
+	      <k>let</k> tm = <a s=2>parse_term</a> <a href="#L38">str</a> <k>in</k>
+		<a href="#L30">parse</a> <a href="#L33">cs</a> ((<a href="#L33">n</a>, <a href="#L33">id</a>, <a href="#L39">tm</a>) :: <a href="#L30">acc</a>)
+	  <k>with</k> Failure msg -&gt;
+	    <k>let</k> _ = print_endline (Printf.sprintf <g>"\nERROR %s: %s"</g> id <a href="#L41">msg</a>) <k>in</k>
+	      <a href="#L30">parse</a> <a href="#L30">cs</a> <a href="#L30">acc</a>
+  <k>in</k>
+    <a href="#L30">parse</a> <a href="#L27">cs</a> [];;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[3,""],[504,"../../../hol-light/parser.ml.html"]];window.HOLDOC_SYMBOLS=[[0,1,0],[0,26,1],[1,564,24]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

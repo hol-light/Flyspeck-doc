@@ -1,0 +1,1 @@
+HOLDOC.shard("ud",[["udot_e1_fan","Fan.udot_e1_fan","theorem","src/text_formalization/fan/fan.hl.html#L1227","text_formalization/fan/fan.hl"],["udot_e1_fan1","Fan.udot_e1_fan1","theorem","src/text_formalization/fan/fan.hl.html#L1242","text_formalization/fan/fan.hl"]]);
